@@ -2,7 +2,9 @@
 
 **Product sheets for the COSMOS X.25 product family (scans; identified from each sheet's page 1).**
 
-No distribution media for these products is present yet - only the sheets.
+No ND distribution floppy for these products has been found - only the sheets. The COSMOS X.25
+Option (HDLC DMA, 210573 version C00) was read out of a working SINTRAN K pack instead; see
+[COSMOS-X25-OPTION-C00/](COSMOS-X25-OPTION-C00/README.md), which holds the files and an installer.
 
 ---
 

@@ -1,0 +1,53 @@
+@CC X25-BOOT:MODE - start the COSMOS X.25 option at boot, on HDLC 2.
+@CC Same steps as (X25-NETWORK)X25-SYS-STRT:MODE: stop, set the profile, open.
+@CC HDLC 2 = logical units 1362 (input) and 1363 (output). XMSG must NOT have a link on 1362.
+@CC The Network Server is not started here.
+@(X25-NETWORK)X25-COMMAND
+STOP-COMMUNICATION
+@CC Buffer space for the HDLC driver.
+@SINTRAN-SERVICE
+@DEFINE-HDLC-BUFFER,1362,Y,1
+@DEFINE-HDLC-BUFFER,1363,Y,1
+@EXIT
+@(X25-NETWORK)X25-COMMAND
+START-MODULE,,,,
+EXIT
+@HOLD 0 0
+@HOLD 3 2
+@CONTINUE
+CHANGE-PROFILE,,
+PSS
+110006
+0,0
+0,0
+1024,1031
+0,0
+128
+2
+180
+5
+200
+0
+180
+5
+180
+5
+180
+5
+B
+7
+2
+5
+2
+N
+S
+P
+STOP-MODULE,,,,,
+EXIT
+@CC The HDLC driver needs some time to clear its tables.
+@HOLD 0 0
+@HOLD 3 2
+@(X25-NETWORK)X25-COMMAND
+START-MODULE,,,,,,
+OPEN-MODULE,,,,,,
+EXIT

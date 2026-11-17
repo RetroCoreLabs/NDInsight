@@ -1,0 +1,215 @@
+
+ÌÔSÔ:$Siîçle íácèiîe öerificátioî teót    ¸6.±±.±·  Veróioî Ã00            
+
+ÌÔSÔ:$Ôèe teót rõî õóeó tèe HDÌÃ iîterfáce iî íáiîteîáîce íoäe             
+
+ÌÔSÔ:$ªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªª        
+
+ÌÔSÔ:$ª NB!!!! Ôèió teót rõî will õóe HDÌÃ±  i.e. ±360B áîä ±36±B ª        
+
+ÌÔSÔ:$ª Éf áîotèer loçicál õîit íõót âe õóeä  cèáîçe tèe láót     ª        
+
+ÌÔSÔ:$ª ðáráíeter iî tèe ÉNÉÔ coííáîä.                            ª        
+
+ÌÔSÔ:$ªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªªª        
+
+ÌÔSÔ:$                                                                     
+
+ÌÔSÔ:$Ìoç iî áó õóer SYSÔÅM áîä äo tèe followiîç:                          
+
+ÌÔSÔ:$                                                                     
+
+ÌÔSÔ:$(Ø²5-NÅÔ×ÏÒK©Ø²5-ÌÔÅSÔ                                               
+
+ÌÔSÔ:$                                                                     
+
+ÌÔSÔ:$ND Ø.²5 Ìiîë Ìeöel Ôeót Sùóteí - ND ²±05·3 - Veróioî Ã00 of NÏVÅMBÅÒ 
+
+ÌÔSÔ:$                                                                     
+
+ÌÔSÔ:$Ôeót ðroceóó îõíâer: 0                                               
+
+ÌÔSÔ:$Select liîë leöel ðroceóó îõíâer (0-·©(0©: 0                         
+
+ÌÔSÔ:$Select liîë leöel tùðe to âe õóeä (Noríál¯Deláù¯Êáí©: N              
+
+ÌÔSÔ:$                                                                     
+
+ÌÔSÔ:$Ãoííáîä iîðõt fileîáíe (terí©: <tèió file¾                           
+
+ÌÔSÔ:$Ïõtðõt file îáíe (terí©: ØØØØ:ÌÉSÔ                                   
+
+ÌÔSÔ:$Ôèe oõtðõt file ió oî õóer ÒÔ !                                      
+
+ÌÔSÔ:$                                                                     
+
+ÌÔSÔ:$Éîitiáliúe                                                           
+
+ÌÔSÔ:ÉNÉÔ                                                                  
+Ìiîë íoäe (Báláîceä¯Uîâáláîceä©: BAÌANÃÅD            
+Ôiíer iîteröál iî óec (²©:     ²
+Máx. îo of retrieó (5©:     ´
+Máx. iîfo-fielä iî âùteó (±3±©:   ±²¸
+×iîäow óiúe (±-·© (·©:     ·
+Ãoííõîicátioî íoäe (DÔÅ¯DÃÅ¯Aäáðtiöe¯Sùííetric äte©: SYMMÅÔÒÉÃ DÔÅ       
+Éîterfáce íoäe (Æõll äõðlex¯Hálf äõðlex¯Máiîteîáîce íoäe©: MAÉNÔÅNANÃÅ         
+Networë tùðe (NDótä¯PSS¯Dátex-ð¯Ôráîóðác©: NDSÔD               
+HDÌÃ iîðõt loçicál õîit îõíâer (octál© (äefáõlt: ±360B for HDÌÃ± etc.©: ±360B
+
+ÉNÉÔ       ÏK     
+ÌÔSÔ:$Ãoîîect                                                              
+
+ÌÔSÔ:ÃÏNNÅÃÔ                                                               
+Ãoííõîicátioî íoäe (DÔÅ¯DÃÅ¯Sùííetric äte©: SYMMÅÔÒÉÃ DÔÅ       
+
+ÃÏNNÅÃÔ    ÏK     
+Ãoííõîicátioî íoäe: Sùííetric DÔÅ
+ÌÔSÔ:ÌÏG                                                                   
+Moäe (ÏN¯ÏÆÆ¯Ãloóe©: ÏN                  
+
+Ìoç cèáîçe oë    
+ÌÔSÔ:$Seîä óeqõeîce îõíâer ± (±00 ráîäoí leîçtè fráíe©                     
+
+ÌÔSÔ:$Ïîe fráíe íáù âe receiöeä witè erroîeoõó óeqõeîce îõíâer             
+
+ÌÔSÔ:SÅND                                                                  
+Òáîäoí fráíe leîçtè (Y¯N©: YÅS                 
+<£ fráíeó¾¬<Ôráîóíióóioîó iîteröál (íó©¾:   ±00    0
+
+Ôráîóíióóioî fiîióèeä
+ÌÔSÔ:ÌÏG                                                                   
+Moäe (ÏN¯ÏÆÆ¯Ãloóe©: ÏÆÆ                 
+
+Ìoç cèáîçe oë    
+ÌÔSÔ:$Seîä óeqõeîce îõíâer ² (±00 íáx fráíeó©                              
+
+ÌÔSÔ:SÅND                                                                  
+Òáîäoí fráíe leîçtè (Y¯N©: NÏ                  
+<£ fráíeó¾¬<Æráíe leîçtè (âùteó©¾¬<Ôráîóíióóioî iîteröál (íó©¾:   ±00  ±²¸    0
+
+Ôráîóíióóioî fiîióèeä
+ÌÔSÔ:$Seîä óeqõeîce îõíâer 3 (±00 íiî fráíeó©                              
+
+ÌÔSÔ:SÅND                                                                  
+Òáîäoí fráíe leîçtè (Y¯N©: NÏ                  
+<£ fráíeó¾¬<Æráíe leîçtè (âùteó©¾¬<Ôráîóíióóioî iîteröál (íó©¾:   ±00    0    0
+
+Ôráîóíióóioî fiîióèeä
+ÌÔSÔ:$Get ótátióticó.                                                      
+
+ÌÔSÔ:$Éf oõtðõt ió óeît to á teríiîál                                      
+
+ÌÔSÔ:$tèe ócreeî ió filleä to ðroceeä.                                     
+
+ÌÔSÔ:SÔAÔ                                                                  
+Dióðláù ótátióticó? (Y¯N©: YÅS                 
+Òeóet ótátióticó? (Y¯N©: YÅS                 
+
+
+ ±9¸6.±².²9 ±3.5´.²9
+ DÒÉVÅÒ SÔAÔÉSÔÉÃS
+   £ iîterfáce erroró :            0.£ receiöer ótoðó :               0
+   ÏÒeä reóõlt of èáräwáre erroró (iîðõt¯oõtðõt© :        000000 000000
+   Ìáót èáräwáre ótátõó (iîðõt¯oõtðõt© :                  000000 000000
+   £ MÏN HDÌÃ rcö¯óeîä :               ²36±           ·¸9
+   £ MÏN HDÌÃ erroró (rcö¯óeîä© :         0             0
+   £ erroró¯tùðe (-±¬-±±© : 
+       0      0      0      0      0      0      0      0      0
+   £ DÃBó rcöä¯óeît äriöer :            3¸¸           393
+   £ äriöer erroró (rcö¯óeîä© :           0             ±
+   £ äriöer erroró¯tùðe (±00-±²0© : 
+       0      0      0      0      0      0      0      0      0      0
+       0      0      0      0      0      0      0
+ ÌÉNK ÌÅVÅÌ SÔAÔÉSÔÉÃS
+ ÆÒAMÅS SÅNÔ :
+ Ãoííáîäó 
+   É-ÆÒAMÅS :                    ²²6
+   SAÒM¯SABM¯DÉSÃ                  0      ±      ±
+   ÒÒ¯ÒNÒ¯ÒÅÊ                      0      0      0
+ Òeóðoîóeó :
+   ÒÒ¯ÒNÒ¯ÒÅÊ                    ±6²      0      0
+   UA¯DM                           ²      0
+ Æráíe rejectioî ótátióticó :
+   £ ÆÒMÒ :          0.Dõe to reóðoîóe :         0.Dõe to coííáîäó :         0
+   £ ÆÒMÒ reáóoî (×¯Ø¯Y¯Z¯ÉNV. N(S©© :           0      0      0      0      0
+   £ reóetó :               0
+ Æráíeó receiöeä :
+ £ içîoreä fráíeó :         0
+ Ãoííáîäó :
+   É-ÆÒAMÅS :                      0
+   SAÒM¯SABM¯DÉSÃ                  0      0      0
+   ÒÒ¯ÒNÒ¯ÒÅÊ                      0      0      0
+ Òeóðoîóeó :
+   ÒÒ¯ÒNÒ¯ÒÅÊ¯"AÃK"                0      0      0      0
+   UA¯DM                           0      0
+ Æráíe rejectioî ótátióticó :
+   £ ÆÒMÒ :          0.Dõe to reóðoîóe :         0.Dõe to coííáîäó :         0
+   £ ÆÒMÒ reáóoî (×¯Ø¯Y¯Z¯ÉNV. N(S©© :           0      0      0      0      0
+   £ reóetó :               0
+ Geîerál ótátióticó :
+   Bõóù ðerioäó (locál¯reíote© :          0      0
+   Seît ðoll âitó¯rcöä fiîál âitó :       0      0
+   Òcöä ðoll âitó¯óeît fiîál âitó :       0      0
+   Ôiíeoõtó :               0
+   Òetráîóíióóioîó :        0
+ PAÃKÅÔ SÔAÔÉSÔÉÃS :
+   £ ðácëetó rcöä :       ²²±.£ erroîeoõó ðácëetó :            0
+ÌÔSÔ:$Diócoîîect                                                           
+
+ÌÔSÔ:DÉSÃ                                                                  
+Acceðt óõâóeqõeît reíote coîîect reqõeótó? (Y¯N©: YÅS                 
+
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+Uóer äátá flõóèeä
+DÉSÃÏNNÅÃÔ ÏK     
+ÌÔSÔ:ÌÏG                                                                   
+Moäe (ÏN¯ÏÆÆ¯Ãloóe©: ÃÌÏSÅ               
+
+Ìoç cèáîçe oë    
+ÌÔSÔ:$Ôeót rõî fiîióèeä                                                    
+
+ÌÔSÔ:ÅØÉÔ                                                                  
+
+ªªªªª Ìiîë äiócoîîecteä - Ôeótiîç fiîióèeä ªªªªª
+

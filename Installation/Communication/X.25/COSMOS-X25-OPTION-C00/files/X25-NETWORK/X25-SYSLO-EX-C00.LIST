@@ -1,0 +1,303 @@
+█
+юMоDе═(ь╡5-NетворK╘ь╡5ц-лоAD:MоDе╛╛██
+█
+юцц██
+█
+юцц════лoАД═tХe═coММoН═ПАrtС██
+█
+юцц██
+█
+юцц════StoП═tХe═СЫСteМ═(АctiЖАte═ь╡5SтSрт═if═ПreСeНt╘██
+█
+юцц═════════════════════██
+█
+юцц════цХАНГe═МoНitor═cАll═tЫПe═for═МoН═╠5╠═(Get═рт═ДeСcritПioН═АДДreСС╘██
+█
+юцц════иf═ЫoУ═rУН═Sиии╞K═ЫoУ═will═Гet═АН═error═МeССАГe.═тХe═error═МeССАГe██
+█
+юцц════cАН═Бe═iГНoreД.═иt═iС═УННeceССАrЫ═to═cХАНГe═tХe═МoНitor═cАll═tЫПe██
+█
+юцц════for═МoН═╠5╠═wХeН═ЫoУ═УСe═tХe═K═ЖerСioН.██
+█
+юцц██
+█
+юSцHеDUле═╠╡0╢B██
+█
+юSиNтрAN-SерVице██
+█
+╙юцHANGе-VAриABле═тMцтAB╛6╢╛╢╡╡╛Y╛Y╛N██
+█
+иллеGAл═PAрAMетер█
+╙юеьит██
+█
+ю(ь╡5-NетворK╘ь╡5-цлеAр██
+█
+юцц██
+█
+юцц════лoАД═tХe═coММoМ═ПАrt═(СtАrt╞СtoП═ПroceСС═АНД═Пool╘██
+█
+юцц██
+█
+юSцHеDUле═503B██
+█
+юрт-лоADер██
+
+
+REAL TIME LOADER,  SINTRAN III VSX - K
+
+*Y█
+*Y═════тХe═МeССАГeС═"SeГМeНt═НАМe═Нot═ДefiНeД"╛═█
+*Y══════════════════"SeГМeНt═Нot═УСeД"═АНД█
+*Y══════════════════"No═СУcХ═рт-ПroГrАМ═НАМe"═МАЫ═Бe═iГНoreД█
+*Y█
+*цлеAр-SеGMеNт═ь╡5цоM█
+
+RT-PROGRAMS ON SEGMENT:
+
+ X25STOP
+ X25LG  
+ X25STRT
+ X2520  
+ X25PF  
+ X25TM  
+ X2530  
+
+DELETING THIS RT-PROGRAM(S)? Y█
+*Dелете-PроGрAM═ь╡5Sтрт█
+
+NO SUCH RT-PROGRAM NAME
+*Dелете-PроGрAM═ь╡5SтоP█
+
+NO SUCH RT-PROGRAM NAME
+*Dелете-SеGMеNт-NAMе═ь╡5цоM█
+*Nев-SеGMеNт═ь╡5цоM╛╛╛╛╛╛╛╛█
+NEW SEGMENT NO:   121
+*лоAD═(ь╡5-NетворK╘ь╡5ц-MAиN:Bрф╛╛╛╛╛█
+
+NO PRIORITY IN:  X25STRT
+
+NO PRIORITY IN:  X25STOP
+*лоAD═(ь╡5-NетворK╘ь╡5-UтилитY:Bрф╛╛╛╛╛█
+*лоAD═(ь╡5-NетворK╘ь╡5ц-PриVBUф:Bрф╛╛╛╛╛█
+*Sет-лоAD-ADDреSS═ь╡5цоM╛5╠╥╥╥█
+*Sет-PAGе-тABле═╡█
+*еND-лоAD█
+*N█
+AMBIGUOUS COMMAND
+*врите-SеGMеNт═ь╡5цоM╛╛╛█
+
+
+  SEG.  SEG.    LOWER  UPPER  MASS  SEG. RING PIT SEG.  SEG.
+  NO.   NAME    ADDR.  ADDR.  ADDR. FILE          PROT  TYPE
+
+   121 X25COM       0  51777  7140    0    0   2  RFW   NON DEMAND
+*цHANGе-рт-DеSцриPтиоN═ь╡5Sтрт╛╥6╛╛╛╛╛╛╛╛╛█
+*цHANGе-рт-DеSцриPтиоN═ь╡5SтоP╛╥╥╛╛╛╛╛╛╛╛╛█
+*еьит█
+█
+юцц██
+█
+юцц════лoАД═tХe═ь╡5═coММАНД═ПroГrАМ╞rt═ПАrt██
+█
+юцц██
+█
+юSцHеDUле═503B██
+█
+юрт-лоADер██
+
+
+REAL TIME LOADER,  SINTRAN III VSX - K
+
+*цлеAр-SеGMеNт═ь╡5цMD█
+
+RT-PROGRAMS ON SEGMENT:
+
+ X25SUPV
+
+DELETING THIS RT-PROGRAM(S)? Y█
+*Dелете-PроGрAM═ь╡5SUPV█
+
+NO SUCH RT-PROGRAM NAME
+*Dелете-SеGMеNт-NAMе═ь╡5цMD█
+*Nев-SеGMеNт═ь╡5цMD╛╛DM╛╛╛╛╛╛█
+NEW SEGMENT NO:   122
+*Sет-лоAD-ADDреSS═ь╡5цMD╛╡000█
+*лоAD═(ь╡5-NетворK╘ь╡5-SUPVиSор:Bрф╛╛╛╛╛█
+
+NO PRIORITY IN:  X25SUPV
+*лоAD═(ь╡5-NетворK╘ь╡5-UтилитY:Bрф╛╛╛█
+*Sет-PAGе-тABле═╡█
+*еND-лоAD█
+*N█
+AMBIGUOUS COMMAND
+*цHANGе-рт-DеSцриPтиоN═ь╡5SUPV╛╥5╛╛╛╛╛╛╛█
+*еьит█
+█
+юMоDе═(ь╡5-NетворK╘ь╡5л-лоAD:MоDе╛╛██
+█
+юцц██
+█
+юцц════лoАД═tХe═ь.╡5═liНК═leЖel██
+█
+юцц██
+█
+юSцHеDUле═503B██
+█
+юрт-лоADер██
+
+
+REAL TIME LOADER,  SINTRAN III VSX - K
+
+*цлеAр-SеGMеNт═ь╡5лиNK█
+*Y█
+*Dелете-PроGрAM═ь╡5╡0█
+
+NO SUCH RT-PROGRAM NAME
+*Dелете-SеGMеNт-NAMе═ь╡5лиNK█
+*Nев-SеGMеNт═ь╡5лиNK╛╛DM╛╛╛╛╛╛█
+NEW SEGMENT NO:   117
+*Sет-лоAD-ADDреSS═ь╡5лиNK╛60000█
+*лоAD═(ь╡5-NетворK╘ь╡5-лиNK:Bрф╛ь╡5лиNK╛ь╡5цоM█
+*лоAD═(ь╡5-NетворK╘ь╡5-UтилитY:Bрф╛╛╛╛╛█
+*Sет-PAGе-тABле═╡█
+*врите-реф╛╛█
+
+
+*еND-лоAD█
+*N█
+AMBIGUOUS COMMAND
+*еьит█
+█
+юцц██
+█
+юцц════DefiНe═ь╡5Pф═АС═Пower-fАil╞reСtАrt═ПroceСС██
+█
+юцц██
+█
+юSцHеDUле═╠╡0╢B██
+█
+юSиNтрAN-SерVице██
+█
+╙юDефиNе-USер-реSтAрт-PроGрAM═ь╡5Pф═Y═Y═N██
+█
+╙юеьит██
+█
+юMоDе═(ь╡5-NетворK╘ь╡5P-лоAD:MоDе╛╛██
+█
+юцц██
+█
+юцц════лoАД═ь.╡5═PАcКet═лeЖel██
+█
+юцц██
+█
+юSцHеDUле═503B██
+█
+юрт-лоADер██
+
+
+REAL TIME LOADER,  SINTRAN III VSX - K
+
+*цлеAр-SеGMеNт═ь╡5PAцK█
+*Y█
+*Dелете-PроGрAM═ь╡530█
+
+NO SUCH RT-PROGRAM NAME
+*Dелете-SеGMеNт-NAMе═ь╡5PAцK█
+*Nев-SеGMеNт═ь╡5PAцK╛╛DM╛╛╛╛╛╛█
+NEW SEGMENT NO:    67
+*Sет-лоAD-ADDреSS═ь╡5PAцK╛5╡000█
+*лоAD═(ь╡5-NетворK╘ь╡5-PAцK:Bрф╛ь╡5PAцK╛ь╡5цоM╛╛╛╛█
+
+NO PRIORITY IN:  X2530  
+*лоAD═(ь╡5-NетворK╘ь╡5-PлSPец:Bрф╛╛╛█
+*лоAD═(ь╡5-NетворK╘ь╡5-UтилитY:Bрф╛╛╛█
+*Sет-PAGе-тABле═╡█
+*врите-рефереNцеS╛╛╛╛█
+
+
+*еND-лоAD█
+*N█
+AMBIGUOUS COMMAND
+*цHANGе-рт-DеSцриPтиоN═ь╡530╛╥╢╛╛╛╛╛╛╛╛╛╛╛█
+*еьит█
+█
+юMоDе═(ь╡5-NетворK╘ь╡5NS-лоAD:MоDе╛╛██
+█
+юцц██
+█
+юцц═════лoАД═ь.╡5═NetworК═SerЖer██
+█
+юцц██
+█
+юцц═════MУСt═УНfix═tХe═НetworК═СerЖer═СeГМeНt██
+█
+юцц═════тХe═error═МeССАГe═иллеGAл═SеGMеNт═NAMе═МАЫ═occУr.██
+█
+юцц═════YoУ═cАН═iГНore═tХiС═МeССАГe.██
+█
+юцц██
+█
+юUNфиь═ь╡5NS██
+█
+юцц██
+█
+юSцHеDUле═503B██
+█
+юрт-лоADер██
+
+
+REAL TIME LOADER,  SINTRAN III VSX - K
+
+*цлеAр-SеGMеNт═ь╡5NS█
+
+RT-PROGRAMS ON SEGMENT:
+
+ X25NS  
+
+DELETING THIS RT-PROGRAM(S)? YеS█
+*Dелете-PроGрAM═ь╡5NS█
+
+NO SUCH RT-PROGRAM NAME
+*Dелете-SеGMеNт-NAMе═ь╡5NS█
+*Nев-SеGMеNт═ь╡5NS╛╛ND╛╛╛╛╛╛╛╛╛█
+NEW SEGMENT NO:   120
+*Sет-лоAD-ADDреSS═ь╡5NS╛╡000█
+*лоAD═(ь╡5-NетворK╘ь╡5NS-SоUрце:Bрф╛╛╛╛╛╛╛█
+
+NO PRIORITY IN:  X25NS  
+*лоAD═(ь╡5-NетворK╘ь╡5NS-фAцил:Bрф╛╛╛╛╛╛█
+*лоAD═(ь╡5-NетворK╘ь╡5-UтилитY:Bрф╛╛╛╛╛█
+*Sет-PAGе-тABле═╡█
+*врите-рефереNцеS╛╛╛╛█
+
+
+*еND-лоAD█
+*N█
+AMBIGUOUS COMMAND
+*цHANGе-рт-DеSцриPтиоN═ь╡5NS╛╥╠╛╛╛╛╛╛█
+*Y█
+*Y═══════фiНД═tХe═locАtioН═of═tХe═loГ═ПАtcХ═АreА.═иt═СtАrt═witХ═tХe█
+*Y═══════ЖАriАБle═ь╡5NSлG.═тХe═ЖАriАБleС═iН═tХiС═АreА═Аre:█
+*Y═══════лоGцH:═лoГ═cХАНГe.═╠═-═тУrН═loГ═oН█
+*Y══════════════════════════╡═-═тУrН═loГ═off═(cloСe═loГ═file╘.█
+*Y══════════════ь╡5NS═МУСt═Бe═АctiЖАteД═(eГ.═юрт═ь╡5NS╘═Бefore═tХe█
+*Y══════════════cХАНГe═iС═АctiЖe.█
+*Y█
+*Y═══════лGPрф═iС═А═Бit═МАП═iНДicАtiНГ═wХАt═ЫoУ═cАН═loГ.█
+*Y═══════Bit═0:═лoГ═МСГ═to═ьGAте█
+*Y═══════Bit═╠:═лoГ═МСГ═froМ═ьGAте█
+*Y═══════Bit═╡:═лoГ═МСГ═to═ь.╡5█
+*Y═══════Bit═3:═лoГ═МСГ═froМ═ь.╡5█
+*Y═══════Bit═╢:═лoГ═МСГ═ь.╡5═errorС╛═oНlЫ█
+*Y═══════Bit═5:═лoГ═oНlЫ═tХe═firСt═ПАrt═(30═БЫteС╘═of═ДАtА═МСГС█
+*Y══════════════(iН═coМБiНАtioН═witХ═Бit═0╛╠╛╡╛3╘█
+*Y═══════Bit═6:═лoГ═ь.╡5═рeСetС═АНД═DiСcoННectС═witХ═цАУСe═╬<═0█
+*Y█
+*Y═══════ь╡5NSлoГлiН═ДefiНeС═tХe═НУМБer═of═liНeС═oН═tХe═loГ═file█
+*Y═══════Бefore═it═will═Бe═rewoУНД.█
+*вHAт-иS═ь╡5NSлG█
+
+ X25NSLG   5770   120     DEFINED SYMBOL
+*еьит█
+█
+█

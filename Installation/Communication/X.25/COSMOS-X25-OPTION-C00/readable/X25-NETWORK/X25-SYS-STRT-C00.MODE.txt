@@ -1,0 +1,64 @@
+@CC
+@CC             Startup file for COSMOS X.25 Option
+@CC
+@CC      NOTE: In version C00 it is not necessary to define the
+@CC             HDLC buffers in this file. This file calls the
+@CC             file X25-PROFILE:MODE and it is done there.
+@CC
+@CC      Stop the network server. The error message 
+@CC      "Unknown name (of server or system)"
+@CC      will occur if the server is not started. 
+@CC      Then delete the XMSG name *X25GATE. The error message
+@CC      "Unknown name (of server or system)"
+@CC      will appear if the name is not defined.
+@CC
+@(UTILITY)XMSG-COMMAND
+STOP-NETWORK-SERVER X25NS,,,
+DEFINE-REMOTE-NAME,,*X25GATE,,
+EXIT
+@CC      Unfix the network server segment X25NS
+@CC
+@UNFIX X25NS
+@CC
+@CC      Stop X.25 if it is running. If it is not running, it will
+@CC      be started and immediately stopped again.
+@CC
+@(X25-NETWORK)X25-COMMAND
+STOP-COMMUNICATION
+@CC
+@CC      Initialise the X.25 profile.
+@CC
+@MODE (X25-NETWORK)X25-PROFILE:MODE,,
+@CC
+@CC      Start X.25 again.
+@CC
+@(X25-NETWORK)X25-COMMAND
+START-MODULE,,,,,,
+OPEN-MODULE,,,,,,
+EXIT
+@CC
+@CC      Fix the network server segment before it is started.
+@CC
+@FIX X25NS
+@CC
+@(UTILITY)XMSG-COMMAND
+help hh
+help hh   Before you can start X.25 Network Server you HAVE TO define
+help hh   your own system with the name  *X25GATE, as in the example
+help hh   below.
+help hh 
+DEFINE-REMOTE-NAME,,*X25GATE,21057
+help hh
+help hh
+START-NETWORK-SERVER X25NS,,,Y,,
+help hh
+help hh
+help hh   It is recommended that you put in your own version of the
+help hh   command DEFINE-NETWORK-CONNECTION, otherwise you have to
+help hh   do this every time the X25 Network Server is started and
+help hh   one time for every connection you have. (This is similar
+help hh   to the commands DEF-REMOTE and DEF-SYS in XMSG-START:MODE)
+help hh  
+help hh   Example:
+help hh   DEF-NETWORK-CONNECTION GUSTAV,X25NS,,66347623533352,10,1,1
+EXIT

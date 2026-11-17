@@ -1,0 +1,335 @@
+
+
+LTST:$Single machine verification test    86.11.17  Version C00            
+
+
+LTST:$The test run uses the HDLC interface in maintenance mode             
+
+
+LTST:$*************************************************************        
+
+
+LTST:$* NB!!!! This test run will use HDLC1  i.e. 1360B and 1361B *        
+
+
+LTST:$* If another logical unit must be used  change the last     *        
+
+
+LTST:$* parameter in the INIT command.                            *        
+
+
+LTST:$*************************************************************        
+
+
+LTST:$                                                                     
+
+
+LTST:$Log in as user SYSTEM and do the following:                          
+
+
+LTST:$                                                                     
+
+
+LTST:$(X25-NETWORK)X25-LTEST                                               
+
+
+LTST:$                                                                     
+
+
+LTST:$ND X.25 Link Level Test System - ND 210573 - Version C00 of NOVEMBER 
+
+
+LTST:$                                                                     
+
+
+LTST:$Test process number: 0                                               
+
+
+LTST:$Select link level process number (0-7)(0): 0                         
+
+
+LTST:$Select link level type to be used (Normal/Delay/Jam): N              
+
+
+LTST:$                                                                     
+
+
+LTST:$Command input filename (term): <this file>                           
+
+
+LTST:$Output file name (term): XXXX:LIST                                   
+
+
+LTST:$The output file is on user RT !                                      
+
+
+LTST:$                                                                     
+
+
+LTST:$Initialize                                                           
+
+
+LTST:INIT                                                                  
+
+Link mode (Balanced/Unbalanced): BALANCED            
+
+Timer interval in sec (2):     2
+
+Max. no of retries (5):     4
+
+Max. info-field in bytes (131):   128
+
+Window size (1-7) (7):     7
+
+Communication mode (DTE/DCE/Adaptive/Symmetric dte): SYMMETRIC DTE       
+
+Interface mode (Full duplex/Half duplex/Maintenance mode): MAINTENANCE         
+
+Network type (NDstd/PSS/Datex-p/Transpac): NDSTD               
+
+HDLC input logical unit number (octal) (default: 1360B for HDLC1 etc.): 1360B
+
+
+INIT       OK     
+
+LTST:$Connect                                                              
+
+
+LTST:CONNECT                                                               
+
+Communication mode (DTE/DCE/Symmetric dte): SYMMETRIC DTE       
+
+
+CONNECT    OK     
+
+Communication mode: Symmetric DTE
+
+LTST:LOG                                                                   
+
+Mode (ON/OFF/Close): ON                  
+
+
+Log change ok    
+
+LTST:$Send sequence number 1 (100 random length frame)                     
+
+
+LTST:$One frame may be received with erroneous sequence number             
+
+
+LTST:SEND                                                                  
+
+Random frame length (Y/N): YES                 
+
+<# frames>,<Transmissions interval (ms)>:   100    0
+
+
+Transmission finished
+
+LTST:LOG                                                                   
+
+Mode (ON/OFF/Close): OFF                 
+
+
+Log change ok    
+
+LTST:$Send sequence number 2 (100 max frames)                              
+
+
+LTST:SEND                                                                  
+
+Random frame length (Y/N): NO                  
+
+<# frames>,<Frame length (bytes)>,<Transmission interval (ms)>:   100  128    0
+
+
+Transmission finished
+
+LTST:$Send sequence number 3 (100 min frames)                              
+
+
+LTST:SEND                                                                  
+
+Random frame length (Y/N): NO                  
+
+<# frames>,<Frame length (bytes)>,<Transmission interval (ms)>:   100    0    0
+
+
+Transmission finished
+
+LTST:$Get statistics.                                                      
+
+
+LTST:$If output is sent to a terminal                                      
+
+
+LTST:$the screen is filled to proceed.                                     
+
+
+LTST:STAT                                                                  
+
+Display statistics? (Y/N): YES                 
+
+Reset statistics? (Y/N): YES                 
+
+
+ 1986.12.29 13.54.29
+ DRIVER STATISTICS
+   # interface errors :            0.# receiver stops :               0
+   ORed result of hardware errors (input/output) :        000000 000000
+   Last hardware status (input/output) :                  000000 000000
+   # MON HDLC rcv/send :               2361           789
+   # MON HDLC errors (rcv/send) :         0             0
+   # errors/type (-1,-11) : 
+       0      0      0      0      0      0      0      0      0
+   # DCBs rcvd/sent driver :            388           393
+   # driver errors (rcv/send) :           0             1
+   # driver errors/type (100-120) : 
+       0      0      0      0      0      0      0      0      0      0
+       0      0      0      0      0      0      0
+ LINK LEVEL STATISTICS
+ FRAMES SENT :
+ Commands 
+   I-FRAMES :                    226
+   SARM/SABM/DISC                  0      1      1
+   RR/RNR/REJ                      0      0      0
+ Responses :
+   RR/RNR/REJ                    162      0      0
+   UA/DM                           2      0
+ Frame rejection statistics :
+   # FRMR :          0.Due to response :         0.Due to commands :         0
+   # FRMR reason (W/X/Y/Z/INV. N(S)) :           0      0      0      0      0
+   # resets :               0
+ Frames received :
+ # ignored frames :         0
+ Commands :
+   I-FRAMES :                      0
+   SARM/SABM/DISC                  0      0      0
+   RR/RNR/REJ                      0      0      0
+ Responses :
+   RR/RNR/REJ/"ACK"                0      0      0      0
+   UA/DM                           0      0
+ Frame rejection statistics :
+   # FRMR :          0.Due to response :         0.Due to commands :         0
+   # FRMR reason (W/X/Y/Z/INV. N(S)) :           0      0      0      0      0
+   # resets :               0
+ General statistics :
+   Busy periods (local/remote) :          0      0
+   Sent poll bits/rcvd final bits :       0      0
+   Rcvd poll bits/sent final bits :       0      0
+   Timeouts :               0
+   Retransmissions :        0
+ PACKET STATISTICS :
+   # packets rcvd :       221.# erroneous packets :            0
+
+LTST:$Disconnect                                                           
+
+
+LTST:DISC                                                                  
+
+Accept subsequent remote connect requests? (Y/N): YES                 
+
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+User data flushed
+
+DISCONNECT OK     
+
+LTST:LOG                                                                   
+
+Mode (ON/OFF/Close): CLOSE               
+
+
+Log change ok    
+
+LTST:$Test run finished                                                    
+
+
+LTST:EXIT                                                                  
+
+
+***** Link disconnected - Testing finished *****
+

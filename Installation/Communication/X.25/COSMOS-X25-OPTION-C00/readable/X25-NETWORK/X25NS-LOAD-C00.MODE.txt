@@ -1,0 +1,52 @@
+@CC
+@CC     Load X.25 Network Server
+@CC
+@CC     Must unfix the network server segment
+@CC     The error message ILLEGAL SEGMENT NAME may occur.
+@CC     You can ignore this message.
+@CC
+@UNFIX X25NS
+@CC
+@SCHEDULE 503B
+@RT-LOADER
+CLEAR-SEGMENT X25NS
+YES
+DELETE-PROGRAM X25NS
+DELETE-SEGMENT-NAME X25NS
+NEW-SEGMENT X25NS,,ND,,,,,,,,,
+SET-LOAD-ADDRESS X25NS,2000
+LOAD (X25-NETWORK)X25NS-SOURCE:BRF,,,,,,,
+LOAD (X25-NETWORK)X25NS-FACIL:BRF,,,,,,
+LOAD (X25-NETWORK)X25-UTILITY:BRF,,,,,
+SET-PAGE-TABLE 2
+WRITE-REFERENCES,,,,
+END-LOAD
+N
+CHANGE-RT-DESCRIPTION X25NS,71,,,,,,
+Y
+Y       Find the location of the log patch area. It start with the
+Y       variable X25NSLG. The variables in this area are:
+Y       LOGCH: Log change. 1 - Turn log on
+Y                          2 - Turn log off (close log file).
+Y                          3 - Unlock the log option. The log option is
+Y                              locked if a file error occurs during logging.
+Y                              The log option is then unavailable until the
+Y                              network server is restarted, or the log option
+Y                              unlocked.
+Y              X25NS must be activated (eg. @RT X25NS) before the
+Y              change is active.
+Y
+Y       LGPRF is a bit map indicating what you can log.
+Y       Bit 0: Log msg to XGATE
+Y       Bit 1: Log msg from XGATE
+Y       Bit 2: Log msg to X.25
+Y       Bit 3: Log msg from X.25
+Y       Bit 4: Log msg X.25 errors, only
+Y       Bit 5: Log only the first part (30 bytes) of data msgs
+Y              (in combination with bit 0,1,2,3)
+Y       Bit 6: Log X.25 Resets and Disconnects with Cause >< 0
+Y
+Y       X25NSLogLin defines the number of lines on the log file
+Y       before it will be rewound.
+WHAT-IS X25NSLG
+EXIT

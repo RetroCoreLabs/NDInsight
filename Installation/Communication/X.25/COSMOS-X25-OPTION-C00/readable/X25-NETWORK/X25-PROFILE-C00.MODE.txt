@@ -1,0 +1,64 @@
+@CC 
+@CC           X.25  CHANGE - PROFILE  
+@CC 
+@CC   This mode file should be updated by the system supervisor and
+@CC   the correct values for your system should be included.
+@CC 
+@CC   This mode file is called from the mode file X25-SYS-STRT:MODE, ie.
+@CC   the profile is always set when X.25 is started.
+@CC 
+@CC
+@CC   NOTE: The comments afters each parameter in the CHANGE-PROFILE
+@CC         command must be deleted before you can run the mode job.
+@CC
+@CC
+@CC         Define buffer space for the HDLC driver.
+@CC         The mode job assumes that you use HDLC1.
+@CC         If not you must change the logical unit numbers.
+@CC         For HDLC1 they are 1360B (input) and 1361b (output).
+@CC
+@SINTRAN-SERVICE
+@DEFINE-HDLC-BUFFER,1360,Y,1
+@DEFINE-HDLC-BUFFER,1361,Y,1
+@EXIT
+@CC
+@(X25-NETWORK)X25-COMMAND
+START-MODULE,,,,
+EXIT
+@HOLD 0 0
+@HOLD 3 2
+@CONTINUE
+CHANGE-PROFILE,,
+PSS
+1234567
+0,0
+0,0
+1024,1032
+0,0
+128
+2
+180
+5
+200
+0
+180
+5
+180
+5
+180
+5
+B
+7
+2
+5
+1
+N
+DTE
+P
+STOP-MODULE,,,,,
+EXIT
+@CC
+@CC         WAIT - The HDLC driver needs some time to clear its tables
+@CC
+@HOLD 0 0
+@HOLD 3 2

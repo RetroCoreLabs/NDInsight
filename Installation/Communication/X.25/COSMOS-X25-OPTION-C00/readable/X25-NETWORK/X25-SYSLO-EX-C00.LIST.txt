@@ -1,0 +1,360 @@
+
+@MODE (X25-NETWORK)X25C-LOAD:MODE,,
+
+
+@CC
+
+
+@CC    Load the common parts
+
+
+@CC
+
+
+@CC    Stop the system (activate X25STSRT if present)
+
+
+@CC                     
+
+
+@CC    Change monitor call type for mon 151 (Get RT descritpion address)
+
+
+@CC    If you run SIII/K you will get an error message. The error message
+
+
+@CC    can be ignored. It is unnecessary to change the monitor call type
+
+
+@CC    for mon 151 when you use the K version.
+
+
+@CC
+
+
+@SCHEDULE 1204B
+
+
+@SINTRAN-SERVICE
+
+
+*@CHANGE-VARIABLE TMCTAB,64,422,Y,Y,N
+
+
+ILLEGAL PARAMETER
+*@EXIT
+
+
+@(X25-NETWORK)X25-CLEAR
+
+
+@CC
+
+
+@CC    Load the commom part (start/stop process and pool)
+
+
+@CC
+
+
+@SCHEDULE 503B
+
+
+@RT-LOADER
+
+
+
+REAL TIME LOADER,  SINTRAN III VSX - K
+
+*Y
+*Y     The messages "Segment name not defined", 
+*Y                  "Segment not used" and
+*Y                  "No such RT-program name" may be ignored
+*Y
+*CLEAR-SEGMENT X25COM
+
+RT-PROGRAMS ON SEGMENT:
+
+ X25STOP
+ X25LG  
+ X25STRT
+ X2520  
+ X25PF  
+ X25TM  
+ X2530  
+
+DELETING THIS RT-PROGRAM(S)? Y
+*DELETE-PROGRAM X25STRT
+
+NO SUCH RT-PROGRAM NAME
+*DELETE-PROGRAM X25STOP
+
+NO SUCH RT-PROGRAM NAME
+*DELETE-SEGMENT-NAME X25COM
+*NEW-SEGMENT X25COM,,,,,,,,
+NEW SEGMENT NO:   121
+*LOAD (X25-NETWORK)X25C-MAIN:BRF,,,,,
+
+NO PRIORITY IN:  X25STRT
+
+NO PRIORITY IN:  X25STOP
+*LOAD (X25-NETWORK)X25-UTILITY:BRF,,,,,
+*LOAD (X25-NETWORK)X25C-PRIVBUF:BRF,,,,,
+*SET-LOAD-ADDRESS X25COM,51777
+*SET-PAGE-TABLE 2
+*END-LOAD
+*N
+AMBIGUOUS COMMAND
+*WRITE-SEGMENT X25COM,,,
+
+
+  SEG.  SEG.    LOWER  UPPER  MASS  SEG. RING PIT SEG.  SEG.
+  NO.   NAME    ADDR.  ADDR.  ADDR. FILE          PROT  TYPE
+
+   121 X25COM       0  51777  7140    0    0   2  RFW   NON DEMAND
+*CHANGE-RT-DESCRIPTION X25STRT,76,,,,,,,,,
+*CHANGE-RT-DESCRIPTION X25STOP,77,,,,,,,,,
+*EXIT
+
+@CC
+
+
+@CC    Load the X25 command program/rt part
+
+
+@CC
+
+
+@SCHEDULE 503B
+
+
+@RT-LOADER
+
+
+
+REAL TIME LOADER,  SINTRAN III VSX - K
+
+*CLEAR-SEGMENT X25CMD
+
+RT-PROGRAMS ON SEGMENT:
+
+ X25SUPV
+
+DELETING THIS RT-PROGRAM(S)? Y
+*DELETE-PROGRAM X25SUPV
+
+NO SUCH RT-PROGRAM NAME
+*DELETE-SEGMENT-NAME X25CMD
+*NEW-SEGMENT X25CMD,,DM,,,,,,
+NEW SEGMENT NO:   122
+*SET-LOAD-ADDRESS X25CMD,2000
+*LOAD (X25-NETWORK)X25-SUPVISOR:BRF,,,,,
+
+NO PRIORITY IN:  X25SUPV
+*LOAD (X25-NETWORK)X25-UTILITY:BRF,,,
+*SET-PAGE-TABLE 2
+*END-LOAD
+*N
+AMBIGUOUS COMMAND
+*CHANGE-RT-DESCRIPTION X25SUPV,75,,,,,,,
+*EXIT
+
+@MODE (X25-NETWORK)X25L-LOAD:MODE,,
+
+
+@CC
+
+
+@CC    Load the X.25 link level
+
+
+@CC
+
+
+@SCHEDULE 503B
+
+
+@RT-LOADER
+
+
+
+REAL TIME LOADER,  SINTRAN III VSX - K
+
+*CLEAR-SEGMENT X25LINK
+*Y
+*DELETE-PROGRAM X2520
+
+NO SUCH RT-PROGRAM NAME
+*DELETE-SEGMENT-NAME X25LINK
+*NEW-SEGMENT X25LINK,,DM,,,,,,
+NEW SEGMENT NO:   117
+*SET-LOAD-ADDRESS X25LINK,60000
+*LOAD (X25-NETWORK)X25-LINK:BRF,X25LINK,X25COM
+*LOAD (X25-NETWORK)X25-UTILITY:BRF,,,,,
+*SET-PAGE-TABLE 2
+*WRITE-REF,,
+
+
+*END-LOAD
+*N
+AMBIGUOUS COMMAND
+*EXIT
+
+@CC
+
+
+@CC    Define X25PF as power-fail/restart process
+
+
+@CC
+
+
+@SCHEDULE 1204B
+
+
+@SINTRAN-SERVICE
+
+
+*@DEFINE-USER-RESTART-PROGRAM X25PF Y Y N
+
+
+*@EXIT
+
+
+@MODE (X25-NETWORK)X25P-LOAD:MODE,,
+
+
+@CC
+
+
+@CC    Load X.25 Packet Level
+
+
+@CC
+
+
+@SCHEDULE 503B
+
+
+@RT-LOADER
+
+
+
+REAL TIME LOADER,  SINTRAN III VSX - K
+
+*CLEAR-SEGMENT X25PACK
+*Y
+*DELETE-PROGRAM X2530
+
+NO SUCH RT-PROGRAM NAME
+*DELETE-SEGMENT-NAME X25PACK
+*NEW-SEGMENT X25PACK,,DM,,,,,,
+NEW SEGMENT NO:    67
+*SET-LOAD-ADDRESS X25PACK,52000
+*LOAD (X25-NETWORK)X25-PACK:BRF,X25PACK,X25COM,,,,
+
+NO PRIORITY IN:  X2530  
+*LOAD (X25-NETWORK)X25-PLSPEC:BRF,,,
+*LOAD (X25-NETWORK)X25-UTILITY:BRF,,,
+*SET-PAGE-TABLE 2
+*WRITE-REFERENCES,,,,
+
+
+*END-LOAD
+*N
+AMBIGUOUS COMMAND
+*CHANGE-RT-DESCRIPTION X2530,74,,,,,,,,,,,
+*EXIT
+
+@MODE (X25-NETWORK)X25NS-LOAD:MODE,,
+
+
+@CC
+
+
+@CC     Load X.25 Network Server
+
+
+@CC
+
+
+@CC     Must unfix the network server segment
+
+
+@CC     The error message ILLEGAL SEGMENT NAME may occur.
+
+
+@CC     You can ignore this message.
+
+
+@CC
+
+
+@UNFIX X25NS
+
+
+@CC
+
+
+@SCHEDULE 503B
+
+
+@RT-LOADER
+
+
+
+REAL TIME LOADER,  SINTRAN III VSX - K
+
+*CLEAR-SEGMENT X25NS
+
+RT-PROGRAMS ON SEGMENT:
+
+ X25NS  
+
+DELETING THIS RT-PROGRAM(S)? YES
+*DELETE-PROGRAM X25NS
+
+NO SUCH RT-PROGRAM NAME
+*DELETE-SEGMENT-NAME X25NS
+*NEW-SEGMENT X25NS,,ND,,,,,,,,,
+NEW SEGMENT NO:   120
+*SET-LOAD-ADDRESS X25NS,2000
+*LOAD (X25-NETWORK)X25NS-SOURCE:BRF,,,,,,,
+
+NO PRIORITY IN:  X25NS  
+*LOAD (X25-NETWORK)X25NS-FACIL:BRF,,,,,,
+*LOAD (X25-NETWORK)X25-UTILITY:BRF,,,,,
+*SET-PAGE-TABLE 2
+*WRITE-REFERENCES,,,,
+
+
+*END-LOAD
+*N
+AMBIGUOUS COMMAND
+*CHANGE-RT-DESCRIPTION X25NS,71,,,,,,
+*Y
+*Y       Find the location of the log patch area. It start with the
+*Y       variable X25NSLG. The variables in this area are:
+*Y       LOGCH: Log change. 1 - Turn log on
+*Y                          2 - Turn log off (close log file).
+*Y              X25NS must be activated (eg. @RT X25NS) before the
+*Y              change is active.
+*Y
+*Y       LGPRF is a bit map indicating what you can log.
+*Y       Bit 0: Log msg to XGATE
+*Y       Bit 1: Log msg from XGATE
+*Y       Bit 2: Log msg to X.25
+*Y       Bit 3: Log msg from X.25
+*Y       Bit 4: Log msg X.25 errors, only
+*Y       Bit 5: Log only the first part (30 bytes) of data msgs
+*Y              (in combination with bit 0,1,2,3)
+*Y       Bit 6: Log X.25 Resets and Disconnects with Cause >< 0
+*Y
+*Y       X25NSLogLin defines the number of lines on the log file
+*Y       before it will be rewound.
+*WHAT-IS X25NSLG
+
+ X25NSLG   5770   120     DEFINED SYMBOL
+*EXIT
+
+

@@ -1,0 +1,104 @@
+
+@CC
+
+@CC    Example to start, stop and reconfigure the X.25 system
+
+@CC
+
+@(X25-NETWORK)X25-COMMAND
+
+ND X.25 Command Program - ND 210573 - Version C00 of NOVEMBER 13, 1986
+X25-C:START,,
+From X.25 module number 0. START-MODULE ok.
+X25-C:CHANGE-PROFILE,,
+Fetching the profile
+Specify parameters for the packet level:
+  Network type (Ndstd/Pss/Datex-p/Transpac): "Pss" DATEX-P
+  DTE number : "110346" 4561214123
+  Specify channel ranges, in form LOW,HIGH
+  PVC       (default 0,0 implies none) : "0,0" 1,5
+  VC one-way incoming (      "       ) : "0,0" 0,0
+  VC two-way          (      "       ) : "1,32" 6,25
+  VC one-way outgoing (      "       ) : "0,0" 0,0
+User data packet size in octets (16-256) : "128" 128
+Window size (1-7) : "2" 2
+Specify timeout values in seconds and max retries as follows:
+  Timeout for RESTART packets : "180" 180
+  Max retries : "5" 5
+  Timeout for CALL REQUEST packets : "200" 200
+  Max retries : "0" 0
+  Timeout for RESET REQUEST packets : "180" 180
+  Max retries : "5" 1
+  Timeout for CLEAR REQUEST packets : "180" 180
+  Max retries : "5" 1
+  Timeout for DTE INTERRUPT packets : "180" 180
+  Max retries : "5" 1
+Specify parameters for the link level:
+  Balanced or Unbalanced link access procedure (B/U) : "B" B
+  Window size (1-7) :"7" 2
+  Timeout (sec) :"2" 2
+  Retries       :"5" 2
+  Logical unit (as HDLC"X") : HDLC"1" 1
+Specify operation:
+  Operational mode
+    (Normal/Packet level loopback/Link level loopback) : "Normal" LINK
+
+From X.25 module number 0. CHANGE-PROFILE ok.
+X25-C:LIST-PROFILE,,,
+Current profile for X.25 module number 0
+Packel level:
+  Network type: DATEX-P (Germany). Local DTE number: 4561214123
+  Max. simultaneously active channels: 50
+  Channel range (low,high):
+    PVC: 1,5. Oneway incoming: 0,0. Twoway: 6,25. Oneway outgoing: 0,0
+  User data packet size: 128 octets. Packet level window size: 2
+  Timeout data:
+  Packet type        Timeout (Sec)     Retries
+  RESTART REQUEST      180                5
+  CALL REQUEST         200                0
+  RESET REQUEST        180                1
+  CLEAR REQUEST        180                1
+  INTERRUPT REQUEST    180                1
+Link level:
+  Link access procedure: LAP-B. Window size: 2
+  Timeout: 2 (sec). Retries: 2
+  Logical unit: HDLC1 (1360B)
+Operation:
+  Operational mode: Link level loopback
+  Communicating in symmetric DTE address mode.
+  The link level connection is permanent, i.e. connected
+  when the packet level is active.
+X25-C:MODULE-STATUS,,,
+Status for X.25 module number 0:
+Packet level status:
+  State: Not active
+  Log state: Log file closed
+Link level status:
+  State: Initialized. Log state: Log file closed
+Buffer pool:
+  Buffer size: 148 (octets)
+  Free buffers: 128
+X25-C:OPEN-MODULE,,
+From X.25 module number 0. OPEN-MODULE ok.
+X25-C:MODULE-STATUS,,,
+Status for X.25 module number 0:
+Packet level status:
+  State: Active
+  Restart state: No RESTART in progress
+  Channels in use (incl. PVC): 0. Path conditions in use: 0
+  Log state: Log file closed
+Link level status:
+  State: Connected. Log state: Log file closed
+Buffer pool:
+  Buffer size: 148 (octets)
+  Free buffers: 128
+X25-C:RESTART-MODULE,,
+From X.25 module number 0. RESTART-MODULE ok.
+X25-C:CLOSE-MODULE,,
+From X.25 module number 0. CLOSE-MODULE ok.
+X25-C:STOP-MODULE,,
+From X.25 module number 0. STOP-MODULE ok.
+X25-C:EXIT
+Dialogue terminated.
+
+

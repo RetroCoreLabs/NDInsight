@@ -1,0 +1,60 @@
+@CC
+@CC    Load the common parts
+@CC
+@CC    Stop the system (activate X25STSRT if present)
+@CC                     
+@CC    Change monitor call type for mon 151 (Get RT descritpion address)
+@CC    If you run SIII/K you will get an error message. The error message
+@CC    can be ignored. It is unnecessary to change the monitor call type
+@CC    for mon 151 when you use the K version.
+@CC
+@SCHEDULE 1204B
+@SINTRAN-SERVICE
+@CHANGE-VARIABLE TMCTAB,64,422,Y,Y,N
+@EXIT
+@(X25-NETWORK)X25-CLEAR
+@CC
+@CC    Load the commom part (start/stop process and pool)
+@CC
+@SCHEDULE 503B
+@RT-LOADER
+Y
+Y     The messages "Segment name not defined", 
+Y                  "Segment not used" and
+Y                  "No such RT-program name" may be ignored
+Y
+CLEAR-SEGMENT X25COM
+Y
+DELETE-PROGRAM X25STRT
+DELETE-PROGRAM X25STOP
+DELETE-SEGMENT-NAME X25COM
+NEW-SEGMENT X25COM,,,,,,,,
+LOAD (X25-NETWORK)X25C-MAIN:BRF,,,,,
+LOAD (X25-NETWORK)X25-UTILITY:BRF,,,,,
+LOAD (X25-NETWORK)X25C-PRIVBUF:BRF,,,,,
+SET-LOAD-ADDRESS X25COM,51777
+SET-PAGE-TABLE 2
+END-LOAD
+N
+WRITE-SEGMENT X25COM,,,
+CHANGE-RT-DESCRIPTION X25STRT,76,,,,,,,,,
+CHANGE-RT-DESCRIPTION X25STOP,77,,,,,,,,,
+EXIT
+@CC
+@CC    Load the X25 command program/rt part
+@CC
+@SCHEDULE 503B
+@RT-LOADER
+CLEAR-SEGMENT X25CMD
+Y
+DELETE-PROGRAM X25SUPV
+DELETE-SEGMENT-NAME X25CMD
+NEW-SEGMENT X25CMD,,DM,,,,,,
+SET-LOAD-ADDRESS X25CMD,2000
+LOAD (X25-NETWORK)X25-SUPVISOR:BRF,,,,,
+LOAD (X25-NETWORK)X25-UTILITY:BRF,,,
+SET-PAGE-TABLE 2
+END-LOAD
+N
+CHANGE-RT-DESCRIPTION X25SUPV,75,,,,,,,
+EXIT

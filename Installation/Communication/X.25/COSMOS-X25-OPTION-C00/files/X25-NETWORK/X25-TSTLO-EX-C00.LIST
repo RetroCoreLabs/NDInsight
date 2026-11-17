@@ -1,0 +1,89 @@
+█
+юMоDе═(ь╡5-NетворK╘ь╡5тл-лоAD:MоDе╛╛██
+█
+юцц██
+█
+юцц════лoАД═tХe═ь.╡5═лiНК═лeЖel═teСt═СЫСteМ██
+█
+юцц██
+█
+юSцHеDUле═503B██
+█
+юрт-лоADер██
+
+
+REAL TIME LOADER,  SINTRAN III VSX - K
+
+*цлеAр-SеGMеNт═ь╡5лтSт█
+
+SEGMENT NAME NOT DEFINED
+*Y█
+*Dелете-PроGрAM═лNKт0█
+
+NO SUCH RT-PROGRAM NAME
+*Dелете-PроGрAM═лNKт╠█
+
+NO SUCH RT-PROGRAM NAME
+*Dелете-SеGMеNт-NAMе═ь╡5лтSт█
+
+SEGMENT NAME NOT DEFINED
+*Nев-SеGMеNт═ь╡5лтSт╛╛DM╛╛╛╛╛╛█
+NEW SEGMENT NO:   140
+*Sет-лоAD-ADDреSS═ь╡5лтSт╛60000█
+*лоAD═(ь╡5-NетворK╘ь╡5-лтSт:Bрф╛ь╡5лтSт╛ь╡5цоM█
+*лоAD═(ь╡5-NетворK╘ь╡5-UтилитY:Bрф╛╛╛╛╛█
+*врите-рефереNцеS╛╛█
+
+
+*Sет-PAGе-тABле═╡█
+*еND-лоAD█
+*N█
+AMBIGUOUS COMMAND
+*еьит█
+█
+юMоDе═(ь╡5-NетворK╘ь╡5тP-лоAD:MоDе╛╛██
+█
+юцц██
+█
+юцц════лoАД═ь.╡5═PАcКet═лeЖel═teСt═СЫСteМ██
+█
+юцц██
+█
+юSцHеDUле═503B██
+█
+юрт-лоADер██
+
+
+REAL TIME LOADER,  SINTRAN III VSX - K
+
+*цлеAр-SеGMеNт═ь╡5PтSт█
+
+SEGMENT NAME NOT DEFINED
+*Y█
+*Dелете-PроGрAM═PAцт0█
+
+NO SUCH RT-PROGRAM NAME
+*Dелете-PроGрAM═PAцт╠█
+
+NO SUCH RT-PROGRAM NAME
+*Dелете-SеGMеNт-NAMе═ь╡5PтSт█
+
+SEGMENT NAME NOT DEFINED
+*Nев-SеGMеNт═ь╡5PтSт╛╛DM╛╛╛╛╛╛╛╛█
+NEW SEGMENT NO:   141
+*Sет-лоAD-ADDреSS═ь╡5PтSт╛╡000█
+*лоAD═(ь╡5-NетворK╘ь╡5-PтSт:Bрф╛╛╛█
+
+NO PRIORITY IN:  PACT0  
+
+NO PRIORITY IN:  PACT1  
+*лоAD═(ь╡5-NетворK╘ь╡5-UтилитY:Bрф╛╛╛█
+*Sет-PAGе-тABле═╡█
+*еND-лоAD█
+*N█
+AMBIGUOUS COMMAND
+*цHANGе-рт-DеSцриPтиоN═PAцт0╛50╛╛╛╛╛╛╛╛╛╛█
+*цHANGе-рт-DеSцриPтиоN═PAцт╠╛50╛╛╛╛╛╛╛╛╛╛█
+*еьит█
+█
+█
