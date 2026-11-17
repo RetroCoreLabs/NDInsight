@@ -105,7 +105,26 @@ to an XOT trunk that dials the RetroX25 Desktop runtime on TCP 1997.
 | 23420001 | RetroX25 `x25echo` (C#) | Works: greeting, "hello from sintran" echoed with CR LF, `exit` gives "Goodbye." and an X.29 invitation to clear, which the PAD handles ("PAD message: Disconnect received from remote host.") |
 | 23420002 | x25emu `x25echo` (C, in WSL, attached to the switch over the WSL network) | Works: "hello c echo" comes back byte for byte; no greeting |
 | 23430200 | built-in TAD service of the RetroX25 Desktop runtime (C#) | Works: banner, `TAD>`, `HELP`, echo with "Analysis: 22 chars, alphabetic", `QUIT` clears. Its X.29 SET (parameters 2=0, 3=0x7E, 4=1, 14=0, sent with the Q bit) is accepted |
-| - | the TAD in x25emu (C) | Not testable: in x25emu it is a library used by its unit tests, no program runs it, and it places calls rather than answering them |
+| 23420003 | x25emu `x25tadsrv` (C, in WSL), written the same day as the C counterpart of the C# TAD service | Works: banner, `HELP`, echo with analysis, `LOREM 300` and `LOREM 1000` (numbered test lines; 78 KB, all 1000 lines arrived once and in order, checked from the switch's packet log), `QUIT` with its goodbye shown |
+
+x25emu's own "TAD" (`src/tad`) is a terminal adapter that calls out, so it cannot be called; that
+is why `x25tadsrv` was written.
+
+Three more things the C service showed up:
+
+- **SINTRAN's PAD loses the goodbye when the host clears at once.** The C# TAD says goodbye and
+  clears straight away; the PAD counted the goodbye packets but did not print them, and printed
+  them at the start of the NEXT call ("QUIT / Goodbye! / Connection will be cleared..." before
+  anything was typed). `x25tadsrv` instead sends the X.29 invitation to clear and lets the PAD
+  clear; then the goodbye shows and nothing is left over. The C# service is in RetroIO's
+  `src/BUGS.md`.
+- **The switch dropped an answer on another channel number on a listening XOT port** (fixed in
+  RetroIO the same day, with a test). XOT identifies a call by its TCP connection, and the
+  number in a packet "has no significance" (RFC 1613). x25emu's client answers every call on
+  its own number; the switch accepted that only on a connection it had dialled itself, so a call
+  to `x25tadsrv` once stayed hanging and the PAD said "No response from the X.25 module".
+- **A burst of link resets** (76 in one second) right after the switch's line to SINTRAN
+  connected, before it settled. Not explained yet.
 
 Two faults showed up on the way, both in the switch, not in the services:
 
