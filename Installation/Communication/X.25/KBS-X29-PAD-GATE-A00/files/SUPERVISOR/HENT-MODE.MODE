@@ -1,0 +1,46 @@
+@cc -----------------------------------------------------------
+@cc File : hent:mode
+@cc Purpose : to be run after a coldstart
+@cc Revision log :
+@cc Made by JEPE and MLIN 880726
+@cc -----------------------------------------------------------
+
+@INITIAL-COMMAND ENTER-DIRECTORY,,DISC-SCSI-1,0,
+@NEXT-INITIAL-COMMAND CONNECT SYSTEM-OUTPUT-1 105 R
+@NEXT-INITIAL-COMMAND CLOSE 105
+@NEXT-INITIAL-COMMAND BATCH
+@NEXT-INITIAL-COMMAND APPEND-BATCH 1 (SUPERVIS)LOAD-MODE:MODE SYSTEM-OUTPUT-1
+
+@RTENTER
+
+@INITIALIZE-BACKGROUND-PROGRAMS
+
+@RT-LOADER
+YES
+READ-BINARY DMAC 7
+YES
+EXIT
+
+@BATCH
+
+@MAIL
+@INITIALIZE 10
+@RUN-MAIL
+@EXIT
+
+@BATCH
+
+
+@MODE (SUPERVISOR)DUMP-REENTRANT:MODE,,
+
+@MODE (SUPERVISOR)LOAD-SUBSYS:MODE,,
+
+@SINTRAN-SERVICE
+@DEF-USER-REST-PROG POPWR Y Y Y
+@EXIT
+@OPERATOR **** UTF\R KOMMANDOT  "RESTART-SYSTEM" ****
+
+@cc -----------------------------------------------------------
+@cc The End
+@cc -----------------------------------------------------------
+

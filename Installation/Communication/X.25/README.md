@@ -6,6 +6,14 @@ No ND distribution floppy for these products has been found - only the sheets. T
 Option (HDLC DMA, 210573 version C00) was read out of a working SINTRAN K pack instead; see
 [COSMOS-X25-OPTION-C00/](COSMOS-X25-OPTION-C00/README.md), which holds the files and an installer.
 
+An X.29 PAD for calling out from SINTRAN (KBS-PAD-GATE, "COSMOS BYGG-PAD B02Prel"), with its
+address books and the site's boot files, was read out of the Tor disk; see
+[KBS-X29-PAD-GATE-A00/](KBS-X29-PAD-GATE-A00/README.md). Tested 2026-11-17: a call from SINTRAN
+over the option reached a host behind the switch.
+
+Logging in to SINTRAN FROM a PAD needs the COSMOS X.29 Server (ND 10578), which has not been
+found; everything known about it is in [COSMOS-X29-SERVER.md](COSMOS-X29-SERVER.md).
+
 ---
 
 ## Files

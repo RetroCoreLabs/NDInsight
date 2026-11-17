@@ -270,6 +270,55 @@ the remote link level".
 To set it by hand: `(X25-NETWORK)X25-COMMAND`, `CLOSE-MODULE`, `CHANGE-PROFILE` (Enter keeps each
 value; answer `DTE` at "Communication mode"), `OPEN-MODULE`.
 
+### The test pack's X.25 address is not a valid X.121 address
+
+The profile on the test pack gives SINTRAN the DTE number `110006`, network type `Pss`. An X.121
+international address starts with a 4-digit network code (DNIC) whose first digit is 2 to 7; a leading
+1 is not used. A PAD call to `110006` through the RetroIO PAD (2026-11-17) was refused by the PAD
+itself, "Invalid address format", before any packet left it (`X121.IsValidAddress`, the zone-digit
+check) - the PAD is right. The fix chosen: give SINTRAN a PSS address, network code 2342 (the real PSS
+DNIC) plus a local number, `234200000006`, and set the switch's `dnic` and route to 2342.
+
+### PAD test set-up
+
+- Switch: the SINTRAN line as `[port.0]` (`type = trunk`, `transport = hdlc-tcp`, `mode = dce`,
+  `tcp = dial`, port 2362), and an access port for PADs, `[port.1]` (`transport = xot`, `mode = dce`,
+  `127.0.0.1:1998`). A `dnic` route sends calls for 2342 out of port 0.
+- PAD: RetroX25 `x25pad -x 127.0.0.1:1998 --telnet-port 2323`; telnet to port 2323 gives an X.28 `PAD>`
+  prompt, `CALL <address>` places the call.
+- The switch port's channels must be SINTRAN's: the profile says VC two-way `1024,1031`, so the port has
+  `lci_base = 1024`, `lci_count = 8`. With the default (channels from 1) the INCOMING CALL arrived on
+  channel 1 and SINTRAN neither accepted nor cleared it - it only acknowledged the frame.
+- The PAD makes one XOT connection per telnet session and does not dial it again: after a switch restart,
+  open a new telnet session or every call is cleared at once (`CLR NP C:13`).
+- After a switch restart SINTRAN may still call its link "Connected" while the new switch, a DCE, waits for
+  a SABM. `CLOSE-MODULE` / `OPEN-MODULE` sets it up again.
+
+### PAD call result, 2026-11-17: the call reaches SINTRAN and SINTRAN clears it
+
+`CALL 234200000006` from the PAD, decoded on port 2362:
+
+| Time | From | Frame | Meaning |
+|---|---|---|---|
+| 07:53:14.117 | switch | `03 22` + `14 00 0B 5C 234200000006 10000 ...` | INCOMING CALL, channel 1024, X.29 call user data `01 00 00 00` |
+| 07:53:14.234 | SINTRAN | `01 42` + `14 00 13 00 00` | CLEAR REQUEST, channel 1024, cause 0, diagnostic 0 |
+| 07:53:14.236 | switch | `14 00 17` | CLEAR CONFIRMATION |
+
+The PAD shows `CLR DTE C:0 D:0`. The X.25 path works end to end; SINTRAN refuses the call itself.
+
+Why, by ND's own product sheets (verified): a PAD terminal login needs a separate product, **COSMOS
+X.29 SERVER, ND 10578** ([sheet](../../../Product-Info/ND-10578-A1-EN.md)) - an RT program that takes
+incoming X.29 calls and passes each to a TAD through XMSG. It requires ND 10374 COSMOS Basic Module and
+ND 10573 (this option). The X.25 Option itself has no X.29 server: its Operator's Guide mentions only
+the X.25 Network Server X25NS, which carries XMSG between ND systems, not terminals.
+
+UNVERIFIED: that the missing X.29 Server is the reason for this particular clear. SINTRAN gives cause 0
+and diagnostic 0, which names no reason; it is the explanation that fits, not a measured one.
+
+Searched 2026-11-17: the 366 readable NDFS images under the local ND image archive hold no X.29 Server.
+The only X.29 files found are `(SYSTEM)COS-X29-PAD-B02:ADDR` and `(SYSTEM)KBS-X29-PAD-A00:ADDR`, which
+belong to the X.29 PAD product (ND 10405, the calling side), not the server.
+
 ### The switch's port and the TCP direction
 
 On an `hdlc-tcp` port the X.25 role (`mode = dte` or `dce`) used to decide which end opens the TCP

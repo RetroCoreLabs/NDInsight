@@ -1,0 +1,59 @@
+**************************************************************************
+*                                                                        *
+* Konfigurationsfil f|r XCL001FD                                         *
+*                                                                        *
+* Syntax:        <Funktion>  :  <Kommandostr{ng>                         *
+*                                                                        *
+* - Funktionsnamn och kommando skiljs }t av ett kolon                    *
+* - Asterisk markerar kommentar. Hela raden eller                        *
+*   f|rklaring till ett funktionsentry                                   *
+* - I |vrigt inget positionsberoende                                     *
+*                                                                        *
+* RHed 910506 Utkast till konfigurationsfil f|r fast ansluten Satellit   *
+* JEPE 910523 Modifierad f|r bris-fi, budget, kodplaner                  *
+* RHed 910612 Sm{rre justeringar inf|r distribution                      *
+**************************************************************************
+
+* Gemensamma system
+
+fins:            remote2 x702 k-user 3ue-menu    *BRIS FastighetsINformationsSystem
+bris-lp:         remote2 x703 -lp-li 3ue-menu    *BRIS L|n och Personal
+bris-fi-meny:    remote2 x701 -fi-li 3ue-menu    *BRIS Ekonomi och Finans - meny
+bris-fi-redov:   remote2 x701 -fi-li 1fi-onlin   *BRIS Ekonomi och Finans 
+bris-vfi:        remote2 x701 v-user 1uq-onlin   *BRIS Projektfinansiering
+bris-pob:                                        *BRIS Projekt/Objekt
+bris-ps:         remote2 region -ps-li 3ue-menu  *BRIS Projektstyrning
+bris-apr:        remote2 region -ps-li 3ue-menu  *BRIS Projektstyrning
+bris-df:                                         *BRIS Dataf}ngst
+bris-budget:     remote2 region b-user 3ue-menu  *BRIS Budget
+budgetkonc:      remote2 x704 b-user 3ue-menu    *BRIS Budget koncern
+kodplaner:       remote2 x701 a-user 3ue-menu    *Kodplaner
+bea:             kbs-3270,,s38                   *BEA-systemet i IBM S/38
+erfar-s|k:       zx erfar-s                      *S|kning i ERFAR-registret
+erfar-reg:       remote2 x6xx r-erfr 1-ir        *Lagring i ERFAR-registret
+erfar-s|k-skriv: n-wp,,x6xx(s-erfr).utskrift:out *Utskrift av ERFAR-rapport som s|kanv{ndare
+erfar-reg-skriv: n-wp,,x6xx(r-erfr).utskrift:out *Utskrift av ERFAR-rapport som lagringsanv{ndare
+erfar-person:    copy term,x6xx(notis).erf-pers:t*Lista |ver referenspersoner
+
+* Lokalt kontorsst|d
+
+ordbehandling:   notis-wp                        *Ordbehandling
+post:            notis-id                        *Skriv, skicka och ta emot post
+dokument:        notis-ds                        *Dokumentadministration
+grafik:          notis-bg                        *Aff{rsgrafik
+rita:            notis-draw                      *Ritl}da f|r frihandsteckningar
+kalkyl:          notis-calc                      *Kalkyler (spread sheet)
+filer:           fil-man                         *Administration av Sintran-filer
+almanacka:       notis-pm                        *Almanacka
+
+* Egenutvecklade st|dssystem
+
+blanketter:      ibl001fl                        *Blanketter, ifyllnad och utskrift
+adresser:        remote2 x704 e-user 3ue-menu    *Adress-systemet
+lokbok:          remote2 x703 r-appl 1uq-online  *Lokalbokning
+inventarier:     remote2 x703 l-appl 1uq-online  *Inventarier (U)
+
+* Diverse funktioner
+
+extdb:           kbs-pad                         *Externa databaser
+utbildning:      utbildning                      *Inloggning p} utbildningsmaskin X6XX

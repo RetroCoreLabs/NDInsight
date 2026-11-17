@@ -1,0 +1,96 @@
+{
+ "source_image": "tor-disk.img (same pack also as scsi-k.img, test.IMG, scsi-1.img, MacDisk.img)",
+ "source_volume": "PACK-ONE",
+ "entries": [
+  {
+   "user": "UTILITY",
+   "name": "KBS-PAD-GATE-A00",
+   "type": "PROG",
+   "access_bits": 1279,
+   "bytes": 106052,
+   "holes": [],
+   "md5": "efb3d503e74a121a7ff1a04dfe819a72",
+   "installed_on_test_machine": true
+  },
+  {
+   "user": "SYSTEM",
+   "name": "KBS-X29-PAD-A00",
+   "type": "ADDR",
+   "access_bits": 1279,
+   "bytes": 376,
+   "holes": [],
+   "md5": "e97b1a45f72893c65edd3d43d8a06262",
+   "installed_on_test_machine": true
+  },
+  {
+   "user": "SYSTEM",
+   "name": "COS-X29-PAD-B02",
+   "type": "ADDR",
+   "access_bits": 7423,
+   "bytes": 290,
+   "holes": [],
+   "md5": "00e3bafbf8d8bd6ce5e5a4d02631124d",
+   "installed_on_test_machine": true
+  },
+  {
+   "user": "SYSTEM",
+   "name": "XCL001FD",
+   "type": "CONF",
+   "access_bits": 1279,
+   "bytes": 3647,
+   "holes": [],
+   "md5": "bff5d9ddf8cf0388be5a40c5bdf1b783",
+   "installed_on_test_machine": false
+  },
+  {
+   "user": "SYSTEM",
+   "name": "INSTALL",
+   "type": "MODE",
+   "access_bits": 1279,
+   "bytes": 856,
+   "holes": [],
+   "md5": "66597639ba56e19ceaf827d0080c1bc3",
+   "installed_on_test_machine": false
+  },
+  {
+   "user": "SUPERVISOR",
+   "name": "DUMP-REENTRANT",
+   "type": "MODE",
+   "access_bits": 1023,
+   "bytes": 502,
+   "holes": [],
+   "md5": "e22e2b1a639676e5c08bd33fd45ffd77",
+   "installed_on_test_machine": false
+  },
+  {
+   "user": "SUPERVISOR",
+   "name": "HENT-MODE",
+   "type": "MODE",
+   "access_bits": 1023,
+   "bytes": 1004,
+   "holes": [],
+   "md5": "571d4d2b4cbcc3549622c2108e9fdf3e",
+   "installed_on_test_machine": false
+  },
+  {
+   "user": "SUPERVISOR",
+   "name": "LOAD-MODE",
+   "type": "MODE",
+   "access_bits": 1023,
+   "bytes": 1609,
+   "holes": [],
+   "md5": "d8d79b717ab973666549d8b16cd900f3",
+   "installed_on_test_machine": false
+  },
+  {
+   "user": "SUPERVISOR",
+   "name": "LOAD-SUBSYS",
+   "type": "MODE",
+   "access_bits": 1023,
+   "bytes": 687,
+   "holes": [],
+   "md5": "2fa37ecdf49cb7fad6d43f24771772d4",
+   "installed_on_test_machine": false
+  }
+ ]
+}

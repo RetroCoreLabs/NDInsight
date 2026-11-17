@@ -1,0 +1,76 @@
+@ENTER                                                        SYSTEM,FIXSEG,,99
+@cc -----------------------------------------------------------
+@cc File : load-mode:mode
+@cc Purpose : to be run each warmstart    
+@cc -----------------------------------------------------------
+
+@DEFINE-MASS-STORAGE-UNIT FLOPPY-DISC-1 0
+@DEFINE-MASS-STORAGE-UNIT STREAMER-1 0 
+
+@BATCH
+
+@MODE (UTILITY)XMSG-START-D104:MODE,,
+@MODE (UTILITY)ENCOS-START:MODE,,
+@UE-FUNC,START
+@HOLD 0 0
+@HOLD 4 2
+@MODE (USER-ENVIRONMENT)UE-ENABLE:MODE,,,
+
+@SPRINT /START-SPRINT
+
+@GIVE-SPOOL-PAGES 5500
+
+@(NOTIS)DS-SERVICE
+START-SERVER
+SELECT-SERVER BS
+START-SERVER
+EXIT
+
+@(NOTIS)ID-SERVICE START-ID
+
+@START-TADADM
+
+@ABORT XFTRAD
+@RT XFTRAD
+
+@MODE (UTILITY)COS-FA-SERV:MODE,,,
+
+@CC @MODE (UTILITY)BUAS-START:MODE,,,
+
+@cc    Load and start Operator Environment
+@cc
+@datcl
+@cc
+
+@schedule 503
+@rt-loader
+
+clear-segment OEseg
+y
+new-background-segment OEseg,,DM,,,
+read-progfile (ND-OPERATIONS)OEC-server-a,OEseg,,
+end-load
+write-segment OEseg,,,
+declare-program OEserv,,,
+y
+change-rt-descr OEserv 60 OEseg,,0,,,,,,
+end-load
+EXIT
+
+@(ND-OPERATIONS)OE-FUNC START-SERVER
+
+@RT ZSB0001
+@SET-AVAILABLE
+
+@RTON COSPO
+@START-SPOOLING COSMOS-SPOOLING
+@MODE (UTIL)COS-DEF-PRI:MODE,,,
+@MODE (SUPERVISOR)KLART:MAIL,,
+@OPERATOR === SYSTEM IS AVAILABLE ===
+
+@CC =========================================
+@CC =                                       =
+@CC = END OF LOAD-MODE:MODE                 =
+@CC =                                       =
+@CC =========================================
+
