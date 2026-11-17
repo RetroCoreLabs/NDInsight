@@ -95,6 +95,30 @@ end (`@FIX X25NS`, then in XMSG-COMMAND `DEFINE-REMOTE-NAME,,*X25GATE,100` and
 `KBS-PAD-GATE` survives a reboot; dumping it again answers "NAME ALREADY USED ON REENTRANT
 SUBSYSTEM".
 
+### Calling our own X.25 services, 2026-11-17
+
+Switch config for this: one extra port per service, prefix routes 23420001 and 23420002, and 2343
+to an XOT trunk that dials the RetroX25 Desktop runtime on TCP 1997.
+
+| Called | What it is | Result |
+|---|---|---|
+| 23420001 | RetroX25 `x25echo` (C#) | Works: greeting, "hello from sintran" echoed with CR LF, `exit` gives "Goodbye." and an X.29 invitation to clear, which the PAD handles ("PAD message: Disconnect received from remote host.") |
+| 23420002 | x25emu `x25echo` (C, in WSL, attached to the switch over the WSL network) | Works: "hello c echo" comes back byte for byte; no greeting |
+| 23430200 | built-in TAD service of the RetroX25 Desktop runtime (C#) | Works: banner, `TAD>`, `HELP`, echo with "Analysis: 22 chars, alphabetic", `QUIT` clears. Its X.29 SET (parameters 2=0, 3=0x7E, 4=1, 14=0, sent with the Q bit) is accepted |
+| - | the TAD in x25emu (C) | Not testable: in x25emu it is a library used by its unit tests, no program runs it, and it places calls rather than answering them |
+
+Two faults showed up on the way, both in the switch, not in the services:
+
+- **A cleared management call left its console session alive** (fixed in RetroX25 the same day,
+  `ManagementHost.OnPortCallCleared`, with a test). SINTRAN cleared a console call on channel
+  1031; the next call on channel 1031, to the TAD, was joined by the old console, which answered
+  `HELP` with "Password:" and a typed line with "Login incorrect." inside the TAD session.
+- **The first call after a switch start is cleared** (open, RetroIO `src/BUGS.md`). On link-up the
+  switch sends RESTART INDICATION `10 00 FB 00 00`; SINTRAN's CALL REQUEST comes before its RESTART
+  CONFIRMATION `10 00 FF`, the switch routes the call anyway, and SINTRAN clears it (cause 0,
+  diagnostic 0; the PAD shows "Cause 0, Diagnostic 255") right after the confirmation. Seen on four
+  first calls; a second try always works. Which side breaks the X.25 restart rules is not yet read.
+
 23420000 is the switch's own management address; it answered with its login text. So a SINTRAN
 user can reach an outside X.29 host through this program. No accounting server was defined and
 the call was not refused for it. The program's banner calls itself "COSMOS BYGG-PAD B02Prel", not
