@@ -10,7 +10,7 @@ on 2026-07-07, when no Ghidra loader existed. One was written the next day: the 
 repository `ghidra-nd100` has `ND-100/src/main/java/nd/bpun/BRFLoader.java` (1171 lines,
 commit `c5983bc`, "BRFLoader: add ND-100 BRF (Binary Relocatable Format) import support"),
 beside its BPUN and `:PROG` loaders, with its own handoff `HANDOFF-BRF-LOADER.md` dated
-2026-07-08 in that repository's root. Read that handoff for the state of the loader.
+2026-07-08 in that repository's `src/docs/` folder (moved there from the root in commit `32fef8d`). Read that handoff for the state of the loader.
 NOT CHECKED here: whether the loader passes the checklist in section 5 below - the file
 and its commit were looked at, the loader was not run.
 
