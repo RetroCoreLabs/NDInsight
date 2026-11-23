@@ -63,7 +63,7 @@ flowchart LR
 
 | Claim | Source and check | Status |
 |---|---|---|
-| The input side of the modem driver is attached to hardware device `IOX 100` and the output side to `IOX 104`. | `SINTRAN/NPL-SOURCE-2/S3VS-6.SYMB` lines 1154-1166, the "MODEM DATAFIELDS" section (28.8): `IOX 100;MODIN;MODI1` and `IOX 104;MODUT;MODUT`. | READ |
+| The input side of the modem driver is attached to hardware device `IOX 100` and the output side to `IOX 104`. | `SINTRAN/NPL-SOURCE-2/S3VS-6.SYMB` lines 1152 (`IOX 100`) and 1164 (`IOX 104`), the "MODEM DATAFIELDS" section (28.8): `IOX 100;MODIN;MODI1` and `IOX 104;MODUT;MODUT`. | READ |
 | Device numbers 100-157 are the "synchronous modem buffer card". | `Reference-Manuals/10/ND-30001-01A-EN-Nord 10 Operators Guide.md` line 2938 and `ND-60.116.01 NORD-10 - NORD-50 Operator's Guide.md` line 2706. | READ - agrees with the row above, so CROSS-CHECKED |
 | The ND-100 supports "synchronous modem controllers including selectable frame format, HDLC or bisync". | `Reference-Manuals/ND-06.014.2A EN ND-100 Reference Manual.md` line 1023. | READ |
 | A second copy of the driver exists for an HDLC interface; the NPL calls it "SYNCRONOUS MODEM DRIVER FOR HDLC INTERFACE" and its set-status routine refuses to run unless the X.21 line is open (`HDXOK><X21OP` then error 12). | `SINTRAN/NPL-SOURCE/NPL/MP-P2-HASP-ETC.NPL` line 342 onward; `RP-P2-1.NPL` lines 1102 and 1144. | READ |
