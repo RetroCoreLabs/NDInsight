@@ -14,6 +14,7 @@ files extracted from it live in an `x/` subfolder.
 | [COSMOS Basic/](COSMOS%20Basic/README.md) | COSMOS Basic Module (ND-10374, rev E04): verified install guide, boot wiring, PI sheet ND-895036-2, floppy image + extracted files |
 | [COSMOS Network Monitor/](COSMOS%20Network%20Monitor/README.md) | PD sheet for COSMOS Network Monitor (211104A) |
 | [Ethernet/](Ethernet/README.md) | COSMOS Ethernet II Option (210580, rev B01): PD sheet, floppy image, extracted files, and the 68000 firmware reverse engineering |
+| [IBM-Mainframe/](IBM-Mainframe/README.md) | Everything the repository holds on talking to IBM mainframes (2780/3780, HASP, 3270 over bisync, SNA): product sheets, NPL code map, the validated document on how SINTRAN talked to IBM, the sync modem card, and the SNA 3270 program for reverse engineering |
 | [OctobusAccp/](OctobusAccp/README.md) | ACCP octobus controller (ND-324716 / PCB 5616): the physical AM27C512 EPROM pair, the merged 128 KB 68000 image `octo.bin`, and its validation |
 | [TCP/](TCP/README.md) | COSMOS TCP/IP Gateway for Ethernet (211185, revs **D02** and **B05**) + Telnet/FTP/RSH clients (211154): PI sheets, both extracted kits, a verified install and start-up procedure, how to copy files onto a pack, and the 68000 PIOC firmware reverse engineering |
 | [X.21/](X.21/README.md) | Norwegian internal memo with install tips for the COSMOS X.21 Option |
