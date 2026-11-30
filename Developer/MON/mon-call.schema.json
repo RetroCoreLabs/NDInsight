@@ -275,6 +275,19 @@
                   "count": {
                     "type": "string"
                   },
+                  "io": {
+                    "enum": [
+                      "I",
+                      "O",
+                      "IO"
+                    ]
+                  },
+                  "when": {
+                    "enum": [
+                      "success"
+                    ],
+                    "description": "io O: written only when the call succeeds"
+                  },
                   "inferred": {
                     "type": "boolean"
                   },
@@ -317,6 +330,7 @@
                 "form": {
                   "enum": [
                     "skip_on_ok",
+                    "skip_on_nonzero",
                     "none",
                     "no_return",
                     "k_flag"
@@ -327,6 +341,10 @@
                 },
                 "status_reg": {
                   "type": "string"
+                },
+                "result": {
+                  "type": "string",
+                  "description": "form skip_on_nonzero: the result (a name in result:) put in its register; the call skips when it is not 0"
                 },
                 "error_status": {
                   "type": "string",
@@ -485,6 +503,31 @@
                 },
                 "error_reg": {
                   "type": "string"
+                },
+                "error_map": {
+                  "type": "array",
+                  "description": "form k_flag: an error code of the work part (work, octal) that this CPU gets as another code (code, octal); measured, cited in source",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "work",
+                      "code",
+                      "source"
+                    ],
+                    "properties": {
+                      "work": {
+                        "type": "string",
+                        "pattern": "^[0-7]+$"
+                      },
+                      "code": {
+                        "type": "string",
+                        "pattern": "^[0-7]+$"
+                      },
+                      "source": {
+                        "$ref": "#/definitions/callingSource"
+                      }
+                    }
+                  }
                 },
                 "status_reg": {
                   "type": "string"

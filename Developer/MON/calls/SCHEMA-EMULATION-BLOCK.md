@@ -131,10 +131,14 @@ calling:
     result: [{name: ReturnStatus, reg: A}]
     return:
       form: skip_on_ok          # skip_on_ok (error: P+1 with the code in error_reg) | none | no_return
+                                # | skip_on_nonzero (result: names one result, put in its register
+                                #   whatever the answer; skip when it is not 0 - 312B)
       error_reg: A              # skip_on_ok
       status_reg: A             # none: the register that carries the status
       error_status: '140002'    # none, optional: the octal value status_reg gets when the call fails;
       error_status_source: {...}  # measured only, cited here (162B: probes MONP1, MONP3)
+    # an output buffer at the word address in a register (262B):
+    #   {name: Buffer, loc: reg_addr, regs: [X], kind: buffer, bytes: 24, io: O, when: success}
       source: {...}
     measured:                   # an ND-100 probe under SINTRAN III
       - {what: ..., evidence: ...}
@@ -147,6 +151,9 @@ calling:
       - {name: ReturnStatus, index: 3, pass: address, kind: int32, io: O, optional: true, when: success}
       # when: success - an io O parameter written only when the call succeeds
     result: [{name: ReturnStatus, reg: W1, when: success}]
+    # return error_map: a code of the shared work part that this CPU gets as another code, both
+    # octal, measured (16B: the ND-100 got 33B and 2, the ND-500 1003B for the same devices):
+    #   return: {form: k_flag, error_reg: W1, error_map: [{work: '33', code: '1003', source: {...}}]}
     return: {form: k_flag, error_reg: W1}
     measured: [...]
     handler_check: {ndmonlib: src/handlers/mon_22B_OutUpTo8Bytes.c, agrees: true, checked: 'YYYY-MM-DD', note: ...}
