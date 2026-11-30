@@ -199,3 +199,46 @@ emulation:
       note: 'The manual page this YAML was extracted from.'
     - doc: /home/ronny/repos/nd500x/docs/MON_COMPLETENESS_MATRIX.md
       note: 'Row 76B SETBS - MATCH (prior).'
+calling:
+  nd100:
+    measured:
+      - what: '100B with sizes 512, 0, 1, 177776B and 2048 skipped; 101B, 777B and 177777B returned to P+1 with 132B in A (cases 01 to 09)'
+        evidence: 'nd-lang tests/moncall/golden/nd100/M76.out, SINTRAN III VSX/500 L on nd100x, twice on two boots (docs/measurements/moncall-t2-2026-11-30.md)'
+    available: true
+    params:
+      - {name: FileNumber, loc: reg, regs: [T], kind: int16, source: {doc: manual, page: 433, example: mac, note: 'LDT FILNO'}}
+      - {name: BlockSize, loc: reg, regs: [A], kind: int16, source: {doc: manual, page: 433, example: mac, note: 'LDA SIZE, "Block size in words" in the MAC example where the parameter text says bytes'}}
+    result: []
+    return:
+      form: skip_on_ok
+      error_reg: A
+      source: {doc: manual, page: 433, example: mac, note: 'JMP ERROR straight after MON 76'}
+  nd500:
+    measured:
+      - what: 'the scratch file 100B with sizes 512, 0 and 2048 gave the normal return; sizes 1 and -2 gave 174B; 101B and 777B 132B; -1 127B (cases 01 to 09)'
+        evidence: 'nd-lang tests/moncall/golden/nd500/M76.out, SINTRAN III VSX/500 L on nd100x, twice on two boots (docs/measurements/moncall-t2-2026-11-30.md)'
+    available: true
+    min_args: 2
+    params:
+      - {name: FileNumber, index: 0, pass: address, kind: int32}
+      - {name: BlockSize, index: 1, pass: address, kind: int32}
+    result: []
+    return: {form: k_flag, error_reg: W1}
+    source: {doc: manual, page: 433, example: assembly_500, note: 'CALLG SetBlockSize, 2, FileNumber, BlockSize; IF K GO ERROR'}
+    handler_check:
+      ndmonlib: src/handlers/mon_76B_SetBlockSize.c
+      agrees: true
+      checked: '2026-11-30'
+      note: 'PLANC-LIB BLOCKSIZE (#BLACK) makes this call with these two arguments, the size with its lowest bit cleared (nd-lang runtime/planc_filelib.c, black_inner, read from the real library).'
+# Every change to this file since 2026-11-30: the field, the old and the new text, and why.
+changes:
+  - date: '2026-11-30'
+    field: calling
+    old: (none)
+    new: The calling block (ND-100 registers T and A; ND-500 CALLG with two arguments) from the manual's MAC and assembly_500 examples, page 433.
+    why: nd-lang monitor-call tests (docs/plan-moncall-tests.md) generate the probe from this block; 76B is the call behind PLANC BLOCKSIZE (ndmonlib BUGS.md M16).
+  - date: '2026-11-30'
+    field: calling.nd500.measured, calling.nd100.measured
+    old: (none)
+    new: what SINTRAN III answered from both CPUs, nd-lang tests/moncall M76
+    why: nd-lang monitor-call tests stage T2 batch 3; ndmonlib BUGS.md M18
