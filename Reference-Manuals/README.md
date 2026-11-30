@@ -6,11 +6,11 @@
 
 ## 📖 Overview
 
-This folder contains **98 complete reference manuals** (in the root) spanning system architecture,
+This folder contains **99 complete reference manuals** (in the root) spanning system architecture,
 ND-100/ND-110 hardware, the SINTRAN III operating system, database systems, programming languages,
 assemblers, editors, compilers, linkers, debuggers, diagnostics/test programs, and development
-tools. Five further sub-collections (NORD-1, NORD-10, ND-500/ND-5000, Device Controllers, and the
-NOTIS office suite) are indexed separately below. Together these manuals serve as the primary source
+tools. Six further sub-collections (NORD-1, NORD-10, ND-500/ND-5000, Device Controllers, the
+NOTIS office suite, and Service Manuals) are indexed separately below. Together these manuals serve as the primary source
 documentation for all NORD/SINTRAN development work.
 
 ### Purpose
@@ -24,16 +24,17 @@ documentation for all NORD/SINTRAN development work.
 
 ## 📁 Sub-Collections
 
-In addition to the 91 manuals in this folder, related material is grouped into five sub-folders,
-each with its own index:
+In addition to the 99 manuals in this folder, related material is grouped into six sub-folders.
+Five have their own index; `ServiceManuals/` has no README yet:
 
 | Sub-Collection | Index | Manuals | Scope |
 |----------------|-------|---------|-------|
-| **NORD-1 Manuals** | [1/README.md](1/README.md) | 5 | NORD-1 reference manual, two-volume hardware manual, connectors/I-O/power system, peripheral binder |
+| **NORD-1 Manuals** | [1/README.md](1/README.md) | 6 | NORD-1 reference manual, two-volume hardware manual, connectors/I-O/power system, peripheral binder |
 | **NORD-10 Manuals** | [10/README.md](10/README.md) | 13 | NORD-10 / NORD-10-S CPU reference & microprogram, NORD-50 communication, operator's guides, verification programs, disc system, drawings/wiring |
 | **ND-500 / ND-5000 Manuals** | [500/README.md](500/README.md) | 23 | ND-500/ND-5000 CPU & microprogram (incl. ND-5000 microprogram guide and microcode field/mnemonic references), ND-5000 hardware, DOMINO/NUCLEUS, multiport memory, array processing, course material |
 | **Device Controllers** | [Devices/README.md](Devices/README.md) | 7 | Ethernet II Controller manual and its unit-test specification; ECC, 15 MHz SMD, Winchester (ST506/8"), Floppy and NORD-10/HAWK disk-controller manuals |
 | **NOTIS Office System** | [Notis/README.md](Notis/README.md) | 31 | NOTIS office-automation suite (WP, TF, DS, IR, ID, RG, CALC, BG, DRAW, PM), reference cards, diskette listings, notes |
+| **Service Manuals** | [ServiceManuals/](ServiceManuals/) (no index) | 1 | `ND-NDSH02-03-EN.md` - ND Service Handbook Vol. II (revised 31.01.90), 844 OCR'd pages: test program lists and SSR information, data communication and network interface cards (HDLC ND-107300, HASP DMA, MEGALINK, PIOC, Ethernet ND-863 / 3037 / Ethernet II, NET ONE, KM-1D modem, Telefix, telex, ND-2030 multiplexer, OpenLAN) with switch settings, and cable specifications |
 
 ---
 
@@ -49,14 +50,14 @@ each with its own index:
 | **Assemblers** | 7 |
 | **Intel-8080 Cross-Tools** | 2 |
 | **System Programming Language (NPL)** | 1 |
-| **Application Languages** | 24 |
+| **Application Languages** | 25 |
 | **Compilers & Linkers** | 2 |
 | **Debuggers** | 2 |
 | **Editors** | 5 |
 | **Office Software (NOTIS-1)** | 1 |
 | **Diagnostics & Test Programs** | 4 |
 | **Documentation & Catalogues** | 1 |
-| **Total** | **98** |
+| **Total** | **99** |
 
 ---
 
@@ -533,26 +534,27 @@ All manuals are high-quality OCR-scanned versions from original NORD/SINTRAN doc
 | Assemblers | 7 |
 | Intel-8080 Cross-Tools | 2 |
 | System Programming Language (NPL) | 1 |
-| Application Languages | 24 |
+| Application Languages | 25 |
 | Compilers & Linkers | 2 |
 | Debuggers | 2 |
 | Editors | 5 |
 | Office Software (NOTIS-1) | 1 |
 | Diagnostics & Test Programs | 4 |
 | Documentation & Catalogues | 1 |
-| **Total (Root)** | **98** |
+| **Total (Root)** | **99** |
 
 ### Whole Collection
 
 | Location | Manuals |
 |----------|---------|
-| Root | 98 |
-| [1/](1/README.md) - NORD-1 | 5 |
+| Root | 99 |
+| [1/](1/README.md) - NORD-1 | 6 |
 | [10/](10/README.md) - NORD-10 | 13 |
 | [500/](500/README.md) - ND-500 / ND-5000 | 23 |
 | [Devices/](Devices/README.md) - Device Controllers | 7 |
 | [Notis/](Notis/README.md) - NOTIS Office System | 31 |
-| **Grand Total** | **177** |
+| [ServiceManuals/](ServiceManuals/) - Service Manuals | 1 |
+| **Grand Total** | **180** |
 
 ### By Era
 
