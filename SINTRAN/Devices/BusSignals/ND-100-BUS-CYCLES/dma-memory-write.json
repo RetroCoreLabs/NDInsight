@@ -1,0 +1,16 @@
+{"signal": [
+ {"name": "BREQ~ (DMA, wired OR)", "wave": "0...1.........."},
+ {"name": "BMEM~ (BCU)", "wave": "1.0........1...", "node": "...........f"},
+ {"name": "INGRANT~ (chain in)", "wave": "1..0.......1...", "node": "...........g"},
+ {"name": "OUTGRANT~ (chain out)", "wave": "1.............."},
+ {},
+ {"name": "BD0-23", "wave": "x...=..=.....x.", "data": ["MEM ADDRESS", "DATA TO MEMORY"]},
+ {"name": "BAPR~ (DMA)", "wave": "1....0.1......."},
+ {"name": "BINPUT~ (DMA)", "wave": "1...0...x..1..."},
+ {"name": "BDAP~ (DMA)", "wave": "1........0...1.", "node": ".........c...d"},
+ {"name": "BDRY~ (memory)", "wave": "1..........0..1", "node": "...........e..h"}
+],
+"edge": ["c~>e data accepted", "e~>f", "e~>g", "e~>d", "d~>h"],
+"head": {"text": "DMA input (memory write) - ND-06.016.01 Figure V.4.2 (PDF page 141, V-4-3)"},
+"config": {"hscale": 2},
+"foot": {"text": "Electrical level: high = inactive, low = asserted. Grey/hatched BINPUT~ = the manual's hatched window: BINPUT~ may go high anywhere in it, latest just after BDRY~ falls. Time not to scale."}}

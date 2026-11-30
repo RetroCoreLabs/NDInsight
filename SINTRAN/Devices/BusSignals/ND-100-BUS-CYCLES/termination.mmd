@@ -1,0 +1,19 @@
+flowchart TD
+  R1[RFREQ<br/>refresh oscillator] --> ARB
+  R2[CPU BUSRQ] --> ARB
+  R3[BREQ~ DMA request<br/>from the bus] --> ARB
+  ARB[Bus priority arbiter] -->|bus allocated:<br/>start timer| T[Bus cycle timer<br/>8 us]
+  B1[BDRY~ from memory<br/>or I/O: cycle done] -->|reset timer| T
+  B2[Reference to cache<br/>or shadow memory] -->|reset timer| T
+  T -->|timeout| AB[Abort cycle<br/>release bus]
+  AB --> Q1{Memory access?}
+  Q1 -->|yes| MOR[Set MOR bit<br/>memory out of range]
+  Q1 -->|no| Q2{Programmed<br/>I/O access?}
+  Q2 -->|yes| IOX[Set IOX bit<br/>no answer from device]
+  Q2 -->|no| N[Unpredictable noise?]
+  MOR --> L14([Internal interrupt<br/>level 14])
+  IOX --> L14
+  classDef bad fill:#C62828,stroke:#8E0000,color:#FFFFFF
+  classDef ok fill:#1565C0,stroke:#0D47A1,color:#FFFFFF
+  class AB,MOR,IOX,L14 bad
+  class ARB,T ok

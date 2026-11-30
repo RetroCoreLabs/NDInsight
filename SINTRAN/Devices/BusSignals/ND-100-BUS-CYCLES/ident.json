@@ -1,0 +1,50 @@
+{
+ "signal": [
+  {
+   "name": "BINTxx~ (interfaces, wired OR)",
+   "wave": "0.........1...",
+   "node": "..........."
+  },
+  {
+   "name": "BD0-23",
+   "wave": "x=..x.....=..x",
+   "data": [
+    "PLxx",
+    "IDENT CODE"
+   ]
+  },
+  {
+   "name": "BAPR~ (CPU)",
+   "wave": "1.0.1.........",
+   "node": "..."
+  },
+  {
+   "name": "BINIDENT~ (chain in)",
+   "wave": "1.........0..1",
+   "node": ".............."
+  },
+  {
+   "name": "BOUTIDENT~ (chain out)",
+   "wave": "1............."
+  },
+  {
+   "name": "BDRY~ (interface)",
+   "wave": "1...........0.1",
+   "node": "..............."
+  }
+ ],
+ "edge": [
+  "b~>c ident code valid",
+  "c~>e",
+  "e~>f"
+ ],
+ "head": {
+  "text": "IDENT PLxx - ND-06.016.01 Figure IV.2.3 (PDF page 125, IV-2-5); module that stops the search"
+ },
+ "config": {
+  "hscale": 2
+ },
+ "foot": {
+  "text": "Electrical level: high = inactive, low = asserted (all ND-100 bus lines are active low). Time not to scale."
+ }
+}

@@ -1,0 +1,31 @@
+sequenceDiagram
+  autonumber
+  participant DMA as DMA controller
+  participant BCU as BCU on the CPU module
+  participant BUS as ND-100 bus
+  participant MEM as Memory
+  DMA->>BCU: BREQ~ low (wired OR, any slot)
+  BCU->>BUS: BMEM~ low = memory cycle, DMA request status frozen
+  Note over BCU: Start 8 us cycle timer, wait about 100 ns, start search
+  BCU->>DMA: INGRANT~ low (down the grant chain)
+  alt Controller had no request at BMEM~ time
+    DMA->>BUS: Passes INGRANT~ on as OUTGRANT~
+  else Controller had a request at BMEM~ time
+    DMA->>BUS: BINPUT~ sets direction (high = read memory, low = write memory)
+    DMA->>BUS: Memory address on BD0-23, BAPR~ low
+    Note over MEM: Start memory cycle
+    alt Memory read (BINPUT~ high)
+      DMA->>BUS: Removes address, BDAP~ low = BD free for data
+      MEM->>BUS: Data on BD0-23, BDRY~ low = data valid
+      Note over DMA: Leading edge of BDRY~ strobes data into the controller
+      BCU->>BUS: BDRY~ leading edge ends the grant: BMEM~ high, INGRANT~ high, timer reset
+      DMA->>BUS: BDAP~ high = data accepted
+    else Memory write (BINPUT~ low)
+      DMA->>BUS: Data on BD0-23, BDAP~ low = data valid
+      Note over MEM: BDAP~ strobes the data into memory
+      MEM->>BUS: BDRY~ low = data accepted
+      BCU->>BUS: BDRY~ leading edge ends the grant: BMEM~ high, INGRANT~ high, timer reset
+      DMA->>BUS: BINPUT~ high (by now), BDAP~ high, data removed
+    end
+    MEM->>BUS: BDRY~ high (after BDAP~ high) = bus cycle ends
+  end

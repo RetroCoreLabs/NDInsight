@@ -1,0 +1,65 @@
+{
+ "signal": [
+  {
+   "name": "BREQ~ (DMA, wired OR)",
+   "wave": "0...1.........."
+  },
+  {
+   "name": "BMEM~ (BCU)",
+   "wave": "1.0.........1..",
+   "node": "............."
+  },
+  {
+   "name": "INGRANT~ (chain in)",
+   "wave": "1..0........1..",
+   "node": "............."
+  },
+  {
+   "name": "OUTGRANT~ (chain out)",
+   "wave": "1.............."
+  },
+  {},
+  {
+   "name": "BD0-23",
+   "wave": "x...=..xx=...x.",
+   "data": [
+    "MEM ADDRESS",
+    "DATA FROM MEM"
+   ]
+  },
+  {
+   "name": "BAPR~ (DMA)",
+   "wave": "1....0.1......."
+  },
+  {
+   "name": "BINPUT~ (DMA)",
+   "wave": "1.............."
+  },
+  {
+   "name": "BDAP~ (DMA)",
+   "wave": "1......0....1..",
+   "node": "............."
+  },
+  {
+   "name": "BDRY~ (memory)",
+   "wave": "1.........0...1",
+   "node": "..............."
+  }
+ ],
+ "edge": [
+  "c~>e",
+  "e~>f",
+  "e~>g",
+  "e~>d data accepted",
+  "d~>h"
+ ],
+ "head": {
+  "text": "DMA output (memory read) - ND-06.016.01 Figure V.4.1 (PDF page 140, V-4-2)"
+ },
+ "config": {
+  "hscale": 2
+ },
+ "foot": {
+  "text": "Electrical level: high = inactive, low = asserted (all ND-100 bus lines are active low). Time not to scale."
+ }
+}

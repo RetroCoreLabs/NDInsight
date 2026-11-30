@@ -1,0 +1,18 @@
+sequenceDiagram
+  autonumber
+  participant CPU as CPU (bus handshake logic)
+  participant BUS as ND-100 bus
+  participant N as Slot n card<br/>(no interrupt on PLxx)
+  participant M as Slot n+1 card<br/>(interrupt on PLxx)
+  CPU->>BUS: PLxx (level 10-13) on BD0-23, BAPR~ low
+  BUS->>N: Latch PLxx, freeze interrupt status
+  BUS->>M: Latch PLxx, freeze interrupt status, set flag (STOPIDENT)
+  Note over CPU: About 100 ns from BAPR~ leading edge for the modules to settle
+  CPU->>N: INIDENT~ low (CPU's OUTIDENT~ starts the chain)
+  N->>M: No flag: pass INIDENT~ on as OUTIDENT~, smallest delay
+  Note over M: Flag set: OUTIDENT~ held high, chain stops here
+  M->>BUS: IDENT code (from device number PROM) on BD0-23
+  M->>BUS: BDRY~ low = ident code valid
+  Note over CPU: Leading edge of BDRY~ strobes BD into DBR, then DBR -> A
+  CPU->>BUS: Search signal removed (INIDENT~ high)
+  M->>BUS: BDRY~ high = bus released

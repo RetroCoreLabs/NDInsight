@@ -1,0 +1,17 @@
+sequenceDiagram
+  autonumber
+  participant CPU as CPU (bus handshake logic)
+  participant BUS as ND-100 bus
+  participant IF as All I/O interfaces
+  CPU->>BUS: Device register address on BD0-23 (from WDA)
+  CPU->>BUS: BAPR~ low = address valid
+  BUS->>IF: Every interface latches BD on the leading edge of BAPR~
+  Note over CPU: Address held about 50 ns after BAPR~ leading edge
+  CPU->>BUS: A register on BD0-23 (A -> IDB -> WDA -> BD)
+  CPU->>BUS: BIOXE~ low = data valid, compare now
+  Note over IF: Device number equal? No: do nothing
+  Note over IF: Yes: decode register number, strobe BD into the output register
+  IF->>BUS: BDRY~ low = data accepted
+  Note over CPU: Leading edge of BDRY~ strobes BD into DBR (A comes back unchanged)
+  CPU->>BUS: BIOXE~ high, A removed from BD
+  IF->>BUS: BDRY~ high = bus released

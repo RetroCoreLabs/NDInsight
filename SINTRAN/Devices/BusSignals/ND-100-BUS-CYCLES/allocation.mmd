@@ -1,0 +1,16 @@
+flowchart LR
+  subgraph CPU[CPU module - BCU]
+    RF[Refresh oscillator<br/>RFREQ every 15 us] --> ARB[Priority arbiter]
+    BR[CPU BUSRQ<br/>from microprogram] --> ARB
+  end
+  subgraph BUS[ND-100 bus]
+    BREQ[BREQ~ wired OR<br/>pull-up on CPU module]
+  end
+  D1[DMA controller 1] --> BREQ
+  D2[DMA controller 2] --> BREQ
+  BREQ --> ARB
+  ARB --> RULES["Rules (p. 92):<br/>1. a running cycle is never interrupted<br/>2. a cycle over 8 us is aborted<br/>3. one request alone: first come, first served<br/>4. RFREQ beats BREQ~<br/>5. DMA-class vs CPU: the one without<br/>the previous cycle wins"]
+  classDef rule fill:#FFFFFF,stroke:#0D47A1,color:#000000,text-align:left
+  class RULES rule
+  classDef blk fill:#1565C0,stroke:#0D47A1,color:#FFFFFF
+  class ARB,RF,BR,BREQ,D1,D2 blk

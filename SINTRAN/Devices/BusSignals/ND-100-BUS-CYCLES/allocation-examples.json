@@ -1,0 +1,88 @@
+{
+ "signal": [
+  [
+   "Ex 1",
+   {
+    "name": "RFREQ",
+    "wave": "1...x3.1......",
+    "data": [
+     "320 ns"
+    ]
+   },
+   {
+    "name": "BREQ",
+    "wave": "1..x...4..1...",
+    "data": [
+     "550 ns"
+    ]
+   },
+   {
+    "name": "BUSRQ",
+    "wave": "1.5..1...x5.1.",
+    "data": [
+     "200-320 ns",
+     "200-320 ns"
+    ]
+   }
+  ],
+  {},
+  [
+   "Ex 2",
+   {
+    "name": "RFREQ",
+    "wave": "1.3.1.........",
+    "data": [
+     "320 ns"
+    ]
+   },
+   {
+    "name": "BREQ",
+    "wave": "1.x...4..1....",
+    "data": [
+     "650 ns"
+    ]
+   },
+   {
+    "name": "BUSRQ",
+    "wave": "1.x.5.1.......",
+    "data": [
+     "200-320 ns"
+    ]
+   }
+  ],
+  {},
+  [
+   "Ex 3",
+   {
+    "name": "RFREQ",
+    "wave": "31............",
+    "data": [
+     "prev"
+    ]
+   },
+   {
+    "name": "BREQ",
+    "wave": "1.x..4..1.....",
+    "data": [
+     "550 ns"
+    ]
+   },
+   {
+    "name": "BUSRQ",
+    "wave": "1.5..1........",
+    "data": [
+     "200-320 ns"
+    ]
+   }
+  ]
+ ],
+ "head": {
+  "text": "BCU allocation examples - ND-06.016.01 pages 93-94 (II-4-5, II-4-6)"
+ },
+ "config": {
+  "hscale": 1
+ },
+ "foot": {
+  "text": "Simplified drawing, not electrical levels. Hatched = waiting, box = bus allocated."
+ }
+}

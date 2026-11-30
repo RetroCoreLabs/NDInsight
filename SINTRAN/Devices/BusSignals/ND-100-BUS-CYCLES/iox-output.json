@@ -1,0 +1,43 @@
+{
+ "signal": [
+  {
+   "name": "BD0-23",
+   "wave": "x=..x=....x..",
+   "data": [
+    "DEV REG ADDR",
+    "A register"
+   ],
+   "node": "..........."
+  },
+  {
+   "name": "BAPR~ (CPU)",
+   "wave": "10.1.........",
+   "node": ".."
+  },
+  {
+   "name": "BIOXE~ (CPU)",
+   "wave": "1.....0..1...",
+   "node": ".........."
+  },
+  {
+   "name": "BDRY~ (interface)",
+   "wave": "1.......0..1.",
+   "node": "............"
+  }
+ ],
+ "edge": [
+  "a~>A address latched",
+  "b~>c data accepted",
+  "c~>d",
+  "d~>e"
+ ],
+ "head": {
+  "text": "IOX/IOXT output - ND-06.016.01 Figure III.2.4 (PDF page 108, III-2-8)"
+ },
+ "config": {
+  "hscale": 2
+ },
+ "foot": {
+  "text": "Electrical level: high = inactive, low = asserted (all ND-100 bus lines are active low). Time not to scale."
+ }
+}

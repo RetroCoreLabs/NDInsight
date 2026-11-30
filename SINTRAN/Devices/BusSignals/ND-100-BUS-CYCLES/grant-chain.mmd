@@ -1,0 +1,11 @@
+flowchart LR
+  BCU[CPU / BCU<br/>OUTGRANT~ or OUTIDENT~] --> S1[Slot 1<br/>request or flag?]
+  S1 -->|no: pass on| S2[Slot 2<br/>request or flag?]
+  S1 -->|yes| W1([Slot 1 wins:<br/>stops the chain])
+  S2 -->|no: pass on| S3[Slot 3 ...]
+  S2 -->|yes| W2([Slot 2 wins])
+  E[Empty slot breaks the chain.<br/>Module not using the chain:<br/>strap IN to OUT] -.- S3
+  classDef blk fill:#1565C0,stroke:#0D47A1,color:#FFFFFF
+  classDef win fill:#2E7D32,stroke:#1B5E20,color:#FFFFFF
+  class BCU,S1,S2,S3 blk
+  class W1,W2 win

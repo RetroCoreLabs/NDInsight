@@ -1,0 +1,17 @@
+sequenceDiagram
+  autonumber
+  participant CPU as CPU (bus handshake logic)
+  participant BUS as ND-100 bus
+  participant IF as Selected I/O interface
+  CPU->>BUS: Device register address on BD0-23, BAPR~ low
+  Note over CPU: Address cycle is the same as for output
+  CPU->>BUS: A register on BD0-23, BIOXE~ low
+  Note over IF: Device number equal, register is an input register
+  IF->>BUS: BINPUT~ low = "I will drive BD"
+  CPU->>BUS: Stops driving A, then BINACK~ low = BD free
+  IF->>BUS: Input register on BD0-23
+  IF->>BUS: BDRY~ low = input data valid
+  Note over CPU: Leading edge of BDRY~ strobes BD into DBR, then DBR -> A
+  CPU->>BUS: BIOXE~ high and BINACK~ high
+  IF->>BUS: BINPUT~ high, input data removed
+  IF->>BUS: BDRY~ high = bus released

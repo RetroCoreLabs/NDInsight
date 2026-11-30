@@ -1,0 +1,6 @@
+flowchart LR
+  A([Allocation<br/>BCU picks one requestor<br/>and starts the 8 us timer]) --> B[Address cycle<br/>BD0-23 = address or PLxx<br/>BAPR~ low = address strobe]
+  B --> C[Data cycle<br/>handshake between bus user<br/>and the accessed device]
+  C --> D([Release<br/>BDRY~ low = transfer completed<br/>bus free when BDRY~ goes high])
+  classDef step fill:#1565C0,stroke:#0D47A1,color:#FFFFFF
+  class A,B,C,D step
