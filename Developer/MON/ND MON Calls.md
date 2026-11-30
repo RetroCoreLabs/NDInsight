@@ -34,6 +34,7 @@
 | [14B](#14b-clearoutbuffer-cobuf) | [ClearOutBuffer](#14b-clearoutbuffer-cobuf) | COBUF | Clears a device output buffer. Output to character devices, ... |
 | [16B](#16b-getterminaltype-mgtty) | [GetTerminalType](#16b-getterminaltype-mgtty) | MGTTY | Gets the terminal type. The terminal type tells SINTRAN III ... |
 | [17B](#17b-setterminaltype-mstty) | [SetTerminalType](#17b-setterminaltype-mstty) | MSTTY | Sets the type of a terminal. The terminal type tells SINTRAN... |
+| [20B](#20b-wci-wci) | [WCI](#20b-wci-wci) | WCI | Internal monitor call WCI (the manual section 2.14 table giv... |
 | [21B](#21b-inupto8bytes-m8inb) | [InUpTo8Bytes](#21b-inupto8bytes-m8inb) | M8INB | See also In8Bytes, InByte, InString, In4x2Bytes, and Out8Byt... |
 | [22B](#22b-outupto8bytes-m8out) | [OutUpTo8Bytes](#22b-outupto8bytes-m8out) | M8OUT | Writes up to 8 characters to a device, e.g. a terminal or an... |
 | [23B](#23b-in8bytes-b8inb) | [In8Bytes](#23b-in8bytes-b8inb) | B8INB | Reads 8 bytes from a device. The input is fast, but the moni... |
@@ -44,7 +45,7 @@
 | [31B](#31b-ioinstruction-exiox) | [IOInstruction](#31b-ioinstruction-exiox) | EXIOX | Executes an IOX machine instruction. The IOX instruction han... |
 | [32B](#32b-outmessage-msg) | [OutMessage](#32b-outmessage-msg) | MSG | Writes a message to the user's terminal. This is convenient ... |
 | [33B](#33b-altpagetable-alton) | [AltPageTable](#33b-altpagetable-alton) | ALTON | Switches page table. Each page table allows you to access 12... |
-| [34B](#34b-normalpagetable-altoff) | [NormalPageTable](#34b-normalpagetable-altoff) | ALTOFF | **ALTOFF** Sets the alternative page table equal to the norm... |
+| [34B](#34b-normalpagetable-altoff) | [NormalPageTable](#34b-normalpagetable-altoff) | ALTOFF | Sets the alternative page table equal to the normal page tab... |
 | [35B](#35b-outnumber-iout) | [OutNumber](#35b-outnumber-iout) | IOUT | Writes a number to the user's terminal. The number can be ou... |
 | [36B](#36b-nowaitswitch-nowt) | [NoWaitSwitch](#36b-nowaitswitch-nowt) | NOWT | Switches No Wait on and off. No Wait is useful for input fro... |
 | [37B](#37b-readadchannel-airdw) | [ReadADChannel](#37b-readadchannel-airdw) | AIRDW | Reads an analog to digital channel.... |
@@ -52,13 +53,18 @@
 | [41B](#41b-readobjectentry-robje) | [ReadObjectEntry](#41b-readobjectentry-robje) | ROBJE | Gets information about an opened file. An object entry descr... |
 | [43B](#43b-closefile-close) | [CloseFile](#43b-closefile-close) | CLOSE | Closes one or more files. Files must be opened before they a... |
 | [44B](#44b-getuserentry-ruser) | [GetUserEntry](#44b-getuserentry-ruser) | RUSER | Gets information about a user. The user entry in the directo... |
+| [45B](#45b-gettypering-gtypr) | [GetTypeRing](#45b-gettypering-gtypr) | GTYPR | Return file/device information for a unit. Given an open-fil... |
+| [46B](#46b-getbreakpointinfo-gbrk) | [GetBreakpointInfo](#46b-getbreakpointinfo-gbrk) | GBRK | ND-100 debug monitor call: get information on a debug breakp... |
+| [47B](#47b-setbreakpoint-sbrk) | [SetBreakpoint](#47b-setbreakpoint-sbrk) | SBRK | ND-100 debug monitor call: start a program to be debugged / ... |
 | [50B](#50b-openfile-open) | [OpenFile](#50b-openfile-open) | OPEN | Opens a file. You cannot access a file before you open it. S... |
+| [51B](#51b-dmacbreakpoint-dmac) | [DMACBreakpoint](#51b-dmacbreakpoint-dmac) | DMAC | ND-100 debug monitor call: assembly (DMAC) breakpoints (manu... |
 | [52B](#52b-terminalmode-termo) | [TerminalMode](#52b-terminalmode-termo) | TERMO | Selects various terminal functions. You may stop output on f... |
 | [53B](#53b-getsegmententry-rsegm) | [GetSegmentEntry](#53b-getsegmententry-rsegm) | RSEGM | Gets information about a segment in the ND-100. The monitor ... |
 | [54B](#54b-deletefile-mdlfi) | [DeleteFile](#54b-deletefile-mdlfi) | MDLFI | Deletes a file. The pages of the file are released.... |
 | [55B](#55b-getspoolingentry-rsqpe) | [GetSpoolingEntry](#55b-getspoolingentry-rsqpe) | RSQPE | Gets the next spooling queue entry, that is, the next file t... |
 | [56B](#56b-setuserparam-paset) | [SetUserParam](#56b-setuserparam-paset) | PASET | Sets information about a background program. Use GetUserPara... |
 | [57B](#57b-getuserparam-pagei) | [GetUserParam](#57b-getuserparam-pagei) | PAGEI | Gets information about why the last program terminated. Ther... |
+| [60B](#60b-n500m-nd500function) | [N500M](#60b-n500m-nd500function) | ND500Function | ND-500 Monitor Function - The primary way ND-100 programs co... |
 | [61B](#61b-memoryallocation-fixc5) | [MemoryAllocation](#61b-memoryallocation-fixc5) | FIXC5 | Fixes or unfixes ND-100 segments to be used by the ND-500 Mo... |
 | [62B](#62b-getbytesinfile-rmax) | [GetBytesInFile](#62b-getbytesinfile-rmax) | RMAX | Gets the number of bytes in a file. Only the bytes containin... |
 | [63B](#63b-in4x2bytes-b41nw) | [In4x2Bytes](#63b-in4x2bytes-b41nw) | B41NW | Reads 8 bytes from a word-oriented or character-oriented dev... |
@@ -113,18 +119,20 @@
 | [144B](#144b-devicefunction-magtp) | [DeviceFunction](#144b-devicefunction-magtp) | MAGTP | Performs various operations on floppy disks, magnetic tapes,... |
 | [146B](#146b-privinstruction-ipriv) | [PrivInstruction](#146b-privinstruction-ipriv) | IPRIV | Executes a privileged machine instruction on the ND-100. Pri... |
 | [147B](#147b-camacfunction-camac) | [CAMACFunction](#147b-camacfunction-camac) | CAMAC | Operates the CAMAC, i.e. executes the NAF register. CAMAC is... |
-| [150B](#150b-camacglregister-gl) | [CAMACGLRegister](#150b-camacglregister-gl) | GL | Read the CAMAC GL (Graded LAM -"look at me") register or the... |
+| [150B](#150b-camacglregister-gl) | [CAMACGLRegister](#150b-camacglregister-gl) | GL | Read the CAMAC GL (Graded LAM - "look at me") register or th... |
 | [151B](#151b-getrtaddress-grtda) | [GetRTAddress](#151b-getrtaddress-grtda) | GRTDA | Gets the address of an RT description. You specify the name ... |
 | [152B](#152b-getrtname-grtna) | [GetRTName](#152b-getrtname-grtna) | GRTNA | Gets the name of an RT program. You specify the RT descripti... |
-| [153B](#153b-camacioinstruction-ioxn) | [CAMACIOInstruction](#153b-camacioinstruction-ioxn) | IOXN | Executes a single IOX instruction for CAMAC. See under CAMACFunction (mon 147) for general information. |
+| [153B](#153b-camacioinstruction-ioxn) | [CAMACIOInstruction](#153b-camacioinstruction-ioxn) | IOXN | Executes a single IOX instruction for CAMAC. See under CAMAC... |
 | [154B](#154b-assigncamaclam-assig) | [AssignCAMACLAM](#154b-assigncamaclam-assig) | ASSIG | Assigns a graded LAM in the CAMAC identification table to a ... |
 | [155B](#155b-graphicfunction-graph) | [GraphicFunction](#155b-graphicfunction-graph) | GRAPH | Executes various functions on a graphic peripheral, such as ... |
 | [157B](#157b-segmenttopagetable-entsg) | [SegmentToPageTable](#157b-segmenttopagetable-entsg) | ENTSG | Enters a routine as a direct task or as a device driver, and... |
 | [160B](#160b-fixcontiguous-fixc) | [FixContiguous](#160b-fixcontiguous-fixc) | FIXC | Places a segment in physical memory. Its pages will no longe... |
-| [161B](#161b-instring-instr) | [INSTRING](#161b-instring-instr) | INSTR | Reads a string of characters from a peripheral device, e.g. ... |
+| [161B](#161b-instring-instr) | [InString](#161b-instring-instr) | INSTR | Reads a string of characters from a peripheral device, e.g. ... |
 | [162B](#162b-outstring-outst) | [OutString](#162b-outstring-outst) | OUTST | Writes a string of characters to a peripheral file, e.g., a ... |
+| [163B](#163b-awaitrequest-wrqi) | [AwaitRequest](#163b-awaitrequest-wrqi) | WRQI | Wait for a request via ND-Net (manual section 2.14, short na... |
 | [164B](#164b-savesegment-wseg) | [SaveSegment](#164b-savesegment-wseg) | WSEG | Saves a segment in the ND-100. All pages in physical memory ... |
 | [165B](#165b-getinregisters-diw) | [GetInRegisters](#165b-getinregisters-diw) | DIW | Reads the device interface registers.... |
+| [166B](#166b-setoutregisters-dolw) | [SetOutRegisters](#166b-setoutregisters-dolw) | DOLW | Set device-interface (output) registers (manual section 2.14... |
 | [167B](#167b-attachsegment-reent) | [AttachSegment](#167b-attachsegment-reent) | REENT | Attaches a reentrant segment to your two current segments. T... |
 | [170B](#170b-userdef0-us0) | [UserDef0](#170b-userdef0-us0) | US0 | User-defined monitor call. You can implement up to 8 monitor... |
 | [171B](#171b-userdef1-us1) | [UserDef1](#171b-userdef1-us1) | US1 | User-defined monitor call. You can implement up to 8 monitor... |
@@ -169,11 +177,16 @@
 | [252B](#252b-backupclose-bclos) | [BackupClose](#252b-backupclose-bclos) | BCLOS | Closes a file. The version number and the last date accessed... |
 | [253B](#253b-newfileversion-craln) | [NewFileVersion](#253b-newfileversion-craln) | CRALN | Creates new versions of a file. You may create new versions ... |
 | [254B](#254b-geterrordevice-gerdv) | [GetErrorDevice](#254b-geterrordevice-gerdv) | GERDV | Gets the logical device number of the error device. The erro... |
-| [255B](#255b-piocfunction-piocm) | [PIOCFunction](#255b-piocfunction-piocm) | PIOCM | PIOC is a programmable input and output processor primarily used in data communication to handle networks like X.25 and Ethernet... |
+| [255B](#255b-piocfunction-piocm) | [PIOCFunction](#255b-piocfunction-piocm) | PIOCM | PIOC is a programmable input and output processor primarily ... |
 | [256B](#256b-fullfilename-deabf) | [FullFileName](#256b-fullfilename-deabf) | DEABF | Returns a complete file name from an abbreviated one. The di... |
-| [257B](#257b-openfileinfo-fopen) | [OpenFileInfo](#257b-openfileinfo-fopen) | FOPEN | Monitor call 257B - OpenFileInfo... |
+| [257B](#257b-openfileinfo-fopen) | [OpenFileInfo](#257b-openfileinfo-fopen) | FOPEN | Gets information about an open file. You specify the file na... |
+| [260B](#260b-usercontrol-uscnt) | [UserControl](#260b-usercontrol-uscnt) | USCNT | Set user control of a device (manual section 2.14, short nam... |
+| [261B](#261b-systemcontrol-synct) | [SystemControl](#261b-systemcontrol-synct) | SYNCT | System control of a device (manual section 2.14, short name ... |
 | [262B](#262b-getsysteminfo-cpust) | [GetSystemInfo](#262b-getsysteminfo-cpust) | CPUST | Gets various system information. The system number, the CPU ... |
 | [263B](#263b-getdevicetype-gdevt) | [GetDeviceType](#263b-getdevicetype-gdevt) | GDEVT | Gets the device type, e.g. terminal, floppy disk, mass-stora... |
+| [264B](#264b-nd500readfile-500rf) | [ND500ReadFile](#264b-nd500readfile-500rf) | 500RF | ND-500 read file (manual section 2.14, short name 500RF). UN... |
+| [265B](#265b-nd500writefile-500wf) | [ND500WriteFile](#265b-nd500writefile-500wf) | 500WF | ND-500 write file (manual section 2.14, short name 500WF). U... |
+| [266B](#266b-nd500magtape-500mt) | [ND500MagTape](#266b-nd500magtape-500mt) | 500MT | ND-500 magnetic-tape access (manual section 2.14, short name... |
 | [267B](#267b-timeout-tmout) | [TimeOut](#267b-timeout-tmout) | TMOUT | Suspends the execution of your program for a given time. The... |
 | [270B](#270b-readdiskpage-rdpag) | [ReadDiskPage](#270b-readdiskpage-rdpag) | RDPAG | Reads one or more directory pages. Any page can be read.... |
 | [271B](#271b-writediskpage-wdpag) | [WriteDiskPage](#271b-writediskpage-wdpag) | WDPAG | Writes to one or more pages in a directory. Any page can be ... |
@@ -182,11 +195,13 @@
 | [274B](#274b-getfileindexes-fobjn) | [GetFileIndexes](#274b-getfileindexes-fobjn) | FOBJN | Gets the directory index, the user index, and the object ind... |
 | [275B](#275b-setterminalname-strfi) | [SetTerminalName](#275b-setterminalname-strfi) | STRFI | Defines the file name to be used for terminals. This is norm... |
 | [276B](#276b-enablelocal-elofu) | [EnableLocal](#276b-enablelocal-elofu) | ELOFU | You may log in on remote computers through the COSMOS data n... |
-| [277B](#277b-disablelocal-dlofu) | [DISABLELOCAL](#277b-disablelocal-dlofu) | DLOFU | You may log in on remote computers through the COSMOS data n... |
+| [277B](#277b-disablelocal-dlofu) | [DisableLocal](#277b-disablelocal-dlofu) | DLOFU | You may log in on remote computers through the COSMOS data n... |
 | [300B](#300b-setescapehandling-eusel) | [SetEscapeHandling](#300b-setescapehandling-eusel) | EUSEL | Enables user-defined escape handling. When the ESCAPE key is... |
 | [301B](#301b-stopescapehandling-dusel) | [StopEscapeHandling](#301b-stopescapehandling-dusel) | DUSEL | Disables user-defined escape handling. The ESCAPE key termin... |
-| [302B](#302b-onesclocalfunction-elon) | [ONESCLOCALFUNCTION](#302b-onesclocalfunction-elon) | ELON | Enables delayed escape and local functions for your terminal... |
+| [302B](#302b-onesclocalfunction-elon) | [OnEscLocalFunction](#302b-onesclocalfunction-elon) | ELON | Enables delayed escape and local functions for your terminal... |
 | [303B](#303b-offesclocalfunction-eloff) | [OffEscLocalFunction](#303b-offesclocalfunction-eloff) | ELOFF | Delays the escape and local functions for your terminal. The... |
+| [304B](#304b-sendsibasmessage-mapsib) | [SendSIBASMessage](#304b-sendsibasmessage-mapsib) | MAPSIB | Sends a request message to the SIBAS database system (SIBAS ... |
+| [305B](#305b-getsibasmessage-msibb) | [GetSIBASMessage](#305b-getsibasmessage-msibb) | MSIBB | Retrieves a message from the SIBAS database system (server s... |
 | [306B](#306b-getterminalmode-gtmod) | [GetTerminalMode](#306b-getterminalmode-gtmod) | GTMOD | Gets the terminal mode. The terminal mode tells how the term... |
 | [307B](#307b-terminalnowait-tnowai) | [TerminalNoWait](#307b-terminalnowait-tnowai) | TNOWAI | Switches No Wait on and off. No Wait is useful for input fro... |
 | [310B](#310b-in8andflag-tbin8) | [In8AndFlag](#310b-in8andflag-tbin8) | TBIN8 | Reads 8 bytes from a device, e.g., a terminal. The monitor c... |
@@ -197,21 +212,32 @@
 | [315B](#315b-lamufunction-mlamu) | [LAMUFunction](#315b-lamufunction-mlamu) | MLAMU | Performs various functions on the LAMU system. A LAMU is a l... |
 | [316B](#316b-setremoteaccess-srlmo) | [SetRemoteAccess](#316b-setremoteaccess-srlmo) | SRLMO | Switches remote file access on and off. The COSMOS network a... |
 | [317B](#317b-executecommand-uecom) | [ExecuteCommand](#317b-executecommand-uecom) | UECOM | Executes a SINTRAN III command. Specify the command name and... |
+| [320B](#320b-uelogin-uelog) | [UELogin](#320b-uelogin-uelog) | UELOG | User Environment login (manual section 2.14) - logs a user i... |
+| [321B](#321b-ueadministrator-ueadm) | [UEAdministrator](#321b-ueadministrator-ueadm) | UEADM | Handle User Environment (administrator) (manual section 2.14... |
 | [322B](#322b-getsegmentno-gsgno) | [GetSegmentNo](#322b-getsegmentno-gsgno) | GSGNO | Gets the number of a segment in the ND-100. You specify the ... |
 | [323B](#323b-segmentoverlay-splre) | [SegmentOverlay](#323b-segmentoverlay-splre) | SPLRE | Used to build multisegment programs in the ND-100. It is mai... |
 | [324B](#324b-octobusfunction-octio) | [OctobusFunction](#324b-octobusfunction-octio) | OCTIO | Performs various functions on an old Octobus (earlier than v... |
 | [325B](#325b-batchmodeecho-mbech) | [BatchModeEcho](#325b-batchmodeecho-mbech) | MBECH | Controls echo of input and output if the program is executed... |
-| [326B](#326b-loginstart-mlogi) | [LogInStart](#326b-loginstart-mlogi) | MLOGI | Allowed in RT programs (ring ≥ 1), and in all programs run b... |
+| [326B](#326b-loginstart-mlogi) | [LogInStart](#326b-loginstart-mlogi) | MLOGI | Logs in a user on a terminal and starts a subsystem.... |
 | [327B](#327b-filesystemfunction-fsmty) | [FileSystemFunction](#327b-filesystemfunction-fsmty) | FSMTY | Multifunction monitor call to make sure that an uncontrolled... |
 | [330B](#330b-terminalstatus-terst) | [TerminalStatus](#330b-terminalstatus-terst) | TERST | Gets information about a terminal. The user logged in, the t... |
+| [331B](#331b-diskmirroring-msysu) | [DiskMirroring](#331b-diskmirroring-msysu) | MSYSU | Disk-mirroring control (manual section 2.14). Provides 16 su... |
 | [332B](#332b-terminallineinfo-trepp) | [TerminalLineInfo](#332b-terminallineinfo-trepp) | TREPP | Gets information about a terminal line. You may also enable ... |
-| [333B](#333b-dmafunction-udma) | [DMAFunction](#333b-dmafunction-udma) | UDMA | Monitor call 333B - DMAFunction... |
+| [333B](#333b-dmafunction-udma) | [DMAFunction](#333b-dmafunction-udma) | UDMA | Various DMA functions for Direct Memory Access operations.... |
 | [334B](#334b-geterrormessage-getxm) | [GetErrorMessage](#334b-geterrormessage-getxm) | GETXM | Gets a SINTRAN III error message text. Appendix A shows the ... |
-| [335B](#335b-transferdata-exabs) | [TRANSFERDATA](#335b-transferdata-exabs) | EXABS | Transfers data between physical memory and a mass-storage de... |
-| [336B](#336b-terminal-iomty) | [TERMINAL](#336b-terminal-iomty) | IOMTY | This I/O multifunction monitor call is used to change the at... |
+| [335B](#335b-transferdata-exabs) | [TransferData](#335b-transferdata-exabs) | EXABS | Transfers data between physical memory and a mass-storage de... |
+| [336B](#336b-terminal-iomty) | [Terminal](#336b-terminal-iomty) | IOMTY | This I/O multifunction monitor call is used to change the at... |
 | [337B](#337b-changesegment-spchg) | [ChangeSegment](#337b-changesegment-spchg) | SPCHG | Changes the segment and the page table your program uses. Th... |
-| [340B](#340b-readsystemrecord-rsrec) | [READSYSTEMRECORD](#340b-readsystemrecord-rsrec) | RSREC | Used to read the system record into a buffer.... |
+| [340B](#340b-readsystemrecord-rsrec) | [ReadSystemRecord](#340b-readsystemrecord-rsrec) | RSREC | Used to read the system record into a buffer.... |
 | [341B](#341b-segmentfunction-sgmty) | [SegmentFunction](#341b-segmentfunction-sgmty) | SGMTY | This is a multifunction monitor call used to change the acti... |
+| [342B](#342b-uelamufunction-adp) | [UELAMUFunction](#342b-uelamufunction-adp) | ADP | User-Environment LAMU (Logical Address Mapping Unit) functio... |
+| [343B](#343b-configuration-confg) | [Configuration](#343b-configuration-confg) | CONFG | System configuration read/write (manual sections 2.14 and 2.... |
+| [344B](#344b-performance-perf0) | [Performance](#344b-performance-perf0) | PERF0 | Performance measurement / monitoring function (manual sectio... |
+| [345B](#345b-mtafunction-mtad) | [MTAFunction](#345b-mtafunction-mtad) | MTAD | MTA (multi-terminal access / terminal-line) function (manual... |
+| [347B](#347b-nucleusfunction-nucl) | [NucleusFunction](#347b-nucleusfunction-nucl) | NUCL | Nucleus function (manual section 2.14, short name NUCL). UNV... |
+| [350B](#350b-readwritesegment-rwseg) | [ReadWriteSegment](#350b-readwritesegment-rwseg) | RWSEG | Read or write a single location on a segment or in physical ... |
+| [351B](#351b-openfilebyindex-iopen) | [OpenFileByIndex](#351b-openfilebyindex-iopen) | IOPEN | Open a file by its directory, user and file-object indexes (... |
+| [352B](#352b-eventsystem-event) | [EventSystem](#352b-eventsystem-event) | EVENT | Multifunction monitor call giving access to the SINTRAN III ... |
 | [400B](#400b-errorreturn-macroe) | [ErrorReturn](#400b-errorreturn-macroe) | MACROE | Terminates the program and sets an error code. The error cod... |
 | [401B](#401b-disassemble-diass) | [DisAssemble](#401b-disassemble-diass) | DIASS | Disassembles one machine instruction on the ND-500. Output i... |
 | [402B](#402b-getinputflags-rflag) | [GetInputFlags](#402b-getinputflags-rflag) | RFLAG | ND-100 and ND-500 programs may communicate through two 32-bi... |
@@ -219,7 +245,8 @@
 | [404B](#404b-fixioarea-iofix) | [FixIOArea](#404b-fixioarea-iofix) | IOFIX | Fixes an address area in a domain in physical memory. The me... |
 | [405B](#405b-switchuserbreak-ustrk) | [SwitchUserBreak](#405b-switchuserbreak-ustrk) | USTRK | Switches user-defined escape handling on and off. The user-d... |
 | [406B](#406b-accessrtcommon-rwrtc) | [AccessRTCommon](#406b-accessrtcommon-rwrtc) | RWRTC | Reads from or writes to RT common from an ND-500 program. RT... |
-| [410B](#410b-fixinmemory-fixmem) | [FixInMemory](#410b-fixinmemory-fixmem) | FIXMEM | Fixes a logical segment of your domain in physical memory. Y... |
+| [407B](#407b-getstopinfo-tpstra) | [GetStopInfo](#407b-getstopinfo-tpstra) | TPSTRA | Stop process and return information (manual section 2.14, sh... |
+| [410B](#410b-fixinmemory-fixmem) | [FixInMemory](#410b-fixinmemory-fixmem) | FIXMEM | Fixes a logical segment (either whole or in part) of a user'... |
 | [411B](#411b-memoryunfix-unfixm) | [MemoryUnfix](#411b-memoryunfix-unfixm) | UNFIXM | Releases a fixed segment in your domain from physical memory... |
 | [412B](#412b-fileassegment-fscnt) | [FileAsSegment](#412b-fileassegment-fscnt) | FSCNT | Connects a file as a segment to your domain. You can then ac... |
 | [413B](#413b-filenotassegment-fscdnt) | [FileNotAsSegment](#413b-filenotassegment-fscdnt) | FSCDNT | Disconnects a file as a segment in your domain. FileAsSegmen... |
@@ -229,26 +256,34 @@
 | [417B](#417b-maxpagesinmemory-mxpisg) | [MaxPagesInMemory](#417b-maxpagesinmemory-mxpisg) | MXPISG | Sets the maximum number of pages a segment may have in physi... |
 | [420B](#420b-getuserregisters-grblk) | [GetUserRegisters](#420b-getuserregisters-grblk) | GRBLK | SwitchUserBreak allows you to save the registers when you te... |
 | [421B](#421b-getactivesegment-gasgm) | [GetActiveSegment](#421b-getactivesegment-gasgm) | GASGM | Gets the name of the segments in your domain. A 2048 byte bu... |
-| [422B](#422b-getscratchsegment-gswsp) | [GetScratchSegment](#422b-getscratchsegment-gswsp) | GSWSP | Connects an empty data segment to the user's domain and reserves space for it on the swap file. The segment is assigned the default name "SCRATCH-SEGMENT:DSEG". |
+| [422B](#422b-getscratchsegment-gswsp) | [GetScratchSegment](#422b-getscratchsegment-gswsp) | GSWSP | Connects an empty data segment to the user's domain and rese... |
 | [423B](#423b-copycapability-capcop) | [CopyCapability](#423b-copycapability-capcop) | CAPCOP | Copies a capability for a segment. The segment itself is als... |
 | [424B](#424b-clearcapability-capcle) | [ClearCapability](#424b-clearcapability-capcle) | CAPCLE | Clears a capability. A capability describes each logical seg... |
 | [425B](#425b-setprocessname-sprnam) | [SetProcessName](#425b-setprocessname-sprnam) | SPRNAM | Defines a new name for your process.... |
 | [426B](#426b-getprocessno-gprnam) | [GetProcessNo](#426b-getprocessno-gprnam) | GPRNAM | Gets the number of a process in the ND-500. You specify the ... |
 | [427B](#427b-getownprocessinfo-gprnme) | [GetOwnProcessInfo](#427b-getownprocessinfo-gprnme) | GPRNME | Gets the name and number of your own process in the ND-500. ... |
-| [430B](#430b-translateaddress-adrioo) | [TranslateAddress](#430b-translateaddress-adrioo) | ADRIOO | The call formats are marked from a-i. All formats give statu... |
+| [430B](#430b-translateaddress-adr100) | [TranslateAddress](#430b-translateaddress-adr100) | ADR100 | Translates an ND-500 logical address to an ND-100 physical a... |
 | [431B](#431b-awaittransfer-mwaitf) | [AwaitTransfer](#431b-awaittransfer-mwaitf) | MWAITF | Checks that a data transfer to or from a mass-storage file i... |
+| [432B](#432b-sibasfunction-sibfu) | [SIBASFunction](#432b-sibasfunction-sibfu) | SIBFU | Various SIBAS functions (manual section 2.14, short name SIB... |
 | [435B](#435b-forcetrap-prt) | [ForceTrap](#435b-forcetrap-prt) | PRT | Forces a programmed trap to occur in another ND-500 process.... |
 | [436B](#436b-setnd500param-5paset) | [SetND500Param](#436b-setnd500param-5paset) | 5PASET | Sets information about an ND-500 program. Use GetND500Param ... |
 | [437B](#437b-getnd500param-5paget) | [GetND500Param](#437b-getnd500param-5paget) | 5PAGET | Gets information about why the last ND-500 program terminate... |
 | [440B](#440b-attach500segment-at5sgm) | [Attach500Segment](#440b-attach500segment-at5sgm) | AT5SGM | Maps a logical ND-500 data segment onto shared ND-100/ND-500... |
+| [441B](#441b-placesegment-place) | [PlaceSegment](#441b-placesegment-place) | PLACE | Place a program or data segment (ND-500/5000 only). Maps a p... |
 | [500B](#500b-startprocess-startp) | [StartProcess](#500b-startprocess-startp) | STARTP | Starts a process in the ND-500. You identify the process wit... |
 | [501B](#501b-stopprocess-stoppr) | [StopProcess](#501b-stopprocess-stoppr) | STOPPR | Sets the current process in a wait state. StartProcess resta... |
 | [502B](#502b-switchprocess-switchp) | [SwitchProcess](#502b-switchprocess-switchp) | SWITCHP | Sets the current process in a wait state. Restarts another p... |
-| [503B](#503b-inputstring-dvinst) | [InputString](#503b-inputstring-dvinst) | DVINST | Reads a string from a device, e.g., a terminal or an opened ... |
+| [503B](#503b-inputstring-dvinst) | [InputString](#503b-inputstring-dvinst) | DVINST | Reads a string from a device, e.g. a terminal or an opened f... |
 | [504B](#504b-outputstring-dvouts) | [OutputString](#504b-outputstring-dvouts) | DVOUTS | Writes a string to a device, e.g. a terminal or an opened fi... |
 | [505B](#505b-gettrapreason-gerrcod) | [GetTrapReason](#505b-gettrapreason-gerrcod) | GERRCOD | Gets the error code from the swapper process. This is only r... |
+| [506B](#506b-answersibas-5sibmo) | [AnswerSIBAS](#506b-answersibas-5sibmo) | 5SIBMO | Services a SIBAS-server request coming from the ND-500. Vali... |
 | [507B](#507b-setprocesspriority-sprio) | [SetProcessPriority](#507b-setprocesspriority-sprio) | SPRIO | Sets the priority for a process in the ND-500. The prioritie... |
+| [510B](#510b-callswapper-swmc) | [CallSwapper](#510b-callswapper-swmc) | SWMC | Monitor call to the ND-500 swapper. Packs a swapper trap/fun... |
+| [511B](#511b-dvio-dvio) | [DVIO](#511b-dvio-dvio) | DVIO | ND-500 device I/O monitor call: outputs a prompt string to a... |
+| [512B](#512b-xmsgcalla-a5xmsg) | [XMSGCallA](#512b-xmsgcalla-a5xmsg) | A5XMSG | ND-500 XMSG gateway (non-buffer convention). Provides the ND... |
+| [513B](#513b-xmsgcallb-b5xmsg) | [XMSGCallB](#513b-xmsgcallb-b5xmsg) | B5XMSG | ND-500 XMSG gateway (buffer-carrying convention). Identical ... |
 | [514B](#514b-nd500timeout-5tmout) | [ND500TimeOut](#514b-nd500timeout-5tmout) | 5TMOUT | Suspends the execution of an ND-500 program for a given time... |
+| [515B](#515b-multipledatatransfer-5mtrans) | [MultipleDataTransfer](#515b-multipledatatransfer-5mtrans) | 5MTRANS | Fast disk transfer / event / start service for the ND-500. P... |
 
 ---
 
@@ -259,20 +294,23 @@
 | [AccessRTCommon](#406b-accessrtcommon-rwrtc) | [406B](#406b-accessrtcommon-rwrtc) | RWRTC | Reads from or writes to RT common from an ND-500 program. RT... |
 | [AdjustClock](#112b-adjustclock-cladj) | [112B](#112b-adjustclock-cladj) | CLADJ | Sets the computer's clock (i.e. the current system time) for... |
 | [AltPageTable](#33b-altpagetable-alton) | [33B](#33b-altpagetable-alton) | ALTON | Switches page table. Each page table allows you to access 12... |
+| [AnswerSIBAS](#506b-answersibas-5sibmo) | [506B](#506b-answersibas-5sibmo) | 5SIBMO | Services a SIBAS-server request coming from the ND-500. Vali... |
 | [AppendSpooling](#240b-appendspooling-apspe) | [240B](#240b-appendspooling-apspe) | APSPE | Prints a file. The printer has a queue of files waiting to b... |
 | [AssignCAMACLAM](#154b-assigncamaclam-assig) | [154B](#154b-assigncamaclam-assig) | ASSIG | Assigns a graded LAM in the CAMAC identification table to a ... |
 | [Attach500Segment](#440b-attach500segment-at5sgm) | [440B](#440b-attach500segment-at5sgm) | AT5SGM | Maps a logical ND-500 data segment onto shared ND-100/ND-500... |
 | [AttachSegment](#167b-attachsegment-reent) | [167B](#167b-attachsegment-reent) | REENT | Attaches a reentrant segment to your two current segments. T... |
 | [AwaitFileTransfer](#121b-awaitfiletransfer-waitf) | [121B](#121b-awaitfiletransfer-waitf) | WAITF | Checks that a data transfer to or from a mass-storage file i... |
+| [AwaitRequest](#163b-awaitrequest-wrqi) | [163B](#163b-awaitrequest-wrqi) | WRQI | Wait for a request via ND-Net (manual section 2.14, short na... |
 | [AwaitTransfer](#431b-awaittransfer-mwaitf) | [431B](#431b-awaittransfer-mwaitf) | MWAITF | Checks that a data transfer to or from a mass-storage file i... |
 | [BackupClose](#252b-backupclose-bclos) | [252B](#252b-backupclose-bclos) | BCLOS | Closes a file. The version number and the last date accessed... |
 | [BatchModeEcho](#325b-batchmodeecho-mbech) | [325B](#325b-batchmodeecho-mbech) | MBECH | Controls echo of input and output if the program is executed... |
 | [BCNAF1CAMAC](#415b-bcnaf1camac-bcnaf1) | [415B](#415b-bcnaf1camac-bcnaf1) | BCNAF1 | Special CAMAC monitor call for the ND-500. (Same as mon 176 ... |
 | [BCNAFCAMAC](#414b-bcnafcamac-bcnaf) | [414B](#414b-bcnafcamac-bcnaf) | BCNAF | Special CAMAC function on the ND-500. (Same as mon 156 TRACB... |
 | [CallCommand](#70b-callcommand-commnd) | [70B](#70b-callcommand-commnd) | COMMND | Executes a SINTRAN III command from a program. The program t... |
+| [CallSwapper](#510b-callswapper-swmc) | [510B](#510b-callswapper-swmc) | SWMC | Monitor call to the ND-500 swapper. Packs a swapper trap/fun... |
 | [CAMACFunction](#147b-camacfunction-camac) | [147B](#147b-camacfunction-camac) | CAMAC | Operates the CAMAC, i.e. executes the NAF register. CAMAC is... |
-| [CAMACGLRegister](#150b-camacglregister-gl) | [150B](#150b-camacglregister-gl) | GL | Read the CAMAC GL (Graded LAM -"look at me") register or the... |
-| [CAMACIOInstruction](#153b-camacioinstruction-ioxn) | [153B](#153b-camacioinstruction-ioxn) | IOXN | Executes a single IOX instruction for CAMAC. See under CAMACFunction (mon 147) for general information. |
+| [CAMACGLRegister](#150b-camacglregister-gl) | [150B](#150b-camacglregister-gl) | GL | Read the CAMAC GL (Graded LAM - "look at me") register or th... |
+| [CAMACIOInstruction](#153b-camacioinstruction-ioxn) | [153B](#153b-camacioinstruction-ioxn) | IOXN | Executes a single IOX instruction for CAMAC. See under CAMAC... |
 | [ChangeSegment](#337b-changesegment-spchg) | [337B](#337b-changesegment-spchg) | SPCHG | Changes the segment and the page table your program uses. Th... |
 | [CheckMonCall](#312b-checkmoncall-moinf) | [312B](#312b-checkmoncall-moinf) | MOINF | Some monitor calls are optional or only available in later v... |
 | [ClearCapability](#424b-clearcapability-capcle) | [424B](#424b-clearcapability-capcle) | CAPCLE | Clears a capability. A capability describes each logical seg... |
@@ -280,6 +318,7 @@
 | [ClearOutBuffer](#14b-clearoutbuffer-cobuf) | [14B](#14b-clearoutbuffer-cobuf) | COBUF | Clears a device output buffer. Output to character devices, ... |
 | [CloseFile](#43b-closefile-close) | [43B](#43b-closefile-close) | CLOSE | Closes one or more files. Files must be opened before they a... |
 | [CloseSpoolingFile](#40b-closespoolingfile-spclo) | [40B](#40b-closespoolingfile-spclo) | SPCLO | Appends an opened file to a spooling queue. You specify a te... |
+| [Configuration](#343b-configuration-confg) | [343B](#343b-configuration-confg) | CONFG | System configuration read/write (manual sections 2.14 and 2.... |
 | [CopyCapability](#423b-copycapability-capcop) | [423B](#423b-copycapability-capcop) | CAPCOP | Copies a capability for a segment. The segment itself is als... |
 | [CopyPage](#251b-copypage-copag) | [251B](#251b-copypage-copag) | COPAG | Copies file pages between two opened files. One of the files... |
 | [CreateFile](#221b-createfile-cralf) | [221B](#221b-createfile-cralf) | CRALF | Creates a file. The file may be indexed, contiguous, or allo... |
@@ -292,15 +331,19 @@
 | [DeviceFunction](#144b-devicefunction-magtp) | [144B](#144b-devicefunction-magtp) | MAGTP | Performs various operations on floppy disks, magnetic tapes,... |
 | [DirectOpen](#220b-directopen-dopen) | [220B](#220b-directopen-dopen) | DOPEN | Opens a file. Files must be opened before they can be access... |
 | [DisableEscape](#71b-disableescape-descf) | [71B](#71b-disableescape-descf) | DESCF | The ESCAPE key on the terminal normally terminates a program... |
-| [DISABLELOCAL](#277b-disablelocal-dlofu) | [277B](#277b-disablelocal-dlofu) | DLOFU | You may log in on remote computers through the COSMOS data n... |
+| [DisableLocal](#277b-disablelocal-dlofu) | [277B](#277b-disablelocal-dlofu) | DLOFU | You may log in on remote computers through the COSMOS data n... |
 | [DisableRTStart](#137b-disablertstart-rtoff) | [137B](#137b-disablertstart-rtoff) | RTOFF | Disables start of RT programs. No RT program can be started ... |
 | [DisAssemble](#401b-disassemble-diass) | [401B](#401b-disassemble-diass) | DIASS | Disassembles one machine instruction on the ND-500. Output i... |
-| [DMAFunction](#333b-dmafunction-udma) | [333B](#333b-dmafunction-udma) | UDMA | Monitor call 333B - DMAFunction... |
+| [DiskMirroring](#331b-diskmirroring-msysu) | [331B](#331b-diskmirroring-msysu) | MSYSU | Disk-mirroring control (manual section 2.14). Provides 16 su... |
+| [DMACBreakpoint](#51b-dmacbreakpoint-dmac) | [51B](#51b-dmacbreakpoint-dmac) | DMAC | ND-100 debug monitor call: assembly (DMAC) breakpoints (manu... |
+| [DMAFunction](#333b-dmafunction-udma) | [333B](#333b-dmafunction-udma) | UDMA | Various DMA functions for Direct Memory Access operations.... |
+| [DVIO](#511b-dvio-dvio) | [511B](#511b-dvio-dvio) | DVIO | ND-500 device I/O monitor call: outputs a prompt string to a... |
 | [EnableEscape](#72b-enableescape-eescf) | [72B](#72b-enableescape-eescf) | EESCF | Enables the ESCAPE key on the terminal. The ESCAPE key norma... |
 | [EnableLocal](#276b-enablelocal-elofu) | [276B](#276b-enablelocal-elofu) | ELOFU | You may log in on remote computers through the COSMOS data n... |
 | [EnableRTStart](#136b-enablertstart-rton) | [136B](#136b-enablertstart-rton) | RTON | RTON RT programs cannot be started after DisableRTStart has ... |
 | [ErrorMessage](#65b-errormessage-qerms) | [65B](#65b-errormessage-qerms) | QERMS | Displays a file system error message. Appendix A shows the m... |
 | [ErrorReturn](#400b-errorreturn-macroe) | [400B](#400b-errorreturn-macroe) | MACROE | Terminates the program and sets an error code. The error cod... |
+| [EventSystem](#352b-eventsystem-event) | [352B](#352b-eventsystem-event) | EVENT | Multifunction monitor call giving access to the SINTRAN III ... |
 | [ExactDelayStart](#126b-exactdelaystart-dset) | [126B](#126b-exactdelaystart-dset) | DSET | Sets an RT program to start after a given period. It is then... |
 | [ExactInterval](#130b-exactinterval-dintv) | [130B](#130b-exactinterval-dintv) | DINTV | Prepares an RT program for periodic execution. The interval ... |
 | [ExactStartup](#127b-exactstartup-dabst) | [127B](#127b-exactstartup-dabst) | DABST | Starts an RT program at a specific time. The time is given i... |
@@ -314,7 +357,7 @@
 | [FileNotAsSegment](#413b-filenotassegment-fscdnt) | [413B](#413b-filenotassegment-fscdnt) | FSCDNT | Disconnects a file as a segment in your domain. FileAsSegmen... |
 | [FileSystemFunction](#327b-filesystemfunction-fsmty) | [327B](#327b-filesystemfunction-fsmty) | FSMTY | Multifunction monitor call to make sure that an uncontrolled... |
 | [FixContiguous](#160b-fixcontiguous-fixc) | [160B](#160b-fixcontiguous-fixc) | FIXC | Places a segment in physical memory. Its pages will no longe... |
-| [FixInMemory](#410b-fixinmemory-fixmem) | [410B](#410b-fixinmemory-fixmem) | FIXMEM | Fixes a logical segment of your domain in physical memory. Y... |
+| [FixInMemory](#410b-fixinmemory-fixmem) | [410B](#410b-fixinmemory-fixmem) | FIXMEM | Fixes a logical segment (either whole or in part) of a user'... |
 | [FixIOArea](#404b-fixioarea-iofix) | [404B](#404b-fixioarea-iofix) | IOFIX | Fixes an address area in a domain in physical memory. The me... |
 | [FixScattered](#115b-fixscattered-fix) | [115B](#115b-fixscattered-fix) | FIX | Place a segment in physical memory. Its pages will no longer... |
 | [ForceRelease](#125b-forcerelease-prlrs) | [125B](#125b-forcerelease-prlrs) | PRLRS | Releases a device reserved by an RT program other than that ... |
@@ -325,6 +368,7 @@
 | [GetAddressArea](#222b-getaddressarea-gbsiz) | [222B](#222b-getaddressarea-gbsiz) | GBSIZ | Gets the size of your address area. Your address area may co... |
 | [GetAllFileIndexes](#217b-getallfileindexes-guioi) | [217B](#217b-getallfileindexes-guioi) | GUIOI | Gets the directory index, the user index, and the object ind... |
 | [GetBasicTime](#11b-getbasictime-time) | [11B](#11b-getbasictime-time) | TIME | **Time**... |
+| [GetBreakpointInfo](#46b-getbreakpointinfo-gbrk) | [46B](#46b-getbreakpointinfo-gbrk) | GBRK | ND-100 debug monitor call: get information on a debug breakp... |
 | [GetBytesInFile](#62b-getbytesinfile-rmax) | [62B](#62b-getbytesinfile-rmax) | RMAX | Gets the number of bytes in a file. Only the bytes containin... |
 | [GetCurrentTime](#113b-getcurrenttime-clock) | [113B](#113b-getcurrenttime-clock) | CLOCK | Gets the current system time and date.... |
 | [GetDefaultDir](#250b-getdefaultdir-fdfdi) | [250B](#250b-getdefaultdir-fdfdi) | FDFDI | Gets the user’s default directory. The directory index and t... |
@@ -350,16 +394,19 @@
 | [GetRTAddress](#151b-getrtaddress-grtda) | [151B](#151b-getrtaddress-grtda) | GRTDA | Gets the address of an RT description. You specify the name ... |
 | [GetRTDescr](#27b-getrtdescr-rtdsc) | [27B](#27b-getrtdescr-rtdsc) | RTDSC | Reads an RT description. The RT description contains various... |
 | [GetRTName](#152b-getrtname-grtna) | [152B](#152b-getrtname-grtna) | GRTNA | Gets the name of an RT program. You specify the RT descripti... |
-| [GetScratchSegment](#422b-getscratchsegment-gswsp) | [422B](#422b-getscratchsegment-gswsp) | GSWSP | Connects an empty data segment to the user's domain and reserves space for it on the swap file. The segment is assigned the default name "SCRATCH-SEGMENT:DSEG". |
+| [GetScratchSegment](#422b-getscratchsegment-gswsp) | [422B](#422b-getscratchsegment-gswsp) | GSWSP | Connects an empty data segment to the user's domain and rese... |
 | [GetSegmentEntry](#53b-getsegmententry-rsegm) | [53B](#53b-getsegmententry-rsegm) | RSEGM | Gets information about a segment in the ND-100. The monitor ... |
 | [GetSegmentNo](#322b-getsegmentno-gsgno) | [322B](#322b-getsegmentno-gsgno) | GSGNO | Gets the number of a segment in the ND-100. You specify the ... |
+| [GetSIBASMessage](#305b-getsibasmessage-msibb) | [305B](#305b-getsibasmessage-msibb) | MSIBB | Retrieves a message from the SIBAS database system (server s... |
 | [GetSpoolingEntry](#55b-getspoolingentry-rsqpe) | [55B](#55b-getspoolingentry-rsqpe) | RSQPE | Gets the next spooling queue entry, that is, the next file t... |
 | [GetStartByte](#75b-getstartbyte-reabt) | [75B](#75b-getstartbyte-reabt) | REABT | Gets the number of the next byte to access in a file. The by... |
+| [GetStopInfo](#407b-getstopinfo-tpstra) | [407B](#407b-getstopinfo-tpstra) | TPSTRA | Stop process and return information (manual section 2.14, sh... |
 | [GetSystemInfo](#262b-getsysteminfo-cpust) | [262B](#262b-getsysteminfo-cpust) | CPUST | Gets various system information. The system number, the CPU ... |
 | [GetTerminalMode](#306b-getterminalmode-gtmod) | [306B](#306b-getterminalmode-gtmod) | GTMOD | Gets the terminal mode. The terminal mode tells how the term... |
 | [GetTerminalType](#16b-getterminaltype-mgtty) | [16B](#16b-getterminaltype-mgtty) | MGTTY | Gets the terminal type. The terminal type tells SINTRAN III ... |
 | [GetTimeUsed](#114b-gettimeused-tused) | [114B](#114b-gettimeused-tused) | TUSED | Gets the time you have used the CPU since you logged in. In ... |
 | [GetTrapReason](#505b-gettrapreason-gerrcod) | [505B](#505b-gettrapreason-gerrcod) | GERRCOD | Gets the error code from the swapper process. This is only r... |
+| [GetTypeRing](#45b-gettypering-gtypr) | [45B](#45b-gettypering-gtypr) | GTYPR | Return file/device information for a unit. Given an open-fil... |
 | [GetUserEntry](#44b-getuserentry-ruser) | [44B](#44b-getuserentry-ruser) | RUSER | Gets information about a user. The user entry in the directo... |
 | [GetUserName](#214b-getusername-gusna) | [214B](#214b-getusername-gusna) | GUSNA | Gets the name of a user. The user may be on a remote compute... |
 | [GetUserParam](#57b-getuserparam-pagei) | [57B](#57b-getuserparam-pagei) | PAGEI | Gets information about why the last program terminated. Ther... |
@@ -372,28 +419,36 @@
 | [InBufferSpace](#66b-inbufferspace-isize) | [66B](#66b-inbufferspace-isize) | ISIZE | Gets the current number of bytes in the input buffer. Termin... |
 | [InBufferState](#313b-inbufferstate-ibrisz) | [313B](#313b-inbufferstate-ibrisz) | IBRISZ | Gets information about an input buffer. The current number o... |
 | [InByte](#1b-inbyte-inbt) | [1B](#1b-inbyte-inbt) | INBT | Reads one byte from a character device, e.g. a terminal or a... |
-| [InputString](#503b-inputstring-dvinst) | [503B](#503b-inputstring-dvinst) | DVINST | Reads a string from a device, e.g., a terminal or an opened ... |
-| [INSTRING](#161b-instring-instr) | [161B](#161b-instring-instr) | INSTR | Reads a string of characters from a peripheral device, e.g. ... |
+| [InputString](#503b-inputstring-dvinst) | [503B](#503b-inputstring-dvinst) | DVINST | Reads a string from a device, e.g. a terminal or an opened f... |
+| [InString](#161b-instring-instr) | [161B](#161b-instring-instr) | INSTR | Reads a string of characters from a peripheral device, e.g. ... |
 | [InUpTo8Bytes](#21b-inupto8bytes-m8inb) | [21B](#21b-inupto8bytes-m8inb) | M8INB | See also In8Bytes, InByte, InString, In4x2Bytes, and Out8Byt... |
 | [IOInstruction](#31b-ioinstruction-exiox) | [31B](#31b-ioinstruction-exiox) | EXIOX | Executes an IOX machine instruction. The IOX instruction han... |
 | [JumpToSegment](#132b-jumptosegment-mcall) | [132B](#132b-jumptosegment-mcall) | MCALL | Calls a routine on another segment in the ND-100. You can di... |
 | [LAMUFunction](#315b-lamufunction-mlamu) | [315B](#315b-lamufunction-mlamu) | MLAMU | Performs various functions on the LAMU system. A LAMU is a l... |
-| [LogInStart](#326b-loginstart-mlogi) | [326B](#326b-loginstart-mlogi) | MLOGI | Allowed in RT programs (ring ≥ 1), and in all programs run b... |
+| [LogInStart](#326b-loginstart-mlogi) | [326B](#326b-loginstart-mlogi) | MLOGI | Logs in a user on a terminal and starts a subsystem.... |
 | [MaxPagesInMemory](#417b-maxpagesinmemory-mxpisg) | [417B](#417b-maxpagesinmemory-mxpisg) | MXPISG | Sets the maximum number of pages a segment may have in physi... |
 | [MemoryAllocation](#61b-memoryallocation-fixc5) | [61B](#61b-memoryallocation-fixc5) | FIXC5 | Fixes or unfixes ND-100 segments to be used by the ND-500 Mo... |
 | [MemoryUnfix](#411b-memoryunfix-unfixm) | [411B](#411b-memoryunfix-unfixm) | UNFIXM | Releases a fixed segment in your domain from physical memory... |
+| [MTAFunction](#345b-mtafunction-mtad) | [345B](#345b-mtafunction-mtad) | MTAD | MTA (multi-terminal access / terminal-line) function (manual... |
+| [MultipleDataTransfer](#515b-multipledatatransfer-5mtrans) | [515B](#515b-multipledatatransfer-5mtrans) | 5MTRANS | Fast disk transfer / event / start service for the ND-500. P... |
+| [N500M](#60b-n500m-nd500function) | [60B](#60b-n500m-nd500function) | ND500Function | ND-500 Monitor Function - The primary way ND-100 programs co... |
+| [ND500MagTape](#266b-nd500magtape-500mt) | [266B](#266b-nd500magtape-500mt) | 500MT | ND-500 magnetic-tape access (manual section 2.14, short name... |
+| [ND500ReadFile](#264b-nd500readfile-500rf) | [264B](#264b-nd500readfile-500rf) | 500RF | ND-500 read file (manual section 2.14, short name 500RF). UN... |
 | [ND500TimeOut](#514b-nd500timeout-5tmout) | [514B](#514b-nd500timeout-5tmout) | 5TMOUT | Suspends the execution of an ND-500 program for a given time... |
+| [ND500WriteFile](#265b-nd500writefile-500wf) | [265B](#265b-nd500writefile-500wf) | 500WF | ND-500 write file (manual section 2.14, short name 500WF). U... |
 | [NewFileVersion](#253b-newfileversion-craln) | [253B](#253b-newfileversion-craln) | CRALN | Creates new versions of a file. You may create new versions ... |
 | [NewUser](#241b-newuser-suscn) | [241B](#241b-newuser-suscn) | SUSCN | Switches the user name you are logged in under. The command ... |
 | [NoInterruptStart](#107b-nointerruptstart-dscnt) | [107B](#107b-nointerruptstart-dscnt) | DSCNT | StartOnInterrupt connects an RT program to interrupts from a... |
-| [NormalPageTable](#34b-normalpagetable-altoff) | [34B](#34b-normalpagetable-altoff) | ALTOFF | **ALTOFF** Sets the alternative page table equal to the norm... |
+| [NormalPageTable](#34b-normalpagetable-altoff) | [34B](#34b-normalpagetable-altoff) | ALTOFF | Sets the alternative page table equal to the normal page tab... |
 | [NoWaitSwitch](#36b-nowaitswitch-nowt) | [36B](#36b-nowaitswitch-nowt) | NOWT | Switches No Wait on and off. No Wait is useful for input fro... |
+| [NucleusFunction](#347b-nucleusfunction-nucl) | [347B](#347b-nucleusfunction-nucl) | NUCL | Nucleus function (manual section 2.14, short name NUCL). UNV... |
 | [OctobusFunction](#324b-octobusfunction-octio) | [324B](#324b-octobusfunction-octio) | OCTIO | Performs various functions on an old Octobus (earlier than v... |
 | [OffEscLocalFunction](#303b-offesclocalfunction-eloff) | [303B](#303b-offesclocalfunction-eloff) | ELOFF | Delays the escape and local functions for your terminal. The... |
 | [OldUser](#242b-olduser-ruscn) | [242B](#242b-olduser-ruscn) | RUSCN | Switches back to the user name you were logged in under befo... |
-| [ONESCLOCALFUNCTION](#302b-onesclocalfunction-elon) | [302B](#302b-onesclocalfunction-elon) | ELON | Enables delayed escape and local functions for your terminal... |
+| [OnEscLocalFunction](#302b-onesclocalfunction-elon) | [302B](#302b-onesclocalfunction-elon) | ELON | Enables delayed escape and local functions for your terminal... |
 | [OpenFile](#50b-openfile-open) | [50B](#50b-openfile-open) | OPEN | Opens a file. You cannot access a file before you open it. S... |
-| [OpenFileInfo](#257b-openfileinfo-fopen) | [257B](#257b-openfileinfo-fopen) | FOPEN | Monitor call 257B - OpenFileInfo... |
+| [OpenFileByIndex](#351b-openfilebyindex-iopen) | [351B](#351b-openfilebyindex-iopen) | IOPEN | Open a file by its directory, user and file-object indexes (... |
+| [OpenFileInfo](#257b-openfileinfo-fopen) | [257B](#257b-openfileinfo-fopen) | FOPEN | Gets information about an open file. You specify the file na... |
 | [Out8Bytes](#24b-out8bytes-b8out) | [24B](#24b-out8bytes-b8out) | B8OUT | Writes 8 bytes to a character device, e.g. a terminal. All 8... |
 | [OutBufferSpace](#67b-outbufferspace-osize) | [67B](#67b-outbufferspace-osize) | OSIZE | Gets the number of free bytes in the output buffer (number o... |
 | [OutByte](#2b-outbyte-outbt) | [2B](#2b-outbyte-outbt) | OUTBT | Writes one byte to a character device, e.g. a terminal or an... |
@@ -402,7 +457,9 @@
 | [OutputString](#504b-outputstring-dvouts) | [504B](#504b-outputstring-dvouts) | DVOUTS | Writes a string to a device, e.g. a terminal or an opened fi... |
 | [OutString](#162b-outstring-outst) | [162B](#162b-outstring-outst) | OUTST | Writes a string of characters to a peripheral file, e.g., a ... |
 | [OutUpTo8Bytes](#22b-outupto8bytes-m8out) | [22B](#22b-outupto8bytes-m8out) | M8OUT | Writes up to 8 characters to a device, e.g. a terminal or an... |
-| [PIOCFunction](#255b-piocfunction-piocm) | [255B](#255b-piocfunction-piocm) | PIOCM | PIOC is a programmable input and output processor primarily used in data communication to handle networks like X.25 and Ethernet... |
+| [Performance](#344b-performance-perf0) | [344B](#344b-performance-perf0) | PERF0 | Performance measurement / monitoring function (manual sectio... |
+| [PIOCFunction](#255b-piocfunction-piocm) | [255B](#255b-piocfunction-piocm) | PIOCM | PIOC is a programmable input and output processor primarily ... |
+| [PlaceSegment](#441b-placesegment-place) | [441B](#441b-placesegment-place) | PLACE | Place a program or data segment (ND-500/5000 only). Maps a p... |
 | [PrivInstruction](#146b-privinstruction-ipriv) | [146B](#146b-privinstruction-ipriv) | IPRIV | Executes a privileged machine instruction on the ND-100. Pri... |
 | [ReadADChannel](#37b-readadchannel-airdw) | [37B](#37b-readadchannel-airdw) | AIRDW | Reads an analog to digital channel.... |
 | [ReadBlock](#7b-readblock-rpage) | [7B](#7b-readblock-rpage) | RPAGE | Reads randomly from a file. You read one block at a time. Th... |
@@ -410,7 +467,8 @@
 | [ReadFromFile](#117b-readfromfile-rfile) | [117B](#117b-readfromfile-rfile) | RFILE | Reads any number of bytes from a file. The read operation mu... |
 | [ReadObjectEntry](#41b-readobjectentry-robje) | [41B](#41b-readobjectentry-robje) | ROBJE | Gets information about an opened file. An object entry descr... |
 | [ReadScratchFile](#5b-readscratchfile-rdisk) | [5B](#5b-readscratchfile-rdisk) | RDISK | Reads randomly from the scratch file. One block is transferr... |
-| [READSYSTEMRECORD](#340b-readsystemrecord-rsrec) | [340B](#340b-readsystemrecord-rsrec) | RSREC | Used to read the system record into a buffer.... |
+| [ReadSystemRecord](#340b-readsystemrecord-rsrec) | [340B](#340b-readsystemrecord-rsrec) | RSREC | Used to read the system record into a buffer.... |
+| [ReadWriteSegment](#350b-readwritesegment-rwseg) | [350B](#350b-readwritesegment-rwseg) | RWSEG | Read or write a single location on a segment or in physical ... |
 | [ReentrantSegment](#212b-reentrantsegment-sreen) | [212B](#212b-reentrantsegment-sreen) | SREEN | Connects a reentrant segment to your two current segments. A... |
 | [ReleaseDir](#247b-releasedir-rldir) | [247B](#247b-releasedir-rldir) | RLDIR | Releases a directory. The directory must have been reserved ... |
 | [ReleaseResource](#123b-releaseresource-reles) | [123B](#123b-releaseresource-reles) | RELES | Releases a reserved device or file. The resource can then be... |
@@ -424,8 +482,10 @@
 | [SegmentFunction](#341b-segmentfunction-sgmty) | [341B](#341b-segmentfunction-sgmty) | SGMTY | This is a multifunction monitor call used to change the acti... |
 | [SegmentOverlay](#323b-segmentoverlay-splre) | [323B](#323b-segmentoverlay-splre) | SPLRE | Used to build multisegment programs in the ND-100. It is mai... |
 | [SegmentToPageTable](#157b-segmenttopagetable-entsg) | [157B](#157b-segmenttopagetable-entsg) | ENTSG | Enters a routine as a direct task or as a device driver, and... |
+| [SendSIBASMessage](#304b-sendsibasmessage-mapsib) | [304B](#304b-sendsibasmessage-mapsib) | MAPSIB | Sends a request message to the SIBAS database system (SIBAS ... |
 | [SetBlockSize](#76b-setblocksize-setbs) | [76B](#76b-setblocksize-setbs) | SETBS | Sets the block size of an opened file. Monitor calls which r... |
 | [SetBreak](#4b-setbreak-brkm) | [4B](#4b-setbreak-brkm) | BRKM | Sets the break characters for a terminal. Normally, a progra... |
+| [SetBreakpoint](#47b-setbreakpoint-sbrk) | [47B](#47b-setbreakpoint-sbrk) | SBRK | ND-100 debug monitor call: start a program to be debugged / ... |
 | [SetClock](#111b-setclock-updat) | [111B](#111b-setclock-updat) | UPDAT | Gives new values to the computer's clock and calendar. If th... |
 | [SetCommandBuffer](#12b-setcommandbuffer-setcm) | [12B](#12b-setcommandbuffer-setcm) | SETCM | Transfers a string to the command buffer. The command buffer... |
 | [SetEcho](#3b-setecho-echom) | [3B](#3b-setecho-echom) | ECHOM | When you press a key on the terminal, a character is normall... |
@@ -436,6 +496,7 @@
 | [SetND500Param](#436b-setnd500param-5paset) | [436B](#436b-setnd500param-5paset) | 5PASET | Sets information about an ND-500 program. Use GetND500Param ... |
 | [SetObjectEntry](#216b-setobjectentry-dwobj) | [216B](#216b-setobjectentry-dwobj) | DWOBJ | Changes the description of a file. An object entry describes... |
 | [SetOutputFlags](#403b-setoutputflags-wflag) | [403B](#403b-setoutputflags-wflag) | WFLAG | ND-100 and ND-500 programs may communicate through two 32-bi... |
+| [SetOutRegisters](#166b-setoutregisters-dolw) | [166B](#166b-setoutregisters-dolw) | DOLW | Set device-interface (output) registers (manual section 2.14... |
 | [SetPeripheralName](#234b-setperipheralname-spefi) | [234B](#234b-setperipheralname-spefi) | SPEFI | Defines a peripheral file, e.g. a printer. You connect a fil... |
 | [SetPermanentOpen](#236b-setpermanentopen-sperd) | [236B](#236b-setpermanentopen-sperd) | SPERD | Sets a file permanently open. The file is not closed by Clos... |
 | [SetProcessName](#425b-setprocessname-sprnam) | [425B](#425b-setprocessname-sprnam) | SPRNAM | Defines a new name for your process.... |
@@ -448,6 +509,7 @@
 | [SetTerminalName](#275b-setterminalname-strfi) | [275B](#275b-setterminalname-strfi) | STRFI | Defines the file name to be used for terminals. This is norm... |
 | [SetTerminalType](#17b-setterminaltype-mstty) | [17B](#17b-setterminaltype-mstty) | MSTTY | Sets the type of a terminal. The terminal type tells SINTRAN... |
 | [SetUserParam](#56b-setuserparam-paset) | [56B](#56b-setuserparam-paset) | PASET | Sets information about a background program. Use GetUserPara... |
+| [SIBASFunction](#432b-sibasfunction-sibfu) | [432B](#432b-sibasfunction-sibfu) | SIBFU | Various SIBAS functions (manual section 2.14, short name SIB... |
 | [StartOnInterrupt](#106b-startoninterrupt-conct) | [106B](#106b-startoninterrupt-conct) | CONCT | StartOnInterrupt connects an RT program to interrupts from a... |
 | [StartProcess](#500b-startprocess-startp) | [500B](#500b-startprocess-startp) | STARTP | Starts a process in the ND-500. You identify the process wit... |
 | [StartRTProgram](#100b-startrtprogram-rt) | [100B](#100b-startrtprogram-rt) | RT | Starts an RT program. The program is moved to the execution ... |
@@ -459,7 +521,8 @@
 | [SuspendProgram](#104b-suspendprogram-hold) | [104B](#104b-suspendprogram-hold) | HOLD | Suspends the execution of your program for a given time. The... |
 | [SwitchProcess](#502b-switchprocess-switchp) | [502B](#502b-switchprocess-switchp) | SWITCHP | Sets the current process in a wait state. Restarts another p... |
 | [SwitchUserBreak](#405b-switchuserbreak-ustrk) | [405B](#405b-switchuserbreak-ustrk) | USTRK | Switches user-defined escape handling on and off. The user-d... |
-| [TERMINAL](#336b-terminal-iomty) | [336B](#336b-terminal-iomty) | IOMTY | This I/O multifunction monitor call is used to change the at... |
+| [SystemControl](#261b-systemcontrol-synct) | [261B](#261b-systemcontrol-synct) | SYNCT | System control of a device (manual section 2.14, short name ... |
+| [Terminal](#336b-terminal-iomty) | [336B](#336b-terminal-iomty) | IOMTY | This I/O multifunction monitor call is used to change the at... |
 | [TerminalLineInfo](#332b-terminallineinfo-trepp) | [332B](#332b-terminallineinfo-trepp) | TREPP | Gets information about a terminal line. You may also enable ... |
 | [TerminalMode](#52b-terminalmode-termo) | [52B](#52b-terminalmode-termo) | TERMO | Selects various terminal functions. You may stop output on f... |
 | [TerminalNoWait](#307b-terminalnowait-tnowai) | [307B](#307b-terminalnowait-tnowai) | TNOWAI | Switches No Wait on and off. No Wait is useful for input fro... |
@@ -467,9 +530,13 @@
 | [TerminationHandling](#206b-terminationhandling-edtrm) | [206B](#206b-terminationhandling-edtrm) | EDTRM | Switches termination handling on and off.... |
 | [TimeOut](#267b-timeout-tmout) | [267B](#267b-timeout-tmout) | TMOUT | Suspends the execution of your program for a given time. The... |
 | [ToErrorDevice](#142b-toerrordevice-ermon) | [142B](#142b-toerrordevice-ermon) | ERMON | Outputs a user-defined, real-time error. The error message i... |
-| [TRANSFERDATA](#335b-transferdata-exabs) | [335B](#335b-transferdata-exabs) | EXABS | Transfers data between physical memory and a mass-storage de... |
-| [TranslateAddress](#430b-translateaddress-adrioo) | [430B](#430b-translateaddress-adrioo) | ADRIOO | The call formats are marked from a-i. All formats give statu... |
+| [TransferData](#335b-transferdata-exabs) | [335B](#335b-transferdata-exabs) | EXABS | Transfers data between physical memory and a mass-storage de... |
+| [TranslateAddress](#430b-translateaddress-adr100) | [430B](#430b-translateaddress-adr100) | ADR100 | Translates an ND-500 logical address to an ND-100 physical a... |
+| [UEAdministrator](#321b-ueadministrator-ueadm) | [321B](#321b-ueadministrator-ueadm) | UEADM | Handle User Environment (administrator) (manual section 2.14... |
+| [UELAMUFunction](#342b-uelamufunction-adp) | [342B](#342b-uelamufunction-adp) | ADP | User-Environment LAMU (Logical Address Mapping Unit) functio... |
+| [UELogin](#320b-uelogin-uelog) | [320B](#320b-uelogin-uelog) | UELOG | User Environment login (manual section 2.14) - logs a user i... |
 | [UnfixSegment](#116b-unfixsegment-unfix) | [116B](#116b-unfixsegment-unfix) | UNFIX | Releases a fixed segment and removes it from the Page Index ... |
+| [UserControl](#260b-usercontrol-uscnt) | [260B](#260b-usercontrol-uscnt) | USCNT | Set user control of a device (manual section 2.14, short nam... |
 | [UserDef0](#170b-userdef0-us0) | [170B](#170b-userdef0-us0) | US0 | User-defined monitor call. You can implement up to 8 monitor... |
 | [UserDef1](#171b-userdef1-us1) | [171B](#171b-userdef1-us1) | US1 | User-defined monitor call. You can implement up to 8 monitor... |
 | [UserDef2](#172b-userdef2-us2) | [172B](#172b-userdef2-us2) | US2 | User-defined monitor call. You can implement up to 8 monitor... |
@@ -480,11 +547,14 @@
 | [UserDef7](#177b-userdef7-us7) | [177B](#177b-userdef7-us7) | US7 | User-defined monitor call. You can implement up to 8 monitor... |
 | [WaitForRestart](#135b-waitforrestart-rtwt) | [135B](#135b-waitforrestart-rtwt) | RTWT | Sets the RT program in a waiting state. It is restarted by S... |
 | [WarningMessage](#64b-warningmessage-ermsg) | [64B](#64b-warningmessage-ermsg) | ERMSG | Outputs a file system error message. Appendix A shows the me... |
+| [WCI](#20b-wci-wci) | [20B](#20b-wci-wci) | WCI | Internal monitor call WCI (the manual section 2.14 table giv... |
 | [WriteBlock](#10b-writeblock-wpage) | [10B](#10b-writeblock-wpage) | WPAGE | Writes randomly to a file. You write one block at a time. Th... |
 | [WriteDirEntry](#311b-writedirentry-wdien) | [311B](#311b-writedirentry-wdien) | WDIEN | Changes the information about a directory. The complete cont... |
 | [WriteDiskPage](#271b-writediskpage-wdpag) | [271B](#271b-writediskpage-wdpag) | WDPAG | Writes to one or more pages in a directory. Any page can be ... |
 | [WriteScratchFile](#6b-writescratchfile-wdisk) | [6B](#6b-writescratchfile-wdisk) | WDISK | Writes randomly to the scratch file. One block is transferre... |
 | [WriteToFile](#120b-writetofile-wfile) | [120B](#120b-writetofile-wfile) | WFILE | Writes any number of bytes to a file. The read operation mus... |
+| [XMSGCallA](#512b-xmsgcalla-a5xmsg) | [512B](#512b-xmsgcalla-a5xmsg) | A5XMSG | ND-500 XMSG gateway (non-buffer convention). Provides the ND... |
+| [XMSGCallB](#513b-xmsgcallb-b5xmsg) | [513B](#513b-xmsgcallb-b5xmsg) | B5XMSG | ND-500 XMSG gateway (buffer-carrying convention). Identical ... |
 | [XMSGFunction](#200b-xmsgfunction-xmsg) | [200B](#200b-xmsgfunction-xmsg) | XMSG | Performs various data communication functions. All types of ... |
 
 ---
@@ -493,20 +563,28 @@
 
 | Short Name | Name | Octal | Description |
 |------------|------|-------|-------------|
+| **500MT** | [ND500MagTape](#266b-nd500magtape-500mt) | [266B](#266b-nd500magtape-500mt) | ND-500 magnetic-tape access (manual section 2.14, short name... |
+| **500RF** | [ND500ReadFile](#264b-nd500readfile-500rf) | [264B](#264b-nd500readfile-500rf) | ND-500 read file (manual section 2.14, short name 500RF). UN... |
+| **500WF** | [ND500WriteFile](#265b-nd500writefile-500wf) | [265B](#265b-nd500writefile-500wf) | ND-500 write file (manual section 2.14, short name 500WF). U... |
+| **5MTRANS** | [MultipleDataTransfer](#515b-multipledatatransfer-5mtrans) | [515B](#515b-multipledatatransfer-5mtrans) | Fast disk transfer / event / start service for the ND-500. P... |
 | **5PAGET** | [GetND500Param](#437b-getnd500param-5paget) | [437B](#437b-getnd500param-5paget) | Gets information about why the last ND-500 program terminate... |
 | **5PASET** | [SetND500Param](#436b-setnd500param-5paset) | [436B](#436b-setnd500param-5paset) | Sets information about an ND-500 program. Use GetND500Param ... |
+| **5SIBMO** | [AnswerSIBAS](#506b-answersibas-5sibmo) | [506B](#506b-answersibas-5sibmo) | Services a SIBAS-server request coming from the ND-500. Vali... |
 | **5TMOUT** | [ND500TimeOut](#514b-nd500timeout-5tmout) | [514B](#514b-nd500timeout-5tmout) | Suspends the execution of an ND-500 program for a given time... |
+| **A5XMSG** | [XMSGCallA](#512b-xmsgcalla-a5xmsg) | [512B](#512b-xmsgcalla-a5xmsg) | ND-500 XMSG gateway (non-buffer convention). Provides the ND... |
 | **ABORT** | [StopRTProgram](#105b-stoprtprogram-abort) | [105B](#105b-stoprtprogram-abort) | Stops an RT program. It is removed from the time or executio... |
 | **ABSET** | [StartupTime](#102b-startuptime-abset) | [102B](#102b-startuptime-abset) | Starts an RT program at a specified time of the day. The RT ... |
 | **ABSTR** | [DataTransfer](#131b-datatransfer-abstr) | [131B](#131b-datatransfer-abstr) | Transfers data between physical memory and a mass-storage de... |
-| **ADRIOO** | [TranslateAddress](#430b-translateaddress-adrioo) | [430B](#430b-translateaddress-adrioo) | The call formats are marked from a-i. All formats give statu... |
+| **ADP** | [UELAMUFunction](#342b-uelamufunction-adp) | [342B](#342b-uelamufunction-adp) | User-Environment LAMU (Logical Address Mapping Unit) functio... |
+| **ADR100** | [TranslateAddress](#430b-translateaddress-adr100) | [430B](#430b-translateaddress-adr100) | Translates an ND-500 logical address to an ND-100 physical a... |
 | **AIRDW** | [ReadADChannel](#37b-readadchannel-airdw) | [37B](#37b-readadchannel-airdw) | Reads an analog to digital channel.... |
-| **ALTOFF** | [NormalPageTable](#34b-normalpagetable-altoff) | [34B](#34b-normalpagetable-altoff) | **ALTOFF** Sets the alternative page table equal to the norm... |
+| **ALTOFF** | [NormalPageTable](#34b-normalpagetable-altoff) | [34B](#34b-normalpagetable-altoff) | Sets the alternative page table equal to the normal page tab... |
 | **ALTON** | [AltPageTable](#33b-altpagetable-alton) | [33B](#33b-altpagetable-alton) | Switches page table. Each page table allows you to access 12... |
 | **APSPE** | [AppendSpooling](#240b-appendspooling-apspe) | [240B](#240b-appendspooling-apspe) | Prints a file. The printer has a queue of files waiting to b... |
 | **ASSIG** | [AssignCAMACLAM](#154b-assigncamaclam-assig) | [154B](#154b-assigncamaclam-assig) | Assigns a graded LAM in the CAMAC identification table to a ... |
 | **AT5SGM** | [Attach500Segment](#440b-attach500segment-at5sgm) | [440B](#440b-attach500segment-at5sgm) | Maps a logical ND-500 data segment onto shared ND-100/ND-500... |
 | **B41NW** | [In4x2Bytes](#63b-in4x2bytes-b41nw) | [63B](#63b-in4x2bytes-b41nw) | Reads 8 bytes from a word-oriented or character-oriented dev... |
+| **B5XMSG** | [XMSGCallB](#513b-xmsgcallb-b5xmsg) | [513B](#513b-xmsgcallb-b5xmsg) | ND-500 XMSG gateway (buffer-carrying convention). Identical ... |
 | **B8INB** | [In8Bytes](#23b-in8bytes-b8inb) | [23B](#23b-in8bytes-b8inb) | Reads 8 bytes from a device. The input is fast, but the moni... |
 | **B8OUT** | [Out8Bytes](#24b-out8bytes-b8out) | [24B](#24b-out8bytes-b8out) | Writes 8 bytes to a character device, e.g. a terminal. All 8... |
 | **BCLOS** | [BackupClose](#252b-backupclose-bclos) | [252B](#252b-backupclose-bclos) | Closes a file. The version number and the last date accessed... |
@@ -523,6 +601,7 @@
 | **COBUF** | [ClearOutBuffer](#14b-clearoutbuffer-cobuf) | [14B](#14b-clearoutbuffer-cobuf) | Clears a device output buffer. Output to character devices, ... |
 | **COMMND** | [CallCommand](#70b-callcommand-commnd) | [70B](#70b-callcommand-commnd) | Executes a SINTRAN III command from a program. The program t... |
 | **CONCT** | [StartOnInterrupt](#106b-startoninterrupt-conct) | [106B](#106b-startoninterrupt-conct) | StartOnInterrupt connects an RT program to interrupts from a... |
+| **CONFG** | [Configuration](#343b-configuration-confg) | [343B](#343b-configuration-confg) | System configuration read/write (manual sections 2.14 and 2.... |
 | **COPAG** | [CopyPage](#251b-copypage-copag) | [251B](#251b-copypage-copag) | Copies file pages between two opened files. One of the files... |
 | **CPUST** | [GetSystemInfo](#262b-getsysteminfo-cpust) | [262B](#262b-getsysteminfo-cpust) | Gets various system information. The system number, the CPU ... |
 | **CRALF** | [CreateFile](#221b-createfile-cralf) | [221B](#221b-createfile-cralf) | Creates a file. The file may be indexed, contiguous, or allo... |
@@ -533,14 +612,17 @@
 | **DESCF** | [DisableEscape](#71b-disableescape-descf) | [71B](#71b-disableescape-descf) | The ESCAPE key on the terminal normally terminates a program... |
 | **DIASS** | [DisAssemble](#401b-disassemble-diass) | [401B](#401b-disassemble-diass) | Disassembles one machine instruction on the ND-500. Output i... |
 | **DINTV** | [ExactInterval](#130b-exactinterval-dintv) | [130B](#130b-exactinterval-dintv) | Prepares an RT program for periodic execution. The interval ... |
-| **DIW** | [GETINREGISTERS](#165b-getinregisters-diw) | [165B](#165b-getinregisters-diw) | Reads the device interface registers.... |
-| **DLOFU** | [DISABLELOCAL](#277b-disablelocal-dlofu) | [277B](#277b-disablelocal-dlofu) | You may log in on remote computers through the COSMOS data n... |
+| **DIW** | [GetInRegisters](#165b-getinregisters-diw) | [165B](#165b-getinregisters-diw) | Reads the device interface registers.... |
+| **DLOFU** | [DisableLocal](#277b-disablelocal-dlofu) | [277B](#277b-disablelocal-dlofu) | You may log in on remote computers through the COSMOS data n... |
+| **DMAC** | [DMACBreakpoint](#51b-dmacbreakpoint-dmac) | [51B](#51b-dmacbreakpoint-dmac) | ND-100 debug monitor call: assembly (DMAC) breakpoints (manu... |
+| **DOLW** | [SetOutRegisters](#166b-setoutregisters-dolw) | [166B](#166b-setoutregisters-dolw) | Set device-interface (output) registers (manual section 2.14... |
 | **DOPEN** | [DirectOpen](#220b-directopen-dopen) | [220B](#220b-directopen-dopen) | Opens a file. Files must be opened before they can be access... |
 | **DROBJ** | [GetObjectEntry](#215b-getobjectentry-drobj) | [215B](#215b-getobjectentry-drobj) | Gets information about a file. An object entry describes eac... |
 | **DSCNT** | [NoInterruptStart](#107b-nointerruptstart-dscnt) | [107B](#107b-nointerruptstart-dscnt) | StartOnInterrupt connects an RT program to interrupts from a... |
 | **DSET** | [ExactDelayStart](#126b-exactdelaystart-dset) | [126B](#126b-exactdelaystart-dset) | Sets an RT program to start after a given period. It is then... |
 | **DUSEL** | [StopEscapeHandling](#301b-stopescapehandling-dusel) | [301B](#301b-stopescapehandling-dusel) | Disables user-defined escape handling. The ESCAPE key termin... |
-| **DVINST** | [InputString](#503b-inputstring-dvinst) | [503B](#503b-inputstring-dvinst) | Reads a string from a device, e.g., a terminal or an opened ... |
+| **DVINST** | [InputString](#503b-inputstring-dvinst) | [503B](#503b-inputstring-dvinst) | Reads a string from a device, e.g. a terminal or an opened f... |
+| **DVIO** | [DVIO](#511b-dvio-dvio) | [511B](#511b-dvio-dvio) | ND-500 device I/O monitor call: outputs a prompt string to a... |
 | **DVOUTS** | [OutputString](#504b-outputstring-dvouts) | [504B](#504b-outputstring-dvouts) | Writes a string to a device, e.g. a terminal or an opened fi... |
 | **DWOBJ** | [SetObjectEntry](#216b-setobjectentry-dwobj) | [216B](#216b-setobjectentry-dwobj) | Changes the description of a file. An object entry describes... |
 | **ECHOM** | [SetEcho](#3b-setecho-echom) | [3B](#3b-setecho-echom) | When you press a key on the terminal, a character is normall... |
@@ -548,12 +630,13 @@
 | **EESCF** | [EnableEscape](#72b-enableescape-eescf) | [72B](#72b-enableescape-eescf) | Enables the ESCAPE key on the terminal. The ESCAPE key norma... |
 | **ELOFF** | [OffEscLocalFunction](#303b-offesclocalfunction-eloff) | [303B](#303b-offesclocalfunction-eloff) | Delays the escape and local functions for your terminal. The... |
 | **ELOFU** | [EnableLocal](#276b-enablelocal-elofu) | [276B](#276b-enablelocal-elofu) | You may log in on remote computers through the COSMOS data n... |
-| **ELON** | [ONESCLOCALFUNCTION](#302b-onesclocalfunction-elon) | [302B](#302b-onesclocalfunction-elon) | Enables delayed escape and local functions for your terminal... |
+| **ELON** | [OnEscLocalFunction](#302b-onesclocalfunction-elon) | [302B](#302b-onesclocalfunction-elon) | Enables delayed escape and local functions for your terminal... |
 | **ENTSG** | [SegmentToPageTable](#157b-segmenttopagetable-entsg) | [157B](#157b-segmenttopagetable-entsg) | Enters a routine as a direct task or as a device driver, and... |
 | **ERMON** | [ToErrorDevice](#142b-toerrordevice-ermon) | [142B](#142b-toerrordevice-ermon) | Outputs a user-defined, real-time error. The error message i... |
 | **ERMSG** | [WarningMessage](#64b-warningmessage-ermsg) | [64B](#64b-warningmessage-ermsg) | Outputs a file system error message. Appendix A shows the me... |
 | **EUSEL** | [SetEscapeHandling](#300b-setescapehandling-eusel) | [300B](#300b-setescapehandling-eusel) | Enables user-defined escape handling. When the ESCAPE key is... |
-| **EXABS** | [TRANSFERDATA](#335b-transferdata-exabs) | [335B](#335b-transferdata-exabs) | Transfers data between physical memory and a mass-storage de... |
+| **EVENT** | [EventSystem](#352b-eventsystem-event) | [352B](#352b-eventsystem-event) | Multifunction monitor call giving access to the SINTRAN III ... |
+| **EXABS** | [TransferData](#335b-transferdata-exabs) | [335B](#335b-transferdata-exabs) | Transfers data between physical memory and a mass-storage de... |
 | **EXIOX** | [IOInstruction](#31b-ioinstruction-exiox) | [31B](#31b-ioinstruction-exiox) | Executes an IOX machine instruction. The IOX instruction han... |
 | **EXPFI** | [ExpandFile](#231b-expandfile-expfi) | [231B](#231b-expandfile-expfi) | Expands the file size. You use this monitor call to increase... |
 | **FDFDI** | [GetDefaultDir](#250b-getdefaultdir-fdfdi) | [250B](#250b-getdefaultdir-fdfdi) | Gets the user’s default directory. The directory index and t... |
@@ -561,13 +644,14 @@
 | **FIX** | [FixScattered](#115b-fixscattered-fix) | [115B](#115b-fixscattered-fix) | Place a segment in physical memory. Its pages will no longer... |
 | **FIXC** | [FixContiguous](#160b-fixcontiguous-fixc) | [160B](#160b-fixcontiguous-fixc) | Places a segment in physical memory. Its pages will no longe... |
 | **FIXC5** | [MemoryAllocation](#61b-memoryallocation-fixc5) | [61B](#61b-memoryallocation-fixc5) | Fixes or unfixes ND-100 segments to be used by the ND-500 Mo... |
-| **FIXMEM** | [FixInMemory](#410b-fixinmemory-fixmem) | [410B](#410b-fixinmemory-fixmem) | Fixes a logical segment of your domain in physical memory. Y... |
+| **FIXMEM** | [FixInMemory](#410b-fixinmemory-fixmem) | [410B](#410b-fixinmemory-fixmem) | Fixes a logical segment (either whole or in part) of a user'... |
 | **FOBJN** | [GetFileIndexes](#274b-getfileindexes-fobjn) | [274B](#274b-getfileindexes-fobjn) | Gets the directory index, the user index, and the object ind... |
-| **FOPEN** | [OpenFileInfo](#257b-openfileinfo-fopen) | [257B](#257b-openfileinfo-fopen) | Monitor call 257B - OpenFileInfo... |
+| **FOPEN** | [OpenFileInfo](#257b-openfileinfo-fopen) | [257B](#257b-openfileinfo-fopen) | Gets information about an open file. You specify the file na... |
 | **FSCDNT** | [FileNotAsSegment](#413b-filenotassegment-fscdnt) | [413B](#413b-filenotassegment-fscdnt) | Disconnects a file as a segment in your domain. FileAsSegmen... |
 | **FSCNT** | [FileAsSegment](#412b-fileassegment-fscnt) | [412B](#412b-fileassegment-fscnt) | Connects a file as a segment to your domain. You can then ac... |
 | **FSMTY** | [FileSystemFunction](#327b-filesystemfunction-fsmty) | [327B](#327b-filesystemfunction-fsmty) | Multifunction monitor call to make sure that an uncontrolled... |
 | **GASGM** | [GetActiveSegment](#421b-getactivesegment-gasgm) | [421B](#421b-getactivesegment-gasgm) | Gets the name of the segments in your domain. A 2048 byte bu... |
+| **GBRK** | [GetBreakpointInfo](#46b-getbreakpointinfo-gbrk) | [46B](#46b-getbreakpointinfo-gbrk) | ND-100 debug monitor call: get information on a debug breakp... |
 | **GBSIZ** | [GetAddressArea](#222b-getaddressarea-gbsiz) | [222B](#222b-getaddressarea-gbsiz) | Gets the size of your address area. Your address area may co... |
 | **GDEVT** | [GetDeviceType](#263b-getdevicetype-gdevt) | [263B](#263b-getdevicetype-gdevt) | Gets the device type, e.g. terminal, floppy disk, mass-stora... |
 | **GDIEN** | [GetDirEntry](#244b-getdirentry-gdien) | [244B](#244b-getdirentry-gdien) | Gets information about a directory. The directory entry is r... |
@@ -575,29 +659,31 @@
 | **GERRCOD** | [GetTrapReason](#505b-gettrapreason-gerrcod) | [505B](#505b-gettrapreason-gerrcod) | Gets the error code from the swapper process. This is only r... |
 | **GETRT** | [GetOwnRTAddress](#30b-getownrtaddress-getrt) | [30B](#30b-getownrtaddress-getrt) | Gets the address of the calling program's RT description. Ba... |
 | **GETXM** | [GetErrorMessage](#334b-geterrormessage-getxm) | [334B](#334b-geterrormessage-getxm) | Gets a SINTRAN III error message text. Appendix A shows the ... |
-| **GL** | [CAMACGLRegister](#150b-camacglregister-gl) | [150B](#150b-camacglregister-gl) | Read the CAMAC GL (Graded LAM -"look at me") register or the... |
+| **GL** | [CAMACGLRegister](#150b-camacglregister-gl) | [150B](#150b-camacglregister-gl) | Read the CAMAC GL (Graded LAM - "look at me") register or th... |
 | **GNAEN** | [GetNameEntry](#245b-getnameentry-gnaen) | [245B](#245b-getnameentry-gnaen) | Gets information about devices, e.g. disks and floppy disks.... |
 | **GPRNAM** | [GetProcessNo](#426b-getprocessno-gprnam) | [426B](#426b-getprocessno-gprnam) | Gets the number of a process in the ND-500. You specify the ... |
 | **GPRNME** | [GetOwnProcessInfo](#427b-getownprocessinfo-gprnme) | [427B](#427b-getownprocessinfo-gprnme) | Gets the name and number of your own process in the ND-500. ... |
-| **GRAPH** | [GRAPHICFUNCTION](#155b-graphicfunction-graph) | [155B](#155b-graphicfunction-graph) | Executes various functions on a graphic peripheral, such as ... |
+| **GRAPH** | [GraphicFunction](#155b-graphicfunction-graph) | [155B](#155b-graphicfunction-graph) | Executes various functions on a graphic peripheral, such as ... |
 | **GRBLK** | [GetUserRegisters](#420b-getuserregisters-grblk) | [420B](#420b-getuserregisters-grblk) | SwitchUserBreak allows you to save the registers when you te... |
 | **GRTDA** | [GetRTAddress](#151b-getrtaddress-grtda) | [151B](#151b-getrtaddress-grtda) | Gets the address of an RT description. You specify the name ... |
 | **GRTNA** | [GetRTName](#152b-getrtname-grtna) | [152B](#152b-getrtname-grtna) | Gets the name of an RT program. You specify the RT descripti... |
 | **GSGNO** | [GetSegmentNo](#322b-getsegmentno-gsgno) | [322B](#322b-getsegmentno-gsgno) | Gets the number of a segment in the ND-100. You specify the ... |
-| **GSWSP** | [GetScratchSegment](#422b-getscratchsegment-gswsp) | [422B](#422b-getscratchsegment-gswsp) | Connects an empty data segment to the user's domain and reserves space for it on the swap file. The segment is assigned the default name "SCRATCH-SEGMENT:DSEG". |
+| **GSWSP** | [GetScratchSegment](#422b-getscratchsegment-gswsp) | [422B](#422b-getscratchsegment-gswsp) | Connects an empty data segment to the user's domain and rese... |
 | **GTMOD** | [GetTerminalMode](#306b-getterminalmode-gtmod) | [306B](#306b-getterminalmode-gtmod) | Gets the terminal mode. The terminal mode tells how the term... |
+| **GTYPR** | [GetTypeRing](#45b-gettypering-gtypr) | [45B](#45b-gettypering-gtypr) | Return file/device information for a unit. Given an open-fil... |
 | **GUIOI** | [GetAllFileIndexes](#217b-getallfileindexes-guioi) | [217B](#217b-getallfileindexes-guioi) | Gets the directory index, the user index, and the object ind... |
 | **GUSNA** | [GetUserName](#214b-getusername-gusna) | [214B](#214b-getusername-gusna) | Gets the name of a user. The user may be on a remote compute... |
 | **HOLD** | [SuspendProgram](#104b-suspendprogram-hold) | [104B](#104b-suspendprogram-hold) | Suspends the execution of your program for a given time. The... |
 | **IBRISZ** | [InBufferState](#313b-inbufferstate-ibrisz) | [313B](#313b-inbufferstate-ibrisz) | Gets information about an input buffer. The current number o... |
 | **INBT** | [InByte](#1b-inbyte-inbt) | [1B](#1b-inbyte-inbt) | Reads one byte from a character device, e.g. a terminal or a... |
-| **INSTR** | [INSTRING](#161b-instring-instr) | [161B](#161b-instring-instr) | Reads a string of characters from a peripheral device, e.g. ... |
+| **INSTR** | [InString](#161b-instring-instr) | [161B](#161b-instring-instr) | Reads a string of characters from a peripheral device, e.g. ... |
 | **INTV** | [StartupInterval](#103b-startupinterval-intv) | [103B](#103b-startupinterval-intv) | Prepares an RT program for periodic execution. The interval ... |
 | **IOFIX** | [FixIOArea](#404b-fixioarea-iofix) | [404B](#404b-fixioarea-iofix) | Fixes an address area in a domain in physical memory. The me... |
-| **IOMTY** | [TERMINAL](#336b-terminal-iomty) | [336B](#336b-terminal-iomty) | This I/O multifunction monitor call is used to change the at... |
+| **IOMTY** | [Terminal](#336b-terminal-iomty) | [336B](#336b-terminal-iomty) | This I/O multifunction monitor call is used to change the at... |
+| **IOPEN** | [OpenFileByIndex](#351b-openfilebyindex-iopen) | [351B](#351b-openfilebyindex-iopen) | Open a file by its directory, user and file-object indexes (... |
 | **IOSET** | [DeviceControl](#141b-devicecontrol-ioset) | [141B](#141b-devicecontrol-ioset) | Sets control information for a character device, e.g. a term... |
 | **IOUT** | [OutNumber](#35b-outnumber-iout) | [35B](#35b-outnumber-iout) | Writes a number to the user's terminal. The number can be ou... |
-| **IOXN** | [CAMACIOInstruction](#153b-camacioinstruction-ioxn) | [153B](#153b-camacioinstruction-ioxn) | Executes a single IOX instruction for CAMAC. See under CAMACFunction (mon 147) for general information. |
+| **IOXN** | [CAMACIOInstruction](#153b-camacioinstruction-ioxn) | [153B](#153b-camacioinstruction-ioxn) | Executes a single IOX instruction for CAMAC. See under CAMAC... |
 | **IPRIV** | [PrivInstruction](#146b-privinstruction-ipriv) | [146B](#146b-privinstruction-ipriv) | Executes a privileged machine instruction on the ND-100. Pri... |
 | **ISIZE** | [InBufferSpace](#66b-inbufferspace-isize) | [66B](#66b-inbufferspace-isize) | Gets the current number of bytes in the input buffer. Termin... |
 | **LASTC** | [GetLastByte](#26b-getlastbyte-lastc) | [26B](#26b-getlastbyte-lastc) | Gets the last character typed on a terminal. The monitor cal... |
@@ -606,25 +692,31 @@
 | **M8OUT** | [OutUpTo8Bytes](#22b-outupto8bytes-m8out) | [22B](#22b-outupto8bytes-m8out) | Writes up to 8 characters to a device, e.g. a terminal or an... |
 | **MACROE** | [ErrorReturn](#400b-errorreturn-macroe) | [400B](#400b-errorreturn-macroe) | Terminates the program and sets an error code. The error cod... |
 | **MAGTP** | [DeviceFunction](#144b-devicefunction-magtp) | [144B](#144b-devicefunction-magtp) | Performs various operations on floppy disks, magnetic tapes,... |
-| **MBECH** | [BATCHMODEECHO](#325b-batchmodeecho-mbech) | [325B](#325b-batchmodeecho-mbech) | Controls echo of input and output if the program is executed... |
+| **MAPSIB** | [SendSIBASMessage](#304b-sendsibasmessage-mapsib) | [304B](#304b-sendsibasmessage-mapsib) | Sends a request message to the SIBAS database system (SIBAS ... |
+| **MBECH** | [BatchModeEcho](#325b-batchmodeecho-mbech) | [325B](#325b-batchmodeecho-mbech) | Controls echo of input and output if the program is executed... |
 | **MCALL** | [JumpToSegment](#132b-jumptosegment-mcall) | [132B](#132b-jumptosegment-mcall) | Calls a routine on another segment in the ND-100. You can di... |
 | **MDLFI** | [DeleteFile](#54b-deletefile-mdlfi) | [54B](#54b-deletefile-mdlfi) | Deletes a file. The pages of the file are released.... |
 | **MEXIT** | [ExitFromSegment](#133b-exitfromsegment-mexit) | [133B](#133b-exitfromsegment-mexit) | Exchanges one or both current segments. Commonly used to ret... |
-| **MGDAE** | [GEtEscLocalChars](#230b-getesclocalchars-mgdae) | [230B](#230b-getesclocalchars-mgdae) | Gets ESCAPE and LOCAL characters. You can terminate most pro... |
+| **MGDAE** | [GetEscLocalChars](#230b-getesclocalchars-mgdae) | [230B](#230b-getesclocalchars-mgdae) | Gets ESCAPE and LOCAL characters. You can terminate most pro... |
 | **MGFIL** | [GetFileName](#273b-getfilename-mgfil) | [273B](#273b-getfilename-mgfil) | Gets the name of a file. You specify the directory index, th... |
 | **MGTTY** | [GetTerminalType](#16b-getterminaltype-mgtty) | [16B](#16b-getterminaltype-mgtty) | Gets the terminal type. The terminal type tells SINTRAN III ... |
 | **MHDLC** | [HDLCfunction](#201b-hdlcfunction-mhdlc) | [201B](#201b-hdlcfunction-mhdlc) | Performs various HDLC functions. A HDLC is a high-level data... |
 | **MLAMU** | [LAMUFunction](#315b-lamufunction-mlamu) | [315B](#315b-lamufunction-mlamu) | Performs various functions on the LAMU system. A LAMU is a l... |
-| **MLOGI** | [LogInStart](#326b-loginstart-mlogi) | [326B](#326b-loginstart-mlogi) | Allowed in RT programs (ring ≥ 1), and in all programs run b... |
+| **MLOGI** | [LogInStart](#326b-loginstart-mlogi) | [326B](#326b-loginstart-mlogi) | Logs in a user on a terminal and starts a subsystem.... |
 | **MOINF** | [CheckMonCall](#312b-checkmoncall-moinf) | [312B](#312b-checkmoncall-moinf) | Some monitor calls are optional or only available in later v... |
 | **MRNFI** | [RenameFile](#232b-renamefile-mrnfi) | [232B](#232b-renamefile-mrnfi) | See also @RENAME-FILE.... |
 | **MSDAE** | [SetEscLocalChars](#227b-setesclocalchars-msdae) | [227B](#227b-setesclocalchars-msdae) | You can terminate most programs with the ESCAPE key. A LOCAL... |
 | **MSG** | [OutMessage](#32b-outmessage-msg) | [32B](#32b-outmessage-msg) | Writes a message to the user's terminal. This is convenient ... |
+| **MSIBB** | [GetSIBASMessage](#305b-getsibasmessage-msibb) | [305B](#305b-getsibasmessage-msibb) | Retrieves a message from the SIBAS database system (server s... |
 | **MSTTY** | [SetTerminalType](#17b-setterminaltype-mstty) | [17B](#17b-setterminaltype-mstty) | Sets the type of a terminal. The terminal type tells SINTRAN... |
+| **MSYSU** | [DiskMirroring](#331b-diskmirroring-msysu) | [331B](#331b-diskmirroring-msysu) | Disk-mirroring control (manual section 2.14). Provides 16 su... |
+| **MTAD** | [MTAFunction](#345b-mtafunction-mtad) | [345B](#345b-mtafunction-mtad) | MTA (multi-terminal access / terminal-line) function (manual... |
 | **MUIDI** | [GetDirUserIndexes](#213b-getdiruserindexes-muidi) | [213B](#213b-getdiruserindexes-muidi) | Gets a directory index and a user index. You have to specify... |
 | **MWAITF** | [AwaitTransfer](#431b-awaittransfer-mwaitf) | [431B](#431b-awaittransfer-mwaitf) | Checks that a data transfer to or from a mass-storage file i... |
 | **MXPISG** | [MaxPagesInMemory](#417b-maxpagesinmemory-mxpisg) | [417B](#417b-maxpagesinmemory-mxpisg) | Sets the maximum number of pages a segment may have in physi... |
+| **ND500Function** | [N500M](#60b-n500m-nd500function) | [60B](#60b-n500m-nd500function) | ND-500 Monitor Function - The primary way ND-100 programs co... |
 | **NOWT** | [NoWaitSwitch](#36b-nowaitswitch-nowt) | [36B](#36b-nowaitswitch-nowt) | Switches No Wait on and off. No Wait is useful for input fro... |
+| **NUCL** | [NucleusFunction](#347b-nucleusfunction-nucl) | [347B](#347b-nucleusfunction-nucl) | Nucleus function (manual section 2.14, short name NUCL). UNV... |
 | **OCTIO** | [OctobusFunction](#324b-octobusfunction-octio) | [324B](#324b-octobusfunction-octio) | Performs various functions on an old Octobus (earlier than v... |
 | **OPEN** | [OpenFile](#50b-openfile-open) | [50B](#50b-openfile-open) | Opens a file. You cannot access a file before you open it. S... |
 | **OSIZE** | [OutBufferSpace](#67b-outbufferspace-osize) | [67B](#67b-outbufferspace-osize) | Gets the number of free bytes in the output buffer (number o... |
@@ -632,7 +724,9 @@
 | **OUTST** | [OutString](#162b-outstring-outst) | [162B](#162b-outstring-outst) | Writes a string of characters to a peripheral file, e.g., a ... |
 | **PAGEI** | [GetUserParam](#57b-getuserparam-pagei) | [57B](#57b-getuserparam-pagei) | Gets information about why the last program terminated. Ther... |
 | **PASET** | [SetUserParam](#56b-setuserparam-paset) | [56B](#56b-setuserparam-paset) | Sets information about a background program. Use GetUserPara... |
-| **PIOCM** | [PIOCFunction](#255b-piocfunction-piocm) | [255B](#255b-piocfunction-piocm) | PIOC is a programmable input and output processor primarily used in data communication to handle networks like X.25 and Ethernet... |
+| **PERF0** | [Performance](#344b-performance-perf0) | [344B](#344b-performance-perf0) | Performance measurement / monitoring function (manual sectio... |
+| **PIOCM** | [PIOCFunction](#255b-piocfunction-piocm) | [255B](#255b-piocfunction-piocm) | PIOC is a programmable input and output processor primarily ... |
+| **PLACE** | [PlaceSegment](#441b-placesegment-place) | [441B](#441b-placesegment-place) | Place a program or data segment (ND-500/5000 only). Maps a p... |
 | **PRIOR** | [SetRTPriority](#110b-setrtpriority-prior) | [110B](#110b-setrtpriority-prior) | Sets the priority of an RT program. RT programs may be given... |
 | **PRLRS** | [ForceRelease](#125b-forcerelease-prlrs) | [125B](#125b-forcerelease-prlrs) | Releases a device reserved by an RT program other than that ... |
 | **PRSRV** | [ForceReserve](#124b-forcereserve-prsrv) | [124B](#124b-forcereserve-prsrv) | Reserves a device for an RT program other than that which is... |
@@ -655,16 +749,18 @@
 | **RSEGM** | [GetSegmentEntry](#53b-getsegmententry-rsegm) | [53B](#53b-getsegmententry-rsegm) | Gets information about a segment in the ND-100. The monitor ... |
 | **RSIO** | [ExecutionInfo](#143b-executioninfo-rsio) | [143B](#143b-executioninfo-rsio) | Gets information about the execution of the calling program.... |
 | **RSQPE** | [GetSpoolingEntry](#55b-getspoolingentry-rsqpe) | [55B](#55b-getspoolingentry-rsqpe) | Gets the next spooling queue entry, that is, the next file t... |
-| **RSREC** | [READSYSTEMRECORD](#340b-readsystemrecord-rsrec) | [340B](#340b-readsystemrecord-rsrec) | Used to read the system record into a buffer.... |
+| **RSREC** | [ReadSystemRecord](#340b-readsystemrecord-rsrec) | [340B](#340b-readsystemrecord-rsrec) | Used to read the system record into a buffer.... |
 | **RT** | [StartRTProgram](#100b-startrtprogram-rt) | [100B](#100b-startrtprogram-rt) | Starts an RT program. The program is moved to the execution ... |
 | **RTDSC** | [GetRTDescr](#27b-getrtdescr-rtdsc) | [27B](#27b-getrtdescr-rtdsc) | Reads an RT description. The RT description contains various... |
 | **RTEXT** | [ExitRTProgram](#134b-exitrtprogram-rtext) | [134B](#134b-exitrtprogram-rtext) | Terminates the calling RT or background program. Releases al... |
 | **RTOFF** | [DisableRTStart](#137b-disablertstart-rtoff) | [137B](#137b-disablertstart-rtoff) | Disables start of RT programs. No RT program can be started ... |
 | **RTON** | [EnableRTStart](#136b-enablertstart-rton) | [136B](#136b-enablertstart-rton) | RTON RT programs cannot be started after DisableRTStart has ... |
-| **RTWT** | [WAITFORRESTART](#135b-waitforrestart-rtwt) | [135B](#135b-waitforrestart-rtwt) | Sets the RT program in a waiting state. It is restarted by S... |
+| **RTWT** | [WaitForRestart](#135b-waitforrestart-rtwt) | [135B](#135b-waitforrestart-rtwt) | Sets the RT program in a waiting state. It is restarted by S... |
 | **RUSCN** | [OldUser](#242b-olduser-ruscn) | [242B](#242b-olduser-ruscn) | Switches back to the user name you were logged in under befo... |
 | **RUSER** | [GetUserEntry](#44b-getuserentry-ruser) | [44B](#44b-getuserentry-ruser) | Gets information about a user. The user entry in the directo... |
 | **RWRTC** | [AccessRTCommon](#406b-accessrtcommon-rwrtc) | [406B](#406b-accessrtcommon-rwrtc) | Reads from or writes to RT common from an ND-500 program. RT... |
+| **RWSEG** | [ReadWriteSegment](#350b-readwritesegment-rwseg) | [350B](#350b-readwritesegment-rwseg) | Read or write a single location on a segment or in physical ... |
+| **SBRK** | [SetBreakpoint](#47b-setbreakpoint-sbrk) | [47B](#47b-setbreakpoint-sbrk) | ND-100 debug monitor call: start a program to be debugged / ... |
 | **SCROP** | [ScratchOpen](#235b-scratchopen-scrop) | [235B](#235b-scratchopen-scrop) | Opens a file as a scratch file. A maximum of 64 pages of the... |
 | **SET** | [DelayStart](#101b-delaystart-set) | [101B](#101b-delaystart-set) | Starts an RT program after a specified time. The RT program ... |
 | **SETBL** | [SetStartBlock](#77b-setstartblock-setbl) | [77B](#77b-setstartblock-setbl) | Sets the next block to be read or written in an opened file.... |
@@ -673,6 +769,7 @@
 | **SETCM** | [SetCommandBuffer](#12b-setcommandbuffer-setcm) | [12B](#12b-setcommandbuffer-setcm) | Transfers a string to the command buffer. The command buffer... |
 | **SFACC** | [SetFileAccess](#237b-setfileaccess-sfacc) | [237B](#237b-setfileaccess-sfacc) | Sets the access protection for a file. You should specify th... |
 | **SGMTY** | [SegmentFunction](#341b-segmentfunction-sgmty) | [341B](#341b-segmentfunction-sgmty) | This is a multifunction monitor call used to change the acti... |
+| **SIBFU** | [SIBASFunction](#432b-sibasfunction-sibfu) | [432B](#432b-sibasfunction-sibfu) | Various SIBAS functions (manual section 2.14, short name SIB... |
 | **SMAX** | [SetMaxBytes](#73b-setmaxbytes-smax) | [73B](#73b-setmaxbytes-smax) | Sets the value of the maximum byte pointer in an opened file... |
 | **SPCHG** | [ChangeSegment](#337b-changesegment-spchg) | [337B](#337b-changesegment-spchg) | Changes the segment and the page table your program uses. Th... |
 | **SPCLO** | [CloseSpoolingFile](#40b-closespoolingfile-spclo) | [40B](#40b-closespoolingfile-spclo) | Appends an opened file to a spooling queue. You specify a te... |
@@ -690,16 +787,21 @@
 | **STRFI** | [SetTerminalName](#275b-setterminalname-strfi) | [275B](#275b-setterminalname-strfi) | Defines the file name to be used for terminals. This is norm... |
 | **SUSCN** | [NewUser](#241b-newuser-suscn) | [241B](#241b-newuser-suscn) | Switches the user name you are logged in under. The command ... |
 | **SWITCHP** | [SwitchProcess](#502b-switchprocess-switchp) | [502B](#502b-switchprocess-switchp) | Sets the current process in a wait state. Restarts another p... |
+| **SWMC** | [CallSwapper](#510b-callswapper-swmc) | [510B](#510b-callswapper-swmc) | Monitor call to the ND-500 swapper. Packs a swapper trap/fun... |
+| **SYNCT** | [SystemControl](#261b-systemcontrol-synct) | [261B](#261b-systemcontrol-synct) | System control of a device (manual section 2.14, short name ... |
 | **TBIN8** | [In8AndFlag](#310b-in8andflag-tbin8) | [310B](#310b-in8andflag-tbin8) | Reads 8 bytes from a device, e.g., a terminal. The monitor c... |
 | **TERMO** | [TerminalMode](#52b-terminalmode-termo) | [52B](#52b-terminalmode-termo) | Selects various terminal functions. You may stop output on f... |
 | **TERST** | [TerminalStatus](#330b-terminalstatus-terst) | [330B](#330b-terminalstatus-terst) | Gets information about a terminal. The user logged in, the t... |
 | **TIME** | [GetBasicTime](#11b-getbasictime-time) | [11B](#11b-getbasictime-time) | **Time**... |
 | **TMOUT** | [TimeOut](#267b-timeout-tmout) | [267B](#267b-timeout-tmout) | Suspends the execution of your program for a given time. The... |
 | **TNOWAI** | [TerminalNoWait](#307b-terminalnowait-tnowai) | [307B](#307b-terminalnowait-tnowai) | Switches No Wait on and off. No Wait is useful for input fro... |
+| **TPSTRA** | [GetStopInfo](#407b-getstopinfo-tpstra) | [407B](#407b-getstopinfo-tpstra) | Stop process and return information (manual section 2.14, sh... |
 | **TREPP** | [TerminalLineInfo](#332b-terminallineinfo-trepp) | [332B](#332b-terminallineinfo-trepp) | Gets information about a terminal line. You may also enable ... |
 | **TUSED** | [GetTimeUsed](#114b-gettimeused-tused) | [114B](#114b-gettimeused-tused) | Gets the time you have used the CPU since you logged in. In ... |
-| **UDMA** | [DMAFunction](#333b-dmafunction-udma) | [333B](#333b-dmafunction-udma) | Monitor call 333B - DMAFunction... |
+| **UDMA** | [DMAFunction](#333b-dmafunction-udma) | [333B](#333b-dmafunction-udma) | Various DMA functions for Direct Memory Access operations.... |
+| **UEADM** | [UEAdministrator](#321b-ueadministrator-ueadm) | [321B](#321b-ueadministrator-ueadm) | Handle User Environment (administrator) (manual section 2.14... |
 | **UECOM** | [ExecuteCommand](#317b-executecommand-uecom) | [317B](#317b-executecommand-uecom) | Executes a SINTRAN III command. Specify the command name and... |
+| **UELOG** | [UELogin](#320b-uelogin-uelog) | [320B](#320b-uelogin-uelog) | User Environment login (manual section 2.14) - logs a user i... |
 | **UNFIX** | [UnfixSegment](#116b-unfixsegment-unfix) | [116B](#116b-unfixsegment-unfix) | Releases a fixed segment and removes it from the Page Index ... |
 | **UNFIXM** | [MemoryUnfix](#411b-memoryunfix-unfixm) | [411B](#411b-memoryunfix-unfixm) | Releases a fixed segment in your domain from physical memory... |
 | **UPDAT** | [SetClock](#111b-setclock-updat) | [111B](#111b-setclock-updat) | Gives new values to the computer's clock and calendar. If th... |
@@ -711,8 +813,10 @@
 | **US5** | [UserDef5](#175b-userdef5-us5) | [175B](#175b-userdef5-us5) | User-defined monitor call. You can implement up to 8 monitor... |
 | **US6** | [UserDef6](#176b-userdef6-us6) | [176B](#176b-userdef6-us6) | User-defined monitor call. You can implement up to 8 monitor... |
 | **US7** | [UserDef7](#177b-userdef7-us7) | [177B](#177b-userdef7-us7) | User-defined monitor call. You can implement up to 8 monitor... |
+| **USCNT** | [UserControl](#260b-usercontrol-uscnt) | [260B](#260b-usercontrol-uscnt) | Set user control of a device (manual section 2.14, short nam... |
 | **USTRK** | [SwitchUserBreak](#405b-switchuserbreak-ustrk) | [405B](#405b-switchuserbreak-ustrk) | Switches user-defined escape handling on and off. The user-d... |
 | **WAITF** | [AwaitFileTransfer](#121b-awaitfiletransfer-waitf) | [121B](#121b-awaitfiletransfer-waitf) | Checks that a data transfer to or from a mass-storage file i... |
+| **WCI** | [WCI](#20b-wci-wci) | [20B](#20b-wci-wci) | Internal monitor call WCI (the manual section 2.14 table giv... |
 | **WDIEN** | [WriteDirEntry](#311b-writedirentry-wdien) | [311B](#311b-writedirentry-wdien) | Changes the information about a directory. The complete cont... |
 | **WDISK** | [WriteScratchFile](#6b-writescratchfile-wdisk) | [6B](#6b-writescratchfile-wdisk) | Writes randomly to the scratch file. One block is transferre... |
 | **WDPAG** | [WriteDiskPage](#271b-writediskpage-wdpag) | [271B](#271b-writediskpage-wdpag) | Writes to one or more pages in a directory. Any page can be ... |
@@ -720,6 +824,7 @@
 | **WFLAG** | [SetOutputFlags](#403b-setoutputflags-wflag) | [403B](#403b-setoutputflags-wflag) | ND-100 and ND-500 programs may communicate through two 32-bi... |
 | **WHDEV** | [ReservationInfo](#140b-reservationinfo-whdev) | [140B](#140b-reservationinfo-whdev) | Checks that a device is not reserved. If it is reserved, you... |
 | **WPAGE** | [WriteBlock](#10b-writeblock-wpage) | [10B](#10b-writeblock-wpage) | Writes randomly to a file. You write one block at a time. Th... |
+| **WRQI** | [AwaitRequest](#163b-awaitrequest-wrqi) | [163B](#163b-awaitrequest-wrqi) | Wait for a request via ND-Net (manual section 2.14, short na... |
 | **WSEG** | [SaveSegment](#164b-savesegment-wseg) | [164B](#164b-savesegment-wseg) | Saves a segment in the ND-100. All pages in physical memory ... |
 | **WSEGN** | [SaveND500Segment](#416b-savend500segment-wsegn) | [416B](#416b-savend500segment-wsegn) | Writes all modified pages of a segment back to the disk.... |
 | **XMSG** | [XMSGFunction](#200b-xmsgfunction-xmsg) | [200B](#200b-xmsgfunction-xmsg) | Performs various data communication functions. All types of ... |
@@ -736,15 +841,6 @@ Terminates the program. Returns to SINTRAN III. Batch jobs continues with the ne
 
 - Background programs close all files not set permanently open. RT programs do not close any files.
 - RT programs release all reserved devices.
-
-#### Parameters
-
-| Name | Type | I/O | Description |
-|------|------|-----|-------------|
-| `Language` | Code | I |  |
-| `PASCAL` | StopProgram; [Note routine name.] | I |  |
-| `COBOL` | MONITOR-CALL "ExitFromProgram". | I |  |
-| `FORTRAN` | Monitor_Call('ExitFromProgram') | I |  |
 
 #### See Also
 
@@ -778,9 +874,6 @@ IF K GO Error %Possible if wrong number of parameters.
 
 ```mac
 MON 0 %Monitor call ExitFromProgram.
-
-| ND-100 and ND-500 | All users | All programs |
-|-------------------|-----------|--------------|
 ```
 
 </details>
@@ -808,13 +901,12 @@ Reads one byte from a character device, e.g. a terminal or an opened file. If th
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `DeviceNumber` | INTEGER | I | Logical device number. See appendix B. Use 1 for your own terminal. |
+| `DeviceNumber` | INTEGER | I | Logical device number. Use 1 for your own terminal. |
 | `ReturnValue` | INTEGER | O | The read byte. |
-| `ErrCode` | INTEGER | O | Standard Error Code. See appendix A. |
 
 #### See Also
 
-[In8AndFlag](#310b-in8andflag-tbin8), [InUpTo8Bytes](#21b-inupto8bytes-m8inb), [In8Bytes](#23b-in8bytes-b8inb), InString, [InputString](#503b-inputstring-dvinst), [In4x2Bytes](#63b-in4x2bytes-b41nw), and [OutByte](#2b-outbyte-outbt)
+[In8AndFlag](#310b-in8andflag-tbin8), [InUpTo8Bytes](#21b-inupto8bytes-m8inb), [In8Bytes](#23b-in8bytes-b8inb), [InString](#161b-instring-instr), [InputString](#503b-inputstring-dvinst), [In4x2Bytes](#63b-in4x2bytes-b41nw), [OutByte](#2b-outbyte-outbt)
 
 #### Examples
 
@@ -905,11 +997,6 @@ BYTE,  0
 
 </details>
 
-**Compatibility**
-
-| ND-100 and ND-500 | All users | All programs |
-|-------------------|-----------|--------------|
-
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 319*
 
 [↑ Back to Top](#table-of-contents)
@@ -932,9 +1019,8 @@ Writes one byte to a character device, e.g. a terminal or an opened file. If the
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Logical device number. See appendix B. Use 1 for your own terminal. |
-| `Param2` | UNKNOWN | I | The byte to write. |
-| `Param3` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `DeviceNumber` | INTEGER | I | Logical device number. See appendix B. Use 1 for your own terminal. |
+| `OutputValue` | INTEGER | I | The byte to write. |
 
 #### See Also
 
@@ -1028,8 +1114,6 @@ BYTE,   'A'
 
 
 
-| ND-100 and ND-500 | All users | All programs |
-|-------------------|-----------|--------------|
 
 Scanned by Jonny Oddene for Sintran Data © 2020
 ```
@@ -1054,15 +1138,9 @@ When you press a key on the terminal, a character is normally displayed. This is
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | The terminal's logical device number. See appendix B. Only needed for RT program |
-| `Param2` | UNKNOWN | I | Echo strategy. Less than 0: No echo, e.g. for password fields. |
-| `Param3` | UNKNOWN | I | 0: Echo on all characters. |
-| `Param4` | UNKNOWN | I | 1: Echo on all characters except control characters. |
-| `Param5` | UNKNOWN | I | 2: Special echo used by MAC. |
-| `Param6` | UNKNOWN | I | 3-6: System defined echo. |
-| `Param7` | UNKNOWN | I | 7: User-defined echo. See the next parameter. |
-| `Param8` | UNKNOWN | I | 8: Last user-defined echo table. (Only meaningful with echo strategy 7.) |
-| `Param9` | UNKNOWN | I | User-defined echo table. Ignored if the echo is different from 7. Use 128 bits t |
+| `DeviceNumber` | INTEGER2 | I | The terminal's logical device number. See appendix B. Only needed for RT program |
+| `EchoStrategy` | INTEGER2 | I | Echo strategy: <0=No echo, 0=Echo all, 1=Echo except control chars, 2=MAC echo,  |
+| `Table` | INTEGER2[8] | I | User-defined echo table (128 bits for ASCII chars). Only used when EchoStrategy= |
 
 #### See Also
 
@@ -1147,9 +1225,6 @@ DEVNO, ...
 STRAT, ...
 TABLE, ...
 *+10/ %Make a buffer of 8 words.
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -1174,17 +1249,10 @@ Sets the break characters for a terminal. Normally, a program waits for input. W
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | **Logical device number.** See appendix B. Only used by RT programs. Your own te |
-| `Param2` | UNKNOWN | I | **Break strategy.** Negative values gives break on no characters. |
-| `0` | Break on all characters. | I |  |
-| `1` | Break on control characters, i.e. ASCII values less than 32 and DEL. This is the default. | I |  |
-| `2` | Special break table used by the MAC assembler. | I |  |
-| `3-6` | System defined break strategy. | I |  |
-| `7` | User-defined break table. See the next parameter. | I |  |
-| `8` | Last user-defined break table. (Only meaningful with strategy 7.) | I |  |
-| `9` | Change the maximum numbers of characters before break only. | I |  |
-| `Param10` | UNKNOWN | I | **User-defined break table, i.e. 128 bits which represent the ASCII characters.  |
-| `Param11` | UNKNOWN | I | **Maximum number of characters before break.** Dummy with break strategies 0, 1, |
+| `DeviceNo` | INTEGER | I | Logical device number. Only used by RT programs; background programs use own ter |
+| `BreakStrategy` | INTEGER | I | Break strategy: <0=none, 0=all, 1=control chars, 2=MAC, 3-6=system, 7=user table |
+| `Table` | ARRAY | I | User-defined 128-bit break table (8 words). Only used with strategy 7. |
+| `NoOfChar` | INTEGER | I | Maximum number of characters before break. Dummy for strategies 0, 1, 2. |
 
 #### See Also
 
@@ -1274,8 +1342,6 @@ STRAT, 1 %Break only on control characters.
 TABLE, ...
 *+10/ %Make an 8-word large buffer.
 NOCHR, ...
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -1296,9 +1362,8 @@ Reads randomly from the scratch file. One block is transferred. There is one scr
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Block number` | Block number to start the reading. | I |  |
-| `Array` | Array for the transferred data. | I |  |
-| `Standard Error Code` | See appendix A. | I |  |
+| `BlockNumber` | INTEGER | I | Block number to start reading from. First block is 0. |
+| `DataDestination` | ARRAY | O | Buffer address for the transferred data (256 words / 512 bytes). |
 
 #### See Also
 
@@ -1377,9 +1442,6 @@ Monitor_Call('ReadScratchFile', BlockNumber, DataDestination(0))
 | ERROR, ...  | %Error number in register A.                 |
 | BLKNO, ...  |                                              |
 | BUFF, 0     | `*+400/` %Make a buffer of 256 words, 1 block. |
-
-
-ND-100 | All users | Background programs
 ```
 
 </details>
@@ -1400,9 +1462,8 @@ Writes randomly to the scratch file. One block is transferred. There is one scra
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `➔` | Block number to start the writing from. | I |  |
-| `➔` | The data to be transferred. | I |  |
-| `⬅` | Standard Error Code. See appendix A. | I |  |
+| `BlockNumber` | INTEGER | I | Block number to start writing to. First block is 0. |
+| `Buffer` | ARRAY | I | Buffer address containing data to write (256 words / 512 bytes). |
 
 #### See Also
 
@@ -1481,9 +1542,6 @@ ERROR, ...   %Error number in register A.
 BLKNO, ...
 BUFF, 0
 *+400/       %Make a buffer of 256 words, 1 block.
-
-
-| ND-100 | All users | Background programs |
 ```
 
 </details>
@@ -1500,9 +1558,103 @@ BUFF, 0
 
 Reads randomly from a file. You read one block at a time. The file must be opened for random read access.
 
-- The standard block size is 512 bytes. You can change this with `SetBlockSize`. The first block is number 0.
+- The standard block size is 512 bytes. You can change this with SetBlockSize. The first block is number 0.
 
-*Source: ND-860228.2 EN, Page N/A*
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `FileNumber` | INTEGER2 | I | File number. See OpenFile. |
+| `BlockNo` | INTEGER2 | I | Block number. |
+| `DataDestination` | ARRAY | O | Array for data returned. |
+| `ErrCode` | INTEGER2 | O | Standard Error Code. See appendix A. |
+
+#### See Also
+
+[SetStartBlock](#77b-setstartblock-setbl), [SetBlockSize](#76b-setblocksize-setbs), [ReadDiskPage](#270b-readdiskpage-rdpag), [ReadFromFile](#117b-readfromfile-rfile), [WriteBlock](#10b-writeblock-wpage)
+
+#### Examples
+
+<details>
+<summary><strong>Pascal</strong></summary>
+
+```pascal
+FileNumber, BlockNo : INTEGER2;
+DataDestination : ARRAY [0..15] OF RECORD...END;
+...
+ReadBlock(FileNumber, BlockNo, DataDestination);
+IF ErrCode <> 0 THEN ...
+```
+
+</details>
+
+<details>
+<summary><strong>COBOL</strong></summary>
+
+```cobol
+01 FileNumber COMP.
+01 BlockNo COMP.
+01 DataDestination.
+   02 array COMP OCCURS 256 TIMES.
+01 ErrCode COMP.
+...
+MONITOR-CALL "ReadBlock" USING FileNumber, BlockNo, DataDestination.
+CALL "CbError" USING ErrCode.
+IF ErrCode NOT = 0 GO ...
+```
+
+</details>
+
+<details>
+<summary><strong>Fortran</strong></summary>
+
+```fortran
+INTEGER FileNumber, BlockNo
+INTEGER DataDestination(256)
+...
+Monitor Call('ReadBlock', FileNumber, BlockNo, DataDestination(1))
+IF (ErrCode .NE. 0) THEN ...
+```
+
+</details>
+
+<details>
+<summary><strong>PLANC</strong></summary>
+
+```planc
+INTEGER : FileNumber, BlockNo
+BYTES : DataDestination(0:511)
+...
+ON ROUTINEERROR DO
+    IF ErrCode > 0 THEN ...
+ENDON
+Monitor_Call('ReadBlock', FileNumber, BlockNo, DataDestination(0))
+```
+
+</details>
+
+<details>
+<summary><strong>MAC</strong></summary>
+
+```mac
+LDT FILN0          %File number returned from earlier open.
+LDA BLKN0          %Block number.
+LDX (BUFF          %Address of buffer to receive block read.
+MON 7              %Monitor call ReadBlock.
+JMP ERROR          %Error return from monitor call.
+...                %Normal return.
+ERROR, ...         %Error number in register A.
+...
+
+FILN0, ...
+BLKN0, ...
+BUFF, 0
+*+400/            %Make a buffer of 256 words.
+```
+
+</details>
+
+*Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 394*
 
 [↑ Back to Top](#table-of-contents)
 
@@ -1516,7 +1668,100 @@ Writes randomly to a file. You write one block at a time. The file must be opene
 
 - The standard block size is 512 bytes. You can change this with SetBlockSize. The first block is number 0.
 
-*Source: ND-860228.2 EN, Page N/A*
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `FileNumber` | INTEGER2 | I | File number. See OpenFile. |
+| `BlockNumber` | INTEGER2 | I | Block number. |
+| `Buffer` | ARRAY | I | Transferred block (data to be written). |
+| `ErrCode` | INTEGER2 | O | Standard Error Code. See appendix A. |
+
+#### See Also
+
+[SetStartBlock](#77b-setstartblock-setbl), [SetBlockSize](#76b-setblocksize-setbs), [WriteDiskPage](#271b-writediskpage-wdpag), WriteFromFile, [ReadBlock](#7b-readblock-rpage)
+
+#### Examples
+
+<details>
+<summary><strong>Pascal</strong></summary>
+
+```pascal
+FileNumber, BlockNumber : INTEGER2;
+Buffer : ARRAY [0..15] OF RECORD...END;
+...
+WriteBlock(FileNumber, BlockNumber, Buffer);
+IF ErrCode <> 0 THEN ...
+```
+
+</details>
+
+<details>
+<summary><strong>COBOL</strong></summary>
+
+```cobol
+01 FileNumber COMP.
+01 BlockNumber COMP.
+01 Buffer.
+   02 array COMP OCCURS 256 TIMES.
+01 ErrCode COMP.
+...
+MONITOR-CALL "WriteBlock" USING FileNumber, BlockNumber, Buffer.
+CALL "CbError" USING ErrCode.
+IF ErrCode NOT = 0 GO ...
+```
+
+</details>
+
+<details>
+<summary><strong>Fortran</strong></summary>
+
+```fortran
+INTEGER FileNumber, BlockNumber
+INTEGER Buffer(256)
+...
+Monitor Call('WriteBlock', FileNumber, BlockNumber, Buffer(1))
+IF (ErrCode .NE. 0) THEN ...
+```
+
+</details>
+
+<details>
+<summary><strong>PLANC</strong></summary>
+
+```planc
+INTEGER : FileNumber, BlockNumber
+BYTES : Buffer(0:511)
+...
+ON ROUTINEERROR DO
+    IF ErrCode > 0 THEN ...
+ENDON
+Monitor_Call('WriteBlock', FileNumber, BlockNumber, Buffer(0))
+```
+
+</details>
+
+<details>
+<summary><strong>MAC</strong></summary>
+
+```mac
+LDT     FILNO       %File number returned from earlier open.
+LDA     BLKNO       %Block number.
+LDX     (BUFF       %Address of buffer to receive block read.
+MON     10          %Monitor call WriteBlock.
+JMP     ERROR       %Error return from monitor call.
+        ...         %Normal return.
+ERROR,  ...         %Error number in register A.
+
+FILNO,  ...
+BLKNO,  ...
+BUFF,   0
+*+400/              %Make a buffer of 256 words, 1 block.
+```
+
+</details>
+
+*Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 560*
 
 [↑ Back to Top](#table-of-contents)
 
@@ -1536,7 +1781,7 @@ Gets the current internal time. The internal time is specified in basic time uni
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Internal time in basic time units. |
+| `BasicTime` | LONGINT | O | Internal time in basic time units (output). 50 units per second. |
 
 #### See Also
 
@@ -1611,9 +1856,6 @@ W1 =: BasicTime  %Result is returned in W1 register.
 | ... |      |                                                       |
 | TIME, 0 | | %Time in basic time units as a double word.            |
 | 0      |    | %                                                   |
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -1634,6 +1876,12 @@ Transfers a string to the command buffer. The command buffer contains the last c
 - You may apply the SINTRAN III command editing characters to the command buffer when the program has terminated.
 - The parameter is fetched through the alternative page table.
 - You may use this monitor call to erase sensitive information in the command buffer, e.g., password parameters.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `Command` | STRING | I | String to transfer to the command buffer (up to 32 characters). |
 
 #### See Also
 
@@ -1707,8 +1955,6 @@ CALLG SetCommandBuffer, 1, Command
 | MON         | 12      | %Monitor call SetCommandBuffer.                       |
 | ...         |         |                                                       |
 | CMND,       | 'CLOSE-FILE 102' | %Transfer 'CLOSE-FILE 102' to the command buffer. |
-
-| ND-100 and ND-500 | All users | Background programs |
 ```
 
 </details>
@@ -1731,12 +1977,11 @@ Clears a device input buffer. Input from character devices, e.g. terminals, are 
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Logical device number. See appendix B. |
-| `Param2` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `DeviceNumber` | INTEGER | I | Logical device number. See appendix B. |
 
 #### See Also
 
-@CLEAR-DEVICE, ClearOutBuffer, and DeviceControl
+@CLEAR-DEVICE, [ClearOutBuffer](#14b-clearoutbuffer-cobuf), and DeviceControl
 
 #### Examples
 
@@ -1819,9 +2064,6 @@ JMP   ERROR       %Error return from monitor call.
 ERROR, ...        %Error number in register A.
 ...
 DEVNO, ...
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -1838,18 +2080,15 @@ DEVNO, ...
 
 Clears a device output buffer. Output to character devices, e.g. terminals, are temporarily stored in this buffer.
 
-- You can use logical device number 1 for your own terminal in background programs.
-
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Logical device number. See appendix B.` | UNKNOWN | I |  |
-| `Standard Error Code. See appendix A.` | UNKNOWN | O |  |
+| `DeviceNumber` | INTEGER | I | Logical device number. See appendix B. Use 1 for your own terminal. |
 
 #### See Also
 
-@CLEAR-DEVICE, [ClearInBuffer](#15b-clearinbuffer-cibuf), and DeviceControl
+@CLEAR-DEVICE, [ClearInBuffer](#13b-clearinbuffer-cibuf), [DeviceControl](#141b-devicecontrol-ioset)
 
 #### Examples
 
@@ -1932,9 +2171,6 @@ JMP ERROR      %Error return from monitor call.
 ERROR, ...     %Error number in register A.
 ...
 DEVNO, ...
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -1957,9 +2193,8 @@ Gets the terminal type. The terminal type tells SINTRAN III how to handle a part
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | The logical device number of the terminal. You may use 1 for your own terminal i |
-| `Param2` | UNKNOWN | I | The terminal type. |
-| `Param3` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `DeviceNumber` | INTEGER2 | I | The logical device number of the terminal. Use 1 for your own terminal in backgr |
+| `TerminalType` | INTEGER2 | O | The terminal type (output). See appendix H for terminal types. |
 
 #### See Also
 
@@ -2050,9 +2285,6 @@ ERROR, ...   %Error number in register A.
 ...
 DEVNO, ...
 TYPE, 0
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -2076,9 +2308,8 @@ Sets the type of a terminal. The terminal type tells SINTRAN III how to handle a
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | The logical device number of the terminal. You may use 1 for your own terminal i |
-| `Param2` | UNKNOWN | I | The terminal type. |
-| `Param3` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `DeviceNumber` | INTEGER2 | I | The logical device number of the terminal. Use 1 for your own terminal in backgr |
+| `TerminalType` | INTEGER2 | I | The terminal type. See appendix H for terminal types. |
 
 #### See Also
 
@@ -2172,14 +2403,25 @@ ERROR, ...       %Error number in register A.
 
 DEVNO, ...
 TYPE, ...
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
 
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 477*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 20B - WCI (WCI)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Internal monitor call WCI (the manual section 2.14 table gives only the short name WCI, with no long name or description) (manual section 2.14, short name WCI). UNVERIFIED - the handler body is not present in the available source tree; only the dispatch/name is known.
+
+#### Examples
+
+*Source: ND-860228-2-EN manual (section 2.14) - name only, Page 0*
 
 [↑ Back to Top](#table-of-contents)
 
@@ -2195,14 +2437,13 @@ See also In8Bytes, InByte, InString, In4x2Bytes, and Out8Bytes.
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Logical device number. See appendix B.` |  | I |  |
-| `Number of bytes read. If you use the monitor call on a word-oriented device, it returns the number of words read.` |  | I |  |
-| `The 8 bytes.` |  | I |  |
-| `Standard Error Code. See appendix A.` |  | I |  |
+| `DeviceNumber` | INTEGER2 | I | Logical device number. See appendix B. |
+| `NoOfBytes` | INTEGER2 | O | Number of bytes read (output). For word-oriented devices, returns word count. |
+| `InData` | BYTES[8] | O | The 8 bytes of input data (output). |
 
 #### See Also
 
-[In8Bytes](#23b-in8bytes-b8inb), [InByte](#1b-inbyte-inbt), InString, [In4x2Bytes](#63b-in4x2bytes-b41nw), and Out8Bytes
+[In8Bytes](#23b-in8bytes-b8inb), [InByte](#1b-inbyte-inbt), [InString](#161b-instring-instr), [In4x2Bytes](#63b-in4x2bytes-b41nw), and Out8Bytes
 
 #### Examples
 
@@ -2302,10 +2543,6 @@ BYTES, 0
 0
 0
 0
-
-
-| ND-100 and ND-500 | All users | All programs |
-|-------------------|-----------|--------------|
 ```
 
 </details>
@@ -2322,17 +2559,12 @@ BYTES, 0
 
 Writes up to 8 characters to a device, e.g. a terminal or an internal device.
 
-- You can only use this monitor call for terminals, TADs, internal devices, and synchronous modems.
-- The writing terminates when a character with value 0 is found. The 0 byte is not output.
-- Appendix F contains an ASCII table.
-
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Logical device number. See appendix B. You can use 1 for your own terminal. File |
-| `Param2` | UNKNOWN | I | The 8 characters to be written. |
-| `Param3` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `DeviceNo` | INTEGER | I | Logical device number. Use 1 for your own terminal. File numbers are illegal. |
+| `OutData` | STRING | I | The 8 characters to be written (writing stops at first 0 byte). |
 
 #### See Also
 
@@ -2430,9 +2662,6 @@ LDT  DEVNO           %Logical device address.
     ...
     DEVNO, ...
     BYTES, 'HELLO!!!'
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -2456,14 +2685,13 @@ Reads 8 bytes from a device. The input is fast, but the monitor call does not ap
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Logical device number. See appendix B.` |  | I |  |
-| `Number of bytes read. If the monitor call is used on a word-oriented device, the number of words is returned.` |  | I |  |
-| `The string of bytes read.` |  | I |  |
-| `Standard Error Code. See appendix A.` |  | I |  |
+| `DeviceNumber` | INTEGER | I | Logical device number. See appendix B. |
+| `NoOfBytes` | INTEGER | O | Number of bytes read (or words if word-oriented device). |
+| `DataRead` | STRING | O | Buffer to receive the 8 bytes read. |
 
 #### See Also
 
-[In8AndFlag](#310b-in8andflag-tbin8), [InUpTo8Bytes](#21b-inupto8bytes-m8inb), [InByte](#1b-inbyte-inbt), InString, [InputString](#503b-inputstring-dvinst), [In4x2Bytes](#63b-in4x2bytes-b41nw), and Out8Bytes
+[In8AndFlag](#310b-in8andflag-tbin8), [InUpTo8Bytes](#21b-inupto8bytes-m8inb), [InByte](#1b-inbyte-inbt), [InString](#161b-instring-instr), [InputString](#503b-inputstring-dvinst), [In4x2Bytes](#63b-in4x2bytes-b41nw), and Out8Bytes
 
 #### Examples
 
@@ -2568,8 +2796,6 @@ BYTES, 0
 0
 
 
-| ND-100 and ND-500 | All users | All programs |
-|-------------------|-----------|--------------|
 
 Scanned by Jonny Oddene for Sintran Data © 2020
 ```
@@ -2595,9 +2821,8 @@ Writes 8 bytes to a character device, e.g. a terminal. All 8 bytes are output. O
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Logical device number` | See appendix B. | I |  |
-| `The string of bytes to be written` |  | I |  |
-| `Standard Error Code` | See appendix A. | I |  |
+| `DeviceNumber` | INTEGER | I | Logical device number. See appendix B. |
+| `OutData` | STRING | I | Buffer containing 8 bytes to write. |
 
 #### See Also
 
@@ -2694,10 +2919,6 @@ ERROR, ...         %Error number in register A.
 ...
 DEVNO, ...
 BYTES, 'HELLO!!!'
-
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -2721,8 +2942,8 @@ Gets the last character typed on a terminal. The monitor call can be used to ter
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Logical device number of a terminal. |
-| `Param2` | UNKNOWN | I | The last character typed on the terminal. |
+| `DeviceNumber` | INTEGER | I | Logical device number of a terminal. |
+| `LastCharTyped` | INTEGER | O | The last character typed on the terminal. Returns -1 on error. |
 
 #### See Also
 
@@ -2804,9 +3025,6 @@ CHAR, O %Last typed character right adjusted.
 PAR, DEVNO %Logical device number of a terminal.
 ...
 DEVNO, ...
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -2830,9 +3048,9 @@ Reads an RT description. The RT description contains various information about a
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | RT description address. Use 0 for the calling RT program. |
-| `Param2` | UNKNOWN | I | A 52 byte RT description. |
-| `Param3` | UNKNOWN | I | Number of devices connected to the RT program through StartOnInterrupt. Wrong RT |
+| `RTProgram` | INTEGER | I | RT description address. Use 0 for the calling RT program. |
+| `RTDescriptor` | ARRAY | O | A 52 byte buffer receiving RT description. |
+| `NoOfConnDev` | INTEGER | O | Number of devices connected to the RT program through StartOnInterrupt. Returns  |
 
 #### See Also
 
@@ -2929,8 +3147,6 @@ BUFF, 0
 *+32B/ %Make a 52 byte buffer.
 
 
-| ND-100 and ND-500 | User RT and user SYSTEM | RT programs |
-|-------------------|-------------------------|-------------|
 
 Scanned by Jonny Oddene for Sintran Data © 2020
 ```
@@ -2953,11 +3169,11 @@ Gets the address of the calling program's RT description. Background programs ge
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | The RT description address. |
+| `RTDescrAddress` | INTEGER | O | The RT description address returned in W1. |
 
 #### See Also
 
-GetRTAddress, [GetRTDescr](#27b-getrtdescr-rtdsc), [GetRTName](#152b-getrtname-grtna), and @LIST-RT-PROGRAMS
+[GetRTAddress](#151b-getrtaddress-grtda), [GetRTDescr](#27b-getrtdescr-rtdsc), [GetRTName](#152b-getrtname-grtna), and @LIST-RT-PROGRAMS
 
 #### Examples
 
@@ -3026,8 +3242,6 @@ MON 30 %Monitor call GetOwnRTAddress.
 STA RTPRO %Store address of RT description.
 ...
 RTPRO, 0
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -3051,13 +3265,13 @@ Executes an IOX machine instruction. The IOX instruction handles the device regi
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Register contents before execution. |
-| `Param2` | UNKNOWN | I | Device register address. |
-| `Param3` | UNKNOWN | I | Register contents after execution. |
+| `RegContents` | INTEGER2 | I | Register contents before execution. |
+| `DevRegAddr` | INTEGER2 | I | Device register address. |
+| `ContentsAfter` | INTEGER2 | O | Register contents after execution (output, returned in W1). |
 
 #### See Also
 
-[PrivInstruction](#146b-privinstruction-ipriv), [CAMACIOInstruction](#153b-camacioinstruction-ioxin), @EXECUTE-IOX
+[PrivInstruction](#146b-privinstruction-ipriv), [CAMACIOInstruction](#153b-camacioinstruction-ioxn), @EXECUTE-IOX
 
 #### Examples
 
@@ -3141,9 +3355,6 @@ STAT, 0
 
 REG, ...
 DEV, ...
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | All programs |
 ```
 
 </details>
@@ -3159,6 +3370,12 @@ DEV, ...
 ![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green)
 
 Writes a message to the user's terminal. This is convenient for error messages in background programs.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `Message` | STRING | I | String message to write to user's terminal (max 512 characters). |
 
 #### See Also
 
@@ -3230,10 +3447,6 @@ LDX  (TEXT     %Address string to be sent to user's terminal.
 MON  32        %Monitor call OutMessage.
 ...
 TEXT, 'THIS IS A TEXT'  %String to be written.
-
-
-| ND-100 and ND-500 | All users | Background programs |
-|-------------------|-----------|---------------------|
 ```
 
 </details>
@@ -3254,7 +3467,7 @@ Switches page table. Each page table allows you to access 128 Kbyte memory. SINT
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Number of the page table to use. |
+| `PageTableNumber` | INTEGER | I | Number of the page table to use (0-15 for VSX). |
 
 #### See Also
 
@@ -3318,8 +3531,6 @@ Monitor_Call('AltPageTable', PageTableNumber)
 | PAR,        | PAGE        |                                        |
 | ...         |             |                                        |
 | PAGE,       | ...         | %Number of the alternative page table. |
-
-| ND-100 | All users | All programs |
 ```
 
 </details>
@@ -3332,21 +3543,13 @@ Monitor_Call('AltPageTable', PageTableNumber)
 
 ### 34B - NormalPageTable (ALTOFF)
 
-![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-orange)
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
 Sets the alternative page table equal to the normal page table. All memory addresses are mapped through the normal page table after this monitor call.
 
-#### Notes
-
-- Use AltPageTable to set an alternative page table.
-
 #### See Also
 
-[AltPageTable](#33b-altpagetable-alton) and [@ALTOFF](#altoff)
-
-#### Parameters
-
-This monitor call has no parameters.
+[AltPageTable](#33b-altpagetable-alton), @ALTOFF
 
 #### Examples
 
@@ -3393,16 +3596,9 @@ Monitor_Call('NormalPageTable')
 </details>
 
 <details>
-<summary><strong>ASSEMBLY-500</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
 <summary><strong>MAC</strong></summary>
 
-```asm
+```mac
 MON 34                  %Monitor call NormalPageTable.
 JMP ERROR              %Error return from monitor call.
 ...
@@ -3429,8 +3625,8 @@ Writes a number to the user's terminal. The number can be output as an octal or 
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Octal or decimal output. Use 8 for octal and 10 for decimal. |
-| `Param2` | UNKNOWN | I | The number to be written. |
+| `Format` | INTEGER2 | I | Output format. 8=octal, 10=decimal, 16=hexadecimal, 2=bitpattern. |
+| `Number` | INTEGER2 | I | The number to be written (-32768 to 32767). |
 
 #### See Also
 
@@ -3509,9 +3705,6 @@ CALLG OutNumber, 2, Format, Number
 | ...         |         |                                  |
 | FORM,       | 12      | %Interpret NUM as a decimal digit.|
 | NUM,        | ...     |                                  |
-
-
-| ND-100 and ND-500 | All users | Background programs |
 ```
 
 </details>
@@ -3535,10 +3728,9 @@ Switches No Wait on and off. No Wait is useful for input from, and output to sev
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Logical device number of a character device. See appendix B.` | UNKNOWN | I |  |
-| `Input or output flag. Use 0 for input and 1 for output.` | UNKNOWN | I |  |
-| `No Wait flag. Use 0 to switch No Wait off, and any other number to switch it on.` | UNKNOWN | I |  |
-| `Standard Error Code. See appendix A.` | UNKNOWN | I |  |
+| `DeviceNumber` | INTEGER | I | Logical device number of a character device. See appendix B. |
+| `IOFlag` | INTEGER | I | Input or output flag. 0=input, 1=output. |
+| `WaitFlag` | INTEGER | I | No Wait flag. 0=switch No Wait off, non-zero=switch it on. |
 
 #### See Also
 
@@ -3635,9 +3827,6 @@ WAITFL                    %No Wait flag.
 DEVNO, ...
 IOF, ...
 WAITFL, ...
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -3660,10 +3849,10 @@ Reads an analog to digital channel.
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | File number. See `OpenFile`. |
-| `Param2` | UNKNOWN | I | Block number. |
-| `Param3` | UNKNOWN | I | Array for data returned. |
-| `Param4` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `NoOfChannels` | INTEGER | I | Number of channels to read. |
+| `Channel` | INTEGER | I | Starting channel number. |
+| `Buffer` | ARRAY | O | Array for data returned. |
+| `ReturnValue` | INTEGER | O | Actual number of channels read. |
 
 #### Examples
 
@@ -3734,9 +3923,6 @@ Error, ...
 
 ```mac
 MON 37 %Monitor call ReadADChannel.
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -3760,11 +3946,10 @@ Appends an opened file to a spooling queue. You specify a text to be printed on 
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `File Number` | File number given when the file was opened. | I |  |
-| `Text` | Text to be output on the error device. | I |  |
-| `NoOfCopies` | Number of print copies. | I |  |
-| `PrintFlag` | Print flag. If 0, the text is only output if required by @DEFINE-SPOOLING-CONDITIONS. If not 0, the file is printed unconditionally. A stop print condition occurs before printing. | I |  |
-| `ErrCode` | Standard Error Code. See appendix A. | I |  |
+| `FileNo` | INTEGER2 | I | File number given when the file was opened. |
+| `UserText` | STRING | I | Text to be output on the error device when printed. |
+| `NoOfCopies` | INTEGER2 | I | Number of print copies. |
+| `PrintFlag` | INTEGER2 | I | Print flag. 0=output text only if required by @DEFINE-SPOOLING-CONDITIONS, non-z |
 
 #### See Also
 
@@ -3870,8 +4055,6 @@ FLAG, 0                   %Text is only written if required by
 
 
 
-| ND-100 and ND-500 | All users | All programs |
-|-------------------|-----------|--------------|
 
 Scanned by Jonny Oddene for Sintran Data © 2020
 ```
@@ -3897,9 +4080,8 @@ Gets information about an opened file. An object entry describes each file. It c
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | ➞ The file number. See Openfile. |
-| `Param2` | UNKNOWN | I | ➞ The 64 byte object entry. See appendix C. |
-| `Param3` | UNKNOWN | I | ➞ Standard Error Code. See appendix A. |
+| `FileNumber` | WORD | I | The file number. See OpenFile. |
+| `Buff` | BYTES[64] | O | The 64 byte object entry buffer (output). See appendix C. |
 
 #### See Also
 
@@ -3995,8 +4177,6 @@ ERROR, ... %Error number in register A.
 FILNO, ...
 BUFF, 0
 *+40/ %Make a 32 words large buffer.
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -4020,12 +4200,11 @@ Closes one or more files. Files must be opened before they are accessed. Afterwa
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | File number returned when the file was opened. Use -1 to close all your files wh |
-| `Param2` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `FileNumber` | INTEGER | I | File number returned when the file was opened. -1 = close all files not permanen |
 
 #### See Also
 
-[OpenFile](#50b-openfile-open), [CloseSpoolingFile](#40b-closespoolingfile-spclo), BackupClose, and @CLOSE-FILE
+[OpenFile](#50b-openfile-open), [CloseSpoolingFile](#40b-closespoolingfile-spclo), [BackupClose](#252b-backupclose-bclos), and @CLOSE-FILE
 
 #### Examples
 
@@ -4108,9 +4287,6 @@ JMP  ERROR                %Error return from monitor call.
 ERROR, ...                 %Error number in register A.
 ...
 FILNO, ...
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -4133,9 +4309,8 @@ Gets information about a user. The user entry in the directory is returned. It c
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `User name` | It may include a directory name, e.g. PACK-ONE:P-HANSEN. | I |  |
-| `User entry` | The 64-byte user entry. See appendix C. | I |  |
-| `Error Code` | Standard Error Code. See appendix A. | I |  |
+| `UserName` | STRING | I | User name string. May include directory name, e.g. PACK-ONE:P-HANSEN. |
+| `Buff` | ARRAY | O | Buffer to receive the 64-byte user entry. See appendix C. |
 
 #### See Also
 
@@ -4238,14 +4413,116 @@ ERROR, ... %Error number in register A.
 USER, 'A-HANSEN' %Obtain user entry for A-HANSEN.
 BUFF, 0
 *+40/ %Make a buffer of 32 words.
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
 
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 297*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 45B - GetTypeRing (GTYPR)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Return file/device information for a unit. Given an open-file number or a device number, GTYPR returns the TYPRING word (a datafield word holding flag bits plus the open-file number), a status word, and the corresponding SINTRAN III open-file number or device number. Its primary documented use is to obtain the SINTRAN III file number that the DVINST monitor call requires (DVINST does not translate a connect number to a file number). Identical in effect to FSMTY (MON 327) function 4.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `Unit` | INTEGER | I | The open-file number OR device number to query. |
+| `TypeRing` | INTEGER | O | Returned TYPRING word - flag bits plus the open-file number, taken from the devi |
+| `Status` | INTEGER | O | Returned status word. Bit 0 = file open for write; bit 1 = spooling file or term |
+| `SintranFileNumber` | INTEGER | O | Returned SINTRAN III open-file number (or device number) corresponding to the in |
+
+#### See Also
+
+[FileSystemFunction](#327b-filesystemfunction-fsmty), [InputString](#503b-inputstring-dvinst)
+
+#### Examples
+
+<details>
+<summary><strong>ASSEMBLY-500</strong></summary>
+
+```asm
+% ND-500 CALLG form (as emitted by the FraTor tools).
+UNIT     : W BLOCK 1   % open file number or device number (input)
+TYPRING  : W BLOCK 1   % returned TYPRING
+STATUS   : W BLOCK 1   % returned status
+S3OPFILN : W BLOCK 1   % returned SINTRAN III open file number / device no.
+GTYPR    : EQU 37000000045B   % GTYPR = MON 45
+...
+CALLG GTYPR,4,UNIT,TYPRING,STATUS,S3OPFILN
+IF K GO ERROR          % on error return, W1 = error code
+```
+
+</details>
+
+<details>
+<summary><strong>MAC</strong></summary>
+
+```mac
+LDT (4      % T = FSMTY function 4 (= GTYPR)
+LDA UNIT    % A = open file number or device number
+MON 327     % (or MON 45 for GTYPR directly)
+JMP ERROR   % error return - A = error code
+% on return: A = opposite unit id, X = TYPRING, D = status
+```
+
+</details>
+
+*Source: ND-60.136.04A ND-500 Loader Monitor (45B GTYPR); ND-60230-5-EN SINTRAN III Release Information K-version 16.6.4 (GTYPR = FSMTY function 4); ndfs-extensions.md section 3.4, Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 46B - GetBreakpointInfo (GBRK)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+ND-100 debug monitor call: get information on a debug breakpoint (manual section 2.14, short name GBRK). Part of the ND-100 debugger family (45/46/47/51) served by the DEBUGGER / BRPNT handler bodies. Internal-use call.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `SubFunction` | INTEGER | I | UNVERIFIED - DEBUGGER subfunction index (0..15) presumed passed in the caller's  |
+
+#### See Also
+
+DefineBreakpoint, [SetBreakpoint](#47b-setbreakpoint-sbrk), [DMACBreakpoint](#51b-dmacbreakpoint-dmac)
+
+#### Examples
+
+*Source: Reverse-engineered from SINTRAN III NPL source + ND-860228-2-EN manual (section 2.14), Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 47B - SetBreakpoint (SBRK)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+ND-100 debug monitor call: start a program to be debugged / set a breakpoint (manual section 2.14, short name SBRK). Part of the ND-100 debugger family (45/46/47/51) served by the DEBUGGER / BRPNT handler bodies. Internal-use call. Also listed in section 2.16 as a number no longer recommended.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `SubFunction` | INTEGER | I | UNVERIFIED - DEBUGGER subfunction index (0..15) presumed passed in the caller's  |
+
+#### See Also
+
+DefineBreakpoint, [GetBreakpointInfo](#46b-getbreakpointinfo-gbrk), [DMACBreakpoint](#51b-dmacbreakpoint-dmac)
+
+#### Examples
+
+*Source: Reverse-engineered from SINTRAN III NPL source + ND-860228-2-EN manual (section 2.14), Page 0*
 
 [↑ Back to Top](#table-of-contents)
 
@@ -4261,20 +4538,14 @@ Opens a file. You cannot access a file before you open it. Specify what kind of 
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `0` | Sequential write. | I |  |
-| `1` | Sequential read. | I |  |
-| `2` | Random read or write. | I |  |
-| `3` | Random read only. | I |  |
-| `4` | Sequential read or write. | I |  |
-| `5` | Sequential write append. | I |  |
-| `6` | Random read or write common on contiguous files. | I |  |
-| `7` | Random read common on contiguous files. | I |  |
-| `8` | Random read or write on contiguous files. Direct transfer for ReadFromFile, WriteToFile and DeviceFunction in RT programs. | I |  |
-| `9` | Random read, write append for WriteToFile. | I |  |
+| `FileNo` | INTEGER | IO | If 0 on input, returns the ND-500 open file number. Otherwise specifies the file |
+| `AccessCode` | INTEGER | I | Access code specifying type of file access: 0 = Sequential write 1 = Sequential  |
+| `FileName` | STRING | I | File name string (up to 64 characters). If empty, name is read from terminal. |
+| `FileType` | STRING | I | Default file type string (up to 4 characters), e.g. 'SYMB'. |
 
 #### See Also
 
-ScratchOpen, [SetPermanentOpen](#236b-setpermanentopen-sperd), [DirectOpen](#220b-directopen-dopen), and @OPEN-FILE
+[ScratchOpen](#235b-scratchopen-scrop), [SetPermanentOpen](#236b-setpermanentopen-sperd), [DirectOpen](#220b-directopen-dopen), and @OPEN-FILE
 
 #### Examples
 
@@ -4378,16 +4649,35 @@ FILNO, 0
 ACCES, ...
 FILE, 'EXAMPLE' %Open EXAMPLE:SYMB
 TYPE, 'SYMB' %
-
-
-
-ND-100 and ND-500 | All users | All programs
----|---|---
 ```
 
 </details>
 
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 369*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 51B - DMACBreakpoint (DMAC)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+ND-100 debug monitor call: assembly (DMAC) breakpoints (manual section 2.14, short name DMAC). Part of the ND-100 debugger family (45/46/47/51) served by the DEBUGGER / BRPNT handler bodies. Internal-use call. Also listed in section 2.16 as a number no longer recommended.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `SubFunction` | INTEGER | I | UNVERIFIED - DEBUGGER subfunction index (0..15) presumed passed in the caller's  |
+
+#### See Also
+
+DefineBreakpoint, [GetBreakpointInfo](#46b-getbreakpointinfo-gbrk), [SetBreakpoint](#47b-setbreakpoint-sbrk)
+
+#### Examples
+
+*Source: Reverse-engineered from SINTRAN III NPL source + ND-860228-2-EN manual (section 2.14), Page 0*
 
 [↑ Back to Top](#table-of-contents)
 
@@ -4405,25 +4695,8 @@ Selects various terminal functions. You may stop output on full page. Input may 
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | The logical device number of the terminal. See appendix B. Use 1 for your own te |
-| `Param2` | UNKNOWN | I | The terminal mode. The numbers below are used. |
-| `Terminal mode` | Capital letters? | Delay after return? | Stop on full page? |
-| `0` | No | No | No |
-| `1` | Yes | No | No |
-| `2` | No | Yes | No |
-| `3` | Yes | Yes | No |
-| `4` | No | No | Yes |
-| `5` | Yes | No | Yes |
-| `6` | No | Yes | Yes |
-| `7` | Yes | Yes | Yes |
-| `8` | No | No | No |
-| `9` | Yes | No | No |
-| `10` | No | Yes | No |
-| `11` | Yes | Yes | No |
-| `12` | No | No | Yes |
-| `13` | Yes | No | Yes |
-| `14` | No | Yes | Yes |
-| `15` | Yes | Yes | Yes |
+| `DeviceNumber` | INTEGER | I | Logical device number of the terminal. See appendix B. Use 1 for your own termin |
+| `Mode` | INTEGER | I | Terminal mode (0-15): Bit 0: Capital letters (1=yes) Bit 1: Delay after return ( |
 
 #### See Also
 
@@ -4519,10 +4792,6 @@ MODE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%Communication mode.
 ...
 DEVNO, ...
 MODE, ...
-
-
-| ND-100 and ND-500 | All users        | Background programs |
-|-------------------|------------------|---------------------|
 ```
 
 </details>
@@ -4545,7 +4814,8 @@ Gets information about a segment in the ND-100. The monitor call returns the seg
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Segment number` | Use 0 for RT common. Only the returned segment link, the first physical page, and the flag are relevant to RT common. | I |  |
+| `SegmentNumber` | INTEGER | I | Segment number. Use 0 for RT common. |
+| `Buffer` | ARRAY | O | Buffer to receive segment entry (5 words / 10 bytes). |
 
 #### See Also
 
@@ -4642,8 +4912,6 @@ SEGNO, ...
 BUFF, 0
 *+6/ %Make a 6 word buffer.
 ...
-
-| ND-100 and ND-500 | User RT and user SYSTEM | All programs |
 ```
 
 </details>
@@ -4667,8 +4935,7 @@ Deletes a file. The pages of the file are released.
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `File name` |  | I |  |
-| `Standard Error Code` | See appendix A. | I |  |
+| `FileName` | STRING | I | File name to delete. Include version number to delete specific version, otherwis |
 
 #### See Also
 
@@ -4758,7 +5025,7 @@ ERROR, ...         %Error number in register A.
 FILE, 'EXAMPLE:SYMB' %Delete file EXAMPLE:SYMB.
 
 
-| ND-100 and ND-500 | All users | All programs |
+
 
 Scanned by Jonny Oddene for Sintran Data © 2020
 ```
@@ -4781,13 +5048,8 @@ Gets the next spooling queue entry, that is, the next file to be printed. The en
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | **Logical device number** of the printer. See appendix B. |
-| `Param2` | UNKNOWN | I | **The 272-byte spooling entry.** |
-| `Param3` | UNKNOWN | I | Byte 0:1 Number of printed copies. |
-| `Param4` | UNKNOWN | I | 2:3 If ASCII apostrophe, the file is printed independently of spooling condition |
-| `Param5` | UNKNOWN | I | 4:97 File name of spooling file. |
-| `Param6` | UNKNOWN | I | 98:255 Message to be output on the error device before printing. |
-| `Param7` | UNKNOWN | I | **Standard Error Code.** See appendix A. |
+| `SpoolDevNumber` | INTEGER | I | Logical device number of the printer. |
+| `Buffer` | ARRAY | O | 272-byte spooling entry: [0:1]=copies, [2:3]=apostrophe flag, [4:97]=filename, [ |
 
 #### See Also
 
@@ -4883,10 +5145,6 @@ ERROR, ...       %Error number in register A.
 SPOOL, 5         %Obtain spooling entry of line printer no. 1.
 BUFF, 0
 *+128/           %Make a buffer of 256 bytes.
-
-
-| ND-100 and ND-500   | All users | All programs |
-|---------------------|-----------|--------------|
 ```
 
 </details>
@@ -4899,24 +5157,19 @@ BUFF, 0
 
 ### 56B - SetUserParam (PASET)
 
-![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-orange)
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
 Sets information about a background program. Use GetUserParam to read the 5 parameters when a program is terminated.
-
-#### Notes
-
-- SINTRAN III sets some of the parameter values if you give the command @ENABLE-TERMINATION-HANDLING first.
-- The parameters are returned if the user press the ESCAPE key, if the monitor calls ExitFromProgram or ErrorMessage are executed, or if a fatal error occurs. You can set all parameters if no termination handling is enabled.
-
-#### See Also
-
-[TerminationHandling](#206b-terminationhandling-edtrm), [GetUserParam](#57b-getuserparam-pagei), [@DEFINE-TERMINATION-HANDLING](#define-termination-handling), [@DISABLE-TERMINATION-HANDLING](#disable-termination-handling), and [@SET-USER-PARAMETERS](#set-user-parameters)
 
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `The five user parameters.` | ARRAY | I | This is an array of 16-bit integers on the ND-100. ND-500 uses an array of 32-bit integers. SINTRAN III's termination handling returns the following: Parameter 1: The last byte contains the user index. The byte in front of it contains the directory index. 2: Logical device number of the terminal. 3: Fatal error or the monitor call ErrorMessage returns the error number. If ESCAPE was pressed, -1 is returned. 4: Set by SetUserParam. 5: Set by SetUserParam. |
+| `The five user parameters.` | ARRAY | I | This is an array of 16-bit integers on the ND-100. ND-500 uses an array of 32-bi |
+
+#### See Also
+
+[TerminationHandling](#206b-terminationhandling-edtrm), [GetUserParam](#57b-getuserparam-pagei), @DEFINE-TERMINATION-HANDLING, @DISABLE-TERMINATION-HANDLING, @SET-USER-PARAMETERS
 
 #### Examples
 
@@ -4988,7 +5241,7 @@ ERROR : W1 =: ErrCode    %ErrorCode in W1 register.
 <details>
 <summary><strong>MAC</strong></summary>
 
-```asm
+```mac
 LDA (PAR                 %Load register A with address of parameter list.
 MON 56                  %Monitor call SetUserParam.
 ...
@@ -5021,15 +5274,11 @@ Gets information about why the last program terminated. There are 5 parameters f
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `1` | The last byte contains the user index. The byte in front of it contains the directory index. | I |  |
-| `2` | Logical device number of the terminal. | I |  |
-| `3` | Fatal error or the monitor call ErrorMessage returns the error number. If escape was pressed, -1 is returned. | I |  |
-| `4` | User defined. | I |  |
-| `5` | User defined. | I |  |
+| `Buff` | INTEGER2[5] | O | 5-word buffer for user parameters. [0]=dir/user index, [1]=terminal LDN, [2]=err |
 
 #### See Also
 
-[TerminationHandling](#206b-terminationhandling-edtmp), [GetND500Param](#437b-getnd500param-5paget), @DEFINE-TERMINATION-HANDLING, @DISABLE-TERMINATION-HANDLING, and @SET-USER-PARAMETERS
+[TerminationHandling](#206b-terminationhandling-edtrm), [GetND500Param](#437b-getnd500param-5paget), @DEFINE-TERMINATION-HANDLING, @DISABLE-TERMINATION-HANDLING, and @SET-USER-PARAMETERS
 
 #### Examples
 
@@ -5108,10 +5357,6 @@ BUFF |
 0 | %-1 if escape, otherwise error number.
 0 | %User defined.
 0 | %User defined.
-
-
-ND-100 and ND-500 | All users | Background programs
----|---|---
 ```
 
 </details>
@@ -5122,32 +5367,177 @@ ND-100 and ND-500 | All users | Background programs
 
 ---
 
-### 61B - MemoryAllocation (FIXC5)
+### 60B - N500M (ND500Function)
 
-![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-orange)
+ND-500 Monitor Function - The primary way ND-100 programs control the ND-500.
 
-Fixes or unfixes ND-100 segments to be used by the ND-500 Monitor. You may also reserve a contiguous area in physical memory. Various other memory functions are reserved for the ND-500 Monitor.
+SIMPLE EXPLANATION:
+MON 60 lets programs on the ND-100 (the main computer) control the ND-500
+(a fast coprocessor). It's like a remote control for the ND-500.
 
-#### Notes
+TECHNICAL DETAILS:
+This monitor call provides 67 subfunctions (0B through 142B octal) for:
+- ND-500 register and memory access
+- Process management and control
+- Control store (microcode) operations
+- Memory configuration
+- Histogram and logging
+- Domain management
 
-- This monitor call is not normally used by ordinary programs.
-- You may use this monitor call to reserve space for DMA buffers.
+The ND-500 Monitor is divided into three parts, ALL running on ND-100:
+1. Part 1: Runs on page table 2 as subsystem "ND-500-MONITOR" (user interface)
+2. Part 2: Runs on page table 0 (kernel, handles the actual work)
+3. Part 3: ND-500 driver routine in resident memory (talks to hardware)
 
-#### See Also
+COMMUNICATION FLOW:
+When ND-500 needs something from ND-100:
+1. ND-500 writes request to shared memory (5MPM)
+2. ND-500 signals via TAG-IN (code 8 = "I have a request")
+3. ND-100 processes the request
+4. ND-100 writes results to shared memory
+5. ND-100 signals via TAG-OUT (code 16 = "Done!")
+6. ND-500 reads results and continues
 
-[FixScattered](#115b-fixscattered-fix), [FixInMemory](#410b-fixinmemory-fixmem), [FixContiguous](#160b-fixcontiguous-fixc), and [UnFixSegment](#116b-unfixsegment-unfix)
+MON 60 uses Fortran-style parameter passing: the A-register points to a
+parameter address list where the first word is the function code and
+remaining parameters are 32-bit words or arrays.
+
 
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Function code.` | UNKNOWN | I | Function codes 4, 5 and 6 are the only values allowed. The functions and parameters are described on the third page for this call. |
-| `Parameter 2.` | UNKNOWN | I/O | Depends on the function code. |
-| `Parameter 3.` | UNKNOWN | I/O | Depends on the function code. |
-| `Parameter 4.` | UNKNOWN | I/O | Depends on the function code. |
-| `Parameter 5.` | UNKNOWN | I/O | Depends on the function code. |
-| `Parameter 6.` | UNKNOWN | I/O | Depends on the function code. |
-| `Standard Error Code. See appendix A.` | UNKNOWN | O | Returned via ErrCode variable in high-level languages, or in W1 register for ASSEMBLY-500, or register A for MAC. |
+| `FunctionCode` | INT | I | Subfunction code (0B-142B). See 60B_N500M_Functions.md for complete list. |
+| `Parameters` | VARIES | IO | Function-specific parameters. Can be 32-bit words, arrays, or strings depending  |
+| `ErrorCode` | INT | O | Error code returned on direct return. 0 = success. |
+
+#### See Also
+
+@ND-500-MONITOR command, MON 407B (TPSTRA) - Returns stop reason from RUNN, 60B_N500M_Functions.md - Complete subfunction reference
+
+#### Examples
+
+<details>
+<summary><strong>Fortran</strong></summary>
+
+```fortran
+C     Example: Reserve ND-500 process
+      INTEGER*2 FUNCCODE
+      INTEGER*4 STARTADDR
+      CHARACTER*16 VERSION
+
+      FUNCCODE = 15           ! Function 15B = RESRV
+      STARTADDR = 0
+      VERSION = 'PTO V1.0'
+
+      CALL MONITOR_CALL('N500M', FUNCCODE, STARTADDR, VERSION)
+      IF (ERRCODE .NE. 0) THEN
+          ! Handle error
+      ENDIF
+```
+
+</details>
+
+<details>
+<summary><strong>PLANC</strong></summary>
+
+```planc
+INTEGER : FUNCCODE
+INTEGER4 : STARTADDR
+BYTES : VERSION(0:15)
+
+ON ROUTINEERROR DO
+    IF ErrCode > 0 THEN
+        % Handle error
+    ENDON
+ENDON
+
+% Reserve ND-500 process
+FUNCCODE := 15B              % RESRV
+STARTADDR := 0
+VERSION := 'PTO V1.0'
+Monitor_Call('N500M', FUNCCODE, STARTADDR, VERSION)
+```
+
+</details>
+
+<details>
+<summary><strong>ASSEMBLY-500</strong></summary>
+
+```asm
+; ND-500 assembly - calling MON 60 via Segment 31 trap
+; Note: ND-500 programs use segment 31 traps which are
+; forwarded to ND-100 for MON 60 processing
+
+FUNCCODE : W BLOCK 1
+PARAMS   : W BLOCK 10
+N500M    : EQU 37B9 + 60B
+
+; Example: Read register
+        LDW W0, =0B           ; Function code RRREG
+        STW W0, FUNCCODE
+        LDW W1, =5            ; Register number
+        STW W1, PARAMS
+        CALLG N500M, 2, FUNCCODE, PARAMS
+        IF K GO ERROR
+        ; Register value now in PARAMS+1
+```
+
+</details>
+
+<details>
+<summary><strong>MAC</strong></summary>
+
+```mac
+; Example: Read ND-500 register
+        LDA    (PARAMS        ; A-register points to parameter list
+        MON    60             ; Monitor call N500M
+        JMP    ERROR          ; Direct return = error
+        ...                   ; Skip return = success
+
+PARAMS, 0                     ; Function code 0B = RRREG
+        REGNUM                ; Register number
+        REGVAL                ; Where to store value
+
+; Example: Reserve ND-500 process (function 15B)
+        LDA    (RESRVP
+        MON    60
+        JMP    ERROR
+        ...
+
+RESRVP, 15                    ; Function code 15B = RESRV
+        STADDR                ; Start address after escape
+        VERSTR                ; Version string pointer
+```
+
+</details>
+
+*Source: ND-60.136.04A ND-500 Loader Monitor, Page 192*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 61B - MemoryAllocation (FIXC5)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Fixes or unfixes ND-100 segments to be used by the ND-500 Monitor. You may also reserve a contiguous area in physical memory. Various other memory functions are reserved for the ND-500 Monitor.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `FuncCode` | INTEGER | I | Function code. Function codes 4, 5 and 6 are the only values allowed. The functi |
+| `Param2` | INTEGER | I/O | Parameter 2. Depends on the function code. |
+| `Param3` | INTEGER | I/O | Parameter 3. Depends on the function code. |
+| `Param4` | INTEGER | I/O | Parameter 4. Depends on the function code. |
+| `Param5` | INTEGER | I/O | Parameter 5. Depends on the function code. |
+| `Param6` | INTEGER | I/O | Parameter 6. Depends on the function code. |
+
+#### See Also
+
+[FixScattered](#115b-fixscattered-fix), [FixInMemory](#410b-fixinmemory-fixmem), [FixContiguous](#160b-fixcontiguous-fixc), UnFixSegment
 
 #### Examples
 
@@ -5211,21 +5601,14 @@ Monitor_Call('MemoryAllocation', FuncCode, Param2, Param3, &
 </details>
 
 <details>
-<summary><strong>ASSEMBLY-500</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
 <summary><strong>MAC</strong></summary>
 
-```asm
+```mac
 LDA (PAR                 %Load register A with address of parameter list.
 MON 61                  %Monitor call MemoryAllocation.
-JMP ERROR               %Error return from monitor call.
+JMP ERROR                %Error return from monitor call.
 ...                      %Normal return.
-ERROR, ...              %Error number in register A.
+ERROR, ...               %Error number in register A.
 ...
 PAR, FUNC                %For the rest of this example, a special case
 PARA2                    %(function code = 4) is taken, in order to
@@ -5255,20 +5638,16 @@ DUMMY, 0                 %Dummy value for parameters 5 and 6.
 
 Gets the number of bytes in a file. Only the bytes containing data are counted.
 
-- The file must be open.
-- The number of bytes are only relevant to sequentially accessed files.
-
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `File number. See OpenFile.` | UNKNOWN | I |  |
-| `Number of bytes in the file.` | UNKNOWN | O |  |
-| `Standard Error Code. See appendix A.` | UNKNOWN | O |  |
+| `FileNumber` | INTEGER | I | File number. See OpenFile. |
+| `NoOfBytes` | INTEGER4 | O | Number of bytes in the file (32-bit value). |
 
 #### See Also
 
-[SetMaxBytes](#73b-setmaxbytes-smax), GetBytesInFile, and @FILE-STATISTICS
+[SetMaxBytes](#73b-setmaxbytes-smax), [GetBytesInFile](#62b-getbytesinfile-rmax), @FILE-STATISTICS
 
 #### Examples
 
@@ -5360,9 +5739,6 @@ FILNO,
 ...
 BYTES, O       %A double word
 0              %
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -5386,14 +5762,13 @@ Reads 8 bytes from a word-oriented or character-oriented device, e.g. internal d
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Logical device number.` | See appendix B. | I |  |
-| `Number of bytes read.` |  | I |  |
-| `The string of bytes read.` |  | I |  |
-| `Standard Error Code.` | See appendix A. | I |  |
+| `DeviceNumber` | INTEGER2 | I | Logical device number. See appendix B. |
+| `DataRead` | BYTES[8] | O | The 8 bytes of data read (output). |
+| `NoOfBytes` | INTEGER2 | O | Number of bytes read (output, returned in W1). |
 
 #### See Also
 
-[In8Bytes](#23b-in8bytes-b8inb), [InUpTo8Bytes](#21b-inupto8bytes-m8inb), [In8AndFlag](#310b-in8andflag-tbin8), InString, [InputString](#503b-inputstring-dvinst), [InByte](#1b-inbyte-inbt), and Out8Bytes
+[In8Bytes](#23b-in8bytes-b8inb), [InUpTo8Bytes](#21b-inupto8bytes-m8inb), [In8AndFlag](#310b-in8andflag-tbin8), [InString](#161b-instring-instr), [InputString](#503b-inputstring-dvinst), [InByte](#1b-inbyte-inbt), and Out8Bytes
 
 #### Examples
 
@@ -5500,9 +5875,6 @@ BYTES, 0
 0
 0
 0
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -5521,6 +5893,12 @@ Outputs a file system error message. Appendix A shows the messages connected to 
 
 - The error message is output to the terminal. In batch jobs, mode jobs, and RT programs it is output to the error device. The error device is normally the console.
 - Error code 0 is illegal.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `ErrCode` | INTEGER | I | Error code number. Error code 0 is illegal. See appendix A. |
 
 #### See Also
 
@@ -5596,9 +5974,6 @@ CALLG WarningMessage, 1, ErrCode
 
 ...
 ERRNO, ...
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -5617,6 +5992,12 @@ Displays a file system error message. Appendix A shows the messages connected to
 
 - The error message is displayed on the terminal. RT programs write it to the error device. The error device is normally the console.
 - Do not input error number 0.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `ErrNumber` | INTEGER | I | Error number of message to display. Do not input error number 0. |
 
 #### See Also
 
@@ -5691,9 +6072,6 @@ LDA ERRNO     %Error number of message to be printed.
 MON 65        %Monitor call ErrorMessage.
 ...
 ERRNO, ...
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -5717,9 +6095,8 @@ Gets the current number of bytes in the input buffer. Terminals and other charac
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Logical device number. See appendix B. |
-| `Param2` | UNKNOWN | I | Number of bytes in the buffer. |
-| `Param3` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `DeviceNumber` | INTEGER2 | I | Logical device number. See appendix B. Use 1 for your own terminal. |
+| `NoOfBytes` | INTEGER2 | O | Number of bytes in the input buffer (output, returned in W1). |
 
 #### See Also
 
@@ -5811,8 +6188,6 @@ ERROR, ... %Error number in register A.
 ...
 DEVNO, ...
 COUNT, 0
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -5836,13 +6211,12 @@ Gets the number of free bytes in the output buffer (number of bytes which can be
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Logical device number. See appendix B. |
-| `Param2` | UNKNOWN | I | Number of bytes which can be written before the program must wait. |
-| `Param3` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `DeviceNumber` | INTEGER2 | I | Logical device number. See appendix B. Use 1 for your own terminal. |
+| `NoOfBytes` | INTEGER2 | O | Number of free bytes in output buffer (output, returned in W1). |
 
 #### See Also
 
-ClearOutBuffer, [InBufferSpace](#66b-inbufferspace-isize)
+[ClearOutBuffer](#14b-clearoutbuffer-cobuf), [InBufferSpace](#66b-inbufferspace-isize)
 
 #### Examples
 
@@ -5929,10 +6303,6 @@ ERROR,
     ...                      %Error number in register A.
 DEVNO, ...
 COUNT, 0                     %Number of bytes free space in outbuffer.
-
-
-| ND-100 and ND-500 | All users | All programs |
-|-------------------|-----------|--------------|
 ```
 
 </details>
@@ -5955,6 +6325,12 @@ Executes a SINTRAN III command from a program. The program terminates if an erro
 - For commands with output, but without an output file as a parameter, e.g. @WHO, output is displayed automatically on the terminal of the user executing the program.
 - Use SuspendProgram to wait a specified time interval between two CallCommands which depend on each other, e.g. CreateFile and OpenFile.
 - The following commands are allowed from ND-500 programs: @DATCL, @COPY, @COPY-FILE, @SCHEDULE, @HOLD, @TERMINAL-MODE, @OPERATOR, @WAIT-FOR-OPERATOR, @SET-TERMINAL-TYPE, @GET-TERMINAL-TYPE, @CREATE-FILE, @EXPAND-FILE, @DELETE-FILE, @RENAME-FILE, @LIST-FILE, @FILE-STATISTICS, @OPEN-FILE, @CONNECT-FILE, @SET-FILE-ACCESS, @CLOSE-FILE, @LIST-OPEN-FILE, @SET-BLOCK-SIZE, @SET-PERMANENT-OPEN, @SET-BYTE-POINTER, @SET-BLOCK-POINTER, @APPEND-SPOOLING-FILE, @DELETE-SPOOLING-FILE, @SET-TEMPORARY-FILE, and @SCRATCH-OPEN.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `Command` | STRING | I | SINTRAN III command string to execute (up to 80 characters). |
 
 #### See Also
 
@@ -6030,9 +6406,6 @@ LDA  (CMND    %Address of string with command to be executed.
 MON 70        %Monitor call CallCommand.
 ...
 CMND, 'CLOSE-FILE 102'  %Execute @CLOSE-FILE 102
-
-
-| ND-100 and ND-500 | All users | Background programs |
 ```
 
 </details>
@@ -6049,20 +6422,15 @@ CMND, 'CLOSE-FILE 102'  %Execute @CLOSE-FILE 102
 
 The ESCAPE key on the terminal normally terminates a program. This is called user break. This monitor call disables the escape function.
 
-- The escape function is enabled again by EnableEscape.
-- The escape function is enabled when you log out.
-- When escape function is disabled, the escape character is treated as any other character.
-
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `The terminal's logical device number.` | UNKNOWN | I | This parameter is ignored for background programs. Your own terminal is always selected. |
-| `Standard Error Code. See appendix A.` | UNKNOWN | O |  |
+| `DeviceNumber` | INTEGER | I | The terminal's logical device number. This parameter is ignored for background p |
 
 #### See Also
 
-[EnableEscape](#72b-enableescape-eescf), [SetEscapeHandling](#300b-setescapehandling-eusel), and @DISABLE-ESCAPE-FUNCTION
+[EnableEscape](#72b-enableescape-eescf), [SetEscapeHandling](#300b-setescapehandling-eusel), @DISABLE-ESCAPE-FUNCTION
 
 #### Examples
 
@@ -6135,9 +6503,6 @@ LDT DEVNO      %Logical device number.
 MON 71         %Monitor call DisableEscape.
 ...
 DEVNO, ...
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -6160,11 +6525,11 @@ Enables the ESCAPE key on the terminal. The ESCAPE key normally terminates a pro
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | The terminal's logical device number. This parameter is ignored for background p |
+| `DeviceNumber` | INTEGER2 | I | The terminal's logical device number. Ignored for background programs (own termi |
 
 #### See Also
 
-DisableEscape, [SetEscapeHandling](#300b-setescapehandling-eusel), and @ENABLE-ESCAPE-FUNCTION
+[DisableEscape](#71b-disableescape-descf), [SetEscapeHandling](#300b-setescapehandling-eusel), and @ENABLE-ESCAPE-FUNCTION
 
 #### Examples
 
@@ -6235,8 +6600,6 @@ Error,
 | MON | 72    | %Monitor call EnableEscape. |
 | ... |       |                             |
 | DEVNO, ...  |                             |
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -6260,9 +6623,8 @@ Sets the value of the maximum byte pointer in an opened file (i.e. the number of
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `File number. See OpenFile.` | UNKNOWN | I |  |
-| `Maximum file size in bytes.` | UNKNOWN | I |  |
-| `Standard Error Code. See appendix A.` | UNKNOWN | I |  |
+| `FileNumber` | INTEGER | I | File number. See OpenFile. |
+| `MaxBytePointer` | INTEGER4 | I | Maximum file size in bytes (32-bit value). |
 
 #### See Also
 
@@ -6358,9 +6720,6 @@ FILNO,
 ...
 POINT,          %A double word.
 ...
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -6383,9 +6742,8 @@ Sets the next byte to be read or written in an opened mass-storage file.
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | File number. See OpenFile. |
-| `Param2` | UNKNOWN | I | Start byte in the file, i.e. number of next byte to be read or written. |
-| `Param3` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `FileNumber` | INTEGER | I | File number. See OpenFile. |
+| `BytePointer` | INTEGER4 | I | Start byte in the file (32-bit value). First byte is 0. |
 
 #### See Also
 
@@ -6480,10 +6838,6 @@ ERROR, ...          %Error number in register A.
 FILNO, ...
 POINT, ...          %A double word.
                     ... %
-
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -6507,9 +6861,8 @@ Gets the number of the next byte to access in a file. The bytes in a file are nu
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `➞ File number.` | See OpenFile. | I |  |
-| `↔ The number of the next byte to access.` | UNKNOWN | I |  |
-| `← Standard Error Code.` | See appendix A. | I |  |
+| `FileNumber` | INTEGER | I | File number. See OpenFile. |
+| `BytePointer` | INTEGER4 | O | The number of the next byte to access (32-bit value). |
 
 #### See Also
 
@@ -6605,10 +6958,6 @@ ERROR, ...       %Error number in register A.
 FILNO, ...
 POINT, 0         %A double word.
 0                %
-
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -6633,9 +6982,8 @@ Sets the block size of an opened file. Monitor calls which read randomly from, o
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `⮞` | File number. See OpenFile. | I |  |
-| `⮞` | Block size in bytes. It must be an even number. | I |  |
-| `⮜` | Standard Error Code. See appendix A. | I |  |
+| `FileNumber` | INTEGER2 | I | File number. See OpenFile. |
+| `BlockSize` | LONGINT | I | Block size in bytes. Must be an even number. Factors of 2048 are most efficient. |
 
 #### See Also
 
@@ -6729,10 +7077,6 @@ ERROR, ...      %Error number in register A.
 
 FILNO, ...
 SIZE, ...       %New block size.
-
-
-| ND-100 and ND-500 | All users | All programs |
-|-------------------|-----------|--------------|
 ```
 
 </details>
@@ -6756,9 +7100,8 @@ Sets the next block to be read or written in an opened file. You may access the 
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `File number` | See OpenFile. | I |  |
-| `Block number` | Next block to be read or written. | I |  |
-| `Standard Error Code` | See appendix A. | I |  |
+| `FileNumber` | INTEGER | I | File number. See OpenFile. |
+| `BlockNumber` | INTEGER | I | Block number. Next block to be read or written. First block is 0. |
 
 #### See Also
 
@@ -6849,10 +7192,6 @@ ERROR, ...     %Error number in register A.
 ...
 FILNO, ...
 BLKNO, ...
-
-
-| ND-100 and ND-500 | All users | All programs |
-|-------------------|-----------|--------------|
 ```
 
 </details>
@@ -6876,11 +7215,11 @@ Starts an RT program. The program is moved to the execution queue. It is execute
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Address of RT description. Use 0 for your own RT description address. |
+| `RTProgram` | INTEGER | I | Address of RT description. Use 0 for your own RT description address. |
 
 #### See Also
 
-[StartupTime](#102b-startuptime-abset), StartupInterval, [DelayStart](#101b-delaystart-set), and @RT
+[StartupTime](#102b-startuptime-abset), [StartupInterval](#103b-startupinterval-intv), [DelayStart](#101b-delaystart-set), and @RT
 
 #### Examples
 
@@ -6952,10 +7291,6 @@ CALLG StartRTProgram, 1, RTProgram
 | PAR,   | RTPRO      | %Address of RT description.                      |
 | ...    |            |                                                  |
 | RTPRO, |            |                                                  |
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | RT programs |
-|-------------------|-------------------------|-------------|
 ```
 
 </details>
@@ -6980,9 +7315,9 @@ Starts an RT program after a specified time. The RT program is put in the time q
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Address of the RT description. Use 0 for the calling program. |
-| `Param2` | UNKNOWN | I | The number of time units to stay in the time queue. |
-| `Param3` | UNKNOWN | I | The type of time units. 1 = basic time units, i.e. 1/50th of a second, 2 = secon |
+| `RTProgram` | INTEGER2 | I | Address of the RT description. Use 0 for the calling program. |
+| `TimeUnits` | INTEGER2 | I | The number of time units to stay in the time queue. |
+| `UnitType` | INTEGER2 | I | Time unit type. 1=basic units (1/50s), 2=seconds, 3=minutes, 4=hours. |
 
 #### See Also
 
@@ -7067,9 +7402,6 @@ BASE
 RTPRO, ...  %Address of RT description.
 TIME,  ...  %Number of time units.
 BASE,  ...  %Base time units.
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | RT programs |
 ```
 
 </details>
@@ -7094,10 +7426,10 @@ Starts an RT program at a specified time of the day. The RT program is then put 
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Address of the RT description. Use 0 for the calling program. |
-| `Param2` | UNKNOWN | I | Seconds. |
-| `Param3` | UNKNOWN | I | Minutes. |
-| `Param4` | UNKNOWN | I | Hours. |
+| `RTProgram` | INTEGER | I | Address of the RT description. Use 0 for the calling program. |
+| `Seconds` | INTEGER | I | Seconds. |
+| `Minutes` | INTEGER | I | Minutes. |
+| `Hours` | INTEGER | I | Hours. |
 
 #### See Also
 
@@ -7206,24 +7538,17 @@ ND-100 and ND-500 - User RT and user SYSTEM - RT programs
 
 Prepares an RT program for periodic execution. The interval between the executions can be specified in hours, minutes, seconds, and basic time units. A basic time unit is 1/50th of a second.
 
-- The RT program is not started. Use StartRTProgram, @RT, or similar, to start it.
-- StopRTProgram, Disconnect, @ABORT or @DSCNT cancel this monitor call.
-- One execution may be unfinished when it is time for the next execution, in which case the program's restart flag is set. If the delay becomes as long as two intervals, one execution is lost.
-- The interval replaces any earlier specified intervals.
-- AdjustClock and @CLADJ do not affect the interval.
-
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Address of an RT description.` | UNKNOWN | I | 0 means calling program. GetRtAddress gives RT description addresses. |
-| `Number of time units between executions of the program.` | UNKNOWN | I |  |
-| `The type of time units.` | UNKNOWN | I | 1 = basic time units, i.e. 1/50th of a second, 2 = seconds, 3 = minutes, 4 = hours. |
-| `Standard Error Code. See appendix A.` | UNKNOWN | O |  |
+| `RTProgram` | INTEGER | I | Address of RT description. 0 means calling program. GetRtAddress gives RT descri |
+| `Time` | INTEGER | I | Number of time units between executions of the program. |
+| `Units` | INTEGER | I | Type of time units: 1 = basic time units (1/50th second) 2 = seconds 3 = minutes |
 
 #### See Also
 
-[ExactInterval](#130b-exactinterval-dintv) and @INTV. ExactInterval allows you to specify intervals between 0 and 4294967647 basic time units.
+[ExactInterval](#130b-exactinterval-dintv), @INTV
 
 #### Examples
 
@@ -7301,9 +7626,6 @@ UNIT          %Time units.
 RTPRO, ...
 UNIT, ...
 BASE, ...
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | RT programs |
 ```
 
 </details>
@@ -7320,9 +7642,16 @@ BASE, ...
 
 Suspends the execution of your program for a given time. The execution then continues after the time specified by the monitor call.
 
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `TimeUnits` | INTEGER | I | Number of time units to suspend the program. Should not be zero. |
+| `UnitType` | INTEGER | I | Type of time units: 1 = basic time units (1/50th second) 2 = seconds 3 = minutes |
+
 #### See Also
 
-[TimeOut](#267b-timeout-tmout), WaitForRestart, @HOLD
+[TimeOut](#267b-timeout-tmout), [WaitForRestart](#135b-waitforrestart-rtwt), @HOLD
 
 #### Examples
 
@@ -7395,9 +7724,6 @@ CALLG SuspendProgram, 2, TimeUnits, UnitType
 | BASE   |               | %Base time units.                                |
 | TIME,  | ...           |                                                  |
 | BASE,  | ...           |                                                  |
-
-
-ND-100 and ND-500 | All users | All programs
 ```
 
 </details>
@@ -7416,6 +7742,12 @@ Stops an RT program. It is removed from the time or execution queue. All reserve
 
 - Nothing happens if the RT program is already stopped.
 - The RT program restarts immediately if its restart flag is set.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `RTProgram` | INTEGER | I | Address of RT description. 0 means calling program. |
 
 #### See Also
 
@@ -7475,9 +7807,6 @@ MON 105    %Monitor call StopRTProgram
 PAR, RTPRO %Address of RT description.
 ...
 RTPRO, ...
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | RT programs |
 ```
 
 </details>
@@ -7502,8 +7831,8 @@ StartOnInterrupt connects an RT program to interrupts from a device. The RT prog
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Address of RT description. Use 0 for your own RT description address. |
-| `Param2` | UNKNOWN | I | Logical device number. See appendix B. |
+| `RTProgram` | INTEGER2 | I | Address of RT description. Use 0 for your own RT description address. |
+| `DeviceNumber` | INTEGER2 | I | Logical device number. See appendix B. |
 
 #### See Also
 
@@ -7583,9 +7912,6 @@ MON 106 %Monitor call StartOnInterrupt.
 | DEVNO  |             | %Logical device number.     |
 | ...    | RTPRO, ...  |                             |
 | DEVNO, | ...         |                             |
-
-
-ND-100 and ND-500 | User RT and user SYSTEM | RT programs
 ```
 
 </details>
@@ -7610,7 +7936,7 @@ StartOnInterrupt connects an RT program to interrupts from a device. You remove 
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Address of RT description. |
+| `RTProgram` | INTEGER | I | Address of RT description. |
 
 #### See Also
 
@@ -7673,10 +7999,6 @@ MON  107        %Monitor call NoInterruptStart.
 PAR, RTPRO     %Address of RT description.
 ...
 RTPRO, ...
-
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | RT programs |
 ```
 
 </details>
@@ -7700,9 +8022,9 @@ Sets the priority of an RT program. RT programs may be given priorities from 0 t
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Address of the RT description. You may use 0 for your own program. |
-| `Param2` | UNKNOWN | I | Priority. |
-| `Param3` | UNKNOWN | I | The previous priority. |
+| `RTProgram` | INTEGER | I | Address of the RT description. You may use 0 for your own program. |
+| `PriorityLevel` | INTEGER | I | Priority (0-255). |
+| `OldPriority` | INTEGER | O | The previous priority returned in W1. |
 
 #### See Also
 
@@ -7787,10 +8109,6 @@ PRIOR %New priority.
 ...
 RTPRO, ...
 PRIOR, ...
-
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | RT programs |
 ```
 
 </details>
@@ -7814,11 +8132,11 @@ Gives new values to the computer's clock and calendar. If the computer panel has
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Minutes. |
-| `Param2` | UNKNOWN | I | Hours. |
-| `Param3` | UNKNOWN | I | Days. |
-| `Param4` | UNKNOWN | I | Months. |
-| `Param5` | UNKNOWN | I | Years. |
+| `Minute` | INTEGER | I | Minutes (0-59). |
+| `Hour` | INTEGER | I | Hours (0-23). |
+| `Day` | INTEGER | I | Day of month (1-31). |
+| `Month` | INTEGER | I | Month (1-12). |
+| `Year` | INTEGER | I | Year. |
 
 #### See Also
 
@@ -7913,10 +8231,6 @@ HOUR, ...
 DAY, ...
 MONTH, ...
 YEAR, ...
-
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | RT programs |
 ```
 
 </details>
@@ -7939,8 +8253,8 @@ Sets the computer's clock (i.e. the current system time) forward or back. If the
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Number of time units the clock will be adjusted by. Negative values make the clo |
-| `Param2` | UNKNOWN | I | The type of time units. 1 = basic time units, i.e. 1/50th of a second, 2 = secon |
+| `TimeUnits` | INTEGER2 | I | Number of time units to adjust the clock by. Negative values make the clock halt |
+| `UnitType` | INTEGER2 | I | Time unit type. 1=basic units (1/50s), 2=seconds, 3=minutes, 4=hours. |
 
 #### See Also
 
@@ -8022,9 +8336,6 @@ BASE        %Time units.
 ...
 TIME, ...
 BASE, ...
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | RT programs |
 ```
 
 </details>
@@ -8047,13 +8358,7 @@ Gets the current system time and date.
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `0:1` | basic time units | 0:3 on the ND-500 |  |
-| `2:3` | seconds | 4:7 on the ND-500 |  |
-| `4:5` | minutes | 8:11 on the ND-500 |  |
-| `6:7` | hours | 12:15 on the ND-500 |  |
-| `8:9` | day | 16:19 on the ND-500 |  |
-| `10:11` | month | 20:23 on the ND-500 |  |
-| `12:13` | year | 24:27 on the ND-500 |  |
+| `TimeBuffer` | ARRAY | O | Buffer to receive 7 integers containing: [0] = basic time units (1/50th second)  |
 
 #### See Also
 
@@ -8138,8 +8443,6 @@ CALLG GetCurrentTime, 1, TimeBuffer
 |             | 0         | %Year.                                       |
 
 
-| ND-100 and ND-500 | All users | All programs |
-|-------------------|-----------|--------------|
 
 Scanned by Jonny Oddene for Sintran Data © 2020
 ```
@@ -8165,7 +8468,7 @@ Gets the time you have used the CPU since you logged in. In batch jobs, you get 
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | The CPU time used. |
+| `TimeUsed` | LONGINT | O | CPU time used in basic time units (1/50s). Output returned in W1 register. |
 
 #### See Also
 
@@ -8239,11 +8542,6 @@ STD     TIME  %Store CPU time.
 ...
 TIME, 0       %A double word.
 0             %
-
-
-
-| **ND-100 and ND-500** | **All users**   | **Background programs** |
-|-----------------------|-----------------|------------------------|
 ```
 
 </details>
@@ -8268,11 +8566,11 @@ Place a segment in physical memory. Its pages will no longer be swapped to the d
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Segment number to be fixed in memory. |
+| `SegmentNumber` | INTEGER2 | I | Segment number to be fixed in memory. Must be a non-demand segment. |
 
 #### See Also
 
-UnFixSegment, [FixContiguous](#160b-fixcontiguous-fixc), FixInMemory, [MemoryAllocation](#61b-memoryallocation-fixcs), [FixIOArea](#404b-fixioarea-iofix), and @FIXC
+UnFixSegment, [FixContiguous](#160b-fixcontiguous-fixc), [FixInMemory](#410b-fixinmemory-fixmem), [MemoryAllocation](#61b-memoryallocation-fixc5), [FixIOArea](#404b-fixioarea-iofix), and @FIXC
 
 #### Examples
 
@@ -8342,11 +8640,6 @@ MON  115   %Monitor call FixScattered
 PAR,  SEGNO  %Segment number to be fixed in memory.
 ...
 SEGNO, ...
-
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | RT programs |
-|-------------------|-------------------------|-------------|
 ```
 
 </details>
@@ -8369,11 +8662,11 @@ Releases a fixed segment and removes it from the Page Index Table (PIT). Its pag
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Segment number to be released. |
+| `SegmentNumber` | INTEGER | I | Segment number to be released. |
 
 #### See Also
 
-FixInMemory, [MemoryAllocation](#61b-memoryallocation-fixcs), [FixIOArea](#404b-fixioarea-iofix), and @UNFIX
+[FixInMemory](#410b-fixinmemory-fixmem), [MemoryAllocation](#61b-memoryallocation-fixc5), [FixIOArea](#404b-fixioarea-iofix), and @UNFIX
 
 #### Examples
 
@@ -8446,9 +8739,6 @@ CALLG UnfixSegment, 1, SegmentNumber
 | PAR, SEGNO     |              | %Segment number to be unfixed.                    |
 | ...            |              |                                                   |
 | SEGNO, ...     |              |                                                   |
-
-
-| ND-100 and ND-500  | User RT and user SYSTEM | RT programs |
 ```
 
 </details>
@@ -8474,12 +8764,11 @@ Reads any number of bytes from a file. The read operation must start at the begi
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `File number` | See Openfile. | I |  |
-| `Wait flag` | Use 0 to suspend the program until the transfer is completed. Other values make the program continue. You may check that the transfer is completed by AwaitFileTransfer. | I |  |
-| `Transferred data` |  | I |  |
-| `Block number` | To start the read operation. Use -1 to read the next block. | I |  |
-| `Number of bytes` | To read. | I |  |
-| `Standard Error Code` | See appendix A. | I |  |
+| `FileNo` | INTEGER2 | I | File number. See OpenFile. |
+| `WaitFlag` | INTEGER2 | I | Wait flag. 0=suspend until complete, non-zero=continue (use AwaitFileTransfer to |
+| `Buff` | BYTES | O | Buffer to receive transferred data (output). Must start on even byte address. |
+| `BlockNo` | INTEGER2 | I | Block number to start reading from. Use -1 to read the next block. |
+| `NoOfBytes` | LONGINT | I | Number of bytes to read. |
 
 #### See Also
 
@@ -8596,9 +8885,6 @@ BUFF, 0
 *+400/ %Make a buffer of 256 words.
 BLKNO, ...
 COUNT, ...
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -8624,12 +8910,11 @@ Writes any number of bytes to a file. The read operation must start at the begin
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | File number. See OpenFile. |
-| `Param2` | UNKNOWN | I | Wait flag. Use 0 to suspend the program until the transfer is completed. Other v |
-| `Param3` | UNKNOWN | I | Data to be transferred. |
-| `Param4` | UNKNOWN | I | Block number to start writing from. Use -1 to write to the next block. |
-| `Param5` | UNKNOWN | I | Number of bytes to be written. |
-| `Param6` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `FileNo` | INTEGER2 | I | File number. See OpenFile. |
+| `ReturnFlag` | INTEGER2 | I | Wait flag. 0=suspend until complete, non-zero=continue (use AwaitFileTransfer to |
+| `Buff` | BYTES | I | Buffer containing data to be transferred. |
+| `BlockNo` | INTEGER2 | I | Block number to start writing from. Use -1 to write to the next block. |
+| `NoOfBytes` | LONGINT | I | Number of bytes to be written. |
 
 #### See Also
 
@@ -8774,6 +9059,14 @@ ND-100 and ND-500 All users Background programs
 
 Checks that a data transfer to or from a mass-storage file is completed. The monitor call is relevant to ReadFromFile and WriteToFile operations. These data transfers are carried out independently of the CPU.
 
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `FileNumber` | INTEGER | I | File number. See OpenFile. |
+| `ReturnFlag` | INTEGER | I | Wait flag. 0=wait until transfer complete. Other values=return immediately with  |
+| `Status` | INTEGER | O | State of transfer: 0 = transfer finished -1 = transfer not finished > 0 = error  |
+
 #### See Also
 
 [AwaitTransfer](#431b-awaittransfer-mwaitf)
@@ -8860,9 +9153,6 @@ FLAG %Return flag.
 ...
 FILNO, ...
 FLAG, 0
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | RT programs |
 ```
 
 </details>
@@ -8887,10 +9177,10 @@ Reserves a device or file for your program only. You release it with ReleaseReso
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Logical device number. See appendix B. |
-| `Param2` | UNKNOWN | I | Input or output flag. Use 0 for the input part and 1 for the output part. |
-| `Param3` | UNKNOWN | I | Wait flag. Use 0 to make the program wait if the resource is already reserved. U |
-| `Param4` | UNKNOWN | I | Return status. Only used if the wait flag is 1. A negative value is returned if  |
+| `DeviceNo` | INTEGER2 | I | Logical device number. See appendix B. |
+| `IOFlag` | INTEGER2 | I | Input/output flag. 0=input part, 1=output part. |
+| `WaitFlag` | INTEGER2 | I | Wait flag. 0=wait if reserved, 1=return status value. |
+| `Status` | INTEGER2 | O | Return status (output). Only used if WaitFlag=1. Negative=already reserved. |
 
 #### See Also
 
@@ -8978,8 +9268,6 @@ STAT %Status
 | IOF, ...   |   |
 | WFLAG, ... |   |
 | STAT, ...  |   |
-
-ND-100 and ND-500 | All users | All programs
 ```
 
 </details>
@@ -9004,8 +9292,8 @@ Releases a reserved device or file. The resource can then be used by another pro
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Logical device number. See appendix B. |
-| `Param2` | UNKNOWN | I | Input or output flag. Use 0 for the input part and 1 for the output part. |
+| `DeviceNumber` | INTEGER | I | Logical device number. See appendix B. |
+| `IOFlag` | INTEGER | I | Input or output flag. Use 0 for the input part and 1 for the output part. |
 
 #### See Also
 
@@ -9082,9 +9370,6 @@ PAR, DEVNO %Logical device number.
 IOF        %Input/output flag.
 DEVNO, ...
 IOF, ...
-
-| ND-100 and ND-500 | All users | All programs |
-|-------------------|-----------|--------------|
 ```
 
 </details>
@@ -9109,10 +9394,9 @@ Reserves a device for an RT program other than that which is calling. Use ForceR
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Logical device number. See appendix B. |
-| `Param2` | UNKNOWN | I | Input or output flag. Use 0 for the input part and 1 for the output part. |
-| `Param3` | UNKNOWN | I | RT description address of the RT program to reserve the device. Use 0 for your o |
-| `Param4` | UNKNOWN | I | Return status. 0 means OK. A negative value is returned if the device already wa |
+| `DeviceNo` | INTEGER2 | I | Logical device number. See appendix B. |
+| `IOFlag` | INTEGER2 | I | Input/output flag. 0=input part, 1=output part. |
+| `RTProgram` | INTEGER2 | I | RT description address of the RT program to reserve the device. Use 0 for your o |
 
 #### See Also
 
@@ -9198,9 +9482,6 @@ RTPRO %Address of RT description.
 DEVNO, ...
 IOF, ...
 RTPRO, ...
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | RT programs |
 ```
 
 </details>
@@ -9225,8 +9506,8 @@ Releases a device reserved by an RT program other than that which is calling. Yo
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Logical device number. See appendix B. |
-| `Param2` | UNKNOWN | I | Input or output flag. Use 0 for the input part and 1 for the output part. |
+| `DeviceNumber` | INTEGER | I | Logical device number. See appendix B. |
+| `IOFlag` | INTEGER | I | Input or output flag. Use 0 for the input part and 1 for the output part. |
 
 #### See Also
 
@@ -9305,9 +9586,6 @@ CALLG ForceRelease, 2, DeviceNumber, IOflag
 
 DEVNO, ...
 IOFL, ...
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | RT programs |
 ```
 
 </details>
@@ -9332,8 +9610,8 @@ Sets an RT program to start after a given period. It is then moved from the time
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Address of the RT description. Use 0 for the calling program. |
-| `Param2` | UNKNOWN | I | The number of basic time units to stay in the time queue. |
+| `RTProgram` | INTEGER | I | Address of the RT description. Use 0 for the calling program. |
+| `BasicTimeUnits` | INTEGER | I | The number of basic time units (1/50th second) to stay in the time queue. |
 
 #### See Also
 
@@ -9430,8 +9708,8 @@ Starts an RT program at a specific time. The time is given in basic time units. 
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Address of an RT description. 0 means calling program. GetRtAddress gives RT des |
-| `Param2` | UNKNOWN | I | StartupTime in basic time units. |
+| `RTProgram` | INTEGER2 | I | Address of an RT description. 0 means calling program. GetRtAddress gives RT des |
+| `BasicTimeUnits` | LONGINT | I | Startup time in basic time units (1/50th of a second). |
 
 #### See Also
 
@@ -9509,9 +9787,6 @@ CALLG ExactStartup, 2, RTProgram, BasicTimeUnits
 | ... | | |
 | RTPRO, ... | %A double word giving time in basic time units. |
 | TIME, ... | % |
-
-
-ND-100 and ND-500 | User RT and user SYSTEM | RT programs
 ```
 
 </details>
@@ -9538,12 +9813,12 @@ Prepares an RT program for periodic execution. The interval between the executio
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Address of an RT description. 0 means calling program. GetRtAddress gives RT des |
-| `Param2` | UNKNOWN | I | Period between executions in basic time units. |
+| `RTProgram` | INTEGER | I | Address of an RT description. 0 means calling program. GetRtAddress gives RT des |
+| `BasicTimeUnits` | INTEGER | I | Period between executions in basic time units (1/50th second). |
 
 #### See Also
 
-StartupInterval, @DINTV. StartupInterval allows you to specify intervals in seconds, minutes or hours
+[StartupInterval](#103b-startupinterval-intv), @DINTV. StartupInterval allows you to specify intervals in seconds, minutes or hours
 
 #### Examples
 
@@ -9620,7 +9895,6 @@ TIME, ...      %A double word giving number of basic time units.
 ...
 
 
-| ND-100 and ND-500 | User RT and user SYSTEM | RT programs |
 
 Scanned by Jonny Oddene for Sintran Data © 2020
 ```
@@ -9647,16 +9921,16 @@ Transfers data between physical memory and a mass-storage device, e.g. a disk or
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Logical device number. See appendix B. |
-| `Param2` | UNKNOWN | I | Function code. See the tables on the following pages. |
-| `Param3` | UNKNOWN | I | Physical memory address. |
-| `Param4` | UNKNOWN | I | Block address on the disk. See the tables on the following pages. |
-| `Param5` | UNKNOWN | I | Number of blocks to transfer. |
-| `Param6` | UNKNOWN | I | Error code. Negative if error. Contains a hardware status. |
+| `DeviceNo` | INTEGER | I | Logical device number. See appendix B. |
+| `Func` | INTEGER | I | Function code. See the tables on the following pages. |
+| `MemoryAddr` | INTEGER | I | Physical memory address (32-bit). |
+| `BlockAddr` | INTEGER | I | Block address on the disk. See the tables on the following pages. |
+| `NoOfBlocks` | INTEGER | I | Number of blocks to transfer. |
+| `Stat` | INTEGER | O | Error code returned in W1. Negative if error. Contains a hardware status. |
 
 #### See Also
 
-TransferData, [ReadFromFile](#117b-readfromfile-rfile), WriteToFile. TransferData allows you to use any page table
+[TransferData](#335b-transferdata-exabs), [ReadFromFile](#117b-readfromfile-rfile), WriteToFile. TransferData allows you to use any page table
 
 #### Examples
 
@@ -9781,8 +10055,8 @@ Calls a routine on another segment in the ND-100. You can divide an ND-100 RT pr
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Address of routine. |
-| `Param2` | UNKNOWN | I | New segments. The most significant byte identifies the first segment. The least  |
+| `SubroutineAddr` | INTEGER | I | Address of routine. |
+| `NewSegment` | INTEGER | I | New segments. The most significant byte identifies the first segment. The least  |
 
 #### See Also
 
@@ -9815,9 +10089,6 @@ JumpToSegment(SubroutineAddr, NewSegment);
 | SUBR, ...     |                                                     |
 | SEG, 10030    | %New segments are 20B and 30B in this example.      |
 |               | %ExitFromProgram shows the code on segment 30.      |
-
-
-| ND-100  | User RT and user SYSTEM | RT programs |
 ```
 
 </details>
@@ -9833,6 +10104,12 @@ JumpToSegment(SubroutineAddr, NewSegment);
 ![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue)
 
 Exchanges one or both current segments. Commonly used to return after the monitor call JumpToSegment. ChangeSegment may be used instead of JumpToSegment and ExitFromSegment. The segment numbers are restricted to 8-bits (values 0-255). Use SegmentFunction (MON 341) with version K of SINTRAN III.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `SegmentNumber` | INTEGER | I | Segment number to return to (8-bit, values 0-255). |
 
 #### See Also
 
@@ -9870,8 +10147,6 @@ ExitFromSegment(SegmentNumber);
 | MON 133 | %Monitor call ExitFromSegment. |
 | SEGNO, ... | %Segment number. |
 | RETUR, ... | %Return address. |
-
-ND-100 | User RT and user SYSTEM | RT programs
 ```
 
 </details>
@@ -9889,17 +10164,6 @@ ND-100 | User RT and user SYSTEM | RT programs
 Terminates the calling RT or background program. Releases all reserved resources. The monitor call has the same effect as exit for interactive background programs.
 
 - Batch jobs are aborted.
-
-#### Parameters
-
-| Name | Type | I/O | Description |
-|------|------|-----|-------------|
-| `Pascal` | UNKNOWN | I |  |
-| `ExitRTProgram;` | UNKNOWN | I |  |
-| `COBOL` | UNKNOWN | I |  |
-| `MONITOR-CALL "ExitRTProgram".` | UNKNOWN | I |  |
-| `FORTRAN` | UNKNOWN | I |  |
-| `Monitor_Call('ExitRTProgram')` | UNKNOWN | I |  |
 
 #### See Also
 
@@ -9932,10 +10196,6 @@ ExitRTProgram: EQU 37B9 + 134B
 
 ```mac
 MON     134     %Monitor call ExitRTProgram.
-
-
-| ND-100 and ND-500 | All users | All programs |
-|-------------------|-----------|--------------|
 ```
 
 </details>
@@ -9952,18 +10212,9 @@ MON     134     %Monitor call ExitRTProgram.
 
 Sets the RT program in a waiting state. It is restarted by StartRTProgram or @RT. Execution continues after the monitor call.
 
-#### Notes
-
-- The RT program restarts immediately if its restart flag is set.
-- No reserved devices or files are released.
-
-#### Parameters
-
-This monitor call has no parameters.
-
 #### See Also
 
-- [SuspendProgram](#suspendprogram)
+[SuspendProgram](#104b-suspendprogram-hold)
 
 #### Examples
 
@@ -10039,7 +10290,7 @@ RTON RT programs cannot be started after DisableRTStart has been executed. Use E
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Address of the RT description. 0 means calling program. |
+| `RTProgram` | INTEGER | I | Address of the RT description. 0 means calling program. |
 
 #### See Also
 
@@ -10113,8 +10364,6 @@ LDA (PAR %Load register A with address of parameter list.
     PAR, RTPRO %Address of RT description.
     ...
     RTPRO, ...
-
-| ND-100 and ND-500 | User RT and user SYSTEM | RT programs |
 ```
 
 </details>
@@ -10137,8 +10386,7 @@ Disables start of RT programs. No RT program can be started before EnableRTStart
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Address of the RT description. 0 means calling program. |
-| `Param2` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `RTProgram` | INTEGER2 | I | Address of the RT description. 0 means calling program. |
 
 #### See Also
 
@@ -10212,11 +10460,6 @@ MON 137 %Monitor call DisableRTStart.
 PAR, RTPRO %Address of RT description.
 ...
 RTPRO, ...
-
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | RT programs |
-|-------------------|-------------------------|-------------|
 ```
 
 </details>
@@ -10239,9 +10482,9 @@ Checks that a device is not reserved. If it is reserved, you will receive inform
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Logical device number. See appendix B. |
-| `Param2` | UNKNOWN | I | Input or output flag. 0 means the input part. 1 means the output part. |
-| `Param3` | UNKNOWN | I | RT description address of reserving RT program. 0 means not reserved. Errors in  |
+| `DeviceNumber` | INTEGER2 | I | Logical device number. See appendix B. |
+| `IOFlag` | INTEGER2 | I | Input/output flag. 0=input part, 1=output part. |
+| `ReturnValue` | INTEGER2 | O | RT description address of reserving RT program (output). 0=not reserved, -1=erro |
 
 #### See Also
 
@@ -10327,10 +10570,6 @@ PAR, DEVNO  %Logical device number.
 IOF         %Input or output flag.
 DEVNO, ...
 IOF, ...
-
-
-| ND-100 and ND-500 | All users | All programs |
-|-------------------|-----------|--------------|
 ```
 
 </details>
@@ -10353,11 +10592,11 @@ Sets control information for a character device, e.g. a terminal or a printer. T
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Logical device number. See appendix B. You cannot use 1 for your own terminal. U |
-| `Param2` | UNKNOWN | I | Input or output part of the device. Use 0 for input and 1 for output. |
-| `Param3` | UNKNOWN | I | Address of RT description of reserving program. Use 0 for the calling program. |
-| `Param4` | UNKNOWN | I | Control flag. Use -2 to empty the TAD output buffer. Use -1 to reset the device. |
-| `Param5` | UNKNOWN | I | Return status. 0 means no errors. An illegal RT description address returns -1. |
+| `DeviceNo` | INTEGER | I | Logical device number. See appendix B. You cannot use 1 for your own terminal. U |
+| `IOFlag` | INTEGER | I | Input or output part of the device. Use 0 for input and 1 for output. |
+| `RTProgram` | INTEGER | I | Address of RT description of reserving program. Use 0 for the calling program. |
+| `CtrlFlag` | INTEGER | I | Control flag. -2=empty TAD output buffer, -1=reset device (ASCII mode), 0=ASCII  |
+| `ReturnStatus` | INTEGER | O | Return status in W1. 0 means no errors. An illegal RT description address return |
 
 #### See Also
 
@@ -10451,8 +10690,6 @@ DEVNO, ...
 IOF, ...
 PROG, ...
 CTRL, ...
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -10473,8 +10710,8 @@ Outputs a user-defined, real-time error. The error message is output on the erro
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Error number. You may use error numbers 50 to 69. This number is output followin |
-| `Param2` | UNKNOWN | I | Suberror number. |
+| `ErrorNumber` | INTEGER | I | Error number (50-69). This number is output following ERROR. |
+| `SubErrorNumber` | INTEGER | I | Suberror number. |
 
 #### See Also
 
@@ -10552,9 +10789,6 @@ MON     142              %Monitor call ToErrorDevice.
 
 ERRNO, ...                %Error number as two ASCII characters.
 SUBER, ...                %Suberror number as two ASCII characters.
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | RT programs |
 ```
 
 </details>
@@ -10570,6 +10804,15 @@ SUBER, ...                %Suberror number as two ASCII characters.
 ![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue)
 
 Gets information about the execution of the calling program. You are told whether the program executes interactively, as a batch or mode job, or as an RT program. The monitor call returns some additional information for non-RT programs, consisting of the command input file, the command output file, and the directory index and user index of the program's owner.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `ExecutionMode` | INTEGER | O | Execution mode: 0 = interactive program 1 = batch job 2 = mode job 3 = RT progra |
+| `InputDev` | INTEGER | O | Logical device number for command input. Terminal number for interactive, file n |
+| `OutputDev` | INTEGER | O | Logical device number for command output. Terminal number for interactive, file  |
+| `UserIndex` | INTEGER | O | Directory and user index of program's owner. Bits 8-15=directory index, bits 0-7 |
 
 #### Examples
 
@@ -10648,9 +10891,6 @@ EXMOD, 0
 IFILE, 0
 OFILE, 0
 INDEX, 0
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -10675,12 +10915,11 @@ Performs various operations on floppy disks, magnetic tapes, Versatec plotters, 
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Function code. See the following pages. |
-| `Param2` | UNKNOWN | I | Buffer used for data transfer to and from the device. |
-| `Param3` | UNKNOWN | I | Logical device number (or open-file number). See appendix B. |
-| `Param4` | UNKNOWN | I | First device dependent parameter. See the following pages. |
-| `Param5` | UNKNOWN | I | Second device dependent parameter. See the following pages. |
-| `Param6` | UNKNOWN | I | Device dependent status code. See the following pages. |
+| `FunctionCode` | INTEGER2 | I | Function code. See the following pages. |
+| `Buffer` | INTEGER2[1024] | IO | Buffer used for data transfer to and from the device. |
+| `DeviceNo` | INTEGER2 | I | Logical device number (or open-file number). See appendix B. |
+| `DeviceParam1` | INTEGER2 | I | First device dependent parameter. See the following pages. |
+| `DeviceParam2` | INTEGER2 | I | Second device dependent parameter. See the following pages. |
 
 #### See Also
 
@@ -10790,9 +11029,6 @@ BUFF, 0
 DEVNO, ...
 PARA1, ...
 PARA2, ...
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -10810,6 +11046,12 @@ PARA2, ...
 Executes a privileged machine instruction on the ND-100. Privileged instructions may, for example, turn the paging and interrupt mechanisms on and off.
 
 - The instruction uses the register contents of the calling program. The registers may be changed.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `Instruction` | INTEGER | I | Privileged machine instruction to execute on the ND-100. |
 
 #### See Also
 
@@ -10906,9 +11148,134 @@ ND-100 and ND-500   User RT and user SYSTEM   RT programs
 
 ![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue)
 
-Operates the CAMAC, i.e. executes the NAF register. CAMAC is a standardized way to connect peripheral equipment to a computer. NAF data looks like this: ``` 15   13     9 8     5 4    0 ----------------------------- |  Q  X  | STATION | SUBADDRESS | FUNCTION | ----------------------------- ``` If Q=1 and/or X=1, then Q and X responses from the station are automatically checked. A Control/Status register (COST register) holds some extra information. If the Function parameter is 3 (clear), the contents of COST are returned in the Value parameter. If Function=0 (read), data is returned in Value. For both these functions, parameter 2 must be ≥0 on entry. If Function=1 (write) parameter 2 must be <0 before the call. If bit 15 in Crate Number is set to 1, Value is treated as an integer instead of floating point.
+Operates the CAMAC, i.e. executes the NAF register. CAMAC is a standardized way to connect peripheral equipment to a computer.
 
-*Source: ND-860228.2 EN, Page N/A*
+NAF data looks like this:
+```
+15   13     9 8     5 4    0
+-----------------------------
+|  Q  X  | STATION | SUBADDRESS | FUNCTION |
+-----------------------------
+```
+
+If Q=1 and/or X=1, then Q and X responses from the station are automatically checked.
+
+A Control/Status register (COST register) holds some extra information. If the Function parameter is 3 (clear), the contents of COST are returned in the Value parameter. If Function=0 (read), data is returned in Value. For both these functions, parameter 2 must be >=0 on entry. If Function=1 (write) parameter 2 must be <0 before the call.
+
+If bit 15 in Crate Number is set to 1, Value is treated as an integer instead of floating point.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `DataWord` | INTEGER2 | IO | Input of data if write, output if read. |
+| `RetStatus` | INTEGER2 | O | Return status (0 if OK, 24 if not OK). |
+| `CrateNo` | INTEGER2 | I | Crate number. |
+| `StationNo` | INTEGER2 | I | Station number. |
+| `Subaddress` | INTEGER2 | I | Subaddress. |
+| `Func` | INTEGER2 | I | Function: - 0 All registers - Read - 1 All registers - Write - 3 Selected Bit Cl |
+
+#### See Also
+
+[AssignCAMACLAM](#154b-assigncamaclam-assig), [BCNAFCAMAC](#414b-bcnafcamac-bcnaf), [BCNAF1CAMAC](#415b-bcnaf1camac-bcnaf1), [CAMACIOInstruction](#153b-camacioinstruction-ioxn), [CAMACGLRegister](#150b-camacglregister-gl)
+
+#### Examples
+
+<details>
+<summary><strong>Pascal</strong></summary>
+
+```pascal
+DataWord, RetStatus, CrateNo, StationNo, Subaddress, Func : INTEGER2;
+...
+CAMACFunction(DataWord, RetStatus, CrateNo, StationNo, Subaddress, Func);
+```
+
+</details>
+
+<details>
+<summary><strong>COBOL</strong></summary>
+
+```cobol
+01 DataWord COMP.
+01 RetStatus COMP.
+01 CrateNo COMP.
+01 StationNo COMP.
+01 Subaddress COMP.
+01 Func COMP.
+...
+MONITOR-CALL "CAMACFunction" USING DataWord, RetStatus,
+CrateNo, StationNo, Subaddress, Func.
+```
+
+</details>
+
+<details>
+<summary><strong>Fortran</strong></summary>
+
+```fortran
+INTEGER DataWord, RetStatus, CrateNo, StationNo, Subaddress, Func
+...
+Monitor_Call('CAMACfunction', DataWord, RetStatus, CrateNo,
+             StationNo, Subaddress, Func)
+```
+
+</details>
+
+<details>
+<summary><strong>PLANC</strong></summary>
+
+```planc
+INTEGER : DataWord, RetStatus, CrateNo, StationNo, Subaddress, Func
+...
+Monitor_Call('CAMACfunction', DataWord, RetStatus, CrateNo, &
+             StationNo, Subaddress, Func)
+```
+
+</details>
+
+<details>
+<summary><strong>ASSEMBLY-500</strong></summary>
+
+```asm
+DataWord     : W BLOCK 1
+RetStatus    : W BLOCK 1
+CrateNo      : W BLOCK 1
+StationNo    : W BLOCK 1
+Subaddress   : W BLOCK 1
+Func         : W BLOCK 1
+ErrCode      : W BLOCK 1
+CAMACfunction: EQU 37B9 + 147B
+...
+CALLG CAMACfunction, 6, DataWord, RetStatus, CrateNo, &
+      StationNo, Subaddress, Func
+IF K GO Error
+...
+Error, W1 =: ErrCode
+```
+
+</details>
+
+<details>
+<summary><strong>MAC</strong></summary>
+
+```mac
+LDT DATA   %Data if write.
+LDA CRATE  %Crate number.
+COPY SA DD
+LDA CTRL   %Load register A.
+MON 147    %Monitor call CAMACfunction.
+STT DATA   %Store data if read.
+STX STAT   %Store status.
+...
+STAT, 0
+DATA, ...
+CRATE, ...
+CTRL, ...  %CAMAC control: station number/subaddress/function.
+```
+
+</details>
+
+*Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 100*
 
 [↑ Back to Top](#table-of-contents)
 
@@ -10916,11 +11283,105 @@ Operates the CAMAC, i.e. executes the NAF register. CAMAC is a standardized way 
 
 ### 150B - CAMACGLRegister (GL)
 
-![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue)
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
-Read the CAMAC GL (Graded LAM -"look at me") register or the last CAMAC identification number. See under CAMACfunction (mon 147) for more general information. When a program requests interrupt, it generates a LAM to the control station. Up to 23 such signals may arrive, but for efficient handling in the computer, these must be reduced to 16 lines called Graded LAMs. The GL register, which may be read by the program, holds a bit mask giving the current LAM requests (bit=1 indicates LAM). The different graded LAM lines have individual IDENT codes (Bits 0-3: Graded LAM code. Bits 4-7: crate code. Bit 8=1 : CAMAC). A LAM Mask Register is used to enable (bit=1) or disable (bit=0) any of the 16 graded LAMs. Each time an IDENT code is read, the associated bit in the MASK register is cleared and must be set by the program to enable a new interrupt.
+Read the CAMAC GL (Graded LAM - "look at me") register or the last CAMAC identification number. See under CAMACfunction (mon 147) for more general information.
 
-*Source: ND-860228.2 EN, Page N/A*
+When a program requests interrupt, it generates a LAM to the control station. Up to 23 such signals may arrive, but for efficient handling in the computer, these must be reduced to 16 lines called Graded LAMs. The GL register, which may be read by the program, holds a bit mask giving the current LAM requests (bit=1 indicates LAM). The different graded LAM lines have individual IDENT codes (Bits 0-3: Graded LAM code. Bits 4-7: crate code. Bit 8=1 : CAMAC). A LAM Mask Register is used to enable (bit=1) or disable (bit=0) any of the 16 graded LAMs. Each time an IDENT code is read, the associated bit in the MASK register is cleared and must be set by the program to enable a new interrupt.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `Flag` | INTEGER2 | I | -1 means read last identification number. Other values means read GL register. |
+| `CrateNo` | INTEGER2 | I | Crate number. |
+
+#### See Also
+
+[CAMACFunction](#147b-camacfunction-camac), [AssignCAMACLAM](#154b-assigncamaclam-assig), [BCNAFCAMAC](#414b-bcnafcamac-bcnaf), [BCNAF1CAMAC](#415b-bcnaf1camac-bcnaf1), [CAMACIOInstruction](#153b-camacioinstruction-ioxn)
+
+#### Examples
+
+<details>
+<summary><strong>Pascal</strong></summary>
+
+```pascal
+Flag, CrateNo : INTEGER2;
+...
+CAMACGLRegister(Flag, CrateNo);
+```
+
+</details>
+
+<details>
+<summary><strong>COBOL</strong></summary>
+
+```cobol
+01 Flag COMP.
+01 CrateNo COMP.
+...
+MONITOR-CALL "CAMACGLRegister" USING Flag, CrateNo.
+```
+
+</details>
+
+<details>
+<summary><strong>Fortran</strong></summary>
+
+```fortran
+INTEGER Flag, CrateNo
+...
+Monitor_Call('CAMACGLRegister', Flag, CrateNo)
+```
+
+</details>
+
+<details>
+<summary><strong>PLANC</strong></summary>
+
+```planc
+INTEGER : Flag, CrateNo
+...
+Monitor_Call('CAMACGLRegister', Flag, CrateNo)
+```
+
+</details>
+
+<details>
+<summary><strong>ASSEMBLY-500</strong></summary>
+
+```asm
+Flag : W  BLOCK  1
+CrateNo : W  BLOCK  1
+ErrCode : W  BLOCK  1
+CAMACGLRegister : EQU 3789 + 150B
+...
+CALLG CAMACGLRegister, 2, Value, CrateNo
+IF K GO Error,
+...
+Error, W1 =: ErrCode
+```
+
+</details>
+
+<details>
+<summary><strong>MAC</strong></summary>
+
+```mac
+LDA   CRATE  %Crate number.
+COPY  SA DD
+LDA   FUNC   %Function.
+MON   150    %Monitor call CAMACGLRegister.
+STA   RETUR  %Store result.
+...
+RETUR,  0
+FUNC, ...   %Input: function / Output: last identification
+CRATE, ...  % or GL register.
+```
+
+</details>
+
+*Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 102*
 
 [↑ Back to Top](#table-of-contents)
 
@@ -10932,19 +11393,16 @@ Read the CAMAC GL (Graded LAM -"look at me") register or the last CAMAC identifi
 
 Gets the address of an RT description. You specify the name of the RT program. See the SINTRAN III Real Time Guide (ND-860133) for further information.
 
-- In SINTRAN III, version J and older, this monitor call is only available to RT programs.
-
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `RT-program name.` | UNKNOWN | I | The name must be given in capital letters. It must end with an apostrophe if less than 7 characters long (applies to high-level languages). When using a high-level language together with NPL or MAC, it is advisable to use an RT-program name of not more than 5 characters. |
-| `RT program address.` | UNKNOWN | O | Non-existent RT-program names return -1. |
-| `Standard Error Code. See appendix A.` | UNKNOWN | O |  |
+| `RTProgramName` | STRING | I | RT-program name (up to 7 chars, uppercase). End with apostrophe if < 7 chars. |
+| `RTProgram` | INTEGER | O | RT program address. Returns -1 if RT-program doesn't exist. |
 
 #### See Also
 
-[GetRTDescr](#27b-getrtdescr-rtdsc), [GetRTName](#152b-getrtname-grtna), and @LIST-RT-PROGRAM
+[GetRTDescr](#27b-getrtdescr-rtdsc), [GetRTName](#152b-getrtname-grtna), @LIST-RT-PROGRAM
 
 #### Examples
 
@@ -11026,9 +11484,6 @@ RTPRO, 0
 PAR, RTNAM    %String containing name of RT program.
 ...
 RTNAM, 'SIB2A' %Get address of RT description of SIB2A.
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -11051,12 +11506,12 @@ Gets the name of an RT program. You specify the RT description address.
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | The address of the RT description. Use 0 for the calling program. |
-| `Param2` | UNKNOWN | I | Name of the RT program. The name is returned with a terminal apostrophe if less  |
+| `RTProgram` | INTEGER | I | The address of the RT description. Use 0 for the calling program. |
+| `RTProgramName` | STRING | O | Name of the RT program (7 bytes). Returned with terminal apostrophe if less than |
 
 #### See Also
 
-[GetOwnRTAddress](#30b-getownrtaddress-getrt), GetRTAddress, [GetRTDescr](#27b-getrtdescr-rtdsc), @GET-RT-NAME, and @LIST-RT-Programs
+[GetOwnRTAddress](#30b-getownrtaddress-getrt), [GetRTAddress](#151b-getrtaddress-grtda), [GetRTDescr](#27b-getrtdescr-rtdsc), @GET-RT-NAME, and @LIST-RT-Programs
 
 #### Examples
 
@@ -11144,9 +11599,6 @@ PAR, RTPRO %Address of RT description.
 RTPRO, ...
 RTNAM, 0
 *+4/      %Make a string of 7 bytes.
-
-
-| ND-100 and ND-500 | All programs |
 ```
 
 </details>
@@ -11167,13 +11619,12 @@ Executes a single IOX instruction for CAMAC. See under CAMACFunction (mon 147) f
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `DataWord.` | UNKNOWN | IO | Input of data if write. Output if read. |
-| `IOXCode.` | UNKNOWN | I | Physical device number in the range 2000B-4000B. |
-| `Standard Error Code. See appendix A.` | UNKNOWN | O | Returned via ErrCode variable in high-level languages, or in W1 register for ASSEMBLY-500 (K flag indicates error). |
+| `DataWord` | INTEGER | IO | Input of data if write. Output if read. |
+| `IOXCode` | INTEGER | I | Physical device number in the range 2000B-4000B. |
 
 #### See Also
 
-[CAMACFunction](#147b-camacfunction-camac), [AssignCAMACLAM](#154b-assigncamaclam-assig), [BCNAFCAMAC](#414b-bcnafcamac-bcnaf), [BCNAF1CAMAC](#415b-bcnaf1camac-bcnaf1), and [CAMACGLRegister](#150b-camacglregister-glreg)
+[CAMACFunction](#147b-camacfunction-camac), [AssignCAMACLAM](#154b-assigncamaclam-assig), [BCNAFCAMAC](#414b-bcnafcamac-bcnaf), [BCNAF1CAMAC](#415b-bcnaf1camac-bcnaf1), [CAMACGLRegister](#150b-camacglregister-gl)
 
 #### Examples
 
@@ -11256,9 +11707,6 @@ STA DATA       %Store data if read.
 ...
 DATA,
 DEVNO,
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | RT programs |
 ```
 
 </details>
@@ -11275,20 +11723,17 @@ DEVNO,
 
 Assigns a graded LAM in the CAMAC identification table to a logical device number in the logical number table. See CAMACFunction and CAMACGLRegister for more details.
 
-- Remove the LAM by specifying logical device number -1.
-
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Logical device number. See appendix B.` | UNKNOWN | I |  |
-| `Graded LAM number.` | UNKNOWN | I | Use 0 for high priority on interrupt level 13. |
-| `CAMAC crate number in the range 0:15.` | UNKNOWN | I |  |
-| `Standard Error Code. See appendix A.` | UNKNOWN | O | Returned via ErrCode variable in high-level languages, or in W1 register for ASSEMBLY-500 (K flag indicates error). |
+| `DeviceNumber` | INTEGER | I | Logical device number. See appendix B. |
+| `GradedLAMNumber` | INTEGER | I | Graded LAM number. Use 0 for high priority on interrupt level 13. |
+| `CrateNumber` | INTEGER | I | CAMAC crate number in the range 0:15. |
 
 #### See Also
 
-[CAMACFunction](#147b-camacfunction-camac), [BCNAFCAMAC](#414b-bcnafcamac-bcnaf), [BCNAF1CAMAC](#415b-bcnaf1camac-bcnaf1), [CAMACIOInstruction](#153b-camacioinstruction-ioxn), and [CAMACGLRegister](#150b-camacglregister-glreg)
+[CAMACFunction](#147b-camacfunction-camac), [BCNAFCAMAC](#414b-bcnafcamac-bcnaf), [BCNAF1CAMAC](#415b-bcnaf1camac-bcnaf1), [CAMACIOInstruction](#153b-camacioinstruction-ioxn), [CAMACGLRegister](#150b-camacglregister-gl)
 
 #### Examples
 
@@ -11380,9 +11825,6 @@ ERROR, ...     %Error number in register A.
 GRLAM, ...
 DEVNO, ...
 CRATE, ...
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | RT programs |
 ```
 
 </details>
@@ -11399,11 +11841,6 @@ CRATE, ...
 
 Executes various functions on a graphic peripheral, such as a NORDCOM terminal, a pen plotter, or a Textronix display.
 
-#### Notes
-
-- Some functions require a delay from the calling program. See the specifications for the peripheral in use. SuspendProgram delays a program.
-- The old monitor call PLOT is obsolete.
-
 #### Parameters
 
 | Name | Type | I/O | Description |
@@ -11412,12 +11849,12 @@ Executes various functions on a graphic peripheral, such as a NORDCOM terminal, 
 | `Xcoor` | INTEGER | I | The X-coordinate of new line relative to current reference point. |
 | `Code` | INTEGER | I | Integer code. |
 | `DeviceNo` | INTEGER | I | Logical device number. |
-| `Func` | INTEGER | I | Function code. 0 means PLOT. 1 means PLOTS, i.e. establish reference point and/or clear a NORDCOM screen. 2 means NEWP, i.e. select pen or screen. |
+| `Func` | INTEGER | I | Function code. 0 means PLOT. 1 means PLOTS, i.e. establish reference point and/o |
 | `ReturnValue` | INTEGER | O | Return value. Output parameter for the PLOT function. Not used on the ND-500. |
 
 #### See Also
 
-- [SuspendProgram](#suspendprogram)
+[SuspendProgram](#104b-suspendprogram-hold)
 
 #### Examples
 
@@ -11527,18 +11964,10 @@ Enters a routine as a direct task or as a device driver, and "remembers" which s
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Segment number where the routine resides. |
-| `Param2` | UNKNOWN | I | Page table to use for the segment. In practice, this should be 3. For SINTRAN II |
-| `Param3` | UNKNOWN | I | The interrupt level where the direct task should run. You must specify one of th |
-| `Param4` | UNKNOWN | I | Start address of the routine (entry point). |
-| `Param5` | UNKNOWN | I | Error code in A-register = 0 : OK |
-| `Code` | Explanation | I |  |
-| `-1` | attempt to enter too many segments | I |  |
-| `-2` | illegal segment number | I |  |
-| `-3` | illegal Page Index Table | I |  |
-| `-4` | segment is not fixed | I |  |
-| `-5` | illegal interrupt level | I |  |
-| `-6` | PIT already in use | I |  |
+| `SegmentNo` | INTEGER2 | I | Segment number where the routine resides. |
+| `PageTable` | INTEGER2 | I | Page table to use for the segment. In practice, this should be 3. For SINTRAN II |
+| `InterruptLevel` | INTEGER2 | I | The interrupt level where the direct task should run. You must specify one of th |
+| `StartAddress` | INTEGER2 | I | Start address of the routine (entry point). |
 
 #### See Also
 
@@ -11628,9 +12057,6 @@ SEG, ...
 PAGE, ...
 INTR, ...
 ENTRY, ...
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | RT programs |
 ```
 
 </details>
@@ -11656,13 +12082,12 @@ Places a segment in physical memory. Its pages will no longer be swapped to the 
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Segment number to be fixed. Set bit 15 to 1 if you want a return status. |
-| `Param2` | UNKNOWN | I | First physical page number to be used. |
-| `Param3` | UNKNOWN | I | Return status if bit 15 of the segment number is set. Dummy on the ND-500. 0 mea |
+| `SegmentNo` | INTEGER2 | I | Segment number to be fixed. Set bit 15 to 1 if you want a return status. |
+| `PageNumber` | INTEGER2 | I | First physical page number to be used. |
 
 #### See Also
 
-[UnfixSegment](#116b-unfixsegment-unfix), [FixScattered](#115b-fixscattered-fix), FixInMemory, [MemoryAllocation](#61b-memoryallocation-fixcs), [FixIOArea](#404b-fixioarea-iofix), and @FIXC
+[UnfixSegment](#116b-unfixsegment-unfix), [FixScattered](#115b-fixscattered-fix), [FixInMemory](#410b-fixinmemory-fixmem), [MemoryAllocation](#61b-memoryallocation-fixc5), [FixIOArea](#404b-fixioarea-iofix), and @FIXC
 
 #### Examples
 
@@ -11739,10 +12164,6 @@ PAGE       %First physical page number.
 ...
 SEGNO, ...
 PAGE, ...
-
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | RT programs |
 ```
 
 </details>
@@ -11753,7 +12174,7 @@ PAGE, ...
 
 ---
 
-### 161B - INSTRING (INSTR)
+### 161B - InString (INSTR)
 
 ![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue)
 
@@ -11763,11 +12184,11 @@ Reads a string of characters from a peripheral device, e.g. a terminal.
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `DeviceNo` | Logical device number of a peripheral device. See appendix B. | I |  |
-| `TextRead` | String of characters. | I |  |
-| `NoOfBytes` | Maximum number of characters to be read. | I |  |
-| `Terminator` | Terminating character. Input stops when this character is read. | I |  |
-| `ReturnStatus` | A 16-bit integer status. Errors in parameters return -1. If bit 15:14 is 0, the maximum number of characters is read. If 1, a termination character is read. 2 means not terminated. This applies only to RT program. 3 means device error. Bit 7:0 contains the error number. If bit 15:14 are 0, 1 or 2, the number of characters read is returned in bit 13:0. | I |  |
+| `DeviceNo` | INTEGER | I | Logical device number of a peripheral device. See appendix B. |
+| `TextRead` | STRING | O | Buffer to receive the string of characters read. |
+| `NoOfBytes` | INTEGER | I | Maximum number of characters to read. |
+| `Terminator` | INTEGER | I | Terminating character. Input stops when this character is read. |
+| `ReturnStatus` | INTEGER | O | 16-bit status word. -1=parameter error. Bits 15:14 indicate: 0=max chars read, 1 |
 
 #### See Also
 
@@ -11902,10 +12323,8 @@ Writes a string of characters to a peripheral file, e.g., a terminal or a printe
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Logical device number. See appendix B. You cannot use 1 for your own terminal. U |
-| `Param2` | UNKNOWN | I | Character string to be output. |
-| `Param3` | UNKNOWN | I | Number of characters to be output. |
-| `Param4` | UNKNOWN | I | Return status: |
+| `DeviceNo` | INTEGER2 | I | Logical device number. See appendix B. You cannot use 1 for your own terminal. U |
+| `TextWrite` | STRING | I | Character string to be output (max 2048 bytes). |
 
 #### See Also
 
@@ -11999,15 +12418,25 @@ COUNT            % Number of characters to be written.
 DEVNO, ...
 TEXT, 'THIS IS A TEST'
 COUNT, 16        % Write 14 characters.
-
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
 
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 385*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 163B - AwaitRequest (WRQI)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Wait for a request via ND-Net (manual section 2.14, short name WRQI). UNVERIFIED - the handler body is not present in the available source tree; only the dispatch/name is known.
+
+#### Examples
+
+*Source: ND-860228-2-EN manual (section 2.14) - name only, Page 0*
 
 [↑ Back to Top](#table-of-contents)
 
@@ -12023,7 +12452,7 @@ Saves a segment in the ND-100. All pages in physical memory which have been chan
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Segment number. |
+| `SegmentNumber` | INTEGER2 | I | Segment number. |
 
 #### See Also
 
@@ -12099,9 +12528,6 @@ CALLG SaveSegment, 1, SegmentNumber
 | PAR, SEGNO | | %Segment number. |
 | ... | | |
 | SEGNO, ... | | |
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -12129,37 +12555,9 @@ Reads the device interface registers.
 
 #### See Also
 
-- [SetOutRegisters](#setoutregisters)
+[SetOutRegisters](#166b-setoutregisters-dolw)
 
 #### Examples
-
-<details>
-<summary><strong>Pascal</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>COBOL</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>Fortran</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>PLANC</strong></summary>
-
-Not available.
-
-</details>
 
 <details>
 <summary><strong>ASSEMBLY-500</strong></summary>
@@ -12176,14 +12574,21 @@ CALLG GetInRegisters, 4, NoOfReg, Buffer, DataBuffer, ErrorIndicator
 
 </details>
 
-<details>
-<summary><strong>MAC</strong></summary>
-
-Internal usage.
-
-</details>
-
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 166B - SetOutRegisters (DOLW)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Set device-interface (output) registers (manual section 2.14, short name DOLW). UNVERIFIED - the handler body is not present in the available source tree; only the dispatch/name is known.
+
+#### Examples
+
+*Source: ND-860228-2-EN manual (section 2.14) - name only, Page 0*
 
 [↑ Back to Top](#table-of-contents)
 
@@ -12195,11 +12600,6 @@ Internal usage.
 
 Attaches a reentrant segment to your two current segments. The address areas of the segments may overlap. Pages in the reentrant segment may be accessed for reading, writing, or fetching instructions. When written to, a page loses its reentrancy. It is stored on one of your current overlapping segments.
 
-#### Notes
-
-- The segment is treated as reentrant only for the RT programs which have attached it.
-- Parts of the reentrant segment may not be outside the address area of your current segments. OUTSIDE SEGMENT BOUNDS is output if these parts are written to.
-
 #### Parameters
 
 | Name | Type | I/O | Description |
@@ -12208,7 +12608,7 @@ Attaches a reentrant segment to your two current segments. The address areas of 
 
 #### See Also
 
-- [ReentrantSegment](#reentrantsegment)
+[ReentrantSegment](#212b-reentrantsegment-sreen)
 
 #### Examples
 
@@ -12257,13 +12657,6 @@ Monitor_Call('AttachSegment', SegmentNumber)
 </details>
 
 <details>
-<summary><strong>ASSEMBLY-500</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
 <summary><strong>MAC</strong></summary>
 
 ```mac
@@ -12285,66 +12678,11 @@ SEGNO, ...
 
 ### 170B - UserDef0 (US0)
 
-![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-orange)
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
 User-defined monitor call. You can implement up to 8 monitor calls yourself. These are named UserDef0, UserDef1,... UserDef7. The short names are US0, US1,...US7. To do this you need good knowledge of SINTRAN III. See the SINTRAN III listing parts one and two.
 
-#### Notes
-
-- Use the DMAC subsystem or the @LOOK-AT command to patch in the MAC instructions of your monitor call. Place the code in physical memory after the SINTRAN III symbol 7ENDC. You ought to do this from a mode file. The monitor call is lost in a warm start.
-- Use the SINTRAN-SERVICE-PROGRAM command DEFINE-USER-MONITOR-CALL to define the entry point of the monitor call.
-- There are other ways of implementing user-defined monitor calls.
-- Some monitor calls are no longer in use. You may use these for user-defined monitor calls.
-- If the subsystems TPS is installed, the user-defined monitor calls 170 to 175 may not be used.
-- Both input and output parameters are user-defined. Transfer parameters in the same way as SuspendProgram, InString, WriteToFile, etc.
-
-#### Parameters
-
-Both input and output parameters are user-defined. Transfer parameters in the same way as SuspendProgram, InString, WriteToFile, etc.
-
 #### Examples
-
-<details>
-<summary><strong>Pascal</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>COBOL</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>Fortran</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>PLANC</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>ASSEMBLY-500</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>MAC</strong></summary>
-
-Depends on the monitor call.
-
-</details>
 
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
 
@@ -12354,66 +12692,11 @@ Depends on the monitor call.
 
 ### 171B - UserDef1 (US1)
 
-![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-orange)
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
 User-defined monitor call. You can implement up to 8 monitor calls yourself. These are named UserDef0, UserDef1,... UserDef7. The short names are US0, US1,...US7. To do this you need good knowledge of SINTRAN III. See the SINTRAN III listing parts one and two.
 
-#### Notes
-
-- Use the DMAC subsystem or the @LOOK-AT command to patch in the MAC instructions of your monitor call. Place the code in physical memory after the SINTRAN III symbol 7ENDC. You ought to do this from a mode file. The monitor call is lost in a warm start.
-- Use the SINTRAN-SERVICE-PROGRAM command DEFINE-USER-MONITOR-CALL to define the entry point of the monitor call.
-- There are other ways of implementing user-defined monitor calls.
-- Some monitor calls are no longer in use. You may use these for user-defined monitor calls.
-- If the subsystems TPS is installed, the user-defined monitor calls 170 to 175 may not be used.
-- Both input and output parameters are user-defined. Transfer parameters in the same way as SuspendProgram, InString, WriteToFile, etc.
-
-#### Parameters
-
-Both input and output parameters are user-defined. Transfer parameters in the same way as SuspendProgram, InString, WriteToFile, etc.
-
 #### Examples
-
-<details>
-<summary><strong>Pascal</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>COBOL</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>Fortran</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>PLANC</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>ASSEMBLY-500</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>MAC</strong></summary>
-
-Depends on the monitor call.
-
-</details>
 
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
 
@@ -12423,66 +12706,11 @@ Depends on the monitor call.
 
 ### 172B - UserDef2 (US2)
 
-![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-orange)
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
 User-defined monitor call. You can implement up to 8 monitor calls yourself. These are named UserDef0, UserDef1,... UserDef7. The short names are US0, US1,...US7. To do this you need good knowledge of SINTRAN III. See the SINTRAN III listing parts one and two.
 
-#### Notes
-
-- Use the DMAC subsystem or the @LOOK-AT command to patch in the MAC instructions of your monitor call. Place the code in physical memory after the SINTRAN III symbol 7ENDC. You ought to do this from a mode file. The monitor call is lost in a warm start.
-- Use the SINTRAN-SERVICE-PROGRAM command DEFINE-USER-MONITOR-CALL to define the entry point of the monitor call.
-- There are other ways of implementing user-defined monitor calls.
-- Some monitor calls are no longer in use. You may use these for user-defined monitor calls.
-- If the subsystems TPS is installed, the user-defined monitor calls 170 to 175 may not be used.
-- Both input and output parameters are user-defined. Transfer parameters in the same way as SuspendProgram, InString, WriteToFile, etc.
-
-#### Parameters
-
-Both input and output parameters are user-defined. Transfer parameters in the same way as SuspendProgram, InString, WriteToFile, etc.
-
 #### Examples
-
-<details>
-<summary><strong>Pascal</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>COBOL</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>Fortran</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>PLANC</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>ASSEMBLY-500</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>MAC</strong></summary>
-
-Depends on the monitor call.
-
-</details>
 
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
 
@@ -12492,66 +12720,11 @@ Depends on the monitor call.
 
 ### 173B - UserDef3 (US3)
 
-![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-orange)
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
 User-defined monitor call. You can implement up to 8 monitor calls yourself. These are named UserDef0, UserDef1,... UserDef7. The short names are US0, US1,...US7. To do this you need good knowledge of SINTRAN III. See the SINTRAN III listing parts one and two.
 
-#### Notes
-
-- Use the DMAC subsystem or the @LOOK-AT command to patch in the MAC instructions of your monitor call. Place the code in physical memory after the SINTRAN III symbol 7ENDC. You ought to do this from a mode file. The monitor call is lost in a warm start.
-- Use the SINTRAN-SERVICE-PROGRAM command DEFINE-USER-MONITOR-CALL to define the entry point of the monitor call.
-- There are other ways of implementing user-defined monitor calls.
-- Some monitor calls are no longer in use. You may use these for user-defined monitor calls.
-- If the subsystems TPS is installed, the user-defined monitor calls 170 to 175 may not be used.
-- Both input and output parameters are user-defined. Transfer parameters in the same way as SuspendProgram, InString, WriteToFile, etc.
-
-#### Parameters
-
-Both input and output parameters are user-defined. Transfer parameters in the same way as SuspendProgram, InString, WriteToFile, etc.
-
 #### Examples
-
-<details>
-<summary><strong>Pascal</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>COBOL</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>Fortran</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>PLANC</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>ASSEMBLY-500</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>MAC</strong></summary>
-
-Depends on the monitor call.
-
-</details>
 
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
 
@@ -12561,66 +12734,11 @@ Depends on the monitor call.
 
 ### 174B - UserDef4 (US4)
 
-![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-orange)
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
 User-defined monitor call. You can implement up to 8 monitor calls yourself. These are named UserDef0, UserDef1,... UserDef7. The short names are US0, US1,...US7. To do this you need good knowledge of SINTRAN III. See the SINTRAN III listing parts one and two.
 
-#### Notes
-
-- Use the DMAC subsystem or the @LOOK-AT command to patch in the MAC instructions of your monitor call. Place the code in physical memory after the SINTRAN III symbol 7ENDC. You ought to do this from a mode file. The monitor call is lost in a warm start.
-- Use the SINTRAN-SERVICE-PROGRAM command DEFINE-USER-MONITOR-CALL to define the entry point of the monitor call.
-- There are other ways of implementing user-defined monitor calls.
-- Some monitor calls are no longer in use. You may use these for user-defined monitor calls.
-- If the subsystems TPS is installed, the user-defined monitor calls 170 to 175 may not be used.
-- Both input and output parameters are user-defined. Transfer parameters in the same way as SuspendProgram, InString, WriteToFile, etc.
-
-#### Parameters
-
-Both input and output parameters are user-defined. Transfer parameters in the same way as SuspendProgram, InString, WriteToFile, etc.
-
 #### Examples
-
-<details>
-<summary><strong>Pascal</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>COBOL</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>Fortran</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>PLANC</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>ASSEMBLY-500</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>MAC</strong></summary>
-
-Depends on the monitor call.
-
-</details>
 
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
 
@@ -12630,66 +12748,11 @@ Depends on the monitor call.
 
 ### 175B - UserDef5 (US5)
 
-![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-orange)
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
 User-defined monitor call. You can implement up to 8 monitor calls yourself. These are named UserDef0, UserDef1,... UserDef7. The short names are US0, US1,...US7. To do this you need good knowledge of SINTRAN III. See the SINTRAN III listing parts one and two.
 
-#### Notes
-
-- Use the DMAC subsystem or the @LOOK-AT command to patch in the MAC instructions of your monitor call. Place the code in physical memory after the SINTRAN III symbol 7ENDC. You ought to do this from a mode file. The monitor call is lost in a warm start.
-- Use the SINTRAN-SERVICE-PROGRAM command DEFINE-USER-MONITOR-CALL to define the entry point of the monitor call.
-- There are other ways of implementing user-defined monitor calls.
-- Some monitor calls are no longer in use. You may use these for user-defined monitor calls.
-- If the subsystems TPS is installed, the user-defined monitor calls 170 to 175 may not be used.
-- Both input and output parameters are user-defined. Transfer parameters in the same way as SuspendProgram, InString, WriteToFile, etc.
-
-#### Parameters
-
-Both input and output parameters are user-defined. Transfer parameters in the same way as SuspendProgram, InString, WriteToFile, etc.
-
 #### Examples
-
-<details>
-<summary><strong>Pascal</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>COBOL</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>Fortran</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>PLANC</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>ASSEMBLY-500</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>MAC</strong></summary>
-
-Depends on the monitor call.
-
-</details>
 
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
 
@@ -12699,66 +12762,11 @@ Depends on the monitor call.
 
 ### 176B - UserDef6 (US6)
 
-![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-orange)
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
 User-defined monitor call. You can implement up to 8 monitor calls yourself. These are named UserDef0, UserDef1,... UserDef7. The short names are US0, US1,...US7. To do this you need good knowledge of SINTRAN III. See the SINTRAN III listing parts one and two.
 
-#### Notes
-
-- Use the DMAC subsystem or the @LOOK-AT command to patch in the MAC instructions of your monitor call. Place the code in physical memory after the SINTRAN III symbol 7ENDC. You ought to do this from a mode file. The monitor call is lost in a warm start.
-- Use the SINTRAN-SERVICE-PROGRAM command DEFINE-USER-MONITOR-CALL to define the entry point of the monitor call.
-- There are other ways of implementing user-defined monitor calls.
-- Some monitor calls are no longer in use. You may use these for user-defined monitor calls.
-- If the subsystems TPS is installed, the user-defined monitor calls 170 to 175 may not be used.
-- Both input and output parameters are user-defined. Transfer parameters in the same way as SuspendProgram, InString, WriteToFile, etc.
-
-#### Parameters
-
-Both input and output parameters are user-defined. Transfer parameters in the same way as SuspendProgram, InString, WriteToFile, etc.
-
 #### Examples
-
-<details>
-<summary><strong>Pascal</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>COBOL</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>Fortran</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>PLANC</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>ASSEMBLY-500</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>MAC</strong></summary>
-
-Depends on the monitor call.
-
-</details>
 
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
 
@@ -12768,66 +12776,11 @@ Depends on the monitor call.
 
 ### 177B - UserDef7 (US7)
 
-![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-orange)
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
 User-defined monitor call. You can implement up to 8 monitor calls yourself. These are named UserDef0, UserDef1,... UserDef7. The short names are US0, US1,...US7. To do this you need good knowledge of SINTRAN III. See the SINTRAN III listing parts one and two.
 
-#### Notes
-
-- Use the DMAC subsystem or the @LOOK-AT command to patch in the MAC instructions of your monitor call. Place the code in physical memory after the SINTRAN III symbol 7ENDC. You ought to do this from a mode file. The monitor call is lost in a warm start.
-- Use the SINTRAN-SERVICE-PROGRAM command DEFINE-USER-MONITOR-CALL to define the entry point of the monitor call.
-- There are other ways of implementing user-defined monitor calls.
-- Some monitor calls are no longer in use. You may use these for user-defined monitor calls.
-- If the subsystems TPS is installed, the user-defined monitor calls 170 to 175 may not be used.
-- Both input and output parameters are user-defined. Transfer parameters in the same way as SuspendProgram, InString, WriteToFile, etc.
-
-#### Parameters
-
-Both input and output parameters are user-defined. Transfer parameters in the same way as SuspendProgram, InString, WriteToFile, etc.
-
 #### Examples
-
-<details>
-<summary><strong>Pascal</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>COBOL</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>Fortran</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>PLANC</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>ASSEMBLY-500</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>MAC</strong></summary>
-
-Depends on the monitor call.
-
-</details>
 
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
 
@@ -12844,8 +12797,15 @@ Performs various data communication functions. All types of programs may communi
 - The monitor call operates by sending and receiving messages.
 - The COSMOS Programmer Guide (ND-860164) describes XMSGFunction.
 - The COSMOS Programmer Guide (ND-860164) describes the communication facilities offered to high-level languages.
+- See the SINTRAN III Communication Guide (ND 860134) for more details.
 
-*Source: ND-860228.2 EN, Page N/A*
+#### See Also
+
+HDLCFunction
+
+#### Examples
+
+*Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 570*
 
 [↑ Back to Top](#table-of-contents)
 
@@ -12861,21 +12821,12 @@ Performs various HDLC functions. A HDLC is a high-level data link to another com
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Function code: Use 0 to send DCB to driver and 1 to receive DCB from driver |
-| `Param2` | UNKNOWN | I | Logical device number: There are different logical device numbers for the input  |
-| `Param3` | UNKNOWN | I | Address of driver control block: The first word in the DCB contains command info |
-| `Param4` | UNKNOWN | I | Size of the used part of the driver control block in bytes. |
-| `Param5` | UNKNOWN | I | Depends on the function code: maximum size of the driver control block in bytes  |
-| `Param6` | UNKNOWN | I | HDLC error code: |
-| `Param7` | UNKNOWN | I | 1: LDN not reserved by calling program. |
-| `Param8` | UNKNOWN | I | 2: Illegal LDN. Not known by SINTRAN. |
-| `Param9` | UNKNOWN | I | 3: No DCB in receiver queue. |
-| `Param10` | UNKNOWN | I | 4: No vacant buffer for DCB. |
-| `Param11` | UNKNOWN | I | 5: Illegal used DCB size (parameter 4). |
-| `Param12` | UNKNOWN | I | 6: Illegal LDN. Not permitted from this monitor call. |
-| `Param13` | UNKNOWN | I | 7: Max. DCB size (parameter 5) is less than used DCB size. |
-| `Param14` | UNKNOWN | I | 10: Illegal function. |
-| `Param15` | UNKNOWN | I | 11: Fatal error. The table is inconsistent. |
+| `Func` | INTEGER | I | Function code: 0=send DCB to driver, 1=receive DCB from driver |
+| `DevNo` | INTEGER | I | Logical device number. Different LDNs for input and output part. |
+| `Buffer` | ARRAY | IO | Address of driver control block buffer. |
+| `USize` | INTEGER | IO | Size of the used part of the driver control block in bytes. |
+| `MSize` | INTEGER | I | For SEND: max DCB size in bytes. For RECEIVE: wait flag (1=wait, 0=continue). |
+| `Status` | INTEGER | O | HDLC error code returned in W1: 1=LDN not reserved, 2=illegal LDN, 3=no DCB in q |
 
 #### Examples
 
@@ -12929,8 +12880,6 @@ JMP OK
 
 ERROR, ...  %A-reg contains error code.
 PAR, ...
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -12947,20 +12896,16 @@ PAR, ...
 
 Switches termination handling on and off.
 
-#### Notes
-
-- Termination handling for RT programs is either on or off. Background programs may have termination handling on or off for either user break or fatal errors.
-
-#### See Also
-
-[@ENABLE-TERMINATION-HANDLING](#enable-termination-handling) and [@DISABLE-TERMINATION-HANDLING](#disable-termination-handling)
-
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `On or off flag.` | UNKNOWN | I | Use 1 for on and 0 for off. |
-| `Circumstances for termination handling.` | UNKNOWN | I | Use 1 for termination handling on user break. Use 2 for fatal errors. Specify 0 for both. Always use 0 for RT programs. |
+| `EnDisFlag` | INTEGER | I | On or off flag. Use 1 for on and 0 for off. |
+| `Flag` | INTEGER | I | Circumstances for termination handling. Use 1 for termination handling on user b |
+
+#### See Also
+
+@ENABLE-TERMINATION-HANDLING, @DISABLE-TERMINATION-HANDLING
 
 #### Examples
 
@@ -13033,13 +12978,6 @@ ERROR : W1 =: ErrCode    %Error code in W1 register.
 
 </details>
 
-<details>
-<summary><strong>MAC</strong></summary>
-
-Not available.
-
-</details>
-
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
 
 [↑ Back to Top](#table-of-contents)
@@ -13056,14 +12994,8 @@ Gets information about the last real-time error. The monitor call returns the er
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | A 12 byte error information. It has the meaning below. |
-| `0:1` | Error number as two ASCII characters. Parity bits are not set. See appendix A and F for error codes together with an ASCII table. | I |  |
-| `2:3` | Pointer to the user program address where the error occurred. | I |  |
-| `4:5` | Additional error information. See appendix A. | I |  |
-| `6:7` | Additional error information. See appendix A. | I |  |
-| `8:9` | RT description address of the RT program causing the error. | I |  |
-| `10:11` | Flag. 0 if SINTRAN III aborted the RT program. | I |  |
-| `Param8` | UNKNOWN | I | Returned status. 0 means OK, 153B means illegal output buffer. |
+| `Buffer` | ARRAY | O | A 12 byte buffer receiving error information: bytes 0-1=error number (2 ASCII ch |
+| `ReturnStatus` | INTEGER | O | Returned status in W1. 0 means OK, 153B means illegal output buffer. |
 
 #### Examples
 
@@ -13135,9 +13067,6 @@ INTEGER : ReturnStatus
     0
     0
     0
-
-
-| ND-100 | User RT and user SYSTEM | RT programs |
 ```
 
 </details>
@@ -13158,7 +13087,7 @@ Connects a reentrant segment to your two current segments. All modified pages of
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Segment number to attach. |
+| `SegmentNumber` | INTEGER | I | Segment number to attach. |
 
 #### See Also
 
@@ -13220,9 +13149,6 @@ Monitor_Call('ReentrantSegment', SegmentNumber)
 | MON         | 212       | %Monitor call ReentrantSegment.         |
 | PAR,        | SEGNO     | %Segment number.                        |
 | ...         | SEGNO,    | ...                                     |
-
-
-| ND-100 | All users | All programs |
 ```
 
 </details>
@@ -13240,6 +13166,14 @@ Monitor_Call('ReentrantSegment', SegmentNumber)
 Gets a directory index and a user index. You have to specify a directory name and a user name.
 
 - Use ExecutionInfo to get the user index and the directory index of the user executing a program.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `UserName` | STRING | I | Directory and user name string (up to 16 chars), e.g. 'A-HANSEN'. |
+| `DirIndex` | INTEGER | O | Directory index. |
+| `UserIndex` | INTEGER | O | User index. |
 
 #### See Also
 
@@ -13343,10 +13277,6 @@ USER, 'A-HANSEN'
 %Obtain indexes for A-HANSEN.
 INDEX, 0
 %Left byte: dir index. Right byte: user index.
-
-
-| ND-100 and ND-500 | All users | All programs |
-|-------------------|-----------|--------------|
 ```
 
 </details>
@@ -13364,6 +13294,16 @@ INDEX, 0
 Gets the name of a user. The user may be on a remote computer if the COSMOS network is installed. The remote system name is then returned.
 
 - RT programs return the name of user RT.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `UserName` | STRING | O | Buffer to receive user name (16 chars). |
+| `DirectoryIndex` | INTEGER | I | Directory index. |
+| `UserIndex` | INTEGER | I | User index. |
+| `RemoteFlag` | INTEGER | O | 0 if local user, 1 if remote user. |
+| `RemoteSystem` | STRING | O | Remote system identification string (optional, 64 chars). |
 
 #### See Also
 
@@ -13470,9 +13410,6 @@ USER, 0             %A string of 16 characters.
 INDEX, ...          %Set bit 15 if remote user.
 REMID, 0            %Remote system identification string.
 *+32/
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -13497,13 +13434,10 @@ Gets information about a file. An object entry describes each file. It contains 
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | The 64 byte object entry. |
-| `Param2` | UNKNOWN | I | The directory index. See GetAllFileIndexes. |
-| `Param3` | UNKNOWN | I | The user index. See GetAllFileIndexes. |
-| `Param4` | UNKNOWN | I | The object index. See GetAllFileIndexes. |
-| `Param5` | UNKNOWN | I | Remote flag. Use 0 for the local computer and 1 for a remote computer. |
-| `Param6` | UNKNOWN | I | Remote system identification if remote flag is 1. |
-| `Param7` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `Buffer` | INTEGER2[32] | O | The 64 byte object entry. |
+| `DirIndex` | INTEGER2 | I | The directory index. See GetAllFileIndexes. |
+| `UserIndex` | INTEGER2 | I | The user index. See GetAllFileIndexes. |
+| `ObjectIndex` | INTEGER2 | I | The object index. See GetAllFileIndexes. |
 
 #### See Also
 
@@ -13622,8 +13556,6 @@ REMID, 0        %Remote identification string..
 
 
 
-| ND-100 and ND-500 | All users | All programs |
-|-------------------|-----------|--------------|
 
 Scanned by Jonny Oddene for Sintran Data © 2020
 ```
@@ -13651,13 +13583,11 @@ Changes the description of a file. An object entry describes each file. It conta
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | The 64 byte object entry. See appendix C. |
-| `Param2` | UNKNOWN | I | The directory index. See GetAllFileIndexes. |
-| `Param3` | UNKNOWN | I | The user index. See GetAllFileIndexes. |
-| `Param4` | UNKNOWN | I | The object index. See GetAllFileIndexes. |
-| `Param5` | UNKNOWN | I | Remote flag. Use 0 for the local computer and 1 for a remote computer. |
-| `Param6` | UNKNOWN | I | Remote system identification if remote flag is 1. |
-| `Param7` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `Buffer` | INTEGER2[32] | I | The 64 byte object entry. See appendix C. |
+| `DirIndex` | INTEGER2 | I | The directory index. See GetAllFileIndexes. |
+| `UserIndex` | INTEGER2 | I | The user index. See GetAllFileIndexes. |
+| `ObjectIndex` | INTEGER2 | I | The object index. See GetAllFileIndexes. |
+| `SystemId` | STRING | I | Remote system identification if bit 7 in DirIndex is set. |
 
 #### See Also
 
@@ -13771,11 +13701,6 @@ INDEX, ...                %Set bit 15 if remote file.
 OBJIX, ...
 REMID, 0                  %Remote system identification string.
 *+32/                     %Space for the string.
-
-
-
-| ND-100 and ND-500 | All users | All programs |
-|-------------------|-----------|--------------|
 ```
 
 </details>
@@ -13799,13 +13724,12 @@ Gets the directory index, the user index, and the object index of a file. These 
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `File number` | See Openfile. | I |  |
-| `Directory index` | The directory index. | I |  |
-| `User index` | The user index. | I |  |
-| `Object index` | The object index. | I |  |
-| `Remote flag` | Set to 0 if the file is on the local computer. A file on a remote computer returns 1. | I |  |
-| `Remote system identification` | If the remote flag is set to 1. It includes information needed to log in, and is terminated by an apostrophe, e.g. SNURRE(P-HANSEN[&&&&&])'. The password, if present, is coded as a sequence of 6 control characters. | I |  |
-| `Standard Error Code` | See appendix A. | I |  |
+| `FileNo` | INTEGER | I | File number. See OpenFile. |
+| `DirIndex` | INTEGER | O | Directory index. |
+| `UserIndex` | INTEGER | O | User index. |
+| `ObjectIndex` | INTEGER | O | Object index. |
+| `RemoteFlag` | INTEGER | O | 0 if file is local, 1 if on remote computer. |
+| `RemoteSystem` | STRING | O | Remote system identification string (optional, 64 chars). |
 
 #### See Also
 
@@ -13928,9 +13852,6 @@ OBJIX, 0 %Object index.
 REMID, 0 %Address of remote identification string.
 BUFF, 0
 *+40/
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -13951,21 +13872,10 @@ Opens a file. Files must be opened before they can be accessed. For public users
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | File number. |
-| `Param2` | UNKNOWN | I | Access code. The legal values are shown below. |
-| `0` | Sequential write. | I |  |
-| `1` | Sequential read. | I |  |
-| `2` | Random read or write. | I |  |
-| `3` | Random read only. | I |  |
-| `4` | Sequential read or write. | I |  |
-| `5` | Sequential write append. | I |  |
-| `6` | Random read or write common on contiguous files. | I |  |
-| `7` | Random read common on contiguous files. | I |  |
-| `8` | Random read or write on contiguous files. Direct transfer for ReadFromFile, WriteToFile and DeviceFunction in RT programs. | I |  |
-| `9` | Random read, write append for WriteToFile. | I |  |
-| `Param13` | UNKNOWN | I | File name. |
-| `Param14` | UNKNOWN | I | File type. Do not include the colon. Default is 'SYMB'. |
-| `Param15` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `FileNumber` | INTEGER2 | O | File number returned on success. |
+| `AccessCode` | INTEGER2 | I | Access code: 0=Sequential write, 1=Sequential read, 2=Random read/write, 3=Rando |
+| `FileName` | STRING | I | File name. |
+| `FileType` | STRING | I | File type. Do not include the colon. Default is SYMB. |
 
 #### See Also
 
@@ -14068,9 +13978,6 @@ FILNO, 0
 ACCES, ...
 FILE, 'EXAMPLE'  %Open EXAMPLE:SYMB
 TYPE, 'SYMB'     %
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -14095,10 +14002,9 @@ Creates a file. The file may be indexed, contiguous, or allocated. Most files ar
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | File name. Default file type is :DATA. |
-| `Param2` | UNKNOWN | I | Start address in the directory. Use 0 if you want to create a contiguous or inde |
-| `Param3` | UNKNOWN | I | Length of the file in pages. Use 0 if you want to create an indexed file. |
-| `Param4` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `FileName` | STRING | I | File name. Default file type is :DATA. |
+| `StartAddress` | INTEGER4 | I | Start address in the directory. Use 0 if you want to create a contiguous or inde |
+| `NoOfPages` | INTEGER4 | I | Length of the file in pages. Use 0 if you want to create an indexed file. |
 
 #### See Also
 
@@ -14198,9 +14104,6 @@ START, ...          %Start address, ie. page address in directory.
 ...               %A double word.
 SIZE, ...           %File size as a double word.
 ...               %
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -14215,21 +14118,17 @@ SIZE, ...           %File size as a double word.
 
 ![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue)
 
-Gets the size of your address area. Your address area may consist of one or two 128 Kbyte areas. This depends on the size of the background segments:
-
-#### Notes
-
-- The size of the background segment is defined when SINTRAN III is generated for your computer.
-
-#### See Also
-
-[@CHANGE-BACKGROUND-SEGMENT-SIZE](#change-background-segment-size)
+Gets the size of your address area. Your address area may consist of one or two 128 Kbyte areas. This depends on the size of the background segments.
 
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `The size of the address area.` | UNKNOWN | O | 100B means one 128 Kbyte address area. 200B means two 128 Kbyte address areas, one for instructions and one for data. |
+| `SegmentSize` | INTEGER | O | The size of the address area. 100B means one 128 Kbyte address area. 200B means  |
+
+#### See Also
+
+@CHANGE-BACKGROUND-SEGMENT-SIZE
 
 #### Examples
 
@@ -14283,16 +14182,9 @@ Monitor_Call('GetAddressArea', SegmentSize)
 </details>
 
 <details>
-<summary><strong>ASSEMBLY-500</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
 <summary><strong>MAC</strong></summary>
 
-```asm
+```mac
 MON 222                  %Monitor call GetAddressArea.
 STA SIZE, 0              %Store returned size of background segment.
 ...
@@ -14312,25 +14204,17 @@ STA SIZE, 0              %Store returned size of background segment.
 
 You can terminate most programs with the ESCAPE key. A LOCAL key has a similar function. It terminates a connection to a remote computer in a network. This monitor call allows you to select other keys for these functions.
 
-#### Notes
-
-- The local function is only used by COSMOS.
-- Appendix F shows the ASCII values of the characters.
-
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `DeviceNo` | INTEGER | I | Logical device number. See appendix B. Only used by RT programs. Your own terminal is always used in background program. |
+| `DeviceNo` | INTEGER | I | Logical device number. See appendix B. Only used by RT programs. Your own termin |
 | `DisconnectChar` | INTEGER | I | The local character. |
 | `EscapeChar` | INTEGER | I | The escape character. |
 
 #### See Also
 
-- [SetEscapeHandling](#setescapehandling)
-- [GetEscLocalChars](#getesclocalchars)
-- [OnEscLocalChars](#onesclocalchars)
-- [OffEscLocalChars](#offesclocalchars)
+[SetEscapeHandling](#300b-setescapehandling-eusel), [GetEscLocalChars](#230b-getesclocalchars-mgdae), OnEscLocalChars, OffEscLocalChars
 
 #### Examples
 
@@ -14421,24 +14305,17 @@ CHAR, ...
 
 Gets ESCAPE and LOCAL characters. You can terminate most programs with the ESCAPE key. A LOCAL key has a similar function. It terminates a connection to a remote computer in a COSMOS network. The system supervisor may select other keys for these functions. This monitor call tells you which keys to use.
 
-#### Notes
-
-- The local function is only used by COSMOS.
-
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `DeviceNo` | INTEGER | I | Logical device number. Only used by RT programs. Your own terminal is always used in background program. See appendix B. |
+| `DeviceNo` | INTEGER | I | Logical device number. Only used by RT programs. Your own terminal is always use |
 | `DisconnectChar` | INTEGER | O | The local character. |
 | `EscapeChar` | INTEGER | O | The escape character. |
 
 #### See Also
 
-- [SetEscapeHandling](#setescapehandling)
-- [SetEscLocalChars](#setesclocalchars)
-- [OnEscLocalChars](#onesclocalchars)
-- [OffEscLocalChars](#offesclocalchars)
+[SetEscapeHandling](#300b-setescapehandling-eusel), [SetEscLocalChars](#227b-setesclocalchars-msdae), OnEscLocalChars, OffEscLocalChars
 
 #### Examples
 
@@ -14535,9 +14412,8 @@ Expands the file size. You use this monitor call to increase the size of contigu
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `➙ File name. It may be abbreviated, but this slows down execution.` | UNKNOWN | I |  |
-| `➙ Number of additional pages.` | UNKNOWN | I |  |
-| `➙ Standard Error Code. See appendix A.` | UNKNOWN | I |  |
+| `FileName` | STRING | I | File name. It may be abbreviated, but this slows down execution. |
+| `NoOfPages` | INTEGER2 | I | Number of additional pages. |
 
 #### See Also
 
@@ -14632,9 +14508,6 @@ ERROR, ...      %Error number in register A.
 FILE,  'EXAMPLE:SYMB'  %File name.
 PAGES, ...             %A double word.
 ...                    %
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -14655,9 +14528,8 @@ See also @RENAME-FILE.
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Old file name. |
-| `Param2` | UNKNOWN | I | New file name with file type, e.g. ADDRESS-LIST:TEXT. Do not use the directory n |
-| `Param3` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `OldFileName` | STRING | I | Old file name. |
+| `NewFileName` | STRING | I | New file name with file type, e.g. ADDRESS-LIST:TEXT. Do not use the directory n |
 
 #### See Also
 
@@ -14748,9 +14620,6 @@ ERROR, ... &emsp;&emsp; %Error number in register A.
 
 OLDFI, 'TEXT:TEXT' &emsp; %Change name of file TEXT:TEXT to EXAMPLE:SYMB.
 NEWFI, 'EXAMPLE:SYMB'
-
-| ND-100 and ND-500 | All users | All programs |
-|-------------------|-----------|--------------|
 ```
 
 </details>
@@ -14774,8 +14643,7 @@ Defines a file to store information temporarily. The file can be read once. When
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `→ File name.` |  | I |  |
-| `← Standard Error Code.` | See appendix A. | I |  |
+| `FileName` | STRING | I | File name. |
 
 #### See Also
 
@@ -14862,10 +14730,6 @@ JMP ERROR          %Error return from monitor call.
 ERROR, ...         %Error number in register A.
 ...
 FILE, 'TEMP-FILE:SYMB' %Treat TEMP-FILE:SYMB as a temporary file.
-
-
-| ND-100 and ND-500 | All users | All programs |
-|-------------------|-----------|--------------|
 ```
 
 </details>
@@ -14888,9 +14752,8 @@ Defines a peripheral file, e.g. a printer. You connect a file name to the logica
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `➞ File name for the peripheral. See appendix G.` | UNKNOWN | I |  |
-| `➞ Logical device number. See appendix B.` | UNKNOWN | I |  |
-| `⬅ Standard Error Code. See appendix A.` | UNKNOWN | I |  |
+| `FileName` | STRING | I | File name for the peripheral. See appendix G. |
+| `DeviceNumber` | INTEGER2 | I | Logical device number. See appendix B. |
 
 #### See Also
 
@@ -14990,10 +14853,6 @@ ERROR, ...           %Error number in register A.
 ...
 FILE, 'LINE-PRINTER'  %Use LINE-PRINTER as name of device number 5.
 DEVNO, 5              %Device number of line printer no. 1.
-
-
-
-| ND-100 and ND-500 | User SYSTEM | All programs |
 ```
 
 </details>
@@ -15010,21 +14869,18 @@ DEVNO, 5              %Device number of line printer no. 1.
 
 Opens a file as a scratch file. A maximum of 64 pages of the file is kept when you close the file. Use SET-CLOSED-FILE-SIZE in the SINTRAN-SERVICE-PROGRAM to change this.
 
-- The scratch file is closed like any other opened file.
-
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `File number.` | UNKNOWN | O | Used by monitor calls for input and output. |
-| `Access code.` | UNKNOWN | I | 0 = Sequential write, 1 = Sequential read, 2 = Random read or write, 3 = Random read only, 4 = Sequential read or write, 5 = Sequential write append, 6 = Random read or write common on contiguous files, 7 = Random read common on contiguous files, 8 = Random read or write on contiguous files. Direct transfer for ReadFromFile, WriteToFile and DeviceFunction in RT programs, 9 = Random read, write append for WriteToFile and ReadFromFile. |
-| `File name.` | UNKNOWN | I | The name of the file to be opened. |
-| `Default file type.` | UNKNOWN | I | Specifies the file type. The colon should not be included. |
-| `Standard Error Code. See appendix A.` | UNKNOWN | O |  |
+| `FileNo` | INTEGER | O | File number returned for use with other monitor calls. |
+| `AccessCode` | INTEGER | I | Access code: 0=seq write, 1=seq read, 2=random R/W, 3=random read, 4=seq R/W, 5= |
+| `FileName` | STRING | I | Name of the file to be opened. |
+| `FileType` | STRING | I | Default file type without colon. |
 
 #### See Also
 
-[OpenFile](#50b-openfile-open), [SetPermanentOpen](#236b-setpermanentopen-sperd), [DirectOpen](#220b-directopen-dopen), [CloseFile](#43b-closefile-close), and @SCRATCH-OPEN
+[OpenFile](#50b-openfile-open), [SetPermanentOpen](#236b-setpermanentopen-sperd), [DirectOpen](#220b-directopen-dopen), [CloseFile](#43b-closefile-close), @SCRATCH-OPEN
 
 #### Examples
 
@@ -15123,9 +14979,6 @@ FILNO, 0
 ACODE, ...
 FILE, 'EXAMPLE' %Open EXAMPLE:SYMB as a scratch file.
 TYPE, 'SYMB'
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -15150,8 +15003,7 @@ Sets a file permanently open. The file is not closed by CloseFile with -1 as fil
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `File number` | See OpenFile. | I |  |
-| `Standard Error` | Code. See appendix A. | I |  |
+| `FileNumber` | INTEGER | I | File number returned from earlier open. |
 
 #### See Also
 
@@ -15238,9 +15090,6 @@ JMP     ERROR       %Error return from monitor call.
 ERROR, ...          %Error number in register A.
 ...
 FILNO, ...
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -15265,11 +15114,10 @@ Sets the access protection for a file. You should specify the access for yoursel
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | File name. It is most efficient to use unabbreviated file names, e.g. EXAMPLE:TE |
-| `Param2` | UNKNOWN | I | Public access. Use N or a combination of R, W, A, C, and D. Public access is typ |
-| `Param3` | UNKNOWN | I | Friend access. Use N or a combination of R, W, A, C, and D. Friend access is typ |
-| `Param4` | UNKNOWN | I | Own access. Use N or a combination of R, W, A, C, and D. Own access is typically |
-| `Param5` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `FileName` | STRING | I | File name. It is most efficient to use unabbreviated file names, e.g. EXAMPLE:TE |
+| `PublicAccess` | STRING | I | Public access. Use N or a combination of R, W, A, C, and D. Public access is typ |
+| `FriendAccess` | STRING | I | Friend access. Use N or a combination of R, W, A, C, and D. Friend access is typ |
+| `OwnAccess` | STRING | I | Own access. Use N or a combination of R, W, A, C, and D. Own access is typically |
 
 #### See Also
 
@@ -15374,8 +15222,6 @@ FILE, 'EXAMPLE:SYMB' &nbsp; %Change access for EXAMPLE:SYMB.
 PUBAC, 'N' &nbsp; %No public access.
 FRIAC, 'RA' &nbsp; %Read write append access for friend.
 OWNAC, 'RWACD' &nbsp; %Full own access.
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -15395,6 +15241,15 @@ Prints a file. The printer has a queue of files waiting to be output. The file i
 - You may connect a text, e.g. INVOICE, to the job. The operator uses the text to select all files to be printed on special paper.
 - SINTRAN III, version K, allows both the file and the printer to be on remote systems. The complete standard syntax for remote file specification is as follows:
 `system(user(password:project)).(directory:user)file:type;version`
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `FileName` | STRING | I | File name to print (64 chars). |
+| `PrinterName` | STRING | I | Spooling device name, e.g. 'LINE-PRINTER' (64 chars). |
+| `NoOfCopies` | INTEGER | I | Number of copies (bits 0-14). Set bit 15 if UserText is present. |
+| `UserText` | STRING | I | Optional message to operator (128 chars). Only used if bit 15 of NoOfCopies is s |
 
 #### See Also
 
@@ -15532,11 +15387,10 @@ Switches the user name you are logged in under. The command is similar to loggin
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | New user name. |
-| `Param2` | UNKNOWN | I | Password. Use the contents of the password location in the user entry. |
-| `Param3` | UNKNOWN | I | Project password. |
-| `Param4` | UNKNOWN | I | Return status. Public users return 0. User SYSTEM returns 1. User RT returns 2. |
-| `Param5` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `UserName` | STRING | I | New user name. |
+| `UserPassword` | INTEGER2 | I | Password. Use the contents of the password location in the user entry. |
+| `ProjectPassword` | STRING | I | Project password. |
+| `UserType` | INTEGER2 | O | Return status. Public users return 0. User SYSTEM returns 1. User RT returns 2. |
 
 #### See Also
 
@@ -15632,9 +15486,6 @@ USER, 'A-HANSEN'     %Use A-HANSEN as user name.
 PASSW, ...     %Password as represented in the user entry.
 PROJP, ...
 STAT, 0
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | Background programs |
 ```
 
 </details>
@@ -15729,9 +15580,6 @@ JMP ERROR     %Error return from monitor call.
               %Normal return.
 ERROR, ...    %Error number in register A.
 ...
-
-
-| ND-100 and ND-500 | All users | Background programs |
 ```
 
 </details>
@@ -15744,22 +15592,21 @@ ERROR, ...    %Error number in register A.
 
 ### 243B - GetDirNameIndex (FDINA)
 
-![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-orange)
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
 Gets directory index and name index. The name index identifies the device description of the disk. You have to specify the directory name.
-
-#### See Also
-
-[GetDirUserIndexes](#213b-getdiruserindexes-muidi), [GetAllFileIndexes](#217b-getallfileindexes-guioi), and [GetDirEntry](#244b-getdirentry-gdien)
 
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Directory name.` | STRING | I | Directory name string (1-16 characters). |
-| `Directory index.` | UNKNOWN | O |  |
-| `Name index.` | UNKNOWN | O |  |
-| `Standard Error Code. See appendix A.` | UNKNOWN | O | Returned via ErrCode variable in high-level languages, or in W1 register for ASSEMBLY-500, or register A for MAC. |
+| `DirName` | STRING | I | Directory name string (1-16 characters). |
+| `DirIndex` | INTEGER | O |  |
+| `NameIndex` | INTEGER | O |  |
+
+#### See Also
+
+[GetDirUserIndexes](#213b-getdiruserindexes-muidi), [GetAllFileIndexes](#217b-getallfileindexes-guioi), [GetDirEntry](#244b-getdirentry-gdien)
 
 #### Examples
 
@@ -15841,7 +15688,7 @@ ERROR : W1 =: ErrCode    %ErrorCode in W1 register.
 <details>
 <summary><strong>MAC</strong></summary>
 
-```asm
+```mac
 LDX (DIRNAM              %Address of directory name string.
 MON 243                  %Monitor call GetDirNameIndex.
 JMP ERROR                %Error return from monitor call.
@@ -15875,12 +15722,9 @@ Gets information about a directory. The directory entry is returned. Appendix C 
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | The directory index. See GetDirUserIndexes. |
-| `Param2` | UNKNOWN | I | The 42-byte directory entry. See appendix C. |
-| `Param3` | UNKNOWN | I | Flag indicating whether or not the disk has spare-track allocation. |
-| `Param4` | UNKNOWN | I | Remote flag. Use 0 for the local computer and 1 for a remote computer. |
-| `Param5` | UNKNOWN | I | Remote system identification if remote flag is 1. |
-| `Param6` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `DirectoryIndex` | INTEGER2 | I | The directory index. See GetDirUserIndexes. Set bit 7 if SysId is supplied. |
+| `DirEntry` | INTEGER2[21] | O | The 42-byte directory entry. See appendix C. |
+| `Flag` | INTEGER2 | O | Flag indicating whether or not the disk has spare-track allocation. |
 
 #### See Also
 
@@ -15993,10 +15837,6 @@ BUFF, 0         %
 *+30/           %24 word long buffer.
 REMID, 0        %Remote identification string.
 *+40/           %32 words for string.
-
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | All programs |
 ```
 
 </details>
@@ -16019,29 +15859,8 @@ Gets information about devices, e.g. disks and floppy disks. The monitor call re
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | The name index of the device. |
-| `Param2` | UNKNOWN | I | The 28 byte name entry. It contains the following: |
-| `0:15` | Device name. | I |  |
-| `16:19` | Storage capacity in pages (PAVA1 and PAVA2) | I |  |
-| `20:21` | Sector size of the disk. | I |  |
-| `22:23` | Various flags. | I |  |
-| `Bit 15` | Cartridge disk. | I |  |
-| `Bit 14` | Not used. | I |  |
-| `Bit 13` | Single user device, e.g. floppy disk or magnetic tape. | I |  |
-| `Bit 12` | Not used. | I |  |
-| `Bit 11` | Magnetic tape station. | I |  |
-| `Bit 10` | EEC disks. | I |  |
-| `Bit 9` | Not used. | I |  |
-| `Bit 8` | Floppy disk. | I |  |
-| `Bit 7` | Phoenix disk. | I |  |
-| `Bit 6` | Little Winchester disk. | I |  |
-| `Bit 5` | SCSI streamer. | I |  |
-| `Bit 4` | SCSI disk. | I |  |
-| `Bit 3` | Read-only WORM disk (optical). | I |  |
-| `Bit 2:0` | Maximum number of subunits on this device (000<sub>2</sub> means 8 subunits, 001<sub>2</sub>-111<sub>2</sub> means maximum number of subunits). | I |  |
-| `24:25` | Address of data transfer routine in SINTRAN III. | I |  |
-| `26:27` | Logical device number of the disk's semaphore. | I |  |
-| `Param23` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `NameIndex` | INTEGER | I | The name index of the device. |
+| `NameTableEntry` | ARRAY | O | A 28 byte buffer receiving name entry: bytes 0-15=device name, 16-19=storage cap |
 
 #### See Also
 
@@ -16135,9 +15954,6 @@ ERROR, ...         %Error number in register A.
 NAMIX, ...
 BUFF, 0
 +*16/              %Make a buffer of 14 words.
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -16162,8 +15978,7 @@ Reserves a directory for special use. The directory must be entered. Other users
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Directory index. Use @LIST-DIRECTORIES to find the directory index. |
-| `Param2` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `DirectoryIndex` | INTEGER | I | Directory index. Use @LIST-DIRECTORIES to find the directory index. |
 
 #### See Also
 
@@ -16253,9 +16068,6 @@ JMP ERROR %Error return from monitor call.
 ERROR, ... %Error number in register A.
 ...
 DIRIX, ...
-
-
-ND-100 and ND-500 | User RT and user SYSTEM | All programs
 ```
 
 </details>
@@ -16276,8 +16088,7 @@ Releases a directory. The directory must have been reserved with ReserveDir.
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Directory index. Use @LIST-DIRECTORIES to find the directory index. |
-| `Param2` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `DirectoryIndex` | INTEGER | I | Directory index. Use @LIST-DIRECTORIES to find the directory index. |
 
 #### See Also
 
@@ -16350,9 +16161,6 @@ JMP ERROR      %Error return from monitor call.
 ERROR, ...     %Error number in register A.
 ...
 DIRIX, ...
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -16375,10 +16183,9 @@ Gets the user’s default directory. The directory index and the user index are 
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `➞` | The user name. A user in a remote system may be identified. | I |  |
-| `➞` | The directory index. | I |  |
-| `➞` | The user index in the directory. | I |  |
-| `➞` | Standard Error Code. See appendix A. | I |  |
+| `UserName` | STRING | I | User name string (16 chars). May identify remote user. |
+| `DirectoryIndex` | INTEGER | O | Directory index. |
+| `UserIndex` | INTEGER | O | User index in the directory. |
 
 #### See Also
 
@@ -16482,9 +16289,6 @@ ERROR, ...     %Error number in register A.
 USER, 'A-HANSEN'   %To find default directory of user A-HANSEN.
 DIRIX, 0
 USRIX, 0
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -16497,17 +16301,79 @@ USRIX, 0
 
 ### 251B - CopyPage (COPAG)
 
-![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue)
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
 Copies file pages between two opened files. One of the files may be a magnetic tape or floppy disk with volume.
 
-- This is a special monitor call used by the BACKUP-SYSTEM. No high-level language interface exists. The use of the X and D registers is tailored for reading labels on magnetic tape.
-- Copying stops at end-of-file, a non-existent page, or if a short magnetic tape record is found.
-- CopyPage is only used for sequential copying, i.e., a sequence of CopyPage calls must start with page number zero.
-- Files should be opened for random read or write.
-- Both files must be local files.
+#### Parameters
 
-*Source: ND-860228.2 EN, Page N/A*
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `SourceFile` | INTEGER | I | File number of source file. In the T register. Use logical device number for mag |
+| `DestFile` | INTEGER | I | File number of destination file. In the A register. Use logical device number fo |
+| `FirstPage` | INTEGER | I | Address of 32-bit word with page address of first page to copy. The page address |
+| `DestBuffer` | INTEGER | I | Address of buffer to receive short magnetic tape record. If source file is magne |
+| `FirstPageMiss` | INTEGER | O | Page number of the missing page (double skip return). In the A&D register. Unles |
+| `LastPageMiss` | INTEGER | O | Last page number missing in a hole (double skip return). A set of contiguous pag |
+| `NoOfWord` | INTEGER | O | Number of 16-bit integers returned (double skip return). If a short magnetic tap |
+
+#### Examples
+
+<details>
+<summary><strong>PLANC</strong></summary>
+
+```planc
+SourceFile: W BLOCK 1
+DestFile: W BLOCK 1
+FirstPage: W BLOCK 1
+DestBuffer: W BLOCK 1
+FirstPageMiss: W BLOCK 1
+LastPageMiss: W BLOCK 1
+NoOfWord: W BLOCK 1
+ErrCode: W BLOCK 1
+CopyPage: EQU 37B9 + 251B
+...
+CALLG CopyPage, 7, SourceFile, DestFile, FirstPage, DestBuffer, &
+    FirstPageMiss, LastPageMiss, NoOfWords
+IF K GO ERROR
+...
+ERROR : W1 := ErrCode    %ErrorCode in W1 register (3 if end-of-file).
+```
+
+</details>
+
+<details>
+<summary><strong>MAC</strong></summary>
+
+```mac
+LDT FL1NO                %Load file number of source file.
+LDA (BUFF                %Memory address of buffer to receive record.
+COPY SA DD
+LDA FL2NO                %Load file number of destination file.
+LDX (PAGE                %Address of double word with page address.
+MON 251                  %Monitor call CopyPage.
+JMP ERROR                %Destination error, error number in register A.
+JMP ERROR                %Source error, EOF if finished, error number in A.
+STD PAGNO                %Normal return, store page number of missing page.
+STT LAST                 %Store page number of last missing page.
+STX LAST + 1
+...
+ERROR, ...               %Error number in register A.
+...
+FL1NO, ...
+FL2NO, ...
+PAGE, ...                %A double word.
+BUFF, 0
+0                        %Buffer to receive a short magtape record.
+PAGNO, 0
+0                        %A double word.
+LAST, 0
+0                        %A double word.
+```
+
+</details>
+
+*Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
 
 [↑ Back to Top](#table-of-contents)
 
@@ -16519,15 +16385,12 @@ Copies file pages between two opened files. One of the files may be a magnetic t
 
 Closes a file. The version number and the last date accessed are unchanged. The number of pages in temporary files and spooling files is not affected.
 
-- This monitor call is mainly used by the BACKUP-SYSTEM.
-
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `File number of the opened file. See OpenFile.` | UNKNOWN | I |  |
-| `Modified flag.` | UNKNOWN | I | If 0, the file is not marked as modified. |
-| `Standard Error Code. See appendix A.` | UNKNOWN | O |  |
+| `FileNumber` | INTEGER | I | File number of the opened file. See OpenFile. |
+| `Flag` | INTEGER | I | Modified flag. If 0, the file is not marked as modified. |
 
 #### See Also
 
@@ -16618,9 +16481,6 @@ ERROR, ...     %Error number in register A.
 ...
 FILNO, ...
 FLAG, ...
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -16646,10 +16506,9 @@ Creates new versions of a file. You may create new versions for both indexed, co
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | The file name including the version number. The version number defines the total |
-| `Param2` | UNKNOWN | I | Start address of the first new version. Use 0 for contiguous and indexed files. |
-| `Param3` | UNKNOWN | I | File size in pages. Use 0 for indexed files. |
-| `Param4` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `FileName` | STRING | I | The file name including the version number (up to 64 chars). The version number  |
+| `FirstPage` | INTEGER | I | Start address of the first new version. Use 0 for contiguous and indexed files. |
+| `NoOfPages` | INTEGER | I | File size in pages. Use 0 for indexed files. |
 
 #### See Also
 
@@ -16749,10 +16608,6 @@ PAGNO, ...                      %
 ...                             %A double word.
 PAGES, ...                      %
 ...                             %A double word.
-
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -16773,8 +16628,8 @@ Gets the logical device number of the error device. The error device may be rese
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | The logical device number of the error device. |
-| `Param2` | UNKNOWN | I | RT description address of reserving RT program. 0 means unreserved. |
+| `ErrorDevice` | INTEGER | O | The logical device number of the error device. |
+| `RTProgram` | INTEGER | O | RT description address of reserving RT program. 0 means unreserved. |
 
 #### See Also
 
@@ -16851,9 +16706,6 @@ STA RTPRO %Store address of RT description.
 ...
 ERDEV, 0
 RTPRO, 0
-
-
-| ND-100 and ND-500 | User SYSTEM | All programs |
 ```
 
 </details>
@@ -16866,84 +16718,27 @@ RTPRO, 0
 
 ### 255B - PIOCFunction (PIOCM)
 
-![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-orange)
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
 PIOC is a programmable input and output processor primarily used in data communication to handle networks like X.25 and Ethernet. It is controlled via a monitor call from SINTRAN III. More details, functions, and examples are provided in the PIOC Software Guide (ND-860161). PIOC is based on an MC 68000 processor. A PLANC compiler is available for PIOC.
-
-#### Notes
-
-- See the PIOC Software Guide (ND-860161) for more details, functions, and examples.
-- Function number (0-7). Stored in the ND-100 T-register.
-  - 0: Reserve the ND-100 side of a slot.
-  - 1: Release the ND-100 side of a slot.
-  - 2: Send information to a PIOC-process.
-  - 3: Read a message from a PIOC-process.
-  - 4: Load segment into PIOC memory.
-  - 5: Unload all segments from PIOC memory.
-  - 6: Start the PIOC.
-  - 7: Stop the PIOC.
-- Status code (octal): 1: Successful execution. 2: No answer from the PIOC ND-100 driver. -10: No privilege. This call may only be used by user SYSTEM, from an RT-program or from ring 2. -11: Function not allowed before the PIOC is started. -24: Illegal function code. -25: The slot is occupied by another process. -26: Illegal slot number. -27: Slot not reserved by you. -30: The mailbox is not empty so it cannot receive information. -31: The mailbox is empty. No message to fetch. -32: Illegal LDN. -33: The PIOC is not initiated. -34: The PIOC memory is not all fixed. 41: Space not available. 42: Illegal segment. 43: Segment not loaded. 44: Attempt to fix demand segment. 45: Attempt to fix too many pages. 46: Segment already fixed at different address.
-
-#### See Also
-
-[XMSGFunction](#200b-xmsgfunction-xmsg) and [HDLCFunction](#hdlcfunction)
 
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Logical Device number.` | UNKNOWN | I | Specifies which PIOC module to access. |
-| `Slot number (1-8).` | UNKNOWN | I | Refers to the PIOC kick channel. Not applicable for functions 4, 5, 6, or 7. |
-| `Function number (0-7).` | UNKNOWN | I | Further details are on the following page. |
-| `The message itself (2 bytes of information).` | UNKNOWN | I | Used by functions 2 and 3. |
-| `Segment number to be loaded.` | UNKNOWN | I | Applicable for function 4. |
-| `Page number where the loading should start.` | UNKNOWN | I | Applicable for function 4. |
-| `Status code (octal).` | UNKNOWN | O | Further details are on the following page. |
-| `Standard Error Code. See appendix A.` | UNKNOWN | O |  |
+| `DeviceNo` | INTEGER | I | Logical Device number. Specifies which PIOC module to access. |
+| `SlotNo` | INTEGER | I | Slot number (1-8). Refers to the PIOC kick channel. Not applicable for functions |
+| `FuncNo` | INTEGER | I | Function number (0-7). Further details are on the following page. |
+| `Message` | INTEGER | I | The message itself (2 bytes of information). Used by functions 2 and 3. |
+| `SegNo` | INTEGER | I | Segment number to be loaded. Applicable for function 4. |
+| `PageNo` | INTEGER | I | Page number where the loading should start. Applicable for function 4. |
+| `Status` | INTEGER | O | Status code (octal). Further details are on the following page. |
+
+#### See Also
+
+[XMSGFunction](#200b-xmsgfunction-xmsg), HDLCFunction
 
 #### Examples
-
-<details>
-<summary><strong>Pascal</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>COBOL</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>Fortran</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>PLANC</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>ASSEMBLY-500</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>MAC</strong></summary>
-
-Not available.
-
-</details>
 
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
 
@@ -16957,22 +16752,17 @@ Not available.
 
 Returns a complete file name from an abbreviated one. The directory, the user, the file name, the file type, and the version are returned.
 
-- You must have read access to the file.
-- The abbreviation must be unambiguous.
-- SINTRAN III, version K, allows remote file names. If the abbreviated file name contains a remote specification, the name of the remote system cannot be abbreviated.
-
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Abbreviated File Name.` | UNKNOWN | I | The abbreviated file name. May include a file type. |
-| `Full File Name.` | UNKNOWN | O | The complete file name, terminated by an apostrophe ('). |
-| `Default File Type.` | UNKNOWN | I | The default file type (do not include the colon). This parameter is used on ND-100 only and is ignored by the ND-500. |
-| `Standard Error Code. See appendix A.` | UNKNOWN | O |  |
+| `AbbrevFileName` | STRING | I | Abbreviated file name string (64 chars). May include a file type. |
+| `FileName` | STRING | O | Buffer to receive complete file name, terminated by apostrophe (64 chars). |
+| `FileType` | STRING | I | Default file type string (4 chars). Used on ND-100 only, ignored by ND-500. |
 
 #### See Also
 
-[GetFileName](#273b-getfilename-gfn)
+[GetFileName](#273b-getfilename-mgfil)
 
 #### Examples
 
@@ -17066,9 +16856,6 @@ ABBR, 'EX'      %Find full file name of EX.
 FILE, 0         %Empty string. (A and X may be identical.)
 *+76/           %Make space to receive full file name.
 TYPE, 'SYMB'    %Default file type SYMB.
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -17083,9 +16870,162 @@ TYPE, 'SYMB'    %Default file type SYMB.
 
 ![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue)
 
-Monitor call 257B - OpenFileInfo
+Gets information about an open file. You specify the file name. The monitor call returns the file number and the access type. The logical device number of peripheral equipment is returned for peripheral files. Accepts COSMOS RFA.
 
-*Source: ND-860228.2 EN, Page N/A*
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `FileName` | STRING | I | File name. |
+| `FileType` | STRING | I | File type. |
+| `FileNo` | INTEGER2 | O | File number. If error return, this parameter contains the Logical Device Number  |
+| `AccessCode` | INTEGER2 | O | Access code. 0 means read. 1 means write. 2 means read and write. |
+| `DevNo` | INTEGER2 | O | Logical device number of peripheral device. This is only relevant for peripheral |
+| `ErrCode` | INTEGER2 | O | Standard Error Code. See appendix A. |
+
+#### See Also
+
+[OpenFile](#50b-openfile-open)
+
+#### Examples
+
+<details>
+<summary><strong>Pascal</strong></summary>
+
+```pascal
+FileName : PACKED ARRAY [0..63] OF CHAR;
+FileType : PACKED ARRAY [0..3] OF CHAR;
+FileNo, AccessCode, DevNo : INTEGER2;
+...
+GetOpenFileInfo(FileName, FileType, FileNo, AccessCode, DevNo);
+IF ErrCode <> 0 THEN ...
+```
+
+</details>
+
+<details>
+<summary><strong>COBOL</strong></summary>
+
+```cobol
+01 FileName PIC X(64).
+01 FileType PIC X(4).
+01 FileNo COMP.
+01 AccessCode COMP.
+01 DevNo COMP.
+01 ErrCode COMP.
+...
+MONITOR-CALL "OpenFileInfo" USING FileName, FileType, FileNo,
+                                 AccessCode, DevNo.
+CALL "CbError" USING ErrCode.
+IF ErrCode NOT = 0 GO ...
+```
+
+</details>
+
+<details>
+<summary><strong>Fortran</strong></summary>
+
+```fortran
+CHARACTER FileName*64, FileType*4
+INTEGER FileNo, AccessCode, DevNo
+...
+Monitor_Call('OpenFileInfo', FileName(1:64), FileType(1:4), FileNo,
+                                 AccessCode, DevNo)
+IF (ErrCode .NE. 0) THEN ...
+```
+
+</details>
+
+<details>
+<summary><strong>PLANC</strong></summary>
+
+```planc
+BYTES : FileName(0:63), FileType(0:3)
+INTEGER : FileNo, AccessCode, DevNo
+...
+ON ROUTINEERROR DO
+IF ErrCode > 0 THEN ...
+ENDON
+Monitor_Call('OpenFileInfo', FileName, FileType, FileNo,&
+AccessCode, DevNo)
+```
+
+</details>
+
+<details>
+<summary><strong>ASSEMBLY-500</strong></summary>
+
+```asm
+FileName    : STRINGDATA  'EXAMPLE'     %Get open-file info
+FileType    : STRINGDATA  'SYMB'        % of EXAMPLE:SYMB.
+FileNo      : W BLOCK  1                %ND-500 open file number.
+DevNo       : W BLOCK  1                %Peripheral device number.
+OpenCode    : W BLOCK  1                %Access code.
+S3No        : W BLOCK  1                %Optional SINTRAN III open file number as 6th param.
+ErrCode     : W BLOCK  1
+OpenFileInfo: EQU 37B9 + 257B
+...
+CALLG OpenFileInfo, 5, FileName, FileType, FileNo, OpenCode, DevNo
+IF K GO ERROR
+...
+ERROR : W1 =: ErrCode                %ErrorCode in W1 register.
+```
+
+</details>
+
+<details>
+<summary><strong>MAC</strong></summary>
+
+```mac
+LDX   (FILE       %Address of string containing file name.
+LDA   (TYPE       %Address of string containing default file type.
+MON   257         %Monitor call OpenFileInfo.
+JMP   ERROR       %Error return from monitor call.
+STT   FILNO       %Normal return, store file number returned.
+STA   ACODE       %Store access code.
+COPY  SD DA
+STA   DEVNO       %Store peripheral dev. number, if peripheral file.
+...
+ERROR, ...        %Handle error, register A: error number,
+...               % register D: peripheral file number.
+FILE,  'EXAMPLE'  %Obtain file number for EXAMPLE:SYMB.
+TYPE,  'SYMB'
+FILNO, 0
+ACODE, ...
+DEVNO, ...
+```
+
+</details>
+
+*Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 370*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 260B - UserControl (USCNT)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Set user control of a device (manual section 2.14, short name USCNT). UNVERIFIED - the handler body is not present in the available source tree; only the dispatch/name is known.
+
+#### Examples
+
+*Source: ND-860228-2-EN manual (section 2.14) - name only, Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 261B - SystemControl (SYNCT)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+System control of a device (manual section 2.14, short name SYNCT). UNVERIFIED - the handler body is not present in the available source tree; only the dispatch/name is known.
+
+#### Examples
+
+*Source: ND-860228-2-EN manual (section 2.14) - name only, Page 0*
 
 [↑ Back to Top](#table-of-contents)
 
@@ -17101,9 +17041,8 @@ Gets various system information. The system number, the CPU type, the SINTRAN II
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | A number. It should always be 0. |
-| `Param2` | UNKNOWN | I | The i2-word (24 byte) array containing system information. Details are given on  |
-| `Param3` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `Number` | INTEGER | I | A number. Should always be 0. |
+| `Buffer` | ARRAY | O | A 24 byte (12 word) buffer receiving system information (CPU type, SINTRAN versi |
 
 #### Examples
 
@@ -17195,9 +17134,6 @@ ERROR, ...     %Error number in register A.
 
 BUFF, 0
 *+14/          %A 12-word long buffer.
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -17210,7 +17146,7 @@ BUFF, 0
 
 ### 263B - GetDeviceType (GDEVT)
 
-![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-orange)
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
 Gets the device type, e.g. terminal, floppy disk, mass-storage file, etc. The monitor call also provides information on how to handle the device.
 
@@ -17218,11 +17154,10 @@ Gets the device type, e.g. terminal, floppy disk, mass-storage file, etc. The mo
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Logical device number.` | UNKNOWN | I | Logical device number (1= own terminal). See appendix B. |
-| `Input or output part.` | UNKNOWN | I | Use 0 for input and 1 for output. |
-| `Device type.` | UNKNOWN | O | Device type. The numbers below are returned: 0: Unspecified. 1: Terminal. 2: Terminal access device (TAD). 3: Communication channel. 4: Internal block device. 5: Floppy disk drive. 6: Magnetic tape station. 7: Mass-storage file. |
-| `Device information.` | UNKNOWN | O | Device information (returned in the combined A and D registers. The bits have the following meaning: Bit 0: InByte or OutByte allowed. Bit 1: StartOnInterrupt allowed. Bit 2: DeviceControl allowed. Bit 3: Block calls allowed. Bit 4: ClearDevice available. Bit 5: Reservation not needed. Bit 6: COSMOS remote open file. Bit 10g: NOTS (NET/One Terminal Server) terminal. Bit 11g: MTAD device. |
-| `Standard Error Code. See appendix A.` | UNKNOWN | O | Returned via ErrCode variable in high-level languages, or in W1 register for ASSEMBLY-500, or register A for MAC. |
+| `DeviceNo` | INTEGER | I | Logical device number (1= own terminal). See appendix B. |
+| `IOFlag` | INTEGER | I | Input or output part. Use 0 for input and 1 for output. |
+| `DevType` | INTEGER | O | Device type. The numbers below are returned: 0: Unspecified. 1: Terminal. 2: Ter |
+| `DevAttr` | INTEGER4 | O | Device information (returned in the combined A and D registers. The bits have th |
 
 #### Examples
 
@@ -17306,7 +17241,7 @@ ERROR : W1 =: ErrCode    %ErrorCode in W1 register.
 <details>
 <summary><strong>MAC</strong></summary>
 
-```asm
+```mac
 LDT DEVNO                 %Logical device number.
 LDA IOF                   %Input/output flag.
 MON 263                  %Monitor call GetDeviceType.
@@ -17332,6 +17267,48 @@ ATBUT, 0
 
 ---
 
+### 264B - ND500ReadFile (500RF)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+ND-500 read file (manual section 2.14, short name 500RF). UNVERIFIED - the handler body is not present in the available source tree; only the dispatch/name is known.
+
+#### Examples
+
+*Source: ND-860228-2-EN manual (section 2.14) - name only, Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 265B - ND500WriteFile (500WF)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+ND-500 write file (manual section 2.14, short name 500WF). UNVERIFIED - the handler body is not present in the available source tree; only the dispatch/name is known.
+
+#### Examples
+
+*Source: ND-860228-2-EN manual (section 2.14) - name only, Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 266B - ND500MagTape (500MT)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+ND-500 magnetic-tape access (manual section 2.14, short name 500MT). UNVERIFIED - the handler body is not present in the available source tree; only the dispatch/name is known.
+
+#### Examples
+
+*Source: ND-860228-2-EN manual (section 2.14) - name only, Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
 ### 267B - TimeOut (TMOUT)
 
 ![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green)
@@ -17347,9 +17324,9 @@ Suspends the execution of your program for a given time. The execution then cont
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Number of time units to suspend the program. |
-| `Param2` | UNKNOWN | I | The type of time units. 1 = basic time units, i.e. 1/50th of a second, 2 = secon |
-| `Param3` | UNKNOWN | I | Restart cause. 0 means that the defined time has elapsed. 1 means that a break r |
+| `NoTimeUnits` | INTEGER | I | Number of time units to suspend the program. |
+| `UnitType` | INTEGER | I | The type of time units: 1=basic time units (1/50th sec), 2=seconds, 3=minutes, 4 |
+| `RestartReason` | INTEGER | O | Restart cause: 0=time elapsed, 1=break restarted, -1=scheduled for repeated exec |
 
 #### See Also
 
@@ -17446,8 +17423,6 @@ BASE, ...
 
 
 
-| ND-100 and ND-500 | All users | All programs |
-|-------------------|-----------|--------------|
 
 
 Scanned by Jonny Oddene for Sintran Data © 2020
@@ -17473,10 +17448,10 @@ Reads one or more directory pages. Any page can be read.
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Directory index. See GetDirUserIndexes. |
-| `Param2` | UNKNOWN | I | Buffer to receive pages. |
-| `Param3` | UNKNOWN | I | Address of the destination pages on the disk. |
-| `Param4` | UNKNOWN | I | Number of pages to transfer. Each page is 2048 bytes. |
+| `DirIndex` | INTEGER | I | Directory index. See GetDirUserIndexes. |
+| `Buffer` | ARRAY | O | Buffer to receive pages (must start on even byte address). |
+| `PageAddr` | INTEGER | I | Address of the pages on the disk (double word). |
+| `NoOfPages` | INTEGER | I | Number of pages to transfer. Each page is 2048 bytes. |
 
 #### See Also
 
@@ -17587,11 +17562,6 @@ BUFF, 0
 PAGNO, ...  % A double word.
 ...
 COUNT, 2    % Read 2 pages of 1024 words.
-
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | Background programs |
-|-------------------|-------------------------|---------------------|
 ```
 
 </details>
@@ -17614,10 +17584,10 @@ Writes to one or more pages in a directory. Any page can be written to.
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Directory index. See GetDirUserIndexes. |
-| `Param2` | UNKNOWN | I | Address of buffer with pages to transfer. |
-| `Param3` | UNKNOWN | I | Address of the destination pages on the disk. |
-| `Param4` | UNKNOWN | I | Number of pages to transfer. Each page is 2048 bytes. |
+| `DirIndex` | INTEGER | I | Directory index. See GetDirUserIndexes. |
+| `Buffer` | ARRAY | I | Buffer with pages to transfer (must start on even byte address). |
+| `PageAddr` | INTEGER | I | Address of the destination pages on the disk (double word). |
+| `NoOfPages` | INTEGER | I | Number of pages to transfer. Each page is 2048 bytes. |
 
 #### See Also
 
@@ -17726,10 +17696,6 @@ BUFF, 0
 PAGNO, ... %A double word.
 ... %
 PAGES, 2 %Transfer 2 pages.
-
-
-
-| ND-100 and ND-500 | User RT and user SYSTEM | Background programs |
 ```
 
 </details>
@@ -17752,11 +17718,10 @@ Deletes pages from a file. Pages between two page numbers are removed.
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | File number. |
-| `Param2` | UNKNOWN | I | First page to be deleted. |
-| `Param3` | UNKNOWN | I | Last page to be deleted. The value -1 means delete to end of the file. |
-| `Param4` | UNKNOWN | I | Number of pages deleted. |
-| `Param5` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `FileNo` | INTEGER2 | I | File number. |
+| `FirstPage` | INTEGER2 | I | First page to be deleted. |
+| `LastPage` | INTEGER2 | I | Last page to be deleted. The value -1 means delete to end of the file. |
+| `NoOfPages` | INTEGER2 | O | Number of pages deleted. |
 
 #### See Also
 
@@ -17861,9 +17826,6 @@ LAST, ...              %A double word.
     ...                %
 NODEL, 0               %A double word.
 0                      %
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -17887,17 +17849,16 @@ Gets the name of a file. You specify the directory index, the user index, and th
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Directory index. |
-| `Param2` | UNKNOWN | I | User index. |
-| `Param3` | UNKNOWN | I | Object index. |
-| `Param4` | UNKNOWN | I | File name. |
-| `Param5` | UNKNOWN | I | Remote flag. Use 0 for a file on the local computer. Use 1 for a file on a remot |
-| `Param6` | UNKNOWN | I | Remote system identification if remote flag is 1. Not returned by ND-500. |
-| `Param7` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `DirIndex` | INTEGER | I | Directory index. |
+| `UserIndex` | INTEGER | I | User index. |
+| `ObjectIndex` | INTEGER | I | Object index. |
+| `FileName` | STRING | O | File name (64 chars). |
+| `RemoteFlag` | INTEGER | I | 0 for local file, 1 for remote file. |
+| `RemoteSystem` | STRING | IO | Remote system identification if remote flag is 1 (64 chars). Not returned by ND- |
 
 #### See Also
 
-FullFileName
+[FullFileName](#256b-fullfilename-deabf)
 
 #### Examples
 
@@ -18004,10 +17965,6 @@ BUFF, 0 %
 *+32/ %Make a buffer big enough to receive file name.
 REMID, 0 %Remote identification string.
 *+40/  %32 words for string.
-
-
-ND-100 and ND-500 | All users | All programs
----|---|---
 ```
 
 </details>
@@ -18030,13 +17987,12 @@ Gets the directory index, the user index, and the object index of a file. These 
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `File name` | Abbreviated file names are less efficient. | I |  |
-| `File type` | Not used on the ND-100. Do not include the colon. | I |  |
-| `Directory index` | - | I |  |
-| `User index` | - | I |  |
-| `Object index` | - | I |  |
-| `Object index of the next file version` | Equal to object index if no more versions exist. | I |  |
-| `Standard Error Code` | See appendix A. | I |  |
+| `FileName` | STRING | I | File name. Abbreviated file names are less efficient. |
+| `FileType` | STRING | I | File type. Not used on the ND-100. Do not include the colon. |
+| `DirIndex` | INTEGER2 | O | Directory index. |
+| `UserIndex` | INTEGER2 | O | User index. |
+| `ObjectIndex` | INTEGER2 | O | Object index. |
+| `NextObjectIndex` | INTEGER2 | O | Object index of the next file version. Equal to object index if no more versions |
 
 #### See Also
 
@@ -18151,11 +18107,6 @@ FILE,   'EXAMPLE:SYMB' %Obtain object index of file EXAMPLE:SYMB.
 INDEX,  0             %Directory index in left byte. User index right.
 OBJIX,  0
 NEXTO,  0
-
-
-
-ND-100 and ND-500 | All users | All programs
---- | --- | ---
 ```
 
 </details>
@@ -18178,8 +18129,7 @@ Defines the file name to be used for terminals. This is normally `TERMINAL:`. Ba
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | File name. |
-| `Param2` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `TerminalName` | STRING | I | File name for terminals (64 chars), normally 'TERMINAL'. |
 
 #### See Also
 
@@ -18256,10 +18206,6 @@ LDX   (NAME                        %Address of string containing terminal name.
 MON   275                          %Monitor call SetTerminalName.
 ...
 NAME, 'TERMINAL'                   %Set terminal name to TERMINAL.
-
-
-| ND-100 and ND-500 | User SYSTEM | All programs |
-|-------------------|-------------|--------------|
 ```
 
 </details>
@@ -18272,26 +18218,19 @@ NAME, 'TERMINAL'                   %Set terminal name to TERMINAL.
 
 ### 276B - EnableLocal (ELOFU)
 
-![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-orange)
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
 You may log in on remote computers through the COSMOS data network. A key on the terminal returns you to your local computer. This local function can be disabled. You enable it again with EnableLocal.
-
-#### Notes
-
-- You disable the key with DisableLocal.
-- The key is disabled when a program terminates.
-- The COSMOS CONNECT-TO program tells you which key to use as the LOCAL key.
-
-#### See Also
-
-[DisableLocal](#277b-disablelocal-dlofu)
 
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Program address of local handling.` | UNKNOWN | I |  |
-| `Standard Error Code. See appendix A.` | UNKNOWN | O | Returned via ErrCode variable in high-level languages, or in register A for MAC. |
+| `ProgramAddress` | INTEGER | I | Program address of local handling. |
+
+#### See Also
+
+[DisableLocal](#277b-disablelocal-dlofu)
 
 #### Examples
 
@@ -18347,16 +18286,9 @@ Monitor_Call('EnableLocal', ProgramAddress)
 </details>
 
 <details>
-<summary><strong>ASSEMBLY-500</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
 <summary><strong>MAC</strong></summary>
 
-```asm
+```mac
 LDA (LOC                 %Load local handling function address into reg. A
 MON 276                  %Monitor call EnableLocal.
 JMP ERROR                %Error return from monitor call.
@@ -18374,29 +18306,11 @@ ERROR, ...              %Error number in register A.
 
 ---
 
-### 277B - DISABLELOCAL (DLOFU)
+### 277B - DisableLocal (DLOFU)
 
 ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue)
 
 You may log in on remote computers through the COSMOS data network. A key on the terminal returns you to your local computer. This monitor call disables the function of this key.
-
-#### Parameters
-
-| Name | Type | I/O | Description |
-|------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Standard Error Code. See appendix A. |
-| `PASCAL` | UNKNOWN | I |  |
-| `LocalDisable; [Note routine name.]` | UNKNOWN | I |  |
-| `IF ErrCode <> 0 THEN ...` | UNKNOWN | I |  |
-| `COBOL` | UNKNOWN | I |  |
-| `01 ErrCode COMP.` | UNKNOWN | I |  |
-| `...` | UNKNOWN | I |  |
-| `MONITOR-CALL "DisableLocal".` | UNKNOWN | I |  |
-| `CALL "CbError" USING ErrCode.` | UNKNOWN | I |  |
-| `IF ErrCode NOT = 0 GO ...` | UNKNOWN | I |  |
-| `FORTRAN` | UNKNOWN | I |  |
-| `Monitor_Call('DisableLocal')` | UNKNOWN | I |  |
-| `IF (ErrCode .NE. 0) THEN ...` | UNKNOWN | I |  |
 
 #### See Also
 
@@ -18428,9 +18342,6 @@ Monitor_Call('DisableLocal')
 |        |     | %Normal return.                 |
 | ERROR, | ... | %Error number in register A.    |
 |        |     |                                 |
-
-
-ND-100 | All users | All programs
 ```
 
 </details>
@@ -18447,21 +18358,15 @@ ND-100 | All users | All programs
 
 Enables user-defined escape handling. When the ESCAPE key is pressed, execution continues at the specified address in your program.
 
-#### Notes
-
-- Disable the user-defined escape handling with StopEscapeHandling.
-- The normal escape handling is reset when the program aborts.
-
-#### See Also
-
-[EnableEscape](#72b-enableescape-eescf) and [OffEscLocalFunction](#303b-offesclocalfunction-eloff)
-
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Contents of first location of escape-handler routine.` | UNKNOWN | I | See PLANC example. |
-| `Standard Error Code. See appendix A.` | UNKNOWN | O | Returned via ErrCode variable in high-level languages, or in register A for MAC. |
+| `EscapeHandler` | INTEGER | I | Contents of first location of escape-handler routine. See PLANC example. |
+
+#### See Also
+
+[EnableEscape](#72b-enableescape-eescf), [OffEscLocalFunction](#303b-offesclocalfunction-eloff)
 
 #### Examples
 
@@ -18524,16 +18429,9 @@ Monitor_Call('SetEscapeHandling', Ind(ip))
 </details>
 
 <details>
-<summary><strong>ASSEMBLY-500</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
 <summary><strong>MAC</strong></summary>
 
-```asm
+```mac
 LDA PROG                 %Address of user escape handler routine.
 MON 300                  %Monitor call SetEscapeHandling.
 JMP ERROR                %Error return from monitor call.
@@ -18558,7 +18456,7 @@ Disables user-defined escape handling. The ESCAPE key terminates the program as 
 
 #### See Also
 
-StartEscapeHandling, DisableEscape
+StartEscapeHandling, [DisableEscape](#71b-disableescape-descf)
 
 #### Examples
 
@@ -18607,9 +18505,6 @@ Monitor_Call('StopEscapeHandling')
 | ...     | ...  | %Normal return.                    |
 | ERROR,  | ...  | %Error number in register A.       |
 | ...     | ...  |                                    |
-
-
-| ND-100 | All users | Background programs |
 ```
 
 </details>
@@ -18620,7 +18515,7 @@ Monitor_Call('StopEscapeHandling')
 
 ---
 
-### 302B - ONESCLOCALFUNCTION (ELON)
+### 302B - OnEscLocalFunction (ELON)
 
 ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue)
 
@@ -18706,15 +18601,9 @@ ND-100 All users Background programs
 
 Delays the escape and local functions for your terminal. Then the ESCAPE key or LOCAL key does not terminate a program or remote connection immediately. Their functions are delayed until OnEscLocalFunction is executed.
 
-#### Parameters
-
-| Name | Type | I/O | Description |
-|------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Standard Error Code. See appendix A. |
-
 #### See Also
 
-[SetEscapeHandling](#300b-setescapehandling-eusel), OnEscLocalFunction, DisableEscape, and DisableLocal
+[SetEscapeHandling](#300b-setescapehandling-eusel), [OnEscLocalFunction](#302b-onesclocalfunction-elon), [DisableEscape](#71b-disableescape-descf), and DisableLocal
 
 #### Examples
 
@@ -18773,14 +18662,47 @@ Monitor_Call('OffEscLocalFunction')
 | JMP | ERROR | %Error return from monitor call. |
 | ... | ... | %Normal return. |
 | ERROR, | ... | %Error number in register A. |
-
-
-ND-100 | All users | Background programs
 ```
 
 </details>
 
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 363*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 304B - SendSIBASMessage (MAPSIB)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Sends a request message to the SIBAS database system (SIBAS inter-process communication carried through RT-common). Internal-use call (manual section 2.14). Contract is RE-derived from the labelled handler body.
+
+#### See Also
+
+[GetSIBASMessage](#305b-getsibasmessage-msibb), [AnswerSIBAS](#506b-answersibas-5sibmo)
+
+#### Examples
+
+*Source: Reverse-engineered from SINTRAN III NPL source + ND-860228-2-EN manual (section 2.14), Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 305B - GetSIBASMessage (MSIBB)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Retrieves a message from the SIBAS database system (server side of the SIBAS inter-process communication via RT-common). Internal-use call (manual section 2.14). Contract is RE-derived from the labelled handler bodies.
+
+#### See Also
+
+[SendSIBASMessage](#304b-sendsibasmessage-mapsib), [AnswerSIBAS](#506b-answersibas-5sibmo)
+
+#### Examples
+
+*Source: Reverse-engineered from SINTRAN III NPL source + ND-860228-2-EN manual (section 2.14), Page 0*
 
 [↑ Back to Top](#table-of-contents)
 
@@ -18796,26 +18718,8 @@ Gets the terminal mode. The terminal mode tells how the terminal function, i.e. 
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | The logical device number of the terminal. See appendix B. |
-| `Param2` | UNKNOWN | I | The terminal mode. The numbers below are used. |
-| `Terminal mode` | Capital letters? | Delay after return? | Stop on full page? |
-| `0` | No | No | No |
-| `1` | Yes | No | No |
-| `2` | No | Yes | No |
-| `3` | Yes | Yes | No |
-| `4` | No | No | Yes |
-| `5` | Yes | No | Yes |
-| `6` | No | Yes | Yes |
-| `7` | Yes | Yes | Yes |
-| `8` | No | No | No |
-| `9` | Yes | No | No |
-| `10` | No | Yes | No |
-| `11` | Yes | Yes | No |
-| `12` | No | No | Yes |
-| `13` | Yes | No | Yes |
-| `14` | No | Yes | Yes |
-| `15` | Yes | Yes | Yes |
-| `Param20` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `DeviceNumber` | INTEGER2 | I | The logical device number of the terminal. See appendix B. |
+| `TerminalMode` | INTEGER2 | O | The terminal mode. Bit 0: Capital letters. Bit 1: Delay after return. Bit 2: Sto |
 
 #### See Also
 
@@ -18908,10 +18812,6 @@ ERROR, ...
 ...
 DEVNO, ...
 TMODE, 0
-
-
-| ND-100 and ND-500 | All users | All programs |
-|-------------------|-----------|--------------|
 ```
 
 </details>
@@ -18935,10 +18835,9 @@ Switches No Wait on and off. No Wait is useful for input from, and output to, ch
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `DevNo` | Logical device number of a character device. See appendix B. | I |  |
-| `IOFlag` | Input or output flag. Use 0 for input and 1 for output. | I |  |
-| `NoWaitFlag` | No Wait flag. Use 0 to switch No Wait off, and any other number to switch it on. | I |  |
-| `RetStatus` | Return status. | I |  |
+| `DeviceNumber` | INTEGER2 | I | Logical device number of a character device. See appendix B. |
+| `IOFlag` | INTEGER2 | I | Input or output flag. Use 0 for input and 1 for output. |
+| `NoWaitFlag` | INTEGER2 | I | No Wait flag. Use 0 to switch No Wait off, and any other number to switch it on. |
 
 #### See Also
 
@@ -19026,10 +18925,6 @@ FLAG            %No Wait flag.
 DEVNO, ...
 IOF, ...
 FLAG, ...
-
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -19054,14 +18949,13 @@ Reads 8 bytes from a device, e.g., a terminal. The monitor call applies to the d
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Logical device number. See appendix B.` | UNKNOWN | I |  |
-| `Number of bytes read. A negative number means that a break character is read.` | UNKNOWN | I |  |
-| `The string of bytes read.` | UNKNOWN | I |  |
-| `Standard Error Code. See appendix A.` | UNKNOWN | I |  |
+| `DeviceNumber` | INTEGER | I | Logical device number. See appendix B. |
+| `NoOfBytes` | INTEGER | O | Number of bytes read. Negative (bit 15 set) if break character was read. |
+| `Buffer` | STRING | O | Buffer to receive the 8 bytes read. |
 
 #### See Also
 
-[In8Bytes](#23b-in8bytes-b8inb), [InUpTo8Bytes](#21b-inupto8bytes-m8inb), [InByte](#1b-inbyte-inbt), InString, [InputString](#503b-inputstring-dvinst), [In4x2Bytes](#63b-in4x2bytes-b41nw), and Out8Bytes
+[In8Bytes](#23b-in8bytes-b8inb), [InUpTo8Bytes](#21b-inupto8bytes-m8inb), [InByte](#1b-inbyte-inbt), [InString](#161b-instring-instr), [InputString](#503b-inputstring-dvinst), [In4x2Bytes](#63b-in4x2bytes-b41nw), and Out8Bytes
 
 #### Examples
 
@@ -19160,9 +19054,6 @@ BYTES, 0
 0
 0
 0
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -19186,9 +19077,8 @@ Changes the information about a directory. The complete contents of the director
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | The directory index. See GetDirUserIndexes. |
-| `Param2` | UNKNOWN | I | The 48 byte directory entry. See Appendix C. |
-| `Param3` | UNKNOWN | I | Standard Error Code. See Appendix A. |
+| `DirIndex` | INTEGER | I | The directory index. See GetDirUserIndexes. |
+| `DirEntry` | ARRAY | I | The 48 byte directory entry. See Appendix C. |
 
 #### See Also
 
@@ -19284,10 +19174,6 @@ ERROR, ...    %Error number in register A.
 DIRIX, ...
 ENTRY, ...    %
 ...           %A buffer of 24 words.
-
-
-
-| ND-100 and ND-500 | User SYSTEM | All programs |
 ```
 
 </details>
@@ -19308,8 +19194,8 @@ Some monitor calls are optional or only available in later versions of SINTRAN I
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Monitor-call number. |
-| `Param2` | UNKNOWN | I | Address of the monitor call entry. 0 means not implemented. |
+| `MonCallNumber` | INTEGER | I | Monitor-call number. |
+| `MonCallEntry` | INTEGER | O | Address of the monitor call entry. 0 means not implemented. |
 
 #### Examples
 
@@ -19385,9 +19271,6 @@ STA ENTRY %Skipreturn: Monitor call is implemented.
 
 MONNO, ... %Monitor call number.
 ENTRY, 0 %Monitor call entry returned if implemented.
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -19410,10 +19293,9 @@ Gets information about an input buffer. The current number of bytes in it, and t
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Logical device number.` | See appendix B. | I |  |
-| `Number of bytes in the buffer.` |  | I |  |
-| `Number of bytes before break` | (zero if no break character in the buffer). | I |  |
-| `Standard Error Code.` | See appendix A. | I |  |
+| `DeviceNumber` | INTEGER | I | Logical device number. See appendix B. |
+| `NoInBuffer` | INTEGER | O | Number of bytes currently in the buffer. |
+| `NoUntilBreak` | INTEGER | O | Number of bytes until break character (0 if no break in buffer). |
 
 #### See Also
 
@@ -19509,10 +19391,6 @@ ERROR, ... %Error number in register A.
 DEVNO, ...
 COUNT, 0
 NOBRK, 0
-
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -19536,11 +19414,10 @@ Sets default values for COSMOS remote file access. You can specify the default r
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `➞ Remote system name.` |  | I |  |
-| `➞ User owning the files in the remote system.` |  | I |  |
-| `➞ The user's password.` |  | I |  |
-| `➞ The user's project password.` |  | I |  |
-| `➞ Standard Error Code. See appendix A.` |  | I |  |
+| `SystemName` | STRING | I | Remote system name. |
+| `UserName` | STRING | I | User owning the files in the remote system. |
+| `Password` | STRING | I | The user's password. |
+| `ProjPassword` | STRING | I | The user's project password. |
 
 #### See Also
 
@@ -19651,10 +19528,6 @@ SYS, 'STORE' &nbsp;&nbsp;&nbsp;&nbsp;%Set up STORE as default remote system.
 USER, 'A-HANSEN' &nbsp;&nbsp;&nbsp;&nbsp;%Set up A-HANSEN as default remote user.
 PASSW, 'MAY' &nbsp;&nbsp;&nbsp;&nbsp;%Set up MAY as default remote user password.
 PROJP, 'CHEESE' &nbsp;&nbsp;&nbsp;&nbsp;%Set up CHEESE as default remote project password.
-
-
-| ND-100 and ND-500 | All users | All programs |
-| ---               | ---       | ---          |
 ```
 
 </details>
@@ -19675,19 +19548,10 @@ Performs various functions on the LAMU system. A LAMU is a logically addressed m
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | **Function code.** |
-| `Param2` | UNKNOWN | I | 1 means create a LAMU. |
-| `Param3` | UNKNOWN | I | 2 means delete a LAMU. |
-| `Param4` | UNKNOWN | I | 3 means connect a LAMU to the calling program or another program. |
-| `Param5` | UNKNOWN | I | 4 means disconnect a particular LAMU or all LAMUs from the calling program or an |
-| `Param6` | UNKNOWN | I | 7 means protect LAMU. |
-| `Param7` | UNKNOWN | I | 8 means get LAMU information. |
-| `Param8` | UNKNOWN | I | 9 means create system-LAMU. |
-| `Param9` | UNKNOWN | I | 10 means create temporary system LAMU and connect it to the calling program. |
-| `Param10` | UNKNOWN | I | Function-dependent parameter 2. See the following pages. |
-| `Param11` | UNKNOWN | I | Function-dependent parameter 3. See the following pages. |
-| `Param12` | UNKNOWN | I | Function-dependent parameter 4. See the following pages. |
-| `Param13` | UNKNOWN | I | A Standard Error Code is returned in the A register. See appendix A. |
+| `Func` | INTEGER | I | Function code: 1=create LAMU, 2=delete, 3=connect, 4=disconnect, 7=protect, 8=ge |
+| `Para2` | INTEGER | IO | Function-dependent parameter 2. |
+| `Para3` | INTEGER | IO | Function-dependent parameter 3. |
+| `Para4` | INTEGER | IO | Function-dependent parameter 4. |
 
 #### Examples
 
@@ -19763,9 +19627,6 @@ FUNC,
 PARA2,
 PARA3,
 PARA4,
-
-
-| ND-100 | All users | All programs |
 ```
 
 </details>
@@ -19789,8 +19650,7 @@ Switches remote file access on and off. The COSMOS network allows you to access 
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `➞` | Remote mode flag. Use 0 to switch remote mode off. Switch it on with 1. | I |  |
-| `⬅` | Standard Error Code. See appendix A. | I |  |
+| `Mode` | INTEGER2 | I | Remote mode flag. Use 0 to switch remote mode off. Switch it on with 1. |
 
 #### See Also
 
@@ -19870,8 +19730,6 @@ LDA | MODE | %Local / Remote Flag.
 --- | --- | ---
 MON | 316 | %Monitor call SetRemoteAccess.
 ... | ... | ...
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -19893,6 +19751,12 @@ Executes a SINTRAN III command. Specify the command name and the parameters as a
 - Some commands have output, e.g. @LIST-FILES. This is displayed on the terminal.
 - Use SuspendProgram to wait a second between two ExecuteCommands which depend on each other, e.g. CreateFile and OpenFile.
 - It may be advisable to use @enable-escape before this call, to avoid having problems terminating some commands.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `Command` | STRING | I | SINTRAN III command string to execute (up to 35 chars). |
 
 #### See Also
 
@@ -19966,14 +19830,68 @@ CALLG ExecuteCommand, 1, Command
 | MON    | 317                   | %Monitor call ExecuteCommand.            |
 | ...    |                       |                                          |
 | CMND,  | 'CLOSE-FILE 102'      | %Execute CLOSE-FILE 102.                 |
-
-
-| ND-100 and ND-500 | All users | Background programs |
 ```
 
 </details>
 
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 181*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 320B - UELogin (UELOG)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+User Environment login (manual section 2.14) - logs a user into a User Environment (UE). Part of the UE monitor-call cluster alongside UECOM (317B, execute command) and UEADM (321B, administration). Per the K-version release notes, UE-LOGIN is what populates the UE session identifier (UESID): after a UE connect the logical device number is available immediately, but UESID stays zero until UE-LOGIN is performed.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `Param` | INTEGER | I | UNVERIFIED meaning. The single CALLG word; observed value 0x24 (36) in both ND-5 |
+
+#### See Also
+
+UECommand, UEAdministration
+
+#### Examples
+
+<details>
+<summary><strong>ASSEMBLY-500</strong></summary>
+
+```asm
+% ND-500 CALLG form, byte-proven from convert-dom-a03 / linker-b01.
+% (arg meaning UNVERIFIED - value 0x24 observed; result is discarded via clrk)
+PARM  : W BLOCK 1          % single word, set to 44B (0x24) by both callers
+UELOG : EQU 37000000320B   % UELOG = MON 320
+...
+CALLG UELOG,1,PARM
+% callers do: clrk ; ret   (result discarded)
+```
+
+</details>
+
+*Source: Name: ND-860228-2-EN SINTRAN III Monitor Calls line 2614 (name-only) + L-VSX-500 carve. UE session/UESID context: ND-60230-5-EN K-version line 12857. ND-500 calling convention: FraTor disassemblies convert-dom-a03.asm:54158 and linker-b01.asm:71019., Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 321B - UEAdministrator (UEADM)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Handle User Environment (administrator) (manual section 2.14, short name UEADM). UNVERIFIED - the handler body is not present in the available source tree; only the dispatch/name is known.
+
+#### See Also
+
+[UELogin](#320b-uelogin-uelog)
+
+#### Examples
+
+*Source: ND-860228-2-EN manual (section 2.14) - name only, Page 0*
 
 [↑ Back to Top](#table-of-contents)
 
@@ -19989,8 +19907,7 @@ Gets the number of a segment in the ND-100. You specify the segment name. Segmen
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Segment name. |
-| `Param2` | UNKNOWN | I | Segment number. Nonexistent segment names return a negative value. |
+| `SegmentName` | STRING | I | Segment name (6 characters). |
 
 #### See Also
 
@@ -20079,9 +19996,6 @@ SEGNO, 0
 PAR, SEGNAM %String containing segment name.
 ...
 SEGNAM, 'EXSEG' %Obtain segment number of EXSEG.
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -20102,13 +20016,12 @@ Used to build multisegment programs in the ND-100. It is mainly for internal use
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Segment number. The segment must be reentrant. |
-| `Param2` | UNKNOWN | I | Page number of first page in address-area 1. Normally in the program bank. |
-| `Param3` | UNKNOWN | I | Number of pages in address-area 1. |
-| `Param4` | UNKNOWN | I | Page number of first page in address-area 2. Normally in the data bank. |
-| `Param5` | UNKNOWN | I | Number of pages in address-area 2. |
-| `Param6` | UNKNOWN | I | Clear flag. If not 0, the earlier specified overlay areas are cleared. Use 0 the |
-| `Param7` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `SegmentNo` | INTEGER | I | Segment number. The segment must be reentrant. |
+| `Page1A1` | INTEGER | I | Page number of first page in address-area 1. Normally in the program bank. |
+| `NoPageA1` | INTEGER | I | Number of pages in address-area 1. |
+| `Page1A2` | INTEGER | I | Page number of first page in address-area 2. Normally in the data bank. |
+| `NoPageA2` | INTEGER | I | Number of pages in address-area 2. |
+| `ClearFlag` | INTEGER | I | Clear flag. If not 0, earlier overlay areas are cleared. Use 0 first time. |
 
 #### Examples
 
@@ -20184,9 +20097,6 @@ NUM1, ...
 AREA2, ...
 NUM2, ...
 CLEAR, ...
-
-
-| ND-100   | All users      | Background programs |
 ```
 
 </details>
@@ -20207,18 +20117,9 @@ Performs various functions on an old Octobus (earlier than version 3).
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | **Function number:** |
-| `Param2` | UNKNOWN | I | 0 means kick. |
-| `Param3` | UNKNOWN | I | 1 means wait for kick. |
-| `Param4` | UNKNOWN | I | 5 means read Octobus status. |
-| `Param5` | UNKNOWN | I | 6 means "Who am I". |
-| `Param6` | UNKNOWN | I | **Logical device number.** |
-| `Param7` | UNKNOWN | I | **Function dependent parameter.** |
-| `Param8` | UNKNOWN | I | Function 0 returns the destination station. |
-| `Param9` | UNKNOWN | I | Function 5 and 6 return a status value. |
-| `Param10` | UNKNOWN | I | The last transmit status is returned in bit 31:16. |
-| `Param11` | UNKNOWN | I | The hardware status is in bit 15:0. |
-| `Param12` | UNKNOWN | I | Function 1 does not use this parameter. |
+| `FunctionCode` | INTEGER2 | I | Function number: 0=kick, 1=wait for kick, 5=read Octobus status, 6=Who am I. |
+| `DeviceNo` | INTEGER2 | I | Logical device number. |
+| `Parameter` | INTEGER2 | IO | Function dependent parameter. Function 0 returns destination station. Function 5 |
 
 #### Examples
 
@@ -20262,10 +20163,6 @@ LDN, ...
 %Logical device number.
 STAT, ...
 %Status.
-
-
-| ND-100 and ND-500 | All users    | All programs |
-|-------------------|--------------|--------------|
 ```
 
 </details>
@@ -20282,20 +20179,15 @@ STAT, ...
 
 Controls echo of input and output if the program is executed in a batch or mode job. The purpose is to allow the program to communicate with the terminal in mode jobs.
 
-#### Notes
-
-- The state set by this monitor call is reset when the next batch or mode job starts.
-- This monitor call is mainly used by the JEC system.
-
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `ControlBitmask` | INTEGER | I/O | Bit mask to set the echo. Bit 0 set to 1 means no echo in batch and mode executions. Bit 1 set to 1 means output on terminal from mode executions. Bit 2 set to 1 means input from terminal in mode executions. If the parameter is -1, the bit mask from the previous batch or mode job is returned in the A register (ASSEMBLY-500) or via the parameter (high-level languages). |
+| `ControlBitmask` | INTEGER | I/O | Bit mask to set the echo. Bit 0 set to 1 means no echo in batch and mode executi |
 
 #### See Also
 
-- [SetEcho](#setecho)
+[SetEcho](#3b-setecho-echom)
 
 #### Examples
 
@@ -20384,30 +20276,25 @@ CTRL, ...
 
 ### 326B - LogInStart (MLOGI)
 
-![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-orange)
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
 Logs in a user on a terminal and starts a subsystem.
-
-#### Notes
-
-- The terminal must be free.
-- The subsystem must be reentrant. See [@DUMP-PROGRAM-REENTRANT](#dump-program-reentrant).
-
-#### See Also
-
-[SetUserParam](#56b-setuserparam-paset) and [@DUMP-PROGRAM-REENTRANT](#dump-program-reentrant)
 
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Logical device number of a terminal.` | UNKNOWN | I |  |
-| `User name.` | STRING | I |  |
-| `Password.` | STRING | I |  |
-| `Project password.` | STRING | I |  |
-| `Subsystem to start.` | STRING | I |  |
-| `The 5 user parameters. See SetUserParam.` | ARRAY | I | Array of 5 elements. |
-| `Return status.` | UNKNOWN | O | Unsuccessful log in returns -1. |
+| `TermNo` | INTEGER | I | Logical device number of a terminal. |
+| `UserName` | STRING | I |  |
+| `Password` | STRING | I |  |
+| `ProjPassword` | STRING | I | Project password. |
+| `Subsystem` | STRING | I |  |
+| `UserParam` | ARRAY | I | The 5 user parameters. See SetUserParam. Array of 5 elements. |
+| `Status` | INTEGER | O | Return status. Unsuccessful log in returns -1. |
+
+#### See Also
+
+[SetUserParam](#56b-setuserparam-paset), @DUMP-PROGRAM-REENTRANT
 
 #### Examples
 
@@ -20479,16 +20366,9 @@ Monitor_Call('LogInStart', TermNo, UserName, Password, ProjPassword, &
 </details>
 
 <details>
-<summary><strong>ASSEMBLY-500</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
 <summary><strong>MAC</strong></summary>
 
-```asm
+```mac
 LDA (PAR                 %Load register A with address of parameter list.
 MON 326                 %Monitor call LogInStart.
 JMP ERROR               %Handle error if STAT is negative.
@@ -20519,28 +20399,22 @@ ERROR, ...              %Error number in register A.
 
 ### 327B - FileSystemFunction (FSMTY)
 
-![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-orange)
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
 Multifunction monitor call to make sure that an uncontrolled system stop does not leave the file system inconsistent. The file index block of an open file is written back to the disk.
-
-#### Notes
-
-- This monitor call is particularly useful for SIBAS and ISAM applications.
-- Only function 1 is available on ND-100.
 
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Function code.` | INTEGER | I | 1 = write back to disk the index block of an open file. 2 = return the block size of an opened file. 3 = get full file name of an opened file. 4 = get information about a file or device. (More details on page 190.) |
-| `File number.` | INTEGER | I | See OpenFile. |
-| `Parameter 2.` | INTEGER | I/O | Block size if function code 2. Buffer to receive file name if function code 3. If function code 4: TYPRING, status, SINTRAN III open-file number or device number. |
-| `Parameter 3.` | BYTES | I/O | Buffer (64 bytes or 26 words). Used for file name or other data depending on function code. |
-| `Standard Error Code. See appendix A.` | INTEGER | O | Returned via ErrCode variable in high-level languages, or in W1 register for ASSEMBLY-500, or register A for MAC. |
+| `FuncCode` | INTEGER | I | Function code. 1 = write back to disk the index block of an open file. 2 = retur |
+| `FileNo` | INTEGER | I | File number. See OpenFile. |
+| `Param2` | INTEGER | I/O | Parameter 2. Block size if function code 2. Buffer to receive file name if funct |
+| `Param3` | BYTES | I/O | Parameter 3. Buffer (64 bytes or 26 words). Used for file name or other data dep |
 
 #### See Also
 
-- [OpenFile](#openfile)
+[OpenFile](#50b-openfile-open)
 
 #### Examples
 
@@ -20666,15 +20540,8 @@ Gets information about a terminal. The user logged in, the time logged in, the C
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | ⟶ Logical device number of a terminal. Use 1 for your own terminal. |
-| `Param2` | UNKNOWN | I | ⟵ Information about the terminal. The 44 bytes are used as follows: |
-| `0:15` | Name of user logged in. Terminated by '.' if less than 16 bytes. | I |  |
-| `16:17` | Mode. 1 means command. 2 means program running. | I |  |
-| `18:19` | State. -1 means no one logged in. 0 means idle batch processor. 1 means active terminal. | I |  |
-| `20:21` | CPU time used in minutes. | I |  |
-| `22:23` | Time logged in in minutes. | I |  |
-| `24:43` | The last command executed. Terminated by an ' (apostrophe). | I |  |
-| `Param9` | UNKNOWN | I | ⟵ Standard Error Code. See appendix A. |
+| `DeviceNumber` | INTEGER | I | Logical device number of a terminal. Use 1 for your own terminal. |
+| `Buffer` | ARRAY | O | 44 byte buffer receiving terminal info: bytes 0-15=user name, 16-17=mode (1=comm |
 
 #### See Also
 
@@ -20770,14 +20637,31 @@ LDN, 1
 BUF, 0
 *+26/         %Buffer of 44 bytes.
 STAT, 0
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
 
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 537*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 331B - DiskMirroring (MSYSU)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Disk-mirroring control (manual section 2.14). Provides 16 sub-functions that manage disk-mirror tags, headers, layout and locks (DIMIR). Internal-use call; contract is RE-derived from the labelled handler body.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `SubFunction` | INTEGER | I | UNVERIFIED - disk-mirror sub-function index (one of 16 DIMIR functions). Exact c |
+
+#### Examples
+
+*Source: Reverse-engineered from SINTRAN III NPL source + ND-860228-2-EN manual (section 2.14), Page 0*
 
 [↑ Back to Top](#table-of-contents)
 
@@ -20793,15 +20677,9 @@ Gets information about a terminal line. You may also enable programs to continue
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | **Function code.** Use 1 to enable program to continue after line errors. 0 disa |
-| `Param2` | UNKNOWN | I | **Logical device number of a terminal.** Use 1 for your own terminal. |
-| `Param3` | UNKNOWN | I | **Terminal line information.** Dummy for function code 0 and 1. The following bi |
-| `Param4` | UNKNOWN | I | Bit 0: Set if the terminal line does not function. |
-| `Param5` | UNKNOWN | I | 1: Set if logout waits for ExitFromProgram. |
-| `Param6` | UNKNOWN | I | 2: Overflow in input buffer. Some characters are lost. |
-| `Param7` | UNKNOWN | I | 3: Parity error on input. |
-| `Param8` | UNKNOWN | I | 4: Framing error on input. |
-| `Param9` | UNKNOWN | I | **Standard Error Code.** See appendix A. |
+| `FunctionCode` | INTEGER | I | Function code: 0=disable continue after errors, 1=enable continue, 2=get line in |
+| `DeviceNo` | INTEGER | I | Logical device number of a terminal. Use 1 for your own terminal. |
+| `ReturnInfo` | INTEGER | O | Terminal line information (returned for function code 2). |
 
 #### See Also
 
@@ -20900,9 +20778,6 @@ LDN, 1
 FUNC, 0
 LINFO, 0
 STAT, 0
-
-
-| ND-100 and ND-500 | All users | Background programs |
 ```
 
 </details>
@@ -20915,11 +20790,146 @@ STAT, 0
 
 ### 333B - DMAFunction (UDMA)
 
-![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue)
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
-Monitor call 333B - DMAFunction
+Various DMA functions for Direct Memory Access operations.
 
-*Source: ND-860228.2 EN, Page N/A*
+Function codes:
+- 1: Receive DMA data (input: length in bytes, output: actual length)
+- 2: Send DMA data (input: length in bytes)
+- 3: Receive DMA data with No Wait (input: length in bytes)
+- 4: Send DMA data with No Wait (input: length in bytes)
+- 7: Test mode (output: status)
+- 20: Read DMA status (output: status)
+- 21: Clear DMA device (output: status)
+- 24: Read last status
+- 54-57: Use programmed input/output devices
+
+Output status bits:
+- Bits 0:7 and bit 15: Copied from the device status word
+- Bits 8:14: User status lines
+- Bit 16: DMA interrupt has occurred
+- Bit 17: Timeout
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `DeviceNo` | INTEGER2 | I | Logical device number of a DMA channel. |
+| `FuncCode` | INTEGER2 | I | Function code. See function codes in description. |
+| `DataAddress` | ARRAY | IO | Memory address of data to send or receive for function code 0:3. Function codes  |
+| `InPara` | INTEGER4 | I | Input parameter. Function dependent. |
+| `OutPara` | INTEGER4 | O | Output parameter. Function dependent. Some functions return a status value. |
+| `ErrCode` | INTEGER2 | O | Standard Error Code. See appendix A. |
+
+#### Examples
+
+<details>
+<summary><strong>Pascal</strong></summary>
+
+```pascal
+DeviceNo, FuncCode : INTEGER2; InPara, OutPara : LONGINT;
+DataAddress : ARRAY [0..16] OF RECORD...END;
+...
+DMAFunction(DeviceNo, FuncCode, DataAddress, InPara, OutPara);
+IF ErrCode <> 0 THEN...
+```
+
+</details>
+
+<details>
+<summary><strong>COBOL</strong></summary>
+
+```cobol
+01 DeviceNo COMP. 01 FuncCode COMP.
+01 InPara COMP PIC S9(10).
+01 OutPara COMP PIC S9(10).
+01 DataAddress.
+02 array COMP OCCURS 256 TIMES.
+01 ErrCode COMP.
+...
+MONITOR-CALL "DMAFunction" USING DeviceNo, FuncCode, DataAddress,
+InPara, OutPara.
+CALL "CbError" USING ErrCode.
+IF ErrCode NOT = 0 GO...
+```
+
+</details>
+
+<details>
+<summary><strong>Fortran</strong></summary>
+
+```fortran
+INTEGER DeviceNo, FuncCode
+INTEGER*4 InPara, OutPara
+INTEGER DataAddress(256)
+Monitor_Call('DMAFunction', DeviceNo, FuncCode,
+C DataAddress(1), InPara, OutPara)
+IF (ErrCode .NE. 0) THEN...
+```
+
+</details>
+
+<details>
+<summary><strong>PLANC</strong></summary>
+
+```planc
+INTEGER : DeviceNo, FuncCode
+INTEGER4 : InPar, OutPar
+BYTES : DataAdr(0:511)
+...
+ON ROUTINEERROR DO
+    IF ErrCode > 0 THEN ...
+ENDON
+Monitor_Call('DMAFunction', DeviceNo, FuncCode, DataAdr(0), InPar, OutPar)
+```
+
+</details>
+
+<details>
+<summary><strong>ASSEMBLY-500</strong></summary>
+
+```asm
+DeviceNo   : W BLOCK 1
+FuncCode   : W BLOCK 1
+InPara     : W BLOCK 1    %Length must be an even number of bytes.
+OutPara    : W BLOCK 1
+Buffer     : W BLOCK 256
+ErrCode    : W BLOCK 1
+DMAFunction: EQU 37B9 + 333B
+...
+CALLG DMAFunction, 5, FuncCode, Buffer, DeviceNo, InPara, OutPara
+IF K GO ERROR
+...
+ERROR : W1 =: ErrCode         %ErrorCode in W1 register.
+```
+
+</details>
+
+<details>
+<summary><strong>MAC</strong></summary>
+
+```mac
+LDT LDN                   %Load register T with the logical device number.
+LDA (PAR                  %Load register A with address of parameter list.
+MON 333                   %Monitor call DMAFunction.
+STA STAT
+...
+STAT, 0
+PAR, FUNC                %Parameter list.
+ADR
+IPAR
+OPAR
+
+FUNC, ...
+ADR, ...                 %Address in your memory area.
+IPAR, 0:0                %A 32-bit input parameter.
+OPAR, 0:0                %A 32-bit output parameter.
+```
+
+</details>
+
+*Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 160*
 
 [↑ Back to Top](#table-of-contents)
 
@@ -20938,9 +20948,8 @@ Gets a SINTRAN III error message text. Appendix A shows the messages connected t
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `➞ Error number of the message to be printed. Use octal numbers.` |  | I |  |
-| `➞ Error message text.` |  | I |  |
-| `← Standard Error Code. See appendix A.` |  | I |  |
+| `ErrorNo` | INTEGER | I | Error number (octal) of message to retrieve. Do not use 0. |
+| `Buffer` | STRING | O | Buffer to receive error message text (128 chars). |
 
 #### See Also
 
@@ -21034,9 +21043,6 @@ ERRNO, ...
 BUF, ...
 *+100/
 STAT, ...
-
-
-| ND-100 and ND-500 | All users | All programs |
 ```
 
 </details>
@@ -21047,11 +21053,22 @@ STAT, ...
 
 ---
 
-### 335B - TRANSFERDATA (EXABS)
+### 335B - TransferData (EXABS)
 
 ![ND-500](https://img.shields.io/badge/ND--500-Yes-green)
 
 Transfers data between physical memory and a mass-storage device, e.g. a disk. You may perform various device control functions. This monitor call is mainly used by the operating system itself.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `DeviceNumber` | INTEGER | I | Logical device number. |
+| `Func` | INTEGER | I | Function code. |
+| `MemAddr` | INTEGER | I | Physical memory address. |
+| `BlockAddr` | INTEGER | I | Block address on device. |
+| `NoOfBlocks` | INTEGER | IO | Number of blocks to transfer. |
+| `ReturnStatus` | INTEGER | O | Return status. |
 
 #### See Also
 
@@ -21138,9 +21155,6 @@ ERROR, ...        %Error number in register A.
 | DMEM, 0:0 | %These three parameters are 32-bit long. Use |
 | BLOCK, 0:0| %the most significant word for 16-bit parameters. |
 | NOBLK, 0:0| % |
-
-
-ND-100 | User RT and user SYSTEM | RT programs
 ```
 
 </details>
@@ -21151,7 +21165,7 @@ ND-100 | User RT and user SYSTEM | RT programs
 
 ---
 
-### 336B - TERMINAL (IOMTY)
+### 336B - Terminal (IOMTY)
 
 ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue)
 
@@ -21163,10 +21177,9 @@ This monitor call needs a varying number of input and output parameters dependin
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Function code (more details on page 496). |
-| `Param2` | UNKNOWN | I | Length of function parameter array (must be greater than or equal number of inpu |
-| `Param3` | UNKNOWN | I | Function parameter array. (More details are given on page 496.) |
-| `Param4` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `FunctionCode` | INTEGER2 | I | Function code (more details on page 496). |
+| `ArrayLength` | INTEGER2 | I | Length of function parameter array (must be greater than or equal number of inpu |
+| `ParameterArray` | INTEGER2[] | IO | Function parameter array. (More details are given on page 496.) |
 
 #### See Also
 
@@ -21191,8 +21204,6 @@ This monitor call needs a varying number of input and output parameters dependin
   %Logical device number of a terminal.
 
 - **ERROR, ...**
-
-| ND-100 and ND-500 | All users | Background programs |
 ```
 
 </details>
@@ -21208,13 +21219,6 @@ This monitor call needs a varying number of input and output parameters dependin
 ![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![RT](https://img.shields.io/badge/RT-Yes-blue)
 
 Changes the segment and the page table your program uses. The monitor call is similar to JumpToSegment and ExitFromSegment. In addition, you may change the two page tables in use. The segment numbers are restricted to 8-bits (values 0-255). SegmentFunction (MON 341) is the equivalent monitor call for version K of SINTRAN III.
-
-#### Parameters
-
-| Name | Type | I/O | Description |
-|------|------|-----|-------------|
-| `Pascal` | Cobol | Fortran |  |
-| `Not available.` | Not available. | Not available. |  |
 
 #### See Also
 
@@ -21255,9 +21259,6 @@ Changes the segment and the page table your program uses. The monitor call is si
 | COPY ST DL      |                                               |
 | LDT SAVET       |                                               |
 | MON 337         | %ChangeSegment to return to original segment. |
-
-
-| ND-100 | User RT and user SYSTEM | RT programs |
 ```
 
 </details>
@@ -21268,7 +21269,7 @@ Changes the segment and the page table your program uses. The monitor call is si
 
 ---
 
-### 340B - READSYSTEMRECORD (RSREC)
+### 340B - ReadSystemRecord (RSREC)
 
 ![RT](https://img.shields.io/badge/RT-Yes-blue)
 
@@ -21278,18 +21279,10 @@ Used to read the system record into a buffer.
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Record type (A-reg.): 1 = RT-description. |
-| `Param2` | UNKNOWN | I | RT-description address or segment number (T-reg.). |
-| `Param3` | UNKNOWN | I | Buffer address (X-reg.). Address of buffer to receive system record. This buffer |
-| `Param4` | UNKNOWN | I | FØrmat (only for ND-500): 0 = return information on 16-bit integer format |
-| `Param5` | UNKNOWN | I | If parameter 1 =1, then A-register returns the number of devices connected with  |
-| `Param6` | UNKNOWN | I | Standard Error Code. See appendix A. |
-| `PASCAL` |  | I |  |
-| `Not available.` |  | I |  |
-| `COBOL` |  | I |  |
-| `Not available.` |  | I |  |
-| `FORTRAN` |  | I |  |
-| `Not available.` |  | I |  |
+| `RecordType` | INTEGER2 | I | Record type: 1=RT-description, 2=segment entry. |
+| `AddressOrNumber` | INTEGER2 | I | RT-description address or segment number. |
+| `Buffer` | INTEGER2[] | O | Buffer to receive system record. Minimum 38 words for RecordType=1, 8 words for  |
+| `Format` | INTEGER2 | I | Format (ND-500 only): 0=return information in 16-bit integer format. |
 
 #### Examples
 
@@ -21348,25 +21341,11 @@ This is a multifunction monitor call used to change the active segments of a pro
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Function code. |
-| `Param2` | UNKNOWN | I | 0 = JumpToSegment (MCALL) without PIT change |
-| `Param3` | UNKNOWN | I | 1 = ExitFromSegment (MEXIT) without PIT change |
-| `Param4` | UNKNOWN | I | 2 = JumpToSegment (MCALL) with PIT change |
-| `Param5` | UNKNOWN | I | 3 = ExitFromSegment (MEXIT) with PIT change |
-| `Param6` | UNKNOWN | I | 4 = REMSG (remove segment entered by ENTSEG) |
-| `Param7` | UNKNOWN | I | Start/return address |
-| `Param8` | UNKNOWN | I | New segment 1 |
-| `Param9` | UNKNOWN | I | New segment 2 |
-| `Param10` | UNKNOWN | I | New page index tables |
-| `Function` | Register | I |  |
-| `Functions 0 and 2` | (MCALL): | I |  |
-| `T` | Old segment 1 | I |  |
-| `D` | Old segment 2 | I |  |
-| `L` | Return address | I |  |
-| `X` | Old PITs if PITs changed (function 2) | I |  |
-| `Functions 1 and 3` | (MEXIT): No register change | I |  |
-| `Function 4` | (REMSG): A  = 0 : ok | I |  |
-| `Param19` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `FunctionCode` | INTEGER2 | I | Function code: 0=JumpToSegment without PIT change, 1=ExitFromSegment without PIT |
+| `StartAddress` | INTEGER2 | I | Start/return address. |
+| `NewSegment1` | INTEGER2 | I | New segment 1 (16-bit value 0-65535). |
+| `NewSegment2` | INTEGER2 | I | New segment 2 (16-bit value 0-65535). |
+| `NewPageIndexTables` | INTEGER2 | I | New page index tables. |
 
 #### See Also
 
@@ -21394,15 +21373,229 @@ This is a multifunction monitor call used to change the active segments of a pro
 
 ---
 
-### 400B - ErrorReturn (MACROE)
+### 342B - UELAMUFunction (ADP)
 
-![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-orange)
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
 
-Terminates the program and sets an error code. The error code can be tested by the commands IF-ERROR-MACRO-STOP and IF-ERROR-FULL-STOP commands in the ND-500 Monitor. See the manual ND Linker User Guide and Reference Manual (ND-860289) for details about macros.
+User-Environment LAMU (Logical Address Mapping Unit) function (manual sections 2.14 and 2.17, short name ADP). Provides 15 LAMU-segment functions. Internal-use call; contract is RE-derived from the labelled handler body.
 
 #### Parameters
 
-This monitor call has no parameters.
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `SubFunction` | INTEGER | I | UNVERIFIED - LAMU-segment sub-function index (one of 15). Exact caller conventio |
+
+#### See Also
+
+[LAMUFunction](#315b-lamufunction-mlamu)
+
+#### Examples
+
+*Source: Reverse-engineered from SINTRAN III NPL source + ND-860228-2-EN manual (sections 2.14 / 2.17), Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 343B - Configuration (CONFG)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+System configuration read/write (manual sections 2.14 and 2.17, short name CONFG). Indexed configuration access with 6 sub-functions. Internal-use call; contract is RE-derived from the labelled handler body.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `SubFunction` | INTEGER | I | UNVERIFIED - configuration sub-function index (one of 6 read/write functions). E |
+
+#### Examples
+
+*Source: Reverse-engineered from SINTRAN III NPL source + ND-860228-2-EN manual (sections 2.14 / 2.17), Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 344B - Performance (PERF0)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Performance measurement / monitoring function (manual sections 2.14 and 2.17). Internal-use call; contract is RE-derived from the labelled handler body.
+
+#### Examples
+
+*Source: Reverse-engineered from SINTRAN III NPL source + ND-860228-2-EN manual (sections 2.14 / 2.17), Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 345B - MTAFunction (MTAD)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+MTA (multi-terminal access / terminal-line) function (manual sections 2.14 and 2.17, short name MTAD; the 2.17 table also prints it as MTADFunction). Connects or disconnects a terminal line to a datafield. Internal-use call; contract is RE-derived from the labelled handler body.
+
+#### Examples
+
+*Source: Reverse-engineered from SINTRAN III NPL source + ND-860228-2-EN manual (sections 2.14 / 2.17), Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 347B - NucleusFunction (NUCL)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Nucleus function (manual section 2.14, short name NUCL). UNVERIFIED - the handler body is not present in the available source tree; only the dispatch/name is known.
+
+#### Examples
+
+*Source: ND-860228-2-EN manual (section 2.14) - name only, Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 350B - ReadWriteSegment (RWSEG)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Read or write a single location on a segment or in physical memory. A parameter list (pointed to by the A-register) selects read/write, the segment or memory bank, the address within it, and the value to write. Restricted to background programs running on user SYSTEM. Introduced in the L-version. Primarily a debugging aid.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `ParamListAddr` | INTEGER | I | Address of the 4-word parameter list PARLI (FUNC, SGBNK, ADDR, VALUE), loaded in |
+| `FUNC` | INTEGER | I | Function word (PARLI word 1). 0 = read, 1 = write. Bit 17B set = physical memory |
+| `SGBNK` | INTEGER | I | Segment number (segment mode) or memory bank number (physical-memory mode) (PARL |
+| `ADDR` | INTEGER | I | Address within the segment or bank (PARLI word 3). |
+| `VALUE` | INTEGER | I/O | Value to write when FUNC = 1; value read is returned here when FUNC = 0 (PARLI w |
+
+#### See Also
+
+[ReadDiskPage](#270b-readdiskpage-rdpag), [WriteDiskPage](#271b-writediskpage-wdpag)
+
+#### Examples
+
+<details>
+<summary><strong>MAC</strong></summary>
+
+```mac
+LDA (PARLI    % A = address of parameter list
+MON 350       % RWSEG
+% PARLI, (FUNC   % function: 0=read, 1=write, bit 17B set = physical memory
+%        SGBNK   % segment no. or memory bank no.
+%        ADDR    % address within segment or bank
+%        VALUE   % value to write (func=1) / value read (func=0)
+```
+
+</details>
+
+*Source: ND-860230-6-EN SINTRAN III Release Information L-Version, section 3.2.2 (RWSEG MON 350); section 10.7.3 (ND-500 availability), Page 36*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 351B - OpenFileByIndex (IOPEN)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Open a file by its directory, user and file-object indexes (or return those indexes). The caller may specify either the directory/user/file-object indexes or a file name and file type. If both are given, the file system verifies that the indexes match the file name and type. On success the open-file number is returned in A and the resolved indexes in the D-register buffer. Introduced in the M-version.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `IndexBuffer` | INTEGER | I/O | D-register: address of a double-word buffer. Word 1 MSB = directory index, word  |
+| `FileNameBuffer` | BYTES | I | X-register: address of buffer holding the file name (and optionally file type).  |
+| `DefaultTypeBuffer` | BYTES | I | A-register: address of buffer holding the default file type (no leading colon),  |
+| `AccessMode` | INTEGER | I | T-register: file access mode. 0-11B (OPEN range), 40B-51B (SCROP range), 100B-11 |
+| `OpenFileNumber` | INTEGER | O | A-register on return: the open-file number. |
+
+#### See Also
+
+[OpenFile](#50b-openfile-open), [DirectOpen](#220b-directopen-dopen), SCRATCHOPEN
+
+#### Examples
+
+<details>
+<summary><strong>MAC</strong></summary>
+
+```mac
+LDA  (INDEX
+COPY SA DD      % D = address of index list
+LDX  (FNAME     % X = address of file name buffer
+LDA  (FTYPE     % A = address of default file type buffer
+LDT  ACCES      % T = access mode
+MON  351        % IOPEN
+JMP  ERROR      % error return
+% normal return: A = open file number, D-buffer = resolved indexes
+% INDEX, 1       % MSB = directory index, LSB = user index
+%        2       % second word = file object index
+% FNAME, 'EXAMPL:SYMB'
+% FTYPE, 'DATA'
+% ACCES, 3
+```
+
+</details>
+
+*Source: ND-860230-7A-EN SINTRAN III Release Information M-Version, section 3.2.1 (IOPEN MON 351), pages 28-30, Page 28*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 352B - EventSystem (EVENT)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Multifunction monitor call giving access to the SINTRAN III event system, which handles sets of 32 events per process (RT-program). Events are kept in an extended RT-description (EVSET / EVWAIT / EVTMOUT / EVINTV). A process can set events on another process, read/clear its own events, wait for events (with optional timeout), connect events to SINTRAN functions, and define interval events. Introduced in the M-version.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `ParamListAddr` | INTEGER | I | A-register: address of the parameter list PEVNT = FUNC, SIZE, ARRAY. |
+| `FUNC` | INTEGER | I | Function code (0 = check, 1 = set, 2 = read, 3 = wait, 4 = connect, 5 = interval |
+| `SIZE` | INTEGER | I | Length of the parameter array ARRAY. |
+| `ARRAY` | INTEGER | I/O | The P0..Pn parameter array; contents depend on FUNC (see notes). Some functions  |
+
+#### See Also
+
+[NucleusFunction](#347b-nucleusfunction-nucl), [AwaitRequest](#163b-awaitrequest-wrqi)
+
+#### Examples
+
+<details>
+<summary><strong>MAC</strong></summary>
+
+```mac
+LDA (PEVNT    % A = address of parameter list
+MON 352       % MON EVENT
+JMP ERR       % A = error code
+% PEVNT, FUNC   % function code
+%        SIZE    % length of parameter array
+%        ARRAY   % P0..Pn parameter array (contents depend on FUNC)
+```
+
+</details>
+
+*Source: ND-860230-7A-EN SINTRAN III Release Information M-Version, section 3.2.2 (EVENT MON 352), pages 30-36, Page 30*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 400B - ErrorReturn (MACROE)
+
+![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Terminates the program and sets an error code. The error code can be tested by the commands IF-ERROR-MACRO-STOP and IF-ERROR-FULL-STOP commands in the ND-500 Monitor. See the manual ND Linker User Guide and Reference Manual (ND-860289) for details about macros.
 
 #### Examples
 
@@ -21437,17 +21630,6 @@ Monitor_Call('ErrorReturn')
 <summary><strong>PLANC</strong></summary>
 
 ```planc
-INTEGER : RTProgram, BasicTimeUnits
-...
-Monitor_Call('ExactDelayStart', RTProgram, BasicTimeUnits)
-```
-
-</details>
-
-<details>
-<summary><strong>PLANC</strong></summary>
-
-```planc
 Monitor_Call('ErrorReturn')
 ```
 
@@ -21460,20 +21642,6 @@ Monitor_Call('ErrorReturn')
 ErrorReturn : EQU 37B9 + 400B
 ...
 CALLG ErrorReturn, 0
-```
-
-</details>
-
-<details>
-<summary><strong>MAC</strong></summary>
-
-Not available.
-
-</details>
-
-*Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 173*
-
-[↑ Back to Top](#table-of-contents)
 ```
 
 </details>
@@ -21494,9 +21662,9 @@ Disassembles one machine instruction on the ND-500. Output is the instruction in
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Program address. |
-| `Param2` | UNKNOWN | I | The assembly instruction. |
-| `Param3` | UNKNOWN | I | Maximum number of characters in the assembly instruction. |
+| `ProgPointer` | INTEGER2 | I | Program address. |
+| `ReturnString` | STRING | O | The assembly instruction as text. |
+| `MaxNoOfChar` | INTEGER2 | I | Maximum number of characters in the assembly instruction. |
 
 #### Examples
 
@@ -21581,11 +21749,11 @@ ND-100 and ND-500 programs may communicate through two 32-bit flag arrays. You c
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Flag values as a 32-bit integer. |
+| `Value` | INTEGER4 | O | Flag values as a 32-bit integer. |
 
 #### See Also
 
-[SetOutputFlags](#403b-setoutputflags-wflag), ND500Function
+[SetOutputFlags](#403b-setoutputflags-wflag), [ND500Function](#60b-n500m-nd500function)
 
 #### Examples
 
@@ -21663,7 +21831,7 @@ ND-100 and ND-500 programs may communicate through two 32-bit flag arrays. You c
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `➞` | Flag values as a 32-bit integer. | I |  |
+| `Value` | INTEGER | I | Flag values as a 32-bit integer. |
 
 #### See Also
 
@@ -21746,12 +21914,12 @@ Fixes an address area in a domain in physical memory. The memory area can be use
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Start address in the domain. |
-| `Param2` | UNKNOWN | I | Number of bytes to fix. |
+| `FirstAddress` | INTEGER | I | Start address in the domain. |
+| `SizeOfArea` | INTEGER | I | Number of bytes to fix. |
 
 #### See Also
 
-[FixScattered](#115b-fixscattered-fix), [FixContiguous](#160b-fixcontiguous-fixc), FixInMemory, and MemoryAllocation
+[FixScattered](#115b-fixscattered-fix), [FixContiguous](#160b-fixcontiguous-fixc), [FixInMemory](#410b-fixinmemory-fixmem), and MemoryAllocation
 
 #### Examples
 
@@ -21829,8 +21997,8 @@ Switches user-defined escape handling on and off. The user-defined escape handli
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | On/off flag. Use 1 for on and 0 for off. |
-| `Param2` | UNKNOWN | I | Program address to start at when you press the ESCAPE key. |
+| `OnOffFlag` | INTEGER2 | I | On/off flag. Use 1 for on and 0 for off. |
+| `Address` | INTEGER2 | I | Program address to start at when you press the ESCAPE key. |
 
 #### See Also
 
@@ -21914,10 +22082,10 @@ Reads from or writes to RT common from an ND-500 program. RT common is an area i
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Function. Use 0 to read, and 1 to write. |
-| `Param2` | UNKNOWN | I | RT common address. This is a logical ND-100 address in the logical address area  |
-| `Param3` | UNKNOWN | I | Number of bytes to read or write. |
-| `Param4` | UNKNOWN | I | Buffer of data to be read or written. |
+| `Func` | INTEGER | I | Function: 0=read, 1=write. |
+| `RTCommon` | INTEGER | I | RT common address (ND-100 16-bit word address). |
+| `NoOfBytes` | INTEGER | I | Number of bytes to read or write. |
+| `Buffer` | ARRAY | IO | Buffer of data to be read or written. |
 
 #### See Also
 
@@ -22002,23 +22170,34 @@ Error : W1 = ErrCode  %Error code in the W1 register.
 
 ---
 
+### 407B - GetStopInfo (TPSTRA)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Stop process and return information (manual section 2.14, short name TPSTRA). UNVERIFIED - the handler body is not present in the available source tree; only the dispatch/name is known.
+
+#### Examples
+
+*Source: ND-860228-2-EN manual (section 2.14) - name only, Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
 ### 410B - FixInMemory (FIXMEM)
 
 ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue)
 
 Fixes a logical segment (either whole or in part) of a user's domain in physical memory. This action is intended to speed up access to the segment and is also useful for segment sharing.
 
-- Only data segments can be fixed.
-
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `FixType.` | UNKNOWN | I | 0 = Fixes pages that are scattered (non-contiguous). 1 = Fixes pages contiguously and returns the starting address. 2 = Fixes pages at a given memory address. |
-| `FirstAddr.` | UNKNOWN | I | The starting address within the user's domain. This should be a 32-bit address, including the segment number. |
-| `Length.` | UNKNOWN | I | The length of the segment to fix, specified in bytes. A value of -1 can be used to fix the remaining part of the segment. |
-| `ND100Addr.` | UNKNOWN | IO | The physical memory address in the ND-100 system. This parameter is used if FixType is 1 or 2. The address provided or returned is the start of a physical page. |
-| `Standard Error Code. See appendix A.` | UNKNOWN | O |  |
+| `FixType` | INTEGER | I | 0=scattered (non-contiguous), 1=contiguous (returns address), 2=at given memory  |
+| `FirstAddr` | INTEGER | I | Starting address within user's domain (32-bit, includes segment number). |
+| `Length` | INTEGER | I | Length of segment to fix in bytes. -1 = fix remaining part. |
+| `ND100Addr` | INTEGER | IO | Physical memory address in ND-100 (for FixType 1 or 2). Start of physical page. |
 
 #### See Also
 
@@ -22091,13 +22270,6 @@ Error, ...
 
 </details>
 
-<details>
-<summary><strong>MAC</strong></summary>
-
-Not available.
-
-</details>
-
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
 
 [↑ Back to Top](#table-of-contents)
@@ -22110,9 +22282,15 @@ Not available.
 
 Releases a fixed segment in your domain from physical memory. A fixed segment has all its pages fixed in physical memory. After MemoryUnfix the pages may be swapped between the disk and physical memory.
 
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `Address` | INTEGER | I | Address containing segment number to unfix. |
+
 #### See Also
 
-FixInMemory
+[FixInMemory](#410b-fixinmemory-fixmem)
 
 #### Examples
 
@@ -22196,11 +22374,10 @@ Connects a file as a segment to your domain. You can then access the file as a l
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | File number. See OpenFile. |
-| `Param2` | UNKNOWN | I | Logical segment number in the domain. The segment number must be free. Use 0 to  |
-| `Param3` | UNKNOWN | I | Access type. Use 0 if the file contains initial data. 1 means uninitialized, emp |
-| `Param4` | UNKNOWN | I | Logical segment number selected if you give 0 in the second parameter. |
-| `Param5` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `FileNo` | INTEGER2 | I | File number. See OpenFile. |
+| `LogSegmentNo` | INTEGER2 | I | Logical segment number in the domain. The segment number must be free. Use 0 to  |
+| `AccessType` | INTEGER2 | I | Access type: 0=file contains initial data, 1=uninitialized empty file, 2=primari |
+| `SegmentNo` | INTEGER2 | O | Logical segment number selected (returned if LogSegmentNo was 0). |
 
 #### See Also
 
@@ -22288,8 +22465,8 @@ Disconnects a file as a segment in your domain. FileAsSegment allows files to be
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | File number. See OpenFile. |
-| `Param2` | UNKNOWN | I | Segment number (optional parameter). |
+| `FileNumber` | INTEGER2 | I | File number. See OpenFile. |
+| `LogSegmentNumber` | INTEGER2 | I | Segment number (optional parameter). |
 
 #### See Also
 
@@ -22371,14 +22548,14 @@ Special CAMAC function on the ND-500. (Same as mon 156 TRACB.)
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Function.` | UNKNOWN | I |  |
-| `Address.` | UNKNOWN | I |  |
-| `Data.` | UNKNOWN | I |  |
-| `Status.` | UNKNOWN | O | Returned via Status variable in high-level languages, or in W1 register for ASSEMBLY-500 (K flag indicates error). |
+| `Function` | INTEGER4 | I |  |
+| `Address` | INTEGER4 | I |  |
+| `Data` | INTEGER4 | I |  |
+| `Status` | INTEGER4 | O | Returned via Status variable in high-level languages, or in W1 register for ASSE |
 
 #### See Also
 
-[CAMACFunction](#147b-camacfunction-camac), [AssignCAMACLAM](#154b-assigncamaclam-assig), [BCNAF1CAMAC](#415b-bcnaf1camac-bcnaf1), [CAMACIOInstruction](#153b-camacioinstruction-ioxn), and [CAMACGLRegister](#150b-camacglregister-glreg)
+[CAMACFunction](#147b-camacfunction-camac), [AssignCAMACLAM](#154b-assigncamaclam-assig), [BCNAF1CAMAC](#415b-bcnaf1camac-bcnaf1), [CAMACIOInstruction](#153b-camacioinstruction-ioxn), [CAMACGLRegister](#150b-camacglregister-gl)
 
 #### Examples
 
@@ -22452,13 +22629,6 @@ ERROR : W1 =: Status              %Status in W1 register.
 
 </details>
 
-<details>
-<summary><strong>MAC</strong></summary>
-
-Not available.
-
-</details>
-
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
 
 [↑ Back to Top](#table-of-contents)
@@ -22475,14 +22645,14 @@ Special CAMAC monitor call for the ND-500. (Same as mon 176 - user-defined monit
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Function.` | UNKNOWN | I |  |
-| `Address.` | UNKNOWN | I |  |
-| `Data.` | UNKNOWN | I |  |
-| `Status.` | UNKNOWN | O | Returned via Status variable in high-level languages, or in W1 register for ASSEMBLY-500 (K flag indicates error). |
+| `Function` | INTEGER4 | I |  |
+| `Address` | INTEGER4 | I |  |
+| `Data` | INTEGER4 | I |  |
+| `Status` | INTEGER4 | O | Returned via Status variable in high-level languages, or in W1 register for ASSE |
 
 #### See Also
 
-[CAMACFunction](#147b-camacfunction-camac), [AssignCAMACLAM](#154b-assigncamaclam-assig), [BCNAFCAMAC](#414b-bcnafcamac-bcnaf), [CAMACIOInstruction](#153b-camacioinstruction-ioxn), and [CAMACGLRegister](#150b-camacglregister-glreg)
+[CAMACFunction](#147b-camacfunction-camac), [AssignCAMACLAM](#154b-assigncamaclam-assig), [BCNAFCAMAC](#414b-bcnafcamac-bcnaf), [CAMACIOInstruction](#153b-camacioinstruction-ioxn), [CAMACGLRegister](#150b-camacglregister-gl)
 
 #### Examples
 
@@ -22556,13 +22726,6 @@ ERROR : W1 =: Status              %Status in W1 register.
 
 </details>
 
-<details>
-<summary><strong>MAC</strong></summary>
-
-Not available.
-
-</details>
-
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
 
 [↑ Back to Top](#table-of-contents)
@@ -22581,10 +22744,9 @@ Writes all modified pages of a segment back to the disk.
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Logical segment number in the domain. If 0, the segment number is retrieved from |
-| `Param2` | UNKNOWN | I | First logical page in the segment. |
-| `Param3` | UNKNOWN | I | Last logical page in the segment. |
-| `Param4` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `LogSegmentNo` | INTEGER2 | I | Logical segment number in the domain. If 0, the segment number is retrieved from |
+| `FirstPage` | INTEGER2 | I | First logical page in the segment. |
+| `LastPage` | INTEGER2 | I | Last logical page in the segment. |
 
 #### See Also
 
@@ -22683,14 +22845,13 @@ Sets the maximum number of pages a segment may have in physical memory at a time
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Logical segment number in your domain. If you specify 0, a segment number is fou |
-| `Param2` | UNKNOWN | I | Segment type. Use 0 for data segments and 1 for program segments. |
-| `Param3` | UNKNOWN | I | Number of pages. |
-| `Param4` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `SegmentNo` | INTEGER | I | Logical segment number in your domain. Use 0 to derive from parameter address. |
+| `SegType` | INTEGER | I | Segment type: 0=data segments, 1=program segments. |
+| `NoOfPages` | INTEGER | I | Number of pages. |
 
 #### See Also
 
-FixInMemory
+[FixInMemory](#410b-fixinmemory-fixmem)
 
 #### Examples
 
@@ -22770,13 +22931,9 @@ MaxPagesInMemory : EQU 37B9 + 417B
 
 ### 420B - GetUserRegisters (GRBLK)
 
-![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-orange)
+![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
 SwitchUserBreak allows you to save the registers when you terminate an ND-500 program with the ESCAPE key. You can get the contents of the registers with GetUserRegisters.
-
-#### Notes
-
-- 39 registers are saved.
 
 #### Parameters
 
@@ -22786,7 +22943,7 @@ SwitchUserBreak allows you to save the registers when you terminate an ND-500 pr
 
 #### See Also
 
-- [SwitchUserBreak](#switchuserbreak)
+[SwitchUserBreak](#405b-switchuserbreak-ustrk)
 
 #### Examples
 
@@ -22847,13 +23004,6 @@ CALLG GetUserRegister, 1, Buffer
 
 </details>
 
-<details>
-<summary><strong>MAC</strong></summary>
-
-Not available.
-
-</details>
-
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
 
 [↑ Back to Top](#table-of-contents)
@@ -22870,7 +23020,7 @@ Gets the name of the segments in your domain. A 2048 byte buffer is returned. It
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | A 2048 byte buffer, i.e. 1 page, containing pointers to segment names. |
+| `Buffer` | INTEGER2[1024] | O | A 2048 byte buffer (1 page) containing 32 pointers to segment names. |
 
 #### Examples
 
@@ -22947,10 +23097,9 @@ Connects an empty data segment to the user's domain and reserves space for it on
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Segment size in bytes.` | UNKNOWN | I | Specifies the desired size of the segment. |
-| `Logical segment number.` | UNKNOWN | I | The segment number to be used. It must be free. Using 0 will cause the system to select the first available free segment. |
-| `Selected logical segment number.` | UNKNOWN | O | This parameter returns the logical segment number that was actually selected, especially if 0 was specified for the input logical segment number. |
-| `Standard Error Code. See appendix A.` | UNKNOWN | O |  |
+| `SizeInBytes` | INTEGER | I | Segment size in bytes. |
+| `LogSegmentNo` | INTEGER | I | Logical segment number to use. Use 0 for system to select first available free s |
+| `RetLogSegmentNo` | INTEGER | O | Returns the logical segment number actually selected. |
 
 #### See Also
 
@@ -23030,13 +23179,6 @@ ERROR : W1 := ErrCode              %ErrorCode in W1 register.
 
 </details>
 
-<details>
-<summary><strong>MAC</strong></summary>
-
-Not available.
-
-</details>
-
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
 
 [↑ Back to Top](#table-of-contents)
@@ -23050,6 +23192,17 @@ Not available.
 Copies a capability for a segment. The segment itself is also copied. A capability describes each logical segment in a domain.
 
 - The destination segment number must be unused.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `SourceSegNo` | INTEGER | I | Source segment number. |
+| `SourceType` | INTEGER | I | Source segment type. |
+| `DestSegNo` | INTEGER | I | Destination segment number. |
+| `DestType` | INTEGER | I | Destination segment type. |
+| `AccCode` | INTEGER | I | Access code. |
+| `RetSegNo` | INTEGER | O | Returned segment number. |
 
 #### See Also
 
@@ -23163,9 +23316,8 @@ Clears a capability. A capability describes each logical segment in a domain. Th
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Logical segment number in your domain.` | Logical segment number in your domain. | I |  |
-| `Segment type. Use 0 for data segments, and 1 for program segments.` | Segment type. Use 0 for data segments, and 1 for program segments. | I |  |
-| `Standard Error Code. See appendix A.` | Standard Error Code. See appendix A. | I |  |
+| `LogicalSegmentNo` | INTEGER2 | I | Logical segment number in your domain. |
+| `SegmentType` | INTEGER2 | I | Segment type: 0=data segments, 1=program segments. |
 
 #### See Also
 
@@ -23257,6 +23409,12 @@ Defines a new name for your process.
 
 - Process names may be up to 16 characters and contain an additional user name, e.g. (P-HANSEN)WP-PROCESS.
 
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `ProcessName` | STRING | I | New process name (up to 34 chars, max 16 chars + user name prefix). |
+
 #### See Also
 
 [GetProcessNo](#426b-getprocessno-gprnam), [GetOwnProcessInfo](#427b-getownprocessinfo-gprnme)
@@ -23337,8 +23495,8 @@ Gets the number of a process in the ND-500. You specify the process name. The pr
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Process name. You may include a user name, e.g. (P-HANSEN)WP-PROCESS. |
-| `Param2` | UNKNOWN | I | Process number in bit 31:16 and magic number in bit 15:0. |
+| `ProcessName` | STRING | I | Process name. May include a user name, e.g. (P-HANSEN)WP-PROCESS. |
+| `ProcessNumber` | INTEGER | O | Process number in bit 31:16 and magic number in bit 15:0. |
 
 #### See Also
 
@@ -23425,9 +23583,8 @@ Gets the name and number of your own process in the ND-500. You get a process ea
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Process name, maximum 34 bytes. |
-| `Param2` | UNKNOWN | I | Process number in bit 31:16 and magic number in bit 15:0. |
-| `Param3` | UNKNOWN | I | Standard Error Code. See appendix A. |
+| `ProcessName` | STRING | O | Process name, maximum 34 bytes. |
+| `ProcessNumber` | INTEGER | O | Process number in bit 31:16 and magic number in bit 15:0. |
 
 #### See Also
 
@@ -23504,20 +23661,16 @@ CALLG GetOwnProcessInfo, 2, ProcessName, ProcessNumber
 
 ### 430B - TranslateAddress (ADR100)
 
-![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-orange)
+![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
 Translates an ND-500 logical address to an ND-100 physical address. Use this monitor call to set up communication areas between the two CPUs.
-
-#### Notes
-
-- Applied only to data addresses, not program addresses.
 
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `ND-500 array logical address.` | UNKNOWN | I |  |
-| `Physical word address in the ND-100.` | UNKNOWN | O |  |
+| `ND500Array` | INTEGER4 | I | ND-500 array logical address. |
+| `ND100PhysWordAddr` | INTEGER4 | O | Physical word address in the ND-100. |
 
 #### Examples
 
@@ -23587,13 +23740,6 @@ ERROR : W1 =: ErrCode    %ErrorCode in W1 register.
 
 </details>
 
-<details>
-<summary><strong>MAC</strong></summary>
-
-Not available.
-
-</details>
-
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
 
 [↑ Back to Top](#table-of-contents)
@@ -23612,9 +23758,9 @@ Checks that a data transfer to or from a mass-storage file is completed. The mon
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | File number. See Openfile. |
-| `Param2` | UNKNOWN | I | Wait flag. If 0, the program waits until the data transfer is completed. Other v |
-| `Param3` | UNKNOWN | I | Number of bytes transferred. |
+| `FileNumber` | INTEGER2 | I | File number. See OpenFile. |
+| `WaitFlag` | INTEGER2 | I | Wait flag. If 0, the program waits until the data transfer is completed. Other v |
+| `NoOfBytes` | INTEGER2 | O | Number of bytes transferred. |
 
 #### See Also
 
@@ -23692,6 +23838,24 @@ Error, Wl =: ErrCode
 
 ---
 
+### 432B - SIBASFunction (SIBFU)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Various SIBAS functions (manual section 2.14, short name SIBFU). UNVERIFIED - the handler body is not present in the available source tree; only the dispatch/name is known.
+
+#### See Also
+
+[SendSIBASMessage](#304b-sendsibasmessage-mapsib), [GetSIBASMessage](#305b-getsibasmessage-msibb), [AnswerSIBAS](#506b-answersibas-5sibmo)
+
+#### Examples
+
+*Source: ND-860228-2-EN manual (section 2.14) - name only, Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
 ### 435B - ForceTrap (PRT)
 
 ![ND-500](https://img.shields.io/badge/ND--500-Yes-green)
@@ -23704,12 +23868,8 @@ Forces a programmed trap to occur in another ND-500 process. The trap handler in
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Process number to be trapped. |
-| `Param2` | UNKNOWN | I | Reason code. Bit 31:16 contains the process number and bit 15:0 the magic number |
-| `Language` | Availability | I |  |
-| `PASCAL` | Not available. | I |  |
-| `COBOL` | Not available. | I |  |
-| `FORTRAN` | Not available. | I |  |
+| `ProcessNumber` | INTEGER | I | Process number to be trapped. |
+| `ReasonCode` | INTEGER | I | Reason code. Bit 31:16=process number, bit 15:0=magic number. |
 
 #### See Also
 
@@ -23748,15 +23908,11 @@ Sets information about an ND-500 program. Use GetND500Param to read the 5 parame
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `1` | Bit 24:16 contains the user index. Bit 15:0 contains the directory index. | I |  |
-| `2` | Logical device number of the terminal. | I |  |
-| `3` | Fatal error or the monitor call ErrorMessage returns the error number. If ESCAPE was pressed, -1 is returned. | I |  |
-| `4` | Set by SetND500Param. | I |  |
-| `5` | Set by SetND500Param. | I |  |
+| `Buffer` | INTEGER2[5] | I | 5-word buffer: [0]=user/dir index (bits 24:16=user, 15:0=directory), [1]=termina |
 
 #### See Also
 
-[TerminationHandling](#206b-terminationhandling-edtmp), [GetUserParam](#57b-getuserparam-pagei), [SetUserParam](#56b-setuserparam-paset), and GetND500Param
+[TerminationHandling](#206b-terminationhandling-edtrm), [GetUserParam](#57b-getuserparam-pagei), [SetUserParam](#56b-setuserparam-paset), and GetND500Param
 
 #### Examples
 
@@ -23822,8 +23978,6 @@ CALLG SetND500Param, 1, Buffer
 
 ```mac
 This monitor call is not available on the ND-100. See SetUserParam.
-
-| ND-500 | All users | All programs |
 ```
 
 </details>
@@ -23847,15 +24001,11 @@ Gets information about why the last ND-500 program terminated. There are five pa
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `1` | Bit 24:16 contain the user index. Bit 7:0 contains the directory index. | I |  |
-| `2` | Logical device number of the terminal. | I |  |
-| `3` | Fatal error or the monitor call ErrorMessage returns the error number. If escape was pressed, -1 is returned. | I |  |
-| `4` | User defined. | I |  |
-| `5` | User defined. | I |  |
+| `Buffer` | ARRAY | O | 5-word buffer receiving: [0]=user/dir index, [1]=terminal device, [2]=error code |
 
 #### See Also
 
-[TerminationHandling](#206b-terminationhandling-edtmp), [SetND500Param](#436b-setnd500param-5paset), [GetUserParam](#57b-getuserparam-pagei), and SetUserParam
+[TerminationHandling](#206b-terminationhandling-edtrm), [SetND500Param](#436b-setnd500param-5paset), [GetUserParam](#57b-getuserparam-pagei), and SetUserParam
 
 #### Examples
 
@@ -23924,79 +24074,30 @@ CALLG GetND500Param, 1, Buffer
 
 ### 440B - Attach500Segment (AT5SGM)
 
-![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-orange)
+![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
 
 Maps a logical ND-500 data segment onto shared ND-100/ND-500(0) physical memory (multiport memory).
-
-#### Notes
-
-- The specified physical memory area must be defined in the "Not initialize page" table by use of the *CHANGE-TABLE command in the SINTRAN Service Program (follow this command by a warm start to put the change into effect). Note that you should not use the first pages of the multiport memory (starting at "ND-500 page 0") for this.
-
-#### Example
-
-```
-@SINTRAN-SERVICE-PROGRAM
-*CHANGE-TABLE
-TABLE: MEMORY-AREA-INVISIBLE-FOR-THIS-SYSTEM
-FUNCTION: INSERT-ELEMENT
-IMAGE OR SAVE AREA (DEFAULT IS IMAGE): IMAGE
-FIRST PAGE (OCT): 10000
-LAST PAGE (OCT): 13777
-FUNCTION: EXIT
-*EXIT
-```
 
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Function code.` | UNKNOWN | I | 0 = Detach (forget) a previously attached segment. 1 = Attach a segment. If a physical segment does not exist, create it and map the segment on to the physical ND-100 address area. 2 = Map an existing ND-500 logical data segment onto a physical ND-100 address area. |
-| `Segment number (function code 0).` | UNKNOWN | I | Segment number in the range 0-31₁₀. |
-| `ND-500 logical data segment address (function code 1).` | UNKNOWN | I | If you specify 0 (zero), the first free segment will be used. |
-| `Length of segment in pages (function code 1).` | UNKNOWN | I |  |
-| `ND-100 physical page address (function code 1).` | UNKNOWN | I |  |
-| `Segment name (function code 1).` | STRING | I | A maximum of 35₁₀ characters in the name, including an optional user name, and a terminating apostrophe, which must be present. The parameter is a string descriptor. |
-| `Access (function code 1).` | UNKNOWN | I | 0 = read only access. 1 = read/write access. |
-| `Logical segment number (function code 1).` | UNKNOWN | O |  |
-| `Start address of ND-500 logical data segment (function code 2).` | UNKNOWN | I |  |
-| `Length of the (entire) segment in pages (function code 2).` | UNKNOWN | I |  |
-| `Physical ND-100 page address (function code 2).` | UNKNOWN | I |  |
-| `Standard Error Code. See appendix A.` | UNKNOWN | O | Returned via ErrCode variable in high-level languages, or in W1 register for ASSEMBLY-500, or register A for MAC. |
+| `Function` | INTEGER | I | Function code. 0 = Detach (forget) a previously attached segment. 1 = Attach a s |
+| `SegNo0` | INTEGER | I | Segment number (function code 0). Segment number in the range 0-31₁₀. |
+| `SegNo1` | INTEGER | I | ND-500 logical data segment address (function code 1). If you specify 0 (zero),  |
+| `Length1` | INTEGER | I | Length of segment in pages (function code 1). |
+| `N1Addr1` | INTEGER | I | ND-100 physical page address (function code 1). |
+| `SegName` | STRING | I | Segment name (function code 1). A maximum of 35₁₀ characters in the name, includ |
+| `Access` | INTEGER | I | Access (function code 1). 0 = read only access. 1 = read/write access. |
+| `RetSegNo` | INTEGER | O | Logical segment number (function code 1). |
+| `SegNo2` | INTEGER | I | Start address of ND-500 logical data segment (function code 2). |
+| `Length2` | INTEGER | I | Length of the (entire) segment in pages (function code 2). |
+| `N1Addr2` | INTEGER | I | Physical ND-100 page address (function code 2). |
 
 #### Examples
 
 <details>
-<summary><strong>Pascal</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>COBOL</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>Fortran</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
-<summary><strong>PLANC</strong></summary>
-
-Not available.
-
-</details>
-
-<details>
 <summary><strong>ASSEMBLY-500</strong></summary>
-
-**Example with function code 1:**
 
 ```asm
 FUNCTION : W DATA 1              %function = 1
@@ -24016,14 +24117,49 @@ ERROR : W1 =: ErrCode           %on error return, W1 = error code
 
 </details>
 
-<details>
-<summary><strong>MAC</strong></summary>
+*Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
 
-Not available.
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 441B - PlaceSegment (PLACE)
+
+![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Place a program or data segment (ND-500/5000 only). Maps a portion of a file (given by name, byte offset and byte size) onto a logical ND-500/5000 segment with the specified logical type and attributes, and returns the segment number. To disconnect the segment again, use MON ClearCapability (MON 424). Equivalent to MON N500M (MON 60) function NEWPLACE (160B). Introduced in the M-version.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `FileName` | BYTES | I | ND-500/5000 descriptor-addressed file name; must include the file type. |
+| `FileOffset` | INTEGER | I | File offset in bytes. |
+| `Size` | INTEGER | I | Size in bytes. |
+| `LogicalSegmentNumber` | INTEGER | I | Logical segment number; 0 means use the first free segment number. |
+| `LogicalTypeAndAttributes` | INTEGER | I | Logical type and attributes for the segment. |
+| `SharedSegmentInfo` | INTEGER | I | SINTRAN III shared segment information. |
+| `ReturnedSegmentNumber` | INTEGER | O | Returned segment number (written to the address given as the 7th argument). |
+
+#### See Also
+
+[N500M](#60b-n500m-nd500function), [ClearCapability](#424b-clearcapability-capcle), [Attach500Segment](#440b-attach500segment-at5sgm)
+
+#### Examples
+
+<details>
+<summary><strong>ASSEMBLY-500</strong></summary>
+
+```asm
+% ND-500/5000 CALLG form.
+CALLG 370000000441B,7,FILNAM,FILOFF,SIZE,LSEGNO,LTYPE,SHRINF,RETSEG
+% LSEGNO = 0 -> first free segment number is used
+% RETSEG receives the returned segment number
+```
 
 </details>
 
-*Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
+*Source: ND-860230-7A-EN SINTRAN III Release Information M-Version, section 5.9.1 (PLACE MON 441), page 39, Page 39*
 
 [↑ Back to Top](#table-of-contents)
 
@@ -24035,18 +24171,15 @@ Not available.
 
 Starts a process in the ND-500. You identify the process with the process number.
 
-- The process may be active. The process then restarts as soon as it terminates.
-
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Process number.` | UNKNOWN | I |  |
-| `Standard Error Code. See appendix A.` | UNKNOWN | O |  |
+| `ProcessNumber` | INTEGER | I | Process number to start. |
 
 #### See Also
 
-[StopProcess](#501b-stopprocess-stoppr) and [SwitchProcess](#502b-switchprocess-switchp)
+[StopProcess](#501b-stopprocess-stoppr), [SwitchProcess](#502b-switchprocess-switchp)
 
 #### Examples
 
@@ -24118,13 +24251,6 @@ ERROR : W1 := ErrCode              %ErrorCode in W1 register.
 
 </details>
 
-<details>
-<summary><strong>MAC</strong></summary>
-
-Not available.
-
-</details>
-
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
 
 [↑ Back to Top](#table-of-contents)
@@ -24142,7 +24268,7 @@ Sets the current process in a wait state. StartProcess restarts the process. Exe
 
 #### See Also
 
-StartProcess, [SwitchProcess](#502b-switchprocess-switchp)
+[StartProcess](#500b-startprocess-startp), [SwitchProcess](#502b-switchprocess-switchp)
 
 #### Examples
 
@@ -24179,8 +24305,6 @@ Monitor_Call('StopProcess')
 ```mac
 StopProcess : EQU 37B9 + 501B
 CALLG StopProcess
-
-| ND-500 | All users | All programs |
 ```
 
 </details>
@@ -24201,11 +24325,11 @@ Sets the current process in a wait state. Restarts another process. This is simi
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Process number to start. |
+| `ProcessNumber` | INTEGER | I | Process number to start. |
 
 #### See Also
 
-StartProcess, [StopProcess](#501b-stopprocess-stoppr)
+[StartProcess](#500b-startprocess-startp), [StopProcess](#501b-stopprocess-stoppr)
 
 #### Examples
 
@@ -24277,32 +24401,28 @@ CALLG SwitchProcess, 1, ProcessNumber
 
 Reads a string from a device, e.g. a terminal or an opened file. This monitor call provide a fast input to ND-500 programs.
 
-- Only the first four parameters are used for file input.
-- An ASCII table is given in Appendix G.
-
 #### Parameters
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Logical device number.` | UNKNOWN | I | See appendix B. Use 1 for your own terminal. The open file number is obtained by opening a file and specifying connection number 0. See the manual ND Linker User Guide and Reference Manual (ND-860289). |
-| `Maximum number of bytes to read before break.` | UNKNOWN | I |  |
-| `Number of bytes read.` | UNKNOWN | O |  |
-| `Buffer to receive input.` | UNKNOWN | I |  |
-| `Break setting.` | UNKNOWN | I | See SetBreak. Use 8 for the last user-defined break table. |
-| `Echo setting.` | UNKNOWN | I | See SetEcho. Use 8 for the last user-defined break table. |
-| `Break table, bit 0:31.` | UNKNOWN | I | Bits set to 1 cause break on the character. |
-| `Break table, bit 32:63.` | UNKNOWN | I |  |
-| `Break table, bit 64:95.` | UNKNOWN | I |  |
-| `Break table, bit 96:127.` | UNKNOWN | I |  |
-| `Echo table, bit 0:31.` | UNKNOWN | I | Bits set to 0 cause echo on the character. |
-| `Echo table, bit 32:63.` | UNKNOWN | I |  |
-| `Echo table, bit 64:95.` | UNKNOWN | I |  |
-| `Echo table, bit 96:127.` | UNKNOWN | I |  |
-| `Standard Error Code. See appendix A.` | UNKNOWN | O |  |
+| `DevNo` | INTEGER | I | Logical device number. See appendix B. Use 1 for your own terminal. |
+| `MaxNo` | INTEGER | I | Maximum number of bytes to read before break. |
+| `NoOfBytesRet` | INTEGER | O | Number of bytes read. |
+| `Buff` | STRING | O | Buffer to receive input. |
+| `BreakStrat` | INTEGER | I | Break setting. See SetBreak. Use 8 for user-defined break table. |
+| `EchoStrat` | INTEGER | I | Echo setting. See SetEcho. Use 8 for user-defined echo table. |
+| `BreakT1` | INTEGER | I | Break table bits 0:31. Bits set to 1 cause break. |
+| `BreakT2` | INTEGER | I | Break table bits 32:63. |
+| `BreakT3` | INTEGER | I | Break table bits 64:95. |
+| `BreakT4` | INTEGER | I | Break table bits 96:127. |
+| `EchoT1` | INTEGER | I | Echo table bits 0:31. Bits set to 0 cause echo. |
+| `EchoT2` | INTEGER | I | Echo table bits 32:63. |
+| `EchoT3` | INTEGER | I | Echo table bits 64:95. |
+| `EchoT4` | INTEGER | I | Echo table bits 96:127. |
 
 #### See Also
 
-[InByte](#1b-inbyte-inbt), InString, and [OutputString](#504b-outputstring-dvouts)
+[InByte](#1b-inbyte-inbt), [InString](#161b-instring-instr), [OutputString](#504b-outputstring-dvouts)
 
 #### Examples
 
@@ -24341,8 +24461,8 @@ InputString(DevNo, MaxNo, NoOfBytesRet, Buff, BreakStrat, EchoStrat,
    02 array COMP OCCURS 100 TIMES.
 ...
 MONITOR-CALL "InputString" USING DevNo, MaxNo, NoOfBytesRet, Buff,
-                 BreakStrat, EchoStrat, BreakT1, BreakT2, BreakT3,
-                 BreakT4, EchoT1, EchoT2, EchoT3, EchoT4.
+             BreakStrat, EchoStrat, BreakT1, BreakT2, BreakT3,
+             BreakT4, EchoT1, EchoT2, EchoT3, EchoT4.
 ```
 
 </details>
@@ -24408,13 +24528,6 @@ CALLG InputString, 14, DevNo, MaxNo, NoOfBytesRet, Buff, &
 
 </details>
 
-<details>
-<summary><strong>MAC</strong></summary>
-
-Not available.
-
-</details>
-
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 0*
 
 [↑ Back to Top](#table-of-contents)
@@ -24435,10 +24548,9 @@ Writes a string to a device, e.g. a terminal or an opened file.
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Logical device number, e.g. a file number. See appendix B. You may use 1 for your own terminal. Use the SINTRAN III open file number if output to a file. The ND-500 open file number will not function.` | UNKNOWN | I |  |
-| `Number of bytes to write.` | UNKNOWN | I |  |
-| `String to be output.` | UNKNOWN | I |  |
-| `Standard Error Code. See appendix A.` | UNKNOWN | I |  |
+| `DeviceNo` | INTEGER2 | I | Logical device number, e.g. a file number. See appendix B. You may use 1 for you |
+| `NoOfBytes` | INTEGER2 | I | Number of bytes to write (max 2048). |
+| `Buffer` | STRING | I | String to be output. |
 
 #### See Also
 
@@ -24527,6 +24639,12 @@ Error, ...
 
 Gets the error code from the swapper process. This is only relevant to programmed trap handlers. The swapper process starts the trap handler when it detects a fatal error, e.g. address outside segment. Use this monitor call to get the error code.
 
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `ErrorCode` | INTEGER | O | Error code from swapper process. |
+
 #### Examples
 
 <details>
@@ -24591,6 +24709,31 @@ CALLG GetTrapReason, 1, ErrorCode
 
 ---
 
+### 506B - AnswerSIBAS (5SIBMO)
+
+![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Services a SIBAS-server request coming from the ND-500. Validates the SIBAS number, checks the SIBAS datafield reservation, arms the SIBAS timer, and either reactivates the SIBAS server or, when the SIBAS is set to a stopped state, stops it. Intended for ND subsystems only (SIBAS database system).
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `SibasNumber` | INTEGER | I | SIBAS process number, read from message field SIBNO. Must be > 0 and <= MXSIBAS  |
+| `Status` | INTEGER | O | Result: OK reactivates the SIBAS server; error 5 if the SIBAS datafield is reser |
+
+#### See Also
+
+[GetSIBASMessage](#305b-getsibasmessage-msibb), [AnswerSIBAS](#506b-answersibas-5sibmo)
+
+#### Examples
+
+*Source: Reverse-engineered from SINTRAN III NPL source, Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
 ### 507B - SetProcessPriority (SPRIO)
 
 ![ND-500](https://img.shields.io/badge/ND--500-Yes-green)
@@ -24599,6 +24742,12 @@ Sets the priority for a process in the ND-500. The priorities vary from 0 to 255
 
 - The priorities of background programs normally vary between 20 and 64. SINTRAN III modifies the priorities all the time. This is done to allow several jobs to share the CPU. Specify 0 to execute a process in the same way.
 - With SetProcessPriority, you may fix the priority.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `NewPriority` | INTEGER | I | New priority value (0-255). 0 allows SINTRAN to manage priority dynamically. |
 
 #### See Also
 
@@ -24668,6 +24817,104 @@ CALLG SetProcessPriority, 1, NewPriority
 
 ---
 
+### 510B - CallSwapper (SWMC)
+
+![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Monitor call to the ND-500 swapper. Packs a swapper trap/function code into the ND-500 message TRAPN field and hands the message to the ND-500 swapper process for servicing. Intended for ND subsystems only.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `TrapCode` | INTEGER | IO | Message field TRAPN. The low 8 bits supply the swapper trap/function code; the h |
+
+#### See Also
+
+[GetTrapReason](#505b-gettrapreason-gerrcod)
+
+#### Examples
+
+*Source: Reverse-engineered from SINTRAN III NPL source, Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 511B - DVIO (DVIO)
+
+![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+ND-500 device I/O monitor call: outputs a prompt string to a terminal-class device and then reads an input string in a single combined operation. DVIO shares its output body with NOUTSTR (MON 504) and continues into the instring path, i.e. DVIO = combined OutString + InString. Intended for ND subsystems only.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `OutputByteCount` | INTEGER | I | UNVERIFIED - message field DNOBY, number of prompt bytes to output (max 4000B oc |
+| `MaxInputBytes` | INTEGER | I | UNVERIFIED - message field 11DMA, maximum number of input bytes to read. Message |
+| `ReturnedBytes` | INTEGER | O | UNVERIFIED - number of returned input bytes, written back to message field 11NOC |
+
+#### See Also
+
+[OutputString](#504b-outputstring-dvouts), [InputString](#503b-inputstring-dvinst)
+
+#### Examples
+
+*Source: Reverse-engineered from SINTRAN III NPL source, Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 512B - XMSGCallA (A5XMSG)
+
+![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+ND-500 XMSG gateway (non-buffer convention). Provides the ND-500 side of the XMSG inter-process message system: opens/closes ports, sends/receives messages, manages message buffers and privileges, then forwards to the ND-100 XMSG core via *MON 2XMSG. Shares one identical handler body with B5XMSG (MON 513); the A vs B difference is a caller-side buffer-passing convention. ND subsystems only.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `SubFunction` | INTEGER | I | UNVERIFIED - XMSG subfunction code, read from message field N5XFU and masked wit |
+
+#### See Also
+
+[XMSGFunction](#200b-xmsgfunction-xmsg), [XMSGCallB](#513b-xmsgcallb-b5xmsg)
+
+#### Examples
+
+*Source: Reverse-engineered from SINTRAN III NPL source, Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 513B - XMSGCallB (B5XMSG)
+
+![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+ND-500 XMSG gateway (buffer-carrying convention). Identical handler body to A5XMSG (MON 512): opens/closes ports, sends/receives messages, manages message buffers and privileges, then forwards to the ND-100 XMSG core via *MON 2XMSG. The only in-source distinction from A5XMSG is that the buffer functions (6/7/53) are commented 'use B5XMSG' - B carries a data buffer (LBUFA) in the A slot. ND subsystems only.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `SubFunction` | INTEGER | I | UNVERIFIED - XMSG subfunction code, read from message field N5XFU and masked wit |
+
+#### See Also
+
+[XMSGFunction](#200b-xmsgfunction-xmsg), [XMSGCallA](#512b-xmsgcalla-a5xmsg)
+
+#### Examples
+
+*Source: Reverse-engineered from SINTRAN III NPL source, Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
 ### 514B - ND500TimeOut (5TMOUT)
 
 ![ND-500](https://img.shields.io/badge/ND--500-Yes-green)
@@ -24681,13 +24928,13 @@ Suspends the execution of an ND-500 program for a given time. The execution then
 
 | Name | Type | I/O | Description |
 |------|------|-----|-------------|
-| `Param1` | UNKNOWN | I | Number of time units to suspend the program. Use 0 to restart programs immediate |
-| `Param2` | UNKNOWN | I | The type of time units. 1 = basic time units, i.e. 1/50th of a second, 2 = secon |
-| `Param3` | UNKNOWN | I | Restart cause. 0 means that the defined time has elapsed. 1 means that an interr |
+| `NoOfTimeUnits` | INTEGER | I | Number of time units to suspend. Use 0 to restart immediately (clears restart fl |
+| `TimeUnit` | INTEGER | I | Type of time units: 1=basic (1/50 sec), 2=seconds, 3=minutes, 4=hours. |
+| `ReturnStatus` | INTEGER | O | Restart cause: 0=time elapsed, 1=interrupt, -1=scheduled for repeat. |
 
 #### See Also
 
-[TimeOut](#267b-timeout-tmout), [SuspendProgram](#104b-suspendprogram-hold), WaitForRestart
+[TimeOut](#267b-timeout-tmout), [SuspendProgram](#104b-suspendprogram-hold), [WaitForRestart](#135b-waitforrestart-rtwt)
 
 #### Examples
 
@@ -24757,13 +25004,39 @@ CALLG ND500TimeOut, 3, NoOfTimeUnits, TimeUnit, ReturnStatus
 
 ---
 
+### 515B - MultipleDataTransfer (5MTRANS)
+
+![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
+
+Fast disk transfer / event / start service for the ND-500. Provides eight functions: disk transfer (nowait/wait), check-event (nowait/wait) and start-process (nowait/wait). Requires a hard disk with disk-optimization. Listed name-only in the manual (sections 2.14 and 2.17); contract is RE-derived. Intended for ND subsystems only.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `FunctionFlags` | INTEGER | I | UNVERIFIED - message field 5MFNC. Selects disk-transfer / check-event / start-pr |
+| `LogicalDevice` | INTEGER | I | UNVERIFIED - message field 5MLGN (logical device). Message offset only. |
+| `RequestId` | INTEGER | IO | UNVERIFIED - message field 5MREQ (request id), used by check-event to match the  |
+
+#### See Also
+
+[DataTransfer](#131b-datatransfer-abstr), [AwaitTransfer](#431b-awaittransfer-mwaitf)
+
+#### Examples
+
+*Source: Reverse-engineered from SINTRAN III NPL source + ND-860228-2-EN manual (sections 2.14 / 2.17), Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
 ## About This Document
 
 This documentation was automatically generated from YAML files extracted from the
 SINTRAN III Monitor Calls reference manual (ND-860228.2 EN).
 
-- **Total Monitor Calls:** 230
-- **Calls with Short Names:** 230
+- **Total Monitor Calls:** 265
+- **Calls with Short Names:** 265
 - **Extraction Date:** 2025-01-06
 
 For technical details about the extraction process, see:
