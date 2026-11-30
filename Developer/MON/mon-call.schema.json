@@ -331,6 +331,7 @@
                   "enum": [
                     "skip_on_ok",
                     "skip_on_nonzero",
+                    "no_skip",
                     "none",
                     "no_return",
                     "k_flag"

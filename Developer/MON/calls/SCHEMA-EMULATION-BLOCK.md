@@ -133,6 +133,8 @@ calling:
       form: skip_on_ok          # skip_on_ok (error: P+1 with the code in error_reg) | none | no_return
                                 # | skip_on_nonzero (result: names one result, put in its register
                                 #   whatever the answer; skip when it is not 0 - 312B)
+                                # | no_skip (back at P+1, the registers as they were, no
+                                #   error return - 12B, measured)
       error_reg: A              # skip_on_ok
       status_reg: A             # none: the register that carries the status
       error_status: '140002'    # none, optional: the octal value status_reg gets when the call fails;
