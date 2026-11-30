@@ -133,6 +133,8 @@ calling:
       form: skip_on_ok          # skip_on_ok (error: P+1 with the code in error_reg) | none | no_return
       error_reg: A              # skip_on_ok
       status_reg: A             # none: the register that carries the status
+      error_status: '140002'    # none, optional: the octal value status_reg gets when the call fails;
+      error_status_source: {...}  # measured only, cited here (162B: probes MONP1, MONP3)
       source: {...}
     measured:                   # an ND-100 probe under SINTRAN III
       - {what: ..., evidence: ...}
@@ -142,7 +144,8 @@ calling:
     params:
       - {name: DeviceNo, index: 0, pass: address, kind: int32}
       - {name: OutData, index: 1, pass: address, kind: descriptor, bytes: 8}   # [count:4][address:4]
-      - {name: ReturnStatus, index: 3, pass: address, kind: int32, io: O, optional: true}
+      - {name: ReturnStatus, index: 3, pass: address, kind: int32, io: O, optional: true, when: success}
+      # when: success - an io O parameter written only when the call succeeds
     result: [{name: ReturnStatus, reg: W1, when: success}]
     return: {form: k_flag, error_reg: W1}
     measured: [...]

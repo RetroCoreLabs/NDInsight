@@ -328,6 +328,14 @@
                 "status_reg": {
                   "type": "string"
                 },
+                "error_status": {
+                  "type": "string",
+                  "pattern": "^[0-7]+$",
+                  "description": "form none: the octal value status_reg gets when the call fails (measured; cited in error_status_source)"
+                },
+                "error_status_source": {
+                  "$ref": "#/definitions/callingSource"
+                },
                 "source": {
                   "$ref": "#/definitions/callingSource"
                 }
@@ -402,7 +410,8 @@
                       "int16",
                       "descriptor",
                       "text_descriptor_or_raw",
-                      "text"
+                      "text",
+                      "buffer"
                     ]
                   },
                   "bytes": {
@@ -420,6 +429,12 @@
                   },
                   "optional": {
                     "type": "boolean"
+                  },
+                  "when": {
+                    "enum": [
+                      "success"
+                    ],
+                    "description": "io O: written only when the call succeeds"
                   },
                   "inferred": {
                     "type": "boolean"
