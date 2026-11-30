@@ -203,6 +203,315 @@
       },
       "description": "Source document metadata"
     },
+    "calling": {
+      "type": "object",
+      "description": "OPTIONAL. How each CPU passes the parameters and gets the results; ndmonlib generates its fetch and return code from it. Rules: Developer/MON/calls/SCHEMA-EMULATION-BLOCK.md.",
+      "additionalProperties": false,
+      "properties": {
+        "nd100": {
+          "type": "object",
+          "required": [
+            "available",
+            "params",
+            "return"
+          ],
+          "properties": {
+            "available": {
+              "type": "boolean"
+            },
+            "list_reg": {
+              "type": "string"
+            },
+            "params": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "loc",
+                  "kind"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "loc": {
+                    "enum": [
+                      "reg",
+                      "reg_addr",
+                      "reg_bytes",
+                      "reg_field",
+                      "list"
+                    ]
+                  },
+                  "regs": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "A",
+                        "D",
+                        "T",
+                        "X",
+                        "L",
+                        "B"
+                      ]
+                    }
+                  },
+                  "index": {
+                    "type": "integer"
+                  },
+                  "kind": {
+                    "enum": [
+                      "int16",
+                      "int32",
+                      "text",
+                      "bytes",
+                      "buffer"
+                    ]
+                  },
+                  "bytes": {
+                    "type": "integer"
+                  },
+                  "count": {
+                    "type": "string"
+                  },
+                  "inferred": {
+                    "type": "boolean"
+                  },
+                  "note": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "$ref": "#/definitions/callingSource"
+                  }
+                }
+              }
+            },
+            "result": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "reg"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "reg": {
+                    "type": "string"
+                  },
+                  "when": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "return": {
+              "type": "object",
+              "required": [
+                "form"
+              ],
+              "properties": {
+                "form": {
+                  "enum": [
+                    "skip_on_ok",
+                    "none",
+                    "no_return",
+                    "k_flag"
+                  ]
+                },
+                "error_reg": {
+                  "type": "string"
+                },
+                "status_reg": {
+                  "type": "string"
+                },
+                "source": {
+                  "$ref": "#/definitions/callingSource"
+                }
+              }
+            },
+            "measured": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "what",
+                  "evidence"
+                ],
+                "properties": {
+                  "what": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "source": {
+              "$ref": "#/definitions/callingSource"
+            },
+            "verified": {
+              "type": "array"
+            }
+          }
+        },
+        "nd500": {
+          "type": "object",
+          "required": [
+            "available",
+            "params",
+            "return"
+          ],
+          "properties": {
+            "available": {
+              "type": "boolean"
+            },
+            "min_args": {
+              "type": "integer"
+            },
+            "params": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "index",
+                  "pass",
+                  "kind"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "index": {
+                    "type": "integer"
+                  },
+                  "pass": {
+                    "enum": [
+                      "address",
+                      "value"
+                    ]
+                  },
+                  "kind": {
+                    "enum": [
+                      "int32",
+                      "int16",
+                      "descriptor",
+                      "text_descriptor_or_raw",
+                      "text"
+                    ]
+                  },
+                  "bytes": {
+                    "type": "integer"
+                  },
+                  "count": {
+                    "type": "string"
+                  },
+                  "io": {
+                    "enum": [
+                      "I",
+                      "O",
+                      "IO"
+                    ]
+                  },
+                  "optional": {
+                    "type": "boolean"
+                  },
+                  "inferred": {
+                    "type": "boolean"
+                  },
+                  "note": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "$ref": "#/definitions/callingSource"
+                  }
+                }
+              }
+            },
+            "result": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "reg"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "reg": {
+                    "type": "string"
+                  },
+                  "when": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "return": {
+              "type": "object",
+              "required": [
+                "form"
+              ],
+              "properties": {
+                "form": {
+                  "enum": [
+                    "skip_on_ok",
+                    "none",
+                    "no_return",
+                    "k_flag"
+                  ]
+                },
+                "error_reg": {
+                  "type": "string"
+                },
+                "status_reg": {
+                  "type": "string"
+                },
+                "source": {
+                  "$ref": "#/definitions/callingSource"
+                }
+              }
+            },
+            "measured": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "what",
+                  "evidence"
+                ],
+                "properties": {
+                  "what": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "source": {
+              "$ref": "#/definitions/callingSource"
+            },
+            "handler_check": {
+              "type": "object",
+              "required": [
+                "ndmonlib",
+                "agrees",
+                "checked"
+              ]
+            }
+          }
+        }
+      }
+    },
     "extraction": {
       "type": "object",
       "properties": {
@@ -232,6 +541,27 @@
     }
   },
   "definitions": {
+    "callingSource": {
+      "type": "object",
+      "description": "Where the entry comes from: doc (manual, NPL, carve), page, example, note",
+      "properties": {
+        "doc": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "example": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "doc"
+      ]
+    },
     "languageExample": {
       "type": "object",
       "required": ["available", "code"],

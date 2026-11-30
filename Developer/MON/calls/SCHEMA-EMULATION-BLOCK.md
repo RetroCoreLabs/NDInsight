@@ -104,6 +104,55 @@ emulation:
       note: ...
 ```
 
+## The `calling:` block (optional, added 2026-11-30)
+
+How each CPU hands a call its parameters and gets the results back. ndmonlib's generator
+(`tools/gen_mon_calling.py` in ndmonlib) turns it into plain C: one fetch and one return
+function per call and CPU, and arrays indexed by the call number. It sits beside `emulation:`
+and follows the same rules: the manual fields are not edited, every entry has a `source` (manual
+page and which example, an NPL line or a carve address) or a `measured` entry, and anything
+inferred says `inferred: true` or says so in its `note`. The JSON schema
+(`../mon-call.schema.json`) checks it; a file without it still passes.
+
+```yaml
+calling:
+  nd100:
+    available: true
+    list_reg: A                 # only when the parameters come as a list of addresses (form R3)
+    params:
+      - name: DeviceNo          # a name from parameters:, or a parameter only the ND-100 has (say so)
+        loc: reg                # reg | reg_addr | reg_bytes | reg_field | list
+        regs: [T]               # reg_bytes: the registers in byte order, left byte first
+        index: 0                # list: the position in the list
+        kind: int16             # int16 | int32 | text | bytes | buffer
+        bytes: 8                # bytes: how many
+        count: NoOfBytes        # text: the parameter that holds the byte count
+        source: {doc: manual, page: 377, example: mac, note: 'LDT DEVNO'}
+    result: [{name: ReturnStatus, reg: A}]
+    return:
+      form: skip_on_ok          # skip_on_ok (error: P+1 with the code in error_reg) | none | no_return
+      error_reg: A              # skip_on_ok
+      status_reg: A             # none: the register that carries the status
+      source: {...}
+    measured:                   # an ND-100 probe under SINTRAN III
+      - {what: ..., evidence: ...}
+  nd500:
+    available: true
+    min_args: 2                 # fewer CALLG arguments is error 157B, as the handler does
+    params:
+      - {name: DeviceNo, index: 0, pass: address, kind: int32}
+      - {name: OutData, index: 1, pass: address, kind: descriptor, bytes: 8}   # [count:4][address:4]
+      - {name: ReturnStatus, index: 3, pass: address, kind: int32, io: O, optional: true}
+    result: [{name: ReturnStatus, reg: W1, when: success}]
+    return: {form: k_flag, error_reg: W1}
+    measured: [...]
+    handler_check: {ndmonlib: src/handlers/mon_22B_OutUpTo8Bytes.c, agrees: true, checked: 'YYYY-MM-DD', note: ...}
+```
+
+Worked examples: `2B_OutByte.yaml` (values in registers, skip return), `22B_OutUpTo8Bytes.yaml`
+(bytes packed into A, D, L, X), `162B_OutString.yaml` (a list of addresses in A, status in A,
+no skip; a different list length on the two CPUs). Each file logs the block in `changes:`.
+
 ## Reference example
 
 See `144B_DeviceFunction.yaml` - it is the fullest worked example (function-code
