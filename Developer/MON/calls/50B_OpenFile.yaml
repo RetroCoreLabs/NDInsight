@@ -150,8 +150,8 @@ extraction:
   ocr_corrected: false
 emulation:
   status: verified
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_50B_OpenFile.c
-  supporting_code: /home/ronny/repos/nd500x/src/libmon/mon_file_table.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_50B_OpenFile.c
+  supporting_code: nd500x/src/libmon/mon_file_table.c
   last_updated: '2026-11-30'
 
   parameter_notes:
@@ -194,7 +194,7 @@ emulation:
       carve: 'L-VSX-500 segment 006-S3FS'
       comparator: 'COMPS @041552'
       scanner_decision: 'GOBJI @056326 (terminal codes 056576-056607)'
-      carve_doc: /mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/segments-ref/006-S3FS/CARVE-ANSWER-FLPAR-MDEAB-FOR-IMPLEMENTER.md
+      carve_doc: NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/segments-ref/006-S3FS/CARVE-ANSWER-FLPAR-MDEAB-FOR-IMPLEMENTER.md
     comparator_COMPS:
       note: >-
         Compares a WHOLE supplied name against a WHOLE stored name in one pass
@@ -280,6 +280,8 @@ emulation:
         meaning: 'Illegal parameter (AccessCode > 9)'
 
   verified:
+    - claim: "The name TERMINAL is the program's own terminal: a PLANC-500 program got file number 1, normal return, for TERMINAL type SYMB access 2, access 0, type DATA, for (SYSTEM)TERMINAL and for TERM (no file of that name), and 2B OutByte on 1 wrote to the terminal. TERMINAL opened a second time before a close gave file number 130B (not understood; ndmonlib stops the program by name); after 43B -1 it gave 1 again. FILE-COMPARE opens its log file this way. ndmonlib: mon_file_open_ex gives 1 (TERM only when no file of the user or SYSTEM has that name: inference); a quoted TERMINAL was not measured and stops by name; that an ND-100 program gets the same is inference."
+      evidence: "nd-lang probe G5TM under SINTRAN III VSX/500 L on nd100x with its ND-5000 (lane 2), nd-lang docs/measurements/moncall-50b-terminal-2026-12-01.md; ndmonlib test_terminal_is_file_1"
     - claim: "A file the program has open for write and opens again for read gives 116B File already opened for write by you (sequential write then sequential read; random read or write then random read only, or then sequential read). On the ND-500 a negative access code is 104B before the name is looked at (-1 on a file that does not exist: nd-lang tests/tutorial ch19/T1902, OPEN with access Q, which PLANC-LIB passes as -1; -1 on a file open for write: M50 case 07), while code 11 on a file that does not exist gave 056B and code 10 was taken (inference: the ND-500 code check lets 10 and 11 through). ndmonlib answers so since BUGS.md M23 (it opened the file again); for 10 and 11 on a file that is there it stops the program by name."
       evidence: "nd-lang tests/moncall/golden/nd500/M50.out, SINTRAN III VSX/500 L on nd100x with its ND-5000, twice on two boots (nd-lang docs/measurements/moncall-t2-2026-11-30.md batch 5); ndmonlib test_m23_50B_221B_as_sintran"
     - claim: "A file the program already has open, opened again by a PLANC-500 program, all files closed before each pair: access 2 then 2, 0 then 0, and 1 then 2 give 105B File already open; 2 then 1 gives 116B; 1 then 1 opens the file again with a second file number. DESCRIPTION-FILE:DESC opened with 2, then 2 again (the order LINKAGE-LOAD-H02 uses), gives 105B, also with (SYSTEM)DESCRIPTION-FILE opened in between; that one gave 113B to the user LANE2. Every other pair is not measured and ndmonlib stops the program by name; that an ND-100 program gets the same is inference."
@@ -290,7 +292,7 @@ emulation:
       evidence: >-
         Carve L-VSX-500 006-S3FS COMPS @041552 / GOBJI @056326, each branch cited
         to its octal address in
-        /home/ronny/repos/nd500x/src/libmon/mon_file_table.c. Runtime:
+        nd500x/src/libmon/mon_file_table.c. Runtime:
         'UE-ERMSG--C:ERR' -> 'UE-ERMSG-EN-C06:ERR' (opened as file 101) and
         'DDBTABLES-G:VTM' -> 'DDBTABLES-G06:VTM'. Unit tests 9/9. Commit badb3c4.
     - claim: >-
@@ -338,7 +340,7 @@ emulation:
       evidence: >-
         Carve GOBJI @056326 with terminal codes at 056576-056607; corrected in
         commit badb3c4 and in
-        /home/ronny/repos/nd500x/docs/HANDOFF_CSHARP_FILE_TABLE_SINTRAN_SEMANTICS.md.
+        nd500x/docs/HANDOFF_CSHARP_FILE_TABLE_SINTRAN_SEMANTICS.md.
     - was: >-
         An earlier belief in this tree that the resolver returns "A=0 unique /
         A=-2".
@@ -375,9 +377,9 @@ emulation:
     - doc: 'SINTRAN III Monitor Calls (ND-860228.2 EN)'
       page: 369
       note: 'The manual page this YAML was extracted from.'
-    - doc: /home/ronny/repos/nd500x/docs/HANDOFF_CSHARP_FILE_TABLE_SINTRAN_SEMANTICS.md
+    - doc: nd500x/docs/HANDOFF_CSHARP_FILE_TABLE_SINTRAN_SEMANTICS.md
       note: 'Full write-up of the matcher and the device model. Item 1.'
-    - carve: /mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/segments-ref/006-S3FS/CARVE-ANSWER-FLPAR-MDEAB-FOR-IMPLEMENTER.md
+    - carve: NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/segments-ref/006-S3FS/CARVE-ANSWER-FLPAR-MDEAB-FOR-IMPLEMENTER.md
       note: 'COMPS/GOBJI carve answer.'
     - commit: 'badb3c4 (nd500x) - SINTRAN abbreviated file-name resolution on OPEN'
     - commit: '2618145 (nd500x) - 50B missing break'
@@ -410,7 +412,7 @@ emulation:
         is: 'Non-standard - removed 2026-07-17 (commit c61b039). Create now gated on quoted-or-scratch; unquoted-missing returns -46.'
       unverified:
         - 'CROBJ also creates when GOBJI lookup returns T==0 ("object entry exists but no version"?) - exact meaning of GOBJI T not chased.'
-      source: '/mnt/e/Dev/Ronny/NDInsight/SINTRAN/ND500/CARVE-ANSWER-OPEN-QUOTED-FILENAME.md; ND-60.050.06 Users Guide p1422; ND-60.128.5 Ref Manual ~2054'
+      source: 'NDInsight/SINTRAN/ND500/CARVE-ANSWER-OPEN-QUOTED-FILENAME.md; ND-60.050.06 Users Guide p1422; ND-60.128.5 Ref Manual ~2054'
 calling:
   nd100:
     available: true
@@ -457,6 +459,11 @@ calling:
         first argument, as here. The optional S3No is not read.
 # Every change to this file since 2026-11-30: the field, the old and the new text, and why.
 changes:
+  - date: '2026-12-01'
+    field: emulation.verified
+    old: "(no entry for the name TERMINAL)"
+    new: "TERMINAL, (SYSTEM)TERMINAL and TERM are file number 1, the own terminal; a second open before a close stops by name"
+    why: "FILE-COMPARE with the log file TERMINAL got NO SUCH FILE NAME in nd500x and wrote to the terminal under SINTRAN III; measured with probe G5TM on lane 2"
   - date: '2026-11-30'
     field: calling.nd100.params (FileName zero, AccessCode range), calling.nd500.params FileNo when, calling.nd500.result
     old: 'No range on the ND-100 access code; X = 0 not marked; FileNo written back and W1 set by the hand-written handler'
@@ -479,9 +486,3 @@ changes:
       MAC and assembly_500 examples, and the check against the ndmonlib handler.
     why: Plan step M5 (nd-lang docs/design-nd100-monitor-frontend.md section 4.3, fill order); differences
       with the handler are in ndmonlib docs/BUGS.md M12, not fitted here.
-
-  - date: '2026-12-01'
-    field: emulation (a file already open, opened again)
-    old: "116B for any second open of a file open for write; a file open for read opened again"
-    new: "2 then 2, 0 then 0, 1 then 2: 105B; 2 then 1: 116B; 1 then 1: opened again; other pairs stop by name"
-    why: "measured on lane 2 with probe G5DA (nd-lang docs/measurements/moncall-50b-open-twice-2026-12-01.md); LINKAGE-LOAD-H02 printed Fatal error on the DESCRIPTION-FILE in nd500x"
