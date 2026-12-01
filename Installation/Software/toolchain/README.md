@@ -15,7 +15,7 @@ Two places a program runs here, neither real ND hardware: **the shell** (nd100x 
 
 | Product | Article | Versions | Files | In the shell | On lane 2 | Page |
 |---|---|---|---|---|---|---|
-| ND-Ada A00 | ND-10745 | A00 | 16 | runs, byte-equal | fails | [ND-10745](../ND-10745/TOOLCHAIN.md) |
+| ND-Ada A00 | ND-10745 | A00 | 16 | runs, byte-equal | runs | [ND-10745](../ND-10745/TOOLCHAIN.md) |
 | FORTRAN-500 K02 | ND-210190 | K02 | 7 | runs | fails | [ND-210190](../ND-210190/TOOLCHAIN.md) |
 | PLANC-500 | ND-210310 | G00 (in use); H00 (floppy, not used) | 6 | runs, byte-equal | runs | [ND-210310](../ND-210310/TOOLCHAIN.md) |
 | AUTOMAKE-500 | ND-210887 | C00 (in use); B00 (PD sheet) | 1 | not tried | not tried | [ND-210887](../ND-210887/TOOLCHAIN.md) |
