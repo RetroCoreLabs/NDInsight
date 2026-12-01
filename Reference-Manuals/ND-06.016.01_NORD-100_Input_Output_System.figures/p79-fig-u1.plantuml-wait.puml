@@ -1,0 +1,48 @@
+@startuml
+' ND-06.016.01 p79 (no figure number). [n] = row n of the step table on the figure page. Path: wait.
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 0
+skinparam ArrowColor #000000
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.2
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #000000
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneTitleFontSize 13
+skinparam swimlaneWidth 250
+title Interrupt Generation Level 12 (ND-06.016.01 p79, no figure number) - path: wait (running level 12 or higher)\n[n] = step table row. Grey boxes: interface and bus. Teal boxes: the part ND's brace marks "DECODED BY HARDWARE".
+
+|INTERFACE|
+start
+:<back:#BFDFFF>[1]</back> INTEN = 1 (bit 0 of Input Control Register);<<#EEEEEE>>
+:<back:#BFDFFF>[2]</back> DA from INPUT DATA REGISTER
+(Data Available) sets bit 3: RFT = 1;<<#EEEEEE>>
+:<back:#BFDFFF>[3/4]</back> RFT on to the gate;<<#EEEEEE>>
+:<back:#BFDFFF>[5]</back> AND gate: INTEN and RFT;<<#EEEEEE>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[6]</back> BINT12 (interrupt request level 12);<<#EEEEEE>>
+|CPU|
+:<back:#BFDFFF>[7]</back> BINT12 enters the CPU;<<#EEEEEE>>
+:<back:#BFDFFF>[8]</back> PID bit 12 set to 1;<<#EEEEEE>>
+if (<back:#BFDFFF>[9]</back> ION?) then (NO)
+  :not this path (DO NOTHING);
+  stop
+else (YES)
+endif
+if (<back:#BFDFFF>[11]</back> IS PIE.BIT 12="1") then (NO)
+  :not this path (DO NOTHING);
+  stop
+else (no label printed)
+endif
+if (<back:#BFDFFF>[13]</back> IS PL ≥ 12) then (no label printed)
+  :<back:#BFDFFF>[15]</back> SAVE THE INTER-RUPT UNTIL
+PL < 12;<<#D4EFEF>>
+  stop
+else (NO)
+  :not this path (level change);
+  stop
+endif
+@enduml

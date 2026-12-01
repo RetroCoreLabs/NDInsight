@@ -1,0 +1,43 @@
+{
+ "signal": [
+  {
+   "name": "PHASE",
+   "wave": "5.z.5.5.z.",
+   "data": [
+    "refresh (previous) [1]",
+    "TRANSFER: CPU [3]",
+    "DMA [5]"
+   ]
+  },
+  {
+   "name": "RFREQ",
+   "wave": "=.z.......",
+   "data": [
+    "previous cycle [1]"
+   ]
+  },
+  {
+   "name": "BREQ",
+   "wave": "z...x.=.z.",
+   "data": [
+    "550 ns [5]"
+   ]
+  },
+  {
+   "name": "BUSRQ",
+   "wave": "z...=.z...",
+   "data": [
+    "200-320 ns [3]"
+   ]
+  }
+ ],
+ "head": {
+  "text": "Bus arbiter Example 3: CPU and DMA at once, previous cycle was refresh (ND-06.016.01 p94, no figure number)"
+ },
+ "foot": {
+  "text": "[n] = step table row. Line = no request; grey hatch = waiting (ND: hatched); box = bus allocated. Not to scale."
+ },
+ "config": {
+  "hscale": 2
+ }
+}

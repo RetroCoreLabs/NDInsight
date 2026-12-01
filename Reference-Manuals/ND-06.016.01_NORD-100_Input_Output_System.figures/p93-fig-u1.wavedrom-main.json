@@ -1,0 +1,40 @@
+{
+ "signal": [
+  {
+   "name": "PHASE",
+   "wave": "2.8.5.9.",
+   "data": [
+    "none [1]",
+    "ALLOCATION wait [2]",
+    "TRANSFER [3]",
+    "RELEASE [4]"
+   ]
+  },
+  {
+   "name": "BUSRQ",
+   "wave": "z.x.=.z.",
+   "data": [
+    "bus allocated to CPU [3]"
+   ]
+  },
+  {
+   "name": "ND marker",
+   "wave": "=.=.=.=.",
+   "data": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ]
+  }
+ ],
+ "head": {
+  "text": "Bus arbiter example, BUSRQ only (ND-06.016.01 p93, no figure number)"
+ },
+ "foot": {
+  "text": "[n] = step table row. Middle line = no request; hatched = request waiting; box = bus allocated. Not to scale."
+ },
+ "config": {
+  "hscale": 3
+ }
+}

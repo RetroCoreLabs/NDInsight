@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="560" viewBox="0 0 760 560" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#000"/></marker><marker id="s" markerWidth="9" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M9,0 L0,4 L9,8 z" fill="#000"/></marker></defs>
+<rect width="760" height="560" fill="#fff"/>
+<text x="20" y="22" text-anchor="start" font-size="12" fill="#000" xml:space="preserve" font-style="italic">p54 (I-3-24) - programmed input from a PIO interface (no figure number in ND&#x27;s manual)</text>
+<circle cx="60" cy="85" r="14" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="60" y="89" text-anchor="middle" font-size="12" fill="#000" xml:space="preserve">1</text>
+<rect x="110" y="55" width="250" height="60" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="118" y="81.5" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">INITIATE TRANSFER</text>
+<text x="118" y="96.5" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">- SET BIT 2 IN ICR</text>
+<polyline points="235,115 235,175" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="430,345 430,135 239,135" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="110" y="175" width="250" height="75" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="118" y="201.5" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">READ INPUT CHANNEL STATUS</text>
+<text x="118" y="216.5" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">REGISTER</text>
+<text x="118" y="231.5" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">- ISR → A REGISTER</text>
+<polyline points="235,250 235,290" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polygon points="235,290.0 360.0,345 235,400.0 110.0,345" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="235" y="334.0" text-anchor="middle" font-size="12" fill="#000" xml:space="preserve">INPUT DATA</text>
+<text x="235" y="349.0" text-anchor="middle" font-size="12" fill="#000" xml:space="preserve">READY</text>
+<text x="235" y="364.0" text-anchor="middle" font-size="12" fill="#000" xml:space="preserve">- ISR BIT 3 = “1”?</text>
+<polyline points="360,345 430,345" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="385" y="338" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">NO</text>
+<polyline points="235,400 235,455" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="247" y="425" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">YES</text>
+<rect x="110" y="455" width="250" height="75" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="118" y="481.5" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">READ INPUT CHANNEL DATA REG.</text>
+<text x="118" y="511.5" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">- IDR → A REGISTER</text>
+<path d="M102,165 Q92,165 92,175 L92,275.0 Q92,285.0 82,285.0 Q92,285.0 92,295.0 L92,395 Q92,405 102,405" fill="none" stroke="#000" stroke-width="1"/>
+<circle cx="55" cy="285" r="14" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="55" y="289" text-anchor="middle" font-size="12" fill="#000" xml:space="preserve">2</text>
+<circle cx="60" cy="492" r="14" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="60" y="496" text-anchor="middle" font-size="12" fill="#000" xml:space="preserve">3</text>
+<text x="470" y="135" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">ICR: Input channel control register</text>
+<text x="470" y="163" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">ISR: Input channel status register</text>
+<text x="470" y="191" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">IDR: Input channel data register</text>
+<rect x="367.0" y="76" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="375" y="89" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<rect x="367.0" y="203" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="375" y="216" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">2</text>
+<rect x="227.0" y="288" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="235" y="301" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">3</text>
+<rect x="437.0" y="231" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="445" y="244" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">4</text>
+<rect x="367.0" y="483" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="375" y="496" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">5</text>
+</svg>

@@ -1,0 +1,38 @@
+@startuml
+' ND-06.016.01 p80 (no figure number). [n] = row n of the step table on the figure page. Path: error.
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 0
+skinparam ArrowColor #000000
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.2
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #000000
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneTitleFontSize 13
+skinparam swimlaneWidth 250
+title p80 - handling of I/O interface interrupts (no figure number in ND's manual) - path: status not OK\n[n] = step table row. Another device goes to I/O DRIVER 2 instead (row 3/9), whose box is cut off on ND's page.
+
+|INTERRUPT LEVEL PROGRAM|
+start
+:<back:#BFDFFF>[1]</back> Execute IDENT <PL >
+to identify the interrupt source;
+:<back:#BFDFFF>[2]</back> Use IDENT CODE in A register
+to separate device drivers;
+|I/O DRIVER 1|
+:<back:#BFDFFF>[4]</back> I/O DRIVER 1
+Check INTERRUPT REASON
+by reading STATUS-REG.;
+if (<back:#BFDFFF>[5]</back> STATUS OK?) then (NO)
+  :<back:#BFDFFF>[6]</back> JUMP
+  ERROR
+  ROUTIN[E]
+  //last letter hidden by the box edge//;
+  stop
+else (YES)
+  :not this path (READ DATA or OUTPUT DATA);
+  stop
+endif
+@enduml

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1190" viewBox="0 0 900 1190" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#000"/></marker><marker id="s" markerWidth="9" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M9,0 L0,4 L9,8 z" fill="#000"/></marker></defs>
+<rect width="900" height="1190" fill="#fff"/>
+<text x="20" y="22" text-anchor="start" font-size="12" fill="#000" xml:space="preserve" font-style="italic">p79 (I-4-15) - Interrupt Generation Level 12 (no figure number in ND&#x27;s manual)</text>
+<text x="60" y="48" text-anchor="start" font-size="13" fill="#000" xml:space="preserve" font-style="italic">Interrupt Generation Level 12</text>
+<polyline points="90,80 90,610" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="7,5"/>
+<polyline points="170,80 170,610" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="7,5"/>
+<text x="140" y="72" text-anchor="middle" font-size="11" fill="#000" xml:space="preserve">NORD-100 BUS</text>
+<polyline points="130,95 130,607" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="130,612 130,640" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="7,5" marker-end="url(#a)"/>
+<polyline points="130,628 130,652" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="190,78 190,570 880,570" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="260" y="560" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">IN INTERFACE</text>
+<rect x="360" y="265" width="50" height="60" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="385,265 385,325" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="385,268 362,295 385,322" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="385" y="342" text-anchor="middle" font-size="11" fill="#000" xml:space="preserve">AND</text>
+<polyline points="360,295 133,295" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="210" y="287" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">BINT12</text>
+<polyline points="410,280 440,280 440,92 520,92" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="455" y="84" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">INTEN</text>
+<rect x="520" y="82" width="60" height="20" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="550" y="97" text-anchor="middle" font-size="11" fill="#000" xml:space="preserve">1</text>
+<path d="M520,102 L520,140 Q535,132 550,140 Q565,148 580,142 L580,102" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="524,118 576,118" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="7,5"/>
+<path d="M520,190 L520,152 Q535,144 550,152 Q565,160 580,154 L580,190 Z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M520,255 L520,240 L580,240 L580,255" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="520" y="240" width="60" height="55" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="520" y="295" width="60" height="20" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="550" y="310" text-anchor="middle" font-size="11" fill="#000" xml:space="preserve">1</text>
+<path d="M520,315 L520,340 Q535,332 550,340 Q565,348 580,342 L580,315" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M520,395 L520,352 Q535,344 550,352 Q565,360 580,354 L580,395 Z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="410,305 520,305" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="470" y="297" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">RFT</text>
+<text x="595" y="97" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">Input Control Register</text>
+<rect x="700" y="285" width="150" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="775.0" y="301.5" text-anchor="middle" font-size="12" fill="#000" xml:space="preserve">INPUT DATA</text>
+<text x="775.0" y="316.5" text-anchor="middle" font-size="12" fill="#000" xml:space="preserve">REGISTER</text>
+<polyline points="700,305 595,305" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="640" y="297" text-anchor="middle" font-size="11" fill="#000" xml:space="preserve">DA</text>
+<text x="560" y="430" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">DA</text>
+<text x="560" y="450" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">RFT</text>
+<text x="560" y="470" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">INTEN</text>
+<text x="560" y="490" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">PL</text>
+<text x="560" y="510" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">BINT12</text>
+<text x="625" y="430" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">: Data Available</text>
+<text x="625" y="450" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">: Ready for transfer,bit 3 in status register</text>
+<text x="625" y="470" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">: Internai enable</text>
+<text x="625" y="490" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">: Current running level</text>
+<text x="625" y="510" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">: Interrupt.request level 12</text>
+<polyline points="40,610 800,610 800,1000" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="640" y="640" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">IN CPU</text>
+<rect x="40" y="652" width="70" height="36" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="110" y="652" width="40" height="36" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="130" y="675" text-anchor="middle" font-size="11" fill="#000" xml:space="preserve">1</text>
+<path d="M150,652 L330,652 M345,652 L400,652 L400,688 L345,688 M330,688 L150,688" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="7,5"/>
+<path d="M330,648 Q322,660 332,670 Q342,680 334,692 M345,648 Q337,660 347,670 Q357,680 349,692" fill="none" stroke="#000" stroke-width="1"/>
+<text x="410" y="675" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">PID</text>
+<text x="152" y="646" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">12</text>
+<polyline points="130,688 130,712" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polygon points="130,712.0 210.0,752 130,792.0 50.0,752" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="130" y="756.0" text-anchor="middle" font-size="12" fill="#000" xml:space="preserve">ION ?</text>
+<polyline points="210,752 250,752" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="215" y="742" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">NO</text>
+<rect x="250" y="732" width="120" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="258" y="756.0" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">DO NOTHING</text>
+<polyline points="130,792 130,822" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="142" y="810" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">YES</text>
+<polygon points="130,822.0 220.0,862 130,902.0 40.0,862" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="130" y="858.5" text-anchor="middle" font-size="12" fill="#000" xml:space="preserve">IS</text>
+<text x="130" y="873.5" text-anchor="middle" font-size="12" fill="#000" xml:space="preserve">PIE.BIT 12=“1”</text>
+<polyline points="220,862 250,862" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="222" y="852" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">NO</text>
+<rect x="250" y="842" width="120" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="258" y="866.0" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">DO NOTHING</text>
+<polyline points="130,902 130,932" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polygon points="130,932.0 210.0,972 130,1012.0 50.0,972" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="130" y="968.5" text-anchor="middle" font-size="12" fill="#000" xml:space="preserve">IS</text>
+<text x="130" y="983.5" text-anchor="middle" font-size="12" fill="#000" xml:space="preserve">PL ≥ 12</text>
+<polyline points="210,972 260,972" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="220" y="962" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">NO</text>
+<rect x="260" y="935" width="120" height="75" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="268" y="955" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">START LEVEL</text>
+<text x="268" y="970" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">CHANGE</text>
+<polyline points="130,1012 130,1040" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="60" y="1040" width="140" height="70" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="68" y="1058" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">SAVE THE INTER-</text>
+<text x="68" y="1073" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">RUPT UNTIL</text>
+<text x="68" y="1088" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">PL &lt; 12</text>
+<path d="M420,705 Q430,705 430,715 L430,902.5 Q430,912.5 440,912.5 Q430,912.5 430,922.5 L430,1110 Q430,1120 420,1120" fill="none" stroke="#000" stroke-width="1"/>
+<text x="450" y="912" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">DECODED BY HARDWARE</text>
+<rect x="20" y="705" width="8" height="415" fill="#1B8A8A"/>
+<rect x="20" y="1150" width="14" height="14" fill="#D4EFEF" stroke="#1B8A8A"/>
+<text x="42" y="1162" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">teal bar = the part ND&#x27;s brace marks &quot;DECODED BY HARDWARE&quot;; grey = interface and bus (no ND phase name)</text>
+<rect x="20" y="80" width="8" height="610" fill="#BBBBBB"/>
+<rect x="617.0" y="111" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="625" y="124" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<rect x="617.0" y="241" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="625" y="254" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">2</text>
+<rect x="652.0" y="321" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="660" y="334" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">3</text>
+<rect x="462.0" y="306" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="470" y="319" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">4</text>
+<rect x="377.0" y="241" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="385" y="254" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">5</text>
+<rect x="242.0" y="301" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="250" y="314" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">6</text>
+<rect x="104.0" y="621" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="112" y="634" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">7</text>
+<rect x="167.0" y="661" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="175" y="674" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">8</text>
+<rect x="52.0" y="743" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="60" y="756" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">9</text>
+<rect x="378.5" y="743" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="390" y="756" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">10</text>
+<rect x="38.5" y="853" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="50" y="866" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">11</text>
+<rect x="378.5" y="853" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="390" y="866" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">12</text>
+<rect x="38.5" y="963" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="50" y="976" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">13</text>
+<rect x="388.5" y="963" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="400" y="976" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">14</text>
+<rect x="203.5" y="1066" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="215" y="1079" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">15</text>
+</svg>

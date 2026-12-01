@@ -1,0 +1,72 @@
+{
+ "signal": [
+  {
+   "name": "PHASE",
+   "wave": "x.z.5.....5.5...5.x.....",
+   "data": [
+    "TRANSFER: CPU [2]",
+    "refresh [5]",
+    "DMA [6]",
+    "CPU [8]"
+   ]
+  },
+  {
+   "name": "",
+   "node": "............a.........b."
+  },
+  {
+   "name": "RFREQ",
+   "wave": "=.z.....x.=.z......|..=.",
+   "data": [
+    "earlier (dashed in ND)",
+    "320 ns [5]",
+    ""
+   ]
+  },
+  {
+   "name": "",
+   "node": "......c...............d."
+  },
+  {
+   "name": "BREQ",
+   "wave": "=.z...x.....=...z..|..=.",
+   "data": [
+    "earlier (dashed in ND)",
+    "550 ns [6]",
+    ""
+   ]
+  },
+  {
+   "name": "BUSRQ",
+   "wave": "=.z.=.....z...x.=.z|",
+   "data": [
+    "earlier (dashed in ND)",
+    "200 - 320ns [2]",
+    "200 -320 ns [8]"
+   ]
+  },
+  {
+   "name": "",
+   "node": "..h.......e.....f..."
+  },
+  {
+   "name": "",
+   "node": "..g."
+  }
+ ],
+ "edge": [
+  "a<->b [9] ≈ 15 µs",
+  "c<->d [10] * 6 µs (10mb disk)",
+  "e<->f [7] depends on CPU activity",
+  "g-|>h [1] previous allocation released"
+ ],
+ "head": {
+  "text": "Bus arbiter Example 1: CPU requests the bus first (ND-06.016.01 p93, no figure number)"
+ },
+ "foot": {
+  "text": "[n] = step table row. Line = no request; grey hatch = waiting (ND: hatched); box = bus allocated. Not to scale."
+ },
+ "config": {
+  "hscale": 2
+ }
+}

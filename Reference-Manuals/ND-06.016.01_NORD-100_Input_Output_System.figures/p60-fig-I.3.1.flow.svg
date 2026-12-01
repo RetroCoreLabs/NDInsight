@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="1000" viewBox="0 0 860 1000" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#000"/></marker><marker id="s" markerWidth="9" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M9,0 L0,4 L9,8 z" fill="#000"/></marker></defs>
+<rect width="860" height="1000" fill="#fff"/>
+<text x="20" y="22" text-anchor="start" font-size="12" fill="#000" xml:space="preserve" font-style="italic">Figure I.3.1 (p60, I-3-30) - DMA Transfer in Three Steps</text>
+<polygon points="220,70 238,52 638,52 620,70" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polygon points="620,70 638,52 638,272 620,290" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="220" y="70" width="400" height="220" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="246" y="105" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">DMA TRANSFER INITIALIZATION:</text>
+<text x="246" y="135" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">A → MAR          % Memory Address Register</text>
+<text x="246" y="165" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">A → BAR          % Block address register</text>
+<text x="246" y="195" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">A → WC            % Word count register</text>
+<text x="246" y="225" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">A → CW            % Control word register</text>
+<path d="M200,60 Q190,60 190,70 L190,165.0 Q190,175.0 180,175.0 Q190,175.0 190,185.0 L190,280 Q190,290 200,290" fill="none" stroke="#000" stroke-width="1"/>
+<text x="110" y="180" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">STEP 1</text>
+<polygon points="400,290 440,290 440,340 470,340 420,385 370,340 400,340" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="440,340 452,330 470,340" fill="none" stroke="#000" stroke-width="1"/>
+<path d="M330,640 L70,640 Q55,640 55,625 L55,345 Q55,330 70,330 L300,330" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M345,625 L85,625 Q72,625 72,612 L72,358 Q72,345 85,345 L300,345" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="300,316 300,359 385,384" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="240" y="618" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">NO</text>
+<polygon points="220,385 238,367 638,367 620,385" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polygon points="620,385 638,367 638,542 620,560" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="220" y="385" width="400" height="175" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="246" y="410" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">DMA TRANSFER</text>
+<text x="246" y="440" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">READ DEVICE:</text>
+<text x="246" y="455" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">                       Device data → Interface → Memory</text>
+<text x="246" y="485" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">WRITE DEVICE: Memory (MAR) → Interface → Device</text>
+<text x="246" y="500" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">           MAR + 1 → MAR</text>
+<text x="246" y="515" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">           WC - 1 → WC</text>
+<path d="M200,375 Q190,375 190,385 L190,527.5 Q190,537.5 180,537.5 Q190,537.5 190,547.5 L190,690 Q190,700 200,700" fill="none" stroke="#000" stroke-width="1"/>
+<text x="110" y="545" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">STEP 2</text>
+<polyline points="420,560 420,585" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="440,560 440,578" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="430,580 450,572 550,625 530,635" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polygon points="430,580.0 530.0,635 430,690.0 330.0,635" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="430" y="639.0" text-anchor="middle" font-size="12" fill="#000" xml:space="preserve">WC = 0?</text>
+<polyline points="430,690 430,735" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="450,680 450,730" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="395" y="716" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">YES</text>
+<polygon points="220,735 238,717 638,717 620,735" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polygon points="620,735 638,717 638,887 620,905" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="220" y="735" width="400" height="170" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="246" y="765" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">DMA TRANSFER                       QUALITY CHECK</text>
+<text x="246" y="780" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">FINISHED</text>
+<text x="246" y="810" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">STATUS REGISTER → A</text>
+<text x="246" y="840" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">MAR <tspan dy="4" font-size="9">end</tspan><tspan dy="-4"> </tspan> → A</text>
+<text x="246" y="870" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">MAR <tspan dy="4" font-size="9">end</tspan><tspan dy="-4"> </tspan> - MAR<tspan dy="4" font-size="9">start</tspan><tspan dy="-4"> </tspan> = WC <tspan dy="4" font-size="9">start</tspan><tspan dy="-4"> </tspan></text>
+<path d="M200,725 Q190,725 190,735 L190,805.0 Q190,815.0 180,815.0 Q190,815.0 190,825.0 L190,895 Q190,905 200,905" fill="none" stroke="#000" stroke-width="1"/>
+<text x="110" y="820" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">STEP 3</text>
+<circle cx="640" cy="760" r="3" fill="#000"/>
+<polyline points="640,760 720,760" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="690" y="752" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">OK?</text>
+<circle cx="640" cy="860" r="3" fill="#000"/>
+<polyline points="640,860 720,860" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="686" y="852" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">OK?</text>
+<polyline points="720,755 720,955" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="726" y="900" text-anchor="start" font-size="12" fill="#000" xml:space="preserve">YES</text>
+<text x="720" y="975" text-anchor="middle" font-size="11" fill="#000" xml:space="preserve">Initiate next transfer</text>
+<text x="220" y="935" text-anchor="start" font-size="13" fill="#000" xml:space="preserve" font-style="italic">Figure I.3.1: DMA Transfer in Three Steps</text>
+<rect x="592.0" y="101" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="600" y="114" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<rect x="592.0" y="411" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="600" y="424" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">2</text>
+<rect x="592.0" y="511" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="600" y="524" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">3</text>
+<rect x="472.0" y="626" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="480" y="639" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">4</text>
+<rect x="142.0" y="631" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="150" y="644" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">5</text>
+<rect x="592.0" y="761" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="600" y="774" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">6</text>
+<rect x="592.0" y="831" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="600" y="844" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">7</text>
+<rect x="592.0" y="866" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="600" y="879" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">8</text>
+<rect x="737.0" y="751" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="745" y="764" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">9</text>
+<rect x="733.5" y="921" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="745" y="934" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">10</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="250" viewBox="0 0 1120 250" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<defs><pattern id="hatch" width="7" height="10" patternUnits="userSpaceOnUse"><line x1="3" y1="0" x2="3" y2="10" stroke="#000" stroke-width="1.3"/></pattern><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#000"/></marker></defs>
+<rect width="1120" height="250" fill="#fff"/>
+<text x="20.0" y="24.0" text-anchor="start" font-size="13" font-weight="bold" >Figure VI.3.3: Upper Left Corner of a BEX Module seen from the Top of the Module</text>
+<rect x="40" y="44" width="1030" height="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<rect x="34" y="47" width="6" height="12" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M1070,40 q10,10 -2,22 q-8,10 4,22" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="70" y="62" width="54" height="54" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<circle cx="97" cy="86" r="16" fill="none" stroke="#000" stroke-width="1.3"/>
+<rect x="148" y="62" width="54" height="54" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<circle cx="175" cy="86" r="16" fill="none" stroke="#000" stroke-width="1.3"/>
+<rect x="225" y="62" width="54" height="54" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<circle cx="252" cy="86" r="16" fill="none" stroke="#000" stroke-width="1.3"/>
+<rect x="303" y="62" width="54" height="54" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<circle cx="330" cy="86" r="16" fill="none" stroke="#000" stroke-width="1.3"/>
+<rect x="380" y="62" width="54" height="54" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<circle cx="407" cy="86" r="16" fill="none" stroke="#000" stroke-width="1.3"/>
+<rect x="458" y="62" width="54" height="54" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<circle cx="485" cy="86" r="16" fill="none" stroke="#000" stroke-width="1.3"/>
+<rect x="535" y="62" width="122" height="54" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<rect x="553" y="68" width="86" height="40" fill="none" stroke="#000" stroke-width="1.2"/>
+<circle cx="568" cy="88" r="15" fill="none" stroke="#000" stroke-width="1.2"/>
+<circle cx="596" cy="88" r="15" fill="none" stroke="#000" stroke-width="1.2"/>
+<circle cx="624" cy="88" r="15" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="690" y="62" width="122" height="54" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<rect x="708" y="68" width="86" height="40" fill="none" stroke="#000" stroke-width="1.2"/>
+<circle cx="723" cy="88" r="15" fill="none" stroke="#000" stroke-width="1.2"/>
+<circle cx="751" cy="88" r="15" fill="none" stroke="#000" stroke-width="1.2"/>
+<circle cx="779" cy="88" r="15" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="845" y="62" width="122" height="54" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<rect x="863" y="68" width="86" height="40" fill="none" stroke="#000" stroke-width="1.2"/>
+<circle cx="878" cy="88" r="15" fill="none" stroke="#000" stroke-width="1.2"/>
+<circle cx="906" cy="88" r="15" fill="none" stroke="#000" stroke-width="1.2"/>
+<circle cx="934" cy="88" r="15" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="72.0" y="140.0" text-anchor="start" font-size="12" font-weight="normal" >Most</text>
+<text x="175.0" y="140.0" text-anchor="start" font-size="12" font-weight="normal" >Least</text>
+<text x="222.0" y="140.0" text-anchor="start" font-size="12" font-weight="normal" >Most</text>
+<text x="330.0" y="140.0" text-anchor="start" font-size="12" font-weight="normal" >Least</text>
+<text x="380.0" y="140.0" text-anchor="start" font-size="12" font-weight="normal" >Most</text>
+<text x="485.0" y="140.0" text-anchor="start" font-size="12" font-weight="normal" >Least</text>
+<path d="M66,146 Q66,154 76,154 L128.0,154 Q136.0,154 136.0,162 Q136.0,154 144.0,154 L196,154 Q206,154 206,146" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="70.0" y="185.0" text-anchor="start" font-size="12" font-weight="normal" >Lower Limit</text>
+<text x="70.0" y="203.0" text-anchor="start" font-size="12" font-weight="normal" >Switches</text>
+<rect x="171.5" y="157.0" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="180.0" y="170.5" text-anchor="middle" font-size="11" font-weight="bold">3</text>
+<path d="M218,146 Q218,154 228,154 L281.0,154 Q289.0,154 289.0,162 Q289.0,154 297.0,154 L350,154 Q360,154 360,146" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="222.0" y="185.0" text-anchor="start" font-size="12" font-weight="normal" >Upper Limit</text>
+<text x="222.0" y="203.0" text-anchor="start" font-size="12" font-weight="normal" >Switches</text>
+<rect x="324.5" y="157.0" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="333.0" y="170.5" text-anchor="middle" font-size="11" font-weight="bold">4</text>
+<path d="M376,146 Q376,154 386,154 L438.0,154 Q446.0,154 446.0,162 Q446.0,154 454.0,154 L506,154 Q516,154 516,146" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="380.0" y="185.0" text-anchor="start" font-size="12" font-weight="normal" >Base switches</text>
+<rect x="481.5" y="157.0" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="490.0" y="170.5" text-anchor="middle" font-size="11" font-weight="bold">5</text>
+<path d="M530,146 Q530,154 540,154 L587.0,154 Q595.0,154 595.0,162 Q595.0,154 603.0,154 L650,154 Q660,154 660,146" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="534.0" y="185.0" text-anchor="start" font-size="12" font-weight="normal" >Lower Limit</text>
+<text x="534.0" y="203.0" text-anchor="start" font-size="12" font-weight="normal" >Display</text>
+<rect x="630.5" y="157.0" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="639.0" y="170.5" text-anchor="middle" font-size="11" font-weight="bold">6</text>
+<path d="M684,146 Q684,154 694,154 L742.0,154 Q750.0,154 750.0,162 Q750.0,154 758.0,154 L806,154 Q816,154 816,146" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="688.0" y="185.0" text-anchor="start" font-size="12" font-weight="normal" >Upper Limit</text>
+<text x="688.0" y="203.0" text-anchor="start" font-size="12" font-weight="normal" >Display</text>
+<rect x="785.5" y="157.0" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="794.0" y="170.5" text-anchor="middle" font-size="11" font-weight="bold">7</text>
+<path d="M840,146 Q840,154 850,154 L897.0,154 Q905.0,154 905.0,162 Q905.0,154 913.0,154 L960,154 Q970,154 970,146" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="844.0" y="185.0" text-anchor="start" font-size="12" font-weight="normal" >Base Display</text>
+<rect x="940.5" y="157.0" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="949.0" y="170.5" text-anchor="middle" font-size="11" font-weight="bold">8</text>
+<rect x="11.5" y="44.0" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="20.0" y="57.5" text-anchor="middle" font-size="11" font-weight="bold">1</text>
+<rect x="88.5" y="27.0" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="97.0" y="40.5" text-anchor="middle" font-size="11" font-weight="bold">2</text>
+<text x="20.0" y="240.0" text-anchor="start" font-size="11" font-weight="normal" >Blue pill = element table row. Seen from the top edge of the card: the bar is the card edge.</text>
+</svg>

@@ -1,0 +1,33 @@
+@startuml
+' ND-06.016.01 p54 (no figure number). [n] = row n of the step table on the figure page. Path: main (the NO answer loops back).
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 0
+skinparam ArrowColor #000000
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.2
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #000000
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneTitleFontSize 13
+skinparam swimlaneWidth 250
+title p54 - programmed input from a PIO interface (no figure number in ND's manual)\n[n] = step table row. One path: the NO answer only repeats steps 2-3.
+
+|PROGRAM (CPU)|
+start
+:<back:#BFDFFF>[1]</back> INITIATE TRANSFER
+- SET BIT 2 IN ICR
+//ND step 1//;
+repeat
+  :<back:#BFDFFF>[2]</back> READ INPUT CHANNEL STATUS
+  REGISTER
+  - ISR → A REGISTER
+  //ND step 2//;
+repeat while (<back:#BFDFFF>[3]</back> INPUT DATA READY\n- ISR BIT 3 = "1"?) is (<back:#BFDFFF>[4]</back> NO) not (YES)
+:<back:#BFDFFF>[5]</back> READ INPUT CHANNEL DATA REG.
+- IDR → A REGISTER
+//ND step 3//;
+stop
+@enduml

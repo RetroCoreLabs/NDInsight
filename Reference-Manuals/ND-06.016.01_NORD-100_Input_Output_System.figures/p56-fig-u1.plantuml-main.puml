@@ -1,0 +1,32 @@
+@startuml
+' ND-06.016.01 p56 (no figure number). [n] = row n of the step table on the figure page. Path: main (the NO answer loops back).
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 0
+skinparam ArrowColor #000000
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.2
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #000000
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneTitleFontSize 13
+skinparam swimlaneWidth 250
+title p56 - programmed output to a PIO interface (no figure number in ND's manual)\n[n] = step table row. One path: the NO answer only repeats steps 1-2.
+
+|PROGRAM (CPU)|
+start
+repeat
+  :<back:#BFDFFF>[1]</back> READ OUTPUT CH. STATUS REGISTER
+  - OSR → A REGISTER
+  //ND step 1//;
+repeat while (<back:#BFDFFF>[2]</back> IS OUTPUT DATA\nREGISTER READY?\n-OSR BIT 3 = "1") is (<back:#BFDFFF>[3]</back> NO) not (YES)
+:<back:#BFDFFF>[4]</back> OUTPUT DATA
+- A REGISTER → ODR
+//ND step 2//;
+:<back:#BFDFFF>[5]</back> ACTIVATE OUTPUT TRANSFER
+- SET BIT 2 IN OCR
+//ND step 3//;
+stop
+@enduml

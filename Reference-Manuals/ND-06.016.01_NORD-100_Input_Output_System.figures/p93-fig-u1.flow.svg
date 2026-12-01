@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="308" viewBox="0 0 1100 308" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<defs><pattern id="hatch" width="7" height="10" patternUnits="userSpaceOnUse"><line x1="3" y1="0" x2="3" y2="10" stroke="#000" stroke-width="1.3"/></pattern><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#000"/></marker></defs>
+<rect width="1100" height="308" fill="#fff"/>
+<text x="20.0" y="26.0" text-anchor="start" font-size="13" font-weight="bold" >Bus arbiter example: one CPU bus request (ND-06.016.01 p93, no figure number)</text>
+<text x="20.0" y="95.0" text-anchor="start" font-size="13" font-weight="bold" >BUSRQ</text>
+<line x1="235.5" y1="90" x2="496.8" y2="90" stroke="#000" stroke-width="1.4"/>
+<rect x="496.8" y="74" width="167.7" height="32" fill="url(#hatch)"/>
+<line x1="664.5" y1="74" x2="664.5" y2="106" stroke="#000" stroke-width="1.4"/>
+<line x1="496.8" y1="74" x2="826.8" y2="74" stroke="#000" stroke-width="1.6"/>
+<line x1="496.8" y1="106" x2="826.8" y2="106" stroke="#000" stroke-width="1.6"/>
+<line x1="496.8" y1="74" x2="496.8" y2="106" stroke="#000" stroke-width="1.6"/>
+<line x1="826.8" y1="74" x2="826.8" y2="106" stroke="#000" stroke-width="1.6"/>
+<line x1="826.8" y1="90" x2="978.0" y2="90" stroke="#000" stroke-width="1.4"/>
+<rect x="348.0" y="129.0" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="356.5" y="142.5" text-anchor="middle" font-size="11" font-weight="bold">1</text>
+<rect x="568.0" y="129.0" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="576.5" y="142.5" text-anchor="middle" font-size="11" font-weight="bold">2</text>
+<rect x="730.2" y="129.0" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="738.8" y="142.5" text-anchor="middle" font-size="11" font-weight="bold">3</text>
+<rect x="909.0" y="129.0" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="917.5" y="142.5" text-anchor="middle" font-size="11" font-weight="bold">4</text>
+<text x="20.0" y="202.0" text-anchor="start" font-size="12" font-weight="normal" >Circled numbers under the line are ND&#x27;s markers 1-4; the blue pills carry the same numbers (= step table rows).</text>
+<text x="20.0" y="220.0" text-anchor="start" font-size="12" font-weight="normal" >Line = no request. Box = request active. Hatched part = waiting for the bus. Open part = bus allocated. Not to scale.</text>
+</svg>

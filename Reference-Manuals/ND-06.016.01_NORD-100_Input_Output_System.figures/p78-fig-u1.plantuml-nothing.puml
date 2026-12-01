@@ -1,0 +1,42 @@
+@startuml
+' ND-06.016.01 p78 (no figure number). [n] = row n of the step table on the figure page. Path: nothing.
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 0
+skinparam ArrowColor #000000
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.2
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #000000
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneTitleFontSize 13
+skinparam swimlaneWidth 250
+title Interrupt Generation Level 11 (ND-06.016.01 p78, no figure number) - path: DO NOTHING (interrupt system off, or level not enabled in PIE)\n[n] = step table row. Grey boxes: interface and bus. Teal boxes: the part ND's brace marks "HARDWARE DECODED".
+
+|INTERFACE|
+start
+:<back:#BFDFFF>[1]</back> INTEN = 1 (bit 0 of CONTROL REGISTER);<<#EEEEEE>>
+:<back:#BFDFFF>[2]</back> WCZ from WORD COUNTER
+(word counter is zero) sets bit 3: RFT = 1;<<#EEEEEE>>
+:<back:#BFDFFF>[3/4]</back> RFT on to the gate;<<#EEEEEE>>
+:<back:#BFDFFF>[5]</back> AND gate: INTEN and RFT;<<#EEEEEE>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[6]</back> BINT11 (interrupt request level 11);<<#EEEEEE>>
+|CPU|
+:<back:#BFDFFF>[7]</back> BINT11 enters the CPU;<<#EEEEEE>>
+:<back:#BFDFFF>[8]</back> PID bit 11 set to 1;<<#EEEEEE>>
+if (<back:#BFDFFF>[9]</back> ION?) then (NO)
+  :<back:#BFDFFF>[10]</back> DO NOTHING;<<#D4EFEF>>
+  stop
+else (YES)
+  if (<back:#BFDFFF>[11]</back> PIE Bit 11 ="1") then (NO)
+    :<back:#BFDFFF>[12]</back> DO NOTHING;<<#D4EFEF>>
+    stop
+  else (no label printed)
+    :not this path (see level change / wait);
+    stop
+  endif
+endif
+@enduml

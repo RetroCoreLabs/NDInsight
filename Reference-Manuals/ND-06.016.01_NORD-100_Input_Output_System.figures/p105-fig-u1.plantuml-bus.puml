@@ -1,0 +1,39 @@
+@startuml
+' ND-06.016.01 flowchart on p105, no figure number (PDF p105). [n] = row n of the step table on p105-fig-u1.md
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 0
+skinparam ArrowColor #000000
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.2
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #000000
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneTitleFontSize 13
+skinparam swimlaneWidth 330
+title IOXXT, path: bus transfer (ND-06.016.01 p105, no figure number)\n[n] = step table row. ND draws the boxes as 3-D slabs.
+|CPU microprogram|
+start
+:<back:#BFDFFF>[1]</back> IOXXT;
+if (<back:#BFDFFF>[2]</back> RTC
+DEV. NO: 10<sub>8</sub>) then (YES)
+  :(see the RTC diagram);
+  detach
+else (<back:#BFDFFF>[4]</back> NO)
+endif
+if (<back:#BFDFFF>[5]</back> IS THIS
+ACCESS TO TERM no.1
+DEV.no. 300<sub>8</sub> ?) then (YES)
+  :(see the term1 diagram);
+  detach
+else (<back:#BFDFFF>[7]</back> NO)
+endif
+:<back:#BFDFFF>[8]</back> BUS TRANSFER
+-INITIATE TRANSFER TO
+I/O INTERFACE VIA
+NORD-100 BUS
+//continues in Fig. III.2.3 (p106)//;
+stop
+@enduml

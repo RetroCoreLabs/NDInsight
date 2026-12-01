@@ -1,0 +1,53 @@
+{
+ "signal": [
+  {
+   "name": "PHASE",
+   "wave": "5.z.5.5.5.x.....",
+   "data": [
+    "CPU (previous) [1]",
+    "TRANSFER: refresh [3]",
+    "CPU [5]",
+    "DMA [6]"
+   ]
+  },
+  {
+   "name": "RFREQ",
+   "wave": "z...=.z....|",
+   "data": [
+    "320 ns [3]"
+   ]
+  },
+  {
+   "name": "",
+   "node": "....c.........d."
+  },
+  {
+   "name": "BREQ",
+   "wave": "z...x...=.z..|=.",
+   "data": [
+    "650 ns [6]",
+    ""
+   ]
+  },
+  {
+   "name": "BUSRQ",
+   "wave": "=.z.x.=.z....|",
+   "data": [
+    "previous cycle [1]",
+    "200-320ns. [5]"
+   ]
+  }
+ ],
+ "edge": [
+  "c<->d [7] 1.4 µs (37.5 - 288 mb disk)"
+ ],
+ "head": {
+  "text": "Bus arbiter Example 2: all requests at once, CPU had the previous cycle (ND-06.016.01 p94, no figure number)"
+ },
+ "foot": {
+  "text": "[n] = step table row. Line = no request; grey hatch = waiting (ND: hatched); box = bus allocated. Not to scale."
+ },
+ "config": {
+  "hscale": 2
+ }
+}

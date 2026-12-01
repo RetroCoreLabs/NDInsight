@@ -1,0 +1,28 @@
+@startuml
+' ND-06.016.01 PDF p34: IOXT input transfer picture. [n] = step table row.
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 0
+skinparam ArrowColor #000000
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.2
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #000000
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneTitleFontSize 13
+skinparam swimlaneWidth 250
+title IOXT INPUT (ND-06.016.01 PDF p34, no ND figure number)\n[n] = step table row. Lanes = the two sides of ND's dashed CPU / I/O SYSTEM line.
+
+|CPU|
+start
+:<back:#BFDFFF>[1]</back> IOXT in the instruction register\nT register = device register address\nbit 0 = "0" (even)\n//IOXT box has no line in ND's picture//;
+:<back:#BFDFFF>[2]</back> address sent across\n(solid arrow, filled head);
+|I/O SYSTEM|
+:<back:#BFDFFF>[2]</back> Specified I/O device register\nis picked out;
+:<back:#BFDFFF>[3]</back> register content sent back\n(line from the top edge, no dot);
+|CPU|
+:<back:#BFDFFF>[3]</back> loaded into A REGISTER\n(filled arrowhead into A);
+stop
+@enduml

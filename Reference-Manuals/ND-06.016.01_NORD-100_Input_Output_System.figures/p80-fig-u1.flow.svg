@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="880" viewBox="0 0 760 880" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#000"/></marker><marker id="s" markerWidth="9" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M9,0 L0,4 L9,8 z" fill="#000"/></marker></defs>
+<rect width="760" height="880" fill="#fff"/>
+<text x="20" y="22" text-anchor="start" font-size="12" fill="#000" xml:space="preserve" font-style="italic">p80 (I-4-16) - handling of I/O interface interrupts (no figure number in ND&#x27;s manual)</text>
+<path d="M180,60 Q170,60 170,70 L170,150.0 Q170,160.0 160,160.0 Q170,160.0 170,170.0 L170,250 Q170,260 180,260" fill="none" stroke="#000" stroke-width="1"/>
+<text x="70" y="140" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">Use IDENT</text>
+<text x="70" y="158" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">code for</text>
+<text x="70" y="176" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">separate I/O</text>
+<text x="70" y="194" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">drivers</text>
+<polygon points="250,70 255,65 585,65 580,70" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polygon points="580,70 585,65 585,125 580,130" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="250" y="70" width="330" height="60" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="270" y="94" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">Execute IDENT  &lt;PL &gt;</text>
+<text x="270" y="109" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">to identify the interrupt source</text>
+<polyline points="415,130 415,175" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polygon points="250,175 255,170 585,170 580,175" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polygon points="580,175 585,170 585,255 580,260" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="250" y="175" width="330" height="85" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="270" y="198" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">Use IDENT CODE in A register</text>
+<text x="270" y="213" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">to separate device drivers</text>
+<polyline points="415,260 415,335" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="415,300 110,300 110,790 415,790 415,815" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polygon points="160,335 166,329 666,329 660,335" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polygon points="660,335 666,329 666,749 660,755" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="160" y="335" width="500" height="420" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="470" y="352" text-anchor="middle" font-size="11" fill="#000" xml:space="preserve">I/O DRIVER 1</text>
+<text x="240" y="375" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">Check INTERRUPT REASON</text>
+<text x="240" y="391" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">by reading STATUS-REG.</text>
+<polyline points="415,405 415,425" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polygon points="415,425.0 530.0,460 415,495.0 300.0,460" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="415" y="464.0" text-anchor="middle" font-size="11" fill="#000" xml:space="preserve">STATUS OK?</text>
+<polyline points="530,460 620,460 620,500" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="620" y="512" text-anchor="middle" font-size="11" fill="#000" xml:space="preserve">NO</text>
+<polyline points="620,518 620,542" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="598" y="556" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">JUMP</text>
+<text x="598" y="572" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">ERROR</text>
+<text x="598" y="588" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">ROUTIN[E]</text>
+<polyline points="415,495 415,545" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="415" y="515" text-anchor="middle" font-size="11" fill="#000" xml:space="preserve">YES</text>
+<text x="415" y="565" text-anchor="middle" font-size="11" fill="#000" xml:space="preserve">READ DATA or OUTPUT DATA</text>
+<polyline points="415,580 415,615" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="250" y="632" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">Enable and Activate device for</text>
+<text x="250" y="648" text-anchor="start" font-size="11" fill="#000" xml:space="preserve">next transfer</text>
+<polygon points="160,815 166,809 666,809 660,815" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="160,815 160,860" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="7,5"/>
+<polyline points="660,815 660,860" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="7,5"/>
+<polyline points="666,809 666,855" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="7,5"/>
+<polyline points="160,815 660,815" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="470" y="835" text-anchor="middle" font-size="11" fill="#000" xml:space="preserve">I/O DRIVER 2</text>
+<text x="175" y="875" text-anchor="start" font-size="10" fill="#000" xml:space="preserve" font-style="italic">(ND&#x27;s page ends here: the I/O DRIVER 2 box is cut off; sides drawn dashed here)</text>
+<rect x="592.0" y="86" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="600" y="99" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<rect x="592.0" y="201" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="600" y="214" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">2</text>
+<rect x="112.0" y="271" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="120" y="284" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">3</text>
+<rect x="632.0" y="371" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="640" y="384" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">4</text>
+<rect x="292.0" y="451" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="300" y="464" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">5</text>
+<rect x="672.0" y="461" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="680" y="474" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">6</text>
+<rect x="432.0" y="521" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="440" y="534" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">7</text>
+<rect x="432.0" y="591" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="440" y="604" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">8</text>
+<rect x="127.0" y="781" width="16" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="135" y="794" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">9</text>
+</svg>

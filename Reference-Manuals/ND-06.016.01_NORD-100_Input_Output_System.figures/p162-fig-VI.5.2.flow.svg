@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<defs><pattern id="hatch" width="7" height="10" patternUnits="userSpaceOnUse"><line x1="3" y1="0" x2="3" y2="10" stroke="#000" stroke-width="1.3"/></pattern><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#000"/></marker></defs>
+<rect width="1000" height="640" fill="#fff"/>
+<text x="20.0" y="24.0" text-anchor="start" font-size="13" font-weight="bold" >Figure VI.5.2: Illustration – BEX Internal Wiring (plan redraw, not a 3-D copy)</text>
+<path d="M30,110 L560,110 L560,40" fill="none" stroke="#000" stroke-width="1.6"/>
+<path d="M30,110 q20,-40 60,-50 M300,48 q120,-14 260,-8" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="545.0" y="90.0" text-anchor="end" font-size="12" font-weight="normal" >NORD-100 CARD CRATE</text>
+<text x="150.0" y="104.0" text-anchor="middle" font-size="12" font-weight="normal" >B</text>
+<rect x="85" y="110" width="130" height="12" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="360.0" y="104.0" text-anchor="middle" font-size="12" font-weight="normal" >A</text>
+<rect x="295" y="110" width="130" height="12" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<path d="M95,122 C95,340 440,450 600,470" fill="none" stroke="#000" stroke-width="1.1"/><path d="M205,122 C205,260 480,410 600,430" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M305,122 C305,320 480,280 640,300" fill="none" stroke="#000" stroke-width="1.1"/><path d="M415,122 C415,240 520,240 640,260" fill="none" stroke="#000" stroke-width="1.1"/>
+<rect x="70" y="215" width="160" height="16" fill="#fff" stroke="#000" stroke-width="1.6" transform="rotate(-14 150 223)"/>
+<line x1="150" y1="126" x2="150" y2="209" stroke="#000" stroke-width="1.1" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<rect x="126" y="150" width="48" height="16" fill="#fff"/>
+<text x="150.0" y="163.0" text-anchor="middle" font-size="11" font-weight="normal" >≈10 cm</text>
+<rect x="280" y="200" width="160" height="16" fill="#fff" stroke="#000" stroke-width="1.6" transform="rotate(-14 360 208)"/>
+<line x1="360" y1="126" x2="360" y2="194" stroke="#000" stroke-width="1.1" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<rect x="336" y="150" width="48" height="16" fill="#fff"/>
+<text x="360.0" y="163.0" text-anchor="middle" font-size="11" font-weight="normal" >≈10 cm</text>
+<path d="M585,245 q8,10 0,20 q-8,10 0,20 q8,10 0,20" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M545,420 q8,10 0,20 q-8,10 0,20 q8,10 0,20" fill="none" stroke="#000" stroke-width="1.1"/>
+<rect x="600" y="230" width="20" height="90" fill="#fff" stroke="#000" stroke-width="1.5" transform="rotate(28 610 275)"/>
+<rect x="560" y="400" width="20" height="90" fill="#fff" stroke="#000" stroke-width="1.5" transform="rotate(28 570 445)"/>
+<rect x="610" y="150" width="20" height="450" fill="#fff" stroke="#000" stroke-width="1.6" transform="rotate(28 620 375)"/>
+<text x="300.0" y="590.0" text-anchor="start" font-size="12" font-weight="normal" >1969 BEX ADAPTER</text>
+<text x="300.0" y="606.0" text-anchor="start" font-size="11" font-weight="normal" >(mounted in plug panel)</text>
+<path d="M430,584 L508,578" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<path d="M720,130 L720,200" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="760" y="270" width="100" height="70" fill="#fff" stroke="#000" stroke-width="1.5" transform="rotate(28 810 305)"/>
+<path d="M850,330 q80,40 180,140 M830,350 q80,40 160,150" fill="none" stroke="#000" stroke-width="1.1"/>
+<rect x="720" y="430" width="100" height="70" fill="#fff" stroke="#000" stroke-width="1.5" transform="rotate(28 770 465)"/>
+<path d="M810,490 q80,40 180,140 M790,510 q80,40 160,150" fill="none" stroke="#000" stroke-width="1.1"/>
+<text x="800.0" y="455.0" text-anchor="start" font-size="12" font-weight="normal" >EXTERNAL 1.1 CABLES</text>
+<text x="800.0" y="471.0" text-anchor="start" font-size="12" font-weight="normal" >FROM A CRATE</text>
+<text x="40.0" y="330.0" text-anchor="start" font-size="12" font-weight="normal" >TERMINATION</text>
+<text x="40.0" y="346.0" text-anchor="start" font-size="12" font-weight="normal" >PLUGS</text>
+<path d="M90,318 L150,232" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<path d="M90,318 L330,236" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="170.0" y="450.0" text-anchor="start" font-size="12" font-weight="normal" >INTERNAL 1:1</text>
+<text x="170.0" y="466.0" text-anchor="start" font-size="12" font-weight="normal" >CABLE</text>
+<path d="M230,438 L470,300" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<path d="M230,438 L370,400" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="583.5" y="76.0" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="592.0" y="89.5" text-anchor="middle" font-size="11" font-weight="bold">1</text>
+<rect x="166.5" y="95.0" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="175.0" y="108.5" text-anchor="middle" font-size="11" font-weight="bold">2</text>
+<rect x="376.5" y="95.0" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="385.0" y="108.5" text-anchor="middle" font-size="11" font-weight="bold">3</text>
+<rect x="191.5" y="141.0" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="200.0" y="154.5" text-anchor="middle" font-size="11" font-weight="bold">4</text>
+<rect x="51.5" y="296.0" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="60.0" y="309.5" text-anchor="middle" font-size="11" font-weight="bold">5</text>
+<rect x="141.5" y="441.0" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="150.0" y="454.5" text-anchor="middle" font-size="11" font-weight="bold">6</text>
+<rect x="556.5" y="286.0" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="565.0" y="299.5" text-anchor="middle" font-size="11" font-weight="bold">7</text>
+<rect x="461.5" y="551.0" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="470.0" y="564.5" text-anchor="middle" font-size="11" font-weight="bold">8</text>
+<rect x="731.5" y="116.0" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="740.0" y="129.5" text-anchor="middle" font-size="11" font-weight="bold">9</text>
+<rect x="963.0" y="457.0" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#3B7DC4"/><text x="975.0" y="470.5" text-anchor="middle" font-size="11" font-weight="bold">10</text>
+<text x="20.0" y="630.0" text-anchor="start" font-size="11" font-weight="normal" >Plan redraw: shapes and positions are simplified; what joins what follows the scan. Blue pill = element table row.</text>
+</svg>

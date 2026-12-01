@@ -1,0 +1,46 @@
+@startuml
+' ND-06.016.01 Fig. I.3.1 (PDF p60). [n] = row n of the step table on the figure page. Path: main (the NO answer loops back).
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 0
+skinparam ArrowColor #000000
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.2
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #000000
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneTitleFontSize 13
+skinparam swimlaneWidth 250
+title Fig. I.3.1 - DMA Transfer in Three Steps (ND-06.016.01 p60)\n[n] = step table row. One path: NO repeats STEP 2. ND draws no NO line for the OK? checks.
+
+|DRIVER PROGRAM (CPU)|
+start
+:<back:#BFDFFF>[1]</back> DMA TRANSFER INITIALIZATION:
+A → MAR   % Memory Address Register
+A → BAR   % Block address register
+A → WC    % Word count register
+A → CW    % Control word register
+//STEP 1//;
+|DMA INTERFACE|
+repeat
+  :<back:#BFDFFF>[2]</back> DMA TRANSFER
+  READ DEVICE: Device data → Interface → Memory
+  WRITE DEVICE: Memory (MAR) → Interface → Device
+  //STEP 2//;
+  :<back:#BFDFFF>[3]</back> MAR + 1 → MAR
+  WC - 1 → WC;
+repeat while (<back:#BFDFFF>[4]</back> WC = 0?) is (<back:#BFDFFF>[5]</back> NO) not (YES)
+|DRIVER PROGRAM (CPU)|
+:<back:#BFDFFF>[6]</back> DMA TRANSFER FINISHED
+STATUS REGISTER → A
+//STEP 3//;
+:<back:#BFDFFF>[7]</back> MAR<sub>end</sub> → A;
+:<back:#BFDFFF>[8]</back> QUALITY CHECK
+MAR<sub>end</sub> - MAR<sub>start</sub> = WC<sub>start</sub>;
+:<back:#BFDFFF>[9]</back> OK? (two OK? marks on the box side)
+//only the YES line is drawn//;
+:<back:#BFDFFF>[10]</back> YES - Initiate next transfer;
+stop
+@enduml

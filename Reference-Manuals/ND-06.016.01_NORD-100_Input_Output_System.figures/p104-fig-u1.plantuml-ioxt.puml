@@ -1,0 +1,29 @@
+@startuml
+' ND-06.016.01 flowchart on p104, no figure number (PDF p104). [n] = row n of the step table on p104-fig-u1.md
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 0
+skinparam ArrowColor #000000
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.2
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #000000
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneTitleFontSize 13
+skinparam swimlaneWidth 330
+title IOXT path: IOXT -> R1 -> IOXXT (ND-06.016.01 p104, no figure number)\n[n] = step table row. ND draws the boxes as 3-D slabs.
+|CPU microprogram|
+start
+:<back:#BFDFFF>[1]</back> IOXT;
+:<back:#BFDFFF>[2]</back> PLACE IOXT DEV. REG. ADDR. IN
+A CPU SCRATCH REGISTER -
+T -> R1;
+:<back:#BFDFFF>[5]</back> line down, right, down, left:
+joins the line under the IOX box;
+:<back:#BFDFFF>[6]</back> IOXXT
+- COMMON ROUTINE FOR
+EXECUTION OF IOX / IOXT;
+stop
+@enduml
