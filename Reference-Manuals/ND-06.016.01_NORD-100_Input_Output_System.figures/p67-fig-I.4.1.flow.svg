@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="560" viewBox="0 0 1060 560" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#000"/></marker><marker id="as" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#000"/></marker><marker id="ar" markerWidth="9" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M9,0 L0,4 L9,8 z" fill="#000"/></marker></defs>
+<rect width="1060" height="560" fill="#fff"/>
+<text x="20" y="22" text-anchor="start" font-size="12" fill="#000" font-style="italic">Fig. I.4.1 (p67, printed sideways): External Interrupt System - redrawn</text>
+<path d="M171,60 l4,-4 h45 v90 l-4,4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M216,60 l4,-4" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M216,60 l4,-4 v90 l-4,4 z" fill="#222" stroke="#000" stroke-width="1"/>
+<rect x="171" y="60" width="45" height="90" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="193.5" y="82" text-anchor="middle" font-size="11" fill="#000">P</text>
+<text x="193.5" y="100" text-anchor="middle" font-size="11" fill="#000">I</text>
+<text x="193.5" y="118" text-anchor="middle" font-size="11" fill="#000">E</text>
+<path d="M171,228 l4,-4 h45 v82 l-4,4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M216,228 l4,-4" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M216,228 l4,-4 v82 l-4,4 z" fill="#222" stroke="#000" stroke-width="1"/>
+<rect x="171" y="228" width="45" height="82" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="193.5" y="250" text-anchor="middle" font-size="11" fill="#000">P</text>
+<text x="193.5" y="268" text-anchor="middle" font-size="11" fill="#000">I</text>
+<text x="193.5" y="286" text-anchor="middle" font-size="11" fill="#000">D</text>
+<path d="M122,258 l4,-4 h18 v60 l-4,4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M140,258 l4,-4" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M140,258 l4,-4 v60 l-4,4 z" fill="#222" stroke="#000" stroke-width="1"/>
+<rect x="122" y="258" width="18" height="60" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="131" y="270" text-anchor="middle" font-size="9" fill="#000">M</text>
+<text x="131" y="281" text-anchor="middle" font-size="9" fill="#000">P</text>
+<text x="131" y="292" text-anchor="middle" font-size="9" fill="#000">I</text>
+<text x="131" y="303" text-anchor="middle" font-size="9" fill="#000">D</text>
+<text x="131" y="314" text-anchor="middle" font-size="9" fill="#000">S</text>
+<path d="M309,148 l4,-4 h45 v82 l-4,4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M354,148 l4,-4" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M354,148 l4,-4 v82 l-4,4 z" fill="#222" stroke="#000" stroke-width="1"/>
+<rect x="309" y="148" width="45" height="82" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="331.5" y="170" text-anchor="middle" font-size="11" fill="#000">A</text>
+<text x="331.5" y="188" text-anchor="middle" font-size="11" fill="#000">N</text>
+<text x="331.5" y="206" text-anchor="middle" font-size="11" fill="#000">D</text>
+<path d="M447,125 l4,-4 h117 v125 l-4,4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M564,125 l4,-4" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M564,125 l4,-4 v125 l-4,4 z" fill="#222" stroke="#000" stroke-width="1"/>
+<rect x="447" y="125" width="117" height="125" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="505" y="175" text-anchor="middle" font-size="11" fill="#000">Priority</text>
+<text x="505" y="191" text-anchor="middle" font-size="11" fill="#000">Encoder</text>
+<path d="M669,150 l4,-4 h39 v81 l-4,4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M708,150 l4,-4" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M708,150 l4,-4 v81 l-4,4 z" fill="#222" stroke="#000" stroke-width="1"/>
+<rect x="669" y="150" width="39" height="81" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="688.5" y="172" text-anchor="middle" font-size="11" fill="#000">P</text>
+<text x="688.5" y="190" text-anchor="middle" font-size="11" fill="#000">I</text>
+<text x="688.5" y="208" text-anchor="middle" font-size="11" fill="#000">L</text>
+<path d="M784,26 l4,-4 h44 v84 l-4,4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M828,26 l4,-4" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M828,26 l4,-4 v84 l-4,4 z" fill="#222" stroke="#000" stroke-width="1"/>
+<rect x="784" y="26" width="44" height="84" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="806.0" y="48" text-anchor="middle" font-size="11" fill="#000">P</text>
+<text x="806.0" y="66" text-anchor="middle" font-size="11" fill="#000">V</text>
+<text x="806.0" y="84" text-anchor="middle" font-size="11" fill="#000">L</text>
+<path d="M780,270 l4,-4 h90 v124 l-4,4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M870,270 l4,-4" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M870,270 l4,-4 v124 l-4,4 z" fill="#222" stroke="#000" stroke-width="1"/>
+<rect x="780" y="270" width="90" height="124" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="820" y="325" text-anchor="middle" font-size="11" fill="#000">Compare</text>
+<path d="M912,295 l4,-4 h45 v80 l-4,4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M957,295 l4,-4" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M957,295 l4,-4 v80 l-4,4 z" fill="#222" stroke="#000" stroke-width="1"/>
+<rect x="912" y="295" width="45" height="80" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="934.5" y="317" text-anchor="middle" font-size="11" fill="#000">A</text>
+<text x="934.5" y="335" text-anchor="middle" font-size="11" fill="#000">N</text>
+<text x="934.5" y="353" text-anchor="middle" font-size="11" fill="#000">D</text>
+<polyline points="158,110 94,110" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="158,116 94,116" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M94,104 L82,113 L94,122 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="82,110 146,110" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="82,116 146,116" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M146,104 L158,113 L146,122 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="60" y="117" text-anchor="start" font-size="11" fill="#000">IDB</text>
+<polyline points="219,110 234,110" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="219,116 234,116" fill="none" stroke="#000" stroke-width="1.2"/>
+<circle cx="249" cy="113" r="13" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="249" y="117" text-anchor="middle" font-size="11" fill="#000">16</text>
+<polyline points="259,110 282,110 282,169" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="265,116 288,116 288,175" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="285,169 297,169" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="285,175 297,175" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M297,163 L309,172 L297,181 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="219,269 234,269" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="219,275 234,275" fill="none" stroke="#000" stroke-width="1.2"/>
+<circle cx="249" cy="272" r="13" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="249" y="276" text-anchor="middle" font-size="11" fill="#000">16</text>
+<polyline points="259,269 282,269 282,205" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="265,275 288,275 288,211" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="285,205 297,205" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="285,211 297,211" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M297,199 L309,208 L297,217 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="60,282 110,282" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="60,288 110,288" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M110,276 L122,285 L110,294 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="78" y="275" text-anchor="start" font-size="11" fill="#000">IDB</text>
+<polyline points="144,269 159,269" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="144,275 159,275" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M159,263 L171,272 L159,281 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="70" y="230" text-anchor="start" font-size="10" fill="#000">Hardware</text>
+<text x="70" y="244" text-anchor="start" font-size="10" fill="#000">Interrupts</text>
+<polyline points="125,240 150,240" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="150,232 150,255" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="150,232 170,232" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#as)"/>
+<polyline points="150,240 170,240" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#as)"/>
+<polyline points="150,248 170,248" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#as)"/>
+<polyline points="150,255 170,255" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#as)"/>
+<polyline points="355,189 382,189" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="361,195 388,195" fill="none" stroke="#000" stroke-width="1.2"/>
+<circle cx="398" cy="192" r="13" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="398" y="196" text-anchor="middle" font-size="11" fill="#000">16</text>
+<polyline points="411,189 435,189" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="411,195 435,195" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M435,183 L447,192 L435,201 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="565,188 580,188" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="571,194 586,194" fill="none" stroke="#000" stroke-width="1.2"/>
+<circle cx="596" cy="191" r="13" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="596" y="195" text-anchor="middle" font-size="11" fill="#000">4</text>
+<text x="588" y="172" text-anchor="start" font-size="10" fill="#000">PK</text>
+<polyline points="606,188 647,188" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="612,194 653,194" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="640,188 657,188" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="640,194 657,194" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M657,182 L669,191 L657,200 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="630" y="186" width="7" height="10" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="630,193 630,360 757,360" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="636,199 636,366 763,366" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="755,360 768,360" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="755,366 768,366" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M768,354 L780,363 L768,372 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="709,188 732,188" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="715,194 738,194" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="735" y="186" width="7" height="10" fill="#000" stroke="#000" stroke-width="1.2"/>
+<polyline points="742,188 764,188" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="748,194 770,194" fill="none" stroke="#000" stroke-width="1.2"/>
+<circle cx="780" cy="191" r="13" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="780" y="195" text-anchor="middle" font-size="11" fill="#000">4</text>
+<polyline points="793,188 876,188" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="793,194 876,194" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M876,182 L888,191 L876,200 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="896" y="195" text-anchor="start" font-size="11" fill="#000">Level Control</text>
+<polyline points="736,183 736,68 762,68" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="742,189 742,74 768,74" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="760,68 772,68" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="760,74 772,74" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M772,62 L784,71 L772,80 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="736,193 736,297 757,297" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="742,199 742,303 763,303" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="755,297 768,297" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="755,303 768,303" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M768,291 L780,300 L768,309 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="832,66 876,66" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="832,72 876,72" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M876,60 L888,69 L876,78 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="896" y="73" text-anchor="start" font-size="11" fill="#000">IDB</text>
+<text x="800" y="250" text-anchor="start" font-size="11" fill="#000">Fetch</text>
+<polyline points="840,246 893,246 893,305 912,305" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#as)"/>
+<polyline points="872,322 912,322" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#as)"/>
+<text x="810" y="432" text-anchor="start" font-size="11" fill="#000">ION</text>
+<polyline points="838,428 893,428 893,350 912,350" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#as)"/>
+<polyline points="962,333 985,333" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#as)"/>
+<text x="988" y="337" text-anchor="start" font-size="10" fill="#000">Pointer to</text>
+<text x="962" y="352" text-anchor="start" font-size="10" fill="#000">Microprogram</text>
+<text x="962" y="367" text-anchor="start" font-size="10" fill="#000">for change of</text>
+<text x="962" y="382" text-anchor="start" font-size="10" fill="#000">program level</text>
+<text x="60" y="372" text-anchor="start" font-size="12" fill="#000">Fetch:</text>
+<text x="140" y="372" text-anchor="start" font-size="12" fill="#000">Instruction fetch</text>
+<text x="60" y="392" text-anchor="start" font-size="12" fill="#000">IDB:</text>
+<text x="140" y="392" text-anchor="start" font-size="12" fill="#000">Internal Data Bus</text>
+<text x="60" y="412" text-anchor="start" font-size="12" fill="#000">ION:</text>
+<text x="140" y="412" text-anchor="start" font-size="12" fill="#000">Interrupt System Active</text>
+<text x="60" y="432" text-anchor="start" font-size="12" fill="#000">PID:</text>
+<text x="140" y="432" text-anchor="start" font-size="12" fill="#000">Priority Interrupt Detect</text>
+<text x="60" y="452" text-anchor="start" font-size="12" fill="#000">PIE:</text>
+<text x="140" y="452" text-anchor="start" font-size="12" fill="#000">Priority Interrupt Enable</text>
+<text x="60" y="472" text-anchor="start" font-size="12" fill="#000">PK:</text>
+<text x="140" y="472" text-anchor="start" font-size="12" fill="#000">Priority Code</text>
+<text x="60" y="492" text-anchor="start" font-size="12" fill="#000">PIL:</text>
+<text x="140" y="492" text-anchor="start" font-size="12" fill="#000">Program Level</text>
+<text x="60" y="512" text-anchor="start" font-size="12" fill="#000">PVL:</text>
+<text x="140" y="512" text-anchor="start" font-size="12" fill="#000">Previous Program Level</text>
+<text x="20" y="550" text-anchor="start" font-size="10" fill="#000" font-style="italic">Shaded right faces = ND&#x27;s dark block edges. Double lines with hollow heads = buses; circles give the width. Black squares = bus branch points.</text>
+<rect x="186.5" y="36" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="195" y="49" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<rect x="186.5" y="316" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="195" y="329" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">2</text>
+<rect x="122.5" y="236" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="131" y="249" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">3</text>
+<rect x="41.5" y="91" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="50" y="104" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">4</text>
+<rect x="240.5" y="83" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="249" y="96" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">5</text>
+<rect x="240.5" y="243" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="249" y="256" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">6</text>
+<rect x="51.5" y="211" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="60" y="224" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">7</text>
+<rect x="322.5" y="126" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="331" y="139" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">8</text>
+<rect x="389.5" y="162" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="398" y="175" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">9</text>
+<rect x="493.5" y="103" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="505" y="116" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">10</text>
+<rect x="603.5" y="141" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="615" y="154" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">11</text>
+<rect x="676.5" y="128" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="688" y="141" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">12</text>
+<rect x="628.5" y="341" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="640" y="354" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">13</text>
+<rect x="768.5" y="161" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="780" y="174" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">14</text>
+<rect x="794.5" y="5" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="806" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">15</text>
+<rect x="928.5" y="60" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="940" y="73" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">16</text>
+<rect x="808.5" y="401" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="820" y="414" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">17</text>
+<rect x="748.5" y="241" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="760" y="254" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">18</text>
+<rect x="748.5" y="431" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="760" y="444" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">19</text>
+<rect x="923.5" y="273" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="935" y="286" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">20</text>
+<rect x="1018.5" y="311" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="1030" y="324" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">21</text>
+<rect x="28.5" y="363" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="40" y="376" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">22</text>
+</svg>

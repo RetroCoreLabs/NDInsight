@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640" viewBox="0 0 900 640" font-family="Helvetica, Arial, sans-serif"><title>Figure I.2.4 (page 22) - Cabinet Layout for a 21 Position NORD-100 Backplane System</title>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#000"/></marker><marker id="b" markerWidth="9" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M9,0 L0,4 L9,8 z" fill="#000"/></marker><pattern id="h" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><line x1="0" y1="0" x2="0" y2="10" stroke="#000" stroke-width="1.4"/></pattern><pattern id="hf" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><line x1="0" y1="0" x2="0" y2="5" stroke="#000" stroke-width="1"/></pattern></defs>
+<rect width="900" height="640" fill="#fff"/>
+<rect x="140" y="40" width="420" height="560" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="156.5" y="52" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="165" y="65" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<rect x="160" y="70" width="380" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="350" y="62" text-anchor="middle" font-size="10" fill="#000">NORSK DATA (name plate)</text>
+<rect x="511.5" y="79" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="520" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">2</text>
+<rect x="160" y="120" width="380" height="70" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="171.5" y="137" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="180" y="150" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">3</text>
+<rect x="160" y="200" width="380" height="60" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="190" y="232" text-anchor="start" font-size="10" fill="#000">(power supply front)</text>
+<rect x="511.5" y="219" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="520" y="232" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">4</text>
+<rect x="160" y="280" width="380" height="160" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="190,290 190,430" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="212,290 212,430" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="234,290 234,430" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="256,290 256,430" fill="none" stroke="#000" stroke-width="1"/>
+<rect x="391.5" y="347" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="400" y="360" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">5</text>
+<polygon points="740,270 754,264 754,424 740,430" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polygon points="600,270 614,264 754,264 740,270" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="600" y="270" width="140" height="160" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="661.5" y="337" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="670" y="350" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">6</text>
+<polyline points="540,280 600,270" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4"/>
+<polyline points="540,440 600,430" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4"/>
+<rect x="160" y="450" width="380" height="50" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="171.5" y="465" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="180" y="478" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">7</text>
+<rect x="160" y="510" width="380" height="70" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="171.5" y="535" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="180" y="548" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">8</text>
+<rect x="130" y="600" width="440" height="20" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="141.5" y="599" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="150" y="612" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">9</text>
+<text x="600" y="236" text-anchor="start" font-size="12" fill="#000">POWER SUPPLY</text>
+<polyline points="596,232 542,232" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="760" y="320" text-anchor="start" font-size="12" fill="#000">NORD-100</text>
+<text x="760" y="335" text-anchor="start" font-size="12" fill="#000">MODULE</text>
+<text x="760" y="350" text-anchor="start" font-size="12" fill="#000">REMOVED</text>
+<polyline points="756,316 690,316" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="600" y="470" text-anchor="start" font-size="12" fill="#000">21 POSITION</text>
+<text x="600" y="486" text-anchor="start" font-size="12" fill="#000">NORD-100 CRATE</text>
+<polyline points="596,464 540,430" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="450" y="635" text-anchor="middle" font-size="10" fill="#000" font-style="italic">Outline only - see the scan for the drawing</text>
+</svg>

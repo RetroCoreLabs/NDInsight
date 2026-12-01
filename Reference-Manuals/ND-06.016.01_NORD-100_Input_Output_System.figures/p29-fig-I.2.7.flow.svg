@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="580" viewBox="0 0 960 580" font-family="Helvetica, Arial, sans-serif"><title>Figure I.2.7 - Configuration Example - Physical Layout in Card Crate</title>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#000"/></marker><marker id="b" markerWidth="9" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M9,0 L0,4 L9,8 z" fill="#000"/></marker><pattern id="h" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><line x1="0" y1="0" x2="0" y2="10" stroke="#000" stroke-width="1.4"/></pattern><pattern id="hf" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><line x1="0" y1="0" x2="0" y2="5" stroke="#000" stroke-width="1"/></pattern></defs>
+<rect width="960" height="580" fill="#fff"/>
+<rect x="40" y="190" width="680" height="370" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="40,196 720,196" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="210,190 210,560" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="80" y="260" width="70" height="110" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="40,255 210,255" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="156.5" y="287" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="165" y="300" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<rect x="40" y="380" width="10" height="100" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="70" y="400" text-anchor="start" font-size="12" fill="#000">POWER</text>
+<text x="70" y="418" text-anchor="start" font-size="12" fill="#000">SUPPLY</text>
+<rect x="141.5" y="427" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="150" y="440" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">2</text>
+<polyline points="70,470 180,470" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="5,330 225,383" fill="none" stroke="#000" stroke-width="1.4"/>
+<polygon points="232,385 205,368 200,392" fill="#000"/>
+<rect x="31.5" y="297" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="40" y="310" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">3</text>
+<rect x="222" y="375" width="55" height="90" fill="url(#h)" stroke="#000" stroke-width="1.2"/>
+<rect x="214" y="375" width="8" height="90" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="210" y="255" width="510" height="10" fill="url(#h)" stroke="#000" stroke-width="1.2"/>
+<rect x="210" y="360" width="510" height="14" fill="url(#h)" stroke="#000" stroke-width="1.2"/>
+<rect x="210" y="465" width="510" height="14" fill="url(#h)" stroke="#000" stroke-width="1.2"/>
+<rect x="681.5" y="237" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="690" y="250" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">4</text>
+<rect x="210" y="479" width="510" height="61" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="210,540 720,540" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="430,479 430,540" fill="none" stroke="#000" stroke-width="0.8"/>
+<polyline points="433,479 433,540" fill="none" stroke="#000" stroke-width="0.8"/>
+<polyline points="470,479 470,540" fill="none" stroke="#000" stroke-width="0.8"/>
+<polyline points="473,479 473,540" fill="none" stroke="#000" stroke-width="0.8"/>
+<polyline points="510,479 510,540" fill="none" stroke="#000" stroke-width="0.8"/>
+<polyline points="513,479 513,540" fill="none" stroke="#000" stroke-width="0.8"/>
+<polyline points="550,479 550,540" fill="none" stroke="#000" stroke-width="0.8"/>
+<polyline points="553,479 553,540" fill="none" stroke="#000" stroke-width="0.8"/>
+<polyline points="590,479 590,540" fill="none" stroke="#000" stroke-width="0.8"/>
+<polyline points="593,479 593,540" fill="none" stroke="#000" stroke-width="0.8"/>
+<polyline points="400,380 400,460" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4"/>
+<polyline points="610,380 610,460" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="505" y="405" text-anchor="middle" font-size="12" fill="#000">FREE</text>
+<text x="505" y="423" text-anchor="middle" font-size="12" fill="#000">POSITIONS</text>
+<polyline points="460,423 402,423" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="550,423 608,423" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="496.5" y="437" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="505" y="450" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">5</text>
+<polyline points="245,265 245,540" fill="none" stroke="#000" stroke-width="4"/>
+<polyline points="355,30 245,30 245,252" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="363" y="34" text-anchor="start" font-size="12" fill="#000">NORD-100 CPU MODULE</text>
+<rect x="516.5" y="17" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="525" y="30" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">6</text>
+<polyline points="280,265 280,540" fill="none" stroke="#000" stroke-width="4"/>
+<polyline points="355,60 280,60 280,252" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="363" y="64" text-anchor="start" font-size="12" fill="#000">MMS &amp; CACHE</text>
+<rect x="452.5" y="47" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="461" y="60" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">7</text>
+<polyline points="315,265 315,540" fill="none" stroke="#000" stroke-width="4"/>
+<polyline points="355,90 315,90 315,252" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="363" y="94" text-anchor="start" font-size="12" fill="#000">10MB DISK CONTROLLER</text>
+<rect x="524.5" y="77" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="533" y="90" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">8</text>
+<polyline points="350,265 350,540" fill="none" stroke="#000" stroke-width="4"/>
+<polyline points="355,120 350,120 350,252" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="363" y="124" text-anchor="start" font-size="12" fill="#000">DATA ENTRY</text>
+<rect x="444.5" y="107" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="453" y="120" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">9</text>
+<text x="363" y="138" text-anchor="start" font-size="12" fill="#000">CONTROLLER</text>
+<polyline points="655,265 655,540" fill="none" stroke="#000" stroke-width="4"/>
+<polyline points="655,130 655,252" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="690,265 690,540" fill="none" stroke="#000" stroke-width="4"/>
+<polyline points="690,130 690,252" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="655,130 760,130" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="765" y="134" text-anchor="start" font-size="12" fill="#000">MEMORY MODULES</text>
+<rect x="898.5" y="117" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="910" y="130" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">10</text>
+<rect x="640" y="290" width="30" height="24" fill="#000" stroke="#000" stroke-width="1.2"/>
+<rect x="675" y="290" width="30" height="24" fill="#000" stroke="#000" stroke-width="1.2"/>
+<rect x="640" y="325" width="30" height="24" fill="#000" stroke="#000" stroke-width="1.2"/>
+<rect x="675" y="325" width="30" height="24" fill="#000" stroke="#000" stroke-width="1.2"/>
+<rect x="708.5" y="297" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="720" y="310" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">11</text>
+</svg>

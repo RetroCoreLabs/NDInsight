@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="470" viewBox="0 0 1080 470" font-family="Helvetica, Arial, sans-serif"><title>Figure I.1 - Fundamental Elements of the I/O System</title>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#000"/></marker><marker id="b" markerWidth="9" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M9,0 L0,4 L9,8 z" fill="#000"/></marker><pattern id="h" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><line x1="0" y1="0" x2="0" y2="10" stroke="#000" stroke-width="1.4"/></pattern><pattern id="hf" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><line x1="0" y1="0" x2="0" y2="5" stroke="#000" stroke-width="1"/></pattern></defs>
+<rect width="1080" height="470" fill="#fff"/>
+<rect x="20" y="150" width="130" height="120" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="32" y="178" text-anchor="start" font-size="12" fill="#000">PROCESS</text>
+<text x="32" y="193" text-anchor="start" font-size="12" fill="#000">(user</text>
+<text x="32" y="208" text-anchor="start" font-size="12" fill="#000">program)</text>
+<rect x="119.5" y="159" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="128" y="172" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<rect x="210" y="150" width="130" height="120" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="222" y="178" text-anchor="start" font-size="12" fill="#000">SINTRAN</text>
+<text x="222" y="193" text-anchor="start" font-size="12" fill="#000">III</text>
+<text x="222" y="208" text-anchor="start" font-size="12" fill="#000">OP.</text>
+<text x="222" y="223" text-anchor="start" font-size="12" fill="#000">SYSTEM</text>
+<rect x="309.5" y="159" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="318" y="172" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">2</text>
+<polyline points="152,212 208,212" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<rect x="171.5" y="219" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="180" y="232" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">3</text>
+<circle cx="480" cy="75" r="55" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<circle cx="480" cy="75" r="27" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="507.0,75.0 535.0,75.0" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="503.38268590217984,88.5 527.6313972081441,102.5" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="493.5,98.38268590217984 507.5,122.63139720814412" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="480.0,102.0 480.0,130.0" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="466.5,98.38268590217984 452.5,122.63139720814414" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="456.61731409782016,88.5 432.3686027918559,102.5" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="453.0,75.0 425.0,75.0" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="456.61731409782016,61.5 432.3686027918559,47.49999999999999" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="466.5,51.617314097820156 452.5,27.368602791855885" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="480.0,48.0 480.0,20.0" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="493.5,51.617314097820156 507.5,27.368602791855878" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="503.38268590217984,61.499999999999986 527.6313972081441,47.49999999999997" fill="none" stroke="#000" stroke-width="1"/>
+<text x="560" y="52" text-anchor="start" font-size="12" fill="#000">DEVICE</text>
+<text x="560" y="67" text-anchor="start" font-size="12" fill="#000">DATA BUFFER</text>
+<rect x="646.5" y="37" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="655" y="50" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">4</text>
+<rect x="610" y="150" width="130" height="140" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="640" y="178" text-anchor="start" font-size="12" fill="#000">DEVICE</text>
+<text x="640" y="193" text-anchor="start" font-size="12" fill="#000">DRIVER</text>
+<rect x="709.5" y="159" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="718" y="172" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">5</text>
+<polyline points="342,185 440,123" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<rect x="371.5" y="127" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="380" y="140" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">6</text>
+<polyline points="520,123 608,180" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<rect x="569.5" y="127" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="578" y="140" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">7</text>
+<rect x="420" y="300" width="120" height="60" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M420,368 Q450,362 480,370 T540,366" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M420,378 Q450,372 480,380 T540,376" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="420,378 420,440 540,440 540,376" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="540,368 552,368" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="540,378 552,380" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="560" y="372" text-anchor="start" font-size="11" fill="#000">DEVICE DATA</text>
+<text x="560" y="386" text-anchor="start" font-size="11" fill="#000">FIELD</text>
+<rect x="671.5" y="359" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="680" y="372" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">8</text>
+<text x="560" y="402" text-anchor="start" font-size="11" fill="#000">DEVICE REFERENCE</text>
+<text x="560" y="416" text-anchor="start" font-size="11" fill="#000">TABLES (DATA FIELDS)</text>
+<rect x="696.5" y="389" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="705" y="402" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">9</text>
+<polyline points="342,250 418,300" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<rect x="358.5" y="277" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="370" y="290" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">10</text>
+<polyline points="542,310 608,270" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<rect x="573.5" y="297" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="585" y="310" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">11</text>
+<polyline points="770,40 770,460" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4"/>
+<rect x="778.5" y="47" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="790" y="60" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">12</text>
+<text x="700" y="455" text-anchor="middle" font-size="11" fill="#000">SOFTWARE</text>
+<text x="850" y="455" text-anchor="middle" font-size="11" fill="#000">HARDWARE</text>
+<rect x="810" y="150" width="120" height="120" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="828" y="178" text-anchor="start" font-size="12" fill="#000">DEVICE</text>
+<text x="828" y="193" text-anchor="start" font-size="12" fill="#000">CONTROL-</text>
+<text x="828" y="208" text-anchor="start" font-size="12" fill="#000">LER</text>
+<rect x="900.5" y="159" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="912" y="172" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">13</text>
+<polyline points="742,222 808,222" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<rect x="778.5" y="232" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="790" y="245" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">14</text>
+<circle cx="1010" cy="210" r="52" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="975" y="205" text-anchor="start" font-size="11" fill="#000">External</text>
+<text x="975" y="220" text-anchor="start" font-size="11" fill="#000">Device</text>
+<rect x="998.5" y="132" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="1010" y="145" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">15</text>
+<polyline points="932,210 956,210" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<rect x="932.5" y="222" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="944" y="235" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">16</text>
+</svg>

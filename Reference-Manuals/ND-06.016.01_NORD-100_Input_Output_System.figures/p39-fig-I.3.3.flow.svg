@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#000"/></marker><marker id="as" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#000"/></marker><marker id="ar" markerWidth="9" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M9,0 L0,4 L9,8 z" fill="#000"/></marker></defs>
+<rect width="980" height="560" fill="#fff"/>
+<text x="20" y="22" text-anchor="start" font-size="12" fill="#000" font-style="italic">Fig. I.3.3 (p39): Device Register Address Calculation - Illustration - redrawn</text>
+<text x="140" y="200" text-anchor="middle" font-size="12" fill="#000">IOX</text>
+<text x="60" y="285" text-anchor="start" font-size="11" fill="#000">15</text>
+<text x="184" y="285" text-anchor="start" font-size="11" fill="#000">11</text>
+<text x="204" y="285" text-anchor="start" font-size="11" fill="#000">10</text>
+<text x="228" y="285" text-anchor="start" font-size="11" fill="#000">9</text>
+<text x="452" y="285" text-anchor="start" font-size="11" fill="#000">0</text>
+<rect x="60" y="292" width="400" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="200,292 200,332" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="225,292 225,332" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="385,292 385,332" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="130" y="317" text-anchor="middle" font-size="12" fill="#000">IOX</text>
+<text x="212" y="317" text-anchor="middle" font-size="12" fill="#000">0</text>
+<text x="305" y="317" text-anchor="middle" font-size="12" fill="#000">DEV. NO.</text>
+<text x="422" y="317" text-anchor="middle" font-size="11" fill="#000">REG. NO.*</text>
+<path d="M225,270 q0,-8 10,-8 L297.0,262 q8,0 8,-8 q0,8 8,8 L375,262 q10,0 10,8" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M385,270 q0,-8 10,-8 L414.5,262 q8,0 8,-8 q0,8 8,8 L450,262 q10,0 10,8" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="305.0,254 305.0,60 560,60" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="400" y="52" text-anchor="middle" font-size="11" fill="#000">Device Number</text>
+<polyline points="422.5,254 422.5,140 548,140" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M560,55 q-10,0 -10,10 L550,152.0 q0,8 -8,8 q8,0 8,8 L550,255 q0,10 10,10" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="575,45 700,45" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="575,250 700,250" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="575,45 575,120" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="575,120 575,175" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6,4"/>
+<polyline points="575,175 575,250" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="700,45 700,120" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="700,120 700,175" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6,4"/>
+<polyline points="700,175 700,250" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="600" y="75" text-anchor="start" font-size="11" fill="#000">Registers</text>
+<text x="600" y="95" text-anchor="start" font-size="11" fill="#000">assigned</text>
+<text x="600" y="115" text-anchor="start" font-size="11" fill="#000">one</text>
+<text x="600" y="135" text-anchor="start" font-size="11" fill="#000">I/O</text>
+<text x="600" y="155" text-anchor="start" font-size="11" fill="#000">interface</text>
+<text x="705" y="40" text-anchor="start" font-size="11" fill="#000">Reg. No.</text>
+<text x="712" y="64" text-anchor="start" font-size="11" fill="#000">0</text>
+<text x="714" y="90" text-anchor="start" font-size="11" fill="#000">.</text>
+<text x="714" y="110" text-anchor="start" font-size="11" fill="#000">.</text>
+<text x="714" y="130" text-anchor="start" font-size="11" fill="#000">.</text>
+<text x="714" y="150" text-anchor="start" font-size="11" fill="#000">.</text>
+<text x="714" y="170" text-anchor="start" font-size="11" fill="#000">.</text>
+<text x="714" y="190" text-anchor="start" font-size="11" fill="#000">.</text>
+<text x="705" y="255" font-size="11">3<tspan dy="4" font-size="8">8</tspan><tspan dy="-4"> to 17</tspan><tspan dy="4" font-size="8">8</tspan></text>
+<text x="40" y="400" text-anchor="start" font-size="12" fill="#000">or IOXT</text>
+<polyline points="225,332 225,450" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6,4"/>
+<polyline points="385,332 385,450" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6,4"/>
+<polyline points="460,332 460,450" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="60" y="455" text-anchor="start" font-size="11" fill="#000">15</text>
+<text x="87" y="455" text-anchor="start" font-size="11" fill="#000">14</text>
+<text x="114" y="455" text-anchor="start" font-size="11" fill="#000">13</text>
+<text x="141" y="455" text-anchor="start" font-size="11" fill="#000">12</text>
+<text x="168" y="455" text-anchor="start" font-size="11" fill="#000">11</text>
+<text x="198" y="455" text-anchor="start" font-size="11" fill="#000">10</text>
+<text x="230" y="455" text-anchor="start" font-size="11" fill="#000">9</text>
+<text x="452" y="455" text-anchor="start" font-size="11" fill="#000">0</text>
+<rect x="60" y="462" width="400" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="225,462 225,502" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="385,462 385,502" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="66" y="487" text-anchor="start" font-size="12" fill="#000">0   0   0   0   0   0</text>
+<text x="305" y="487" text-anchor="middle" font-size="12" fill="#000">DEV. NO.</text>
+<text x="422" y="487" text-anchor="middle" font-size="11" fill="#000">REG.NO.*</text>
+<text x="500" y="305" text-anchor="start" font-size="10" fill="#000">The field REG. NO. may be from</text>
+<text x="500" y="321" text-anchor="start" font-size="10" fill="#000">2 to 4 bits depending on the</text>
+<text x="500" y="337" text-anchor="start" font-size="10" fill="#000">numbers of registers assigned</text>
+<text x="500" y="353" text-anchor="start" font-size="10" fill="#000">the specified device.</text>
+<text x="20" y="545" text-anchor="start" font-size="10" fill="#000" font-style="italic">Box sides are dashed in the middle as printed. The asterisk on REG. NO. points to the note on the right (the note itself has no asterisk).</text>
+<rect x="131.5" y="171" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="140" y="184" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<rect x="31.5" y="271" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="40" y="284" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">2</text>
+<rect x="121.5" y="341" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="130" y="354" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">3</text>
+<rect x="203.5" y="341" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="212" y="354" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">4</text>
+<rect x="296.5" y="341" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="305" y="354" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">5</text>
+<rect x="413.5" y="341" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="422" y="354" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">6</text>
+<rect x="331.5" y="39" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="340" y="52" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">7</text>
+<rect x="461.5" y="119" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="470" y="132" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">8</text>
+<rect x="536.5" y="151" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="545" y="164" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">9</text>
+<rect x="628.5" y="21" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="640" y="34" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">10</text>
+<rect x="748.5" y="141" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="760" y="154" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">11</text>
+<rect x="8.5" y="391" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="20" y="404" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">12</text>
+<rect x="318.5" y="391" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="330" y="404" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">13</text>
+<rect x="28.5" y="446" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="40" y="459" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">14</text>
+<rect x="128.5" y="511" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="140" y="524" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">15</text>
+<rect x="658.5" y="291" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="670" y="304" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">16</text>
+</svg>

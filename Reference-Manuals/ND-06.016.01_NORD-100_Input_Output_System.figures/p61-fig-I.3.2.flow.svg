@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="655" viewBox="0 0 860 655" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#000"/></marker><marker id="as" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#000"/></marker><marker id="ar" markerWidth="9" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M9,0 L0,4 L9,8 z" fill="#000"/></marker></defs>
+<rect width="860" height="655" fill="#fff"/>
+<text x="20" y="22" text-anchor="start" font-size="12" fill="#000" font-style="italic">Fig. I.3.2 (p61): DMA Initialization Illustration (Disk) - redrawn</text>
+<text x="40" y="60" text-anchor="start" font-size="11" fill="#000">EXTERNAL</text>
+<text x="300" y="60" text-anchor="start" font-size="11" fill="#000">IN DMA CONTROLLER</text>
+<text x="660" y="60" text-anchor="start" font-size="11" fill="#000">IN COMPUTER MEMORY</text>
+<polyline points="250,80 250,615 650,615 650,50" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="400" y="92" text-anchor="middle" font-size="11" fill="#000">IOX MAR</text>
+<polyline points="397,100 397,121" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="403,100 403,121" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M391,121 L400,133 L409,121 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M270,140 l7,-7 h250 v26 l-7,7" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M520,140 l7,-7" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="270" y="140" width="250" height="26" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="295" y="158" text-anchor="start" font-size="11" fill="#000">MEMORY ADDRESS</text>
+<text x="430.0" y="177" text-anchor="middle" font-size="11" fill="#000">IOX BAR</text>
+<polyline points="427.0,185 427.0,206" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="433.0,185 433.0,206" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M421.0,206 L430.0,218 L439.0,206 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M340,225 l7,-7 h180 v26 l-7,7" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M520,225 l7,-7" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="340" y="225" width="180" height="26" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="365" y="243" text-anchor="start" font-size="11" fill="#000">DISK ADDRESS</text>
+<text x="430.0" y="282" text-anchor="middle" font-size="11" fill="#000">IOX WC</text>
+<polyline points="427.0,290 427.0,311" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="433.0,290 433.0,311" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M421.0,311 L430.0,323 L439.0,311 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M340,330 l7,-7 h180 v26 l-7,7" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M520,330 l7,-7" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="340" y="330" width="180" height="26" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="365" y="348" text-anchor="start" font-size="11" fill="#000">NO. OF WORDS</text>
+<text x="430.0" y="387" text-anchor="middle" font-size="11" fill="#000">IOX CR</text>
+<polyline points="427.0,395 427.0,416" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="433.0,395 433.0,416" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M421.0,416 L430.0,428 L439.0,416 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M340,435 l7,-7 h180 v26 l-7,7" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M520,435 l7,-7" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="340" y="435" width="180" height="26" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="365" y="453" text-anchor="start" font-size="11" fill="#000">CONTROL REGISTER</text>
+<path d="M340,463 q0,7 10,7 L372.0,470 q8,0 8,8 q0,-8 8,-8 L410,470 q10,0 10,-7" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M420,463 q0,7 10,7 L437.0,470 q8,0 8,8 q0,-8 8,-8 L460,470 q10,0 10,-7" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="377,480 377,543" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="383,480 383,543" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M371,543 L380,555 L389,543 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="330" y="570" text-anchor="start" font-size="1" fill="#000"></text>
+<text x="330" y="570" text-anchor="start" font-size="1" fill="#000"></text>
+<text x="330" y="570" text-anchor="start" font-size="1" fill="#000"></text>
+<text x="320" y="570" text-anchor="start" font-size="11" fill="#000">MODE OF OPERATION</text>
+<text x="320" y="585" text-anchor="start" font-size="11" fill="#000">- READ</text>
+<text x="320" y="600" text-anchor="start" font-size="11" fill="#000">- WRITE</text>
+<polyline points="445,600 445,600" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="442,480 442,498" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="448,480 448,498" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M436,498 L445,510 L454,498 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="415" y="525" text-anchor="start" font-size="11" fill="#000">SELECT UNIT</text>
+<text x="415" y="540" text-anchor="start" font-size="11" fill="#000">IN DISK SYSTEM</text>
+<circle cx="500" cy="450" r="2.5" fill="#000"/>
+<polyline points="500,450 500,500 535,500" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#as)"/>
+<text x="538" y="504" text-anchor="start" font-size="11" fill="#000">START TRANSF.</text>
+<path d="M40,318 v44 a45.0,18 0 0 0 90,0 v-44" fill="none" stroke="#000" stroke-width="1.2"/>
+<ellipse cx="85.0" cy="318" rx="45.0" ry="18" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<ellipse cx="85.0" cy="318" rx="22.5" ry="9.0" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="76.0,302 85.0,318 124,310" fill="none" stroke="#000" stroke-width="1.2"/>
+<circle cx="85.0" cy="318" r="2" fill="#000"/>
+<text x="80.0" y="368" text-anchor="middle" font-size="11" fill="#000">DISK</text>
+<path d="M340,238 C250,240 150,280 95.0,320" fill="none" stroke="#000" stroke-width="1.0" marker-end="url(#a)"/>
+<path d="M690,92 C710,80 730,94 760,86 S800,76 810,80 V530 C790,536 770,516 740,524 S700,526 690,520 Z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="690,275 700,268 810,268" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="690,280 810,280" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="690,395 810,395" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="700" y="308" text-anchor="start" font-size="11" fill="#000">MEMORY AREA</text>
+<text x="700" y="324" text-anchor="start" font-size="11" fill="#000">TO BE</text>
+<text x="700" y="340" text-anchor="start" font-size="11" fill="#000">EXCHANGED</text>
+<path d="M527,150 C600,160 610,260 688,280" fill="none" stroke="#000" stroke-width="1.0" marker-end="url(#a)"/>
+<text x="20" y="640" text-anchor="start" font-size="10" fill="#000" font-style="italic">Hollow double-line arrows = ND&#x27;s data-path arrows (IOX loads). Dashed frame open at the top, as printed.</text>
+<rect x="51.5" y="31" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="60" y="44" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<rect x="291.5" y="31" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="300" y="44" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">2</text>
+<rect x="691.5" y="31" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="700" y="44" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">3</text>
+<rect x="241.5" y="91" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="250" y="104" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">4</text>
+<rect x="336.5" y="83" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="345" y="96" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">5</text>
+<rect x="261.5" y="169" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="270" y="182" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">6</text>
+<rect x="381.5" y="168" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="390" y="181" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">7</text>
+<rect x="511.5" y="229" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="520" y="242" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">8</text>
+<rect x="381.5" y="273" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="390" y="286" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">9</text>
+<rect x="508.5" y="334" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="520" y="347" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">10</text>
+<rect x="378.5" y="378" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="390" y="391" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">11</text>
+<rect x="508.5" y="439" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="520" y="452" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">12</text>
+<rect x="288.5" y="511" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="300" y="524" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">13</text>
+<rect x="508.5" y="516" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="520" y="529" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">14</text>
+<rect x="528.5" y="476" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="540" y="489" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">15</text>
+<rect x="28.5" y="291" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="40" y="304" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">16</text>
+<rect x="188.5" y="241" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="200" y="254" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">17</text>
+<rect x="818.5" y="91" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="830" y="104" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">18</text>
+<rect x="818.5" y="321" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="830" y="334" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">19</text>
+<rect x="598.5" y="191" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/><text x="610" y="204" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">20</text>
+</svg>

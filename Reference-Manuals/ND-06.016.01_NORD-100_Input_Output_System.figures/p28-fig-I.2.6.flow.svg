@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="760" viewBox="0 0 940 760" font-family="Helvetica, Arial, sans-serif"><title>Figure I.2.6 - NORD-100 Single Processor System</title>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#000"/></marker><marker id="b" markerWidth="9" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M9,0 L0,4 L9,8 z" fill="#000"/></marker><pattern id="h" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><line x1="0" y1="0" x2="0" y2="10" stroke="#000" stroke-width="1.4"/></pattern><pattern id="hf" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><line x1="0" y1="0" x2="0" y2="5" stroke="#000" stroke-width="1"/></pattern></defs>
+<rect width="940" height="760" fill="#fff"/>
+<text x="20" y="75" text-anchor="start" font-size="12" fill="#000">NORD-100 BUS</text>
+<polyline points="60,90 60,740" fill="none" stroke="#000" stroke-width="1.4"/>
+<polyline points="95,90 95,740" fill="none" stroke="#000" stroke-width="1.4"/>
+<rect x="69.5" y="92" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="78" y="105" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<polyline points="77,190 77,250" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<polyline points="77,330 77,390" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<polyline points="77,470 77,530" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<polyline points="77,610 77,670" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<rect x="46.5" y="387" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="55" y="400" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">2</text>
+<polyline points="210,90 210,35 354,35 354,84" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="260" y="60" text-anchor="start" font-size="12" fill="#000">WCS</text>
+<rect x="316.5" y="43" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="325" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">3</text>
+<text x="400" y="60" text-anchor="start" font-size="12" fill="#000">OPTION! WRITEABLE CONTROL STORE</text>
+<rect x="681.5" y="43" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="690" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">4</text>
+<polygon points="340,95 354,89 354,209 340,215" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polygon points="210,95 224,89 354,89 340,95" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="210" y="95" width="130" height="120" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="222" y="119" text-anchor="start" font-size="12" fill="#000">CPU</text>
+<text x="222" y="137" text-anchor="start" font-size="12" fill="#000">. RTC</text>
+<text x="222" y="155" text-anchor="start" font-size="12" fill="#000">. TTY</text>
+<polyline points="97,145 208,145" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<rect x="141.5" y="152" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="150" y="165" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">5</text>
+<polygon points="460,90 680,120 680,170 460,170" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="470" y="135" text-anchor="start" font-size="12" fill="#000">CONSOLE</text>
+<text x="470" y="153" text-anchor="start" font-size="12" fill="#000">TERMINAL</text>
+<rect x="651.5" y="132" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="660" y="145" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">6</text>
+<polyline points="342,135 458,135" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<rect x="391.5" y="112" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="400" y="125" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">7</text>
+<polyline points="342,185 440,185 440,225" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="461.5" y="192" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="470" y="205" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">8</text>
+<rect x="400" y="225" width="150" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="410" y="242" text-anchor="start" font-size="12" fill="#000">OPERATOR</text>
+<text x="410" y="258" text-anchor="start" font-size="12" fill="#000">PANEL</text>
+<rect x="521.5" y="232" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="530" y="245" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">9</text>
+<rect x="400" y="265" width="150" height="45" fill="#fff" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="410" y="284" text-anchor="start" font-size="12" fill="#000">OPTIONAL</text>
+<text x="410" y="300" text-anchor="start" font-size="12" fill="#000">DISPLAY</text>
+<rect x="518.5" y="277" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="530" y="290" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">10</text>
+<polygon points="340,250 354,244 354,374 340,380" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polygon points="210,250 224,244 354,244 340,250" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="210" y="250" width="130" height="130" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="222" y="274" text-anchor="start" font-size="12" fill="#000"></text>
+<text x="222" y="289" text-anchor="start" font-size="12" fill="#000"></text>
+<text x="222" y="304" text-anchor="start" font-size="12" fill="#000">MMS</text>
+<text x="222" y="319" text-anchor="start" font-size="12" fill="#000"></text>
+<text x="222" y="334" text-anchor="start" font-size="12" fill="#000"></text>
+<text x="222" y="349" text-anchor="start" font-size="12" fill="#000">CACHE</text>
+<polyline points="97,300 208,300" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<rect x="138.5" y="307" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="150" y="320" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">11</text>
+<polyline points="210,320 340,320" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4"/>
+<polyline points="275,217 275,242" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<rect x="288.5" y="219" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="300" y="232" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">12</text>
+<polyline points="342,288 398,288" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<rect x="358.5" y="265" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="370" y="278" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">13</text>
+<polygon points="340,410 354,404 354,514 340,520" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polygon points="210,410 224,404 354,404 340,410" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="210" y="410" width="130" height="110" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="222" y="434" text-anchor="start" font-size="12" fill="#000">10M byte</text>
+<text x="222" y="452" text-anchor="start" font-size="12" fill="#000">DISK</text>
+<text x="222" y="470" text-anchor="start" font-size="12" fill="#000">CONTROLLER</text>
+<polyline points="97,460 208,460" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<rect x="138.5" y="467" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="150" y="480" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">14</text>
+<path d="M520,385 L520,435 A30,10 0 0 0 580,435 L580,385" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<ellipse cx="550" cy="385" rx="30" ry="10" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="550" y="425" text-anchor="middle" font-size="11" fill="#000">10Mb</text>
+<text x="590" y="425" text-anchor="start" font-size="11" fill="#000">up to 4 10M byte disk units</text>
+<rect x="538.5" y="452" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="550" y="465" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">15</text>
+<polyline points="520,420 343,455" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="418.5" y="437" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="430" y="450" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">16</text>
+<rect x="560" y="500" width="60" height="42" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="568" y="506" width="44" height="30" rx="7" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<polygon points="560,542 620,542 605,558 545,558" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<text x="582" y="555" text-anchor="middle" font-size="11" fill="#000">VDU 1</text>
+<rect x="560" y="620" width="60" height="42" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="568" y="626" width="44" height="30" rx="7" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<polygon points="560,662 620,662 605,678 545,678" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<text x="582" y="675" text-anchor="middle" font-size="11" fill="#000">VDU 4</text>
+<circle cx="582" cy="575" r="2" fill="#000" stroke="#000" stroke-width="1.2"/>
+<circle cx="582" cy="590" r="2" fill="#000" stroke="#000" stroke-width="1.2"/>
+<circle cx="582" cy="605" r="2" fill="#000" stroke="#000" stroke-width="1.2"/>
+<text x="650" y="545" text-anchor="start" font-size="11" fill="#000">4 Visual Display Units</text>
+<rect x="618.5" y="502" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="630" y="515" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">17</text>
+<rect x="560" y="690" width="60" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<circle cx="590" cy="710" r="13" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="640" y="715" text-anchor="start" font-size="11" fill="#000">Floppy Disk</text>
+<rect x="708.5" y="697" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="720" y="710" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">18</text>
+<polygon points="340,560 354,554 354,664 340,670" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polygon points="210,560 224,554 354,554 340,560" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="210" y="560" width="130" height="110" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="222" y="584" text-anchor="start" font-size="12" fill="#000">DATA</text>
+<text x="222" y="602" text-anchor="start" font-size="12" fill="#000">ENTRY</text>
+<text x="222" y="620" text-anchor="start" font-size="12" fill="#000">CONTROLLER</text>
+<polyline points="97,610 208,610" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<rect x="138.5" y="617" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="150" y="630" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">19</text>
+<polyline points="343,575 558,520" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<rect x="438.5" y="522" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="450" y="535" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">20</text>
+<polyline points="343,638 558,638" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<rect x="438.5" y="615" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="450" y="628" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">21</text>
+<polyline points="343,665 558,705" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<rect x="438.5" y="687" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="450" y="700" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">22</text>
+<rect x="225" y="680" width="130" height="70" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="210" y="690" width="130" height="62" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="220" y="714" text-anchor="start" font-size="11" fill="#000">2 MEMORY</text>
+<text x="220" y="726" text-anchor="start" font-size="11" fill="#000">MODULES</text>
+<text x="220" y="738" text-anchor="start" font-size="11" fill="#000">128Kw</text>
+<polyline points="97,725 208,725" fill="none" stroke="#000" stroke-width="1.2" marker-start="url(#b)" marker-end="url(#a)"/>
+<rect x="138.5" y="732" width="23" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="150" y="745" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">23</text>
+</svg>

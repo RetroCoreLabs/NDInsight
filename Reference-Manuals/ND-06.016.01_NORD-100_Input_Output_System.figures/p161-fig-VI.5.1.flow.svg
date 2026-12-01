@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="860" viewBox="0 0 1040 860" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#000"/></marker><marker id="b" markerWidth="9" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M9,0 L0,4 L9,8 z" fill="#000"/></marker></defs>
+<rect width="1040" height="860" fill="#fff"/>
+<polyline points="10,330 1030,330" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="10,336 1030,336" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="10,460 1030,460" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="10,466 1030,466" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M 10 395 h 14 q 6 0 6 6 q 0 6 -6 6 h -14" fill="none" stroke="#000" stroke-width="1"/>
+<path d="M 1030 395 h -14 q -6 0 -6 6 q 0 6 6 6 h 14" fill="none" stroke="#000" stroke-width="1"/>
+<text x="30" y="380" text-anchor="start" font-size="13" fill="#000">1969 BEX</text>
+<text x="40" y="404" text-anchor="start" font-size="13" fill="#000">ADAPTER</text>
+<rect x="141.5" y="372" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="150" y="385" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<rect x="160" y="340" width="760" height="115" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="169.5" y="431" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="178" y="444" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">2</text>
+<rect x="250" y="352" width="260" height="34" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="258" y="358" width="244" height="22" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
+<polyline points="264,369 496,369" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="1 5"/>
+<rect x="242" y="348" width="10" height="10" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
+<rect x="508" y="348" width="10" height="10" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
+<text x="198" y="376" text-anchor="start" font-size="12" fill="#000">BOUT</text>
+<rect x="590" y="352" width="260" height="34" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="598" y="358" width="244" height="22" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
+<polyline points="604,369 836,369" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="1 5"/>
+<rect x="582" y="348" width="10" height="10" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
+<rect x="848" y="348" width="10" height="10" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
+<text x="862" y="376" text-anchor="start" font-size="12" fill="#000">AOUT</text>
+<rect x="250" y="402" width="260" height="34" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="258" y="408" width="244" height="22" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
+<polyline points="264,419 496,419" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="1 5"/>
+<rect x="242" y="398" width="10" height="10" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
+<rect x="508" y="398" width="10" height="10" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
+<text x="198" y="426" text-anchor="start" font-size="12" fill="#000">BIN</text>
+<rect x="590" y="402" width="260" height="34" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="598" y="408" width="244" height="22" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
+<polyline points="604,419 836,419" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="1 5"/>
+<rect x="582" y="398" width="10" height="10" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
+<rect x="848" y="398" width="10" height="10" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
+<text x="862" y="426" text-anchor="start" font-size="12" fill="#000">AIN</text>
+<circle cx="180" cy="360" r="6" fill="#fff" stroke="#000" stroke-width="1"/>
+<polyline points="176,360 184,360" fill="none" stroke="#000" stroke-width="0.8"/>
+<polyline points="180,356 180,364" fill="none" stroke="#000" stroke-width="0.8"/>
+<circle cx="180" cy="420" r="6" fill="#fff" stroke="#000" stroke-width="1"/>
+<polyline points="176,420 184,420" fill="none" stroke="#000" stroke-width="0.8"/>
+<polyline points="180,416 180,424" fill="none" stroke="#000" stroke-width="0.8"/>
+<circle cx="550" cy="375" r="6" fill="#fff" stroke="#000" stroke-width="1"/>
+<polyline points="546,375 554,375" fill="none" stroke="#000" stroke-width="0.8"/>
+<polyline points="550,371 550,379" fill="none" stroke="#000" stroke-width="0.8"/>
+<circle cx="550" cy="425" r="6" fill="#fff" stroke="#000" stroke-width="1"/>
+<polyline points="546,425 554,425" fill="none" stroke="#000" stroke-width="0.8"/>
+<polyline points="550,421 550,429" fill="none" stroke="#000" stroke-width="0.8"/>
+<circle cx="895" cy="360" r="6" fill="#fff" stroke="#000" stroke-width="1"/>
+<polyline points="891,360 899,360" fill="none" stroke="#000" stroke-width="0.8"/>
+<polyline points="895,356 895,364" fill="none" stroke="#000" stroke-width="0.8"/>
+<circle cx="895" cy="420" r="6" fill="#fff" stroke="#000" stroke-width="1"/>
+<polyline points="891,420 899,420" fill="none" stroke="#000" stroke-width="0.8"/>
+<polyline points="895,416 895,424" fill="none" stroke="#000" stroke-width="0.8"/>
+<rect x="391.5" y="301" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="400" y="314" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">3</text>
+<rect x="731.5" y="301" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="740" y="314" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">4</text>
+<rect x="391.5" y="477" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="400" y="490" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">5</text>
+<rect x="731.5" y="477" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="740" y="490" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">5</text>
+<rect x="270" y="200" width="220" height="70" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="295" y="270" width="170" height="22" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="300" y="215" width="160" height="18" rx="0" fill="#fff" stroke="#000" stroke-width="0.9"/>
+<circle cx="285" cy="208" r="5" fill="#000" stroke="#000" stroke-width="1"/>
+<circle cx="380" cy="208" r="5" fill="#000" stroke="#000" stroke-width="1"/>
+<circle cx="475" cy="208" r="5" fill="#000" stroke="#000" stroke-width="1"/>
+<rect x="250" y="190" width="14" height="105" rx="0" fill="#fff" stroke="#000" stroke-width="0.9"/>
+<rect x="495" y="190" width="14" height="105" rx="0" fill="#fff" stroke="#000" stroke-width="0.9"/>
+<path d="M 310 200 C 310 120 320 80 325 10" fill="none" stroke="#000" stroke-width="1"/>
+<path d="M 380 200 C 360 120 340 80 340 10" fill="none" stroke="#000" stroke-width="1"/>
+<path d="M 350 200 C 330 140 370 60 375 10" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="380,292 380,375" fill="none" stroke="#000" stroke-width="1" marker-end="url(#a)"/>
+<rect x="295" y="520" width="170" height="22" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="270" y="542" width="220" height="80" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="300" y="585" width="160" height="18" rx="0" fill="#fff" stroke="#000" stroke-width="0.9"/>
+<circle cx="285" cy="612" r="5" fill="#fff" stroke="#000" stroke-width="1"/>
+<polyline points="282,615 288,609" fill="none" stroke="#000" stroke-width="0.8"/>
+<circle cx="380" cy="612" r="5" fill="#fff" stroke="#000" stroke-width="1"/>
+<polyline points="377,615 383,609" fill="none" stroke="#000" stroke-width="0.8"/>
+<circle cx="475" cy="612" r="5" fill="#fff" stroke="#000" stroke-width="1"/>
+<polyline points="472,615 478,609" fill="none" stroke="#000" stroke-width="0.8"/>
+<rect x="250" y="520" width="14" height="105" rx="0" fill="#fff" stroke="#000" stroke-width="0.9"/>
+<rect x="495" y="520" width="14" height="105" rx="0" fill="#fff" stroke="#000" stroke-width="0.9"/>
+<path d="M 310 622 C 310 720 325 800 335 850" fill="none" stroke="#000" stroke-width="1"/>
+<path d="M 400 622 C 390 720 370 800 370 850" fill="none" stroke="#000" stroke-width="1"/>
+<path d="M 360 622 C 355 700 355 760 350 790" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="380,520 380,425" fill="none" stroke="#000" stroke-width="1" marker-end="url(#a)"/>
+<rect x="610" y="200" width="220" height="70" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="635" y="270" width="170" height="22" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="640" y="215" width="160" height="18" rx="0" fill="#fff" stroke="#000" stroke-width="0.9"/>
+<circle cx="625" cy="208" r="5" fill="#000" stroke="#000" stroke-width="1"/>
+<circle cx="720" cy="208" r="5" fill="#000" stroke="#000" stroke-width="1"/>
+<circle cx="815" cy="208" r="5" fill="#000" stroke="#000" stroke-width="1"/>
+<rect x="590" y="190" width="14" height="105" rx="0" fill="#fff" stroke="#000" stroke-width="0.9"/>
+<rect x="835" y="190" width="14" height="105" rx="0" fill="#fff" stroke="#000" stroke-width="0.9"/>
+<path d="M 650 200 C 650 120 660 80 665 10" fill="none" stroke="#000" stroke-width="1"/>
+<path d="M 720 200 C 700 120 680 80 680 10" fill="none" stroke="#000" stroke-width="1"/>
+<path d="M 690 200 C 670 140 710 60 715 10" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="720,292 720,375" fill="none" stroke="#000" stroke-width="1" marker-end="url(#a)"/>
+<rect x="635" y="520" width="170" height="22" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="610" y="542" width="220" height="80" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="640" y="585" width="160" height="18" rx="0" fill="#fff" stroke="#000" stroke-width="0.9"/>
+<circle cx="625" cy="612" r="5" fill="#fff" stroke="#000" stroke-width="1"/>
+<polyline points="622,615 628,609" fill="none" stroke="#000" stroke-width="0.8"/>
+<circle cx="720" cy="612" r="5" fill="#fff" stroke="#000" stroke-width="1"/>
+<polyline points="717,615 723,609" fill="none" stroke="#000" stroke-width="0.8"/>
+<circle cx="815" cy="612" r="5" fill="#fff" stroke="#000" stroke-width="1"/>
+<polyline points="812,615 818,609" fill="none" stroke="#000" stroke-width="0.8"/>
+<rect x="590" y="520" width="14" height="105" rx="0" fill="#fff" stroke="#000" stroke-width="0.9"/>
+<rect x="835" y="520" width="14" height="105" rx="0" fill="#fff" stroke="#000" stroke-width="0.9"/>
+<path d="M 650 622 C 650 720 665 800 675 850" fill="none" stroke="#000" stroke-width="1"/>
+<path d="M 740 622 C 730 720 710 800 710 850" fill="none" stroke="#000" stroke-width="1"/>
+<path d="M 700 622 C 695 700 695 760 690 790" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="720,520 720,425" fill="none" stroke="#000" stroke-width="1" marker-end="url(#a)"/>
+<text x="520" y="70" text-anchor="start" font-size="12" fill="#000">CABLES TO</text>
+<text x="525" y="90" text-anchor="start" font-size="12" fill="#000">NEXT CRATE</text>
+<text x="520" y="110" text-anchor="start" font-size="12" fill="#000">(AOUT, BOUT)</text>
+<text x="450" y="680" text-anchor="start" font-size="12" fill="#000">CABLES FROM</text>
+<text x="450" y="700" text-anchor="start" font-size="12" fill="#000">PREVIOUS</text>
+<text x="450" y="720" text-anchor="start" font-size="12" fill="#000">CRATE</text>
+<text x="450" y="740" text-anchor="start" font-size="12" fill="#000">(AIN, BIN)</text>
+<rect x="611.5" y="53" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="620" y="66" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">6</text>
+<rect x="551.5" y="663" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="560" y="676" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">7</text>
+<rect x="371.5" y="167" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="380" y="180" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">8</text>
+<rect x="711.5" y="167" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="720" y="180" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">8</text>
+<rect x="371.5" y="637" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="380" y="650" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">9</text>
+<rect x="711.5" y="637" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="720" y="650" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">9</text>
+<text x="60" y="560" text-anchor="start" font-size="12" fill="#000">MOUNTED IN</text>
+<text x="60" y="580" text-anchor="start" font-size="12" fill="#000">PLUG PANEL</text>
+<polyline points="100,545 115,420" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="149" y="543" width="22" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="160" y="556" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">10</text>
+</svg>
