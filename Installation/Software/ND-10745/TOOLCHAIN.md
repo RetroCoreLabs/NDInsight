@@ -12,7 +12,7 @@ Back to the [compiler and tool overview](../toolchain/README.md). Product page: 
 
 | Where | State |
 |---|---|
-| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **stops**. nd500x --monitor, private root with the installed ADA-COMMON files: the banner and the library dialogue work (`CREATE-LIBRARY-PARTITION TEST`), then `COMPILE ADA-DEMO 0` stops at MON 214B GetUserName, second call (SINTRAN gave 260B there in the lane-2 probes; not understood). Evidence: nd-lang docs/measurements/ada-install-2026-12-01.md section 6; nd-lang docs/plan-monitor-calls.md M6b. |
+| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs, byte-equal**. The compiler: nd500x --monitor (nd500x 3434757, ndmonlib 3e4fc31), private root with the ADA-COMMON files of a lane-2 install: `LIBRARY`, `CREATE-LIBRARY-PARTITION TEST`, `COMPILE ADA-DEMO 0` prints the same lines as lane 2 (NO DIAGNOSTICS, 2587 code bytes, 552 data bytes) and ADA-TEST-0000001:NRF is byte-equal to lane 2. TEST:ALIB differs only in the user name in it (the user each run was logged in as) and in date words. LINK-LOAD-ADA not tried in the shell yet. Evidence: nd-lang docs/measurements/moncall-237b-214b-2026-12-01.md section 3; nd-lang docs/measurements/ada-install-2026-12-01.md section 6. |
 | Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **fails**. Installed with ND's INSTALL-ADA-A00 on a pack with the reentrant ND-500-MONITOR and the LINKAGE-LOADER standard domain. `COMPILE ADA-DEMO 0` works (NO DIAGNOSTICS, 2587 code bytes). The demo does not run: LINK-LOAD-ADA ends with NO SUCH PAGE; `COMPILE ADA-DEMO 1` stops in listing line 1. Evidence: nd-lang docs/measurements/ada-install-2026-12-01.md sections 3 and 4. |
 
 No real ND hardware was used for any result on this page.
@@ -307,7 +307,6 @@ shell, not the program). **Not in `~/ND500USERS`.**
 
 ## Known faults and open questions
 
-- Shell: MON 214B second call stops by name (lane-2 probes got 260B, reason not known).
 - Lane 2: LINK-LOAD-ADA ends with NO SUCH PAGE while writing a file it has just made; whether nd100x/ND-5000 or ADA-LILO is at fault is not known.
 - Lane 2: `COMPILE ADA-DEMO 1` (listing on the terminal) stops after 79 columns of line 1; not known why.
 - The linker's LINKER-AUTO-ADA:JOB loads (SYSTEM)ADA-LIB, which no floppy holds.
