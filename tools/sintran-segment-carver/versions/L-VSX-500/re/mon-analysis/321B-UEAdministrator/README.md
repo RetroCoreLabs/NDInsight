@@ -106,6 +106,32 @@ the per-sub-function semantics are inferred.
 
 ---
 
+## Functions 1 and 2, read 2026-12-01 (nd-lang probe MONQH)
+
+Read with `nd100-dis -a -o -b 030000` on the byte-swapped `003-S3CP.bin`; names from
+SYMBOL-1-LIST L07. **Corrects two lines above:**
+
+- `,X 10` / `,X 11` / `,X 12` are the caller's saved **X**, **T** and **A** (`ZXREG=10`,
+  `ZTREG=11`, `ZAREG=12`), not anonymous "param" words. The function is the caller's A.
+- The error code is **201B ILLEGAL FUNCTION CODE**, not 124B: `065470B LDA 124` is P-relative and
+  loads the word at `065614B`, which is `000201B`. [V, bytes]
+
+| Step | Addr | What it does | Status |
+|---|---|---|---|
+| user | `065550B-065561B` | saved T: 0 is made 1; 1 goes straight to the function; other values go through `LOGPH 010376B` | [V] bytes |
+| function 1 | arm `065603B` -> `066455B` | T 1: `CPYTU 006512B` copies 30B words of `UEDAT 145463B` to the caller's X | [V] bytes + lane 2 |
+| function 2 | `066332B` | T 1: 30B words from the caller's X into `UEDAT` (after a TAD check, `BSCPC`) | [V] bytes + lane 2 |
+| other user | `066470B-066544B` | `GET1L 015013B` word by word, `UESCR 145513B`; not read further | [OPEN] |
+
+`UEMAX=27` matches the loop bound and the 30B-word copy. Words 4 and 5 are the completion code
+by the NPL names `CBC01`/`CBC02` (`RP-P2-TAD.NPL`, `BSCPC`; another revision) [I].
+
+Measured on SINTRAN III VSX/500 L (nd100x, lane 2), probe `tools/image/nd100-probes/MONQH.MAC`
+in nd-lang: functions 1 and 2 skip and leave A D T X as they were; exactly 30B words move; all 0
+after boot and log in; a write is read back by the next program; the end of a program leaves
+them; T 1 reads the same as T 0. After BRF-LINKER-C01 had run, words 4 and 5 were 75B 0 (with
+FMAC-1408D before it, 75B 7770B).
+
 ## Honest caveats
 
 **What is byte-proven:** `MCTAB[321B] = 065453B = UEADM`; the `UEADM` entry bytes at `065453B` in
