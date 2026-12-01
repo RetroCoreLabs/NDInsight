@@ -14,9 +14,12 @@ state:
       files of a lane-2 install: `LIBRARY`, `CREATE-LIBRARY-PARTITION TEST`, `COMPILE ADA-DEMO 0` prints the
       same lines as lane 2 (NO DIAGNOSTICS, 2587 code bytes, 552 data bytes) and ADA-TEST-0000001:NRF is
       byte-equal to lane 2. TEST:ALIB differs only in the user name in it (the user each run was logged in
-      as) and in date words. LINK-LOAD-ADA not tried in the shell yet.
+      as) and in date words. LINK-LOAD-ADA loads every unit into domain TEST (nd500x 0c056a2, ndmonlib
+      26f1dd0), and TEST, the Hanoi demo, asks "How many discs", draws all 15 moves for 4 discs and ends
+      normally. No lane-2 run to compare it with: there the demo never runs (NO SUCH PAGE). Not the same
+      as lane 2 yet: the first LINK-LOAD-ADA command answers "No such (ambiguous) domain" in the shell.
     evidence:
-      - nd-lang docs/measurements/moncall-237b-214b-2026-12-01.md section 3
+      - nd-lang docs/measurements/moncall-237b-214b-2026-12-01.md sections 3 and 4
       - nd-lang docs/measurements/ada-install-2026-12-01.md section 6
   lane2:
     result: fails
