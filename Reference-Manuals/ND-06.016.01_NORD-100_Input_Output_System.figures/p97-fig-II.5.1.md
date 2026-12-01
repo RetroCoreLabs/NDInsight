@@ -16,14 +16,16 @@ Phases: ALLOCATION / ADDRESS CYCLE / DATA CYCLE / RELEASE. ND marks 'address cyc
 
 ## Step table
 
+Phase colours (GitHub shows no table colours, so a coloured square marks each phase): 🟪 ALLOCATION; 🟨 ADDRESS CYCLE; 🟩 DATA CYCLE; 🟥 RELEASE. 🔹n = step number, the same number as in the drawings.
+
 | # | Phase | Path | Who | What happens | ND text (verbatim) | Source |
 |---|---|---|---|---|---|---|
-| 1 | ALLOCATION | the only one | BCU | Bus allocated to the bus user | allocation (thin vertical line with an up arrowhead at the bus line; looks dotted on the scan - OPEN) | Fig. II.5.1 p97 |
-| 2 | ADDRESS CYCLE | the only one | bus user | Address on the bus lines BD0-23 (strobed by BAPR~, text p98) | address (box with pointed ends on the NORD-100 BUS line) | p97; p98 |
-| 3 | ADDRESS CYCLE | the only one | - | End of the address cycle = start of the data cycle | junction dot on the bus line with a short vertical line down; arrowheads of 'address cycle' and 'data cycle' meet there | p97 |
-| 4 | DATA CYCLE | the only one | bus user + device | Data on the same lines, moved by a handshake: 'start of data cycle' from the user, 'transfer completed' (BDRY~) from the device | data (box with pointed ends) | p97; p98 |
-| 5 | RELEASE | the only one | device | Bus released | release (solid vertical line with an up arrowhead at the bus line) | p97 |
-| 6 | - | the only one | - | Dimension arrows | address cycle; data cycle; one bus cycle (arrows with heads at both ends) | p97 |
+| 🔹1 | 🟪 ALLOCATION | the only one | BCU | Bus allocated to the bus user | allocation (thin vertical line with an up arrowhead at the bus line; looks dotted on the scan - OPEN) | Fig. II.5.1 p97 |
+| 🔹2 | 🟨 ADDRESS CYCLE | the only one | bus user | Address on the bus lines BD0-23 (strobed by BAPR~, text p98) | address (box with pointed ends on the NORD-100 BUS line) | p97; p98 |
+| 🔹3 | 🟨 ADDRESS CYCLE | the only one | - | End of the address cycle = start of the data cycle | junction dot on the bus line with a short vertical line down; arrowheads of 'address cycle' and 'data cycle' meet there | p97 |
+| 🔹4 | 🟩 DATA CYCLE | the only one | bus user + device | Data on the same lines, moved by a handshake: 'start of data cycle' from the user, 'transfer completed' (BDRY~) from the device | data (box with pointed ends) | p97; p98 |
+| 🔹5 | 🟥 RELEASE | the only one | device | Bus released | release (solid vertical line with an up arrowhead at the bus line) | p97 |
+| 🔹6 | - | the only one | - | Dimension arrows | address cycle; data cycle; one bus cycle (arrows with heads at both ends) | p97 |
 
 ## Drawing (redrawn from the scan)
 

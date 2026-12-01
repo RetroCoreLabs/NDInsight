@@ -21,31 +21,33 @@ The address cycle ends when BAPR~ goes high (p108). Where DATA CYCLE COMPLETED s
 
 ## Step table
 
+Phase colours (GitHub shows no table colours, so a coloured square marks each phase): 🟨 ADDRESS CYCLE; 🟩 DATA CYCLE; 🟧 DATA CYCLE COMPLETED. 🔹n = step number, the same number as in the drawings.
+
 | # | Phase | Path | Who | What happens | ND box / line text | Source |
 |---|---|---|---|---|---|---|
-| 1 | ADDRESS CYCLE | both | CPU | Device register address onto BD0-23 (DEV. ADDR. -> IDB -> WDA -> BD) | IOX/IOXT DEVICE REGISTER ADDRESS; DEV. ADDR. ON BD (16) | Fig. III.2.7 p113; Fig. III.2.4 p108 |
-| 2 | ADDRESS CYCLE | both | CPU | BAPR~ low. Every interface latches BD into its device register address buffer on this leading edge | ADDRESS VALID ON BD; BAPR; DEV. REG. ADDR. BUFFER | Fig. III.2.7 p113; p114 |
-| 3 | ADDRESS CYCLE | both | CPU | Address held about 50 ns after BAPR~ falls, then BAPR~ high (address cycle over) | - (not drawn in III.2.7) | Fig. III.2.4 p108 |
-| 4 | DATA CYCLE | both | interface | Waits for BIOXE~ (dashed box = a wait; dashed arrow from the buffer) | WAIT FOR BIOXE | Fig. III.2.7 p113 |
-| 5 | DATA CYCLE | both | CPU | A register onto BD0-23 (A -> IDB -> WDA -> BD); the CPU does not know the direction yet | - DATA VALID ON BD | Fig. III.2.7 p113; p108 |
-| 6 | DATA CYCLE | both | CPU | BIOXE~ low = start compare on every interface | - START COMPARE; BIOXE | Fig. III.2.7 p113 |
-| 7 | DATA CYCLE | not addressed | interface | Device number not equal: this interface does nothing | DEVICE EQUAL? NO -> DO NOTHING | Fig. III.2.7 p113 |
-| 8 | DATA CYCLE | both | interface | Device equal: start IOX cycle, decode the register number (3-to-8 decoder), input or output register? | YES - START IOX CYCLE; DECODE/SELECT DEVICE REGISTER; INPUT REGISTER? | Fig. III.2.7 p113; p116 |
-| 9 | DATA CYCLE | output | interface | BD (A register) clocked into the selected output register (dashed select line) | BD TO OUTPUT REG.; SELECTED OUTPUT REG.; DATA ON BD (16) | Fig. III.2.7 p113; p108 |
-| 10 | DATA CYCLE | output | interface | BDRY~ low = data accepted | DATA ACCEPTED; BDRY | Fig. III.2.7 p113 |
-| 11 | DATA CYCLE COMPLETED | output | CPU | Leading edge of BDRY~ strobes BD (still A) into DBR (WDA -> DBR) | TRANSFER COMPLETED | p109 |
-| 12 | DATA CYCLE COMPLETED | output | CPU | BIOXE~ high, A taken off BD | RELEASE BUS | Fig. III.2.7 p113; Fig. III.2.4 p108 |
-| 13 | DATA CYCLE COMPLETED | output | interface | BDRY~ high (answer to BIOXE~ high); bus released | - (not drawn in III.2.7) | Fig. III.2.4 p108 |
-| 14 | DATA CYCLE COMPLETED | output | CPU | Microprogram DBR -> A, so A is unchanged | A-REGISTER | p109 |
-| 15 | DATA CYCLE | input | interface | BINPUT~ low = I want to drive BD; then waits for BINACK~ | BINPUT; WAIT FOR BINACK | Fig. III.2.7 p113; Fig. III.2.5 p110 |
-| 16 | DATA CYCLE | input | CPU | Stops driving A (closes WDA), then BINACK~ low = BD free | BINPUT ACKNOWLEDGE; BINACK | Fig. III.2.7 p113; p109 |
-| 17 | DATA CYCLE | input | interface | Selected input register onto BD0-23 (dashed select line) | INPUT REG. TO BD; SELECTED INPUT REG.; DATA ON BD (16) | Fig. III.2.7 p113; p116 |
-| 18 | DATA CYCLE | input | interface | BDRY~ low = input data valid | DATA VALID; BDRY | Fig. III.2.7 p113; Fig. III.2.5 p110 |
-| 19 | DATA CYCLE COMPLETED | input | CPU | Leading edge of BDRY~ strobes BD (input data) into DBR | TRANSFER COMPLETED; DATA ON BD -> A-REGISTER | p110 |
-| 20 | DATA CYCLE COMPLETED | input | CPU | BIOXE~ high and BINACK~ high | RELEASE BUS | Fig. III.2.7 p113; Fig. III.2.5 p110 |
-| 21 | DATA CYCLE COMPLETED | input | interface | BINPUT~ high (answer to BIOXE~ high), input data off BD | - (not drawn in III.2.7) | Fig. III.2.5 p110 |
-| 22 | DATA CYCLE COMPLETED | input | interface | BDRY~ high; bus released. INFERRED: answer to BINACK~ high (3207 card: BIOXE~ high ends it first) | - (not drawn in III.2.7) | Fig. III.2.5 p110 (INFERRED); 3207 |
-| 23 | DATA CYCLE COMPLETED | input | CPU | Microprogram DBR -> A | A-REGISTER | p110 |
+| 🔹1 | 🟨 ADDRESS CYCLE | both | CPU | Device register address onto BD0-23 (DEV. ADDR. -> IDB -> WDA -> BD) | IOX/IOXT DEVICE REGISTER ADDRESS; DEV. ADDR. ON BD (16) | Fig. III.2.7 p113; Fig. III.2.4 p108 |
+| 🔹2 | 🟨 ADDRESS CYCLE | both | CPU | BAPR~ low. Every interface latches BD into its device register address buffer on this leading edge | ADDRESS VALID ON BD; BAPR; DEV. REG. ADDR. BUFFER | Fig. III.2.7 p113; p114 |
+| 🔹3 | 🟨 ADDRESS CYCLE | both | CPU | Address held about 50 ns after BAPR~ falls, then BAPR~ high (address cycle over) | - (not drawn in III.2.7) | Fig. III.2.4 p108 |
+| 🔹4 | 🟩 DATA CYCLE | both | interface | Waits for BIOXE~ (dashed box = a wait; dashed arrow from the buffer) | WAIT FOR BIOXE | Fig. III.2.7 p113 |
+| 🔹5 | 🟩 DATA CYCLE | both | CPU | A register onto BD0-23 (A -> IDB -> WDA -> BD); the CPU does not know the direction yet | - DATA VALID ON BD | Fig. III.2.7 p113; p108 |
+| 🔹6 | 🟩 DATA CYCLE | both | CPU | BIOXE~ low = start compare on every interface | - START COMPARE; BIOXE | Fig. III.2.7 p113 |
+| 🔹7 | 🟩 DATA CYCLE | not addressed | interface | Device number not equal: this interface does nothing | DEVICE EQUAL? NO -> DO NOTHING | Fig. III.2.7 p113 |
+| 🔹8 | 🟩 DATA CYCLE | both | interface | Device equal: start IOX cycle, decode the register number (3-to-8 decoder), input or output register? | YES - START IOX CYCLE; DECODE/SELECT DEVICE REGISTER; INPUT REGISTER? | Fig. III.2.7 p113; p116 |
+| 🔹9 | 🟩 DATA CYCLE | output | interface | BD (A register) clocked into the selected output register (dashed select line) | BD TO OUTPUT REG.; SELECTED OUTPUT REG.; DATA ON BD (16) | Fig. III.2.7 p113; p108 |
+| 🔹10 | 🟩 DATA CYCLE | output | interface | BDRY~ low = data accepted | DATA ACCEPTED; BDRY | Fig. III.2.7 p113 |
+| 🔹11 | 🟧 DATA CYCLE COMPLETED | output | CPU | Leading edge of BDRY~ strobes BD (still A) into DBR (WDA -> DBR) | TRANSFER COMPLETED | p109 |
+| 🔹12 | 🟧 DATA CYCLE COMPLETED | output | CPU | BIOXE~ high, A taken off BD | RELEASE BUS | Fig. III.2.7 p113; Fig. III.2.4 p108 |
+| 🔹13 | 🟧 DATA CYCLE COMPLETED | output | interface | BDRY~ high (answer to BIOXE~ high); bus released | - (not drawn in III.2.7) | Fig. III.2.4 p108 |
+| 🔹14 | 🟧 DATA CYCLE COMPLETED | output | CPU | Microprogram DBR -> A, so A is unchanged | A-REGISTER | p109 |
+| 🔹15 | 🟩 DATA CYCLE | input | interface | BINPUT~ low = I want to drive BD; then waits for BINACK~ | BINPUT; WAIT FOR BINACK | Fig. III.2.7 p113; Fig. III.2.5 p110 |
+| 🔹16 | 🟩 DATA CYCLE | input | CPU | Stops driving A (closes WDA), then BINACK~ low = BD free | BINPUT ACKNOWLEDGE; BINACK | Fig. III.2.7 p113; p109 |
+| 🔹17 | 🟩 DATA CYCLE | input | interface | Selected input register onto BD0-23 (dashed select line) | INPUT REG. TO BD; SELECTED INPUT REG.; DATA ON BD (16) | Fig. III.2.7 p113; p116 |
+| 🔹18 | 🟩 DATA CYCLE | input | interface | BDRY~ low = input data valid | DATA VALID; BDRY | Fig. III.2.7 p113; Fig. III.2.5 p110 |
+| 🔹19 | 🟧 DATA CYCLE COMPLETED | input | CPU | Leading edge of BDRY~ strobes BD (input data) into DBR | TRANSFER COMPLETED; DATA ON BD -> A-REGISTER | p110 |
+| 🔹20 | 🟧 DATA CYCLE COMPLETED | input | CPU | BIOXE~ high and BINACK~ high | RELEASE BUS | Fig. III.2.7 p113; Fig. III.2.5 p110 |
+| 🔹21 | 🟧 DATA CYCLE COMPLETED | input | interface | BINPUT~ high (answer to BIOXE~ high), input data off BD | - (not drawn in III.2.7) | Fig. III.2.5 p110 |
+| 🔹22 | 🟧 DATA CYCLE COMPLETED | input | interface | BDRY~ high; bus released. INFERRED: answer to BINACK~ high (3207 card: BIOXE~ high ends it first) | - (not drawn in III.2.7) | Fig. III.2.5 p110 (INFERRED); 3207 |
+| 🔹23 | 🟧 DATA CYCLE COMPLETED | input | CPU | Microprogram DBR -> A | A-REGISTER | p110 |
 
 Phases (ND captions, Figs. III.2.4/III.2.5): ADDRESS CYCLE = output: DEV. ADDR. -> IDB -> WDA -> BD / input: DEV. ADDR. -> IDB -> WDA -> BD; DATA CYCLE = output: A -> IDB -> WDA -> BD / input: A -> IDB -> WDA -> BD; ACCESSED REGISTER IS INPUT; BD-LINES ARE FREE FOR DATA; DATA CYCLE COMPLETED = output: WDA -> DBR -> A / input: INPUT DATA -> DBR -> A
 

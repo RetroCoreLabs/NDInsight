@@ -19,23 +19,25 @@ Fig. IV.2.5 itself names no phase; the names are ND's from Fig. IV.2.3 (same cyc
 
 ## Step table
 
+Phase colours (GitHub shows no table colours, so a coloured square marks each phase): 🟨 ADDRESS CYCLE; 🟫 DATA CYCLE/SEARCH CYCLE. 🔹n = step number, the same number as in the drawings.
+
 | # | Phase | Path | Who | What happens | ND box / line text (verbatim) | Source |
 |---|---|---|---|---|---|---|
-| 1 | ADDRESS CYCLE | both | CPU | IDENT PL CODE register onto BD (6 lines, circled 6, hollow arrowhead into the latch) | IDENT PL CODE; PLxx ON BD; 6 | Fig. IV.2.5 p128 |
-| 2 | ADDRESS CYCLE | both | CPU | PLxx valid on BD: BAPR0 to the interfaces (arrowhead at the latch) | PLxx VALID ON BD; BAPR0 | Fig. IV.2.5 p128; p129 |
-| 3 | ADDRESS CYCLE | both | interface | PLxx latched; the interrupt status lines from the device(s) are latched in the dashed part of the same latch (3 dashed arrows in, 3 dashed arrows out) | PLxx LATCH; INTERRUPT STATUS LINES FROM DEVICE(S) | Fig. IV.2.5 p128; p129 |
-| 4 | ADDRESS CYCLE | both | interface | Interrupt set on this level? | INTERRUPT SET ON LEVEL | Fig. IV.2.5 p128 |
-| 5 | ADDRESS CYCLE | pass | interface | NO: connect BINIDENT to BOUTIDENT (the NO line hops over the status line) | NO; CONNECT BINIDENT TO BOUT IDENT | Fig. IV.2.5 p128 |
-| 6 | ADDRESS CYCLE | found | interface | YES: was the interrupt status set at BAPR0? (status line from the latch, sloped arrow into this diamond) | YES; INTERRUPT STATUS SET AT BAPR0 | Fig. IV.2.5 p128; p129 |
-| 7 | ADDRESS CYCLE | pass | interface | NO: connect BINIDENT to BOUTIDENT | NO; CONNECT BINIDENT TO BOUT IDENT | Fig. IV.2.5 p128 |
-| 8 | ADDRESS CYCLE | found | interface | YES (no label drawn): set the flag and wait for BINIDENT (dashed box) | SET "FLAG" AND WAIT FOR BINIDENT | Fig. IV.2.5 p128; p129-130 |
-| 9 | DATA CYCLE/SEARCH CYCLE | both | CPU | Wait about 100 ns after BAPR0 before starting the search (dashed box, big arrowhead down) | WAIT TO START SEARCH TO ~ 100 ns AFTER BAPR0 | Fig. IV.2.5 p128; p129 |
-| 10 | DATA CYCLE/SEARCH CYCLE | both | CPU -> chain | CPU sends BOUT IDENT; it passes other modules (dashed box) and arrives as BINIDENT | BOUT IDENT; DELAY IN OTHER MODULES; BINIDENT | Fig. IV.2.5 p128; p126 |
-| 11 | DATA CYCLE/SEARCH CYCLE | pass | interface | Not flagged: BINIDENT goes straight on to BOUTIDENT (the connection made in step 5/7) | CONNECT BINIDENT TO BOUT IDENT | Fig. IV.2.5 p128; p126 |
-| 12 | DATA CYCLE/SEARCH CYCLE | found | interface | Flagged and BINIDENT arrives: stop the search, return the ident code | STOP SEARCH AND RETURN IDENT CODE | Fig. IV.2.5 p128; p130 |
-| 13 | DATA CYCLE/SEARCH CYCLE | found | interface | Enable the ident code register onto BD | ENABLE IDENT CODE TO BD; IDENT CODE | Fig. IV.2.5 p128 |
-| 14 | DATA CYCLE/SEARCH CYCLE | found | interface -> CPU | BDRY0 back to the CPU (two arrowheads at the CPU side): ident code valid on BD; cycle completed, bus released | BDRY0; IDENT CODE VALID ON BD; IDENT CYCLE COMPLETED - RELEASE BUS | Fig. IV.2.5 p128 |
-| 15 | DATA CYCLE/SEARCH CYCLE | found | CPU | ID code on BD (8 lines, circled 8) into the A register (hollow arrowhead) | ID, CODE ON BD; 8; A REGISTER | Fig. IV.2.5 p128; p124 |
+| 🔹1 | 🟨 ADDRESS CYCLE | both | CPU | IDENT PL CODE register onto BD (6 lines, circled 6, hollow arrowhead into the latch) | IDENT PL CODE; PLxx ON BD; 6 | Fig. IV.2.5 p128 |
+| 🔹2 | 🟨 ADDRESS CYCLE | both | CPU | PLxx valid on BD: BAPR0 to the interfaces (arrowhead at the latch) | PLxx VALID ON BD; BAPR0 | Fig. IV.2.5 p128; p129 |
+| 🔹3 | 🟨 ADDRESS CYCLE | both | interface | PLxx latched; the interrupt status lines from the device(s) are latched in the dashed part of the same latch (3 dashed arrows in, 3 dashed arrows out) | PLxx LATCH; INTERRUPT STATUS LINES FROM DEVICE(S) | Fig. IV.2.5 p128; p129 |
+| 🔹4 | 🟨 ADDRESS CYCLE | both | interface | Interrupt set on this level? | INTERRUPT SET ON LEVEL | Fig. IV.2.5 p128 |
+| 🔹5 | 🟨 ADDRESS CYCLE | pass | interface | NO: connect BINIDENT to BOUTIDENT (the NO line hops over the status line) | NO; CONNECT BINIDENT TO BOUT IDENT | Fig. IV.2.5 p128 |
+| 🔹6 | 🟨 ADDRESS CYCLE | found | interface | YES: was the interrupt status set at BAPR0? (status line from the latch, sloped arrow into this diamond) | YES; INTERRUPT STATUS SET AT BAPR0 | Fig. IV.2.5 p128; p129 |
+| 🔹7 | 🟨 ADDRESS CYCLE | pass | interface | NO: connect BINIDENT to BOUTIDENT | NO; CONNECT BINIDENT TO BOUT IDENT | Fig. IV.2.5 p128 |
+| 🔹8 | 🟨 ADDRESS CYCLE | found | interface | YES (no label drawn): set the flag and wait for BINIDENT (dashed box) | SET "FLAG" AND WAIT FOR BINIDENT | Fig. IV.2.5 p128; p129-130 |
+| 🔹9 | 🟫 DATA CYCLE/SEARCH CYCLE | both | CPU | Wait about 100 ns after BAPR0 before starting the search (dashed box, big arrowhead down) | WAIT TO START SEARCH TO ~ 100 ns AFTER BAPR0 | Fig. IV.2.5 p128; p129 |
+| 🔹10 | 🟫 DATA CYCLE/SEARCH CYCLE | both | CPU -> chain | CPU sends BOUT IDENT; it passes other modules (dashed box) and arrives as BINIDENT | BOUT IDENT; DELAY IN OTHER MODULES; BINIDENT | Fig. IV.2.5 p128; p126 |
+| 🔹11 | 🟫 DATA CYCLE/SEARCH CYCLE | pass | interface | Not flagged: BINIDENT goes straight on to BOUTIDENT (the connection made in step 5/7) | CONNECT BINIDENT TO BOUT IDENT | Fig. IV.2.5 p128; p126 |
+| 🔹12 | 🟫 DATA CYCLE/SEARCH CYCLE | found | interface | Flagged and BINIDENT arrives: stop the search, return the ident code | STOP SEARCH AND RETURN IDENT CODE | Fig. IV.2.5 p128; p130 |
+| 🔹13 | 🟫 DATA CYCLE/SEARCH CYCLE | found | interface | Enable the ident code register onto BD | ENABLE IDENT CODE TO BD; IDENT CODE | Fig. IV.2.5 p128 |
+| 🔹14 | 🟫 DATA CYCLE/SEARCH CYCLE | found | interface -> CPU | BDRY0 back to the CPU (two arrowheads at the CPU side): ident code valid on BD; cycle completed, bus released | BDRY0; IDENT CODE VALID ON BD; IDENT CYCLE COMPLETED - RELEASE BUS | Fig. IV.2.5 p128 |
+| 🔹15 | 🟫 DATA CYCLE/SEARCH CYCLE | found | CPU | ID code on BD (8 lines, circled 8) into the A register (hollow arrowhead) | ID, CODE ON BD; 8; A REGISTER | Fig. IV.2.5 p128; p124 |
 
 ## Drawing (redrawn from the scan)
 

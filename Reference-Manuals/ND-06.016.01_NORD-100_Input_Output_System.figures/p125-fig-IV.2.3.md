@@ -20,21 +20,23 @@ ND's captions in the CPU frame: ADDRESS CYCLE / PLXX -> IDB -> WDA -> BD / DATA 
 
 ## Step table
 
+Phase colours (GitHub shows no table colours, so a coloured square marks each phase): ⬜ BEFORE THE ADDRESS CYCLE; 🟨 ADDRESS CYCLE; 🟫 DATA CYCLE/SEARCH CYCLE. 🔹n = step number, the same number as in the drawings.
+
 | # | Phase | Path | Who | What happens | ND box / line text (verbatim) | Source |
 |---|---|---|---|---|---|---|
-| 0 | BEFORE THE ADDRESS CYCLE | found | interfaces | BINT XX is already low: one or more interfaces hold the wired-OR interrupt line (pull-up to Vcc). The BINT lines feed PID bits 0-3 (four dashed arrows) | BINT XX; WIRED OR; Vcc; PID 0..5 | Fig. IV.2.3 p125 |
-| 1 | ADDRESS CYCLE | found | CPU | PLxx onto BD 0-23 (PLxx -> IDB -> WDA -> BD) | ADDRESS CYCLE; PLXX -> IDB -> WDA -> BD; PLXX; IDB 0-15; WDA; BD 0-23 | Fig. IV.2.3 p125 |
-| 2 | ADDRESS CYCLE | found | CPU | BAPRo low; dashed arrow up from the BAPR fall to PLXX on BD | BAPRo; PLXX VALID | Fig. IV.2.3 p125; p124, p129 |
-| 3 | ADDRESS CYCLE | found | CPU | BAPRo high: address cycle over | - | Fig. IV.2.3 p125 |
-| 4 | DATA CYCLE/SEARCH CYCLE | found | CPU | About 100 ns from the BAPR leading edge for the interfaces to set their flag (not drawn in IV.2.3) | - (not drawn in IV.2.3) | p129 |
-| 5 | DATA CYCLE/SEARCH CYCLE | found | CPU, chain | BINIDENTo goes low at the interface that has the flag | BINIDENTo; INTERFACE ON SAME LEVEL IS FOUND | Fig. IV.2.3 p125 |
-| 6 | DATA CYCLE/SEARCH CYCLE | found | interface | At that point BINT XX is drawn rising (dashed arrow up from the 'found' mark), with a dashed line going on at the low level. INFERRED: this card lets go, others may still hold the line | BINT XX | Fig. IV.2.3 p125; ND-100-BUS-CYCLES.md open item 4 |
-| 7 | DATA CYCLE/SEARCH CYCLE | found | interface | BOUTIDENTo does not change: the chain stops here | BOUTIDENTo | Fig. IV.2.3 p125; p130 |
-| 8 | DATA CYCLE/SEARCH CYCLE | found | interface | Ident code onto BD 0-23 | IDENT CODE | Fig. IV.2.3 p125; p130 |
-| 9 | DATA CYCLE/SEARCH CYCLE | found | interface | BDRYo low; dashed arrow up from the BDRY fall to IDENT CODE on BD | BDRYo; IDENT CODE VALID ON BD | Fig. IV.2.3 p125 |
-| 10 | DATA CYCLE/SEARCH CYCLE | found | CPU | On BDRY: BD -> DBR -> IDB -> A (DBR fed from BD 0-23, DBR out to IDB 0-15) | AT THE RECEPTION OF BDRYo; BD -> DBR -> IDB -> A; DBR | Fig. IV.2.3 p125 |
-| 11 | DATA CYCLE/SEARCH CYCLE | found | CPU, chain | BINIDENTo goes high: curved arrow from the BDRY fall | - | Fig. IV.2.3 p125; ND-100-BUS-CYCLES.md open item 3 |
-| 12 | DATA CYCLE/SEARCH CYCLE | found | interface | BDRYo goes high: curved arrow from the BINIDENT rise; ident code leaves BD | - | Fig. IV.2.3 p125 |
+| 🔹0 | ⬜ BEFORE THE ADDRESS CYCLE | found | interfaces | BINT XX is already low: one or more interfaces hold the wired-OR interrupt line (pull-up to Vcc). The BINT lines feed PID bits 0-3 (four dashed arrows) | BINT XX; WIRED OR; Vcc; PID 0..5 | Fig. IV.2.3 p125 |
+| 🔹1 | 🟨 ADDRESS CYCLE | found | CPU | PLxx onto BD 0-23 (PLxx -> IDB -> WDA -> BD) | ADDRESS CYCLE; PLXX -> IDB -> WDA -> BD; PLXX; IDB 0-15; WDA; BD 0-23 | Fig. IV.2.3 p125 |
+| 🔹2 | 🟨 ADDRESS CYCLE | found | CPU | BAPRo low; dashed arrow up from the BAPR fall to PLXX on BD | BAPRo; PLXX VALID | Fig. IV.2.3 p125; p124, p129 |
+| 🔹3 | 🟨 ADDRESS CYCLE | found | CPU | BAPRo high: address cycle over | - | Fig. IV.2.3 p125 |
+| 🔹4 | 🟫 DATA CYCLE/SEARCH CYCLE | found | CPU | About 100 ns from the BAPR leading edge for the interfaces to set their flag (not drawn in IV.2.3) | - (not drawn in IV.2.3) | p129 |
+| 🔹5 | 🟫 DATA CYCLE/SEARCH CYCLE | found | CPU, chain | BINIDENTo goes low at the interface that has the flag | BINIDENTo; INTERFACE ON SAME LEVEL IS FOUND | Fig. IV.2.3 p125 |
+| 🔹6 | 🟫 DATA CYCLE/SEARCH CYCLE | found | interface | At that point BINT XX is drawn rising (dashed arrow up from the 'found' mark), with a dashed line going on at the low level. INFERRED: this card lets go, others may still hold the line | BINT XX | Fig. IV.2.3 p125; ND-100-BUS-CYCLES.md open item 4 |
+| 🔹7 | 🟫 DATA CYCLE/SEARCH CYCLE | found | interface | BOUTIDENTo does not change: the chain stops here | BOUTIDENTo | Fig. IV.2.3 p125; p130 |
+| 🔹8 | 🟫 DATA CYCLE/SEARCH CYCLE | found | interface | Ident code onto BD 0-23 | IDENT CODE | Fig. IV.2.3 p125; p130 |
+| 🔹9 | 🟫 DATA CYCLE/SEARCH CYCLE | found | interface | BDRYo low; dashed arrow up from the BDRY fall to IDENT CODE on BD | BDRYo; IDENT CODE VALID ON BD | Fig. IV.2.3 p125 |
+| 🔹10 | 🟫 DATA CYCLE/SEARCH CYCLE | found | CPU | On BDRY: BD -> DBR -> IDB -> A (DBR fed from BD 0-23, DBR out to IDB 0-15) | AT THE RECEPTION OF BDRYo; BD -> DBR -> IDB -> A; DBR | Fig. IV.2.3 p125 |
+| 🔹11 | 🟫 DATA CYCLE/SEARCH CYCLE | found | CPU, chain | BINIDENTo goes high: curved arrow from the BDRY fall | - | Fig. IV.2.3 p125; ND-100-BUS-CYCLES.md open item 3 |
+| 🔹12 | 🟫 DATA CYCLE/SEARCH CYCLE | found | interface | BDRYo goes high: curved arrow from the BINIDENT rise; ident code leaves BD | - | Fig. IV.2.3 p125 |
 
 ## Drawing (redrawn from the scan)
 

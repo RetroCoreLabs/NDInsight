@@ -21,24 +21,26 @@ ADDRESS CYCLE and DATA CYCLE are the section names inside ND's tall handshake bo
 
 ## Step table
 
+Phase colours (GitHub shows no table colours, so a coloured square marks each phase): ⬜ BEFORE THE ADDRESS CYCLE; 🟨 ADDRESS CYCLE; 🟩 DATA CYCLE; 🟧 DATA CYCLE COMPLETED. 🔹n = step number, the same number as in the drawings.
+
 | # | Phase | Path | Who | What happens | ND box / line text (verbatim) | Source |
 |---|---|---|---|---|---|---|
-| 1 | BEFORE THE ADDRESS CYCLE | ident | microprogram | Entry from Fig. IV.2.1 | IDX | Fig. IV.2.2 p123 |
-| 2 | BEFORE THE ADDRESS CYCLE | ident | microprogram -> BCU | Ask for the bus: BUSRQ to the bus control unit | REQUEST ALLOCATION OF NORD-100 BUS; BUSRQ; BUS CONTROL UNIT - BCU | Fig. IV.2.2 p123; p124 |
-| 3 | BEFORE THE ADDRESS CYCLE | ident | BCU -> handshake logic | When the bus is given, the BCU starts the handshake logic | START CYCLE | Fig. IV.2.2 p123 |
-| 4 | BEFORE THE ADDRESS CYCLE | ident | microprogram -> handshake logic | Tell the handshake logic this is an IDENT cycle; put PLxx on IDB. Four arrows go across (what each line is: OPEN) | -INFORM CPU BUS CONTROL LOGIC -PASS PLXX INFORM. TO IDB; IDENT PLXX CYCLE IN PROGRESS | Fig. IV.2.2 p123; p124 |
-| 5 | ADDRESS CYCLE | ident | handshake logic -> bus | Address cycle: PLxx through WDA onto BD 0-23, and BAPR to the bus | ADDRESS CYCLE; BAPR.; ADDR. CYCLE : PLXX ->; IDB 0-15; WDA; BD 0-23 | Fig. IV.2.2 p123 |
-| 6 | ADDRESS CYCLE | ident | handshake logic -> microprogram | Address cycle done: release the microprogram's wait | -ADDRESS CYCLE COMPLETED; RELEASE WAIT | Fig. IV.2.2 p123 |
-| 7 | ADDRESS CYCLE | ident | microprogram | Wait until the address cycle has finished (NO -> WAIT; the WAIT line has no arrowhead) | IS ADDRESS CYCLE FINISHED; NO; WAIT | Fig. IV.2.2 p123 |
-| 8 | DATA CYCLE | ident | microprogram | A register to IDB (the way out of the diamond has no YES label). Why A goes to IDB in an IDENT cycle is not said (OPEN) | A - REGISTER TO IDB | Fig. IV.2.2 p123 |
-| 9 | DATA CYCLE | ident | handshake logic -> bus | Data cycle: BOUTIDENT to the bus = start the search chain | DATA CYCLE; BOUTIDENT | Fig. IV.2.2 p123 |
-| 10 | DATA CYCLE | ident | handshake logic | Wait for BDRY (printed BDRV.) | -WAIT FOR BDRV. (sic) | Fig. IV.2.2 p123 |
-| 11 | DATA CYCLE | ident | bus -> handshake logic | BDRY comes in from the bus: the ident code of the interrupting device is on BD | BDRY; -BDRY. RECEIVED i.e. IDENT CODE FROM INTERRUPTING DEVICE IS VALID ON BD | Fig. IV.2.2 p123; p124 |
-| 12 | DATA CYCLE | ident | handshake logic | BD is clocked into DBR (BD 0-23 -> junction dot -> DBR) | -BD -> DBR; DATA CYCLE : IDENTCODE <-; DBR | Fig. IV.2.2 p123; p124 |
-| 13 | DATA CYCLE | ident | handshake logic -> microprogram | Release the microprogram's second wait | RELEASE WAIT | Fig. IV.2.2 p123 |
-| 14 | DATA CYCLE COMPLETED | ident | microprogram | Wait until the data cycle has completed (NO -> WAIT) | DATA CYCLE COMPLETED; NO; WAIT | Fig. IV.2.2 p123 |
-| 15 | DATA CYCLE COMPLETED | ident | microprogram | YES: DBR -> IDB -> A register | YES; CONTENT OF DBR TO A-REG. | Fig. IV.2.2 p123; p124 |
-| 16 | DATA CYCLE COMPLETED | ident | microprogram | Arrow down onto a long horizontal line: the routine ends; the next instruction starts (text) | - | Fig. IV.2.2 p123; p124 text |
+| 🔹1 | ⬜ BEFORE THE ADDRESS CYCLE | ident | microprogram | Entry from Fig. IV.2.1 | IDX | Fig. IV.2.2 p123 |
+| 🔹2 | ⬜ BEFORE THE ADDRESS CYCLE | ident | microprogram -> BCU | Ask for the bus: BUSRQ to the bus control unit | REQUEST ALLOCATION OF NORD-100 BUS; BUSRQ; BUS CONTROL UNIT - BCU | Fig. IV.2.2 p123; p124 |
+| 🔹3 | ⬜ BEFORE THE ADDRESS CYCLE | ident | BCU -> handshake logic | When the bus is given, the BCU starts the handshake logic | START CYCLE | Fig. IV.2.2 p123 |
+| 🔹4 | ⬜ BEFORE THE ADDRESS CYCLE | ident | microprogram -> handshake logic | Tell the handshake logic this is an IDENT cycle; put PLxx on IDB. Four arrows go across (what each line is: OPEN) | -INFORM CPU BUS CONTROL LOGIC -PASS PLXX INFORM. TO IDB; IDENT PLXX CYCLE IN PROGRESS | Fig. IV.2.2 p123; p124 |
+| 🔹5 | 🟨 ADDRESS CYCLE | ident | handshake logic -> bus | Address cycle: PLxx through WDA onto BD 0-23, and BAPR to the bus | ADDRESS CYCLE; BAPR.; ADDR. CYCLE : PLXX ->; IDB 0-15; WDA; BD 0-23 | Fig. IV.2.2 p123 |
+| 🔹6 | 🟨 ADDRESS CYCLE | ident | handshake logic -> microprogram | Address cycle done: release the microprogram's wait | -ADDRESS CYCLE COMPLETED; RELEASE WAIT | Fig. IV.2.2 p123 |
+| 🔹7 | 🟨 ADDRESS CYCLE | ident | microprogram | Wait until the address cycle has finished (NO -> WAIT; the WAIT line has no arrowhead) | IS ADDRESS CYCLE FINISHED; NO; WAIT | Fig. IV.2.2 p123 |
+| 🔹8 | 🟩 DATA CYCLE | ident | microprogram | A register to IDB (the way out of the diamond has no YES label). Why A goes to IDB in an IDENT cycle is not said (OPEN) | A - REGISTER TO IDB | Fig. IV.2.2 p123 |
+| 🔹9 | 🟩 DATA CYCLE | ident | handshake logic -> bus | Data cycle: BOUTIDENT to the bus = start the search chain | DATA CYCLE; BOUTIDENT | Fig. IV.2.2 p123 |
+| 🔹10 | 🟩 DATA CYCLE | ident | handshake logic | Wait for BDRY (printed BDRV.) | -WAIT FOR BDRV. (sic) | Fig. IV.2.2 p123 |
+| 🔹11 | 🟩 DATA CYCLE | ident | bus -> handshake logic | BDRY comes in from the bus: the ident code of the interrupting device is on BD | BDRY; -BDRY. RECEIVED i.e. IDENT CODE FROM INTERRUPTING DEVICE IS VALID ON BD | Fig. IV.2.2 p123; p124 |
+| 🔹12 | 🟩 DATA CYCLE | ident | handshake logic | BD is clocked into DBR (BD 0-23 -> junction dot -> DBR) | -BD -> DBR; DATA CYCLE : IDENTCODE <-; DBR | Fig. IV.2.2 p123; p124 |
+| 🔹13 | 🟩 DATA CYCLE | ident | handshake logic -> microprogram | Release the microprogram's second wait | RELEASE WAIT | Fig. IV.2.2 p123 |
+| 🔹14 | 🟧 DATA CYCLE COMPLETED | ident | microprogram | Wait until the data cycle has completed (NO -> WAIT) | DATA CYCLE COMPLETED; NO; WAIT | Fig. IV.2.2 p123 |
+| 🔹15 | 🟧 DATA CYCLE COMPLETED | ident | microprogram | YES: DBR -> IDB -> A register | YES; CONTENT OF DBR TO A-REG. | Fig. IV.2.2 p123; p124 |
+| 🔹16 | 🟧 DATA CYCLE COMPLETED | ident | microprogram | Arrow down onto a long horizontal line: the routine ends; the next instruction starts (text) | - | Fig. IV.2.2 p123; p124 text |
 
 ## Drawing (redrawn from the scan)
 

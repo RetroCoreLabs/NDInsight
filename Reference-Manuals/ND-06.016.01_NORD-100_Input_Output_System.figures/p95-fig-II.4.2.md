@@ -16,22 +16,24 @@ Phases: ALLOCATION / TRANSFER / HARDWARE DECODED. ND names only HARDWARE DECODED
 
 ## Step table
 
+Phase colours (GitHub shows no table colours, so a coloured square marks each phase): 🟪 ALLOCATION; 🟦 TRANSFER; ⬛ HARDWARE DECODED. 🔹n = step number, the same number as in the drawings.
+
 | # | Phase | Path | Who | What happens | ND text (verbatim) | Source |
 |---|---|---|---|---|---|---|
-| 1 | ALLOCATION | all | CPU (BCU) | Refresh oscillator asks for the bus | REFRESH OSCILLATOR; RFREQ (arrow down into the arbiter) | Fig. II.4.2 p95 |
-| 2 | ALLOCATION | all | CPU | CPU asks for the bus | CPU BUSRQ (arrow from the left) | p95 |
-| 3 | ALLOCATION | all | DMA controller (bus) | A DMA controller asks for the bus over the bus line | BREQ - DMA REQUEST (from the SIGNAL IN NORD-100 BUS strip, arrow from the right) | p95 |
-| 4 | ALLOCATION | all | CPU (BCU) | Arbiter gives the bus to one user and starts the timer | NORD-100 Bus Priority Arbiter; NORD-100 bus allocated START TIMER (arrow down) | p95; p94 |
-| 5 | TRANSFER | bdry | device (bus) | Device ends the cycle with BDRY: timer reset, no fault | RESET TIMER: BDRY - bus cycle completed from memory or I/O system (arrow from the right) | p95; p94 |
-| 6 | TRANSFER | reset | CPU | Cycle answered by cache or shadow memory: timer reset. INFERRED meaning (only the footnote is given) | RESET TIMER* ; * Reference to cache or shadow memory (arrow from the left) | p95 |
-| 7 | TRANSFER | mor/iox/noise | CPU (BCU) | No reset within 8 us: timeout | BUS CYCLE TIMER 8 us; TIMEOUT (arrow down) | p95; p94 |
-| 8 | HARDWARE DECODED | mor/iox/noise | CPU (BCU) | The cycle is aborted and the bus released | ABORT CYCLE RELEASE BUS | p95 |
-| 9 | HARDWARE DECODED | mor/iox/noise | CPU | Was it a memory access? | MEMORY ACCESS? (diamond) | p95 |
-| 10 | HARDWARE DECODED | mor | CPU | YES: set MOR in the level-14 register | YES -> MOR; note 1) MOR - Memory out of range | p95 |
-| 11 | HARDWARE DECODED | iox/noise | CPU | NO: was it a programmed I/O access? | NO -> PROGR. I/O ACCESS ? (diamond) | p95 |
-| 12 | HARDWARE DECODED | iox | CPU | YES: set IOX in the level-14 register | YES -> IOX; note 2) IOX - I/O execute error. No response from accessed I/O device controller. | p95 |
-| 13 | HARDWARE DECODED | noise | CPU | NO: neither memory nor I/O - ND writes only a question; no register bit is drawn | NO -> UNPREDICTABLE NOISE? (box, no exit) | p95 |
-| 14 | HARDWARE DECODED | mor/iox | CPU | The fault reaches the CPU as an internal interrupt on level 14. Other fields drawn: POW, PTY, an empty field, a break, N/A | INTERNAL INTERRUPT DETECT REGISTER (LEVEL 14): POW MOR PTY IOX [ ] ... N/A | p95; p94 text |
+| 🔹1 | 🟪 ALLOCATION | all | CPU (BCU) | Refresh oscillator asks for the bus | REFRESH OSCILLATOR; RFREQ (arrow down into the arbiter) | Fig. II.4.2 p95 |
+| 🔹2 | 🟪 ALLOCATION | all | CPU | CPU asks for the bus | CPU BUSRQ (arrow from the left) | p95 |
+| 🔹3 | 🟪 ALLOCATION | all | DMA controller (bus) | A DMA controller asks for the bus over the bus line | BREQ - DMA REQUEST (from the SIGNAL IN NORD-100 BUS strip, arrow from the right) | p95 |
+| 🔹4 | 🟪 ALLOCATION | all | CPU (BCU) | Arbiter gives the bus to one user and starts the timer | NORD-100 Bus Priority Arbiter; NORD-100 bus allocated START TIMER (arrow down) | p95; p94 |
+| 🔹5 | 🟦 TRANSFER | bdry | device (bus) | Device ends the cycle with BDRY: timer reset, no fault | RESET TIMER: BDRY - bus cycle completed from memory or I/O system (arrow from the right) | p95; p94 |
+| 🔹6 | 🟦 TRANSFER | reset | CPU | Cycle answered by cache or shadow memory: timer reset. INFERRED meaning (only the footnote is given) | RESET TIMER* ; * Reference to cache or shadow memory (arrow from the left) | p95 |
+| 🔹7 | 🟦 TRANSFER | mor/iox/noise | CPU (BCU) | No reset within 8 us: timeout | BUS CYCLE TIMER 8 us; TIMEOUT (arrow down) | p95; p94 |
+| 🔹8 | ⬛ HARDWARE DECODED | mor/iox/noise | CPU (BCU) | The cycle is aborted and the bus released | ABORT CYCLE RELEASE BUS | p95 |
+| 🔹9 | ⬛ HARDWARE DECODED | mor/iox/noise | CPU | Was it a memory access? | MEMORY ACCESS? (diamond) | p95 |
+| 🔹10 | ⬛ HARDWARE DECODED | mor | CPU | YES: set MOR in the level-14 register | YES -> MOR; note 1) MOR - Memory out of range | p95 |
+| 🔹11 | ⬛ HARDWARE DECODED | iox/noise | CPU | NO: was it a programmed I/O access? | NO -> PROGR. I/O ACCESS ? (diamond) | p95 |
+| 🔹12 | ⬛ HARDWARE DECODED | iox | CPU | YES: set IOX in the level-14 register | YES -> IOX; note 2) IOX - I/O execute error. No response from accessed I/O device controller. | p95 |
+| 🔹13 | ⬛ HARDWARE DECODED | noise | CPU | NO: neither memory nor I/O - ND writes only a question; no register bit is drawn | NO -> UNPREDICTABLE NOISE? (box, no exit) | p95 |
+| 🔹14 | ⬛ HARDWARE DECODED | mor/iox | CPU | The fault reaches the CPU as an internal interrupt on level 14. Other fields drawn: POW, PTY, an empty field, a break, N/A | INTERNAL INTERRUPT DETECT REGISTER (LEVEL 14): POW MOR PTY IOX [ ] ... N/A | p95; p94 text |
 
 ## Drawing (redrawn from the scan)
 

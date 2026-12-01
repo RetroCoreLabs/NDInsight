@@ -20,30 +20,32 @@ Fig. V.5.1 names no phase; the names are ND's words from the chapter text (p139,
 
 ## Step table
 
+Phase colours (GitHub shows no table colours, so a coloured square marks each phase): 🟪 ALLOCATION PROCEDURE; 🟨 ADDRESS CYCLE; 🟩 DATA CYCLE. 🔹n = step number, the same number as in the drawings.
+
 | # | Phase | Path | Who | What happens | ND box / line text (verbatim) | Source |
 |---|---|---|---|---|---|---|
-| 1 | ALLOCATION PROCEDURE | all | DMA controller | SELECT READ/WRITE picks DATA NEEDED FROM MEMORY or DATA AVAILABLE TO MEMORY (selector box with a triangle) | SELECT READ/WRIT E (sic spacing); DATA NEEDED FROM MEMORY; DATA AVAILABLE TO MEMORY | Fig. V.5.1 p144 |
-| 2 | ALLOCATION PROCEDURE | all | DMA controller -> CPU | Selector output (junction dot) drives BREQ to the CPU module (double arrowheads at the frame and at the box) | BREQ | Fig. V.5.1 p144; p135 |
-| 3 | ALLOCATION PROCEDURE | all | DMA controller | The same output sets DMA REQUEST STATUS (arrow from the junction) | DMA REQUEST STATUS | Fig. V.5.1 p144 |
-| 4 | ALLOCATION PROCEDURE | all | CPU module | PRIORITY ARBITER (3-D, inside a dashed frame) takes BREQ | PRIORITY ARBITER | Fig. V.5.1 p144 |
-| 5 | ALLOCATION PROCEDURE | all | CPU module | DMA ALLOCATED -> junction (diamond dot) -> START CYCLE TIMER (3-D); the timer has an input arrow BDRYRESET TIMER (sic) | DMA ALLOCATED; START CYCLE TIMER; BDRYRESET TIMER | Fig. V.5.1 p144 |
-| 6 | ALLOCATION PROCEDURE | all | CPU module -> DMA, memory | BMEM out: to DMA REQUEST STATUS (freeze) and, by a tap with a junction dot, down to START MEMORY CYCLE | BMEM | Fig. V.5.1 p144; p140 |
-| 7 | ALLOCATION PROCEDURE | all | CPU module | DELAY ~ 100 ns (ellipse) -> START SEARCH (3-D); its line hops over the BMEM tap into the dashed chain box INGRANT/OUTRANT (sic) | DELAY = 100 ns; START SEARCH; INGRANT OUTRANT (sic) | Fig. V.5.1 p144 |
-| 8 | ALLOCATION PROCEDURE | all | DMA controller | DMA REQUEST STATUS -> dashed arrow -> dashed box WAIT FOR INGRANT -> diamond; INGRANT comes in from the chain (sloped arrow into the diamond) | WAIT FOR INGRANT; INGRANT | Fig. V.5.1 p144 |
-| 9 | ALLOCATION PROCEDURE | all | DMA controller | Was there a DMA request at BMEM? | DMA REQ. AT BMEM | Fig. V.5.1 p144; p140 |
-| 10 | ALLOCATION PROCEDURE | not granted | DMA controller | NO: connect INGRANT to OUTGRANT (pass the grant on) | NO; CONNECT INGRANT TO OUTGRANT | Fig. V.5.1 p144 |
-| 11 | ADDRESS CYCLE | read, write | DMA controller -> memory | YES - START DMA TRANSFER: MEMORY ADDR. TO BD; from a junction on that line TRANSF. DIRECTION goes to memory (read as BINPUT, INFERRED, see OPEN) | YES - START DMA TRANSFER; MEMORY ADDR. TO BD; TRANSF. DIRECTION; BINPUT | Fig. V.5.1 p144 |
-| 12 | ADDRESS CYCLE | read, write | DMA controller -> memory | ADDRESS VALID (3-D) -> BAPR to memory; memory: BMEM, BINPUT, BAPR into START MEMORY CYCLE (3-D) | ADDRESS VALID; BAPR; START MEMORY CYCLE | Fig. V.5.1 p144 |
-| 13 | DATA CYCLE | read, write | DMA controller | Decision BINPUT ? (after MEMORY ADDR. TO BD) | BINPUT ? | Fig. V.5.1 p144 |
-| 14 | DATA CYCLE | read | DMA controller -> memory | NO (read): BD FREE FOR DATA -> joins the BDAP line to memory | NO; BD FREE FOR DATA; BDAP | Fig. V.5.1 p144; p140 |
-| 15 | DATA CYCLE | write | DMA controller -> memory | YES (write): DATA TO BD -> DATA VALID ON BD -> joins the BDAP line to memory | YES; DATA TO BD; DATA VALID ON BD; BDAP | Fig. V.5.1 p144; p141 |
-| 16 | DATA CYCLE | read, write | memory | Memory decision BINPUT ? | BINPUT ? | Fig. V.5.1 p144 |
-| 17 | DATA CYCLE | read | memory | NO (read): dashed WAIT BDAP -> ENABLE DATA TO BP (sic, BD) (BDAP arrow in) -> DATA VALID -> BDRY line | NO; WAIT BDAP; ENABLE DATA TO BP; DATA VALID | Fig. V.5.1 p144 |
-| 18 | DATA CYCLE | write | memory | YES (write): dashed WAIT BDAP -> STROBE DATA TO MEM (dashed BDAP arrow in) -> DATA ACCEPTED -> BDRY line | YES; WAIT BDAP; STROBE DATA TO MEM; BDAP; DATA ACCEPTED | Fig. V.5.1 p144; p141 |
-| 19 | DATA CYCLE | read | DMA controller | BDRY -> STROBE DATA TO INTERF. (also a dashed arrow from the BDAP junction above it) | BDRY; STROBE DATA TO INTERF. | Fig. V.5.1 p144; p140 |
-| 20 | DATA CYCLE | write | DMA controller | BDRY -> REMOVE DATA FROM BD (also a dashed arrow from the BDAP junction above it) | BDRY; REMOVE DATA FROM BD | Fig. V.5.1 p144 |
-| 21 | DATA CYCLE | read, write | bus -> CPU | BDRY junction, arrow up: TO CPU - TRANSFER COMPLETTED (sic) | TO CPU - TRANSFER COMPLETTED | Fig. V.5.1 p144; p143 |
-| 22 | DATA CYCLE | read, write | registers on BD 0-23 | BD 0-23 double line: DATA ARRAY (double-headed hollow arrow), ADDRESS LOGIC (hollow up from BD), MEM.ADDRESS (hollow down onto BD), DATA IN (hollow down onto BD), DATA OUT (hollow up from BD) | BD 0-23; DATA ARRAY; ADDRESS LOGIC; MEM.ADDRESS; DATA IN; DATA OUT | Fig. V.5.1 p144 |
+| 🔹1 | 🟪 ALLOCATION PROCEDURE | all | DMA controller | SELECT READ/WRITE picks DATA NEEDED FROM MEMORY or DATA AVAILABLE TO MEMORY (selector box with a triangle) | SELECT READ/WRIT E (sic spacing); DATA NEEDED FROM MEMORY; DATA AVAILABLE TO MEMORY | Fig. V.5.1 p144 |
+| 🔹2 | 🟪 ALLOCATION PROCEDURE | all | DMA controller -> CPU | Selector output (junction dot) drives BREQ to the CPU module (double arrowheads at the frame and at the box) | BREQ | Fig. V.5.1 p144; p135 |
+| 🔹3 | 🟪 ALLOCATION PROCEDURE | all | DMA controller | The same output sets DMA REQUEST STATUS (arrow from the junction) | DMA REQUEST STATUS | Fig. V.5.1 p144 |
+| 🔹4 | 🟪 ALLOCATION PROCEDURE | all | CPU module | PRIORITY ARBITER (3-D, inside a dashed frame) takes BREQ | PRIORITY ARBITER | Fig. V.5.1 p144 |
+| 🔹5 | 🟪 ALLOCATION PROCEDURE | all | CPU module | DMA ALLOCATED -> junction (diamond dot) -> START CYCLE TIMER (3-D); the timer has an input arrow BDRYRESET TIMER (sic) | DMA ALLOCATED; START CYCLE TIMER; BDRYRESET TIMER | Fig. V.5.1 p144 |
+| 🔹6 | 🟪 ALLOCATION PROCEDURE | all | CPU module -> DMA, memory | BMEM out: to DMA REQUEST STATUS (freeze) and, by a tap with a junction dot, down to START MEMORY CYCLE | BMEM | Fig. V.5.1 p144; p140 |
+| 🔹7 | 🟪 ALLOCATION PROCEDURE | all | CPU module | DELAY ~ 100 ns (ellipse) -> START SEARCH (3-D); its line hops over the BMEM tap into the dashed chain box INGRANT/OUTRANT (sic) | DELAY = 100 ns; START SEARCH; INGRANT OUTRANT (sic) | Fig. V.5.1 p144 |
+| 🔹8 | 🟪 ALLOCATION PROCEDURE | all | DMA controller | DMA REQUEST STATUS -> dashed arrow -> dashed box WAIT FOR INGRANT -> diamond; INGRANT comes in from the chain (sloped arrow into the diamond) | WAIT FOR INGRANT; INGRANT | Fig. V.5.1 p144 |
+| 🔹9 | 🟪 ALLOCATION PROCEDURE | all | DMA controller | Was there a DMA request at BMEM? | DMA REQ. AT BMEM | Fig. V.5.1 p144; p140 |
+| 🔹10 | 🟪 ALLOCATION PROCEDURE | not granted | DMA controller | NO: connect INGRANT to OUTGRANT (pass the grant on) | NO; CONNECT INGRANT TO OUTGRANT | Fig. V.5.1 p144 |
+| 🔹11 | 🟨 ADDRESS CYCLE | read, write | DMA controller -> memory | YES - START DMA TRANSFER: MEMORY ADDR. TO BD; from a junction on that line TRANSF. DIRECTION goes to memory (read as BINPUT, INFERRED, see OPEN) | YES - START DMA TRANSFER; MEMORY ADDR. TO BD; TRANSF. DIRECTION; BINPUT | Fig. V.5.1 p144 |
+| 🔹12 | 🟨 ADDRESS CYCLE | read, write | DMA controller -> memory | ADDRESS VALID (3-D) -> BAPR to memory; memory: BMEM, BINPUT, BAPR into START MEMORY CYCLE (3-D) | ADDRESS VALID; BAPR; START MEMORY CYCLE | Fig. V.5.1 p144 |
+| 🔹13 | 🟩 DATA CYCLE | read, write | DMA controller | Decision BINPUT ? (after MEMORY ADDR. TO BD) | BINPUT ? | Fig. V.5.1 p144 |
+| 🔹14 | 🟩 DATA CYCLE | read | DMA controller -> memory | NO (read): BD FREE FOR DATA -> joins the BDAP line to memory | NO; BD FREE FOR DATA; BDAP | Fig. V.5.1 p144; p140 |
+| 🔹15 | 🟩 DATA CYCLE | write | DMA controller -> memory | YES (write): DATA TO BD -> DATA VALID ON BD -> joins the BDAP line to memory | YES; DATA TO BD; DATA VALID ON BD; BDAP | Fig. V.5.1 p144; p141 |
+| 🔹16 | 🟩 DATA CYCLE | read, write | memory | Memory decision BINPUT ? | BINPUT ? | Fig. V.5.1 p144 |
+| 🔹17 | 🟩 DATA CYCLE | read | memory | NO (read): dashed WAIT BDAP -> ENABLE DATA TO BP (sic, BD) (BDAP arrow in) -> DATA VALID -> BDRY line | NO; WAIT BDAP; ENABLE DATA TO BP; DATA VALID | Fig. V.5.1 p144 |
+| 🔹18 | 🟩 DATA CYCLE | write | memory | YES (write): dashed WAIT BDAP -> STROBE DATA TO MEM (dashed BDAP arrow in) -> DATA ACCEPTED -> BDRY line | YES; WAIT BDAP; STROBE DATA TO MEM; BDAP; DATA ACCEPTED | Fig. V.5.1 p144; p141 |
+| 🔹19 | 🟩 DATA CYCLE | read | DMA controller | BDRY -> STROBE DATA TO INTERF. (also a dashed arrow from the BDAP junction above it) | BDRY; STROBE DATA TO INTERF. | Fig. V.5.1 p144; p140 |
+| 🔹20 | 🟩 DATA CYCLE | write | DMA controller | BDRY -> REMOVE DATA FROM BD (also a dashed arrow from the BDAP junction above it) | BDRY; REMOVE DATA FROM BD | Fig. V.5.1 p144 |
+| 🔹21 | 🟩 DATA CYCLE | read, write | bus -> CPU | BDRY junction, arrow up: TO CPU - TRANSFER COMPLETTED (sic) | TO CPU - TRANSFER COMPLETTED | Fig. V.5.1 p144; p143 |
+| 🔹22 | 🟩 DATA CYCLE | read, write | registers on BD 0-23 | BD 0-23 double line: DATA ARRAY (double-headed hollow arrow), ADDRESS LOGIC (hollow up from BD), MEM.ADDRESS (hollow down onto BD), DATA IN (hollow down onto BD), DATA OUT (hollow up from BD) | BD 0-23; DATA ARRAY; ADDRESS LOGIC; MEM.ADDRESS; DATA IN; DATA OUT | Fig. V.5.1 p144 |
 
 ## Drawing (redrawn from the scan)
 

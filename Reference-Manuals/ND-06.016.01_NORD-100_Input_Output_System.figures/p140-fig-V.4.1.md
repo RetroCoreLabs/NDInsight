@@ -20,20 +20,22 @@ ND draws two brackets on the right: ALLOCATION PROCEDURE over rows BREQ0..OUTGRA
 
 ## Step table
 
+Phase colours (GitHub shows no table colours, so a coloured square marks each phase): 🟪 ALLOCATION PROCEDURE; 🟨 ADDRESS CYCLE; 🟩 DATA CYCLE. 🔹n = step number, the same number as in the drawings.
+
 | # | Phase | Path | Who | What happens | ND box / line text (verbatim) | Source |
 |---|---|---|---|---|---|---|
-| 1 | ALLOCATION PROCEDURE | read | DMA controller(s) | BREQ0 low: DMA request on the wired-OR line (resistor and arrow out to the left = to the BCU) | BREQ0; WIRED OR | Fig. V.4.1 p140; p140 |
-| 2 | ALLOCATION PROCEDURE | read | BCU | BMEM0 low (arrowhead at the start = driven from the BCU): enables memory and freezes the DMA request status | BMEM0; DMA REQ. STATUS IS FROZEN | Fig. V.4.1 p140; p140 |
-| 3 | ALLOCATION PROCEDURE | read | BCU, chain | INGRANT0 low at the granted controller; at the same time BREQ0 rises, and a dashed line stays low (other requests, INFERRED) | INGRANT0; DMA TRANSFER MAY START ON GRANTED CONTROLLER | Fig. V.4.1 p140; ND-100-BUS-CYCLES.md open item 10 |
-| 4 | ALLOCATION PROCEDURE | read | controller | OUTGRANT0 stays high: the chain stops here | OUTGRANT0 | Fig. V.4.1 p140 |
-| 5 | ADDRESS CYCLE | read | controller | Memory address onto BD 0-23 | MEM. ADDRESS | Fig. V.4.1 p140; p140 |
-| 6 | ADDRESS CYCLE | read | controller | BAPR0 low pulse inside the address | BAPR0 | Fig. V.4.1 p140 |
-| 7 | ADDRESS CYCLE | read | controller | BINPUT0 stays high = read | BINPUT0 | p140 text |
-| 8 | DATA CYCLE | read | controller | Address removed; BDAP0 low = BD lines free for data from memory | BDAP0; BD-LINES ARE FREE FOR DATA FROM MEMORY | Fig. V.4.1 p140; p140 |
-| 9 | DATA CYCLE | read | memory | Memory drives DATA FROM MEM. (first part hatched = not yet valid), then BDRY0 low; the controller strobes BD on this edge | DATA FROM MEM.; BDRY0; DATA FROM MEMORY IS VALID ON BD | Fig. V.4.1 p140; p140 |
-| 10 | DATA CYCLE | read | BCU | Curved arrows from the BDRY0 fall: BMEM0 and INGRANT0 go high (grant ended) | - | Fig. V.4.1 p140; p141 text |
-| 11 | DATA CYCLE | read | controller | Curved arrow from the BDRY0 fall: BDAP0 goes high | DATA FROM MEMORY IS ACCEPTED | Fig. V.4.1 p140 |
-| 12 | DATA CYCLE | read | memory | Curved arrow from the BDAP0 rise: BDRY0 high, data off BD; next cycle may start (BDRY trailing edge) | - | Fig. V.4.1 p140; p140 text |
+| 🔹1 | 🟪 ALLOCATION PROCEDURE | read | DMA controller(s) | BREQ0 low: DMA request on the wired-OR line (resistor and arrow out to the left = to the BCU) | BREQ0; WIRED OR | Fig. V.4.1 p140; p140 |
+| 🔹2 | 🟪 ALLOCATION PROCEDURE | read | BCU | BMEM0 low (arrowhead at the start = driven from the BCU): enables memory and freezes the DMA request status | BMEM0; DMA REQ. STATUS IS FROZEN | Fig. V.4.1 p140; p140 |
+| 🔹3 | 🟪 ALLOCATION PROCEDURE | read | BCU, chain | INGRANT0 low at the granted controller; at the same time BREQ0 rises, and a dashed line stays low (other requests, INFERRED) | INGRANT0; DMA TRANSFER MAY START ON GRANTED CONTROLLER | Fig. V.4.1 p140; ND-100-BUS-CYCLES.md open item 10 |
+| 🔹4 | 🟪 ALLOCATION PROCEDURE | read | controller | OUTGRANT0 stays high: the chain stops here | OUTGRANT0 | Fig. V.4.1 p140 |
+| 🔹5 | 🟨 ADDRESS CYCLE | read | controller | Memory address onto BD 0-23 | MEM. ADDRESS | Fig. V.4.1 p140; p140 |
+| 🔹6 | 🟨 ADDRESS CYCLE | read | controller | BAPR0 low pulse inside the address | BAPR0 | Fig. V.4.1 p140 |
+| 🔹7 | 🟨 ADDRESS CYCLE | read | controller | BINPUT0 stays high = read | BINPUT0 | p140 text |
+| 🔹8 | 🟩 DATA CYCLE | read | controller | Address removed; BDAP0 low = BD lines free for data from memory | BDAP0; BD-LINES ARE FREE FOR DATA FROM MEMORY | Fig. V.4.1 p140; p140 |
+| 🔹9 | 🟩 DATA CYCLE | read | memory | Memory drives DATA FROM MEM. (first part hatched = not yet valid), then BDRY0 low; the controller strobes BD on this edge | DATA FROM MEM.; BDRY0; DATA FROM MEMORY IS VALID ON BD | Fig. V.4.1 p140; p140 |
+| 🔹10 | 🟩 DATA CYCLE | read | BCU | Curved arrows from the BDRY0 fall: BMEM0 and INGRANT0 go high (grant ended) | - | Fig. V.4.1 p140; p141 text |
+| 🔹11 | 🟩 DATA CYCLE | read | controller | Curved arrow from the BDRY0 fall: BDAP0 goes high | DATA FROM MEMORY IS ACCEPTED | Fig. V.4.1 p140 |
+| 🔹12 | 🟩 DATA CYCLE | read | memory | Curved arrow from the BDAP0 rise: BDRY0 high, data off BD; next cycle may start (BDRY trailing edge) | - | Fig. V.4.1 p140; p140 text |
 
 ## Drawing (redrawn from the scan)
 

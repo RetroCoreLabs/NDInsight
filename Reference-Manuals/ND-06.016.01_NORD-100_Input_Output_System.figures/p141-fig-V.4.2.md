@@ -20,22 +20,24 @@ Fig. V.4.2 has no brackets; the phase names are ND's words from the text (p139, 
 
 ## Step table
 
+Phase colours (GitHub shows no table colours, so a coloured square marks each phase): 🟪 ALLOCATION PROCEDURE; 🟨 ADDRESS CYCLE; 🟩 DATA CYCLE. 🔹n = step number, the same number as in the drawings.
+
 | # | Phase | Path | Who | What happens | ND box / line text (verbatim) | Source |
 |---|---|---|---|---|---|---|
-| 1 | ALLOCATION PROCEDURE | write | DMA controller(s) | BREQ0 low (no WIRED OR mark in this figure) | BREQ0 | Fig. V.4.2 p141 |
-| 2 | ALLOCATION PROCEDURE | write | BCU | BMEM0 low | BMEM0 | Fig. V.4.2 p141 |
-| 3 | ALLOCATION PROCEDURE | write | BCU, chain | INGRANT0 low; BREQ0 rises at the same time with a dashed low line after it | INGRANT0 | Fig. V.4.2 p141 |
-| 4 | ALLOCATION PROCEDURE | write | controller | OUTGRANT0 stays high | OUTGRANT0 | Fig. V.4.2 p141 |
-| 5 | ADDRESS CYCLE | write | controller | Memory address onto BD 0-23 | MEM.ADDRESS | Fig. V.4.2 p141 |
-| 6 | ADDRESS CYCLE | write | controller | BINPUT0 low (just after the address starts) = write | BINPUT0 | Fig. V.4.2 p141; p141 text |
-| 7 | ADDRESS CYCLE | write | controller | BAPR0 low pulse | BAPR0 | Fig. V.4.2 p141 |
-| 8 | DATA CYCLE | write | controller | Data to memory onto BD right after the address | DATA TO MEMORY | Fig. V.4.2 p141; p141 |
-| 9 | DATA CYCLE | write | controller | BDAP0 low = data valid (dashed marker from BD) | BDAP0; BD LINES' CONTAINS VALID DATA TO MEMORY (sic) | Fig. V.4.2 p141; p141 |
-| 10 | DATA CYCLE | write | memory | Memory strobes the data with BDAP0, then BDRY0 low; dashed arrow from the BDRY fall up into DATA TO MEMORY | BDRY0; DATA ACCEPTED | Fig. V.4.2 p141; p141 |
-| 11 | DATA CYCLE | write | BCU | Curved arrow from the BDRY0 fall: BMEM0 and INGRANT0 high (leading edge of BDRY ends the grant) | - | Fig. V.4.2 p141; p141 text |
-| 12 | DATA CYCLE | write | controller | Curved arrow from the BDRY0 fall: BDAP0 high; data leaves BD about then | - | Fig. V.4.2 p141 |
-| 13 | DATA CYCLE | write | controller | BINPUT0 back high somewhere inside the hatched window (hatching above the low line, ends just after the BDRY fall). INFERRED | - | Fig. V.4.2 p141; ND-100-BUS-CYCLES.md open item 2 |
-| 14 | DATA CYCLE | write | memory | Curved arrow from the BDAP0 rise: BDRY0 high; the trailing edge ends the bus cycle | - | Fig. V.4.2 p141; p141 text |
+| 🔹1 | 🟪 ALLOCATION PROCEDURE | write | DMA controller(s) | BREQ0 low (no WIRED OR mark in this figure) | BREQ0 | Fig. V.4.2 p141 |
+| 🔹2 | 🟪 ALLOCATION PROCEDURE | write | BCU | BMEM0 low | BMEM0 | Fig. V.4.2 p141 |
+| 🔹3 | 🟪 ALLOCATION PROCEDURE | write | BCU, chain | INGRANT0 low; BREQ0 rises at the same time with a dashed low line after it | INGRANT0 | Fig. V.4.2 p141 |
+| 🔹4 | 🟪 ALLOCATION PROCEDURE | write | controller | OUTGRANT0 stays high | OUTGRANT0 | Fig. V.4.2 p141 |
+| 🔹5 | 🟨 ADDRESS CYCLE | write | controller | Memory address onto BD 0-23 | MEM.ADDRESS | Fig. V.4.2 p141 |
+| 🔹6 | 🟨 ADDRESS CYCLE | write | controller | BINPUT0 low (just after the address starts) = write | BINPUT0 | Fig. V.4.2 p141; p141 text |
+| 🔹7 | 🟨 ADDRESS CYCLE | write | controller | BAPR0 low pulse | BAPR0 | Fig. V.4.2 p141 |
+| 🔹8 | 🟩 DATA CYCLE | write | controller | Data to memory onto BD right after the address | DATA TO MEMORY | Fig. V.4.2 p141; p141 |
+| 🔹9 | 🟩 DATA CYCLE | write | controller | BDAP0 low = data valid (dashed marker from BD) | BDAP0; BD LINES' CONTAINS VALID DATA TO MEMORY (sic) | Fig. V.4.2 p141; p141 |
+| 🔹10 | 🟩 DATA CYCLE | write | memory | Memory strobes the data with BDAP0, then BDRY0 low; dashed arrow from the BDRY fall up into DATA TO MEMORY | BDRY0; DATA ACCEPTED | Fig. V.4.2 p141; p141 |
+| 🔹11 | 🟩 DATA CYCLE | write | BCU | Curved arrow from the BDRY0 fall: BMEM0 and INGRANT0 high (leading edge of BDRY ends the grant) | - | Fig. V.4.2 p141; p141 text |
+| 🔹12 | 🟩 DATA CYCLE | write | controller | Curved arrow from the BDRY0 fall: BDAP0 high; data leaves BD about then | - | Fig. V.4.2 p141 |
+| 🔹13 | 🟩 DATA CYCLE | write | controller | BINPUT0 back high somewhere inside the hatched window (hatching above the low line, ends just after the BDRY fall). INFERRED | - | Fig. V.4.2 p141; ND-100-BUS-CYCLES.md open item 2 |
+| 🔹14 | 🟩 DATA CYCLE | write | memory | Curved arrow from the BDAP0 rise: BDRY0 high; the trailing edge ends the bus cycle | - | Fig. V.4.2 p141; p141 text |
 
 ## Drawing (redrawn from the scan)
 

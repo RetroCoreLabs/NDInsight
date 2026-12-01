@@ -16,13 +16,15 @@ Phases: ALLOCATION / TRANSFER / RELEASE. ND names the three events in the drawin
 
 ## Step table
 
+Phase colours (GitHub shows no table colours, so a coloured square marks each phase): 🟪 ALLOCATION; 🟦 TRANSFER; 🟥 RELEASE. 🔹n = step number, the same number as in the drawings.
+
 | # | Phase | Path | Who | What happens | ND text (verbatim) | Source |
 |---|---|---|---|---|---|---|
-| 1 | ALLOCATION | the only one | BCU | The bus is allocated to one requesting user (CPU, DMA or refresh) | ALLOCATION (up arrow onto the TIME line) | Fig. II.3.1 p87; text p87 |
-| 2 | TRANSFER | the only one | bus user + device | One word is moved (or one refresh done), as a handshake | TRANSFER (arrow with heads at both ends, from ALLOCATION to RELEASE) | p87; text p87 |
-| 3 | RELEASE | the only one | device / bus user | The bus is released | RELEASE (up arrow onto the TIME line) | p87 |
-| 4 | - | the only one | - | The span ALLOCATION..RELEASE is one bus cycle | ONE BUS CYCLE (brace under both) | p87 |
-| 5 | - | the only one | - | Time runs to the right | TIME (arrowhead at the right end of the line) | p87 |
+| 🔹1 | 🟪 ALLOCATION | the only one | BCU | The bus is allocated to one requesting user (CPU, DMA or refresh) | ALLOCATION (up arrow onto the TIME line) | Fig. II.3.1 p87; text p87 |
+| 🔹2 | 🟦 TRANSFER | the only one | bus user + device | One word is moved (or one refresh done), as a handshake | TRANSFER (arrow with heads at both ends, from ALLOCATION to RELEASE) | p87; text p87 |
+| 🔹3 | 🟥 RELEASE | the only one | device / bus user | The bus is released | RELEASE (up arrow onto the TIME line) | p87 |
+| 🔹4 | - | the only one | - | The span ALLOCATION..RELEASE is one bus cycle | ONE BUS CYCLE (brace under both) | p87 |
+| 🔹5 | - | the only one | - | Time runs to the right | TIME (arrowhead at the right end of the line) | p87 |
 
 ## Drawing (redrawn from the scan)
 
