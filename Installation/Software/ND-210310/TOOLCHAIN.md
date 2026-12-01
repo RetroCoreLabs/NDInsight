@@ -12,7 +12,7 @@ Back to the [compiler and tool overview](../toolchain/README.md). Product page: 
 
 | Where | State |
 |---|---|
-| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs, byte-equal**. nd500x --monitor: compile, link (LINKER-B01 with the PLANC auto job) and run work; the NRF of the probes G421 and G421P is byte-equal to lane 2. nd-lang's oracle script planc500-oracle.sh runs it. Evidence: nd-lang docs/plan-monitor-calls.md M6b (PLANC-500-G00 row); nd-lang tools/oracle/README.md. |
+| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs, byte-equal**. nd500x --monitor: compile, link (LINKER-B01 with the PLANC auto job) and run work; the NRF of the probes G421 and G421P is byte-equal to lane 2. nd-lang's oracle script planc500-oracle.sh runs it. File and terminal I/O (probes GIO1-GIO3: OUTPUT to the terminal and to a new file, 2B/1B on the file, INPUT 'A80' to the end and past it): output, written files and console bytes equal to lane 2. Evidence: nd-lang docs/plan-monitor-calls.md M6b (PLANC-500-G00 row); nd-lang tools/oracle/README.md; nd-lang docs/measurements/planc-cobol-io-2026-12-01.md section 1. |
 | Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **runs**. ND5000.IMG has PLANC-500-G00 and PLANC-LIB on SYSTEM; the nd-lang probes compile and run there. Evidence: nd-lang docs/measurements/nc-hello-2026-11-30.md section 4 (probes G42A-G42C). |
 
 No real ND hardware was used for any result on this page.

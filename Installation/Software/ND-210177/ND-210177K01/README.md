@@ -30,6 +30,12 @@ Confirmed by downloading the image (MD5 `6a774ca2eac376a4a060d5a375d6ad2c`) and 
 > for a binary patch or version-migration step — but this is a guess, not a finding, and is not
 > used in the procedure below.
 
+## Measured install (2026-12-01)
+
+Installed on a lane-2 pack (nd100x, SINTRAN III VSX/500 L) with ND's documented way of moving a domain,
+the Linkage-Loader's COPY-DOMAIN, not with the procedure below: see [../TOOLCHAIN.md](../TOOLCHAIN.md).
+The install works; the compiler then prints nothing on lane 2 (nd-lang BUGS.md P15).
+
 ## Installation procedure — ADAPTED FROM J02, NOT CONFIRMED FOR K01
 
 No install script exists on this specific disk. The safest starting point is J02's real, decoded
