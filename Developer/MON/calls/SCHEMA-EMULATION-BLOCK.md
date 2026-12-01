@@ -161,6 +161,17 @@ calling:
     handler_check: {ndmonlib: src/handlers/mon_22B_OutUpTo8Bytes.c, agrees: true, checked: 'YYYY-MM-DD', note: ...}
 ```
 
+A CPU with no measured form is written `available: false` with a `note` that says why, and no
+`params` or `return`; the schema asks for those two only when `available` is true, and the
+generator makes no fetch or return for that CPU (`334B_GetErrorMessage.yaml` for the ND-100,
+`7B_ReadBlock.yaml` for the ND-500):
+
+```yaml
+  nd100:
+    available: false
+    note: 'Not measured from an ND-100 program; ndmonlib has no ND-100 entry, so an ND-100 program stops by name.'
+```
+
 Worked examples: `2B_OutByte.yaml` (values in registers, skip return), `22B_OutUpTo8Bytes.yaml`
 (bytes packed into A, D, L, X), `162B_OutString.yaml` (a list of addresses in A, status in A,
 no skip; a different list length on the two CPUs). Each file logs the block in `changes:`.

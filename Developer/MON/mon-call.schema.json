@@ -211,13 +211,28 @@
         "nd100": {
           "type": "object",
           "required": [
-            "available",
-            "params",
-            "return"
+            "available"
           ],
+          "if": {
+            "properties": {
+              "available": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "params",
+              "return"
+            ]
+          },
           "properties": {
             "available": {
-              "type": "boolean"
+              "type": "boolean",
+              "description": "false: no form is given for this CPU (not measured); params and return are then left out and note says why"
+            },
+            "note": {
+              "type": "string"
             },
             "list_reg": {
               "type": "string"
@@ -389,13 +404,28 @@
         "nd500": {
           "type": "object",
           "required": [
-            "available",
-            "params",
-            "return"
+            "available"
           ],
+          "if": {
+            "properties": {
+              "available": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "params",
+              "return"
+            ]
+          },
           "properties": {
             "available": {
-              "type": "boolean"
+              "type": "boolean",
+              "description": "false: no form is given for this CPU (not measured); params and return are then left out and note says why"
+            },
+            "note": {
+              "type": "string"
             },
             "min_args": {
               "type": "integer"
