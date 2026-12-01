@@ -1,0 +1,264 @@
+product: ND C (NC-A06 + CAT-500)
+article: ND-211149
+title: ND C for ND-500/ND-5000
+cpu: ND-500
+versions: NC-A06, CAT-CAT5-B06
+summary: >-
+  The ND-500 C compiler that exists on the images: NC-A06 ("Norsk Data C - Version A06 - 1989-01-10")
+  checks the source and starts CAT-CAT5-B06 (the CAT-500 code generator) through MON 317B, which
+  writes the NRF object. NC is K&R C (1978), no prototypes. It is not the CC-500 the manual
+  ND-60.214.01 describes. Linked with the ND Linker and the C run-time libraries NC-LIB and CAT-LIB.
+state:
+  shell:
+    result: runs, byte-equal
+    detail: >-
+      nd500x --monitor: a hello program compiles, links and runs. HW:NRF and HW:LIST are byte-equal to
+      lane 2 when the shell runs as user SYSTEM with its clock set to the lane-2 time (the NRF holds the
+      source name and the date); the :DOM differs only in the link lock. With the hand-made headers,
+      `#include <500-stdio.h>` and a string.h program compile, link and run. fopen for writing stops
+      at MON 237B (SFACC, not in ndmonlib).
+    evidence:
+      - nd-lang docs/measurements/nc-hello-2026-11-30.md
+      - nd-lang docs/measurements/nd500-c-headers-2026-12-01.md
+      - nd-lang docs/plan-monitor-calls.md M6b
+  lane2:
+    result: runs
+    detail: >-
+      ND5000.IMG has NC-A06, CAT-CAT5-B06, NC-LIB, CAT-LIB and USLIB3 on SYSTEM: `@NC-A`,
+      `compile HW,"HW","HW"`, link with LINKER-B01, `@ND HW` prints HELLO WORLD. No header file exists
+      on the pack, so `#include <stdio.h>` fails there.
+    evidence:
+      - nd-lang docs/measurements/nc-hello-2026-11-30.md section 1
+manuals:
+  - id: ND-60.214.01
+    title: CC-100 and CC-500 C-Compiler User Manual
+    link: ../../../Reference-Manuals/ND-60.214.01%20CC-100%20and%20CC-500%20C-Compiler%20User%20Manual.md
+    sections: 1.2 (headers under user C-INCLUDE), 5.2 (ND-500 sizes), 5.4 (`<file>` is `(C-INCLUDE)500-FILE` for CC-500), 7.2-7.4 (library). Describes CC-500, not NC; no NC manual was found.
+  - id: NDInsight guide
+    title: NC C compiler guide (measured behaviour of NC-A06)
+    link: ../../../Developer/ND500/NC-C-COMPILER-GUIDE.md
+    sections: section 8 (how NC looks for include files)
+install: |
+  No install floppy for NC-A06 or CAT-CAT5-B06 was found; the only copies are on ND5000.IMG
+  (user SYSTEM). NC-LIB-A06, CAT-LIB-B06 and USLIB3 are also on the archive floppy "UNIQUE"
+  (`Unique START part 2`, user FLOPPY-USER). The working layout is that of ND5000.IMG, everything
+  on user SYSTEM:
+
+  ```
+  @NC-A
+  Norsk Data C - Version: A06 - 1989-01-10
+  NC: compile HW,"HW","HW"
+  preprocessing   : ok
+  syntax check    : ok
+  semantic check  : ok
+  code generation : ok
+  NC: EXIT
+  @ND LINKER-B01
+  NDL: OPEN-DOMAIN "HW"
+  NDL: LOAD HW
+  NDL: CLOSE
+  NDL: EXIT
+  @ND HW
+  HELLO WORLD
+  program HW terminated
+  ```
+
+  - The library names the C auto job loads are `(SYSTEM)NC-LIB` and `(SYSTEM)CAT-LIB` (no version
+    suffix); ND5000.IMG has them under exactly those names.
+  - **Linking C needs the C auto job text under the name `LINKER-AUTO-FORT:JOB`**, because NC writes
+    language code 1 (FORTRAN) into its objects. See the ND Linker page,
+    [ND-211224 TOOLCHAIN.md](../ND-211224/TOOLCHAIN.md).
+  - **Header files.** None exists on any image read (366 NDFS images). The nine `500-*:H` files listed
+    below are **made by hand, NOT ORIGINAL**, in nd-lang `tools/image/nd500-c-include/`, each marked in
+    its first line. Installed under user C-INCLUDE with even parity and CR LF:
+    `ndparity --root <root> COPY-IN <file> "(C-INCLUDE)500-NAME:H"`. NC does **not** add `500-` as the
+    manual says CC-500 does: write `DIRECTORY C-INCLUDE` in NC and `#include <500-stdio.h>` in the source.
+  - Sources must carry CR LF line ends; put them in with `ndparity COPY-IN` (even parity).
+copy_out: |
+  ```
+  ndtool -x -o /tmp/ndl-x -F 'SYSTEM/NC-A06:DOM' ND5000.IMG       # no -p for binary files
+  cp /tmp/ndl-x/NC-A06.DOM ~/ND500USERS/SYSTEM/
+  ```
+  The same for CAT-CAT5-B06:DOM, NC-LIB:NRF, CAT-LIB:NRF, USLIB3:NRF. `~/ND500USERS/populate-system.sh`
+  copies them from the owner's vendor folder (`ND/500/FraTor/nc`, `CAT5-CAT`, `c-libs`) and fails
+  loudly when one is missing. The shell root keeps both `NC-LIB.NRF` and `NC-LIB-A06.NRF` (same bytes),
+  and both `CAT-LIB.NRF` and `CAT-LIB-B06.NRF`.
+
+  NC runs from the shell root's SYSTEM; the C auto job must be the user's own `LINKER-AUTO-FORT.JOB`
+  (see the linker page). The hand-made headers are NOT in `~/ND500USERS`; they were tried in a
+  private root only.
+faults:
+  - "No ND-500 C header file exists on any image read (nd-lang docs/BUGS.md P11). The nine hand-made files are NOT ORIGINAL; replace them when the real ones turn up."
+  - "NC does not put `500-` in front of an angle-bracket include name, unlike what ND-60.214.01 section 5.4 says for CC-500 (measured, nd-lang docs/measurements/nd500-c-headers-2026-12-01.md section 3)."
+  - "fopen for writing stops in nd500x at MON 237B SFACC (not in ndmonlib). Whether the `_iobuf` layout of 500-STDIO:H matches NC-LIB is therefore not measured."
+  - "NC writes FORTRAN's language code 1 into its NRF, so the linker runs LINKER-AUTO-FORT:JOB for C (nd-lang docs/measurements/linker-auto-job-2026-12-01.md; linker page)."
+  - "C fed to NC must be K&R 1978 style; ANSI prototypes are refused (~/ND500USERS/README.md)."
+  - "Shell root: SYSTEM/DDBTABLES-G06.VTM (72185 bytes) is one byte shorter than the ND5000.IMG and floppy copy (72186) and SYSTEM/UE-ERMSG-EN-C06.ERR matches neither the floppy nor BD.IMG; both came from the nd500x repository's GUEST folder (populate-system.sh). Found by check_toolchain_files.py 2026-12-01; not changed."
+files:
+  - name: (SYSTEM)NC-A06:DOM
+    size: 333041
+    md5: fef972e52da476cc3ebfc7904056ee2e
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The C compiler (front end and command shell). Started as NC-A.
+    sources:
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/NC-A06:DOM}
+      - {kind: host-folder, path: FraTor/nc/nc-a06.dom}
+    shell:
+      - {kind: nd500users, path: SYSTEM/NC-A06.DOM}
+  - name: (SYSTEM)CAT-CAT5-B06:DOM
+    size: 280957
+    md5: 35073c52cf49d10d157d37a04878c4be
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The CAT-500 code generator; NC starts it with MON 317B, and it starts NC again.
+    sources:
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/CAT-CAT5-B06:DOM}
+      - {kind: host-folder, path: CAT5-CAT/cat-cat5-b06.dom}
+    shell:
+      - {kind: nd500users, path: SYSTEM/CAT-CAT5-B06.DOM}
+  - name: (SYSTEM)NC-LIB:NRF
+    size: 101442
+    md5: aa7c8c027b363d5e7a85a8f232f99da3
+    content: binary
+    parity: n/a
+    original: true
+    purpose: C run-time library (95 modules), loaded by the C auto job.
+    sources:
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/NC-LIB:NRF}
+      - {kind: archive, path: images/af1c6cb259465ea03f33d68f7eb32da4/Unique START part 2.img.gz, volume: UNIQUE, sintran: FLOPPY-USER/NC-LIB-A06:NRF}
+    shell:
+      - {kind: nd500users, path: SYSTEM/NC-LIB.NRF}
+      - {kind: nd500users, path: SYSTEM/NC-LIB-A06.NRF}
+  - name: (SYSTEM)CAT-LIB:NRF
+    size: 220885
+    md5: 716ae66fe6245bed8127a59286ec289c
+    content: binary
+    parity: n/a
+    original: true
+    purpose: CAT-500 run-time library (442 modules), loaded by the C auto job.
+    sources:
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/CAT-LIB:NRF}
+      - {kind: archive, path: images/af1c6cb259465ea03f33d68f7eb32da4/Unique START part 2.img.gz, volume: UNIQUE, sintran: FLOPPY-USER/CAT-LIB-B06:NRF}
+    shell:
+      - {kind: nd500users, path: SYSTEM/CAT-LIB.NRF}
+      - {kind: nd500users, path: SYSTEM/CAT-LIB-B06.NRF}
+  - name: (SYSTEM)USLIB3:NRF
+    size: 522441
+    md5: 6cea01246937f26c71482e9008dcccfc
+    content: binary
+    parity: n/a
+    original: true
+    purpose: A library beside the C libraries on the pack; which program needs it is not known.
+    sources:
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/USLIB3:NRF}
+      - {kind: archive, path: images/af1c6cb259465ea03f33d68f7eb32da4/Unique START part 2.img.gz, volume: UNIQUE, sintran: FLOPPY-USER/USLIB3:NRF}
+    shell:
+      - {kind: nd500users, path: SYSTEM/USLIB3.NRF}
+  - name: (C-INCLUDE)500-STDIO:H
+    size: 1751
+    md5: eec26573647947ad042e17066660ba27
+    content: text
+    parity: plain
+    original: false
+    purpose: "MADE BY HAND from 100-STDIO:H (floppy 10760A00-1). BUFSIZ 1024 and _NFILE 20 are the ND-100 values."
+    sources:
+      - {kind: nd-lang, path: tools/image/nd500-c-include/500-STDIO.H, note: "master, plain text with LF; installed copy has even parity and CR LF"}
+  - name: (C-INCLUDE)500-CTYPE:H
+    size: 1084
+    md5: 48d5ec09b53514c8843176c86ba5a361
+    content: text
+    parity: plain
+    original: false
+    purpose: MADE BY HAND from 100-CTYPE:H, unchanged lines.
+    sources:
+      - {kind: nd-lang, path: tools/image/nd500-c-include/500-CTYPE.H}
+  - name: (C-INCLUDE)500-ERRNO:H
+    size: 1144
+    md5: 25f4c7c9f64a641d86e444b9b5d42e41
+    content: text
+    parity: plain
+    original: false
+    purpose: MADE BY HAND from 100-ERRNO:H, unchanged lines.
+    sources:
+      - {kind: nd-lang, path: tools/image/nd500-c-include/500-ERRNO.H}
+  - name: (C-INCLUDE)500-FCNTL:H
+    size: 1288
+    md5: 98d6986d6205f1d0bcd37530dededf87
+    content: text
+    parity: plain
+    original: false
+    purpose: MADE BY HAND from 100-FCNTL:H, unchanged lines.
+    sources:
+      - {kind: nd-lang, path: tools/image/nd500-c-include/500-FCNTL.H}
+  - name: (C-INCLUDE)500-MATH:H
+    size: 899
+    md5: 44c155d5905d2522a5d543c78530826c
+    content: text
+    parity: plain
+    original: false
+    purpose: MADE BY HAND from 100-MATH:H; HUGE is the ND-100 value.
+    sources:
+      - {kind: nd-lang, path: tools/image/nd500-c-include/500-MATH.H}
+  - name: (C-INCLUDE)500-SETJMP:H
+    size: 516
+    md5: f88c38afb22328037a827c7321f908ef
+    content: text
+    parity: plain
+    original: false
+    purpose: MADE BY HAND from 100-SETJMP:H; jmp_buf int[10] not proven for the ND-500.
+    sources:
+      - {kind: nd-lang, path: tools/image/nd500-c-include/500-SETJMP.H}
+  - name: (C-INCLUDE)500-VARARGS:H
+    size: 786
+    md5: ec7d4d40688f5cd9264b0a6130c63aa1
+    content: text
+    parity: plain
+    original: false
+    purpose: MADE BY HAND from 100-VARARGS:H; char, short and double arguments not proven.
+    sources:
+      - {kind: nd-lang, path: tools/image/nd500-c-include/500-VARARGS.H}
+  - name: (C-INCLUDE)500-STRING:H
+    size: 538
+    md5: 7ed22e27dcd851970522d234d34fd10d
+    content: text
+    parity: plain
+    original: false
+    purpose: MADE BY HAND from ND-60.214.01 section 7.3.6 (no ND-100 file exists).
+    sources:
+      - {kind: nd-lang, path: tools/image/nd500-c-include/500-STRING.H}
+  - name: (C-INCLUDE)500-MEMORY:H
+    size: 553
+    md5: 8faa369a236cd5166c565b8ee7b75898
+    content: text
+    parity: plain
+    original: false
+    purpose: MADE BY HAND from ND-60.214.01 section 7.3.12 (no ND-100 file exists).
+    sources:
+      - {kind: nd-lang, path: tools/image/nd500-c-include/500-MEMORY.H}
+  - name: (SYSTEM)DDBTABLES-G06:VTM
+    size: 72186
+    md5: 6c147537db056cae6594e72c5a331807
+    content: binary
+    parity: n/a
+    original: true
+    purpose: Terminal type tables, read by the linker's and editors' terminal set-up (populate-system.sh requires a DDBTABLES*.VTM).
+    sources:
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/DDBTABLES-G06:VTM}
+      - {kind: archive, path: images/8bfacec43c6a11c6686a4a83299381b4/ND-disk-00047.img.gz, volume: 210455G06-XX-01D, sintran: FLOPPY-USER/DDBTABLES-G06:VTM}
+    shell:
+      - {kind: nd500users, path: SYSTEM/DDBTABLES-G06.VTM, note: "copied from the nd500x repository's GUEST folder by populate-system.sh"}
+  - name: (SYSTEM)UE-ERMSG-EN-C06:ERR
+    size: 240896
+    md5: 2064612d2ab7d3ebabc959ed0b04f165
+    content: binary
+    parity: n/a
+    original: true
+    purpose: Error message texts of the user environment (populate-system.sh requires a UE-ERMSG*.ERR).
+    sources:
+      - {kind: archive, path: images/03a6568773c6ee137e625f722a49f708/ND-disk-00036.img.gz, volume: 211227A00-EN-01D, sintran: FLOPPY-USER/UE-ERMSG-EN-C06:ERR}
+      - {kind: image, path: cv/BD.IMG, sintran: SYSTEM/UE-ERMSG-EN-C06:ERR, md5: 322655ab4187015d5701d8bb5f65418f, note: "installed copy, 241664 bytes, other bytes than the floppy"}
+    shell:
+      - {kind: nd500users, path: SYSTEM/UE-ERMSG-EN-C06.ERR, note: "copied from the nd500x repository's GUEST folder by populate-system.sh"}

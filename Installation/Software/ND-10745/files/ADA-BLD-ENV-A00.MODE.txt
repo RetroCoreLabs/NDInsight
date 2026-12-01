@@ -1,0 +1,88 @@
+@CC      BUILD-ENVIRON:MODE
+@CC
+@CC Mode file to prepare everything which will be available to users
+@CC  from the ADA-ENVIRONMENT
+@CC
+@CC Delete existing library partition (including any NRF files), if any
+@DELETE-USER-FILE ADA-ADA--0000:NRF N
+@DELETE-FILE ADA-ENVIRONMENT:ALIB
+@CREATE-FILE ADA-ENVIRONMENT:ALIB 0
+@CC
+@CC Create a library for ADA-ENVIRONMENT
+@CC
+@ND
+ADA
+LIBRARY
+CREATE-LIBRARY ADA-ENVIRONMENT
+
+EXIT
+EXIT
+EXIT
+@CC
+@CC Compile package SYSTEM
+@CC
+@ND
+ADA
+LIBRARY
+OPEN-LIBRARY ADA-ENVIRONMENT
+
+EXIT
+COMPILE ADA-SYS:ADA 0
+CC package SYSTEM defines implementation-dependent characteristics
+CLOSE-LIBRARY
+EXIT
+EXIT
+@CC
+@CC  Compile the package specification (nb. CALENDAR has no body)
+@CC   nb. if any CALENDAR functions/procedures are written in Ada,
+@CC        a body will be necessary
+@CC
+@ND
+ADA
+LIBRARY
+OPEN-LIBRARY ADA-ENVIRONMENT
+
+EXIT
+CC
+CC The ADA-COMMON version of package CALENDAR
+CC
+COMPILE ADA-CAL-SPEC:ADA 0
+CLOSE-LIBRARY
+EXIT
+EXIT
+@CC
+@CC compile a local version package CALENDAR PLANC routines
+@CC
+@CC @ND PLANC
+@CC DEBUG-MODE ON
+@CC COMPILE (ADA-COMMON)ADA-CAL:SYMB,0,(ADA-COMMON)ADA-CAL-A00:NRF
+@CC
+@CC Compile package IO_EXCEPTIONS (specification only, body is not required)
+@CC
+@ND
+ADA
+LIBRARY
+OPEN-LIBRARY ADA-ENVIRONMENT
+
+EXIT
+CC
+CC The ADA-COMMON version of package IO_EXCEPTIONS
+CC
+COMPILE ADA-IOX-SPEC:ADA 0
+CC
+CC The Text_IO package specification
+CC
+COMPILE ADA-TIO-SPEC:ADA 0
+CC
+CC The Text_IO package body
+CC
+COMPILE ADA-TIO-BODY:ADA 0
+CLOSE-LIBRARY
+EXIT
+EXIT
+@CC
+@CC Compile the PLANC version of Text_IO routines
+@CC
+@CC @ND PLANC
+@CC DEBUG-MODE ON
+@CC COMPILE (ADA-COMMON)ADA-TIO:SYMB,0,(ADA-COMMON)ADA-TIO-A00:NRF

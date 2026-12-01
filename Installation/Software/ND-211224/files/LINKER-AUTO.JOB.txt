@@ -1,0 +1,12 @@
+% ********************************************************************
+% ***        LINKER-AUTO:JOB  - Linker job file for ND LINKER.     ***
+% ********************************************************************
+% This file is optional, but the ND LINKER will try to invoke it during
+% the CLOSE command, if an undefined trap block or entries exists, after
+% invoking the proper language auto job file.
+% The ND LINKER first searches for this file under the user currently executing
+% the ND LINKER. If not found there, it searches for it under user SYSTEM.
+% If present under user SYSTEM, the file must have public read access.
+% The file should contain standardized actions on CLOSE, regardless of the
+% language of the main start address (usually the language of the main program).
+% For further information, see the ND Linker User Guide and Reference Manual.

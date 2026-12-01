@@ -43,5 +43,10 @@ volume-name -> article-number convention documented in
 [../README.md](../README.md) "How products map to floppies" — but for this product it is
 **unconfirmed**, since no PD sheet exists to cross-check it against.
 
+## Files, install and state in the shells
+Every file this product needs (source floppy or disk image, md5, parity), install and copy-out steps,
+and how far it runs in the nd100x / nd500x shells: [TOOLCHAIN.md](TOOLCHAIN.md) (made from
+[toolchain.yaml](toolchain.yaml)). All compilers and tools: [../toolchain/README.md](../toolchain/README.md).
+
 ---
 **Parent:** [../README.md](../README.md) (Software catalog)

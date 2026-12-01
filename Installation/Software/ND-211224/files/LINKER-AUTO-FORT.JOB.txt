@@ -1,0 +1,57 @@
+% ********************************************************************
+% ***       LINKER-AUTO-FORT:JOB  - FORTRAN auto job file.         ***
+% ********************************************************************
+% The file is optional, but the ND LINKER will try to invoke it during
+% the CLOSE command ( with parameter <Perform auto job..>=YES ) if
+% undefined trap block/entries exists and the module containing the main 
+% start address (usally the main program) is defined by FORTRAN.
+% The ND LINKER first searches for the file under the user currently executing
+% the ND LINKER . If not found there, it searches for the file under user SYSTEM.
+% If present under user SYSTEM, the file must have public read access.
+% The file should, if used, be edited to reflect the wanted environment
+% with respect to runtime library user(s) and version(s).
+% The trap definition part is according to FORTRAN runtime library standard
+% and must, if the file is not present, be done in a seperate job prior to
+% the CLOSE command.
+% Advice:
+% If this file is stored under user (SYSTEM) a local file with the same name
+% under the user currently executing the ND LINKER may contain:
+% LOAD MYLIB1                   % loading MYLIB1 on own user.
+% LOAD MYLIB2                   % loading MYLIB2 on own user.
+% (SYSTEM)LINKER-AUTO-FORT:JOB  % Invoke system file.
+% For further info. see the ND LINKER User Guide/Reference Manual and
+% the User Manual for FORTRAN.
+
+SET-ADVANCED-MODE
+
+%  The trap handler routines are defined in EXCEPTION-LIBRARY.
+%  See the Linker manual.
+
+MESSAGE  'FORTRAN Auto Job  -  Trap definition part.'
+
+SET-TRAP-CONDITION OWN, ENAB, #INVALOP, INVALID-OPERATION
+SET-TRAP-CONDITION OWN, ENAB, #INVALDI, DIVIDE-BY-ZERO
+SET-TRAP-CONDITION OWN, ENAB, #FLTOFLW, FLOATING-OVERFLOW
+SET-TRAP-CONDITION OWN, ENAB, #ILLOPER, ILLEGAL-OPERAND-VALUE
+SET-TRAP-CONDITION OWN, ENAB, #ILLINDX, ILLEGAL-INDEX
+SET-TRAP-CONDITION OWN, ENAB, #STKOFLW, STACK-OVERFLOW
+SET-TRAP-CONDITION OWN, ENAB, #STKUFLW, STACK-UNDERFLOW
+SET-TRAP-CONDITION OWN, ENAB, #PROGTRA, PROGRAMMED-TRAP
+SET-TRAP-CONDITION OWN, ENAB, #DISPSWT, DISABLE-PROCESS-SWITCH-TIMEOUT
+SET-TRAP-CONDITION OWN, ENAB, #DISPSWE, DISABLE-PROCESS-SWITCH-ERROR
+SET-TRAP-CONDITION OWN, ENAB, #INXSCAL, INDEX-SCALING-ERROR
+SET-TRAP-CONDITION OWN, ENAB, #ILINCOD, ILLEGAL-INSTRUCTION-CODE
+SET-TRAP-CONDITION OWN, ENAB, #ILOPSPE, ILLEGAL-OPERAND-SPECIFIER
+SET-TRAP-CONDITION OWN, ENAB, #INSEQUE, INSTRUCTION-SEQUENCE-ERROR
+SET-TRAP-CONDITION OWN, ENAB, #PVIOLAT, PROTECT-VIOLATION
+
+REFER-ENTRY             #MAINGRA, #THA, D, D
+
+MESSAGE 'FORTRAN Auto Job  -  Link/load part.'
+
+LIST
+
+SPECIAL-LOAD            (SYSTEM)FORTRAN-LIB  LIBRARY
+SPECIAL-LOAD            (SYSTEM)EXCEPT-LIB   LIBRARY
+
+SET-IO-BUFFERS

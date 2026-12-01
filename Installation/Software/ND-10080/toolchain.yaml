@@ -1,0 +1,87 @@
+product: PED
+article: ND-10080
+title: PED (NORD Program Editor)
+cpu: ND-100
+versions: J (PED-ENG-J, "Version J - 1983-06-30")
+summary: The screen program editor PED, English version J, with its HELP file and error text file.
+state:
+  shell:
+    result: stops
+    detail: >-
+      nd100x --shell, with UE-ERRORS-ENG-A:ERR and DDBTABLES-C:VTM: prints ` - ND Program Editor - Version J -
+      1983-06-30` and `PED:`, makes the same calls as lane 2 up to 143B, then (user index 0 against 11B on
+      lane 2) calls 12B, 117B three times and 64B, prints two empty lines and leaves. Whether the user
+      index is the reason is not known.
+    evidence:
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md sections 13, 14
+  lane2:
+    result: runs
+    detail: With the ERR file on the pack it asks the terminal type and draws its screen (`Line 1-20 Column 1-80 Region MAIN`, `PED:`).
+    evidence:
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 14
+manuals:
+  - id: ND-60.121.4
+    title: PED User's Guide
+    link: ../../../Reference-Manuals/ND-60.121.4%20PED%20User's%20Guide.md
+install: |
+  Floppy `ND-10080J` (archive ND-210080J00-XX-01S) holds PED-ENG-J:BPUN, :HELP and UE-ERRORS-ENG-A:ERR.
+  The :PROG used is installed on SI1.img; its :HELP and the ERR file are the floppy's bytes. Without
+  `UE-ERRORS-ENG-A:ERR` it prints `UE-ERRORS-ENG-A:ERR missing, PED terminated`.
+copy_out: |
+  ```
+  ndtool -x -o /tmp/ndl-x -F 'SYSTEM/PED-ENG-J:*' <ND images>/SI1.img        # never -p on the :PROG
+  ndtool -x -o /tmp/ndl-x -F 'SYSTEM/UE-ERRORS-ENG-A:ERR' <ND images>/SI1.img
+  ndtool -x -o /tmp/ndl-x -F 'SYSTEM/DDBTABLES-C:VTM' <ND images>/cv/BD.IMG
+  ```
+  PED-ENG-J.PROG goes into the root, the HELP, ERR and VTM files into `SYSTEM/`.
+faults:
+  - "Shell: leaves after 64B where lane 2 reads the terminal (open; next step a lane-2 run as SYSTEM)."
+  - "Fixed earlier: a 1-bank program gets page table 2 of zero pages under SINTRAN; nd100x now does the same (992bb21), before that PED's writes cleared its own code."
+files:
+  - name: (SYSTEM)PED-ENG-J:PROG
+    size: 131072
+    md5: b477447bbef339e256219338eb1fb5a9
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The editor.
+    sources:
+      - {kind: image, path: SI1.img, sintran: SYSTEM/PED-ENG-J:PROG}
+  - name: (SYSTEM)PED-ENG-J:HELP
+    size: 96256
+    md5: 9ddec1644fff72a53777edcceddac44f
+    content: binary
+    parity: n/a
+    original: true
+    purpose: Help texts.
+    sources:
+      - {kind: archive, path: images/52b47e3c6e66cc07afbc1a173e5133eb/ND-210080J00-XX-01S.img.gz, volume: ND-10080J, sintran: FLOPPY-USER/PED-ENG-J:HELP}
+      - {kind: image, path: SI1.img, sintran: SYSTEM/PED-ENG-J:HELP}
+  - name: (SYSTEM)UE-ERRORS-ENG-A:ERR
+    size: 21248
+    md5: fbdc84d461f70612435f44805cc0b44f
+    content: binary
+    parity: n/a
+    original: true
+    purpose: Error texts PED needs at its start.
+    sources:
+      - {kind: archive, path: images/52b47e3c6e66cc07afbc1a173e5133eb/ND-210080J00-XX-01S.img.gz, volume: ND-10080J, sintran: FLOPPY-USER/UE-ERRORS-ENG-A:ERR}
+      - {kind: image, path: SI1.img, sintran: SYSTEM/UE-ERRORS-ENG-A:ERR}
+  - name: (SYSTEM)DDBTABLES-C:VTM
+    size: 27798
+    md5: b6f9107fc4bd075ffbb6e59066b7ab7c
+    content: binary
+    parity: n/a
+    original: true
+    purpose: Terminal tables PED reads (version C).
+    sources:
+      - {kind: image, path: cv/BD.IMG, sintran: SYSTEM/DDBTABLES-C:VTM}
+  - name: (FLOPPY-USER)PED-ENG-J:BPUN
+    size: 131114
+    md5: 2d769404e78095bc0d9129fa7a30cebc
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The editor as a :BPUN on the floppy.
+    sources:
+      - {kind: archive, path: images/52b47e3c6e66cc07afbc1a173e5133eb/ND-210080J00-XX-01S.img.gz, volume: ND-10080J, sintran: FLOPPY-USER/PED-ENG-J:BPUN}

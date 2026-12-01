@@ -63,5 +63,10 @@ Floppy contents and auto-job file text confirmed by downloading the image (MD5
 `1097cc3b230ef5b97582962d842e361d`) and reading with `ndtool -t`/`-x`; `LINKER-AUTO-*:JOB` files
 decoded with the same `byte & 0x7F` technique verified clean on the CC-100/COBOL install scripts.
 
+## Files, install and state in the shells
+Every file this product needs (source floppy or disk image, md5, parity), install and copy-out steps,
+and how far it runs in the nd100x / nd500x shells: [TOOLCHAIN.md](TOOLCHAIN.md) (made from
+[toolchain.yaml](toolchain.yaml)). All compilers and tools: [../toolchain/README.md](../toolchain/README.md).
+
 ---
 **Parent:** [../README.md](../README.md) (Software catalog)

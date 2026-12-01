@@ -1,0 +1,70 @@
+product: NDP compiler
+article: not known
+title: NDP Table Compiler for the ND-100
+cpu: ND-100
+versions: E (Version 5.3, AUGUST 1, 1986)
+summary: >-
+  NDP-COMPILER-E ("NDP Table Compiler - Version 5.3 AUGUST 1, 1986") compiles a menu description
+  (:MENU) into a table in a BRF file. Found on user USER-ENVIRONMENT of SI1.img. Whether this NDP is the
+  product ND-250009 is not known; an archive floppy 210518C03-XX-02D has a file of the same name with
+  other bytes and another size.
+state:
+  shell:
+    result: runs, byte-equal
+    detail: >-
+      nd100x --shell with UE-ERMSG-EN-C05:ERR and the DDBTABLES VTM files in the root and
+      NDMON_TERMINAL_TYPE=0: lists the terminal types, takes `6`,
+      `COMPILE SPILL-MENY-NO:MENU,SPILL,"NDPOUT"` gives `Compilation complete. Table name: SPILL.` and
+      NDPOUT:BRF of 12324 bytes. With the clock pinned the output is byte-equal; unpinned it differs in one
+      time word and the BRF checksum.
+    evidence:
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md sections 9, 11, 12
+  lane2:
+    result: runs
+    detail: Lists the terminal types and asks the terminal type; the same COMPILE job gives the same message.
+    evidence:
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 11
+manuals: []
+install: |
+  not known: no install text was found. The copy used is on user USER-ENVIRONMENT of SI1.img (the same
+  bytes on HD00_imaged.img), with the test input SPILL-MENY-NO:MENU beside it. It needs
+  `(SYSTEM)UE-ERMSG-EN-C05:ERR` and the DDBTABLES VTM files (it asks for `DDBTABLES-D/E:VTM`).
+copy_out: |
+  ```
+  ndtool -x -o /tmp/ndl-x -F 'USER-ENVIRONMENT/NDP-COMPILER-E:PROG' <ND images>/SI1.img      # never -p
+  ndtool -x -o /tmp/ndl-x -F 'SYSTEM/UE-ERMSG-EN-C05:ERR' ND5000.IMG
+  ndtool -x -o /tmp/ndl-x -F 'SYSTEM/DDBTABLES-*' ND5000.IMG
+  ```
+  The program goes into the root (`~/ND100USERS/`), the ERR and VTM files into `SYSTEM/`. Run with
+  `NDMON_TERMINAL_TYPE=0`, so 16B gives 0 as on lane 2.
+faults:
+  - "Without the VTM files: `'DDBTABLES-D/E   :VTM' FILE DOES NOT EXIST`, then NO ROUTINEERROR HANDLER and it leaves."
+files:
+  - name: (USER-ENVIRONMENT)NDP-COMPILER-E:PROG
+    size: 67584
+    md5: c1952f10921d70aea994b88180fa7395
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The compiler.
+    sources:
+      - {kind: image, path: SI1.img, sintran: USER-ENVIRONMENT/NDP-COMPILER-E:PROG}
+      - {kind: image, path: HDD/HD00_imaged.img, sintran: USER-ENVIRONMENT/NDP-COMPILER-E:PROG}
+  - name: (SYSTEM)UE-ERMSG-EN-C05:ERR
+    size: 224512
+    md5: 9addc2159b3e7a1025f1eee90b514c3a
+    content: binary
+    parity: n/a
+    original: true
+    purpose: Error texts of the user environment.
+    sources:
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/UE-ERMSG-EN-C05:ERR}
+  - name: (USER-ENVIRONMENT)SPILL-MENY-NO:MENU
+    size: 12606
+    md5: 2512e42a05d619298d21eb37d47214d9
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The menu source used as test input.
+    sources:
+      - {kind: image, path: SI1.img, sintran: USER-ENVIRONMENT/SPILL-MENY-NO:MENU}

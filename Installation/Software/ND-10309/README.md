@@ -45,5 +45,10 @@ Versions A/B: two OCR'd PD-sheet scans, filed under `Reference-Manuals/` (not
 Version F: floppy directory listing only (temporary working reference, not committed to this
 repo).
 
+## Files, install and state in the shells
+Every file this product needs (source floppy or disk image, md5, parity), install and copy-out steps,
+and how far it runs in the nd100x / nd500x shells: [TOOLCHAIN.md](TOOLCHAIN.md) (made from
+[toolchain.yaml](toolchain.yaml)). All compilers and tools: [../toolchain/README.md](../toolchain/README.md).
+
 ---
 **Parent:** [../README.md](../README.md) (Software catalog)

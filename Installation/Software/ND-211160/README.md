@@ -35,5 +35,10 @@ key). [PD]
 Complete 6-page PD sheet: metadata, install procedure, and two full pages of feature
 additions/error corrections, plus the diskette listing.
 
+## Files, install and state in the shells
+Every file this product needs (source floppy or disk image, md5, parity), install and copy-out steps,
+and how far it runs in the nd100x / nd500x shells: [TOOLCHAIN.md](TOOLCHAIN.md) (made from
+[toolchain.yaml](toolchain.yaml)). All compilers and tools: [../toolchain/README.md](../toolchain/README.md).
+
 ---
 **Parent:** [../README.md](../README.md) (Software catalog)

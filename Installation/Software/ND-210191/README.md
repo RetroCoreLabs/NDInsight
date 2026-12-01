@@ -43,5 +43,10 @@ on a single double-density diskette — see [ND-210191F02](ND-210191F02/README.m
 Floppy contents confirmed by downloading the image (MD5 `5b6a3ad3e72571540755b93d1607ff09`) and
 reading it with `ndtool`.
 
+## Files, install and state in the shells
+Every file this product needs (source floppy or disk image, md5, parity), install and copy-out steps,
+and how far it runs in the nd100x / nd500x shells: [TOOLCHAIN.md](TOOLCHAIN.md) (made from
+[toolchain.yaml](toolchain.yaml)). All compilers and tools: [../toolchain/README.md](../toolchain/README.md).
+
 ---
 **Parent:** [../README.md](../README.md) (Software catalog)

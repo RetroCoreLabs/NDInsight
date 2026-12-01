@@ -1,0 +1,26 @@
+% ********************************************************************
+% ***       LINKER-AUTO-BASC:JOB  - BASIC auto job file.           ***
+% ********************************************************************
+% The file is optional, but the ND LINKER will try to invoke it during
+% the CLOSE command ( with parameter <Perform auto job..>=YES ) if
+% undefined trap block/entries exists and the module containing the main
+% start address (usally the main program) is defined by BASIC.
+% The ND LINKER first searches for the file under the user currently executing
+% the ND LINKER . If not found there, it searches for the file under user SYSTEM.
+% If present under user SYSTEM, the file must have public read access.
+% The file should, if used, be edited to reflect the wanted environment
+% with respect to runtime library user(s) and version(s).
+% Advice:
+% If this file is stored under user (SYSTEM) a local file with the same name
+% under the user currently executing the ND LINKER may contain:
+% LOAD MYLIB1                   % loading MYLIB1 on own user.
+% LOAD MYLIB2                   % loading MYLIB2 on own user.
+% (SYSTEM)LINKER-AUTO-BASC:JOB  % Invoke system file.
+% For further info. see the ND LINKER User Guide/Reference Manual and
+% the User Manual for BASIC.
+
+MESSAGE 'BASIC Auto Job  -  Link/load part.'
+
+LIST
+
+SPECIAL-LOAD            (SYSTEM)BASIC-LIB  LIBRARY

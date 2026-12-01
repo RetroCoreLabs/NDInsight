@@ -1,0 +1,73 @@
+product: CONVERT-DOMAIN
+article: ND-211229
+title: CONVERT-DOMAIN (Linkage-Loader domains to ND Linker format)
+cpu: ND-500
+versions: A03
+summary: >-
+  Converts old-format domains and segments (:PSEG/:DSEG/:LINK, made by the Linkage-Loader) to the
+  :DOM/:SEG format of the ND Linker.
+state:
+  shell:
+    result: not tried
+    detail: CONVERT-DOM-A03 with its HELP and INIT is in ~/ND500USERS/SYSTEM; no run is recorded.
+  lane2:
+    result: not tried
+    detail: ND5000.IMG has CONVERT-DOM-A03:DOM on user DOMAIN-USER and its HELP and INIT on SYSTEM; no run is recorded.
+manuals:
+  - id: ND-860289-2-EN
+    title: ND Linker User Guide and Reference Manual (the PI sheet names CONVERT-DOMAIN as part of the ND Linker family)
+    link: ../../../Reference-Manuals/ND-860289-2-EN%20ND%20Linker%20User%20Guide%20and%20Reference%20Manual.md
+install: |
+  Floppy `211229A03-XX-01D` (user FLOPPY-USER) holds CONVERT-DOM-A03:DOM, :HELP and :INIT. Whether it
+  has an installer was not checked in this work; ND5000.IMG has the :DOM on DOMAIN-USER and the HELP and
+  INIT on SYSTEM, the same bytes as the floppy.
+copy_out: |
+  ```
+  zcat <archive>/images/58ef6f66c9c48f79b1ead3fcc6f2d098/ND-disk-00037.img.gz > /tmp/ndl-x/cd.img
+  ndtool -x -o /tmp/ndl-x/out /tmp/ndl-x/cd.img
+  ```
+  then copy CONVERT-DOM-A03.DOM, .HELP and .INIT into `~/ND500USERS/SYSTEM/`
+  (`populate-system.sh` copies them from the vendor folder `ND/500/CONVERT-DOMAIN`).
+faults:
+  - "Not run in either place yet."
+files:
+  - name: (SYSTEM)CONVERT-DOM-A03:DOM
+    size: 339968
+    md5: bc372ea07271bb5766fc2afd5e138b3d
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The program.
+    sources:
+      - {kind: archive, path: images/58ef6f66c9c48f79b1ead3fcc6f2d098/ND-disk-00037.img.gz, volume: 211229A03-XX-01D, sintran: FLOPPY-USER/CONVERT-DOM-A03:DOM}
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: DOMAIN-USER/CONVERT-DOM-A03:DOM}
+    shell:
+      - {kind: nd500users, path: SYSTEM/CONVERT-DOM-A03.DOM}
+  - name: (SYSTEM)CONVERT-DOM-A03:HELP
+    size: 16159
+    md5: 6eac1653cdb4d0b418fc699620745e67
+    content: text
+    parity: plain
+    original: true
+    purpose: Text for its HELP command.
+    sources:
+      - {kind: archive, path: images/58ef6f66c9c48f79b1ead3fcc6f2d098/ND-disk-00037.img.gz, volume: 211229A03-XX-01D, sintran: FLOPPY-USER/CONVERT-DOM-A03:HELP}
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/CONVERT-DOM-A03:HELP}
+    shell:
+      - {kind: nd500users, path: SYSTEM/CONVERT-DOM-A03.HELP}
+  - name: (SYSTEM)CONVERT-DOM-A03:INIT
+    size: 144
+    md5: cbfac4a75c8c1cf90d9dd73005663e89
+    content: text
+    parity: plain
+    original: true
+    purpose: Commands it runs at its start.
+    sources:
+      - {kind: archive, path: images/58ef6f66c9c48f79b1ead3fcc6f2d098/ND-disk-00037.img.gz, volume: 211229A03-XX-01D, sintran: FLOPPY-USER/CONVERT-DOM-A03:INIT}
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/CONVERT-DOM-A03:INIT}
+    shell:
+      - {kind: nd500users, path: SYSTEM/CONVERT-DOM-A03.INIT}
+    key_lines:
+      - {line: LIST, meaning: list each command as it runs}
+      - {line: "% This program converts domains and segments ...", meaning: a comment shown at the start}
+    full_text: files/CONVERT-DOM-A03.INIT.txt

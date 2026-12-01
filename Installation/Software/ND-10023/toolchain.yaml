@@ -1,0 +1,58 @@
+product: FTN (NORD FORTRAN)
+article: ND-10023
+title: FTN-2090I, the 1-bank NORD FORTRAN compiler
+cpu: ND-100
+versions: FTN-2090I (also FTN-2090H as :BPUN)
+summary: >-
+  The old 1-bank FORTRAN compiler FTN. The archive floppy ND-10023K (product ND-10023, FORTRAN 48-bit)
+  holds FTN-2090I:BPUN, which is why it is filed here.
+state:
+  shell:
+    result: runs, byte-equal
+    detail: >-
+      nd100x --shell: `COMPILE FSRC,1,"FOBJ"`, `EXIT` on a 4-line source prints the listing and
+      `4 LINES COMPILED . OCTAL SIZE= 43`; FOBJ.BRF (136 bytes) byte-equal to lane 2.
+    evidence:
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 7
+  lane2:
+    result: runs
+    detail: The reference for the shell run.
+    evidence:
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 7
+manuals:
+  - id: ND-60.074.01
+    title: NORD-10 FORTRAN SYSTEM Reference Manual
+    link: ../../../Reference-Manuals/ND-60.074.01%20NORD-10%20FORTRAN%20SYSTEM%20Reference%20Manual.md
+  - id: ND-60.011.04
+    title: NORD Standard FORTRAN Reference Manual
+    link: ../../../Reference-Manuals/ND-60.011.04%20NORD%20Standard%20FORTRAN%20Reference%20Manual.md
+install: |
+  The :PROG used is installed on tingo_raw_debug.img (SYSTEM); the :BPUN is on floppy ND-10023K and in
+  BPUN-FILES of the same image. How the :PROG was made from the :BPUN is not known. Version page:
+  [ND-10023K](ND-10023K/README.md).
+copy_out: |
+  ```
+  ndtool -x -o /tmp/ndl-x -F 'SYSTEM/FTN-2090I:PROG' <ND images>/c3/Tingo-HDD/raw/tingo_raw_debug.img   # never -p
+  cp /tmp/ndl-x/FTN-2090I.PROG ~/ND100USERS/
+  ```
+faults: []
+files:
+  - name: (SYSTEM)FTN-2090I:PROG
+    size: 64498
+    md5: 407f794ff61b173c7abceb6b63082434
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The compiler.
+    sources:
+      - {kind: image, path: c3/Tingo-HDD/raw/tingo_raw_debug.img, sintran: SYSTEM/FTN-2090I:PROG}
+  - name: (FLOPPY-USER)FTN-2090I:BPUN
+    size: 64550
+    md5: 931b1316d03850d61bcb0a0cc73a1f73
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The compiler as a :BPUN.
+    sources:
+      - {kind: archive, path: images/3ee862f4e718bbcc69da70f06bc7a88a/ND-10023K.img.gz, volume: ND-10023K, sintran: FLOPPY-USER/FTN-2090I:BPUN}
+      - {kind: image, path: c3/Tingo-HDD/raw/tingo_raw_debug.img, sintran: BPUN-FILES/FTN-2090I:BPUN}

@@ -38,5 +38,10 @@ located** — everything below is read directly off the floppy. `[OBS]`
 Floppy contents confirmed by downloading the image from the ND floppy library (MD5
 `d5799ff428b0bc95b980bd90167ead26`) and reading it with `ndtool`.
 
+## Files, install and state in the shells
+Every file this product needs (source floppy or disk image, md5, parity), install and copy-out steps,
+and how far it runs in the nd100x / nd500x shells: [TOOLCHAIN.md](TOOLCHAIN.md) (made from
+[toolchain.yaml](toolchain.yaml)). All compilers and tools: [../toolchain/README.md](../toolchain/README.md).
+
 ---
 **Parent:** [../README.md](../README.md) (Software catalog)

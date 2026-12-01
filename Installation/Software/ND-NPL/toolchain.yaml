@@ -1,0 +1,58 @@
+product: NPL (NORD PL)
+article: not known
+title: NORD PL compiler NPL-1896D for the ND-100
+cpu: ND-100
+versions: 1896D
+summary: >-
+  The NORD PL compiler, which turns NPL source into MAC text. It is the oracle for the nd-lang NPL
+  compiler (519 of 522 probes equal). Reentrant on the oracle pack.
+state:
+  shell:
+    result: runs
+    detail: >-
+      nd100x --shell: compiles a four-line source typed on stdin and prints END OF COMPILATION, 0 ERRORS.
+      A file compile in the shell is not recorded.
+    evidence:
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 4 (second run)
+  lane2:
+    result: runs
+    detail: nd-lang's NPL oracle runs the real NPL-1896D under SINTRAN (tools/oracle/npl-oracle.sh).
+    evidence:
+      - nd-lang tools/oracle/README.md
+manuals:
+  - id: ND-60.047.03
+    title: NORD PL User's Guide
+    link: ../../../Reference-Manuals/ND-60.047.03%20NORD%20PL%20User's%20Guide.md
+install: |
+  The :BPUN is on three archive floppies; :PROG copies are installed on several disk images (two
+  different byte sets: SI1, HD00, WD0-M and c3-recovered agree; 1325.img differs). How the oracle pack
+  had it installed is in nd-lang docs/npl.
+copy_out: |
+  ```
+  ndtool -x -o /tmp/ndl-x -F 'SYSTEM/NPL-1896D:PROG' <ND images>/SI1.img     # never -p on a :PROG
+  cp /tmp/ndl-x/NPL-1896D.PROG ~/ND100USERS/
+  ```
+  Then `RUN-PROGRAM NPL-1896D` in the nd100x shell.
+faults:
+  - "Faults of the real compiler: nd-lang docs/real-compiler-faults.md."
+files:
+  - name: (SYSTEM)NPL-1896D:PROG
+    size: 62236
+    md5: ae1f8f3934c641328c6be9483ecf44d5
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The compiler, 1-bank program.
+    sources:
+      - {kind: image, path: SI1.img, sintran: SYSTEM/NPL-1896D:PROG}
+      - {kind: image, path: HDD/HD00_imaged.img, sintran: SYSTEM/NPL-1896D:PROG}
+  - name: (FLOPPY-USER)NPL-1896D:BPUN
+    size: 62288
+    md5: 54bf7acd966fb33479db92e07f61f94b
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The compiler as a :BPUN.
+    sources:
+      - {kind: archive, path: images/10d6c2c73db9101f9e8ff484917e8128/ND-10400A.img.gz, volume: ND-10400A, sintran: FLOPPY-USER/NPL-1896D:BPUN}
+      - {kind: archive, path: images/9cb614a4585fba6cca25c2ca5d69381e/ND-disk-00078.img.gz, volume: 210400B00-XX-01D, sintran: FLOPPY-USER/NPL-1896D:BPUN}

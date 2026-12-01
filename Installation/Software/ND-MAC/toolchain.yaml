@@ -1,0 +1,95 @@
+product: MAC (ND-100 assembler)
+article: not known
+title: MAC assembler for the ND-100 (MAC-1415C, MAC-1628C, FMAC-1408D, FMAC-1920C)
+cpu: ND-100
+versions: MAC-1415C, MAC-1628C, FMAC-1408D, FMAC-1920C
+summary: >-
+  The ND-100 assembler MAC in its 1-bank :PROG and :BPUN forms, and FMAC (the assembler of lane 2,
+  FMAC-1408D). The nd-lang MAC writes BRF equal to the real MAC. The archive floppies that hold MAC-1415C
+  (ND-10400A, 210400B00-XX-01D) also hold NPL and QED; which product those floppies are is not known here.
+state:
+  shell:
+    result: runs, byte-equal
+    detail: >-
+      nd100x --shell: MAC-1415C assembles from the terminal and from a file
+      (`)9ASSM MONQL:MAC,,"MOBJ:BRF"` gives 000000 DIAGNOSTICS and a BRF byte-equal to lane 2's). The
+      source must carry even parity in bit 7, else MAC reports ILL. CHARACTER. FMAC-1408D loops at its
+      start (`JMP I ,B -1`; the B SINTRAN gives it is not known). FMAC-1920C is refused: the file is one
+      byte short of its last Bank 1 word.
+    evidence:
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md sections 3, 7, 12, 14
+  lane2:
+    result: runs
+    detail: FMAC-1408D is the assembler of ND5000.IMG and is used for the lane-2 probes; MAC-1415C assembles there.
+    evidence:
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 7
+manuals:
+  - id: ND-60.096.01
+    title: MAC Interactive Assembly and Debugging System User's Guide
+    link: ../../../Reference-Manuals/ND-60.096.01%20MAC%20Interactive%20Assembly%20and%20Debugging%20System%20User's%20Guide.md
+  - id: ND-60.009.02
+    title: MACM Mac Mass Storage Assembler
+    link: ../../../Reference-Manuals/ND-60.009.02%20MACM%20Mac%20Mass%20Storage%20Assembler.md
+install: |
+  How the installed :PROG copies were made from the :BPUN is not known (not recorded on any image).
+  The :PROG files used here are taken as they are installed on the disk images named below. DMAC-1915 is not a user program (SINTRAN
+  segment 7, called by the MACD command routine) and has no start address.
+copy_out: |
+  ```
+  ndtool -x -o /tmp/ndl-x -F 'SYSTEM/MAC-1415C:PROG' <ND images>/c3/Tingo-HDD/raw/tingo_raw_debug.img   # never -p on a :PROG
+  cp /tmp/ndl-x/MAC-1415C.PROG ~/ND100USERS/
+  ```
+  `RUN-PROGRAM MAC-1415C` at the shell's `@` loads it from the root; files it opens are under
+  `SYSTEM/`. Sources go in with even parity in bit 7. FMAC: read the whole last page of the file, not
+  the byte count, or the last word loses its low byte.
+faults:
+  - "FMAC-1408D: start word 177777B holds `JMP I ,B -1`; under SINTRAN it runs, in the shell it loops. How SINTRAN starts it is not known."
+  - "FMAC-1920C: 28791 bytes, one short of its last Bank 1 word; the shell loader refuses it. With the next byte of its last disc page it starts (inference that SINTRAN reads the whole page)."
+  - "MAC-1415C, MAC-1628C and FMAC copies on different images differ in bytes (1325.img has its own MAC-1628C); which differences matter is not known."
+files:
+  - name: (SYSTEM)MAC-1415C:PROG
+    size: 28160
+    md5: f679c564105b7f477cfc95180869e4dc
+    content: binary
+    parity: n/a
+    original: true
+    purpose: MAC, 1-bank program, start 177777B.
+    sources:
+      - {kind: image, path: c3/Tingo-HDD/raw/tingo_raw_debug.img, sintran: SYSTEM/MAC-1415C:PROG}
+  - name: (FLOPPY-USER)MAC-1415C:BPUN
+    size: 28389
+    md5: dd107d879dd86758d947aea1f5772f33
+    content: binary
+    parity: n/a
+    original: true
+    purpose: MAC as a :BPUN; the same bytes on three archive floppies and in BPUN-FILES on four disk images.
+    sources:
+      - {kind: archive, path: images/10d6c2c73db9101f9e8ff484917e8128/ND-10400A.img.gz, volume: ND-10400A, sintran: FLOPPY-USER/MAC-1415C:BPUN}
+      - {kind: archive, path: images/9cb614a4585fba6cca25c2ca5d69381e/ND-disk-00078.img.gz, volume: 210400B00-XX-01D, sintran: FLOPPY-USER/MAC-1415C:BPUN}
+  - name: (SYSTEM)MAC-1628C:PROG
+    size: 28160
+    md5: 36ad1cef1c6da2d9a1f548bfd6bc6244
+    content: binary
+    parity: n/a
+    original: true
+    purpose: A later MAC, 1-bank program.
+    sources:
+      - {kind: image, path: SI1.img, sintran: SYSTEM/MAC-1628C:PROG}
+  - name: (SYSTEM)FMAC-1408D:PROG
+    size: 28791
+    md5: 521fdcbd39349cba18db3aebad2f7569
+    content: binary
+    parity: n/a
+    original: true
+    purpose: FMAC, the assembler on ND5000.IMG (lane 2).
+    sources:
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/FMAC-1408D:PROG}
+  - name: (SYSTEM)FMAC-1920C:PROG
+    size: 28791
+    md5: 6fe5e92f08c9bcaac1614bce4ee3a3d6
+    content: binary
+    parity: n/a
+    original: true
+    purpose: A later FMAC; one byte short of its last word as stored.
+    sources:
+      - {kind: image, path: cv/BD.IMG, sintran: SYSTEM/FMAC-1920C:PROG}

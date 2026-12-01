@@ -1,0 +1,280 @@
+product: ND Linker B01
+article: ND-211224
+title: ND LINKER for ND-500/ND-5000
+cpu: ND-500
+versions: B01
+summary: >-
+  The ND-500 linker (LINKER-B01). It turns NRF objects into :DOM domains. On CLOSE, when entries
+  are still undefined, it runs a per-language "auto job" file (LINKER-AUTO-<lang>:JOB) that loads the
+  run-time library of the language of the main program. Every ND-500 compiler on these pages links
+  through it.
+state:
+  shell:
+    result: runs
+    detail: >-
+      In nd500x --monitor it links C (NC-A06), FORTRAN (FORTRAN-500-K02) and PLANC-500 programs, and the
+      programs run. A hello domain differs from the one SINTRAN III makes only in the 2-byte link lock,
+      which the linker takes from the clock.
+    evidence:
+      - nd-lang docs/measurements/linker-auto-job-2026-12-01.md
+      - nd-lang docs/measurements/nc-hello-2026-11-30.md
+      - ~/ND500USERS/README.md "Link auto jobs (2026-12-01)"
+  lane2:
+    result: runs
+    detail: >-
+      ND5000.IMG has it installed on user SYSTEM; C and PLANC-500 programs link and run. FORTRAN does not
+      link there with the pack's own job file (see the C/FORTRAN rule below).
+    evidence:
+      - nd-lang docs/measurements/linker-auto-job-2026-12-01.md section 5
+manuals:
+  - id: ND-860289-2-EN
+    title: ND Linker User Guide and Reference Manual
+    link: ../../../Reference-Manuals/ND-860289-2-EN%20ND%20Linker%20User%20Guide%20and%20Reference%20Manual.md
+    sections: section 4 (auto job files, LINKER-AUTO- plus the language abbreviation of the main start address; own user first, then SYSTEM), 4.3 (sample FORTRAN job), Appendix G (link information)
+install: |
+  The floppy `211224B01-XX-01D` carries an installer, `IN-LINK-XX-B01:PROG` with `:XCOM` and `:INIT`.
+  It has **not been run** in this work; its dialogue is not known. The version page
+  [ND-211224B01](ND-211224B01/README.md) describes the installer by its likeness to the
+  Linkage-Loader installer, and says that is analogy, not fact.
+
+  What is known to work, because it is what ND5000.IMG holds: the files below on user SYSTEM with
+  public read access (the manual: a SYSTEM job file "must have public read access"). `LINKER-B01`
+  is then started with `@ND LINKER-B01` (or by name in the nd500x shell); it asks the terminal type
+  first on lane 2.
+
+  **The C/FORTRAN rule (measured 2026-12-01).** The linker picks the job by the language code in the
+  NRF BEG group of the module with the main start address. NC-A06 (C) and FORTRAN-500-K02 both write
+  code 1 = FORTRAN, so for C as well the linker opens `LINKER-AUTO-FORT:JOB` and **never**
+  `LINKER-AUTO-C:JOB`. A user's own job file is taken before SYSTEM's. So:
+
+  - a user who links C needs its own `LINKER-AUTO-FORT:JOB` holding the **C** job text;
+  - a user who links FORTRAN needs the FORTRAN job text (ND's original) under that name, plus
+    `(SYSTEM)FORTRAN-LIB` and `(SYSTEM)EXCEPT-LIB`;
+  - one user cannot link both C and FORTRAN by auto job; such a user loads the libraries with
+    explicit `LOAD` / `SPECIAL-LOAD` commands.
+
+  ND5000.IMG (the only real ND-500 installation at hand) has the C text under the FORTRAN name on
+  SYSTEM and no FORTRAN at all: a site edit. ND's floppy has the FORTRAN text under that name.
+copy_out: |
+  Take every file off without parity handling (no `-p`), so the bytes stay as stored. The ND job files
+  have bit 7 set in some bytes and not in others (parity `mixed` in the table, measured); copied as they are,
+  the linker reads them in the shell:
+
+  ```
+  zcat <archive>/images/1097cc3b230ef5b97582962d842e361d/ND-disk-00029.img.gz > /tmp/ndl-x/lnk.img
+  ndtool -x -o /tmp/ndl-x/out /tmp/ndl-x/lnk.img          # no -p: keep the bytes as stored
+  cp /tmp/ndl-x/out/LINKER-B01.DOM ~/ND500USERS/SYSTEM/   # names UPPERCASE, NAME.TYPE
+  ```
+
+  Layout in `~/ND500USERS` (2026-12-01): SYSTEM holds the FORTRAN job as `LINKER-AUTO-FORT.JOB` and the
+  C job as `LINKER-AUTO-C.JOB`; GUEST, RONNY and TEST each hold a copy of the C job named
+  `LINKER-AUTO-FORT.JOB`, so they link C. **A new user who links C needs that copy too.**
+faults:
+  - "`LINKER-AUTO-C:JOB` can never be reached from NC-A06 output (language code 1 in its objects). Measured: nd-lang docs/measurements/linker-auto-job-2026-12-01.md."
+  - "`~/ND500USERS/SYSTEM/LINKER-AUTO-FORT.JOB.PRE-C-WORKAROUND` is a local edit (a `%` before the two SPECIAL-LOAD lines) found on no image. It is not a real file; left in place."
+  - "The installer `IN-LINK-XX-B01:PROG` has not been run; its dialogue is not known."
+  - "`LINKER-AUTO-ADA:JOB` loads `(SYSTEM)ADA-LIB`, which no floppy found holds; ND-Ada links with its own LINK-LOAD-ADA instead (see ND-10745)."
+  - "The link lock (bytes 0 and 1 of a new :DOM) differs between runs; the linker takes it from the clock (inference: 11B is the only time call in a link). nd-lang docs/measurements/nc-hello-2026-11-30.md section 2."
+files:
+  - name: (SYSTEM)LINKER-B01:DOM
+    size: 724992
+    md5: a01e3fd3d307add8b4789e61c2c55e1a
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The linker program.
+    sources:
+      - {kind: archive, path: images/1097cc3b230ef5b97582962d842e361d/ND-disk-00029.img.gz, volume: 211224B01-XX-01D, sintran: FLOPPY-USER/LINKER-B01:DOM}
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/LINKER-B01:DOM}
+    shell:
+      - {kind: nd500users, path: SYSTEM/LINKER-B01.DOM}
+  - name: (SYSTEM)LINKER-B01:HELP
+    size: 191618
+    md5: c171183fdc2fbcda16a88a0f75493fa1
+    content: text
+    parity: plain
+    original: true
+    purpose: Text for the linker's HELP command (191 KB; not copied here).
+    sources:
+      - {kind: archive, path: images/1097cc3b230ef5b97582962d842e361d/ND-disk-00029.img.gz, volume: 211224B01-XX-01D, sintran: FLOPPY-USER/LINKER-B01:HELP}
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/LINKER-B01:HELP}
+    shell:
+      - {kind: nd500users, path: SYSTEM/LINKER-B01.HELP}
+  - name: (SYSTEM)LINKER-B01:INIT
+    size: 25
+    md5: 3d2c4df1a56f9af52286ff5aecdd457d
+    content: text
+    parity: plain
+    original: true
+    purpose: Commands the linker runs at its start.
+    sources:
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/LINKER-B01:INIT}
+      - {kind: archive, path: images/1097cc3b230ef5b97582962d842e361d/ND-disk-00029.img.gz, volume: 211224B01-XX-01D, sintran: FLOPPY-USER/LINKER-B01:INIT, md5: e988119953db9e6a73cc1f4453b02851, note: "the floppy copy: the same two lines with bit 7 cleared, other bytes (parity and line ends)"}
+    shell:
+      - {kind: nd500users, path: SYSTEM/LINKER-B01.INIT}
+    key_lines:
+      - {line: LIST, meaning: list each command as it runs}
+      - {line: SET-ADVANCED-MODE, meaning: allow the advanced linker commands}
+    full_text: files/LINKER-B01.INIT.txt
+  - name: (SYSTEM)LINKER-AUTO:JOB
+    size: 878
+    md5: ca19455641a14e32686fffc77865d78d
+    content: text
+    parity: even
+    original: true
+    purpose: General auto job, run on CLOSE after the language job. Comment lines only.
+    sources:
+      - {kind: archive, path: images/1097cc3b230ef5b97582962d842e361d/ND-disk-00029.img.gz, volume: 211224B01-XX-01D, sintran: FLOPPY-USER/LINKER-AUTO:JOB}
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/LINKER-AUTO:JOB}
+    shell:
+      - {kind: nd500users, path: SYSTEM/LINKER-AUTO.JOB}
+    full_text: files/LINKER-AUTO.JOB.txt
+  - name: (SYSTEM)LINKER-AUTO-FORT:JOB
+    size: 2809
+    md5: 65b838ea4b3c3321f1e5a1c397fe6c6f
+    content: text
+    parity: mixed
+    original: true
+    purpose: "ND's FORTRAN auto job: trap block, then SPECIAL-LOAD of FORTRAN-LIB and EXCEPT-LIB. Also the job the linker runs for C objects (language code 1)."
+    sources:
+      - {kind: archive, path: images/1097cc3b230ef5b97582962d842e361d/ND-disk-00029.img.gz, volume: 211224B01-XX-01D, sintran: FLOPPY-USER/LINKER-AUTO-FORT:JOB}
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/LINKER-AUTO-FORT:JOB, md5: c90b68982a58fb62495699a91a76abd9, note: "on ND5000.IMG this name holds the C job text (a site edit)"}
+    shell:
+      - {kind: nd500users, path: SYSTEM/LINKER-AUTO-FORT.JOB}
+      - {kind: nd500users, path: SYSTEM/LINKER-AUTO-FORT.JOB.ORIG-PRE-SITE-EDIT, note: kept copy of the same bytes}
+      - {kind: nd500users, path: GUEST/LINKER-AUTO-FORT.JOB, md5: c90b68982a58fb62495699a91a76abd9, note: "GUEST's own copy is the C job text, so GUEST links C"}
+      - {kind: nd500users, path: RONNY/LINKER-AUTO-FORT.JOB, md5: c90b68982a58fb62495699a91a76abd9, note: C job text}
+      - {kind: nd500users, path: TEST/LINKER-AUTO-FORT.JOB, md5: c90b68982a58fb62495699a91a76abd9, note: C job text}
+    key_lines:
+      - {line: "SET-TRAP-CONDITION OWN, ENAB, #INVALOP, ...", meaning: "15 lines that enable the FORTRAN trap conditions; their handlers are in EXCEPT-LIB"}
+      - {line: "REFER-ENTRY #MAINGRA, #THA, D, D", meaning: trap handler entry}
+      - {line: "SPECIAL-LOAD (SYSTEM)FORTRAN-LIB LIBRARY", meaning: "load the FORTRAN run-time library (FORTRAN-LIB-K02); the manual's sample says FORTRAN-LIB-K"}
+      - {line: "SPECIAL-LOAD (SYSTEM)EXCEPT-LIB LIBRARY", meaning: load the trap handlers (EXCEPT-LIB-D02)}
+      - {line: SET-IO-BUFFERS, meaning: set up the FORTRAN I/O buffers}
+    full_text: files/LINKER-AUTO-FORT.JOB.txt
+  - name: (SYSTEM)LINKER-AUTO-C:JOB
+    size: 1613
+    md5: c90b68982a58fb62495699a91a76abd9
+    content: text
+    parity: mixed
+    original: true
+    purpose: "ND's C auto job. Never opened for NC-A06 objects; its text is what a C user needs under the name LINKER-AUTO-FORT:JOB."
+    sources:
+      - {kind: archive, path: images/1097cc3b230ef5b97582962d842e361d/ND-disk-00029.img.gz, volume: 211224B01-XX-01D, sintran: FLOPPY-USER/LINKER-AUTO-C:JOB}
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/LINKER-AUTO-C:JOB}
+    shell:
+      - {kind: nd500users, path: SYSTEM/LINKER-AUTO-C.JOB}
+    key_lines:
+      - {line: "LOAD (SYSTEM)NC-LIB", meaning: the NC-A06 run-time library}
+      - {line: "LOAD (SYSTEM)CAT-LIB", meaning: the CAT-500 code generator's run-time library}
+      - {line: "DEFINE-ENTRY stack-space,400000,d / heap-space,400000,d", meaning: stack and heap sizes}
+      - {line: "REFER stack-space,rts_stack_size,d,d", meaning: "gives the run time its stack size; without it the link reports No symbol RTS_STACK_SIZE"}
+    full_text: files/LINKER-AUTO-C.JOB.txt
+  - name: (SYSTEM)LINKER-AUTO-PLNC:JOB
+    size: 1431
+    md5: 7dbaa121c0e85c451c024327b4db7795
+    content: text
+    parity: mixed
+    original: true
+    purpose: PLANC auto job.
+    sources:
+      - {kind: archive, path: images/1097cc3b230ef5b97582962d842e361d/ND-disk-00029.img.gz, volume: 211224B01-XX-01D, sintran: FLOPPY-USER/LINKER-AUTO-PLNC:JOB}
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/LINKER-AUTO-PLNC:JOB}
+    shell:
+      - {kind: nd500users, path: SYSTEM/LINKER-AUTO-PLNC.JOB}
+    key_lines:
+      - {line: "SPECIAL-LOAD (SYSTEM)PLANC-LIB LIBRARY", meaning: the PLANC-500 run-time library}
+    full_text: files/LINKER-AUTO-PLNC.JOB.txt
+  - name: (SYSTEM)LINKER-AUTO-ADA:JOB
+    size: 1400
+    md5: e4de24db5b16fb53b85efc287f06a91e
+    content: text
+    parity: mixed
+    original: true
+    purpose: Ada auto job. Loads (SYSTEM)ADA-LIB, which no floppy found holds.
+    sources:
+      - {kind: archive, path: images/1097cc3b230ef5b97582962d842e361d/ND-disk-00029.img.gz, volume: 211224B01-XX-01D, sintran: FLOPPY-USER/LINKER-AUTO-ADA:JOB}
+    shell:
+      - {kind: nd500users, path: SYSTEM/LINKER-AUTO-ADA.JOB}
+    full_text: files/LINKER-AUTO-ADA.JOB.txt
+  - name: (SYSTEM)LINKER-AUTO-5ASM:JOB
+    size: 1382
+    md5: b7c26de30e41f11a3696c0214e7abd8e
+    content: text
+    parity: mixed
+    original: true
+    purpose: ND-500 assembler auto job. Not used by any program on these pages.
+    sources:
+      - {kind: archive, path: images/1097cc3b230ef5b97582962d842e361d/ND-disk-00029.img.gz, volume: 211224B01-XX-01D, sintran: FLOPPY-USER/LINKER-AUTO-5ASM:JOB}
+    shell:
+      - {kind: nd500users, path: SYSTEM/LINKER-AUTO-5ASM.JOB}
+    full_text: files/LINKER-AUTO-5ASM.JOB.txt
+  - name: (SYSTEM)LINKER-AUTO-BASC:JOB
+    size: 1407
+    md5: df9553b66134d8c7207a4763c63f16eb
+    content: text
+    parity: mixed
+    original: true
+    purpose: BASIC auto job. Not used by any program on these pages.
+    sources:
+      - {kind: archive, path: images/1097cc3b230ef5b97582962d842e361d/ND-disk-00029.img.gz, volume: 211224B01-XX-01D, sintran: FLOPPY-USER/LINKER-AUTO-BASC:JOB}
+    shell:
+      - {kind: nd500users, path: SYSTEM/LINKER-AUTO-BASC.JOB}
+    full_text: files/LINKER-AUTO-BASC.JOB.txt
+  - name: (SYSTEM)LINKER-AUTO-COB:JOB
+    size: 1416
+    md5: c6976c821968a33f29d27e2b31861a1d
+    content: text
+    parity: mixed
+    original: true
+    purpose: COBOL auto job. Not used by any program on these pages.
+    sources:
+      - {kind: archive, path: images/1097cc3b230ef5b97582962d842e361d/ND-disk-00029.img.gz, volume: 211224B01-XX-01D, sintran: FLOPPY-USER/LINKER-AUTO-COB:JOB}
+    shell:
+      - {kind: nd500users, path: SYSTEM/LINKER-AUTO-COB.JOB}
+    full_text: files/LINKER-AUTO-COB.JOB.txt
+  - name: (SYSTEM)LINKER-AUTO-COR:JOB
+    size: 1407
+    md5: 06cf373bf004194f16eccb567690691c
+    content: text
+    parity: mixed
+    original: true
+    purpose: CORAL auto job. Not used by any program on these pages.
+    sources:
+      - {kind: archive, path: images/1097cc3b230ef5b97582962d842e361d/ND-disk-00029.img.gz, volume: 211224B01-XX-01D, sintran: FLOPPY-USER/LINKER-AUTO-COR:JOB}
+    shell:
+      - {kind: nd500users, path: SYSTEM/LINKER-AUTO-COR.JOB}
+    full_text: files/LINKER-AUTO-COR.JOB.txt
+  - name: (SYSTEM)LINKER-AUTO-PASC:JOB
+    size: 1412
+    md5: 21ae9d8830aaaf5bad6d7d6de2ae6ba4
+    content: text
+    parity: mixed
+    original: true
+    purpose: PASCAL auto job. No ND-500 PASCAL compiler was found on any image.
+    sources:
+      - {kind: archive, path: images/1097cc3b230ef5b97582962d842e361d/ND-disk-00029.img.gz, volume: 211224B01-XX-01D, sintran: FLOPPY-USER/LINKER-AUTO-PASC:JOB}
+    shell:
+      - {kind: nd500users, path: SYSTEM/LINKER-AUTO-PASC.JOB}
+    full_text: files/LINKER-AUTO-PASC.JOB.txt
+  - name: (SYSTEM)LINKER-AUTO-SIMU:JOB
+    size: 1412
+    md5: ba2325fd1fb2fc781090f8a298e22112
+    content: text
+    parity: mixed
+    original: true
+    purpose: SIMULA auto job. No ND-500 SIMULA compiler was found on any image.
+    sources:
+      - {kind: archive, path: images/1097cc3b230ef5b97582962d842e361d/ND-disk-00029.img.gz, volume: 211224B01-XX-01D, sintran: FLOPPY-USER/LINKER-AUTO-SIMU:JOB}
+    shell:
+      - {kind: nd500users, path: SYSTEM/LINKER-AUTO-SIMU.JOB}
+    full_text: files/LINKER-AUTO-SIMU.JOB.txt
+  - name: (FLOPPY-USER)IN-LINK-XX-B01:PROG
+    size: 192510
+    md5: 69b23268c891053eb30ff3b6c336c221
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The installer (not run in this work), with its :XCOM and :INIT on the same floppy.
+    sources:
+      - {kind: archive, path: images/1097cc3b230ef5b97582962d842e361d/ND-disk-00029.img.gz, volume: 211224B01-XX-01D, sintran: FLOPPY-USER/IN-LINK-XX-B01:PROG}

@@ -1,0 +1,43 @@
+product: PICASSO
+article: not known
+title: PICASSO compiler for the ND-100
+cpu: ND-100
+versions: not known
+summary: >-
+  PICASSO-COMPILER, a 2-bank :PROG found on user OTS-PICASSO of c3-recovered.img. It compiles FORTRAN
+  source to a .PICO file. What the product is beyond that is not known here.
+state:
+  shell:
+    result: runs, byte-equal
+    detail: >-
+      nd100x --shell: banner, `=>`, and for the FORTRAN test source the same messages as lane 2;
+      FOBJE.PICO (1024 bytes) byte-equal to lane 2. It prints a NUL byte 24 times in its statistics on
+      both lanes.
+    evidence:
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 11
+  lane2:
+    result: runs
+    detail: The reference for the shell run.
+    evidence:
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 11
+manuals: []
+install: |
+  not known: no floppy or install text was found. The copy used is installed on user OTS-PICASSO of
+  c3-recovered.img.
+copy_out: |
+  ```
+  ndtool -x -o /tmp/ndl-x -F 'OTS-PICASSO/PICASSO-COMPILER:PROG' <ND images>/c3/2024/c3-recovered.img   # never -p
+  cp /tmp/ndl-x/PICASSO-COMPILER.PROG ~/ND100USERS/
+  ```
+faults:
+  - "Where SINTRAN drops the 24 NUL bytes it prints (terminal driver or the lane-2 log) was not looked at; the nd100x terminal card drops a 0 byte itself."
+files:
+  - name: (OTS-PICASSO)PICASSO-COMPILER:PROG
+    size: 206336
+    md5: d9cff868efd215c01fdd83f3a80662a7
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The compiler.
+    sources:
+      - {kind: image, path: c3/2024/c3-recovered.img, sintran: OTS-PICASSO/PICASSO-COMPILER:PROG}

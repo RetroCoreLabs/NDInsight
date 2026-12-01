@@ -1,0 +1,51 @@
+product: GPM (macro processor)
+article: not known
+title: GPM-2365B general purpose macro processor for the ND-100
+cpu: ND-100
+versions: 2365B
+summary: >-
+  The macro processor GPM, a 1-bank :PROG. It checks the parity of what it reads: input without even
+  parity gives `PARITY ERROR. ? INSERTED.` for each byte.
+state:
+  shell:
+    result: runs, byte-equal
+    detail: >-
+      nd100x --shell: input `Y`, `"GPMOUT"`, `GSRC`, an empty line writes GPMOUT.SYMB (25 bytes) byte-equal
+      to lane 2, then prints AMBIGUOUS FILE NAME, as lane 2 does.
+    evidence:
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 7
+  lane2:
+    result: runs
+    detail: The reference for the shell run.
+    evidence:
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 7
+manuals: []
+install: |
+  The :PROG used is installed on SI1.img (the same bytes on HD00, WD0-M and c3-recovered; BD.IMG has other
+  bytes). The :BPUN is on archive floppies ND-10005U and ND-disk-00083. How the :PROG was made is not known.
+copy_out: |
+  ```
+  ndtool -x -o /tmp/ndl-x -F 'SYSTEM/GPM-2365B:PROG' <ND images>/SI1.img     # never -p
+  cp /tmp/ndl-x/GPM-2365B.PROG ~/ND100USERS/
+  ```
+  Its input files need even parity in bit 7.
+faults: []
+files:
+  - name: (SYSTEM)GPM-2365B:PROG
+    size: 3800
+    md5: 83e493d6d52059e17e1343ea31be2cd0
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The macro processor.
+    sources:
+      - {kind: image, path: SI1.img, sintran: SYSTEM/GPM-2365B:PROG}
+  - name: (FLOPPY-USER)GPM-2365B:BPUN
+    size: 3852
+    md5: a627bb9e0c22a47ff50608c1f5fb699c
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The macro processor as a :BPUN.
+    sources:
+      - {kind: archive, path: images/443fa6d40243280f4b73d658bb1493c1/ND-10005U.img.gz, volume: ND-10005U, sintran: FLOPPY-USER/GPM-2365B:BPUN}

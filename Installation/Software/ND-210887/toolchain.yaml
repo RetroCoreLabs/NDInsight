@@ -1,0 +1,41 @@
+product: AUTOMAKE-500
+article: ND-210887
+title: AUTOMAKE for ND-500
+cpu: ND-500
+versions: C00 (in use); B00 (PD sheet)
+summary: >-
+  A make program for the ND-500. The C00 domain is on ND5000.IMG and in the shell root; the PD sheet
+  for B00 is on the version page.
+state:
+  shell:
+    result: not tried
+    detail: AUTOMAKE-500-C00.DOM is in ~/ND500USERS/SYSTEM; no run is recorded.
+  lane2:
+    result: not tried
+    detail: ND5000.IMG has AUTOMAKE-500-C00:DOM on SYSTEM; no run is recorded.
+manuals: []
+install: |
+  The PD sheet procedure for B00 (copy the domain with the Linkage-Loader, copy the rule file
+  `AUTO-RULES-5:MAKE`) is on [ND-210887B00](ND-210887B00/README.md). For C00 no floppy was found;
+  ND5000.IMG has the :DOM on SYSTEM. Whether C00 needs a rule file, and where it looks for it, is not known
+  (ND5000.IMG was not searched for one in this work).
+copy_out: |
+  ```
+  ndtool -x -o /tmp/ndl-x -F 'SYSTEM/AUTOMAKE-500-C00:DOM' ND5000.IMG
+  cp /tmp/ndl-x/AUTOMAKE-500-C00.DOM ~/ND500USERS/SYSTEM/
+  ```
+faults:
+  - "Not run in either place yet."
+files:
+  - name: (SYSTEM)AUTOMAKE-500-C00:DOM
+    size: 108544
+    md5: 726e901d1e87bd9e7a5ae6c901c43e5b
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The program.
+    sources:
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/AUTOMAKE-500-C00:DOM}
+      - {kind: host-folder, path: FraTor/automake-500-c00/automake-500-c00.dom}
+    shell:
+      - {kind: nd500users, path: SYSTEM/AUTOMAKE-500-C00.DOM}

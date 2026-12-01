@@ -37,5 +37,10 @@ Floppy contents confirmed by downloading the image (MD5 `674e0780a9837536110ee37
 labeled on disk as `10536C00-1D` despite the source folder's own filename saying
 `10535c00-xx-1d` — the mounted volume label is authoritative) and reading with `ndtool`.
 
+## Files, install and state in the shells
+Every file this product needs (source floppy or disk image, md5, parity), install and copy-out steps,
+and how far it runs in the nd100x / nd500x shells: [TOOLCHAIN.md](TOOLCHAIN.md) (made from
+[toolchain.yaml](toolchain.yaml)). All compilers and tools: [../toolchain/README.md](../toolchain/README.md).
+
 ---
 **Parent:** [../README.md](../README.md) (Software catalog)

@@ -1,0 +1,73 @@
+product: FORTRAN-100
+article: ND-210191
+title: FORTRAN for ND-100 (FORTRAN-100 F02, E00, E-FORTRAN-100, G02)
+cpu: ND-100
+versions: F02 (works), E00, E-FORTRAN-100, G02
+summary: >-
+  The ND-100 FORTRAN compilers, 2-bank :PROG files. F02 compiles in the shell with output byte-equal to
+  lane 2. E-FORTRAN-100 is a front program that opens and reads FORTRAN-100-E00:PROG.
+state:
+  shell:
+    result: runs, byte-equal
+    detail: >-
+      nd100x --shell: FORTRAN-100-F02 prints its banner and `FTN:`; `COMPILE FSRC,1,"FOBJ"` gives
+      4 LINES COMPILED and FOBJ.BRF (218 bytes) byte-equal to lane 2. E-FORTRAN-100 opens and reads
+      FORTRAN-100-E00 and then runs without a monitor call, the same as on lane 2 (E00 is parked).
+    evidence:
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 11
+  lane2:
+    result: runs
+    detail: FORTRAN-100-F02 compiles the same source (the reference for the shell).
+    evidence:
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 11
+manuals:
+  - id: ND-10191A
+    title: Fortran for ND-100/NORD-10
+    link: ../../../Reference-Manuals/ND-10191A%20Fortran%20for%20ND-100-NORD-10.md
+  - id: ND-60.145.7A
+    title: ND FORTRAN Reference Manual
+    link: ../../../Reference-Manuals/ND-60.145.7A%20EN%20ND%20FORTRAN%20Reference%20Manual.md
+install: |
+  Floppy `210191F02-XX-01S` (archive) holds FORTRAN-100-F02:PROG; the same bytes are installed on SYSTEM of
+  the Frode2 SMD0.IMG used in the measurement. Version page: [ND-210191F02](ND-210191F02/README.md).
+  E00 and E-FORTRAN-100: 1325.img (each image holds other bytes). E-FORTRAN-100 needs FORTRAN-100-E00:PROG
+  on the pack (without it: NO SUCH FILE NAME and a run-time error). The G02 copies differ on every image
+  and one is broken (nd-lang plan M6).
+copy_out: |
+  ```
+  zcat <archive>/images/ac319603d15800e964730583ed9db588/8_nd_f0b_210191f02-xx-01s.img.gz > /tmp/ndl-x/f.img
+  ndtool -x -o /tmp/ndl-x/out -F 'FLOPPY-USER/FORTRAN-100-F02:PROG' /tmp/ndl-x/f.img   # never -p
+  cp /tmp/ndl-x/out/FORTRAN-100-F02.PROG ~/ND100USERS/
+  ```
+faults:
+  - "Fixed earlier: Bank 2 of a 2-bank :PROG is at file offset 0x20200 (nd100x 5a2ea22); before, F02 printed nothing."
+  - "E-FORTRAN-100 / FORTRAN-100-E00: runs without a monitor call after reading E00, on both lanes; parked."
+files:
+  - name: (SYSTEM)FORTRAN-100-F02:PROG
+    size: 655360
+    md5: 4004c2ba5d0c22964a0072cf503885c3
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The F02 compiler.
+    sources:
+      - {kind: archive, path: images/ac319603d15800e964730583ed9db588/8_nd_f0b_210191f02-xx-01s.img.gz, volume: 210191F02-XX-01S, sintran: FLOPPY-USER/FORTRAN-100-F02:PROG}
+      - {kind: image, path: Frode2/Studio-54/adventure/nd100x/SMD0.IMG, sintran: SYSTEM/FORTRAN-100-F02:PROG}
+  - name: (SYSTEM)E-FORTRAN-100:PROG
+    size: 608256
+    md5: 599f3377843dd69336b1e1b0ae04d5fd
+    content: binary
+    parity: n/a
+    original: true
+    purpose: Front program for E00.
+    sources:
+      - {kind: image, path: c3/1325.img, sintran: SYSTEM/E-FORTRAN-100:PROG}
+  - name: (SYSTEM)FORTRAN-100-E00:PROG
+    size: 608256
+    md5: 24da9080a9a6947d916dff276d3892b2
+    content: binary
+    parity: n/a
+    original: true
+    purpose: E00 compiler body, read by E-FORTRAN-100.
+    sources:
+      - {kind: image, path: c3/1325.img, sintran: SYSTEM/FORTRAN-100-E00:PROG}

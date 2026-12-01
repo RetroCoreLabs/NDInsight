@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "toolchain.schema.json",
+  "title": "ND compiler or tool: files, sources, install and state",
+  "description": "One file per product, Installation/Software/<folder>/toolchain.yaml. The page TOOLCHAIN.md beside it and the overview toolchain/README.md are made from these files by generate_toolchain_pages.py; check_toolchain_files.py checks every file listed against the shell roots and the images by md5. Any fact not known is written as the string 'not known', never guessed.",
+  "type": "object",
+  "required": ["product", "article", "title", "cpu", "versions", "summary", "state", "manuals", "install", "copy_out", "files"],
+  "additionalProperties": false,
+  "properties": {
+    "product": {"type": "string", "description": "Short name used in the overview, e.g. 'PLANC-500'."},
+    "article": {"type": "string", "description": "ND article number such as ND-10310, or 'not known'."},
+    "title": {"type": "string"},
+    "cpu": {"enum": ["ND-100", "ND-500"], "description": "The CPU the program runs on."},
+    "versions": {"type": "string", "description": "The versions this file covers, e.g. 'G00' or 'C, F00, A-I01, B-I01'."},
+    "summary": {"type": "string", "description": "One or two plain sentences: what it is."},
+    "state": {
+      "type": "object",
+      "required": ["shell", "lane2"],
+      "additionalProperties": false,
+      "properties": {
+        "shell": {"$ref": "#/definitions/state_entry", "description": "In the nd100x --shell or nd500x --monitor shell (ndmonlib answers the monitor calls)."},
+        "lane2": {"$ref": "#/definitions/state_entry", "description": "Under real SINTRAN III VSX/500 L booted on nd100x (lane 2)."}
+      }
+    },
+    "manuals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "title": {"type": "string"},
+          "link": {"type": "string", "description": "Repo-relative link from the product folder, or absent when the manual is not in NDInsight."},
+          "sections": {"type": "string"}
+        }
+      }
+    },
+    "install": {"type": "string", "description": "Markdown: how to install it on SINTRAN III, with the real prompts."},
+    "copy_out": {"type": "string", "description": "Markdown: how to copy the files out to the shell root (ndtool, ndparity)."},
+    "faults": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Markdown, one known fault or open question per entry, with its evidence."
+    },
+    "notes": {"type": "string", "description": "Markdown: anything else."},
+    "files": {"type": "array", "items": {"$ref": "#/definitions/file"}}
+  },
+  "definitions": {
+    "state_entry": {
+      "type": "object",
+      "required": ["result", "detail"],
+      "additionalProperties": false,
+      "properties": {
+        "result": {"enum": ["runs", "runs, byte-equal", "stops", "fails", "not tried", "not known"]},
+        "detail": {"type": "string"},
+        "evidence": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "file": {
+      "type": "object",
+      "required": ["name", "size", "md5", "content", "parity", "original", "purpose", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "description": "SINTRAN name as installed, (USER)NAME:TYPE."},
+        "size": {"type": ["integer", "string"], "description": "Bytes, or 'not known'."},
+        "md5": {"type": "string", "pattern": "^([0-9a-f]{32}|not known)$"},
+        "content": {"enum": ["text", "binary", "not known"], "description": "text: every byte, with bit 7 cleared, is a printable character, CR, LF, TAB or FF (measured on the reference bytes)."},
+        "parity": {"enum": ["even", "plain", "mixed", "n/a", "not known"], "description": "For text: even = every byte has even parity in bit 7, as SINTRAN stores text; plain = bit 7 never set; mixed = neither. n/a for binary files."},
+        "original": {"enum": [true, false, "not known"], "description": "false = NOT an original Norsk Data file (made by hand or edited on a site); not known = it could not be traced to a Norsk Data floppy or pack."},
+        "purpose": {"type": "string"},
+        "sources": {"type": "array", "items": {"$ref": "#/definitions/location"}},
+        "shell": {"type": "array", "items": {"$ref": "#/definitions/location"}, "description": "Where the shell root holds it."},
+        "key_lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["line", "meaning"],
+            "additionalProperties": false,
+            "properties": {"line": {"type": "string"}, "meaning": {"type": "string"}}
+          }
+        },
+        "full_text": {"type": "string", "description": "Path, relative to the product folder, of the full text (bit 7 cleared, LF line ends)."}
+      }
+    },
+    "location": {
+      "type": "object",
+      "required": ["kind", "path"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"enum": ["archive", "image", "nd100x-pack", "nd500users", "nd100users", "nd-lang", "host-folder"],
+                 "description": "archive: norskdata-software-archive, path = images/<hash>/<file>.img.gz; image: the owner's ND disk image folder (env ND_IMAGES), path relative to it; nd100x-pack: a pack in the nd100x repository; nd500users / nd100users: the shell roots; nd-lang: a file in the nd-lang repository; host-folder: the owner's vendor file tree (env ND_VENDOR), not checked by md5 unless set."},
+        "path": {"type": "string"},
+        "volume": {"type": "string", "description": "Floppy or pack volume name."},
+        "sintran": {"type": "string", "description": "USER/NAME:TYPE inside the image."},
+        "md5": {"type": "string", "pattern": "^[0-9a-f]{32}$", "description": "Only when this copy is meant to differ from the file's md5."},
+        "note": {"type": "string"}
+      }
+    }
+  }
+}

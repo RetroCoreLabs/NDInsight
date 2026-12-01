@@ -23,5 +23,10 @@ PI-sheet-only. No install procedure, no floppy. Not deep-documented — logged h
 number is indexed and searchable if a PD sheet or floppy surfaces later. The relationship to
 `ND-210761` (already documented, install VERIFIED) has not been investigated.
 
+## Files, install and state in the shells
+Every file this product needs (source floppy or disk image, md5, parity), install and copy-out steps,
+and how far it runs in the nd100x / nd500x shells: [TOOLCHAIN.md](TOOLCHAIN.md) (made from
+[toolchain.yaml](toolchain.yaml)). All compilers and tools: [../toolchain/README.md](../toolchain/README.md).
+
 ---
 **Parent:** [../README.md](../README.md) (Software catalog)

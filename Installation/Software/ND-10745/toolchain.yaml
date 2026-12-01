@@ -1,0 +1,238 @@
+product: ND-Ada A00
+article: ND-10745
+title: ND-Ada (subset compiler)
+cpu: ND-500
+versions: A00
+summary: >-
+  The ND-500 Ada compiler ADA-COMPILER-A00 ("- ND - ADA COMPILER - Version A00 - MAY 17, 1985") and its
+  link-loader LINK-LOAD-ADA, on two floppies with a real installer, INSTALL-ADA-A00.
+state:
+  shell:
+    result: stops
+    detail: >-
+      nd500x --monitor, private root with the installed ADA-COMMON files: the banner and the library
+      dialogue work (`CREATE-LIBRARY-PARTITION TEST`), then `COMPILE ADA-DEMO 0` stops at MON 214B
+      GetUserName, second call (SINTRAN gave 260B there in the lane-2 probes; not understood).
+    evidence:
+      - nd-lang docs/measurements/ada-install-2026-12-01.md section 6
+      - nd-lang docs/plan-monitor-calls.md M6b
+  lane2:
+    result: fails
+    detail: >-
+      Installed with ND's INSTALL-ADA-A00 on a pack with the reentrant ND-500-MONITOR and the
+      LINKAGE-LOADER standard domain. `COMPILE ADA-DEMO 0` works (NO DIAGNOSTICS, 2587 code bytes). The
+      demo does not run: LINK-LOAD-ADA ends with NO SUCH PAGE; `COMPILE ADA-DEMO 1` stops in listing line 1.
+    evidence:
+      - nd-lang docs/measurements/ada-install-2026-12-01.md sections 3 and 4
+manuals:
+  - id: ND-60.198
+    title: ND-Ada manual (number as written in the nd-lang install measurement; the manual is not in NDInsight, the installer's screen text was the guide)
+install: |
+  **Before the installer:** the pack must have `ND-500-MONITOR` in `@LIST-REENTRANT` and the
+  `LINKAGE-LOADER` standard domain. Without them the installer prints `INSTALLATION COMPLETE` and
+  makes no compiler and an empty library. (Done on lane 2 with the nd100x install scripts
+  `tools/installs/nd500-monitor-reentrant` and `linkage-loader-h02`.) Which of the two Ada needs, or
+  both, is not separated.
+
+  Users: ADA-COMMON (at least 700 pages and 26 files; 5000 given) and a user to compile in (ADA-TEST,
+  2000 pages). Floppy `10745A00-XX-01D` in unit 0, logged in as SYSTEM:
+
+  ```
+  @ENTER-DIRECTORY,,FLOPPY-DISC-1,0
+  @(10745A00-XX-01D:FLOPPY-USER)INSTALL-ADA-A00
+  ```
+
+  | Installer says | Typed |
+  |---|---|
+  | `IMPORTANT NOTE: ... ADA-COMMON ...` / `Type "CR" to continue, or "ABORT"` | Return |
+  | `Checking ADA-COMMON ...` ... `Building ADA-ENVIRONMENT` (about 2 minutes) | - |
+  | `Remove floppy  10745A00-XX-01D from unit 0 and type <CR> :` | eject, Return |
+  | `Insert floppy  10745A00-XX-02D in floppy station 1 unit 0 and type <CR> :` | mount 02D, Return |
+  | `INSTALLATION COMPLETE` / `You may now set the ND-ADA Compiler as a STANDARD-DOMAIN if you desire.` | - |
+  | `Remove floppy from unit 0 and type <CR> :` | eject, Return |
+  | `Don't forget to delete (SYSTEM)X-COM-:MODE!` then `NO SUCH FILE NAME` | `DELETE-FILE (SYSTEM)X-COM-1:MODE` by hand |
+
+  Then in the ND-500 monitor (the demo MODE file needs both names):
+
+  ```
+  DEFINE-STANDARD-DOMAIN ADA,(ADA-COMMON)ADA-COMPILER-A00
+  DEFINE-STANDARD-DOMAIN LINK-LOAD-ADA,(ADA-COMMON)LINK-LOAD-ADA
+  ```
+
+  The installer leaves `ADA-INST-DD-A00:PROG` and `INSTALL-ADA:TEMP`, which its own X-COM-1:MODE meant
+  to delete. Full steps: nd-lang docs/measurements/ada-install-2026-12-01.md section 7.
+copy_out: |
+  After the lane-2 install, take off ADA-COMMON with no parity handling:
+
+  ```
+  ndtool -x -o /tmp/ndl-ada/ADA-COMMON -F 'ADA-COMMON/*' <pack after install>
+  ```
+
+  Shell root for the run (private, deleted after): SYSTEM a copy of `~/ND500USERS/SYSTEM`, ADA-COMMON and
+  ADA-TEST the installed files, USERS.JSON with ADA-COMMON at user index 9 and ADA-TEST at 10 (the
+  lane-2 slots 11B, 12B), an empty `TEST.ALIB` in ADA-COMMON. The shell runs old-format domains by their
+  DESC name, so the program is `ADA-COMPILER-A00`. Input on stdin (with `--script` the lines go to the
+  shell, not the program). **Not in `~/ND500USERS`.**
+faults:
+  - "Shell: MON 214B second call stops by name (lane-2 probes got 260B, reason not known)."
+  - "Lane 2: LINK-LOAD-ADA ends with NO SUCH PAGE while writing a file it has just made; whether nd100x/ND-5000 or ADA-LILO is at fault is not known."
+  - "Lane 2: `COMPILE ADA-DEMO 1` (listing on the terminal) stops after 79 columns of line 1; not known why."
+  - "The linker's LINKER-AUTO-ADA:JOB loads (SYSTEM)ADA-LIB, which no floppy holds."
+files:
+  - name: (FLOPPY-USER)INSTALL-ADA-A00:PROG
+    size: 214788
+    md5: 4384097195d34a0c6cd9585b2a8ed7e6
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The installer (run from the floppy).
+    sources:
+      - {kind: archive, path: images/fa0a2c6f13e0efd3d821e8f589933b0c/8_nd_f17b_10745a00-xx-01d.img.gz, volume: 10745A00-XX-01D, sintran: FLOPPY-USER/INSTALL-ADA-A00:PROG}
+  - name: (ADA-COMMON)ADA-INST-DD-A00:PROG
+    size: 219856
+    md5: 62d9d691a9e272735c0ed9586f57cd8e
+    content: binary
+    parity: n/a
+    original: true
+    purpose: Second part of the installer; copied to ADA-COMMON and left there.
+    sources:
+      - {kind: archive, path: images/fa0a2c6f13e0efd3d821e8f589933b0c/8_nd_f17b_10745a00-xx-01d.img.gz, volume: 10745A00-XX-01D, sintran: FLOPPY-USER/ADA-INST-DD-A00:PROG}
+  - name: (ADA-COMMON)ADA-COMPILER-A00:PSEG
+    size: 372882
+    md5: f1575bc6b1690a2b4d415978ff5a8a2c
+    content: binary
+    parity: n/a
+    original: true
+    purpose: Compiler program segment (installed copy equals the floppy).
+    sources:
+      - {kind: archive, path: images/fa0a2c6f13e0efd3d821e8f589933b0c/8_nd_f17b_10745a00-xx-01d.img.gz, volume: 10745A00-XX-01D, sintran: FLOPPY-USER/ADA-COMPILER-A00:PSEG}
+  - name: (ADA-COMMON)ADA-COMPILER-A00:DSEG
+    size: 271951
+    md5: c40489a87a80e36409bda96a9b7edf30
+    content: binary
+    parity: n/a
+    original: true
+    purpose: Compiler data segment.
+    sources:
+      - {kind: archive, path: images/fa0a2c6f13e0efd3d821e8f589933b0c/8_nd_f17b_10745a00-xx-01d.img.gz, volume: 10745A00-XX-01D, sintran: FLOPPY-USER/ADA-COMPILER-A00:DSEG}
+  - name: (ADA-COMMON)ADA-COMPILER-A00:LINK
+    size: 38593
+    md5: 3a9f18257bbca00aaf37da72e774dcd2
+    content: binary
+    parity: n/a
+    original: true
+    purpose: Compiler link information.
+    sources:
+      - {kind: archive, path: images/fa0a2c6f13e0efd3d821e8f589933b0c/8_nd_f17b_10745a00-xx-01d.img.gz, volume: 10745A00-XX-01D, sintran: FLOPPY-USER/ADA-COMPILER-A00:LINK}
+  - name: (ADA-COMMON)ADA-LILO-A00:PSEG
+    size: 161555
+    md5: 138c6a7aa70cd37aea4c49f87052021f
+    content: binary
+    parity: n/a
+    original: true
+    purpose: "LINK-LOAD-ADA program segment; installed from ADA-LILO-COPY of floppy 02D (the 01D files of this name are 0 bytes)."
+    sources:
+      - {kind: archive, path: images/0cf0bd0aed1791ead95fbc26614e03f2/8_nd_f17b_10745a00-xx-02d.img.gz, volume: 10745A00-XX-02D, sintran: FLOPPY-USER/ADA-LILO-COPY:PSEG}
+  - name: (ADA-COMMON)ADA-LILO-A00:DSEG
+    size: 398889
+    md5: 28a8e8c826768fb305d01c16d05e677c
+    content: binary
+    parity: n/a
+    original: true
+    purpose: LINK-LOAD-ADA data segment.
+    sources:
+      - {kind: archive, path: images/0cf0bd0aed1791ead95fbc26614e03f2/8_nd_f17b_10745a00-xx-02d.img.gz, volume: 10745A00-XX-02D, sintran: FLOPPY-USER/ADA-LILO-COPY:DSEG}
+  - name: (ADA-COMMON)ADA-LILO-A00:LINK
+    size: 25889
+    md5: 158948d21aa5804401ad998d8190e480
+    content: binary
+    parity: n/a
+    original: true
+    purpose: LINK-LOAD-ADA link information.
+    sources:
+      - {kind: archive, path: images/0cf0bd0aed1791ead95fbc26614e03f2/8_nd_f17b_10745a00-xx-02d.img.gz, volume: 10745A00-XX-02D, sintran: FLOPPY-USER/ADA-LILO-COPY:LINK}
+  - name: (ADA-COMMON)ADA-RUN-TIME-A00:NRF
+    size: 19874
+    md5: 526a7c5bde394a7ed5f9e018fc51d221
+    content: binary
+    parity: n/a
+    original: true
+    purpose: Ada run-time system.
+    sources:
+      - {kind: archive, path: images/0cf0bd0aed1791ead95fbc26614e03f2/8_nd_f17b_10745a00-xx-02d.img.gz, volume: 10745A00-XX-02D, sintran: FLOPPY-USER/ADA-RUN-TIME-A00:NRF}
+  - name: (ADA-COMMON)ADA-TIO-A00:NRF
+    size: 52232
+    md5: 98e40ab7091aa598c88e0f450344768f
+    content: binary
+    parity: n/a
+    original: true
+    purpose: TEXT_IO body (object).
+    sources:
+      - {kind: archive, path: images/0cf0bd0aed1791ead95fbc26614e03f2/8_nd_f17b_10745a00-xx-02d.img.gz, volume: 10745A00-XX-02D, sintran: FLOPPY-USER/ADA-TIO-A00:NRF}
+  - name: (ADA-COMMON)ADA-CAL-A00:NRF
+    size: 3182
+    md5: cdf8487a9a20aea3f6e8039be7b572b2
+    content: binary
+    parity: n/a
+    original: true
+    purpose: CALENDAR body (object).
+    sources:
+      - {kind: archive, path: images/0cf0bd0aed1791ead95fbc26614e03f2/8_nd_f17b_10745a00-xx-02d.img.gz, volume: 10745A00-XX-02D, sintran: FLOPPY-USER/ADA-CAL-A00:NRF}
+  - name: (ADA-COMMON)ADA-BLD-ENV-A00:MODE
+    size: 1744
+    md5: 550e375e423735bf3803aef39e0a8ac2
+    content: text
+    parity: even
+    original: true
+    purpose: Mode file that builds the ADA-ENVIRONMENT library from the five :ADA sources.
+    sources:
+      - {kind: archive, path: images/fa0a2c6f13e0efd3d821e8f589933b0c/8_nd_f17b_10745a00-xx-01d.img.gz, volume: 10745A00-XX-01D, sintran: FLOPPY-USER/ADA-BLD-ENV-A00:MODE}
+    key_lines:
+      - {line: "@CREATE-FILE ADA-ENVIRONMENT:ALIB 0", meaning: the library file the compiler opens}
+      - {line: "@ND / ADA / LIBRARY / CREATE-LIBRARY ADA-ENVIRONMENT", meaning: "starts the compiler (the standard domain ND) and makes the library"}
+      - {line: "OPEN-LIBRARY ADA-ENVIRONMENT ... COMPILE ADA-SYS:ADA 0", meaning: "compiles package SYSTEM into it; then ADA-CAL-SPEC, ADA-IOX-SPEC, ADA-TIO-SPEC and ADA-TIO-BODY the same way"}
+      - {line: "@CC @ND PLANC ... COMPILE (ADA-COMMON)ADA-TIO:SYMB", meaning: "commented out: the PLANC sources of the TEXT_IO and CALENDAR bodies are not shipped; the floppy has their objects ADA-TIO-A00:NRF and ADA-CAL-A00:NRF"}
+    full_text: files/ADA-BLD-ENV-A00.MODE.txt
+  - name: (ADA-COMMON)ADA-DEMO-A00:MODE
+    size: 803
+    md5: 70b6e080656560d03fdb7905530e8d56
+    content: text
+    parity: even
+    original: true
+    purpose: Mode file that compiles, links and runs the Tower of Hanoi demo (uses @ND ADA and @ND LINK-LOAD-ADA).
+    sources:
+      - {kind: archive, path: images/0cf0bd0aed1791ead95fbc26614e03f2/8_nd_f17b_10745a00-xx-02d.img.gz, volume: 10745A00-XX-02D, sintran: FLOPPY-USER/ADA-DEMO-A00:MODE}
+    key_lines:
+      - {line: "@CREATE-FILE TEST:ALIB,,", meaning: the library partition file; the shell run needs it made beforehand}
+      - {line: "CREATE-LIBRARY-PARTITION TEST", meaning: works in the shell and on lane 2}
+      - {line: "COMPILE ADA-DEMO 1", meaning: "option 1 lists on the terminal; on lane 2 this stops in line 1, option 0 works"}
+      - {line: "ADA-PROGRAM-LOAD HANOI TEST", meaning: "in LINK-LOAD-ADA; ends with NO SUCH PAGE on lane 2"}
+      - {line: "@ND TEST", meaning: "runs the demo (never reached); the mode file says the display works only on a Tandberg terminal"}
+    full_text: files/ADA-DEMO-A00.MODE.txt
+  - name: (ADA-COMMON)ADA-DEMO-A00:ADA
+    size: 6106
+    md5: fab06794a1e4af06faa0d44aa05587e7
+    content: text
+    parity: plain
+    original: true
+    purpose: Demo source (Tower of Hanoi, 202 lines).
+    sources:
+      - {kind: archive, path: images/0cf0bd0aed1791ead95fbc26614e03f2/8_nd_f17b_10745a00-xx-02d.img.gz, volume: 10745A00-XX-02D, sintran: FLOPPY-USER/ADA-DEMO-A00:ADA}
+  - name: (ADA-COMMON)ADA-TIO-SPEC:ADA
+    size: 21837
+    md5: b6326141040d6c8d33a7ad9512e33d52
+    content: text
+    parity: even
+    original: true
+    purpose: TEXT_IO specification source; with ADA-SYS, ADA-IOX-SPEC, ADA-TIO-BODY and ADA-CAL-SPEC on the same floppy.
+    sources:
+      - {kind: archive, path: images/fa0a2c6f13e0efd3d821e8f589933b0c/8_nd_f17b_10745a00-xx-01d.img.gz, volume: 10745A00-XX-01D, sintran: FLOPPY-USER/ADA-TIO-SPEC:ADA}
+  - name: (ADA-COMMON)DESCRIPTION-FILE:DESC
+    size: 22528
+    md5: not known
+    content: binary
+    parity: n/a
+    original: true
+    purpose: "Made by the install (the floppy's differs from byte 4); the installed copy was not kept, so its md5 is not recorded."
+    sources:
+      - {kind: archive, path: images/fa0a2c6f13e0efd3d821e8f589933b0c/8_nd_f17b_10745a00-xx-01d.img.gz, volume: 10745A00-XX-01D, sintran: FLOPPY-USER/DESCRIPTION-FILE:DESC, note: "the floppy's file, not the installed one"}

@@ -1,0 +1,63 @@
+product: COB-GEN
+article: ND-10536
+title: COB-GEN for ND-100 (COBOL program generator)
+cpu: ND-100
+versions: C00
+summary: >-
+  COB-GEN-C00, a COBOL program generator with a screen dialogue (not a COBOL compiler; no ND-100 COBOL
+  compiler was found on any image). 2-bank :PROG on floppy 10536C00-1D.
+state:
+  shell:
+    result: stops
+    detail: >-
+      nd100x --shell, with UE-ERMSG-EN-B:ERR and DDBTABLES-E00:VTM: draws its first screen
+      (`ND-100 COB-GEN ND-10536C00`, Input file, List file, Result file) and reads a file name with 310B;
+      a 7-byte name (odd count other than 1) stops 310B by name (not measured on SINTRAN).
+    evidence:
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md sections 13, 14, 15
+  lane2:
+    result: not tried
+    detail: No full lane-2 run is recorded; probes measured the calls it makes (321B, 104B, 70B CC, 310B).
+manuals: []
+install: |
+  Floppy `10536C00-1D` (archive) holds COB-GEN-C00:PROG, DDBTABLES-E00:VTM and UE-ERMSG-EN-B00:ERR. The
+  program asks for `DDBTABLES-E:VTM` and `UE-ERMSG-EN-B:ERR` (shortened names, found as SINTRAN finds
+  them). The run used `(SYSTEM)UE-ERMSG-EN-B:ERR` of cv/BD.IMG (21248 bytes); whether the floppy's
+  B00 file (82688 bytes) also works is not known. Version page: [ND-10536C00](ND-10536C00/README.md).
+copy_out: |
+  ```
+  zcat <archive>/images/674e0780a9837536110ee3775a2987bd/8_nd_f17b_10535c00-xx-1d_fe.img.gz > /tmp/ndl-x/c.img
+  ndtool -x -o /tmp/ndl-x/out /tmp/ndl-x/c.img                    # never -p on the :PROG
+  ndtool -x -o /tmp/ndl-x/out -F 'SYSTEM/UE-ERMSG-EN-B:ERR' <ND images>/cv/BD.IMG
+  ```
+  COB-GEN-C00.PROG into the root, the VTM and ERR files into `SYSTEM/`.
+faults:
+  - "310B with an odd byte count other than 1 is not measured on SINTRAN; the shell stops there by name."
+files:
+  - name: (SYSTEM)COB-GEN-C00:PROG
+    size: 155648
+    md5: 3353e376adf9368f763b172d95e946b8
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The generator.
+    sources:
+      - {kind: archive, path: images/674e0780a9837536110ee3775a2987bd/8_nd_f17b_10535c00-xx-1d_fe.img.gz, volume: 10536C00-1D, sintran: FLOPPY-USER/COB-GEN-C00:PROG}
+  - name: (SYSTEM)DDBTABLES-E00:VTM
+    size: 19020
+    md5: 8f8b04d8124838117f8fb302a2d9db46
+    content: binary
+    parity: n/a
+    original: true
+    purpose: Terminal tables (asked for as DDBTABLES-E:VTM).
+    sources:
+      - {kind: archive, path: images/674e0780a9837536110ee3775a2987bd/8_nd_f17b_10535c00-xx-1d_fe.img.gz, volume: 10536C00-1D, sintran: FLOPPY-USER/DDBTABLES-E00:VTM}
+  - name: (SYSTEM)UE-ERMSG-EN-B:ERR
+    size: 21248
+    md5: 7254cf38a6ef39672e9178ae4dc02f06
+    content: binary
+    parity: n/a
+    original: true
+    purpose: Error texts; the copy the run used.
+    sources:
+      - {kind: image, path: cv/BD.IMG, sintran: SYSTEM/UE-ERMSG-EN-B:ERR}

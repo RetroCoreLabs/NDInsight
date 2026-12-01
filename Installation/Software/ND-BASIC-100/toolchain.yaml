@@ -1,0 +1,43 @@
+product: BASIC (ND-100)
+article: not known
+title: BASIC compiler for the ND-100 ("BASIC COMPILER, JANUARY 85")
+cpu: ND-100
+versions: not known (banner "BASIC COMPILER, JANUARY 85")
+summary: >-
+  (SYSTEM)BASIC:PROG on BIGDISK0-L.IMG, a 1-bank :PROG. Which ND article it is (ND-210024 and ND-210034
+  are both "ND-100 BASIC" in the catalog) is not known.
+state:
+  shell:
+    result: runs
+    detail: >-
+      nd100x --shell, input `10 PRINT "HELLO"`, `20 END`, `RUN`: prints HELLO, then BYE, as lane 2.
+    evidence:
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 7
+  lane2:
+    result: runs
+    detail: The reference for the shell run.
+    evidence:
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 7
+manuals:
+  - id: ND-60.040.02
+    title: NORD BASIC Reference Manual
+    link: ../../../Reference-Manuals/ND-60.040.02%20NORD%20BASIC%20Reference%20Manual.md
+install: |
+  not known: no floppy was found. The copy used is installed on SYSTEM of BIGDISK0-L.IMG.
+copy_out: |
+  ```
+  ndtool -x -o /tmp/ndl-x -F 'SYSTEM/BASIC:PROG' <ND images>/HDD/BIGDISK0-L.IMG     # never -p
+  cp /tmp/ndl-x/BASIC.PROG ~/ND100USERS/
+  ```
+faults:
+  - "The shell does not echo piped input; lane 2 does."
+files:
+  - name: (SYSTEM)BASIC:PROG
+    size: 56834
+    md5: 6f08a41ab5b1b8a6da07df45ac1ba202
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The compiler.
+    sources:
+      - {kind: image, path: HDD/BIGDISK0-L.IMG, sintran: SYSTEM/BASIC:PROG}

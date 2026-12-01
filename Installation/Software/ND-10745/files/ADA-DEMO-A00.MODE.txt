@@ -1,0 +1,33 @@
+@CC
+@CC            This file compiles and runs the HANOI demonstration.
+@CC It creates a library partition TEST:ALIB, a domain TEST with segment TEST.
+@CC             If any of these already exist they will be deleted.
+@CC                It produces an nrf file ADA-TEST-0000001:NRF.
+@CC             The display will only work on a Tandberg terminal.
+@CC
+@DELETE-USER-FILE ADA-TEST-0000:NRF N
+@DELETE-FILE TEST:ALIB
+@CREATE-FILE TEST:ALIB,,
+@ND ADA
+LIBRARY
+CREATE-LIBRARY-PARTITION TEST
+
+EXIT
+COMPILE ADA-DEMO 1
+LIBRARY
+DOCUMENT-UNIT HANOI
+TOWER OF HANOI DEMONSTRATION
+
+EXIT
+CLOSE-LIBRARY-PARTITION
+EXIT
+@ND LINK-LOAD-ADA
+ABORT-BATCH-ON-ERROR OFF
+RELEASE-DOMAIN TEST
+DELETE-DOMAIN TEST
+SET-DOMAIN "TEST"
+OPEN-SEGMENT "TEST",,
+ADA-PROGRAM-LOAD HANOI TEST
+EXIT
+@ND TEST
+4

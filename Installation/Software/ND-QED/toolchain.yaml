@@ -1,0 +1,47 @@
+product: QED
+article: not known
+title: QED text editor for the ND-100
+cpu: ND-100
+versions: 1644L (QED 4.3)
+summary: The line editor QED, a 1-bank :PROG (and :BPUN on the same archive floppies as MAC and NPL).
+state:
+  shell:
+    result: runs
+    detail: nd100x --shell prints `QED 4.3` and its `*` prompt and reads commands; it stops only when the input ends.
+    evidence:
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 13
+  lane2:
+    result: not tried
+    detail: No lane-2 run is recorded.
+manuals:
+  - id: ND-60.031.04
+    title: QED User Manual
+    link: ../../../Reference-Manuals/ND-60.031.04%20EN%20QED%20User%20Manual.md
+install: |
+  The :BPUN is on three archive floppies; the :PROG used is installed on SI1.img (the same bytes on
+  HD00, WD0-M and c3-recovered). How the :PROG was made from the :BPUN is not known.
+copy_out: |
+  ```
+  ndtool -x -o /tmp/ndl-x -F 'SYSTEM/QED-1644L:PROG' <ND images>/SI1.img     # never -p
+  cp /tmp/ndl-x/QED-1644L.PROG ~/ND100USERS/
+  ```
+faults: []
+files:
+  - name: (SYSTEM)QED-1644L:PROG
+    size: 17468
+    md5: 505a0b7b9fd29e7a88ad15a57621022e
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The editor.
+    sources:
+      - {kind: image, path: SI1.img, sintran: SYSTEM/QED-1644L:PROG}
+  - name: (FLOPPY-USER)QED-1644L:BPUN
+    size: 17520
+    md5: 67c58027bbe884f0e6e79b1c5351e9db
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The editor as a :BPUN.
+    sources:
+      - {kind: archive, path: images/10d6c2c73db9101f9e8ff484917e8128/ND-10400A.img.gz, volume: ND-10400A, sintran: FLOPPY-USER/QED-1644L:BPUN}

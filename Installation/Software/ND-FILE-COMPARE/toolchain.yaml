@@ -1,0 +1,34 @@
+product: FILE-COMPARE
+article: not known
+title: FILE-COMPARE for the ND-500
+cpu: ND-500
+versions: not known
+summary: >-
+  A file comparison program as an ND-500 :DOM in the shell root. It matches no file on any disk image
+  or archive floppy read for this page; it comes from the owner's vendor folder.
+state:
+  shell:
+    result: not tried
+    detail: FILE-COMPARE.DOM is in ~/ND500USERS/SYSTEM; no run is recorded.
+  lane2:
+    result: not tried
+    detail: Not on ND5000.IMG.
+manuals: []
+install: |
+  not known: no floppy, PD sheet or installed copy on a SINTRAN pack was found.
+copy_out: |
+  The shell copy is the vendor folder file `FraTor/file-compare/file-compare.dom`, named in upper case
+  in `~/ND500USERS/SYSTEM/`. A disassembly (`file-compare.asm`) lies beside it in the vendor folder.
+faults:
+  - "Origin not known: on no image read (ND5000.IMG, 9 of the owner's disk images and 33 archive floppies were indexed for this page)."
+files:
+  - name: (SYSTEM)FILE-COMPARE:DOM
+    size: 2136064
+    md5: d96742d5f1703352c9ed8e16d8e5a02b
+    content: binary
+    parity: n/a
+    original: not known
+    purpose: The program.
+    sources:
+      - {kind: nd500users, path: SYSTEM/FILE-COMPARE.DOM}
+      - {kind: host-folder, path: FraTor/file-compare/file-compare.dom}

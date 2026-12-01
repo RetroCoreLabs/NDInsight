@@ -1,0 +1,144 @@
+product: FORTRAN-500 K02
+article: ND-210190
+title: FORTRAN for ND-500
+cpu: ND-500
+versions: K02
+summary: >-
+  The ND-500 FORTRAN compiler, an old-format domain (:PSEG, :DSEG, :LINK and a DESCRIPTION-FILE), with
+  its run-time library FORTRAN-LIB-K02 and the trap handler library EXCEPT-LIB-D02.
+state:
+  shell:
+    result: runs
+    detail: >-
+      nd500x --monitor, in a private root with the HD00_imaged.img DOMAIN-USER files: a 4-line program
+      compiles (`- NO MESSAGES`), links with the FORTRAN auto job (FORTRAN-LIB and EXCEPT-LIB through
+      SPECIAL-LOAD) and prints HELLO. `FORMAT(5HHELLO)` prints ELLO (first character taken as carriage
+      control; inference, not compared on lane 2). The compiler is NOT in `~/ND500USERS`.
+    evidence:
+      - nd-lang docs/plan-monitor-calls.md M6b (FORTRAN-500-K02 row)
+      - nd-lang docs/measurements/linker-auto-job-2026-12-01.md section 4
+      - ~/ND500USERS/README.md "Link auto jobs (2026-12-01)"
+  lane2:
+    result: fails
+    detail: >-
+      ND5000.IMG has no FORTRAN compiler, no FORTRAN-LIB and no EXCEPT-LIB. An object made in the shell
+      and put on a pack copy does not link there with the pack's job file (3 undefined: #CLS, #EXCEPT,
+      #FIO) and the domain stops with PROTECT VIOLATION.
+    evidence:
+      - nd-lang docs/measurements/linker-auto-job-2026-12-01.md sections 2 and 5
+manuals:
+  - id: ND-60.145.7A
+    title: ND FORTRAN Reference Manual
+    link: ../../../Reference-Manuals/ND-60.145.7A%20EN%20ND%20FORTRAN%20Reference%20Manual.md
+  - id: ND-10190D
+    title: FORTRAN for ND-500
+    link: ../../../Reference-Manuals/ND-10190D%20FORTRAN%20FOR%20ND-500.md
+  - id: ND-860289-2-EN
+    title: ND Linker User Guide and Reference Manual
+    link: ../../../Reference-Manuals/ND-860289-2-EN%20ND%20Linker%20User%20Guide%20and%20Reference%20Manual.md
+    sections: section 4.3, the FORTRAN auto job
+install: |
+  The floppy `210190K02-XX-01D` has an installer, `IN-FORT-XX-K02:PROG` with `:INIT` and `:RSRC`
+  (see [ND-210190K02](ND-210190K02/README.md)). It has **not been run** in this work.
+
+  What runs is the install found on `HD00_imaged.img`: user DOMAIN-USER holds FORTRAN-500-K02
+  `:PSEG`, `:DSEG`, `:LINK` and its `DESCRIPTION-FILE:DESC`; user SYSTEM holds FORTRAN-LIB-K02:NRF and
+  EXCEPT-LIB-D02:NRF. The FORTRAN auto job (ND's original text, on the ND Linker floppy) must be the job
+  the linking user gets under `LINKER-AUTO-FORT:JOB`, and it loads `(SYSTEM)FORTRAN-LIB` and
+  `(SYSTEM)EXCEPT-LIB` (see the linker page [ND-211224](../ND-211224/TOOLCHAIN.md)).
+
+  The installed :PSEG differs from both floppy copies (the two archive floppies of the same volume
+  name also differ from each other in :PSEG and :LINK). Whether the installer changes the segment
+  on install is not known.
+
+  Compile: `COMPILE HF,HF:LIST,HF:NRF`. The source needs CR LF line ends and even parity
+  (`ndparity COPY-IN`), else the compiler sees one line.
+copy_out: |
+  In the shell the compiler is an old-format domain, started by its DESCRIPTION-FILE name, with the
+  segments and the DESC in a user that the root's USERS.JSON names:
+
+  ```
+  ndtool -x -o /tmp/ndl-x -F 'DOMAIN-USER/FORTRAN-500-K02:*' <ND images>/HDD/HD00_imaged.img
+  ndtool -x -o /tmp/ndl-x -F 'DOMAIN-USER/DESCRIPTION-FILE:DESC' <ND images>/HDD/HD00_imaged.img
+  ```
+
+  `FORTRAN-LIB-K02.NRF` and `EXCEPT-LIB-D02.NRF` are in `~/ND500USERS/SYSTEM` (taken from
+  HD00_imaged.img, 2026-11-30). The compiler itself is not.
+faults:
+  - "The compiler is not in `~/ND500USERS`; runs so far used a private root."
+  - "Lane 2 has no FORTRAN at all (ND5000.IMG), so shell output cannot be compared there."
+  - "The installer `IN-FORT-XX-K02:PROG` was not run."
+  - "Earlier fault, fixed: MON 45B gave TYPRING 0 for unit 1 and WRITE(1,..) called address 0 (ndmonlib 52ec740, BUGS.md M27)."
+files:
+  - name: (DOMAIN-USER)FORTRAN-500-K02:PSEG
+    size: 309413
+    md5: e651f66cb34e185bb61898a84c74b455
+    content: binary
+    parity: n/a
+    original: true
+    purpose: Program segment of the compiler, as installed on HD00 (differs from the floppy copies).
+    sources:
+      - {kind: image, path: HDD/HD00_imaged.img, sintran: DOMAIN-USER/FORTRAN-500-K02:PSEG}
+      - {kind: archive, path: images/7cde7e416ca1ec59c9698dc06896d4a0/ND-disk-00093.img.gz, volume: 210190K02-XX-01D, sintran: FLOPPY-USER/FORTRAN-500-K02:PSEG, md5: cb614fc8eeba166b165ba50350408252, note: floppy copy differs}
+  - name: (DOMAIN-USER)FORTRAN-500-K02:DSEG
+    size: 548865
+    md5: 238d76bd83f638d81038a62ddd9683a9
+    content: binary
+    parity: n/a
+    original: true
+    purpose: Data segment of the compiler.
+    sources:
+      - {kind: image, path: HDD/HD00_imaged.img, sintran: DOMAIN-USER/FORTRAN-500-K02:DSEG}
+      - {kind: archive, path: images/7cde7e416ca1ec59c9698dc06896d4a0/ND-disk-00093.img.gz, volume: 210190K02-XX-01D, sintran: FLOPPY-USER/FORTRAN-500-K02:DSEG}
+  - name: (DOMAIN-USER)FORTRAN-500-K02:LINK
+    size: 18561
+    md5: ac084179c66de49e4cd92522d2a40a52
+    content: binary
+    parity: n/a
+    original: true
+    purpose: Link information of the compiler domain.
+    sources:
+      - {kind: image, path: HDD/HD00_imaged.img, sintran: DOMAIN-USER/FORTRAN-500-K02:LINK}
+      - {kind: archive, path: images/7cde7e416ca1ec59c9698dc06896d4a0/ND-disk-00093.img.gz, volume: 210190K02-XX-01D, sintran: FLOPPY-USER/FORTRAN-500-K02:LINK}
+  - name: (DOMAIN-USER)DESCRIPTION-FILE:DESC
+    size: 22528
+    md5: fda44fe71912d86bf5f1af22fb5c1fc5
+    content: binary
+    parity: n/a
+    original: true
+    purpose: Domain table of DOMAIN-USER on HD00; names FORTRAN-500-K02 and its segments.
+    sources:
+      - {kind: image, path: HDD/HD00_imaged.img, sintran: DOMAIN-USER/DESCRIPTION-FILE:DESC}
+  - name: (SYSTEM)FORTRAN-LIB-K02:NRF
+    size: 104134
+    md5: 4ee216a60f52534a24fcaeb085aa9d1b
+    content: binary
+    parity: n/a
+    original: true
+    purpose: FORTRAN run-time library; the auto job loads it as (SYSTEM)FORTRAN-LIB.
+    sources:
+      - {kind: archive, path: images/7cde7e416ca1ec59c9698dc06896d4a0/ND-disk-00093.img.gz, volume: 210190K02-XX-01D, sintran: FLOPPY-USER/FORTRAN-LIB-K02:NRF}
+      - {kind: image, path: HDD/HD00_imaged.img, sintran: SYSTEM/FORTRAN-LIB-K02:NRF}
+    shell:
+      - {kind: nd500users, path: SYSTEM/FORTRAN-LIB-K02.NRF}
+  - name: (SYSTEM)EXCEPT-LIB-D02:NRF
+    size: 19013
+    md5: ffe9771e3cd3dd00d05350afc551f3b5
+    content: binary
+    parity: n/a
+    original: true
+    purpose: Trap handlers named by the FORTRAN auto job (product 210511, floppy 210511D02-XX-01D).
+    sources:
+      - {kind: archive, path: images/a1ffea6503f22440d06217873f3c0039/ND-disk-00048.img.gz, volume: 210511D02-XX-01D, sintran: FLOPPY-USER/EXCEPT-LIB-D02:NRF}
+      - {kind: image, path: HDD/HD00_imaged.img, sintran: SYSTEM/EXCEPT-LIB-D02:NRF}
+    shell:
+      - {kind: nd500users, path: SYSTEM/EXCEPT-LIB-D02.NRF}
+  - name: (FLOPPY-USER)IN-FORT-XX-K02:PROG
+    size: 193658
+    md5: 98a633a571368e6b5aff783719e21bd8
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The installer (not run), with :INIT and :RSRC on the same floppy.
+    sources:
+      - {kind: archive, path: images/7cde7e416ca1ec59c9698dc06896d4a0/ND-disk-00093.img.gz, volume: 210190K02-XX-01D, sintran: FLOPPY-USER/IN-FORT-XX-K02:PROG}

@@ -1,0 +1,109 @@
+product: LED
+article: ND-211160
+title: LED for ND-500/5000 (with LED-FORTRAN, ND-211159, and the LED-DEBUGGER, ND-211157)
+cpu: ND-500
+versions: LED-B03, LED-FORTRAN-A01, LED-CONV (shell name LED-NEW), LED-DEBUGGER-B03
+summary: >-
+  The ND-500 language editor LED, shipped as a :PSEG/:DSEG pair, and its variants on ND5000.IMG.
+  Editors, not compilers; listed because the compilers' users edit with them and they use the same
+  terminal tables.
+state:
+  shell:
+    result: runs
+    detail: >-
+      nd500x --monitor: LED-B03 typed at the prompt as GUEST is found and placed and sets up the terminal;
+      LED-FORTRAN-A01 draws its screen, reads commands with MON 503B under its own tables, and EXIT leaves it.
+    evidence:
+      - ~/ND500USERS/README.md "SYSTEM changes 2026-11-30"
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 15
+  lane2:
+    result: not tried
+    detail: ND5000.IMG has LED-B03, LED-FORTRAN-A01 and LED-CONV on SYSTEM; no run is recorded.
+manuals:
+  - id: ND-60.266.2
+    title: LED User Guide
+    link: ../../../Reference-Manuals/ND-60.266.2-EN%20LED%20User%20Guide.md
+install: |
+  The PD sheet procedure for LED-B03 (floppy `211160B03-XX-01D`, copy the domain with the
+  Linkage-Loader) is on the version page [ND-211160B03](ND-211160B03/README.md). It has not been run
+  in this work. ND5000.IMG has the files on SYSTEM, and its `(SYSTEM)DESCRIPTION-FILE:DESC` names LED-B03.
+copy_out: |
+  ```
+  ndtool -x -o /tmp/ndl-x -F 'SYSTEM/LED-B03:*' ND5000.IMG
+  ndtool -x -o /tmp/ndl-x -F 'SYSTEM/DESCRIPTION-FILE:DESC' ND5000.IMG
+  ```
+  The shell root has LED-B03.PSEG/.DSEG and the ND5000.IMG DESCRIPTION-FILE.DESC in SYSTEM (replaced
+  2026-11-30; the old one, which named LINKAGE-LOAD-H02, kept as DESCRIPTION-FILE.DESC.OLD).
+  `(SYSTEM)LED-CONV:DOM` of ND5000.IMG is in the shell root as `LED-NEW.DOM` (same bytes, other name).
+  LED needs the terminal tables DDBTABLES-*.VTM.
+faults:
+  - "LED-DEBUGGER-B03 and DEBUGGER-B.NRF in the shell root match no image read; they came from the owner's vendor folder (`ND-500 Symbolic Debugger`), whose origin is not known."
+  - "Shell: the echo of a typed character comes when a call reads it, not when it is typed (ndmonlib BUGS.md M36)."
+files:
+  - name: (SYSTEM)LED-B03:PSEG
+    size: 223695
+    md5: 8164748ed0350afc849cabfb535d9b72
+    content: binary
+    parity: n/a
+    original: true
+    purpose: LED program segment.
+    sources:
+      - {kind: archive, path: images/093104881b4ab680f981dab775106267/ND-disk-00095.img.gz, volume: 211160B03-XX-01D, sintran: FLOPPY-USER/LED-B03:PSEG}
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/LED-B03:PSEG}
+    shell:
+      - {kind: nd500users, path: SYSTEM/LED-B03.PSEG}
+  - name: (SYSTEM)LED-B03:DSEG
+    size: 394525
+    md5: dfc0b064d34d987c349a53969bdc8f7e
+    content: binary
+    parity: n/a
+    original: true
+    purpose: LED data segment.
+    sources:
+      - {kind: archive, path: images/093104881b4ab680f981dab775106267/ND-disk-00095.img.gz, volume: 211160B03-XX-01D, sintran: FLOPPY-USER/LED-B03:DSEG}
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/LED-B03:DSEG}
+    shell:
+      - {kind: nd500users, path: SYSTEM/LED-B03.DSEG}
+  - name: (SYSTEM)DESCRIPTION-FILE:DESC
+    size: 22528
+    md5: f5764200b751eda7bf5d96e210612298
+    content: binary
+    parity: n/a
+    original: true
+    purpose: SYSTEM's domain table on ND5000.IMG; names LED-B03.
+    sources:
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/DESCRIPTION-FILE:DESC}
+    shell:
+      - {kind: nd500users, path: SYSTEM/DESCRIPTION-FILE.DESC}
+  - name: (SYSTEM)LED-FORTRAN-A01:DOM
+    size: 1302269
+    md5: 825ab7d2cd9a3d224ba9ce4a3be7b315
+    content: binary
+    parity: n/a
+    original: true
+    purpose: LED with FORTRAN support (ND-211159). The floppy 211159A01-XX-01D holds it in another form, not compared.
+    sources:
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/LED-FORTRAN-A01:DOM}
+    shell:
+      - {kind: nd500users, path: SYSTEM/LED-FORTRAN-A01.DOM}
+  - name: (SYSTEM)LED-CONV:DOM
+    size: 625949
+    md5: b62bdcb3fee3487331ac19170861f50b
+    content: binary
+    parity: n/a
+    original: true
+    purpose: An LED domain on ND5000.IMG; in the shell root under the name LED-NEW.DOM.
+    sources:
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/LED-CONV:DOM}
+    shell:
+      - {kind: nd500users, path: SYSTEM/LED-NEW.DOM}
+  - name: (SYSTEM)LED-DEBUGGER-B03:PSEG
+    size: 351588
+    md5: acb68b8b48691d3319f95933282dcc11
+    content: binary
+    parity: n/a
+    original: not known
+    purpose: LED-DEBUGGER program segment (ND-211157); with LED-DEBUGGER-B03:DSEG and DEBUGGER-B:NRF. Origin not known.
+    sources:
+      - {kind: nd500users, path: SYSTEM/LED-DEBUGGER-B03.PSEG, note: the only copy found}
+      - {kind: host-folder, path: ND-500 Symbolic Debugger/led-debugger-b03.pseg}

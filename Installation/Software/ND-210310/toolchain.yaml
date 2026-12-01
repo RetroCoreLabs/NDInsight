@@ -1,0 +1,118 @@
+product: PLANC-500
+article: ND-210310
+title: PLANC for ND-500
+cpu: ND-500
+versions: G00 (in use); H00 (floppy, not used)
+summary: >-
+  The ND-500 PLANC compiler PLANC-500-G00, a :DOM on ND5000.IMG, with its run-time library PLANC-LIB
+  and the monitor call library MON-CALL-LIB-A00. It is the oracle the nd-lang PLANC compiler is
+  compared against, byte for byte.
+state:
+  shell:
+    result: runs, byte-equal
+    detail: >-
+      nd500x --monitor: compile, link (LINKER-B01 with the PLANC auto job) and run work; the NRF of the
+      probes G421 and G421P is byte-equal to lane 2. nd-lang's oracle script planc500-oracle.sh runs it.
+    evidence:
+      - nd-lang docs/plan-monitor-calls.md M6b (PLANC-500-G00 row)
+      - nd-lang tools/oracle/README.md
+  lane2:
+    result: runs
+    detail: ND5000.IMG has PLANC-500-G00 and PLANC-LIB on SYSTEM; the nd-lang probes compile and run there.
+    evidence:
+      - nd-lang docs/measurements/nc-hello-2026-11-30.md section 4 (probes G42A-G42C)
+manuals:
+  - id: ND-860117-6-EN
+    title: PLANC - User Guide and Reference Manual
+    link: ../../../Reference-Manuals/ND-860117-6-EN%20PLANC%20-%20User%20Guide%20and%20Reference%20Manual.md
+  - id: ND-60.117.5
+    title: PLANC Reference Manual
+    link: ../../../Reference-Manuals/ND-60.117.5%20EN%20PLANC%20Reference%20Manual.md
+install: |
+  No install floppy for G00 was found; the copy in use is on ND5000.IMG, user SYSTEM. The archive
+  has the later floppy `210310H00-XX-01D` (PLANC-500-H00 as :PSEG/:DSEG/:LINK with a DESCRIPTION-FILE,
+  and PLANC-LIB-H00:NRF); it has not been installed or run in this work.
+
+  Needed on SYSTEM: PLANC-500-G00:DOM, PLANC-LIB:NRF (the PLANC auto job does
+  `SPECIAL-LOAD (SYSTEM)PLANC-LIB`), MON-CALL-LIB-A00:NRF and MON-CALL-NAMES-A:DATA (a program that
+  uses MONITOR_CALL needs both: without the names file the compiler says
+  `THE MON-CALL-NAMES FILE WAS NOT FOUND`), and the ND Linker with LINKER-AUTO-PLNC:JOB.
+
+  Compile with the listing in a file, not on the terminal (a bare list name overwrites the source;
+  use `OPTION OBLIST ON`; nd-lang memory "PLANC-500 compile traps"). The source goes in with even
+  parity (`ndparity COPY-IN`), as SINTRAN stores text.
+copy_out: |
+  ```
+  ndtool -x -o /tmp/ndl-x -F 'SYSTEM/PLANC-500-G00:DOM' ND5000.IMG
+  ndtool -x -o /tmp/ndl-x -F 'SYSTEM/PLANC-LIB:NRF' ND5000.IMG
+  ```
+  then copy into `~/ND500USERS/SYSTEM/`. `populate-system.sh` checks that PLANC-500-*.DOM,
+  LINKER-AUTO-PLNC.JOB, PLANC-LIB*.NRF, MON-CALL-LIB-A00.NRF and MON-CALL-NAMES-A.DATA are there and
+  fails loudly when one is missing (PLANC-LIB is not copied by the script; it came from a disk image).
+faults:
+  - "Faults of the real compiler are listed in nd-lang docs/real-compiler-faults.md."
+  - "`~/ND500USERS/SYSTEM/PLANC-LIB-B.NRF` (18465 bytes) matches no image read; HD00 has a PLANC-LIB-B:NRF of 18466 bytes with other bytes. Where the shell copy came from is not known."
+files:
+  - name: (SYSTEM)PLANC-500-G00:DOM
+    size: 1050031
+    md5: b55b3134315b6a85a0ce6215c723bc0b
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The compiler.
+    sources:
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/PLANC-500-G00:DOM}
+    shell:
+      - {kind: nd500users, path: SYSTEM/PLANC-500-G00.DOM}
+  - name: (SYSTEM)PLANC-LIB:NRF
+    size: 16350
+    md5: df9daeb9733969b6a388f08a6e872b80
+    content: binary
+    parity: n/a
+    original: true
+    purpose: PLANC run-time library (F00 by its shell name), loaded by the PLANC auto job.
+    sources:
+      - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/PLANC-LIB:NRF}
+    shell:
+      - {kind: nd500users, path: SYSTEM/PLANC-LIB.NRF}
+      - {kind: nd500users, path: SYSTEM/PLANC-LIB-F00.NRF}
+  - name: (SYSTEM)PLANC-LIB-B:NRF
+    size: 18465
+    md5: 171b5a56739258681fc976d8085b6d49
+    content: binary
+    parity: n/a
+    original: not known
+    purpose: "An older PLANC library in the shell root; origin not known (see faults)."
+    sources:
+      - {kind: nd500users, path: SYSTEM/PLANC-LIB-B.NRF, note: the only copy found}
+  - name: (SYSTEM)MON-CALL-LIB-A00:NRF
+    size: 7923
+    md5: 4ce5407fe3c0486f3e5e42582c961361
+    content: binary
+    parity: n/a
+    original: true
+    purpose: Monitor call library for PLANC programs (product 210913).
+    sources:
+      - {kind: archive, path: images/ee9a9b4fca692a18e9de5b7b1be9a3ff/210913A00-XX-01D.img.gz, volume: 210913A00-XX-01D, sintran: FLOPPY-USER/MON-CALL-LIB-A00:NRF}
+    shell:
+      - {kind: nd500users, path: SYSTEM/MON-CALL-LIB-A00.NRF}
+  - name: (SYSTEM)MON-CALL-NAMES-A:DATA
+    size: 7379
+    md5: 2723b9400d0f3bf6e17d669d6c5e5233
+    content: text
+    parity: mixed
+    original: true
+    purpose: Names of the monitor calls, read by the compiler for MONITOR_CALL.
+    sources:
+      - {kind: archive, path: images/ee9a9b4fca692a18e9de5b7b1be9a3ff/210913A00-XX-01D.img.gz, volume: 210913A00-XX-01D, sintran: FLOPPY-USER/MON-CALL-NAMES-A:DATA}
+    shell:
+      - {kind: nd500users, path: SYSTEM/MON-CALL-NAMES-A.DATA}
+  - name: (FLOPPY-USER)PLANC-500-H00:PSEG
+    size: 166530
+    md5: fc916a7ffe8772ccd18730472ca216bf
+    content: binary
+    parity: n/a
+    original: true
+    purpose: The later H00 compiler (with :DSEG, :LINK, DESCRIPTION-FILE and PLANC-LIB-H00 on the same floppy). Not used.
+    sources:
+      - {kind: archive, path: images/43b6e5ef9f6f5b85c9cac14833ce69c4/ND-210310H00-XX-01D.img.gz, volume: 210310H00-XX-01D, sintran: FLOPPY-USER/PLANC-500-H00:PSEG}

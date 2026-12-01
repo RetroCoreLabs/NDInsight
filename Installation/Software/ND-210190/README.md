@@ -47,5 +47,10 @@ Floppy contents and installer analysis: downloaded image (MD5 `7cde7e416ca1ec59c
 read with `ndtool`, installer binary's embedded string constants extracted for analysis (not a
 live run).
 
+## Files, install and state in the shells
+Every file this product needs (source floppy or disk image, md5, parity), install and copy-out steps,
+and how far it runs in the nd100x / nd500x shells: [TOOLCHAIN.md](TOOLCHAIN.md) (made from
+[toolchain.yaml](toolchain.yaml)). All compilers and tools: [../toolchain/README.md](../toolchain/README.md).
+
 ---
 **Parent:** [../README.md](../README.md) (Software catalog)
