@@ -1,0 +1,46 @@
+{
+ "signal": [
+  {
+   "name": "PHASE",
+   "wave": "x8.....x",
+   "data": [
+    "ALLOCATION PROCEDURE"
+   ]
+  },
+  {
+   "name": "BREQ0 (another controller)",
+   "wave": "10.1....",
+   "node": ".a......"
+  },
+  {
+   "name": "BMEM0 (BCU)",
+   "wave": "1.0.....",
+   "node": "..c....."
+  },
+  {
+   "name": "INGRANT0 at this controller",
+   "wave": "1..0....",
+   "node": "...d...."
+  },
+  {
+   "name": "OUTGRANT0 of this controller",
+   "wave": "1...0...",
+   "node": "....e..."
+  }
+ ],
+ "edge": [
+  "a~>c [2] [6]",
+  "c~>d [7]",
+  "d~>e [10]"
+ ],
+ "head": {
+  "text": "Fig. V.5.1 (p144) path NOT GRANTED: no DMA request at BMEM"
+ },
+ "foot": {
+  "text": "[n] = step table row. High = idle, low = asserted (ND-100 bus lines are active low). Not to scale.",
+  "note": "[9] DMA REQ. AT BMEM = NO, so [10] CONNECT INGRANT TO OUTGRANT. The grant passes on to the next slot; this controller waits for a later cycle. Not drawn as a waveform by ND."
+ },
+ "config": {
+  "hscale": 2
+ }
+}

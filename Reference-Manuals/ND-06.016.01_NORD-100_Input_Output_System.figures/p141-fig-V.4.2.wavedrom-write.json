@@ -1,0 +1,83 @@
+{
+ "signal": [
+  {
+   "name": "PHASE",
+   "wave": "x8..3..7.....x",
+   "data": [
+    "ALLOCATION PROCEDURE",
+    "ADDRESS CYCLE",
+    "DATA CYCLE"
+   ]
+  },
+  [
+   "ALLOC.",
+   {
+    "name": "BREQ0 (controller, wired OR)",
+    "wave": "10.1..........",
+    "node": ".a............"
+   },
+   {
+    "name": "BMEM0 (BCU)",
+    "wave": "1.0.......1...",
+    "node": "..c.......g..."
+   },
+   {
+    "name": "INGRANT0 (BCU via chain)",
+    "wave": "1..0......1...",
+    "node": "...d......h..."
+   },
+   {
+    "name": "OUTGRANT0 (granted controller)",
+    "wave": "1............."
+   }
+  ],
+  [
+   "MEM. REF.",
+   {
+    "name": "BD 0-23",
+    "wave": "x...=..=...x..",
+    "data": [
+     "MEM.ADDRESS [5]",
+     "DATA TO MEMORY [8]"
+    ]
+   },
+   {
+    "name": "BAPR0 (controller)",
+    "wave": "1....01......."
+   },
+   {
+    "name": "BINPUT0 (controller)",
+    "wave": "1...0..x..1..."
+   },
+   {
+    "name": "BDAP0 (controller)",
+    "wave": "1.......0..1..",
+    "node": "........e..j.."
+   },
+   {
+    "name": "BDRY0 (memory)",
+    "wave": "1........0..1.",
+    "node": ".........f..k."
+   }
+  ]
+ ],
+ "edge": [
+  "a~>c [2]",
+  "c~>d [3]",
+  "e~>f",
+  "f~>g",
+  "f~>h",
+  "f~>j",
+  "j~>k [14]"
+ ],
+ "head": {
+  "text": "Fig. V.4.2 (p141): DMA input = memory write"
+ },
+ "config": {
+  "hscale": 2
+ },
+ "foot": {
+  "text": "[n] = step table row. High = idle, low = asserted (ND-100 bus lines are active low). Not to scale.",
+  "note": "Unlabelled arrows: BDAP0 -> BDRY0 is [9] [10] DATA ACCEPTED; BDRY0 -> BMEM0/INGRANT0 going high is [11]; BDRY0 -> BDAP0 going high is [12]. BINPUT0 low [6]; the x part is ND's hatched window, it goes high in there [13]. BREQ0 dashed low line after the rise as in V.4.1."
+ }
+}

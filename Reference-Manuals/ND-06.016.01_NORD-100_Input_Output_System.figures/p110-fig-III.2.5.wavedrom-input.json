@@ -1,0 +1,69 @@
+{
+ "signal": [
+  {
+   "name": "PHASE",
+   "wave": "x3.7.....4.x",
+   "data": [
+    "ADDRESS CYCLE",
+    "DATA CYCLE",
+    "DATA CYCLE COMPLETED"
+   ]
+  },
+  {
+   "name": "BD 0-23",
+   "wave": "x=.x=.x=...x",
+   "data": [
+    "DEV. REG. ADDR. [1]",
+    "A-reg. [5]",
+    "INPUT DATA [17]"
+   ],
+   "node": ".p....u..q.."
+  },
+  {
+   "name": "BAPR0 (CPU ->)",
+   "wave": "10.1........",
+   "node": ".e.r........"
+  },
+  {
+   "name": "IOXE0 (= BIOXE, CPU ->)",
+   "wave": "1...0.....1.",
+   "node": "....a.....f."
+  },
+  {
+   "name": "BINPUT0 (<- interface)",
+   "wave": "1....0.....1",
+   "node": ".....b.....g"
+  },
+  {
+   "name": "BINACK0 (CPU ->)",
+   "wave": "1.....0...1.",
+   "node": "......c...h."
+  },
+  {
+   "name": "BDRY0 (<- interface)",
+   "wave": "1........0.1",
+   "node": ".........d.i"
+  }
+ ],
+ "edge": [
+  "e~>p [2] ADDRESS VALID",
+  "e<->r [3] ~50 ns",
+  "a~>b [6] [15]",
+  "b~>c [16]",
+  "c~>u INPUT DATA MAY BE ACCEPTED",
+  "d~>q [18] INPUT DATA VALID",
+  "d~>f [19] [20]",
+  "d~>h [20]",
+  "f~>g [21]",
+  "h~>i [22] INFERRED"
+ ],
+ "head": {
+  "text": "Fig. III.2.5 INPUT (p110, printed II.2.5). Step numbers = Fig. III.2.7 table"
+ },
+ "foot": {
+  "text": "[n] = row n of the figure's step table. High = idle, low = asserted (bus lines are active low). Not to scale."
+ },
+ "config": {
+  "hscale": 3
+ }
+}

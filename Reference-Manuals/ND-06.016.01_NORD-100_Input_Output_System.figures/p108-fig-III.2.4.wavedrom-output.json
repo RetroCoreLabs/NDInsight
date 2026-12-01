@@ -1,0 +1,54 @@
+{
+ "signal": [
+  {
+   "name": "PHASE",
+   "wave": "x3.7..4...",
+   "data": [
+    "ADDRESS CYCLE",
+    "DATA CYCLE",
+    "DATA CYCLE COMPLETED"
+   ]
+  },
+  {
+   "name": "BD 0-23",
+   "wave": "x=.x=...x.",
+   "data": [
+    "DEV. REG. ADDR. [1]",
+    "A- register [5]"
+   ],
+   "node": ".p..o.q..."
+  },
+  {
+   "name": "BAPR0 (CPU ->)",
+   "wave": "10.1......",
+   "node": ".a.r......"
+  },
+  {
+   "name": "BIOXE0 (CPU ->)",
+   "wave": "1...0..1..",
+   "node": "....b..d.."
+  },
+  {
+   "name": "BDRY0 (<- interface)",
+   "wave": "1.....0.1.",
+   "node": "......c.e."
+  }
+ ],
+ "edge": [
+  "a~>p [2] ADDRESS VALID",
+  "a<->r [3] ~50 ns",
+  "b~>o [6] OUTPUT DATA VALID",
+  "c~>q [10] OUTPUT DATA IS ACCEPTED",
+  "c~>d [11] [12]",
+  "d~>e [13]"
+ ],
+ "head": {
+  "text": "Fig. III.2.4 OUTPUT (p108). Step numbers = Fig. III.2.7 table"
+ },
+ "foot": {
+  "text": "[n] = row n of the figure's step table. High = idle, low = asserted (bus lines are active low). Not to scale."
+ },
+ "config": {
+  "hscale": 3
+ }
+}

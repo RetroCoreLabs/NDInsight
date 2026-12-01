@@ -1,0 +1,60 @@
+@startuml
+' ND-06.016.01 Fig. IV.2.1 (PDF p122). [n] = row n of the step table.
+' One diagram: the whole figure is one lane (the microprogram), so no lanes can interleave.
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 0
+skinparam ArrowColor #000000
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.2
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #000000
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneTitleFontSize 13
+skinparam swimlaneWidth 250
+title Fig. IV.2.1 Microprogram separation of internal (CPU) or external interrupts on level 10, 12 or 13\n[n] = step table row. No bus activity in this figure.
+
+|CPU MICROPROGRAM|
+start
+:<back:#BFDFFF>[1]</back> entry: IDENT PLXX;
+:<back:#BFDFFF>[2]</back> PLACE PLXX
+OF IDENT IN
+A CPU SCHRATCH (sic)
+REGISTER;
+if (<back:#BFDFFF>[3]</back> PL 13 ?) then (YES)
+  if (<back:#BFDFFF>[4]</back> CPU RTC ?) then (YES)
+    :<back:#BFDFFF>[5]</back> HANDLE CPU RTC
+    //exit not drawn in IV.2.1//;
+    detach
+  else (NO)
+    :<back:#BFDFFF>[6]</back> NO -> right-hand return line;
+  endif
+elseif (<back:#BFDFFF>[7]</back> NO -> PL 12 ?) then (YES)
+  if (<back:#BFDFFF>[8]</back> TERM NO. 1. ?) then (YES)
+    :<back:#BFDFFF>[9]</back> HANDLE TERM NO 1
+    //exit not drawn in IV.2.1//;
+    detach
+  else (NO)
+    :<back:#BFDFFF>[10]</back> NO -> right-hand return line;
+  endif
+elseif (<back:#BFDFFF>[11]</back> NO -> PL 10 ?) then (YES)
+  if (<back:#BFDFFF>[12]</back> TERM NO. 1 (no ? in ND)) then (YES)
+    :<back:#BFDFFF>[13]</back> HANDLE TERM NO. 1
+    //exit not drawn in IV.2.1//;
+    detach
+  else (NO)
+    :<back:#BFDFFF>[14]</back> NO -> right-hand return line;
+  endif
+else (NO, and level 11 always)
+endif
+:<back:#BFDFFF>[15]</back> junction dot: the return line
+and PL 10 ? NO meet;
+:<back:#BFDFFF>[16]</back> IDX -
+INITIATE SEARCH
+FOR INTERRUPT
+IN NORD-100 BUS
+(continues in Fig. IV.2.2);
+stop
+@enduml

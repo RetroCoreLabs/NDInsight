@@ -1,0 +1,29 @@
+@startuml
+' ND-06.016.01 Fig. III.2.1 (PDF p102). [n] = row n of the step table. Path: NOT LEGAL.
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 0
+skinparam ArrowColor #000000
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.2
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #000000
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneTitleFontSize 13
+skinparam swimlaneWidth 250
+title Fig. III.2.1 - NOT LEGAL path (MMS present, on, ring 0 or 1)\n[n] = step table row.
+|MMS MODULE|
+start
+:<back:#BFDFFF>[1]</back> IS MMS PRESENT -> YES;
+:<back:#BFDFFF>[2]</back> IS MMS ON -> YES;
+:<back:#BFDFFF>[3]</back> RING NO. <2 -> YES;
+:<back:#BFDFFF>[6]</back> PRIV. INSTR
+NOT LEGAL;
+|CPU (backplane line Bc14)|
+:<back:#BFDFFF>[7]</back> **Bc14**
+EPRIV, =  "0"
+//plain line in ND's figure, no arrowhead//;
+stop
+@enduml

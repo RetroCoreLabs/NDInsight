@@ -1,0 +1,81 @@
+@startuml
+' ND-06.016.01 Fig. IV.2.5 (PDF p128), path: this interface HAS the flag. [n] = step table row.
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 0
+skinparam ArrowColor #000000
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.2
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #000000
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneTitleFontSize 13
+skinparam swimlaneWidth 250
+title Fig. IV.2.5 IDENT - path 1: this interface has the interrupt (search stops here)\n[n] = step table row. The NO branches are the other path (own diagram).
+
+|CPU|
+start
+|NORD-100 BUS|
+:<color:#FFFFFF><b>ADDRESS CYCLE</b></color>
+<color:#FFFFFF>PLxx ON BD, BAPR0 (name from Fig. IV.2.3)</color>; <<#E0A800>>
+|CPU|
+:<back:#BFDFFF>[1]</back> **IDENT PL CODE**
+-> PLxx ON BD (circled 6); <<#FFF2CC>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[1]</back> PLxx ON BD (6 lines); <<#FFF2CC>>
+|CPU|
+:<back:#BFDFFF>[2]</back> PLxx VALID ON BD
+(inside the dashed CPU handshake area); <<#FFF2CC>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[2]</back> **BAPR0**; <<#FFF2CC>>
+|PIO AND DMA INTERFACE|
+:<back:#BFDFFF>[3]</back> **PLxx LATCH**
++ INTERRUPT STATUS LINES FROM DEVICE(S)
+latched in its dashed part; <<#FFF2CC>>
+if (<back:#BFDFFF>[4]</back> INTERRUPT SET ON LEVEL) then (YES)
+else (NO)
+  :<back:#BFDFFF>[5]</back> CONNECT BINIDENT TO BOUT IDENT
+  (other path); <<#FFF2CC>>
+  detach
+endif
+if (<back:#BFDFFF>[6]</back> INTERRUPT STATUS SET AT BAPR0) then (yes - no label in ND)
+else (NO)
+  :<back:#BFDFFF>[7]</back> CONNECT BINIDENT TO BOUT IDENT
+  (other path); <<#FFF2CC>>
+  detach
+endif
+:<back:#BFDFFF>[8]</back> SET "FLAG" AND
+WAIT FOR BINIDENT
+//dashed box//; <<#FFF2CC>>
+|CPU|
+|NORD-100 BUS|
+:<color:#FFFFFF><b>DATA CYCLE/SEARCH CYCLE</b></color>
+<color:#FFFFFF>search, ident code back, BD -> A (name from Fig. IV.2.3)</color>; <<#8B5A2B>>
+|CPU|
+:<back:#BFDFFF>[9]</back> WAIT TO START SEARCH
+TO ~ 100 ns AFTER BAPR0
+//dashed box//; <<#EADBC8>>
+:<back:#BFDFFF>[10]</back> BOUT IDENT; <<#EADBC8>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[10]</back> DELAY IN OTHER MODULES
+//dashed box//
+-> **BINIDENT**; <<#EADBC8>>
+|PIO AND DMA INTERFACE|
+:<back:#BFDFFF>[12]</back> **STOP SEARCH AND**
+**RETURN IDENT CODE**; <<#EADBC8>>
+:<back:#BFDFFF>[13]</back> ENABLE IDENT CODE TO BD
+-> **IDENT CODE**; <<#EADBC8>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[14]</back> **BDRY0**
+IDENT CODE VALID ON BD; <<#EADBC8>>
+|CPU|
+:<back:#BFDFFF>[14]</back> IDENT CYCLE COMPLETED -
+RELEASE BUS; <<#EADBC8>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[15]</back> ID, CODE ON BD (circled 8); <<#EADBC8>>
+|CPU|
+:<back:#BFDFFF>[15]</back> **A REGISTER**; <<#EADBC8>>
+stop
+@enduml

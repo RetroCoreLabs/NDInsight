@@ -75,9 +75,13 @@ READ, p. 85 / II-2-1, p. 87 / II-3-1, p. 97-98 / II-5-1..2:
 *Figure: the four stages of every bus cycle. Drawn from Fig. II.3.1 (p. 87 / II-3-1) and
 Fig. II.5.1 (p. 97 / II-5-1).*
 
+Redrawn, with the scan, a table and the drawings: [Figure II.3.1 page](../../../Reference-Manuals/ND-06.016.01_NORD-100_Input_Output_System.figures/p87-fig-II.3.1.md).
+
 **Fig. II.3.1 in words (p. 87):** a single time axis, arrow to the right labelled TIME. An upward
 arrow marked ALLOCATION, later an upward arrow marked RELEASE, a double arrow between them labelled
 TRANSFER, and a brace under the whole span labelled ONE BUS CYCLE. No signal names.
+
+Redrawn, with the scan, a table and the drawings: [Figure II.5.1 page](../../../Reference-Manuals/ND-06.016.01_NORD-100_Input_Output_System.figures/p97-fig-II.5.1.md).
 
 **Fig. II.5.1 in words (p. 97):** a strip labelled NORD-100 BUS split into "address" then "data";
 under it "address cycle" then "data cycle", the whole span "one bus cycle", starting at
@@ -112,6 +116,8 @@ address cycle (BD0-23 = address, `BAPR~` low); step 3 data cycle (handshake); st
 
 *Figure: BCU priority arbiter and its three request inputs, with the rules. From Fig. II.4.1
 (p. 92 / II-4-4) and the rule list on the same page.*
+
+Redrawn, with the scan, a table and the drawings: [Figure II.4.1 page](../../../Reference-Manuals/ND-06.016.01_NORD-100_Input_Output_System.figures/p92-fig-II.4.1.md).
 
 **Fig. II.4.1 in words (p. 92):** a dashed box labelled NORD-100 CPU MODULE holds a box "NORD-100
 BUS PRIORITY ALLOCATION ARBITER". Into the arbiter go: "CPU BUSRQ" from the left; "RFREQ" from below,
@@ -178,6 +184,8 @@ READ, p. 94 / II-4-6 and Fig. II.4.2 p. 95 / II-4-7:
 ![Bus termination flowchart](ND-100-BUS-CYCLES/termination.svg)
 
 *Figure: NORD-100 bus termination circuitry, from Fig. II.4.2 (p. 95 / II-4-7).*
+
+Redrawn, with the scan, a table and the drawings: [Figure II.4.2 page](../../../Reference-Manuals/ND-06.016.01_NORD-100_Input_Output_System.figures/p95-fig-II.4.2.md).
 
 **Fig. II.4.2 in words (p. 95).** Two sides: left, a dashed area "NORD 100 CPU"; right, a strip
 "SIGNAL IN NORD-100 BUS".
@@ -270,6 +278,8 @@ low = asserted. Time not to scale; the manual gives only the ~50 ns address hold
 ![IOX output sequence](ND-100-BUS-CYCLES/iox-output.mmd.svg)
 
 *Figure: the same cycle as a sequence of messages, from Fig. III.2.4 and the text on p. 108-109.*
+
+Redrawn, with the scan, a table and the drawings: [Figure III.2.4 page](../../../Reference-Manuals/ND-06.016.01_NORD-100_Input_Output_System.figures/p108-fig-III.2.4.md).
 
 **Fig. III.2.4 left half in words:** registers DBR and WDA next to the internal CPU bus IDB; WDA
 drives BD 0-23, and BD feeds back into DBR. Captions: "ADDRESS CYCLE: DEV. ADDR. -> IDB -> WDA ->
@@ -364,6 +374,8 @@ both CPU edges (`BIOXE~` rise and `BINACK~` rise) to the `BDRY~` rise, and the h
 
 *Figure: the same cycle as messages, from Fig. III.2.5 and p. 109.*
 
+Redrawn, with the scan, a table and the drawings: [Figure III.2.5 page](../../../Reference-Manuals/ND-06.016.01_NORD-100_Input_Output_System.figures/p110-fig-III.2.5.md).
+
 **Fig. III.2.5 left half in words:** same DBR/WDA/IDB drawing as Fig. III.2.4. Captions:
 "ADDRESS CYCLE: DEV. ADDR. -> IDB -> WDA -> BD"; "DATA CYCLE: A -> IDB -> WDA -> BD; ACCESSED
 REGISTER IS INPUT; BD-LINES ARE FREE FOR DATA"; "DATA CYCLE COMPLETED: INPUT DATA -> DBR -> A".
@@ -414,6 +426,8 @@ front one holding "IOX CONTROL LOGIC". Signal lines between the sides, top to bo
 - Bottom: a wide bus marked "16" labelled "DATA ON BD" joins the CPU's "A - REGISTER" with "SELECTED
   INPUT REG." (arrow onto the bus) and "SELECTED OUTPUT REG" (arrow from the bus).
 
+Redrawn, with the scan, a table and the drawings: [Figure III.2.9 page](../../../Reference-Manuals/ND-06.016.01_NORD-100_Input_Output_System.figures/p117-fig-III.2.9.md).
+
 **Fig. III.2.9 in words (p. 117 / III-2-17, single-device interface, DMA controllers; 400 dpi).**
 - Top: the hatched "NORD-100 BUS" carrying "DEV. REG. ADDR.", with taps to interfaces "#1", "#2",
   "#3". Everything below is "IN INTERFACE #1".
@@ -429,6 +443,8 @@ front one holding "IOX CONTROL LOGIC". Signal lines between the sides, top to bo
 - An AND gate takes "OK" and "BIOXE" and gives "ENABLE COMPARE" into the compare box.
 - The compare output "DEVICE EQUAL - ENABLE DECODING OF REG. NO." goes out to the right and back up
   into the register number decoder.
+
+Redrawn, with the scan, a table and the drawings: [Figure III.2.10 page](../../../Reference-Manuals/ND-06.016.01_NORD-100_Input_Output_System.figures/p118-fig-III.2.10.md).
 
 **Fig. III.2.10 in words (p. 118 / III-2-18, multi-device interface, PIO; printed sideways; 400 dpi).**
 The same parts as Fig. III.2.9, inside a dashed area, with these differences:
@@ -455,6 +471,8 @@ real-time clock (level 13) are on the CPU module, so the microprogram first chec
 (Fig. IV.2.1, p. 122). Otherwise it raises BUSRQ, tells the handshake logic "IDENT cycle", and puts
 PLxx on IDB (p. 124 / IV-2-4).
 
+Redrawn, with the scan, a table and the drawings: [Figure IV.2.1 page](../../../Reference-Manuals/ND-06.016.01_NORD-100_Input_Output_System.figures/p122-fig-IV.2.1.md).
+
 **Fig. IV.2.1 in words (p. 122 / IV-2-2, 400 dpi).**
 1. Entry "IDENT PLXX" -> box "PLACE PLXX OF IDENT IN A CPU SCHRATCH (sic) REGISTER".
 2. Decision "PL 13 ?". YES -> decision "CPU RTC ?": YES -> box "HANDLE CPU RTC"; NO -> right-hand
@@ -468,6 +486,8 @@ PLxx on IDB (p. 124 / IV-2-4).
 
 So level 11 always goes to the bus. "IDX" is the name of the bus-search micro routine (it is also the
 entry label of Fig. IV.2.2).
+
+Redrawn, with the scan, a table and the drawings: [Figure IV.2.2 page](../../../Reference-Manuals/ND-06.016.01_NORD-100_Input_Output_System.figures/p123-fig-IV.2.2.md).
 
 **Fig. IV.2.2 in words (p. 123 / IV-2-3, 400 dpi).** Left: the microprogram. Right: box "BUS
 CONTROL UNIT - BCU" and a tall box for the CPU bus handshake logic. Right edge: the bus signals.
@@ -548,6 +568,8 @@ to scale.*
 *Figure: the same cycle as messages with one passing and one stopping module, from Fig. IV.2.3,
 Fig. IV.2.4 and p. 126-130.*
 
+Redrawn, with the scan, a table and the drawings: [Figure IV.2.3 page](../../../Reference-Manuals/ND-06.016.01_NORD-100_Input_Output_System.figures/p125-fig-IV.2.3.md).
+
 **Fig. IV.2.3 left half in words:** a PID register (bits 0-5 shown) with bits 0-3 fed by wired-OR
 lines with a pull-up to Vcc (the BINT lines); DBR and WDA on IDB 0-15 and BD 0-23. Captions:
 "ADDRESS CYCLE: PLXX -> IDB -> WDA -> BD"; "DATA CYCLE/SEARCH CYCLE"; "AT THE RECEPTION OF
@@ -558,6 +580,8 @@ STOPIDENT = "interrupt on the specified level" AND "interrupt status latched at 
 holds `BOUTIDENT~` high. `BINIDENT~` AND STOPIDENT = internal IDENT. IDENT selects the ident-code
 location of the PROM and puts it on BD, followed by `BDRY~`. On a multi-device PIO module a priority
 circuit picks one of up to four devices with an interrupt on that level.
+
+Redrawn, with the scan, a table and the drawings: [Figure IV.2.6 page](../../../Reference-Manuals/ND-06.016.01_NORD-100_Input_Output_System.figures/p131-fig-IV.2.6.md).
 
 **Fig. IV.2.6 in words (p. 131 / IV-2-11, single-device controller (DMA), 400 dpi).**
 - Top: the hatched "NORD-100 BUS" carrying "PLXX", with taps to "IN INTERFACE #1", "#2", "#N".
@@ -578,6 +602,8 @@ circuit picks one of up to four devices with an interrupt on that level.
 - Pin "Ca.22" (not inverted) and "STOPIDENT" -> OR gate -> pin circle "Cc22" "BOUTIDENT".
   INFERRED from the gates: with STOPIDENT high, `BOUTIDENT~` is forced high and the chain stops;
   with STOPIDENT low, the pin level of `BINIDENT~` passes straight through to `BOUTIDENT~`.
+
+Redrawn, with the scan, a table and the drawings: [Figure IV.2.7 page](../../../Reference-Manuals/ND-06.016.01_NORD-100_Input_Output_System.figures/p132-fig-IV.2.7.md).
 
 **Fig. IV.2.7 in words (p. 132 / IV-2-12, multi-device controller (PIO), printed sideways, 400 dpi).**
 - Columns for "DEVICE A", "DEVICE B", "DEVICE C, D", each with its own "INTERRUPT ON LEVEL CHECK" box
@@ -620,6 +646,8 @@ READ, p. 126-127 (Fig. IV.2.4) and p. 137 (Fig. V.3.1), App. F p. 216-217.
 - INCONTR/OUTCONTR (with BCRQ) is a third chain for "future extensions" (p. 215-217), not used in
   any cycle in this manual.
 
+Redrawn, with the scan, a table and the drawings: [Figure IV.2.4 page](../../../Reference-Manuals/ND-06.016.01_NORD-100_Input_Output_System.figures/p127-fig-IV.2.4.md).
+
 **Fig. IV.2.4 in words (p. 127 / IV-2-7, printed sideways, 400 dpi).** A dashed bus line
 "NORD-100 BUS" with cards along it, in slot order from the CPU:
 1. "CPU": pin circle "Ca 22" labelled "BOUT IDENT". An arrow goes out onto the bus line.
@@ -631,6 +659,8 @@ READ, p. 126-127 (Fig. IV.2.4) and p. 137 (Fig. V.3.1), App. F p. 216-217.
 
 Each card's Cc22 goes back onto the bus line, which carries it to the next card's Ca22. Notes 1-3 as
 listed above.
+
+Redrawn, with the scan, a table and the drawings: [Figure V.3.1 page](../../../Reference-Manuals/ND-06.016.01_NORD-100_Input_Output_System.figures/p137-fig-V.3.1.md).
 
 **Fig. V.3.1 in words (p. 137 / V-3-1, 400 dpi).** The same layout on pin row 23:
 1. "CPU": pin circle "Cc23" "OUTGRANT" up onto the "NORD-100 BUS" line.
@@ -761,6 +791,8 @@ to scale.*
 ---
 
 ## 11. DMA controller, BCU and memory flowchart
+
+Redrawn, with the scan, a table and the drawings: [Figure V.5.1 page](../../../Reference-Manuals/ND-06.016.01_NORD-100_Input_Output_System.figures/p144-fig-V.5.1.md).
 
 **Fig. V.5.1 in words (p. 144 / V-5-2, printed sideways).** Three areas: "DMA CONTROLLERS" (top),
 "IN CPU MODULE" (bottom left), "IN MEMORY MODULE" (bottom right). Bus lines run between them:

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="500" viewBox="0 0 860 500" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#000"/></marker><marker id="as" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#000"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><line x1="0" y1="0" x2="0" y2="7" stroke="#000" stroke-width="1.2"/></pattern><pattern id="xhatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#000" stroke-width="1"/><line x1="0" y1="0" x2="8" y2="0" stroke="#000" stroke-width="1"/></pattern></defs>
+<rect width="860" height="500" fill="#fff"/>
+<text x="20" y="22.0" text-anchor="start" font-size="12" fill="#000" font-style="italic">Fig. III.2.8 (p115): IOX/IOXT Device Register Address Format as it Appears to Hardware - redrawn</text>
+<text x="60" y="70.0" text-anchor="start" font-size="11" fill="#000">15 .................. 11</text>
+<text x="238" y="70.0" text-anchor="start" font-size="11" fill="#000">10</text>
+<text x="275" y="70.0" text-anchor="start" font-size="11" fill="#000">9 ....................................................... 0</text>
+<rect x="60" y="80" width="530" height="40" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="230,80 230,120" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="265,80 265,120" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="490,80 490,120" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="145.0" y="104.0" text-anchor="middle" font-size="12" fill="#000">EXTENDED</text>
+<text x="247.5" y="104.0" text-anchor="middle" font-size="12" fill="#000">C</text>
+<text x="377.5" y="104.0" text-anchor="middle" font-size="12" fill="#000">DEVICE NO .</text>
+<text x="540.0" y="104.0" text-anchor="middle" font-size="12" fill="#000">REG.NO.</text>
+<path d="M62,126 q0,10 10,10 L137.0,136 q8,0 8,8 q0,-8 8,-8 L218,136 q10,0 10,-10" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M269,126 q0,10 10,10 L370.5,136 q8,0 8,8 q0,-8 8,-8 L478,136 q10,0 10,-10" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M492,126 q0,10 10,10 L531.0,136 q8,0 8,8 q0,-8 8,-8 L576,136 q10,0 10,-10" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="539.0,144 539.0,175 564.0,175" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="571.0" y="160.0" text-anchor="start" font-size="11" fill="#000">REGISTER NO. IN</text>
+<text x="571.0" y="174.0" text-anchor="start" font-size="11" fill="#000">SELECTED DEVICE  i.e.</text>
+<text x="571.0" y="188.0" text-anchor="start" font-size="11" fill="#000">NOT USED TO FIND DEVICE EQUAL</text>
+<polyline points="378.5,144 378.5,255 398.5,255" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="404.5" y="259.0" text-anchor="start" font-size="11" fill="#000">DEVICE NO. USED TO FIND</text>
+<text x="404.5" y="273.0" text-anchor="start" font-size="11" fill="#000">DEVICE  EQUAL</text>
+<polyline points="247.5,124 247.5,330 272.5,330" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="279.5" y="334.0" text-anchor="start" font-size="11" fill="#000">C  SHOULD BE ZERO</text>
+<polyline points="145.0,144 145.0,405 170.0,405" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="177.0" y="409.0" text-anchor="start" font-size="11" fill="#000">EXTENDED DEVICE ADDR. (IOXT)SHOULD BE ZERO FOR</text>
+<text x="177.0" y="423.0" text-anchor="start" font-size="11" fill="#000">CURENT EXSISTING DEVICES - ALL ZEROs  -&gt; OK</text>
+<text x="20" y="474.0" text-anchor="start" font-size="10" fill="#000" font-style="italic">Spelling as printed (CURENT, EXSISTING). The DEVICE NO. / REG.NO. boundary bit is not printed (OPEN; 3 register bits on a two-channel interface, text p115).</text>
+<rect x="31.5" y="53" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="40" y="66" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<rect x="136.5" y="41" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="145" y="54" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">2</text>
+<rect x="239.0" y="41" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="247.5" y="54" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">3</text>
+<rect x="371.5" y="41" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="380" y="54" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">4</text>
+<rect x="531.5" y="41" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="540" y="54" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">5</text>
+<rect x="116.5" y="403" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="125.0" y="416" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">6</text>
+<rect x="219.0" y="321" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="227.5" y="334" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">7</text>
+<rect x="350.0" y="246" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="358.5" y="259" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">8</text>
+<rect x="510.5" y="166" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="519.0" y="179" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">9</text>
+</svg>

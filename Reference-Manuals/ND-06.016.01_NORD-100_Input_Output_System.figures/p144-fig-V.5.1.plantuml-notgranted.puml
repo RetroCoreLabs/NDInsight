@@ -1,0 +1,59 @@
+@startuml
+' ND-06.016.01 Fig. V.5.1 (PDF p144), path: not granted (no DMA request at BMEM). [n] = step table row.
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 0
+skinparam ArrowColor #000000
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.2
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #000000
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneTitleFontSize 13
+skinparam swimlaneWidth 250
+title Fig. V.5.1 DMA controller, BCU and memory - path: NOT GRANTED (DMA REQ. AT BMEM NO)\n[n] = step table row. Lanes: ND's three areas and the bus between them.
+
+|DMA CONTROLLER|
+start
+|NORD-100 BUS|
+:<color:#FFFFFF><b>ALLOCATION PROCEDURE</b></color>
+<color:#FFFFFF>BREQ, DMA ALLOCATED, BMEM, START SEARCH, INGRANT (text p139: 'allocation request and acknowledge')</color>; <<#7B4FA0>>
+|DMA CONTROLLER|
+:<back:#BFDFFF>[1]</back> SELECT READ/WRIT E (sic)
+picks ANOTHER controller's request (this one had none set at BMEM); <<#E8DDF2>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[2]</back> **BREQ**
+(double arrowheads at the CPU frame and the dashed frame); <<#E8DDF2>>
+|DMA CONTROLLER|
+:<back:#BFDFFF>[3]</back> **DMA REQUEST STATUS** set; <<#E8DDF2>>
+|CPU MODULE (BCU)|
+:<back:#BFDFFF>[4]</back> **PRIORITY ARBITER**
+//inside a dashed frame//; <<#E8DDF2>>
+:<back:#BFDFFF>[5]</back> DMA ALLOCATED -> **START CYCLE TIMER**
+(timer input: BDRYRESET TIMER (sic)); <<#E8DDF2>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[6]</back> **BMEM**
+-> DMA REQUEST STATUS (freeze)
+-> START MEMORY CYCLE (tap); <<#E8DDF2>>
+|CPU MODULE (BCU)|
+:<back:#BFDFFF>[7]</back> DELAY ~ 100 ns -> **START SEARCH**; <<#E8DDF2>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[7]</back> INGRANT / OUTRANT (sic) chain
+//dashed box// -> **INGRANT**; <<#E8DDF2>>
+|DMA CONTROLLER|
+:<back:#BFDFFF>[8]</back> WAIT FOR INGRANT
+//dashed box, dashed arrow from the status//; <<#E8DDF2>>
+if (<back:#BFDFFF>[9]</back> DMA REQ. AT BMEM) then (NO)
+  :<back:#BFDFFF>[10]</back> **CONNECT INGRANT**
+  **TO OUTGRANT**; <<#E8DDF2>>
+else (YES)
+  :<back:#BFDFFF>[11]</back> read or write path; <<#FFF2CC>>
+  detach
+endif
+|NORD-100 BUS|
+:<back:#BFDFFF>[10]</back> OUTGRANT -> INGRANT of the next slot
+(this controller waits for a later cycle); <<#E8DDF2>>
+stop
+@enduml

@@ -1,0 +1,46 @@
+{
+ "signal": [
+  {
+   "name": "PHASE",
+   "wave": "x8.3...7...9.x",
+   "data": [
+    "ALLOCATION [1]",
+    "ADDRESS CYCLE [2-3]",
+    "DATA CYCLE [4]",
+    "RELEASE [5]"
+   ]
+  },
+  {
+   "name": "NORD-100 BUS:",
+   "wave": "xz..3.z.7.z..x",
+   "data": [
+    "address [2]",
+    "data [4]"
+   ]
+  },
+  {
+   "name": "",
+   "wave": "z.............",
+   "node": ".a.....b...c.."
+  },
+  {
+   "name": "",
+   "wave": "z.............",
+   "node": ".d.........e.."
+  }
+ ],
+ "edge": [
+  "a<->b [6] address cycle",
+  "b<->c [6] data cycle",
+  "d<->e [6] one bus cycle"
+ ],
+ "head": {
+  "text": "NORD-100 BUS CYCLE ILLUSTRATION (Fig. II.5.1, p97): the dot [3] ends the address cycle"
+ },
+ "foot": {
+  "text": "[n] = step table row. Not to scale. BAPR~ / BDRY~ are not drawn in Fig. II.5.1 (text p98)."
+ },
+ "config": {
+  "hscale": 2
+ }
+}

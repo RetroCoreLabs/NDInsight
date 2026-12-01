@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="520" viewBox="0 0 1180 520" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4 L0,8 z" fill="#000"/></marker><marker id="as" markerWidth="9" markerHeight="8" refX="1" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0 L0,4 L9,8 z" fill="#000"/></marker><marker id="ab" markerWidth="13" markerHeight="10" refX="12" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L13,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><line x1="0" y1="0" x2="0" y2="7" stroke="#000" stroke-width="1.3"/></pattern><pattern id="hatchg" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><line x1="0" y1="0" x2="0" y2="7" stroke="#888" stroke-width="1.1"/></pattern></defs>
+<rect width="1180" height="520" fill="#fff"/>
+<polyline points="20,40 1150,40" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="20,45 1150,45" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="20,92 1150,92" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="20,97 1150,97" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="560" y="76.0" text-anchor="middle" font-size="12" fill="#000">NORD-100 BUS</text>
+<text x="1160" y="98.0" text-anchor="middle" font-size="14" fill="#000">≀≀</text>
+<polygon points="40.0,130.0 46.0,124.0 276.0,124.0 276.0,274.0 270.0,280.0 270.0,130.0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="270.0" y1="130.0" x2="276.0" y2="124.0" stroke="#000" stroke-width="1.1"/>
+<rect x="40.0" y="130.0" width="230" height="150" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polygon points="300.0,130.0 306.0,124.0 566.0,124.0 566.0,274.0 560.0,280.0 560.0,130.0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="560.0" y1="130.0" x2="566.0" y2="124.0" stroke="#000" stroke-width="1.1"/>
+<rect x="300.0" y="130.0" width="260" height="150" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polygon points="580.0,130.0 586.0,124.0 846.0,124.0 846.0,274.0 840.0,280.0 840.0,130.0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="840.0" y1="130.0" x2="846.0" y2="124.0" stroke="#000" stroke-width="1.1"/>
+<rect x="580.0" y="130.0" width="260" height="150" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="886" y="114" width="260" height="150" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="878" y="122" width="260" height="150" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="870" y="130" width="260" height="150" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="100" y="269.0" text-anchor="middle" font-size="12" fill="#000">CPU</text>
+<text x="430" y="269.0" text-anchor="middle" font-size="12" fill="#000">MMS &amp; CACHE</text>
+<text x="700" y="274.0" text-anchor="middle" font-size="12" fill="#000">I/O INTERFACE</text>
+<text x="1000" y="254.0" text-anchor="middle" font-size="12" fill="#000">MEMORY MODULE(S)</text>
+<ellipse cx="140" cy="170" rx="40" ry="20" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="140" y="174.0" text-anchor="middle" font-size="12" fill="#000">Ca 22</text>
+<text x="140" y="219.0" text-anchor="middle" font-size="12" fill="#000">BOUT IDENT</text>
+<ellipse cx="360" cy="170" rx="40" ry="20" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="360" y="174.0" text-anchor="middle" font-size="12" fill="#000">Ca 22</text>
+<ellipse cx="500" cy="170" rx="40" ry="20" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="500" y="174.0" text-anchor="middle" font-size="12" fill="#000">Cc 22</text>
+<polyline points="400,170 460,170" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="360" y="219.0" text-anchor="middle" font-size="12" fill="#000">BINIDENT</text>
+<text x="500" y="219.0" text-anchor="middle" font-size="12" fill="#000">BOUTIDENT</text>
+<ellipse cx="625" cy="170" rx="40" ry="20" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="625" y="174.0" text-anchor="middle" font-size="12" fill="#000">Ca 22</text>
+<ellipse cx="790" cy="170" rx="40" ry="20" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="790" y="174.0" text-anchor="middle" font-size="12" fill="#000">Cc 22</text>
+<ellipse cx="925" cy="170" rx="40" ry="20" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="925" y="174.0" text-anchor="middle" font-size="12" fill="#000">Ca 22</text>
+<ellipse cx="1070" cy="170" rx="40" ry="20" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="1070" y="174.0" text-anchor="middle" font-size="12" fill="#000">Cc 22</text>
+<polyline points="965,170 1030,170" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="925" y="219.0" text-anchor="middle" font-size="12" fill="#000">BINIDENT</text>
+<text x="1070" y="219.0" text-anchor="middle" font-size="12" fill="#000">BOUTIDENT</text>
+<rect x="665.0" y="182.0" width="80" height="46" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="705" y="201.5" text-anchor="middle" font-size="11" fill="#000">INT. ON</text>
+<text x="705" y="216.5" text-anchor="middle" font-size="11" fill="#000">LEVEL</text>
+<polyline points="625,190 625,205 665,205" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="745,205 790,205 790,190" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="762" y="224.0" text-anchor="middle" font-size="11" fill="#000">NO</text>
+<polyline points="705,228 705,252" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="726" y="244.0" text-anchor="middle" font-size="11" fill="#000">YES</text>
+<rect x="635.0" y="253.0" width="140" height="26" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="705" y="270.0" text-anchor="middle" font-size="11" fill="#000">RETURN ID CODE</text>
+<polyline points="140,150 140,80" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="140,80 140,92" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="140,92 140,85 360,85 360,92" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="360,92 360,150" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="500,150 500,80" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="500,80 500,92" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="500,92 500,85 625,85 625,92" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="625,92 625,150" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="790,150 790,92" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="790,92 790,85 845,85 845,92" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="845,97 845,118 885,118 885,97" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="885,92 885,85 925,85 925,92" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="925,92 925,150" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="1070,150 1070,85 1145,85" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1153" y="90.0" text-anchor="middle" font-size="11" fill="#000">≀≀</text>
+<polyline points="846,215 870,215" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="272,215 300,215" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)" marker-start="url(#as)"/>
+<text x="150" y="344.0" text-anchor="start" font-size="12" fill="#000">NOTE 1:   EMPTY SLOT POSITIONS BREAK THE BINIDENT/BOUTIDENT SEARCH CHAIN</text>
+<text x="150" y="374.0" text-anchor="start" font-size="12" fill="#000">NOTE 2:   MODULE PLACED NEAREST THE CPU HAS HIGHEST PRIORITY WITHIN ONE LEVEL</text>
+<text x="150" y="404.0" text-anchor="start" font-size="12" fill="#000">NOTE 3:   MODULES NOT USING THE INTERRUPT SEARCH CHAIN SHOULD STRAP BINIDENT TO BOUTIDENT</text>
+<rect x="21.5" y="57" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="30" y="70" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<rect x="101.5" y="101" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="110" y="114" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">2</text>
+<rect x="241.5" y="63" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="250" y="76" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">3</text>
+<rect x="421.5" y="221" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="430" y="234" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">4</text>
+<rect x="277.5" y="216" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="286" y="229" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">5</text>
+<rect x="603.5" y="101" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="612" y="114" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">6</text>
+<rect x="651.5" y="219" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="660" y="232" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">7</text>
+<rect x="811.5" y="201" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="820" y="214" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">8</text>
+<rect x="641.5" y="261" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="650" y="274" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">9</text>
+<rect x="856.0" y="53" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="868" y="66" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">10</text>
+<rect x="846.0" y="221" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="858" y="234" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">11</text>
+<rect x="988.0" y="221" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="1000" y="234" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">12</text>
+<rect x="113.0" y="331" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="125" y="344" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">13</text>
+<rect x="113.0" y="361" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="125" y="374" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">14</text>
+<rect x="113.0" y="391" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="125" y="404" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">15</text>
+</svg>

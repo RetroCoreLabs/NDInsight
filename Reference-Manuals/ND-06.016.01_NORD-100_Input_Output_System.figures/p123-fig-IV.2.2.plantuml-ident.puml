@@ -1,0 +1,97 @@
+@startuml
+' ND-06.016.01 Fig. IV.2.2 (PDF p123). [n] = row n of the step table.
+' One path: the two WAIT loops are waits, not branches.
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 0
+skinparam ArrowColor #000000
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.2
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #000000
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneTitleFontSize 13
+skinparam swimlaneWidth 250
+title Fig. IV.2.2 IDENT micro routine and CPU - bus handshake logic interaction\n[n] = step table row. The middle lane is ND's tall handshake box plus the BCU box.
+
+|MICROPROGRAM|
+start
+|NORD-100 BUS|
+:<color:#FFFFFF><b>BEFORE THE ADDRESS CYCLE</b></color>
+<color:#FFFFFF>bus request and set-up (ND gives this part no phase name)</color>; <<#7F7F7F>>
+|MICROPROGRAM|
+:<back:#BFDFFF>[1]</back> IDX
+(entry from Fig. IV.2.1); <<#EDEDED>>
+:<back:#BFDFFF>[2]</back> REQUEST
+ALLOCATION OF
+NORD-100 BUS; <<#EDEDED>>
+|BCU + CPU BUS HANDSHAKE LOGIC|
+:<back:#BFDFFF>[2]</back> **BUSRQ** -> BUS CONTROL
+UNIT - BCU; <<#EDEDED>>
+:<back:#BFDFFF>[3]</back> START CYCLE
+(BCU arrow down into the handshake box); <<#EDEDED>>
+|MICROPROGRAM|
+:<back:#BFDFFF>[4]</back> -INFORM CPU BUS
+ CONTROL LOGIC
+-PASS PLXX
+ INFORM. TO IDB
+(4 parallel arrows: IDENT PLXX CYCLE IN PROGRESS); <<#EDEDED>>
+|BCU + CPU BUS HANDSHAKE LOGIC|
+|NORD-100 BUS|
+:<color:#FFFFFF><b>ADDRESS CYCLE</b></color>
+<color:#FFFFFF>ADDR. CYCLE : PLXX -> IDB 0-15 -> WDA -> BD 0-23</color>; <<#E0A800>>
+|BCU + CPU BUS HANDSHAKE LOGIC|
+:<back:#BFDFFF>[5]</back> ADDRESS CYCLE
+ADDR. CYCLE : PLXX -> IDB 0-15 -> WDA -> BD 0-23; <<#FFF2CC>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[5]</back> PLXX on BD 0-23
+**BAPR.**; <<#FFF2CC>>
+|BCU + CPU BUS HANDSHAKE LOGIC|
+:<back:#BFDFFF>[6]</back> -ADDRESS CYCLE COMPLETED
+-> RELEASE WAIT; <<#FFF2CC>>
+|MICROPROGRAM|
+repeat
+  :<back:#BFDFFF>[7]</back> WAIT
+  (box beside the diamond, line without arrowhead); <<#FFF2CC>>
+repeat while (<back:#BFDFFF>[7]</back> IS ADDRESS CYCLE FINISHED) is (NO) not (no label in ND)
+|NORD-100 BUS|
+:<color:#FFFFFF><b>DATA CYCLE</b></color>
+<color:#FFFFFF>DATA CYCLE : IDENTCODE <- (BD 0-23 -> DBR)</color>; <<#5B9A3C>>
+|MICROPROGRAM|
+:<back:#BFDFFF>[8]</back> A - REGISTER TO
+IDB; <<#E2F0D9>>
+|BCU + CPU BUS HANDSHAKE LOGIC|
+:<back:#BFDFFF>[9]</back> DATA CYCLE; <<#E2F0D9>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[9]</back> **BOUTIDENT**
+(start of the search chain); <<#E2F0D9>>
+|BCU + CPU BUS HANDSHAKE LOGIC|
+:<back:#BFDFFF>[10]</back> -WAIT FOR
+ BDRV. (sic); <<#E2F0D9>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[11]</back> **BDRY** in from the bus; <<#E2F0D9>>
+|BCU + CPU BUS HANDSHAKE LOGIC|
+:<back:#BFDFFF>[11]</back> -BDRY. RECEIVED
+ i.e. IDENT CODE FROM
+ INTERRUPTING DEVICE IS
+ VALID ON BD; <<#E2F0D9>>
+:<back:#BFDFFF>[12]</back> -BD -> DBR
+DATA CYCLE : IDENTCODE <-; <<#E2F0D9>>
+:<back:#BFDFFF>[13]</back> RELEASE WAIT; <<#E2F0D9>>
+|MICROPROGRAM|
+repeat
+  :<back:#BFDFFF>[14]</back> WAIT; <<#FCE4D6>>
+repeat while (<back:#BFDFFF>[14]</back> DATA CYCLE COMPLETED) is (NO) not (YES)
+|NORD-100 BUS|
+:<color:#FFFFFF><b>DATA CYCLE COMPLETED</b></color>
+<color:#FFFFFF>CONTENT OF DBR TO A-REG. (DBR -> IDB)</color>; <<#D9731A>>
+|MICROPROGRAM|
+:<back:#BFDFFF>[15]</back> CONTENT OF
+DBR TO A-REG.
+(DBR -> IDB); <<#FCE4D6>>
+:<back:#BFDFFF>[16]</back> arrow onto the end line:
+next instruction (text p124); <<#FCE4D6>>
+stop
+@enduml

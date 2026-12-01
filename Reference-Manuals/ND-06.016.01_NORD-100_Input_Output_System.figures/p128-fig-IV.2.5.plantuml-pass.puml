@@ -1,0 +1,69 @@
+@startuml
+' ND-06.016.01 Fig. IV.2.5 (PDF p128), path: this interface has NO flag. [n] = step table row.
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 0
+skinparam ArrowColor #000000
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.2
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #000000
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneTitleFontSize 13
+skinparam swimlaneWidth 250
+title Fig. IV.2.5 IDENT - path 2: this interface has no interrupt on the level (search passes on)\n[n] = step table row.
+
+|CPU|
+start
+|NORD-100 BUS|
+:<color:#FFFFFF><b>ADDRESS CYCLE</b></color>
+<color:#FFFFFF>PLxx ON BD, BAPR0 (name from Fig. IV.2.3)</color>; <<#E0A800>>
+|CPU|
+:<back:#BFDFFF>[1]</back> **IDENT PL CODE**
+-> PLxx ON BD (circled 6); <<#FFF2CC>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[1]</back> PLxx ON BD (6 lines); <<#FFF2CC>>
+|CPU|
+:<back:#BFDFFF>[2]</back> PLxx VALID ON BD; <<#FFF2CC>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[2]</back> **BAPR0**; <<#FFF2CC>>
+|PIO AND DMA INTERFACE|
+:<back:#BFDFFF>[3]</back> **PLxx LATCH**
++ interrupt status latched; <<#FFF2CC>>
+if (<back:#BFDFFF>[4]</back> INTERRUPT SET ON LEVEL) then (NO)
+  :<back:#BFDFFF>[5]</back> **CONNECT BINIDENT**
+  **TO BOUT IDENT**; <<#FFF2CC>>
+else (YES)
+  if (<back:#BFDFFF>[6]</back> INTERRUPT STATUS SET AT BAPR0) then (NO)
+    :<back:#BFDFFF>[7]</back> **CONNECT BINIDENT**
+    **TO BOUT IDENT**; <<#FFF2CC>>
+  else (yes)
+    :<back:#BFDFFF>[8]</back> SET "FLAG" ...
+    (other path); <<#FFF2CC>>
+    detach
+  endif
+endif
+|CPU|
+|NORD-100 BUS|
+:<color:#FFFFFF><b>DATA CYCLE/SEARCH CYCLE</b></color>
+<color:#FFFFFF>search, ident code back, BD -> A (name from Fig. IV.2.3)</color>; <<#8B5A2B>>
+|CPU|
+:<back:#BFDFFF>[9]</back> WAIT TO START SEARCH
+TO ~ 100 ns AFTER BAPR0
+//dashed box//; <<#EADBC8>>
+:<back:#BFDFFF>[10]</back> BOUT IDENT; <<#EADBC8>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[10]</back> DELAY IN OTHER MODULES
+//dashed box//
+-> **BINIDENT**; <<#EADBC8>>
+|PIO AND DMA INTERFACE|
+:<back:#BFDFFF>[11]</back> BINIDENT goes straight
+on to BOUTIDENT; <<#EADBC8>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[11]</back> BOUTIDENT -> next slot
+(the search goes on; this interface
+gives no BDRY0); <<#EADBC8>>
+stop
+@enduml

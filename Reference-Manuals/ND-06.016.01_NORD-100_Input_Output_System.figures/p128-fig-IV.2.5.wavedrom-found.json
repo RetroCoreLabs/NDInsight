@@ -1,0 +1,56 @@
+{
+ "signal": [
+  {
+   "name": "PHASE",
+   "wave": "x3..6.....",
+   "data": [
+    "ADDRESS CYCLE",
+    "DATA CYCLE/SEARCH CYCLE"
+   ]
+  },
+  {
+   "name": "BD 0-23",
+   "wave": "x=..x.=..x",
+   "data": [
+    "PLxx [1]",
+    "IDENT CODE [13]"
+   ]
+  },
+  {
+   "name": "BAPR0 (CPU)",
+   "wave": "1.01......",
+   "node": "..a......."
+  },
+  {
+   "name": "BINIDENT (this interface)",
+   "wave": "1....0..1.",
+   "node": ".....b..d."
+  },
+  {
+   "name": "BOUTIDENT (this interface)",
+   "wave": "1........."
+  },
+  {
+   "name": "BDRY0 (this interface)",
+   "wave": "1......0.1",
+   "node": ".......c.e"
+  }
+ ],
+ "edge": [
+  "a<->b [9] ~100 ns",
+  "b~>c [12] [13] [14]",
+  "c~>d INFERRED",
+  "d~>e"
+ ],
+ "head": {
+  "text": "Fig. IV.2.5 (p128) path 1: flag set [3]-[8], search stops here"
+ },
+ "foot": {
+  "text": "[n] = step table row. High = idle, low = asserted (ND-100 bus lines are active low). Not to scale.",
+  "note": "BOUTIDENT stays high: the chain stops. The ends of BINIDENT and BDRY are from Fig. IV.2.3."
+ },
+ "config": {
+  "hscale": 2
+ },
+ "colour_note": "WaveDrom colour 6 cells (DATA CYCLE/SEARCH CYCLE) are refilled brown #EADBC8 in the rendered SVG; WaveDrom has no brown data colour."
+}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#000"/></marker><marker id="as" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#000"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><line x1="0" y1="0" x2="0" y2="7" stroke="#000" stroke-width="1.2"/></pattern><pattern id="xhatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#000" stroke-width="1"/><line x1="0" y1="0" x2="8" y2="0" stroke="#000" stroke-width="1"/></pattern></defs>
+<rect width="760" height="470" fill="#fff"/>
+<text x="20" y="22.0" text-anchor="start" font-size="12" fill="#000" font-style="italic">Fig. III.2.6 (p111): PIO Interface Organization - redrawn</text>
+<text x="60" y="51.5" text-anchor="start" font-size="13" fill="#000">EXTERNAL</text>
+<text x="60" y="66.5" text-anchor="start" font-size="13" fill="#000">CABLING TO DEVICE</text>
+<text x="440" y="51.5" text-anchor="start" font-size="13" fill="#000">NORD-100</text>
+<text x="440" y="66.5" text-anchor="start" font-size="13" fill="#000">BUS COMMUNICATION</text>
+<path d="M60,110 q0,-14 14,-14 L200,96 q14,0 18,-12 q4,12 18,12 L360,96 q14,0 14,14" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M440,110 q0,-14 14,-14 L500,96 q14,0 18,-12 q4,12 18,12 L568,96 q14,0 14,14" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="60" y="130" width="560" height="280" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="430,130 430,410" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="85" y="169.0" text-anchor="start" font-size="14" fill="#000">DEVICE  A</text>
+<polygon points="380,165 394,152 394,159 466,159 466,152 480,165 466,178 466,171 394,171 394,178" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<polyline points="60,200 430,200" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="85" y="239.0" text-anchor="start" font-size="14" fill="#000">DEVICE  B</text>
+<polygon points="380,235 394,222 394,229 466,229 466,222 480,235 466,248 466,241 394,241 394,248" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<polyline points="60,270 430,270" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="85" y="309.0" text-anchor="start" font-size="14" fill="#000">DEVICE  C</text>
+<polygon points="380,305 394,292 394,299 466,299 466,292 480,305 466,318 466,311 394,311 394,318" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<polyline points="60,340 430,340" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="85" y="379.0" text-anchor="start" font-size="14" fill="#000">DEVICE  D</text>
+<polygon points="380,375 394,362 394,369 466,369 466,362 480,375 466,388 466,381 394,381 394,388" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<polyline points="100,122 100,130 200,130 200,122" fill="none" stroke="#000" stroke-width="2"/>
+<text x="150.0" y="114.0" text-anchor="middle" font-size="14" fill="#000">A</text>
+<polyline points="240,122 240,130 360,130 360,122" fill="none" stroke="#000" stroke-width="2"/>
+<text x="300.0" y="114.0" text-anchor="middle" font-size="14" fill="#000">B</text>
+<polyline points="450,122 450,130 590,130 590,122" fill="none" stroke="#000" stroke-width="2"/>
+<text x="512" y="94.0" text-anchor="middle" font-size="14" fill="#000">C</text>
+<polygon points="530,100 543,114 536,114 536,152 543,152 530,166 517,152 524,152 524,114 517,114" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="465" y="196.5" text-anchor="start" font-size="14" fill="#000">BUS CONTROL</text>
+<text x="465" y="211.5" text-anchor="start" font-size="14" fill="#000">LOGIC</text>
+<text x="20" y="444.0" text-anchor="start" font-size="10" fill="#000" font-style="italic">Blue pills = rows of the element table. ND prints BUS CONTROL across the divider line; here the text sits right of it.</text>
+<rect x="31.5" y="41" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="40" y="54" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<rect x="141.5" y="103" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="150" y="116" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">2</text>
+<rect x="411.5" y="41" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="420" y="54" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">3</text>
+<rect x="551.5" y="83" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="560" y="96" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">4</text>
+<rect x="556.5" y="141" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="565" y="154" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">5</text>
+<rect x="31.5" y="156" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="40" y="169" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">6</text>
+<rect x="551.5" y="221" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="560" y="234" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">7</text>
+<rect x="421.5" y="391" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="430" y="404" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">8</text>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1290" height="760" viewBox="0 0 1290 760" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4 L0,8 z" fill="#000"/></marker><marker id="as" markerWidth="9" markerHeight="8" refX="1" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0 L0,4 L9,8 z" fill="#000"/></marker><marker id="ab" markerWidth="13" markerHeight="10" refX="12" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L13,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><line x1="0" y1="0" x2="0" y2="7" stroke="#000" stroke-width="1.3"/></pattern><pattern id="hatchg" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><line x1="0" y1="0" x2="0" y2="7" stroke="#888" stroke-width="1.1"/></pattern></defs>
+<rect width="1290" height="760" fill="#fff"/>
+<text x="40" y="84.0" text-anchor="start" font-size="12" fill="#000">BREQ₀</text>
+<text x="40" y="154.0" text-anchor="start" font-size="12" fill="#000">BMEM₀</text>
+<text x="40" y="214.0" text-anchor="start" font-size="12" fill="#000">INGRANT₀</text>
+<text x="40" y="274.0" text-anchor="start" font-size="12" fill="#000">OUTGRANT₀</text>
+<text x="40" y="364.0" text-anchor="start" font-size="12" fill="#000">BD 0-23</text>
+<text x="40" y="424.0" text-anchor="start" font-size="12" fill="#000">BAPR₀</text>
+<text x="40" y="484.0" text-anchor="start" font-size="12" fill="#000">BINPUT₀</text>
+<text x="40" y="544.0" text-anchor="start" font-size="12" fill="#000">BDAP₀</text>
+<text x="40" y="604.0" text-anchor="start" font-size="12" fill="#000">BDRY₀</text>
+<polyline points="200,66.0 300,66.0 308,94.0 320,94.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="332" y="98.0" text-anchor="middle" font-size="14" fill="#000">≀≀</text>
+<polyline points="344,94.0 450,94.0 458,66.0 1130,66.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="458,94.0 1130,94.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="1142" y="70.0" text-anchor="middle" font-size="14" fill="#000">≀≀</text>
+<text x="1142" y="98.0" text-anchor="middle" font-size="14" fill="#000">≀≀</text>
+<polyline points="200,136.0 380,136.0 387,164.0 890,164.0 897,136.0 1130,136.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1142" y="140.0" text-anchor="middle" font-size="14" fill="#000">≀≀</text>
+<polyline points="200,196.0 450,196.0 457,224.0 890,224.0 897,196.0 1130,196.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1142" y="200.0" text-anchor="middle" font-size="14" fill="#000">≀≀</text>
+<polyline points="200,256.0 1130,256.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1142" y="260.0" text-anchor="middle" font-size="14" fill="#000">≀≀</text>
+<polyline points="200,360 560,360" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="560,360 572,347.0 738,347.0 750,360 738,373.0 572,373.0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="655.0" y="364.0" text-anchor="middle" font-size="12" fill="#000">MEM.ADDRESS</text>
+<polyline points="750,360 760,360" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="760,360 772,347.0 988,347.0 1000,360 988,373.0 772,373.0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="880.0" y="364.0" text-anchor="middle" font-size="12" fill="#000">DATA TO MEMORY</text>
+<polyline points="1000,360 1130,360" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1142" y="364.0" text-anchor="middle" font-size="14" fill="#000">≀≀</text>
+<polyline points="200,406.0 640,406.0 647,434.0 720,434.0 727,406.0 1130,406.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1142" y="410.0" text-anchor="middle" font-size="14" fill="#000">≀≀</text>
+<polyline points="200,466.0 575,466.0 582,494.0 878,494.0 885,466.0 1130,466.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1142" y="470.0" text-anchor="middle" font-size="14" fill="#000">≀≀</text>
+<rect x="760" y="464.0" width="118" height="14.0" fill="url(#hatch)" stroke="none"/>
+<polyline points="200,526.0 790,526.0 797,554.0 960,554.0 967,526.0 1130,526.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1142" y="530.0" text-anchor="middle" font-size="14" fill="#000">≀≀</text>
+<polyline points="200,586.0 870,586.0 877,614.0 990,614.0 997,586.0 1130,586.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1142" y="590.0" text-anchor="middle" font-size="14" fill="#000">≀≀</text>
+<circle cx="874" cy="600" r="3" fill="#000"/>
+<path d="M874,600 C814,376.0 954,376.0 894,152" fill="none" stroke="#000" stroke-width="1.1" marker-end="url(#a)"/>
+<path d="M874,600 C824,406.0 944,406.0 894,212" fill="none" stroke="#000" stroke-width="1.1" marker-end="url(#a)"/>
+<path d="M874,600 C904,567.0 932,567.0 962,534" fill="none" stroke="#000" stroke-width="1.1" marker-end="url(#a)"/>
+<path d="M964,534 C976,565.0 980,565.0 992,596" fill="none" stroke="#000" stroke-width="1.1" marker-end="url(#a)"/>
+<polyline points="790,690 790,373" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="730,690 790,690" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="600" y="669.0" text-anchor="start" font-size="12" fill="#000">BD ·LINES'</text>
+<text x="600" y="684.0" text-anchor="start" font-size="12" fill="#000">CONTAINS  VALID</text>
+<text x="600" y="699.0" text-anchor="start" font-size="12" fill="#000">DATA TO MEMORY</text>
+<polyline points="874,690 874,373" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<polyline points="874,690 904,690" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="914" y="686.5" text-anchor="start" font-size="12" fill="#000">DATA</text>
+<text x="914" y="701.5" text-anchor="start" font-size="12" fill="#000">ACCEPTED</text>
+<rect x="300" y="2" width="150" height="15" fill="#7B4FA0"/>
+<text x="375.0" y="13" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">ALLOCATION PROCEDURE</text>
+<rect x="450" y="2" width="310" height="15" fill="#E0A800"/>
+<text x="605.0" y="13" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">ADDRESS CYCLE</text>
+<rect x="760" y="2" width="370" height="15" fill="#5B9A3C"/>
+<text x="945.0" y="13" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">DATA CYCLE</text>
+<rect x="271.5" y="41" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="280" y="54" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<rect x="351.5" y="116" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="360" y="129" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">2</text>
+<rect x="421.5" y="176" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="430" y="189" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">3</text>
+<rect x="1061.5" y="241" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="1070" y="254" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">4</text>
+<rect x="591.5" y="326" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="600" y="339" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">5</text>
+<rect x="553.5" y="496" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="562" y="509" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">6</text>
+<rect x="613.5" y="436" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="622" y="449" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">7</text>
+<rect x="781.5" y="326" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="790" y="339" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">8</text>
+<rect x="763.5" y="556" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="772" y="569" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">9</text>
+<rect x="840.0" y="616" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="852" y="629" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">10</text>
+<rect x="908.0" y="111" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="920" y="124" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">11</text>
+<rect x="928.0" y="503" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="940" y="516" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">12</text>
+<rect x="888.0" y="446" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="900" y="459" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">13</text>
+<rect x="998.0" y="616" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="1010" y="629" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">14</text>
+</svg>

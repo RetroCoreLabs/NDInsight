@@ -1,0 +1,65 @@
+{
+ "signal": [
+  {
+   "name": "PHASE",
+   "wave": "23..6......",
+   "data": [
+    "before",
+    "ADDRESS CYCLE",
+    "DATA CYCLE/SEARCH CYCLE"
+   ]
+  },
+  {
+   "name": "BINT XX (wired OR)",
+   "wave": "0....1.....",
+   "node": ".....f....."
+  },
+  {
+   "name": "BD 0-23",
+   "wave": "x=..x.=...x",
+   "data": [
+    "PLXX [1]",
+    "IDENT CODE [8]"
+   ],
+   "node": ".p....i...."
+  },
+  {
+   "name": "BAPRo (CPU)",
+   "wave": "1.01.......",
+   "node": "..a.r......"
+  },
+  {
+   "name": "BINIDENTo (found interface)",
+   "wave": "1....0...1.",
+   "node": ".....b...d."
+  },
+  {
+   "name": "BOUTIDENTo (found interface)",
+   "wave": "1.........."
+  },
+  {
+   "name": "BDRYo (found interface)",
+   "wave": "1......0..1",
+   "node": ".......c..e"
+  }
+ ],
+ "edge": [
+  "a~>p [2] PLXX VALID",
+  "a<->b [4] ~100 ns (p129)",
+  "b~>f [5] [6] FOUND",
+  "c~>i [9] IDENT CODE VALID ON BD",
+  "c~>d [10] [11]",
+  "d~>e [12]"
+ ],
+ "head": {
+  "text": "Fig. IV.2.3 (p125): IDENT PLxx interrupt search, interface found"
+ },
+ "foot": {
+  "text": "[n] = step table row. High = idle, low = asserted (ND-100 bus lines are active low). Not to scale.",
+  "note": "BINT XX: ND draws a dashed line staying low after the rise (others may still hold it). BOUTIDENTo does not change [7]."
+ },
+ "config": {
+  "hscale": 2
+ },
+ "colour_note": "WaveDrom colour 6 cells (DATA CYCLE/SEARCH CYCLE) are refilled brown #EADBC8 in the rendered SVG; WaveDrom has no brown data colour."
+}

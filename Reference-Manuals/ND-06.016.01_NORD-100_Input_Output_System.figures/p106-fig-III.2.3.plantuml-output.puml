@@ -1,0 +1,86 @@
+@startuml
+' ND-06.016.01 Fig. III.2.3 (PDF p106). [n] = row n of the step table. Path: OUTPUT.
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 0
+skinparam ArrowColor #000000
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.2
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #000000
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneTitleFontSize 13
+skinparam swimlaneWidth 250
+title Fig. III.2.3 - OUTPUT: microprogram and CPU bus handshake logic (BHL)\n[n] = step table row. The microprogram does the same steps for output and input.
+|MICROPROGRAM|
+start
+:BUS TRANSFER;
+|NORD-100 BUS / BCU|
+:<color:#FFFFFF><b>BUS ALLOCATION (no ND phase name)</b></color>; <<#8C8C8C>>
+|MICROPROGRAM|
+:<back:#BFDFFF>[1]</back> REQUEST
+ALLOCATION OF
+NORD-100 BUS; <<#EEEEEE>>
+|NORD-100 BUS / BCU|
+:<back:#BFDFFF>[2]</back> **BUSRQ** -> BUS CONTROL UNIT -BCU; <<#EEEEEE>>
+|MICROPROGRAM|
+:<back:#BFDFFF>[3]</back> -INFORM CPU BUS HANDSHAKE LOCIG (sic)
+-PASS DEV. REG. ADDR. TO IDB; <<#EEEEEE>>
+|CPU BUS HANDSHAKE LOGIC|
+:<back:#BFDFFF>[3]</back> IOX CYCLE IN PROGRESS
+//4 + 4 parallel arrows in ND's figure//; <<#EEEEEE>>
+|NORD-100 BUS / BCU|
+:<back:#BFDFFF>[4]</back> CPU ALLOCATION ACKNOWLEGDE (sic) - **IACT**; <<#EEEEEE>>
+|CPU BUS HANDSHAKE LOGIC|
+:<back:#BFDFFF>[4]</back> START CYCLE; <<#EEEEEE>>
+|NORD-100 BUS / BCU|
+:<color:#FFFFFF><b>ADDRESS CYCLE</b></color>; <<#E0A800>>
+|CPU BUS HANDSHAKE LOGIC|
+:<back:#BFDFFF>[5]</back> ADDRESS CYCLE
+IDB 0-15 -> WDA -> BD 0-23; <<#FFF2CC>>
+|NORD-100 BUS / BCU|
+:<back:#BFDFFF>[5]</back> **BAPR** out; <<#FFF2CC>>
+|MICROPROGRAM|
+repeat :<back:#BFDFFF>[6]</back> WAIT (ND: NO -> WAIT box, freed by RELEASE WAIT); <<#FFF2CC>>
+repeat while (<back:#BFDFFF>[6]</back> IS ADDRESS CYCLE FINISHED) is (NO)
+->YES;
+|CPU BUS HANDSHAKE LOGIC|
+:<back:#BFDFFF>[7]</back> -ADDRESS CYCLE COMPLETED
+RELEASE WAIT -> microprogram; <<#FFF2CC>>
+|MICROPROGRAM|
+|NORD-100 BUS / BCU|
+:<color:#FFFFFF><b>DATA CYCLE</b></color>; <<#5B9A3C>>
+|MICROPROGRAM|
+:<back:#BFDFFF>[8]</back> A - REGISTER TO IDB
+(IDB -> WDA -> BD); <<#E2F0D9>>
+|CPU BUS HANDSHAKE LOGIC|
+:<back:#BFDFFF>[9]</back> DATA CYCLE; <<#E2F0D9>>
+|NORD-100 BUS / BCU|
+:<back:#BFDFFF>[9]</back> **BIOXE** out; <<#E2F0D9>>
+|MICROPROGRAM|
+fork
+repeat :<back:#BFDFFF>[10]</back> WAIT (ND: NO -> WAIT box, freed by RELEASE WAIT); <<#E2F0D9>>
+repeat while (<back:#BFDFFF>[10]</back> DATA CYCLE COMPLETED ?) is (NO)
+->YES (after <back:#BFDFFF>[14]</back>);
+fork again
+|CPU BUS HANDSHAKE LOGIC|
+:<back:#BFDFFF>[13]</back> -OUTPUT OR INPUT HAND SHAKE
+output: no BINPUT, so no BINACK; <<#E2F0D9>>
+|NORD-100 BUS / BCU|
+:<back:#BFDFFF>[13]</back> **BDRY** in; <<#E2F0D9>>
+end fork
+|CPU BUS HANDSHAKE LOGIC|
+|NORD-100 BUS / BCU|
+:<color:#FFFFFF><b>DATA CYCLE COMPLETED</b></color>; <<#D9731A>>
+|CPU BUS HANDSHAKE LOGIC|
+:<back:#BFDFFF>[14]</back> - DATA CYCLE COMPLETED
+RELEASE WAIT, BD 0-23 -> DDR (sic, DBR); <<#FCE4D6>>
+|MICROPROGRAM|
+:<back:#BFDFFF>[15]</back> CONTENT OF DBR
+TO A -REGISTER; <<#FCE4D6>>
+:<back:#BFDFFF>[16]</back> INITITIATE (sic)
+NEXT INSTRUCTION; <<#FCE4D6>>
+stop
+@enduml

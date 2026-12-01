@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#000"/></marker><marker id="b" markerWidth="9" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M9,0 L0,4 L9,8 z" fill="#000"/></marker><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#000" stroke-width="2"/></pattern></defs>
+<rect width="1000" height="330" fill="#fff"/>
+<rect x="160" y="15" width="20" height="16" fill="#6A51A3"/>
+<text x="170.0" y="27.0" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold"></text>
+<rect x="180" y="15" width="410" height="16" fill="#E0A800"/>
+<text x="385.0" y="27.0" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">ADDRESS CYCLE [2-3]</text>
+<rect x="590" y="15" width="340" height="16" fill="#5B9A3C"/>
+<text x="760.0" y="27.0" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">DATA CYCLE [4]</text>
+<rect x="930" y="15" width="20" height="16" fill="#A23B72"/>
+<text x="940.0" y="27.0" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold"></text>
+<text x="20" y="78.0" text-anchor="start" font-size="12" fill="#000">NORD-100 BUS:</text>
+<polyline points="130,70 985,70" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="260,70 274,55 506,55 520,70 506,85 274,85" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="390.0" y="74.0" text-anchor="middle" font-size="12" fill="#000">address</text>
+<polygon points="680,70 694,55 886,55 900,70 886,85 694,85" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="790.0" y="74.0" text-anchor="middle" font-size="12" fill="#000">data</text>
+<rect x="381.5" y="91" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="390" y="104" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">2</text>
+<rect x="781.5" y="91" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="790" y="104" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">4</text>
+<polyline points="170,240 170,73" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<polyline points="940,240 940,73" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="131.5" y="151" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="140" y="164" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<rect x="961.5" y="151" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="970" y="164" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">5</text>
+<circle cx="590" cy="70" r="3" fill="#000" stroke="#000" stroke-width="1.4"/>
+<polyline points="590,70 590,145" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="603.5" y="41" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="612" y="54" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">3</text>
+<polyline points="250,125 172,125" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="370" y="133.0" text-anchor="middle" font-size="12" fill="#000">address cycle</text>
+<polyline points="490,125 588,125" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="650,125 592,125" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="760" y="133.0" text-anchor="middle" font-size="12" fill="#000">data cycle</text>
+<polyline points="860,125 938,125" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="300,200 172,200" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="555" y="208.0" text-anchor="middle" font-size="12" fill="#000">one bus cycle</text>
+<polyline points="810,200 938,200" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="546.5" y="171" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="555" y="184" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">6</text>
+<rect x="361.5" y="141" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="370" y="154" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">6</text>
+<rect x="751.5" y="141" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="760" y="154" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">6</text>
+<text x="200" y="269.0" text-anchor="middle" font-size="12" fill="#000">allocation</text>
+<text x="950" y="264.0" text-anchor="middle" font-size="12" fill="#000">release</text>
+<rect x="20" y="296" width="12" height="12" fill="#6A51A3"/>
+<text x="38" y="306.0" text-anchor="start" font-size="11" fill="#000">ALLOCATION</text>
+<rect x="220" y="296" width="12" height="12" fill="#E0A800"/>
+<text x="238" y="306.0" text-anchor="start" font-size="11" fill="#000">ADDRESS CYCLE</text>
+<rect x="420" y="296" width="12" height="12" fill="#5B9A3C"/>
+<text x="438" y="306.0" text-anchor="start" font-size="11" fill="#000">DATA CYCLE</text>
+<rect x="620" y="296" width="12" height="12" fill="#A23B72"/>
+<text x="638" y="306.0" text-anchor="start" font-size="11" fill="#000">RELEASE</text>
+</svg>

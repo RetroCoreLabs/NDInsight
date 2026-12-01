@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#000"/></marker><marker id="as" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#000"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><line x1="0" y1="0" x2="0" y2="7" stroke="#000" stroke-width="1.2"/></pattern><pattern id="xhatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#000" stroke-width="1"/><line x1="0" y1="0" x2="8" y2="0" stroke="#000" stroke-width="1"/></pattern></defs>
+<rect width="1240" height="700" fill="#fff"/>
+<text x="20" y="22.0" text-anchor="start" font-size="12" fill="#000" font-style="italic">Fig. III.2.5 (p110, caption printed &quot;Figure II.2.5&quot;): IOX/IOXT Input Operation via the NORD-100 Bus - redrawn</text>
+<polygon points="200,70 208,62 242,62 242,136 234,144 234,70" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<line x1="234" y1="70" x2="242" y2="62" stroke="#000" stroke-width="1.2"/>
+<rect x="200" y="70" width="34" height="74" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="217" y="96.0" text-anchor="middle" font-size="12" fill="#000">D</text>
+<text x="217" y="111.0" text-anchor="middle" font-size="12" fill="#000">B</text>
+<text x="217" y="126.0" text-anchor="middle" font-size="12" fill="#000">R</text>
+<polygon points="200,170 208,162 242,162 242,236 234,244 234,170" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<line x1="234" y1="170" x2="242" y2="162" stroke="#000" stroke-width="1.2"/>
+<rect x="200" y="170" width="34" height="74" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="217" y="196.0" text-anchor="middle" font-size="12" fill="#000">W</text>
+<text x="217" y="211.0" text-anchor="middle" font-size="12" fill="#000">D</text>
+<text x="217" y="226.0" text-anchor="middle" font-size="12" fill="#000">A</text>
+<polyline points="150,207 40,207" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="150,207 200,207" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="70" y="201.0" text-anchor="middle" font-size="12" fill="#000">IDB</text>
+<polyline points="200,100 150,100 150,207" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="242,207 290,207" fill="none" stroke="#000" stroke-width="1.2"/>
+<circle cx="270" cy="207" r="3" fill="#000"/>
+<polyline points="270,207 270,100 244,100" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="30,270 300,270 300,600" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="30" y="285" width="10" height="12" fill="#E0A800"/>
+<text x="290" y="299.0" text-anchor="end" font-size="12" fill="#000" text-decoration="underline">ADDRESS CYCLE</text>
+<text x="46" y="323.0" text-anchor="start" font-size="12" fill="#000">DEV. ADDR. -&gt; IDB -&gt; WDA -&gt; BD</text>
+<rect x="30" y="337" width="10" height="12" fill="#5B9A3C"/>
+<text x="290" y="351.0" text-anchor="end" font-size="12" fill="#000" text-decoration="underline">DATA CYCLE</text>
+<text x="46" y="375.0" text-anchor="start" font-size="12" fill="#000">A -&gt; IDB -&gt; WDA -&gt; BD</text>
+<text x="46" y="395.0" text-anchor="start" font-size="12" fill="#000">ACCESSED REGISTER IS INPUT</text>
+<text x="46" y="415.0" text-anchor="start" font-size="12" fill="#000">BO-LINES ARE FREE FOR DATA</text>
+<rect x="30" y="429" width="10" height="12" fill="#D9731A"/>
+<text x="290" y="443.0" text-anchor="end" font-size="12" fill="#000" text-decoration="underline">DATA CYCLE COMPLETED</text>
+<text x="46" y="467.0" text-anchor="start" font-size="12" fill="#000">INPUT DATA -&gt; DBR -&gt; A</text>
+<text x="315" y="94.0" text-anchor="start" font-size="13" fill="#000">BD 0-23</text>
+<polyline points="430,90 1130,90" fill="none" stroke="#000" stroke-width="1.4"/>
+<path d="M1131,97 q4,-4 0,-7 q-4,-3 0,-7" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M1137,97 q4,-4 0,-7 q-4,-3 0,-7" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="480" y="87" width="160" height="6" fill="#fff"/>
+<polygon points="480,90 492,74 628,74 640,90 628,106 492,106" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="560.0" y="94.0" text-anchor="middle" font-size="12" fill="#000">DEV. REG. ADDR.</text>
+<polygon points="572.0,69 586.0,74 572.0,79" fill="#000"/>
+<polygon points="572.0,101 586.0,106 572.0,111" fill="#000"/>
+<rect x="690" y="87" width="140" height="6" fill="#fff"/>
+<polygon points="690,90 702,74 818,74 830,90 818,106 702,106" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="760.0" y="94.0" text-anchor="middle" font-size="12" fill="#000">A-reg.</text>
+<polygon points="772.0,69 786.0,74 772.0,79" fill="#000"/>
+<polygon points="772.0,101 786.0,106 772.0,111" fill="#000"/>
+<rect x="850" y="87" width="150" height="6" fill="#fff"/>
+<polygon points="850,90 862,74 988,74 1000,90 988,106 862,106" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="925.0" y="94.0" text-anchor="middle" font-size="12" fill="#000">INPUT DATA</text>
+<polygon points="913.0,69 899.0,74 913.0,79" fill="#000"/>
+<polygon points="913.0,101 899.0,106 913.0,111" fill="#000"/>
+<text x="315" y="183" font-size="13">BAPR<tspan dy="5" font-size="10">0</tspan></text>
+<polyline points="410,175 440,175" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="450,175 540,175 546,205 660,205 666,175 1130,175" fill="none" stroke="#000" stroke-width="1.6"/>
+<path d="M1131,182 q4,-4 0,-7 q-4,-3 0,-7" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M1137,182 q4,-4 0,-7 q-4,-3 0,-7" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="315" y="258" font-size="13">IOXE<tspan dy="5" font-size="10">0</tspan></text>
+<polyline points="410,250 440,250" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="450,250 740,250 746,280 990,280 996,250 1130,250" fill="none" stroke="#000" stroke-width="1.6"/>
+<path d="M1131,257 q4,-4 0,-7 q-4,-3 0,-7" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M1137,257 q4,-4 0,-7 q-4,-3 0,-7" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="315" y="328" font-size="13">BINPUT<tspan dy="5" font-size="10">0</tspan></text>
+<polyline points="440,320 410,320" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="450,320 770,320 776,350 1030,350 1036,320 1130,320" fill="none" stroke="#000" stroke-width="1.6"/>
+<path d="M1131,327 q4,-4 0,-7 q-4,-3 0,-7" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M1137,327 q4,-4 0,-7 q-4,-3 0,-7" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="315" y="398" font-size="13">BINACK<tspan dy="5" font-size="10">0</tspan></text>
+<polyline points="410,390 440,390" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="450,390 820,390 826,420 1000,420 1006,390 1130,390" fill="none" stroke="#000" stroke-width="1.6"/>
+<path d="M1131,397 q4,-4 0,-7 q-4,-3 0,-7" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M1137,397 q4,-4 0,-7 q-4,-3 0,-7" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="315" y="468" font-size="13">BDRY<tspan dy="5" font-size="10">0</tspan></text>
+<polyline points="440,460 410,460" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="450,460 900,460 906,490 1060,490 1066,460 1130,460" fill="none" stroke="#000" stroke-width="1.6"/>
+<path d="M1131,467 q4,-4 0,-7 q-4,-3 0,-7" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M1137,467 q4,-4 0,-7 q-4,-3 0,-7" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="543,590 543,107" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<polyline points="543,590 518,590" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="513" y="594.0" text-anchor="end" font-size="12" fill="#000">ADDRESS VALID</text>
+<polyline points="826,590 826,107" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<polyline points="826,590 801,590" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="796" y="586.5" text-anchor="end" font-size="12" fill="#000">INPUT DATA</text>
+<text x="796" y="601.5" text-anchor="end" font-size="12" fill="#000">MAY BE ACCEPTED</text>
+<polyline points="903,590 903,107" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<polyline points="903,590 923,590" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="929" y="594.0" text-anchor="start" font-size="12" fill="#000">INPUT DATA VALID</text>
+<path d="M776,350 C801,350 798,392 820,392" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M903,490 C943,490 953,252 990,252" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M903,490 C933,490 973,392 1000,392" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M996,250 C1011,250 1018,323 1030,323" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M1006,390 C1026,390 1043,463 1060,463" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="450" y="34" width="213" height="16" fill="#E0A800"/>
+<text x="556.5" y="46" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">ADDRESS CYCLE</text>
+<rect x="663" y="34" width="240" height="16" fill="#5B9A3C"/>
+<text x="783.0" y="46" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">DATA CYCLE</text>
+<rect x="903" y="34" width="227" height="16" fill="#D9731A"/>
+<text x="1016.5" y="46" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">DATA CYCLE COMPLETED</text>
+<rect x="551.5" y="51" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="560" y="64" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<rect x="511.5" y="206" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="520" y="219" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">2</text>
+<rect x="751.5" y="51" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="760" y="64" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">5</text>
+<rect x="713.5" y="281" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="722" y="294" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">6</text>
+<rect x="726.0" y="354" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="738" y="367" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">15</text>
+<rect x="788.0" y="426" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="800" y="439" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">16</text>
+<rect x="913.0" y="51" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="925" y="64" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">17</text>
+<rect x="868.0" y="496" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="880" y="509" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">18</text>
+<rect x="948.0" y="226" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="960" y="239" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">20</text>
+<rect x="1048.0" y="366" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="1060" y="379" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">20</text>
+<rect x="1048.0" y="298" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="1060" y="311" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">21</text>
+<rect x="1078.0" y="438" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="1090" y="451" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">22</text>
+<rect x="34.0" y="551" width="52" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="60" y="564" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">19, 23</text>
+<polyline points="1000,106 1000,250" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="1010" y="234.0" text-anchor="start" font-size="10" fill="#000" font-style="italic">dashed, no label (OPEN)</text>
+<text x="618" y="162.0" text-anchor="start" font-size="10" fill="#000" font-style="italic">[3] ~50 ns hold (text p108)</text>
+<rect x="595.5" y="149" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="604" y="162" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">3</text>
+<text x="320" y="686.0" text-anchor="start" font-size="10" fill="#000" font-style="italic">Blue pills = step numbers of the Fig. III.2.7 step table. High = idle, low = asserted (0-subscript lines are active low). Not to scale.</text>
+</svg>

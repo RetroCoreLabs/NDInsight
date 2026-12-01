@@ -1,0 +1,103 @@
+@startuml
+' ND-06.016.01 Fig. V.5.1 (PDF p144), path: read (DMA output, BINPUT not active). [n] = step table row.
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 0
+skinparam ArrowColor #000000
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.2
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #000000
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneTitleFontSize 13
+skinparam swimlaneWidth 250
+title Fig. V.5.1 DMA controller, BCU and memory - path: READ (BINPUT ? NO)\n[n] = step table row. Lanes: ND's three areas and the bus between them.
+
+|DMA CONTROLLER|
+start
+|NORD-100 BUS|
+:<color:#FFFFFF><b>ALLOCATION PROCEDURE</b></color>
+<color:#FFFFFF>BREQ, DMA ALLOCATED, BMEM, START SEARCH, INGRANT (text p139: 'allocation request and acknowledge')</color>; <<#7B4FA0>>
+|DMA CONTROLLER|
+:<back:#BFDFFF>[1]</back> SELECT READ/WRIT E (sic)
+picks DATA NEEDED FROM MEMORY; <<#E8DDF2>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[2]</back> **BREQ**
+(double arrowheads at the CPU frame and the dashed frame); <<#E8DDF2>>
+|DMA CONTROLLER|
+:<back:#BFDFFF>[3]</back> **DMA REQUEST STATUS** set; <<#E8DDF2>>
+|CPU MODULE (BCU)|
+:<back:#BFDFFF>[4]</back> **PRIORITY ARBITER**
+//inside a dashed frame//; <<#E8DDF2>>
+:<back:#BFDFFF>[5]</back> DMA ALLOCATED -> **START CYCLE TIMER**
+(timer input: BDRYRESET TIMER (sic)); <<#E8DDF2>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[6]</back> **BMEM**
+-> DMA REQUEST STATUS (freeze)
+-> START MEMORY CYCLE (tap); <<#E8DDF2>>
+|CPU MODULE (BCU)|
+:<back:#BFDFFF>[7]</back> DELAY ~ 100 ns -> **START SEARCH**; <<#E8DDF2>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[7]</back> INGRANT / OUTRANT (sic) chain
+//dashed box// -> **INGRANT**; <<#E8DDF2>>
+|DMA CONTROLLER|
+:<back:#BFDFFF>[8]</back> WAIT FOR INGRANT
+//dashed box, dashed arrow from the status//; <<#E8DDF2>>
+if (<back:#BFDFFF>[9]</back> DMA REQ. AT BMEM) then (YES - START DMA TRANSFER)
+else (NO)
+  :<back:#BFDFFF>[10]</back> CONNECT INGRANT TO OUTGRANT
+  (not-granted path); <<#E8DDF2>>
+  detach
+endif
+|NORD-100 BUS|
+:<color:#FFFFFF><b>ADDRESS CYCLE</b></color>
+<color:#FFFFFF>MEMORY ADDR. TO BD, ADDRESS VALID = BAPR (text p141)</color>; <<#E0A800>>
+|DMA CONTROLLER|
+:<back:#BFDFFF>[11]</back> **MEMORY ADDR. TO BD**
+(MEM.ADDRESS register onto BD 0-23); <<#FFF2CC>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[11]</back> TRANSF. DIRECTION = **BINPUT**
+(not active = read); <<#FFF2CC>>
+|DMA CONTROLLER|
+:<back:#BFDFFF>[12]</back> **ADDRESS VALID**; <<#FFF2CC>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[12]</back> **BAPR**; <<#FFF2CC>>
+|MEMORY MODULE|
+:<back:#BFDFFF>[12]</back> **START MEMORY CYCLE**
+(inputs BMEM, BINPUT, BAPR); <<#FFF2CC>>
+|DMA CONTROLLER|
+if (<back:#BFDFFF>[13]</back> BINPUT ?) then (NO = read)
+else (YES)
+  :<back:#BFDFFF>[15]</back> write path; <<#E2F0D9>>
+  detach
+endif
+|NORD-100 BUS|
+:<color:#FFFFFF><b>DATA CYCLE</b></color>
+<color:#FFFFFF>BDAP, data, BDRY (text p141)</color>; <<#5B9A3C>>
+|DMA CONTROLLER|
+:<back:#BFDFFF>[14]</back> BD FREE FOR DATA; <<#E2F0D9>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[14]</back> **BDAP**; <<#E2F0D9>>
+|MEMORY MODULE|
+if (<back:#BFDFFF>[16]</back> BINPUT ?) then (NO = read)
+else (YES)
+  :<back:#BFDFFF>[18]</back> write path; <<#E2F0D9>>
+  detach
+endif
+:<back:#BFDFFF>[17]</back> WAIT BDAP //dashed box//; <<#E2F0D9>>
+:<back:#BFDFFF>[17]</back> **ENABLE DATA TO BP** (sic, BD)
+<- BDAP
+DATA ARRAY -> BD 0-23; <<#E2F0D9>>
+:<back:#BFDFFF>[17]</back> DATA VALID; <<#E2F0D9>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[17]</back> **BDRY**
+(data on BD 0-23); <<#E2F0D9>>
+|DMA CONTROLLER|
+:<back:#BFDFFF>[19]</back> STROBE DATA TO INTERF.
+(BD 0-23 -> **DATA OUT**; dashed arrow from the BDAP join); <<#E2F0D9>>
+|CPU MODULE (BCU)|
+:<back:#BFDFFF>[21]</back> TO CPU - TRANSFER COMPLETTED (sic); <<#E2F0D9>>
+stop
+@enduml

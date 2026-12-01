@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="720" viewBox="0 0 1240 720" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4 L0,8 z" fill="#000"/></marker><marker id="as" markerWidth="9" markerHeight="8" refX="1" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M9,0 L0,4 L9,8 z" fill="#000"/></marker><marker id="ab" markerWidth="13" markerHeight="10" refX="12" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L13,5 L0,10 z" fill="#000"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><line x1="0" y1="0" x2="0" y2="7" stroke="#000" stroke-width="1.3"/></pattern><pattern id="hatchg" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><line x1="0" y1="0" x2="0" y2="7" stroke="#888" stroke-width="1.1"/></pattern></defs>
+<rect width="1240" height="720" fill="#fff"/>
+<polygon points="55.0,65.0 61.0,59.0 131.0,59.0 131.0,249.0 125.0,255.0 125.0,65.0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="125.0" y1="65.0" x2="131.0" y2="59.0" stroke="#000" stroke-width="1.1"/>
+<rect x="55.0" y="65.0" width="70" height="190" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="58,96 122,96" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="58,127 122,127" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="58,158 122,158" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="58,189 122,189" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="58,220 122,220" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="140" y="86.0" text-anchor="middle" font-size="11" fill="#000">5</text>
+<text x="140" y="117.0" text-anchor="middle" font-size="11" fill="#000">4</text>
+<text x="140" y="148.0" text-anchor="middle" font-size="11" fill="#000">3</text>
+<text x="140" y="179.0" text-anchor="middle" font-size="11" fill="#000">2</text>
+<text x="140" y="210.0" text-anchor="middle" font-size="11" fill="#000">1</text>
+<text x="140" y="241.0" text-anchor="middle" font-size="11" fill="#000">0</text>
+<text x="90" y="56.0" text-anchor="middle" font-size="12" fill="#000">PID</text>
+<polyline points="185,140 128,140" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<polyline points="185,171 128,171" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<polyline points="185,202 128,202" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<polyline points="185,233 128,233" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<polyline points="185,140 185,233" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="250,175 190,175" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<circle cx="250" cy="175" r="3" fill="#000"/>
+<polyline points="250,175 250,150" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="244" y="120" width="12" height="30" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="250,120 250,106" fill="none" stroke="#000" stroke-width="1.2"/>
+<polyline points="242,106 258,106" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="250" y="98.0" text-anchor="middle" font-size="11" fill="#000">Vcc</text>
+<polyline points="250,175 340,175" fill="none" stroke="#000" stroke-width="1.2"/>
+<circle cx="305" cy="175" r="9" fill="#fff" stroke="#000"/><line x1="292" y1="189" x2="318" y2="161" stroke="#000"/>
+<text x="310" y="154.0" text-anchor="middle" font-size="11" fill="#000">WIRED OR</text>
+<polyline points="340,175 360,160 400,160" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="243.0,195.0 249.0,189.0 293.0,189.0 293.0,269.0 287.0,275.0 287.0,195.0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="287.0" y1="195.0" x2="293.0" y2="189.0" stroke="#000" stroke-width="1.1"/>
+<rect x="243.0" y="195.0" width="44" height="80" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="265" y="224.0" text-anchor="middle" font-size="12" fill="#000">D</text>
+<text x="265" y="239.0" text-anchor="middle" font-size="12" fill="#000">B</text>
+<text x="265" y="254.0" text-anchor="middle" font-size="12" fill="#000">R</text>
+<polygon points="243.0,305.0 249.0,299.0 293.0,299.0 293.0,379.0 287.0,385.0 287.0,305.0" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="287.0" y1="305.0" x2="293.0" y2="299.0" stroke="#000" stroke-width="1.1"/>
+<rect x="243.0" y="305.0" width="44" height="80" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="265" y="334.0" text-anchor="middle" font-size="12" fill="#000">W</text>
+<text x="265" y="349.0" text-anchor="middle" font-size="12" fill="#000">D</text>
+<text x="265" y="364.0" text-anchor="middle" font-size="12" fill="#000">A</text>
+<polyline points="40,345 241,345" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)" marker-start="url(#as)"/>
+<text x="110" y="336.0" text-anchor="middle" font-size="11" fill="#000">IDB 0-15</text>
+<polyline points="243,235 160,235 160,343" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="287,345 345,345" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<circle cx="315" cy="345" r="3" fill="#000"/>
+<polyline points="315,345 315,235 290,235" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="330" y="336.0" text-anchor="start" font-size="11" fill="#000">BD 0-23</text>
+<rect x="30" y="390" width="300" height="240" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="8 5"/>
+<text x="180" y="414.0" text-anchor="middle" font-size="12" fill="#000">ADDRESS CYCLE</text>
+<text x="45" y="444.0" text-anchor="start" font-size="12" fill="#000">PLXX  →  IDB → WDA → BD</text>
+<text x="45" y="474.0" text-anchor="start" font-size="12" fill="#000">DATA CYCLE/SEARCH CYCLE</text>
+<text x="45" y="536.5" text-anchor="start" font-size="12" fill="#000">AT THE RECEPTION</text>
+<text x="45" y="551.5" text-anchor="start" font-size="12" fill="#000">OF BDRYo</text>
+<text x="45" y="599.0" text-anchor="start" font-size="12" fill="#000">BD → DBR → IDB →A</text>
+<polyline points="330,455 390,455" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="330,520 390,520" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="390,600 330,600" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="400" y="164.0" text-anchor="start" font-size="12" fill="#000">BINT XX</text>
+<text x="400" y="284.0" text-anchor="start" font-size="12" fill="#000">BD 0-23</text>
+<text x="400" y="384.0" text-anchor="start" font-size="12" fill="#000">BAPRo</text>
+<text x="400" y="474.0" text-anchor="start" font-size="12" fill="#000">BINIDENTo</text>
+<text x="400" y="524.0" text-anchor="start" font-size="12" fill="#000">BOUTIDENTo</text>
+<text x="400" y="604.0" text-anchor="start" font-size="12" fill="#000">BDRYo</text>
+<polyline points="520,145 560,145 568,177 580,177" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="592" y="181.0" text-anchor="middle" font-size="14" fill="#000">≀≀</text>
+<polyline points="604,177 870,177 878,145 1180,145" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1190" y="149.0" text-anchor="middle" font-size="14" fill="#000">≀≀</text>
+<polyline points="878,177 1180,177" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="530" y="284.0" text-anchor="middle" font-size="14" fill="#000">≀≀</text>
+<polyline points="542,280 560,280" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="560,280 572,264 748,264 760,280 748,296 572,296" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="610" y="284.0" text-anchor="middle" font-size="12" fill="#000">PLXX</text>
+<polyline points="760,280 955,280" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="955,280 967,264 1108,264 1120,280 1108,296 967,296" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="1042.5" y="284.0" text-anchor="middle" font-size="12" fill="#000">IDENT CODE</text>
+<polyline points="1120,280 1180,280" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1190" y="284.0" text-anchor="middle" font-size="14" fill="#000">≀≀</text>
+<polyline points="490,365 560,365" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="560,365 590,365 598,397 730,397 738,365 1180,365" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1190" y="369.0" text-anchor="middle" font-size="14" fill="#000">≀≀</text>
+<text x="640" y="424.0" text-anchor="middle" font-size="12" fill="#000">PLXX VALID</text>
+<polyline points="590,365 590,298" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<polyline points="490,455 550,455" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="550,455 870,455 876,487 1054,487 1064,455 1180,455" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1190" y="459.0" text-anchor="middle" font-size="14" fill="#000">≀≀</text>
+<circle cx="873" cy="471" r="3" fill="#000"/>
+<polyline points="510,520 1180,520" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1190" y="524.0" text-anchor="middle" font-size="14" fill="#000">≀≀</text>
+<polyline points="560,585 490,585" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="560,585 965,585 971,617 1090,617 1098,585 1180,585" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="1190" y="589.0" text-anchor="middle" font-size="14" fill="#000">≀≀</text>
+<circle cx="968" cy="601" r="3" fill="#000"/>
+<polyline points="870,670 870,160" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<polygon points="870,179 865.0,189 875.0,189" fill="#000"/>
+<polyline points="965,670 965,298" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="740" y="666.5" text-anchor="middle" font-size="12" fill="#000">INTERFACE ON SAME</text>
+<text x="740" y="681.5" text-anchor="middle" font-size="12" fill="#000">LEVEL IS FOUND</text>
+<text x="1050" y="666.5" text-anchor="middle" font-size="12" fill="#000">IDENT CODE</text>
+<text x="1050" y="681.5" text-anchor="middle" font-size="12" fill="#000">VALID ON BD</text>
+<path d="M968,601 C995,560 975,500 1052,488" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M1063,471 C1100,500 1070,580 1094,600" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="550" y="2" width="190" height="15" fill="#E0A800"/>
+<text x="645.0" y="13" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">ADDRESS CYCLE</text>
+<rect x="740" y="2" width="440" height="15" fill="#8B5A2B"/>
+<text x="960.0" y="13" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">DATA CYCLE/SEARCH CYCLE</text>
+<rect x="510" y="2" width="40" height="15" fill="#7F7F7F"/>
+<text x="530.0" y="13" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">before</text>
+<rect x="577.5" y="116" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="586" y="129" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">0</text>
+<rect x="211.5" y="151" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="220" y="164" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">0</text>
+<rect x="651.5" y="243" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="660" y="256" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<rect x="9.5" y="431" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="18" y="444" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<rect x="581.5" y="336" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="590" y="349" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">2</text>
+<rect x="729.5" y="336" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="738" y="349" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">3</text>
+<rect x="801.5" y="431" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="810" y="444" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">4</text>
+<rect x="843.5" y="431" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="852" y="444" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">5</text>
+<rect x="889.5" y="116" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="898" y="129" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">6</text>
+<rect x="1131.5" y="496" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="1140" y="509" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">7</text>
+<rect x="1016.5" y="243" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="1025" y="256" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">8</text>
+<rect x="938.5" y="621" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="947" y="634" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">9</text>
+<rect x="238.0" y="581" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="250" y="594" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">10</text>
+<rect x="1078.0" y="431" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="1090" y="444" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">11</text>
+<rect x="1106.0" y="621" width="24" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="1118" y="634" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">12</text>
+</svg>

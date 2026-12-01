@@ -1,0 +1,41 @@
+@startuml
+' ND-06.016.01 Fig. II.4.2 (PDF p95). [n] = row n of p95-fig-II.4.2.steps.md
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 0
+skinparam ArrowColor #000000
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.2
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #000000
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneTitleFontSize 13
+skinparam swimlaneWidth 300
+title NORD-100 bus termination, path: cycle completed - RESET TIMER* (cache/shadow) (ND-06.016.01 Fig. II.4.2)\nCPU lane = dashed NORD 100 CPU frame; bus lane = SIGNAL IN NORD-100 BUS strip. [n] = step table row.
+
+|NORD 100 CPU|
+start
+|SIGNAL IN NORD-100 BUS|
+:<color:#FFFFFF><b>ALLOCATION</b></color>\n<color:#FFFFFF>(name from Fig. II.3.1)</color>; <<#6A51A3>>
+|NORD 100 CPU|
+:<back:#BFDFFF>[1]</back> REFRESH OSCILLATOR -> **RFREQ**
+<back:#BFDFFF>[2]</back> **CPU BUSRQ**
+(any one of <back:#BFDFFF>[1]</back>, <back:#BFDFFF>[2]</back>, <back:#BFDFFF>[3]</back> asks); <<#E9E3F4>>
+|SIGNAL IN NORD-100 BUS|
+:<back:#BFDFFF>[3]</back> **BREQ** - DMA REQUEST; <<#E9E3F4>>
+|NORD 100 CPU|
+:<back:#BFDFFF>[4]</back> NORD-100 Bus Priority Arbiter
+NORD-100 bus allocated
+START TIMER; <<#E9E3F4>>
+|SIGNAL IN NORD-100 BUS|
+:<color:#FFFFFF><b>TRANSFER</b></color>\n<color:#FFFFFF>(name from Fig. II.3.1)</color>; <<#2E7DA6>>
+|NORD 100 CPU|
+:<back:#BFDFFF>[6]</back> RESET TIMER*
+~* Reference to cache or shadow memory
+(meaning INFERRED: cycle answered on the CPU module); <<#DCEEF6>>
+:<back:#BFDFFF>[6]</back> BUS CYCLE TIMER 8 us reset
+(no fault); <<#DCEEF6>>
+stop
+@enduml

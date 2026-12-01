@@ -1,0 +1,36 @@
+{
+ "signal": [
+  {
+   "name": "PHASE",
+   "wave": "x8.5.....9.x",
+   "data": [
+    "ALLOCATION [1]",
+    "TRANSFER [2]",
+    "RELEASE [3]"
+   ]
+  },
+  {
+   "name": "",
+   "wave": "z...........",
+   "node": ".a.......b.."
+  },
+  {
+   "name": "",
+   "wave": "z...........",
+   "node": ".c........d."
+  }
+ ],
+ "edge": [
+  "a<->b [2] TRANSFER",
+  "c<->d [4] ONE BUS CYCLE"
+ ],
+ "head": {
+  "text": "A NORD-100 BUS CYCLE (Fig. II.3.1, p87) - TIME runs to the right [5]"
+ },
+ "foot": {
+  "text": "[n] = step table row. Not to scale. Fig. II.3.1 names no signals."
+ },
+ "config": {
+  "hscale": 2
+ }
+}

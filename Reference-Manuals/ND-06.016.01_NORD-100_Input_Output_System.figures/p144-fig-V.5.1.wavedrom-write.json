@@ -1,0 +1,83 @@
+{
+ "signal": [
+  {
+   "name": "PHASE",
+   "wave": "x8..3..7.....x",
+   "data": [
+    "ALLOCATION PROCEDURE",
+    "ADDRESS CYCLE",
+    "DATA CYCLE"
+   ]
+  },
+  [
+   "ALLOC.",
+   {
+    "name": "BREQ0 (controller, wired OR)",
+    "wave": "10.1..........",
+    "node": ".a............"
+   },
+   {
+    "name": "BMEM0 (BCU)",
+    "wave": "1.0.......1...",
+    "node": "..c.......g..."
+   },
+   {
+    "name": "INGRANT0 (BCU via chain)",
+    "wave": "1..0......1...",
+    "node": "...d......h..."
+   },
+   {
+    "name": "OUTGRANT0 (granted controller)",
+    "wave": "1............."
+   }
+  ],
+  [
+   "MEM. REF.",
+   {
+    "name": "BD 0-23",
+    "wave": "x...=..=...x..",
+    "data": [
+     "MEM.ADDRESS [11]",
+     "DATA TO MEMORY [15]"
+    ]
+   },
+   {
+    "name": "BAPR0 (controller)",
+    "wave": "1....01......."
+   },
+   {
+    "name": "BINPUT0 (controller)",
+    "wave": "1...0..x..1..."
+   },
+   {
+    "name": "BDAP0 (controller)",
+    "wave": "1.......0..1..",
+    "node": "........e..j.."
+   },
+   {
+    "name": "BDRY0 (memory)",
+    "wave": "1........0..1.",
+    "node": ".........f..k."
+   }
+  ]
+ ],
+ "edge": [
+  "a~>c [5] [6]",
+  "c~>d [7] ~100 ns",
+  "e~>f",
+  "f~>g",
+  "f~>h",
+  "f~>j",
+  "j~>k "
+ ],
+ "head": {
+  "text": "Fig. V.5.1 (p144) path WRITE: BINPUT ? YES"
+ },
+ "config": {
+  "hscale": 2
+ },
+ "foot": {
+  "text": "[n] = step table row. High = idle, low = asserted (ND-100 bus lines are active low). Not to scale.",
+  "note": "Unlabelled arrows: BDAP0 -> BDRY0 is [15] [18]; BDRY0 -> BMEM0/INGRANT0 going high is [21]; BDRY0 -> BDAP0 going high is [20]. Bus timing from Fig. V.4.2; step numbers from the V.5.1 table. Write data DATA IN -> BD [15][22]."
+ }
+}

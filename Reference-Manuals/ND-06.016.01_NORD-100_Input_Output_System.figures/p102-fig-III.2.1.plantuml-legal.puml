@@ -1,0 +1,38 @@
+@startuml
+' ND-06.016.01 Fig. III.2.1 (PDF p102). [n] = row n of the step table. Path: LEGAL.
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 0
+skinparam ArrowColor #000000
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.2
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #000000
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneTitleFontSize 13
+skinparam swimlaneWidth 250
+title Fig. III.2.1 - LEGAL path (privileged instruction allowed)\n[n] = step table row. Any NO leads here; ND joins the three NO lines into one.
+|MMS MODULE|
+start
+if (<back:#BFDFFF>[1]</back> IS MMS PRESENT) then (NO)
+else (YES)
+  if (<back:#BFDFFF>[2]</back> IS MMS ON) then (NO)
+  else (YES)
+    if (<back:#BFDFFF>[3]</back> RING NO. <2) then (NO)
+    else (YES)
+      :not this path (see NOT LEGAL);
+      stop
+    endif
+  endif
+endif
+:<back:#BFDFFF>[4]</back> PRIV, INSTR
+IS LEGAL
+//(comma as printed)//;
+|CPU (backplane line Bc14)|
+:<back:#BFDFFF>[5]</back> **Bc14**
+EPRIV,= "1"
+//arrow into the Bc14 box in ND's figure//;
+stop
+@enduml

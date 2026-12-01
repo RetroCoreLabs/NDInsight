@@ -1,0 +1,68 @@
+{
+ "signal": [
+  {
+   "name": "PHASE",
+   "wave": "2..3.7...4.",
+   "data": [
+    "BEFORE THE ADDRESS CYCLE",
+    "ADDRESS CYCLE",
+    "DATA CYCLE",
+    "DATA CYCLE COMPLETED"
+   ]
+  },
+  {
+   "name": "BUSRQ (CPU internal)",
+   "wave": "01.........",
+   "node": ".q........."
+  },
+  {
+   "name": "IDB 0-15 (CPU internal)",
+   "wave": "x.=..=...=.",
+   "data": [
+    "PLXX [4]",
+    "A REG. [8]",
+    "DBR -> A [15]"
+   ]
+  },
+  {
+   "name": "BD 0-23",
+   "wave": "x..=.x.=.x.",
+   "data": [
+    "PLXX [5]",
+    "IDENT CODE [11]"
+   ]
+  },
+  {
+   "name": "BAPR. (CPU)",
+   "wave": "1..01......",
+   "node": "...a......."
+  },
+  {
+   "name": "BOUTIDENT (CPU)",
+   "wave": "1....0..1..",
+   "node": ".....b..d.."
+  },
+  {
+   "name": "BDRY (interface)",
+   "wave": "1......0.1.",
+   "node": ".......c.e."
+  }
+ ],
+ "edge": [
+  "q~>a [2] [3] BCU starts the cycle",
+  "a~>b [6] [8] [9]",
+  "b~>c [10] [11] code valid, BD -> DBR [12]",
+  "c~>d [13] INFERRED (Fig. IV.2.3)",
+  "d~>e"
+ ],
+ "head": {
+  "text": "Fig. IV.2.2 (p123): IDENT bus cycle as the CPU sees it"
+ },
+ "foot": {
+  "text": "[n] = step table row. High = idle, low = asserted (ND-100 bus lines are active low). Not to scale.",
+  "note": "BUSRQ is a CPU-internal request to the BCU; when it is removed is not drawn. BOUTIDENT/BDRY ends taken from Fig. IV.2.3."
+ },
+ "config": {
+  "hscale": 2
+ }
+}
