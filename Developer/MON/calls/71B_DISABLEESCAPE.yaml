@@ -91,7 +91,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: implemented
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_71B_DisableEscape.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_71B_DisableEscape.c
   last_updated: '2026-07-17'
 
   health_note: >-
@@ -119,7 +119,7 @@ emulation:
         (DFLAG.5IESC, default = escape ENABLED), escape_set, and escape_char (VESCAPE,
         default 033B / 0x1B).
       evidence: >-
-        Commit 68e290d, /home/ronny/repos/nd500x/src/libmon/mon_terminal_state.h -
+        Commit 68e290d, nd500x/src/libmon/mon_terminal_state.h -
         accessors mon_set/get_escape_enabled, mon_set/get_escape_char,
         mon_is_escape_break.
     - claim: >-
@@ -128,7 +128,7 @@ emulation:
         INPUT DATA; with escape ENABLED the same byte is treated as a USER BREAK
         (console->user_break() is invoked and the call returns error 3 / 003B).
       evidence: >-
-        /home/ronny/repos/nd500x/src/libmon/handlers/mon_1B_InByte.c -
+        nd500x/src/libmon/handlers/mon_1B_InByte.c -
         mon_is_escape_break(device_no, byte) gate. Commit 68e290d.
     - claim: >-
         THE DISPATCH PATH, byte-verified: MON 71B -> ENT14(072167B) -> GOTAB[71B] =
@@ -136,7 +136,7 @@ emulation:
         005711B = MCDES = 047020B, in segment 003-S3CP.
       evidence: >-
         dd if=044-S3IDPIT.bin bs=1 skip=1938 count=2 -> 4e 10. Carve
-        /mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/71B-DisableEscape/README.md
+        NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/71B-DisableEscape/README.md
         (CORRECTED 2026-07-15).
 
   unverified:
@@ -174,7 +174,7 @@ emulation:
   sources:
     - doc: 'SINTRAN III Monitor Calls (ND-860228.2 EN)'
       note: 'The manual body of this YAML.'
-    - doc: /mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/71B-DisableEscape/README.md
+    - doc: NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/71B-DisableEscape/README.md
       note: 'Dispatch carve (MCTAB[71B] = MCDES) and the honest "worker body not recoverable" caveat.'
   observed_calls:
     - caller: PLANC-500 probe MC27 (nd-lang), SINTRAN III VSX/500 L on nd100x with its emulated ND-5000 (lane
@@ -194,8 +194,8 @@ calling:
       - {name: DeviceNumber, loc: reg, regs: [T], kind: int16, source: {doc: manual, example: mac, note: 'LDT DEVNO'}}
     result: []
     return:
-      form: none
-      source: {doc: manual, example: mac, note: 'nothing after MON 71 in the example; whether the call skips is not known'}
+      form: no_skip
+      source: {doc: measured, note: 'nd-lang tests/moncall/golden/nd100/M71.out: devices 1, 0, 777B, 100B and 177777B came back at P+1 with A, D and X as loaded, T as loaded (the device); the manual MAC example has nothing after MON 71'}
   nd500:
     measured:
     - what: 'Devices 1, 0, 777B and 100B: normal return; -1 (37777777777B): K set, 174B (cases 01 to 05).'
@@ -209,9 +209,9 @@ calling:
     source: {doc: manual, example: assembly_500, note: 'CALLG DisableEscape, 1, DeviceNumber (no IF K in the example)'}
     handler_check:
       ndmonlib: src/handlers/mon_71B_DisableEscape.c
-      agrees: false
-      checked: '2026-11-30'
-      note: The handler takes 0 arguments as device 1 instead of 157B (ndmonlib BUGS.md M12).
+      agrees: true
+      checked: '2026-12-01'
+      note: Split into the generated entries and a work part; fewer than 1 argument now gives 157B, as every generated ND-500 entry does (before, device 1; ndmonlib BUGS.md M12).
 # Every change to this file since 2026-11-30: the field, the old and the new text, and why.
 changes:
   - date: '2026-11-30'
@@ -252,3 +252,8 @@ changes:
     old: '(not measured; the ND-100 skip not known)'
     new: 'ND-500: 174B for -1 only; ND-100: never skips, A unchanged'
     why: 'Measured (nd-lang tests/moncall M71); ndmonlib BUGS.md M15, fixed in ndmonlib'
+  - date: '2026-12-01'
+    field: calling.nd100.return, calling.nd500.handler_check
+    old: 'form: none (whether the call skips not known); handler_check agrees false'
+    new: 'form: no_skip from the measurement; handler_check agrees true'
+    why: 'The measured ND-100 cases (M71.out) all came back at P+1 with the registers as loaded; the handler was split into fetch, work and return so the ND-100 entry is generated. COB-GEN-C00 stops at 71B in the nd100x shell without it (nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 13).'
