@@ -388,6 +388,8 @@ READ, p. 111-118 / III-2-11..18.
 - "Device equal" enables a **3-to-8 decoder** on the register number. Its output clocks BD into an
   output register, or (together with `BINACK~` true) enables an input register onto BD (p. 116).
 
+Redrawn, with a 23-step table, phases, activity diagrams and timing: [Figure III.2.7 page](../../../Reference-Manuals/ND-06.016.01_NORD-100_Input_Output_System.figures/p113-fig-III.2.7.md).
+
 **Fig. III.2.7 in words (p. 113 / III-2-13, read at 400 dpi).** Two sides. Left: a column "CPU"
 with a dashed box "CPU - BUS HANDSHAKE LOGIC". Right: stacked boxes "PIO AND DMA INTERFACES", the
 front one holding "IOX CONTROL LOGIC". Signal lines between the sides, top to bottom:

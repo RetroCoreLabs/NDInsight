@@ -1,0 +1,53 @@
+{
+ "signal": [
+  {
+   "name": "PHASE",
+   "wave": "x3.7..4.x.",
+   "data": [
+    "ADDRESS CYCLE",
+    "DATA CYCLE",
+    "DATA CYCLE COMPLETED"
+   ]
+  },
+  {
+   "name": "BD 0-23",
+   "wave": "x=.x=...x.",
+   "data": [
+    "DEV. ADDR. [1]",
+    "A REGISTER [5]"
+   ],
+   "node": ".p..q....."
+  },
+  {
+   "name": "BAPR~ (CPU)",
+   "wave": "10.1......",
+   "node": ".a.r......"
+  },
+  {
+   "name": "BIOXE~ (CPU)",
+   "wave": "1...0..1..",
+   "node": "....b..d.."
+  },
+  {
+   "name": "BDRY~ (interface)",
+   "wave": "1.....0.1.",
+   "node": "......c.e."
+  }
+ ],
+ "edge": [
+  "a~>p [2] latch",
+  "a<->r [3] ~50 ns",
+  "b~>c [6] [8] [9] -> [10]",
+  "c~>d [11] [12]",
+  "d~>e [13]"
+ ],
+ "head": {
+  "text": "OUTPUT: A REGISTER -> BD -> SELECTED OUTPUT REG. (Figs. III.2.4, III.2.7)"
+ },
+ "foot": {
+  "text": "[n] = row n of the step table. High = idle, low = asserted (ND-100 bus lines are active low). Not to scale."
+ },
+ "config": {
+  "hscale": 3
+ }
+}

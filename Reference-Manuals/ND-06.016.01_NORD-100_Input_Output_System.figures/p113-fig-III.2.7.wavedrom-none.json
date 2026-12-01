@@ -1,0 +1,52 @@
+{
+ "signal": [
+  {
+   "name": "PHASE",
+   "wave": "x3.7.....",
+   "data": [
+    "ADDRESS CYCLE",
+    "DATA CYCLE (no interface answers)"
+   ]
+  },
+  {
+   "name": "BD 0-23",
+   "wave": "x=.x=....",
+   "data": [
+    "DEV. ADDR. [1]",
+    "A REGISTER [5]"
+   ]
+  },
+  {
+   "name": "BAPR~ (CPU)",
+   "wave": "10.1....."
+  },
+  {
+   "name": "BIOXE~ (CPU)",
+   "wave": "1...0....",
+   "node": "....a...."
+  },
+  {
+   "name": "BINPUT~ (interface)",
+   "wave": "1........",
+   "node": "......b.."
+  },
+  {
+   "name": "BDRY~ (interface)",
+   "wave": "1........",
+   "node": "......c.."
+  }
+ ],
+ "edge": [
+  "a~>b [6] -> [7] DO NOTHING",
+  "a~>c no BDRY from this interface"
+ ],
+ "head": {
+  "text": "NOT THIS INTERFACE: DEVICE EQUAL? = NO (Fig. III.2.7)"
+ },
+ "foot": {
+  "text": "What the CPU does if no interface answers is not in Fig. III.2.7: Any cycle longer than 8 us is aborted by the bus cycle timer and the bus released (chapter text, ND-100-BUS-CYCLES.md section 3). Fig. III.2.7 does not show it."
+ },
+ "config": {
+  "hscale": 3
+ }
+}

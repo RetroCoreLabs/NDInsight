@@ -1,0 +1,104 @@
+@startuml
+' ND-06.016.01 Fig. III.2.7 (PDF p113). [n] = row n of the step table (iox-steps.md).
+' Boxes marked "not in III.2.7" come from Fig. III.2.4 / III.2.5 or the chapter text.
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 0
+skinparam ArrowColor #000000
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.2
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #000000
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneTitleFontSize 13
+skinparam swimlaneWidth 250
+title IOX/IOXT INPUT on the NORD-100 bus (ND-06.016.01 Fig. III.2.7)\nCPU lane = the dashed CPU - BUS HANDSHAKE LOGIC frame. [n] = step table row.
+
+|CPU|
+start
+|NORD-100 BUS|
+:<color:#FFFFFF><b>ADDRESS CYCLE</b></color>
+<color:#FFFFFF>DEV. ADDR. -> IDB -> WDA -> BD</color>; <<#E0A800>>
+|CPU|
+:<back:#BFDFFF>[1]</back> IOX/IOXT DEVICE
+REGISTER ADDRESS
+DEV. ADDR. -> IDB -> WDA -> BD; <<#FFF2CC>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[1]</back> DEV. ADDR. ON BD (16 lines); <<#FFF2CC>>
+|CPU|
+:<back:#BFDFFF>[2]</back> ADDRESS VALID ON BD; <<#FFF2CC>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[2]</back> **BAPR** low; <<#FFF2CC>>
+|PIO/DMA INTERFACE - IOX CONTROL LOGIC|
+:<back:#BFDFFF>[2]</back> DEV. REG. ADDR. BUFFER
+latches BD on the BAPR leading edge; <<#FFF2CC>>
+|CPU|
+:<back:#BFDFFF>[3]</back> address held ~50 ns, BAPR high
+//not in III.2.7 (Fig. III.2.4)//; <<#FFF2CC>>
+|PIO/DMA INTERFACE - IOX CONTROL LOGIC|
+|NORD-100 BUS|
+:<color:#FFFFFF><b>DATA CYCLE</b></color>
+<color:#FFFFFF>A -> IDB -> WDA -> BD; ACCESSED REGISTER IS INPUT; BD-LINES ARE FREE FOR DATA</color>; <<#5B9A3C>>
+|PIO/DMA INTERFACE - IOX CONTROL LOGIC|
+:<back:#BFDFFF>[4]</back> WAIT FOR BIOXE
+//dashed box, reached by a dashed arrow//; <<#E2F0D9>>
+|CPU|
+:<back:#BFDFFF>[5]</back> - DATA VALID ON BD
+A -> IDB -> WDA -> BD; <<#E2F0D9>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[5]</back> DATA ON BD (16 lines) holds the A register; <<#E2F0D9>>
+|CPU|
+:<back:#BFDFFF>[6]</back> - START COMPARE; <<#E2F0D9>>
+|NORD-100 BUS|
+:<back:#BFDFFF>[6]</back> **BIOXE** low; <<#E2F0D9>>
+|PIO/DMA INTERFACE - IOX CONTROL LOGIC|
+if (<back:#BFDFFF>[7/8]</back> DEVICE EQUAL?) then (NO)
+  :<back:#BFDFFF>[7]</back> DO NOTHING; <<#E2F0D9>>
+  stop
+else (<back:#BFDFFF>[8]</back> YES - START IOX CYCLE)
+endif
+:<back:#BFDFFF>[8]</back> DECODE/SELECT
+DEVICE REGISTER; <<#E2F0D9>>
+:<back:#BFDFFF>[8]</back> INPUT REGISTER? -> YES (input register); <<#E2F0D9>>
+  |NORD-100 BUS|
+  :<back:#BFDFFF>[15]</back> **BINPUT** low; <<#E2F0D9>>
+  |PIO/DMA INTERFACE - IOX CONTROL LOGIC|
+  :<back:#BFDFFF>[15]</back> WAIT FOR BINACK
+  //dashed box//; <<#E2F0D9>>
+  |CPU|
+  :<back:#BFDFFF>[16]</back> BINPUT ACKNOWLEDGE
+  stop driving A on BD; <<#E2F0D9>>
+  |NORD-100 BUS|
+  :<back:#BFDFFF>[16]</back> **BINACK** low = BD free; <<#E2F0D9>>
+  |PIO/DMA INTERFACE - IOX CONTROL LOGIC|
+  :<back:#BFDFFF>[17]</back> INPUT REG. TO BD
+  (dashed select line to the register); <<#E2F0D9>>
+  :<back:#BFDFFF>[17]</back> **SELECTED INPUT REG.**; <<#E2F0D9>>
+  |NORD-100 BUS|
+  :<back:#BFDFFF>[17]</back> DATA ON BD (16 lines)
+  holds the selected input register; <<#E2F0D9>>
+  |PIO/DMA INTERFACE - IOX CONTROL LOGIC|
+  :<back:#BFDFFF>[18]</back> DATA VALID; <<#E2F0D9>>
+  |NORD-100 BUS|
+  :<back:#BFDFFF>[18]</back> **BDRY** low; <<#E2F0D9>>
+  |CPU|
+|NORD-100 BUS|
+:<color:#FFFFFF><b>DATA CYCLE COMPLETED</b></color>
+<color:#FFFFFF>INPUT DATA -> DBR -> A</color>; <<#D9731A>>
+|CPU|
+  :<back:#BFDFFF>[19]</back> TRANSFER COMPLETED
+  BDRY leading edge: BD -> DBR; <<#FCE4D6>>
+  :<back:#BFDFFF>[20]</back> RELEASE BUS
+  BIOXE high, BINACK high; <<#FCE4D6>>
+  |PIO/DMA INTERFACE - IOX CONTROL LOGIC|
+  :<back:#BFDFFF>[21]</back> BINPUT high, data off BD
+  //not in III.2.7 (Fig. III.2.5)//; <<#FCE4D6>>
+  :<back:#BFDFFF>[22]</back> BDRY high - bus released
+  //not in III.2.7; INFERRED cause BINACK high//; <<#FCE4D6>>
+  |CPU|
+  :<back:#BFDFFF>[23]</back> **A-REGISTER** <- DBR
+  (input data); <<#FCE4D6>>
+stop
+@enduml

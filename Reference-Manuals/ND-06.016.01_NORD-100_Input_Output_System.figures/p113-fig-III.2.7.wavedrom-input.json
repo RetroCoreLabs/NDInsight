@@ -1,0 +1,69 @@
+{
+ "signal": [
+  {
+   "name": "PHASE",
+   "wave": "x3.7.....4.x",
+   "data": [
+    "ADDRESS CYCLE",
+    "DATA CYCLE",
+    "DATA CYCLE COMPLETED"
+   ]
+  },
+  {
+   "name": "BD 0-23",
+   "wave": "x=.x=.x=...x",
+   "data": [
+    "DEV. ADDR. [1]",
+    "A REG. [5]",
+    "INPUT DATA [17]"
+   ],
+   "node": ".p.....q...."
+  },
+  {
+   "name": "BAPR~ (CPU)",
+   "wave": "10.1........",
+   "node": ".e.r........"
+  },
+  {
+   "name": "BIOXE~ (CPU)",
+   "wave": "1...0.....1.",
+   "node": "....a.....f."
+  },
+  {
+   "name": "BINPUT~ (interface)",
+   "wave": "1....0.....1",
+   "node": ".....b.....g"
+  },
+  {
+   "name": "BINACK~ (CPU)",
+   "wave": "1.....0...1.",
+   "node": "......c...h."
+  },
+  {
+   "name": "BDRY~ (interface)",
+   "wave": "1........0.1",
+   "node": ".........d.i"
+  }
+ ],
+ "edge": [
+  "e~>p [2] latch",
+  "e<->r [3] ~50 ns",
+  "a~>b [6] [8] [15]",
+  "b~>c [16]",
+  "c~>q [17]",
+  "q~>d [18]",
+  "d~>f [19] [20]",
+  "d~>h",
+  "f~>g [21]",
+  "h~>i [22]"
+ ],
+ "head": {
+  "text": "INPUT: SELECTED INPUT REG. -> BD -> A REGISTER (Figs. III.2.5, III.2.7)"
+ },
+ "foot": {
+  "text": "[n] = row n of the step table. High = idle, low = asserted (ND-100 bus lines are active low). Not to scale."
+ },
+ "config": {
+  "hscale": 3
+ }
+}
