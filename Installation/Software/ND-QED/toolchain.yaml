@@ -7,12 +7,23 @@ summary: The line editor QED, a 1-bank :PROG (and :BPUN on the same archive flop
 state:
   shell:
     result: runs
-    detail: nd100x --shell prints `QED 4.3` and its `*` prompt and reads commands; it stops only when the input ends.
+    detail: >-
+      nd100x --shell (2d5712a or later) runs the session A, three lines, L 1,3, L/HERE/, W "QTEST",
+      W"QTEST", W QTEST, W TEL, EX with the same text as lane 2 (20 WORDS WRITTEN; FILE ALREADY
+      EXISTS; NO SUCH FILE NAME) and writes the same QTEST:SYMB (41 bytes; kept on the host without
+      the parity bit and flagged ndfs.parity). QED opens, reports and closes its files with IOT
+      161042B, 161064B and 161043B, which SINTRAN answers as monitor calls 42B, 64B and 43B; before
+      2d5712a the shell ignored the IOT and every W printed "?".
     evidence:
-      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 13
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md sections 13 and 19
   lane2:
-    result: not tried
-    detail: No lane-2 run is recorded.
+    result: runs
+    detail: >-
+      SINTRAN III VSX/500 L, as SYSTEM: the same session gives 20 WORDS WRITTEN, FILE ALREADY EXISTS
+      and ?, 20 WORDS WRITTEN, NO SUCH FILE NAME and ?; QTEST:SYMB is 41 bytes with even parity in
+      every byte.
+    evidence:
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 19
 manuals:
   - id: ND-60.031.04
     title: QED User Manual

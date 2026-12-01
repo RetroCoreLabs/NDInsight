@@ -8,16 +8,22 @@ summary: >-
   compiler was found on any image). 2-bank :PROG on floppy 10536C00-1D.
 state:
   shell:
-    result: stops
+    result: runs
     detail: >-
-      nd100x --shell, with UE-ERMSG-EN-B:ERR and DDBTABLES-E00:VTM: draws its first screen
-      (`ND-100 COB-GEN ND-10536C00`, Input file, List file, Result file) and reads a file name with 310B;
-      a 7-byte name (odd count other than 1) stops 310B by name (not measured on SINTRAN).
+      nd100x --shell, with UE-ERMSG-EN-B00:ERR and DDBTABLES-E00:VTM of the floppy: draws its first screen
+      (`ND-100 COB-GEN ND-10536C00`, Input file, List file, Result file) and reads the input file name;
+      a name of a file that does not exist gives `No such file name` and the Input field again, as on
+      lane 2 (the same escape sequences). Not yet run with a real COBOL source.
     evidence:
-      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md sections 13, 14, 15
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md sections 13, 14, 15, 18, 19
   lane2:
-    result: not tried
-    detail: No full lane-2 run is recorded; probes measured the calls it makes (321B, 104B, 70B CC, 310B).
+    result: runs
+    detail: >-
+      As SYSTEM, terminal type 6, with the floppy's VTM and ERR files put as DDBTABLES-E:VTM and
+      UE-ERMSG-EN-B:ERR (under the floppy names the pack gives AMBIGUOUS FILE NAME for DDBTABLES-E:VTM).
+      ESC does not leave the screen.
+    evidence:
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 19
 manuals: []
 install: |
   Floppy `10536C00-1D` (archive) holds COB-GEN-C00:PROG, DDBTABLES-E00:VTM and UE-ERMSG-EN-B00:ERR. The
@@ -32,7 +38,7 @@ copy_out: |
   ```
   COB-GEN-C00.PROG into the root, the VTM and ERR files into `SYSTEM/`.
 faults:
-  - "310B with an odd byte count other than 1 is not measured on SINTRAN; the shell stops there by name."
+  - "On lane 2 the short names DDBTABLES-E:VTM and UE-ERMSG-EN-B:ERR are ambiguous when the pack holds other files that start with them; put the files under exactly those names."
 files:
   - name: (SYSTEM)COB-GEN-C00:PROG
     size: 155648

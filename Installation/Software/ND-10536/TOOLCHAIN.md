@@ -12,8 +12,8 @@ Back to the [compiler and tool overview](../toolchain/README.md). Product page: 
 
 | Where | State |
 |---|---|
-| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **stops**. nd100x --shell, with UE-ERMSG-EN-B:ERR and DDBTABLES-E00:VTM: draws its first screen (`ND-100 COB-GEN ND-10536C00`, Input file, List file, Result file) and reads a file name with 310B; a 7-byte name (odd count other than 1) stops 310B by name (not measured on SINTRAN). Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md sections 13, 14, 15. |
-| Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **not tried**. No full lane-2 run is recorded; probes measured the calls it makes (321B, 104B, 70B CC, 310B). |
+| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs**. nd100x --shell, with UE-ERMSG-EN-B00:ERR and DDBTABLES-E00:VTM of the floppy: draws its first screen (`ND-100 COB-GEN ND-10536C00`, Input file, List file, Result file) and reads the input file name; a name of a file that does not exist gives `No such file name` and the Input field again, as on lane 2 (the same escape sequences). Not yet run with a real COBOL source. Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md sections 13, 14, 15, 18, 19. |
+| Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **runs**. As SYSTEM, terminal type 6, with the floppy's VTM and ERR files put as DDBTABLES-E:VTM and UE-ERMSG-EN-B:ERR (under the floppy names the pack gives AMBIGUOUS FILE NAME for DDBTABLES-E:VTM). ESC does not leave the screen. Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 19. |
 
 No real ND hardware was used for any result on this page.
 
@@ -61,7 +61,7 @@ COB-GEN-C00.PROG into the root, the VTM and ERR files into `SYSTEM/`.
 
 ## Known faults and open questions
 
-- 310B with an odd byte count other than 1 is not measured on SINTRAN; the shell stops there by name.
+- On lane 2 the short names DDBTABLES-E:VTM and UE-ERMSG-EN-B:ERR are ambiguous when the pack holds other files that start with them; put the files under exactly those names.
 
 ---
 Data: [toolchain.yaml](toolchain.yaml). Check: `python3 Installation/Software/toolchain/check_toolchain_files.py`.

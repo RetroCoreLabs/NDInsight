@@ -12,8 +12,8 @@ Back to the [compiler and tool overview](../toolchain/README.md). Product page: 
 
 | Where | State |
 |---|---|
-| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs**. nd100x --shell prints `QED 4.3` and its `*` prompt and reads commands; it stops only when the input ends. Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 13. |
-| Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **not tried**. No lane-2 run is recorded. |
+| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs**. nd100x --shell (2d5712a or later) runs the session A, three lines, L 1,3, L/HERE/, W "QTEST", W"QTEST", W QTEST, W TEL, EX with the same text as lane 2 (20 WORDS WRITTEN; FILE ALREADY EXISTS; NO SUCH FILE NAME) and writes the same QTEST:SYMB (41 bytes; kept on the host without the parity bit and flagged ndfs.parity). QED opens, reports and closes its files with IOT 161042B, 161064B and 161043B, which SINTRAN answers as monitor calls 42B, 64B and 43B; before 2d5712a the shell ignored the IOT and every W printed "?". Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md sections 13 and 19. |
+| Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **runs**. SINTRAN III VSX/500 L, as SYSTEM: the same session gives 20 WORDS WRITTEN, FILE ALREADY EXISTS and ?, 20 WORDS WRITTEN, NO SUCH FILE NAME and ?; QTEST:SYMB is 41 bytes with even parity in every byte. Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 19. |
 
 No real ND hardware was used for any result on this page.
 

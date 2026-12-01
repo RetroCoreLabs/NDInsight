@@ -17,10 +17,12 @@ state:
       lane2-nd100.sh does ()9BEG, the text, )9END, )9EOF, )LINE, CR LF), else MAC reads past the end and
       stops with I/O-ERROR NO SUCH PAGE, on lane 2 too. Again byte-equal since nd100x 321b336 (the
       loader had put the program's last page, 177400B..177777B, into the page-table shadow memory).
-      FMAC-1408D, copied with its whole last page, runs to its IMAGE-FILE prompt. FMAC-1920C is
-      refused: the byte-count copy is one byte short of its last Bank 1 word.
+      FMAC-1408D, copied with its whole last page (the rest of the disc page after the byte count),
+      takes `"M5MACIMG:DATA"` at IMAGE-FILE and `)9ASSM MONRC:MAC,,"MONRC:BRF"`: 000000 DIAGNOSTICS and
+      a BRF byte-equal to the one FMAC-1408D wrote on lane 2. FMAC-1920C is refused: the byte-count copy
+      is one byte short of its last Bank 1 word.
     evidence:
-      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md sections 3, 7, 12, 14, 17
+      - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md sections 3, 7, 12, 14, 17, 19
   lane2:
     result: runs
     detail: FMAC-1408D is the assembler of ND5000.IMG and is used for the lane-2 probes; MAC-1415C assembles there.

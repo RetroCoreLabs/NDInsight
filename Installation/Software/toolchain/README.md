@@ -31,9 +31,9 @@ Two places a program runs here, neither real ND hardware: **the shell** (nd100x 
 | Product | Article | Versions | Files | In the shell | On lane 2 | Page |
 |---|---|---|---|---|---|---|
 | FTN (NORD FORTRAN) | ND-10023 | FTN-2090I (also FTN-2090H as :BPUN) | 2 | runs, byte-equal | runs | [ND-10023](../ND-10023/TOOLCHAIN.md) |
-| PED | ND-10080 | J (PED-ENG-J, "Version J - 1983-06-30") | 5 | stops | runs | [ND-10080](../ND-10080/TOOLCHAIN.md) |
+| PED | ND-10080 | J (PED-ENG-J, "Version J - 1983-06-30") | 5 | runs | runs | [ND-10080](../ND-10080/TOOLCHAIN.md) |
 | PLANC-100 | ND-10309 | C (version E banner), F00, A-I01, B-I01 | 4 | runs, byte-equal | runs | [ND-10309](../ND-10309/TOOLCHAIN.md) |
-| COB-GEN | ND-10536 | C00 | 3 | stops | not tried | [ND-10536](../ND-10536/TOOLCHAIN.md) |
+| COB-GEN | ND-10536 | C00 | 3 | runs | runs | [ND-10536](../ND-10536/TOOLCHAIN.md) |
 | CC-100 (ND-100 C) | ND-10760 | A | 6 | runs, byte-equal | runs | [ND-10760](../ND-10760/TOOLCHAIN.md) |
 | FORTRAN-100 | ND-210191 | F02 (works), E00, E-FORTRAN-100, G02 | 3 | runs, byte-equal | runs | [ND-210191](../ND-210191/TOOLCHAIN.md) |
 | BASIC (ND-100) | not known | not known (banner "BASIC COMPILER, JANUARY 85") | 1 | runs | runs | [ND-BASIC-100](../ND-BASIC-100/TOOLCHAIN.md) |
@@ -42,7 +42,7 @@ Two places a program runs here, neither real ND hardware: **the shell** (nd100x 
 | NDP compiler | not known | E (Version 5.3, AUGUST 1, 1986) | 3 | runs, byte-equal | runs | [ND-NDP](../ND-NDP/TOOLCHAIN.md) |
 | NPL (NORD PL) | not known | 1896D | 2 | runs | runs | [ND-NPL](../ND-NPL/TOOLCHAIN.md) |
 | PICASSO | not known | not known | 1 | runs, byte-equal | runs | [ND-PICASSO](../ND-PICASSO/TOOLCHAIN.md) |
-| QED | not known | 1644L (QED 4.3) | 2 | runs | not tried | [ND-QED](../ND-QED/TOOLCHAIN.md) |
+| QED | not known | 1644L (QED 4.3) | 2 | runs | runs | [ND-QED](../ND-QED/TOOLCHAIN.md) |
 
 ## How to add or change a product
 

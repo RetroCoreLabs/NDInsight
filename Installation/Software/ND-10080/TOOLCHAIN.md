@@ -12,7 +12,7 @@ Back to the [compiler and tool overview](../toolchain/README.md). Product page: 
 
 | Where | State |
 |---|---|
-| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **stops**. nd100x --shell, with UE-ERRORS-ENG-A:ERR and DDBTABLES-C:VTM: prints ` - ND Program Editor - Version J - 1983-06-30` and `PED:`, makes the same calls as lane 2 up to 143B, then (user index 0 against 11B on lane 2) calls 12B, 117B three times and 64B, prints two empty lines and leaves. Whether the user index is the reason is not known. Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md sections 13, 14. |
+| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs**. nd100x --shell as SYSTEM, with UE-ERRORS-ENG-A:ERR and DDBTABLES-C:VTM: with terminal type 0 (NDMON_TERMINAL_TYPE=0) it prints `Format error in 'DDB-TABLES:VTM' file`, ` - ND Program Editor - Version J - 1983-06-30` and `PED:`, takes EXIT, with the same input registers on every call as lane 2. With terminal type 6 (the shell's default) it prints empty lines and leaves, and so does lane 2 after `@SET-TERMINAL-TYPE,,6`. Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md sections 13, 14, 18, 19. |
 | Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **runs**. With the ERR file on the pack it asks the terminal type and draws its screen (`Line 1-20 Column 1-80 Region MAIN`, `PED:`). Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 14. |
 
 No real ND hardware was used for any result on this page.
@@ -70,7 +70,7 @@ PED-ENG-J.PROG goes into the root, the HELP, ERR and VTM files into `SYSTEM/`.
 
 ## Known faults and open questions
 
-- Shell: leaves after 64B where lane 2 reads the terminal (open; next step a lane-2 run as SYSTEM).
+- Data word 021627B ends 147410B in the shell and 147411B on lane 2, written during the reads and writes on file 100B; nothing seen depends on it, what writes it is not found (nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 19).
 - Fixed earlier: a 1-bank program gets page table 2 of zero pages under SINTRAN; nd100x now does the same (992bb21), before that PED's writes cleared its own code.
 
 ---

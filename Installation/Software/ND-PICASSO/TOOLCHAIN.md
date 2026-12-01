@@ -12,7 +12,7 @@ Back to the [compiler and tool overview](../toolchain/README.md). Product page: 
 
 | Where | State |
 |---|---|
-| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs, byte-equal**. nd100x --shell: banner, `=>`, and for the FORTRAN test source the same messages as lane 2; FOBJE.PICO (1024 bytes) byte-equal to lane 2. It prints a NUL byte 24 times in its statistics on both lanes. Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 11. |
+| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs, byte-equal**. nd100x --shell: banner, `=>`, and for the FORTRAN test source the same messages as lane 2; FOBJE.PICO (1024 bytes) byte-equal to lane 2. It prints a NUL byte 24 times in its statistics on both lanes. Given `HELP` at `=>` it asks `COMMAND:`; a COMPILE line typed there makes it open its work file PICASSO-01:WORK for sequential write, read it with 117B (126B, as SINTRAN gives), write the 25-byte help text of COMPILE (`COMPILE <inp,list,obj.>`) into the first file named on the line (FSRC:SYMB) and return to `=>`: the same on lane 2, and the file is byte-equal. Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md sections 11, 18, 19. |
 | Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **runs**. The reference for the shell run. Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 11. |
 
 No real ND hardware was used for any result on this page.
