@@ -12,7 +12,7 @@ Back to the [compiler and tool overview](../toolchain/README.md). Product page: 
 
 | Where | State |
 |---|---|
-| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs, byte-equal**. nd100x --shell: MAC-1415C assembles from the terminal and from a file (`)9ASSM MONQL:MAC,,"MOBJ:BRF"` gives 000000 DIAGNOSTICS and a BRF byte-equal to lane 2's). The source must carry even parity in bit 7, else MAC reports ILL. CHARACTER. FMAC-1408D loops at its start (`JMP I ,B -1`; the B SINTRAN gives it is not known). FMAC-1920C is refused: the file is one byte short of its last Bank 1 word. Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md sections 3, 7, 12, 14. |
+| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs, byte-equal**. nd100x --shell: MAC-1415C assembles from the terminal and from a file (`)9ASSM MONQL:MAC,,"MOBJ:BRF"` gives 000000 DIAGNOSTICS and a BRF byte-equal to lane 2's). The source must carry even parity in bit 7, else MAC reports ILL. CHARACTER, and must be wrapped as lane2-nd100.sh does ()9BEG, the text, )9END, )9EOF, )LINE, CR LF), else MAC reads past the end and stops with I/O-ERROR NO SUCH PAGE, on lane 2 too. Again byte-equal since nd100x 321b336 (the loader had put the program's last page, 177400B..177777B, into the page-table shadow memory). FMAC-1408D, copied with its whole last page, runs to its IMAGE-FILE prompt. FMAC-1920C is refused: the byte-count copy is one byte short of its last Bank 1 word. Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md sections 3, 7, 12, 14, 17. |
 | Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **runs**. FMAC-1408D is the assembler of ND5000.IMG and is used for the lane-2 probes; MAC-1415C assembles there. Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 7. |
 
 No real ND hardware was used for any result on this page.
@@ -71,7 +71,7 @@ the byte count, or the last word loses its low byte.
 
 ## Known faults and open questions
 
-- FMAC-1408D: start word 177777B holds `JMP I ,B -1`; under SINTRAN it runs, in the shell it loops. How SINTRAN starts it is not known.
+- MAC-1415C and FMAC-1408D: start word 177777B holds 125377B, JMP I *-1 (P-relative, indirect), which jumps through 177776B; B is not used. Words 177400B..177777B are program words, so a loader must put them in memory, not in the page-table shadow memory.
 - FMAC-1920C: 28791 bytes, one short of its last Bank 1 word; the shell loader refuses it. With the next byte of its last disc page it starts (inference that SINTRAN reads the whole page).
 - MAC-1415C, MAC-1628C and FMAC copies on different images differ in bytes (1325.img has its own MAC-1628C); which differences matter is not known.
 
