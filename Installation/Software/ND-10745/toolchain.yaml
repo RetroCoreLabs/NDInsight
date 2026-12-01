@@ -29,8 +29,11 @@ state:
       demo does not run: LINK-LOAD-ADA ends with NO SUCH PAGE; `COMPILE ADA-DEMO 1` stops in listing line 1.
       Install repeated 2026-12-01 on a fresh pack copy with the same result. Cause of NO SUCH PAGE, measured:
       LINK-LOAD-ADA turns the Programmed Trap on itself (`OTE1:=` 0FC011800H, bit 29) but SINTRAN's domain
-      table still holds OTE 0, so the swapper ends the program instead of handing it the trap. An emulator
-      gap (the CPU's own trap enables never reach the domain table); not fixed yet, see the fault below.
+      table still holds OTE 0, so the swapper ends the program instead of handing it the trap. Fixed in
+      nd100x 316c82d (the CPU's own trap enables are written into the domain table at every stop): the
+      swapper now restarts the loader with the trap set. It still ends with NO SUCH PAGE, for a second
+      emulator fault: its trap handler's page is not in memory, and that page fault is reported to
+      SINTRAN with the previous fault's code and segment, see the fault below.
     evidence:
       - nd-lang docs/measurements/ada-install-2026-12-01.md sections 3 and 4
       - nd-lang docs/measurements/ada-link-load-2026-12-01.md
@@ -102,7 +105,7 @@ copy_out: |
   DESC name, so the program is `ADA-COMPILER-A00`. Input on stdin (with `--script` the lines go to the
   shell, not the program). **Not in `~/ND500USERS`.**
 faults:
-  - "Lane 2: LINK-LOAD-ADA ends with NO SUCH PAGE at its first command. Measured cause: it reads page 0 of SCRATCH-SEG-01, an empty file it connected as segment 3 with MON 412B (access type 1); the swapper cannot supply the page. A program with the Programmed Trap (bit 29) on in the domain table is restarted into its trap handler; LINK-LOAD-ADA turns bit 29 on with OTE1:= (0FC011800H), but on nd100x that value stays inside the CPU and the domain table keeps 0, so the swapper ends it with error 18 (NO SUCH PAGE). Emulator gap, not ADA's fault; not fixed (where the real ND-5000 keeps a program-set OTE is not stated in the manual). nd-lang docs/measurements/ada-link-load-2026-12-01.md."
+  - "Lane 2: LINK-LOAD-ADA ends with NO SUCH PAGE at its first command. Measured cause: it reads page 0 of SCRATCH-SEG-01, an empty file it connected as segment 3 with MON 412B (access type 1); the swapper cannot supply the page. A program with the Programmed Trap (bit 29) on in the domain table is restarted into its trap handler; LINK-LOAD-ADA turns bit 29 on with OTE1:= (0FC011800H), but on nd100x that value stays inside the CPU and the domain table keeps 0, so the swapper ends it with error 18 (NO SUCH PAGE). Emulator gap, not ADA's fault. Fixed in nd100x 316c82d: OTE1/OTE2 are written into the domain table at every stop (when the real ND-5000 does it is not stated in the manual; the moment is an inference). The swapper then restarts the loader with PRT set and the trap is dispatched, but the handler (08022E22H) is on a page that is not in memory; that page fault reaches SINTRAN with the previous fault's code D and segment 14, the swapper counts it as the same fault again, and after 11 tries the loader still ends with NO SUCH PAGE. Open: nd-lang BUGS.md P13. nd-lang docs/measurements/ada-link-load-2026-12-01.md sections 11 and 12."
   - "Lane 2: `COMPILE ADA-DEMO 1` (listing on the terminal) stops after 79 columns of line 1; not known why."
   - "The linker's LINKER-AUTO-ADA:JOB loads (SYSTEM)ADA-LIB, which no floppy holds."
 files:
