@@ -120,7 +120,7 @@ IIC Register Value → Interrupt Source
 ### 3.2 Trigger Conditions
 
 #### Monitor Call (IIC=1)
-- **Instruction:** `MON nnn` (octal 161000-161377)
+- **Instruction:** `MON nnn` (octal 153000-153377)
 - **Purpose:** Synchronous system call from user program
 - **Example:** `MON 1` = Read file, `MON 2` = Write file
 
@@ -136,7 +136,7 @@ IIC Register Value → Interrupt Source
 
 #### Privileged Instruction (IIC=6)
 - **Trigger:** Execution of privileged instruction in user mode (Ring 1)
-- **Special Case:** Instructions `161000-161377` are treated as monitor calls
+- **Special Case:** IOT instructions `161000-161177` from a user program are treated as monitor calls 0-177B (mask `177600`, see the source below)
 - **Action:** Decode and dispatch if valid monitor call, else error
 
 ---
@@ -638,7 +638,7 @@ IIC06: IF ACTLV=ALEVL THEN              % PRIVILEGED INSTRUCTION
 
 **Special Case - Monitor Calls:**
 
-User programs execute `MON n` (octal `161000` + n), which are privileged instructions. The handler:
+`MON n` itself is opcode `153000` + n and goes to the monitor-call interrupt (IIC=1). Some programs (QED, for one) instead execute the IOT instruction `161000` + n (n = 0-177B), which is privileged in a user program. This handler turns that form into monitor call n:
 
 1. **Temporarily maps user PIT** as alternative PIT
 2. **Reads instruction** at `PERR` (faulting P-REG address)
