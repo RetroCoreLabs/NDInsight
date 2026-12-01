@@ -13,7 +13,7 @@ Back to the [compiler and tool overview](../toolchain/README.md). Product page: 
 | Where | State |
 |---|---|
 | Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs, byte-equal**. The compiler: nd500x --monitor (nd500x 3434757, ndmonlib 3e4fc31), private root with the ADA-COMMON files of a lane-2 install: `LIBRARY`, `CREATE-LIBRARY-PARTITION TEST`, `COMPILE ADA-DEMO 0` prints the same lines as lane 2 (NO DIAGNOSTICS, 2587 code bytes, 552 data bytes) and ADA-TEST-0000001:NRF is byte-equal to lane 2. TEST:ALIB differs only in the user name in it (the user each run was logged in as) and in date words. LINK-LOAD-ADA loads every unit into domain TEST (nd500x 0c056a2, ndmonlib 26f1dd0), and TEST, the Hanoi demo, asks "How many discs", draws all 15 moves for 4 discs and ends normally. No lane-2 run to compare it with: there the demo never runs (NO SUCH PAGE). Not the same as lane 2 yet: the first LINK-LOAD-ADA command answers "No such (ambiguous) domain" in the shell. Evidence: nd-lang docs/measurements/moncall-237b-214b-2026-12-01.md sections 3 and 4; nd-lang docs/measurements/ada-install-2026-12-01.md section 6. |
-| Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **fails**. Installed with ND's INSTALL-ADA-A00 on a pack with the reentrant ND-500-MONITOR and the LINKAGE-LOADER standard domain. `COMPILE ADA-DEMO 0` works (NO DIAGNOSTICS, 2587 code bytes). The demo does not run: LINK-LOAD-ADA ends with NO SUCH PAGE; `COMPILE ADA-DEMO 1` stops in listing line 1. Evidence: nd-lang docs/measurements/ada-install-2026-12-01.md sections 3 and 4. |
+| Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **fails**. Installed with ND's INSTALL-ADA-A00 on a pack with the reentrant ND-500-MONITOR and the LINKAGE-LOADER standard domain. `COMPILE ADA-DEMO 0` works (NO DIAGNOSTICS, 2587 code bytes). The demo does not run: LINK-LOAD-ADA ends with NO SUCH PAGE; `COMPILE ADA-DEMO 1` stops in listing line 1. Install repeated 2026-12-01 on a fresh pack copy with the same result. Cause of NO SUCH PAGE, measured: LINK-LOAD-ADA turns the Programmed Trap on itself (`OTE1:=` 0FC011800H, bit 29) but SINTRAN's domain table still holds OTE 0, so the swapper ends the program instead of handing it the trap. An emulator gap (the CPU's own trap enables never reach the domain table); not fixed yet, see the fault below. Evidence: nd-lang docs/measurements/ada-install-2026-12-01.md sections 3 and 4; nd-lang docs/measurements/ada-link-load-2026-12-01.md. |
 
 No real ND hardware was used for any result on this page.
 
@@ -206,7 +206,7 @@ File: [files/ADA-BLD-ENV-A00.MODE.txt](files/ADA-BLD-ENV-A00.MODE.txt)
 | `@CREATE-FILE TEST:ALIB,,` | the library partition file; the shell run needs it made beforehand |
 | `CREATE-LIBRARY-PARTITION TEST` | works in the shell and on lane 2 |
 | `COMPILE ADA-DEMO 1` | option 1 lists on the terminal; on lane 2 this stops in line 1, option 0 works |
-| `ADA-PROGRAM-LOAD HANOI TEST` | in LINK-LOAD-ADA; ends with NO SUCH PAGE on lane 2 |
+| `ADA-PROGRAM-LOAD HANOI TEST` | in LINK-LOAD-ADA; on lane 2 the loader already ends with NO SUCH PAGE at the first command (emulator gap, see faults) |
 | `@ND TEST` | runs the demo (never reached); the mode file says the display works only on a Tandberg terminal |
 
 <details><summary>Full text (bit 7 cleared, LF line ends)</summary>
@@ -287,6 +287,24 @@ DEFINE-STANDARD-DOMAIN LINK-LOAD-ADA,(ADA-COMMON)LINK-LOAD-ADA
 The installer leaves `ADA-INST-DD-A00:PROG` and `INSTALL-ADA:TEMP`, which its own X-COM-1:MODE meant
 to delete. Full steps: nd-lang docs/measurements/ada-install-2026-12-01.md section 7.
 
+Measured again 2026-12-01 on a fresh copy (same screens, `INSTALLATION COMPLETE` 13 minutes after the start, by the SINTRAN clock;
+the clock ran from 09:34:51 to 09:48:01). Then, logged in as ADA-TEST, the demo is compiled with:
+
+```
+@COPY-FILE "ADA-DEMO-A00:ADA",(ADA-COMMON)ADA-DEMO-A00:ADA
+@CREATE-FILE TEST:ALIB,0
+@ND ADA
+ADA :LIBRARY
+ADA.LIB :CREATE-LIBRARY-PARTITION TEST
+PARENT-LIBRARY-PARTITION-NAME:            (Return)
+ADA.LIB :EXIT
+ADA :COMPILE ADA-DEMO 0                   (*** NO DIAGNOSTICS ***, 2587 code bytes, 552 data bytes)
+ADA :EXIT
+```
+
+Without `@CREATE-FILE TEST:ALIB,0` first, CREATE-LIBRARY-PARTITION answers `NO SUCH FILE NAME TEST:ALIB`
+and asks `LIBRARY-PARTITION-NAME:` again (the demo MODE file makes the file).
+
 ## Copy out to the shell root
 
 After the lane-2 install, take off ADA-COMMON with no parity handling:
@@ -307,7 +325,7 @@ shell, not the program). **Not in `~/ND500USERS`.**
 
 ## Known faults and open questions
 
-- Lane 2: LINK-LOAD-ADA ends with NO SUCH PAGE while writing a file it has just made; whether nd100x/ND-5000 or ADA-LILO is at fault is not known.
+- Lane 2: LINK-LOAD-ADA ends with NO SUCH PAGE at its first command. Measured cause: it reads page 0 of SCRATCH-SEG-01, an empty file it connected as segment 3 with MON 412B (access type 1); the swapper cannot supply the page. A program with the Programmed Trap (bit 29) on in the domain table is restarted into its trap handler; LINK-LOAD-ADA turns bit 29 on with OTE1:= (0FC011800H), but on nd100x that value stays inside the CPU and the domain table keeps 0, so the swapper ends it with error 18 (NO SUCH PAGE). Emulator gap, not ADA's fault; not fixed (where the real ND-5000 keeps a program-set OTE is not stated in the manual). nd-lang docs/measurements/ada-link-load-2026-12-01.md.
 - Lane 2: `COMPILE ADA-DEMO 1` (listing on the terminal) stops after 79 columns of line 1; not known why.
 - The linker's LINKER-AUTO-ADA:JOB loads (SYSTEM)ADA-LIB, which no floppy holds.
 
