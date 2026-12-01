@@ -29,14 +29,15 @@ Three regions can appear in the file, at fixed file offsets:
 |---------------------|---------------------|---------------------------|-------------------------------------------------|
 | Header              | `0x00000`           | block 0, words 0..7       | Always                                          |
 | Bank 1 image (code) | `0x00200`           | block 1, word 0           | Always                                          |
-| Bank 2 image (data) | `0x20000`           | block 0o400, word 0       | Two-bank programs only (header word 4 != 0177777) |
+| Bank 2 image (data) | `0x20200`           | block 0o401, word 0       | Two-bank programs only (header word 4 != 0177777); see section 2.2 |
 | Debug area (earlier called data-bank-copy) | `0x40000` | block 0o1000, word 0 | header word 7 != 0 (a debug part was saved)  |
 
 Each region is padded with zero words up to the next region's start. The
 file is then truncated/padded to a SINTRAN page boundary at the end of the
 last region present.
 
-> **VERIFIED** for header, bank 1 and bank 2 from all test files.
+> **VERIFIED** for header and bank 1 from all test files; bank 2 at `0x20200` **MEASURED** under
+> SINTRAN III (section 2.2, 2026-12-01).
 > **INFERRED** for the data-bank-copy region from a single sample
 > (`xmsg-fido-l03.prog`). The real BRF-LINKER C01 calls this region the **debug** part, see
 > section 2.3 (checked 2026-10-12).
@@ -141,31 +142,31 @@ there is no bank 2) and **`Debug` (words 6, 7)**, each as first - last in octal.
   of the `EXTENDED` program (words 6, 7 set to 0; the part at `0x40000` zeroed; the file cut off at
   `0x40000`; word 7 = `077777`) all started and printed `HELLO, WORLD`.
 
-### 2.2 Why no second header at 0x20000
+### 2.2 Bank 2 starts at file offset 0x20200 (measured 2026-12-01)
 
-The community-circulated description claims that two-bank PROG files
-have a **second 7-word header at file offset 0x20000** followed by the
-bank-2 image at `0x20200`. The test file `xmsg-in-l03.prog`, which is
-unambiguously a two-bank PROG (bank-2 first/last in the main header are
-real values, and the bank-2 image data is present and the right size),
-shows that **the bytes at file offset 0x20000 are the start of the
-bank-2 image, not a header**:
+The file is the header block (`0x200` bytes), then the **whole** 64K-word address space of bank 1
+(`0x20000` bytes, so up to `0x20200`), then bank 2. There is no second header: the 256 words at
+`0x20000..0x201FF` are bank 1 addresses `0177400B..0177777B`.
 
-- Reading those bytes as a header gives nonsensical addresses
-  (`0o42516 0o42111 0o43015 ...`).
-- The data length from `0x20000` to end of file matches
-  `(B2 last - B2 first + 1)` words from the **main** header almost
-  exactly (within sector padding).
-- Loading bank 2 from `0x20000` with the size from the main header
-  produces a self-consistent image.
+Measured by Claude, 2026-12-01: `(SYSTEM)FORTRAN-100-F02:PROG` (bank 2 `000000B..027056B`) run under
+SINTRAN III VSX/500 L on nd100x (lane 2). Its data space was read at its first 321B call (nd100x
+`ND100X_GUEST_MON_DUMP`). 11756 of its 11823 words equal the file words from `0x20200` (the rest the
+program had written before the call); from `0x20000` only 800 are equal. A loader that took bank 2
+from `0x20000` made the program read its device numbers from the wrong words: in nd100x `--shell`
+it took device 0 for its terminal and printed nothing. From `0x20200` it compiles, and the `.BRF` it
+writes is byte-equal to the one SINTRAN gives (nd100x commit 5a2ea22).
 
-There is therefore **only one header**, at file offset 0. The
-"Header 2 at 0x20000" claim does not match real two-bank files in
-this corpus and is most likely a misreading of the format. Bank 2,
-when present, starts directly at file offset `0x20000` with no
-intervening header words.
+The files agree: `xmsg-in-l03.prog` (bank 2 `0..057511B`, 24394 words) is `0x2C094` bytes long, which
+is exactly `0x20200 + 2 * 24394`. Its bytes at `0x20000` are text (`ENDIF`, CR LF, `  2566  (`), the top of bank 1.
 
-> **VERIFIED** from `xmsg-in-l03.prog`.
+**Poisoned prior, deleted here:** this section said bank 2 starts at `0x20000` (VERIFIED from
+`xmsg-in-l03.prog`, because the bytes at `0x20000` do not read as a header and the length "almost"
+matched). That was wrong: the length matches `0x20200` exactly, and the bytes at `0x20000` are bank 1.
+The "community" description (a second header at `0x20000`, bank 2 at `0x20200`) had the bank 2 offset
+right; the 256 words before it are bank 1, not a header.
+
+Only bank 2 starting at virtual 0 was measured. That a bank 2 starting higher is also read from
+`0x20200` is an inference.
 
 ---
 
@@ -182,23 +183,22 @@ intervening header words.
 ### 3.2 Bank 2 (data bank, real two-bank programs)
 
 - Present iff `header[4] != 0177777`.
-- File offset: `0x20000` (= 256 SINTRAN blocks = 128 KiB = the maximum
-  size of bank 1: 64 Kw header-less + the 256-word header rounded up to
-  a 64 Kw boundary for alignment).
+- File offset: `0x20200` (the 256-word header block, then the 64K-word bank 1 address space;
+  section 2.2).
 - Length: `((header[5] - header[4]) + 1)` words.
 - Loaded at memory address `header[4]` in the **alternate** page table.
 - The application is expected to call `MON ALTON` early in initialisation
   so that the alternate page table is mapped and addressable.
 - There is **no Header 2** between bank 1 and bank 2; the bank-2 image
-  starts directly at `0x20000`.
+  starts directly at `0x20200`.
 
-Because bank 2 is sector-aligned at `0x20000`, the bank 1 region in a
+Because bank 2 starts at the fixed offset `0x20200`, the bank 1 region in a
 two-bank file may have a substantial zero hole between the end of the
 bank-1 image and the start of bank 2. This hole is part of the file
 and must be preserved when copying the file (in particular, FTP in
 ASCII mode will mangle it).
 
-> **VERIFIED** from `xmsg-in-l03.prog`.
+> **MEASURED** 2026-12-01 (section 2.2).
 
 ### 3.3 Data-bank-copy area (the debug part, see 2.3)
 
@@ -296,11 +296,11 @@ File size: 180372 bytes (`0x2c094`).
 Bank 1: `0177543` words = 32611 words from file offset `0x200`
 into normal-page-table address 0.
 
-Bank 2: `057512` words = 24394 words from file offset `0x20000`
+Bank 2: `057512` words = 24394 words from file offset `0x20200`
 into alternate-page-table address 0.
 
 This file has a zero hole between the end of bank 1 (around
-`0x10800`) and the start of bank 2 at `0x20000`.
+`0x10800`) and the start of bank 2 at `0x20200`.
 
 ### 4.4 `xmsg-fido-l03.prog` - one-bank PROG with `*DATA-BANK-COPY`
 
@@ -355,7 +355,7 @@ load into normal-page memory at address b1_first
 # Bank 2 - real two-bank programs
 if b2_first != 0o177777:
     b2_words = (b2_last - b2_first) + 1
-    read b2_words 16-bit big-endian words from file offset 0x20000
+    read b2_words 16-bit big-endian words from file offset 0x20200
     load into alternate-page memory at address b2_first
 
 # Data-bank-copy - one-bank programs built with *DATA-BANK-COPY
