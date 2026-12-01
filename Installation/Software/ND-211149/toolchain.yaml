@@ -18,10 +18,15 @@ state:
       `#include <500-stdio.h>` and a string.h program compile, link and run. fopen for writing runs
       since ndmonlib f65f455 (nd500x ac3101c), which keeps each file's access word and builds 237B
       SFACC: the 237B test program FW prints `OPEN 1` and `END` as on lane 2, and FW1:SYMB (5 bytes
-      `ABC` CR LF) gets public R, friend R, own RWACD, as lane 2 gave it. A wider stdio program
-      (fopen w/r/a, fprintf, fputs, getc, feof, ferror, fileno) runs to the end; its read-back counts
-      (12 bytes of 14, feof 0 after EOF, putchar printed nothing) were not compared with lane 2.
+      `ABC` CR LF) gets public R, friend R, own RWACD, as lane 2 gave it. The stdio program FS
+      (fopen w/r, fprintf, getc, feof, ferror, fileno, putchar) gives the same console bytes as on
+      lane 2 since 500-STDIO:H has NC-LIB-A06's own FILE layout (28 bytes, _NFILE 32), read from the
+      library's code and data: putchar and fprintf(stdout) print, fileno(stdout) is 1, feof is 1
+      after the end. getc counts 12 of the file's 14 bytes on both (a CR LF read as one LF,
+      inference). The empty line before `program ... terminated` is NC-LIB's own text, which starts
+      with CR LF.
     evidence:
+      - nd-lang docs/measurements/stdio-fs-2026-12-01.md
       - nd-lang docs/measurements/nc-hello-2026-11-30.md
       - nd-lang docs/measurements/nd500-c-headers-2026-12-01.md
       - nd-lang docs/measurements/file-access-2026-12-01.md
@@ -95,7 +100,7 @@ copy_out: |
 faults:
   - "No ND-500 C header file exists on any image read (nd-lang docs/BUGS.md P11). The nine hand-made files are NOT ORIGINAL; replace them when the real ones turn up."
   - "NC does not put `500-` in front of an angle-bracket include name, unlike what ND-60.214.01 section 5.4 says for CC-500 (measured, nd-lang docs/measurements/nd500-c-headers-2026-12-01.md section 3)."
-  - "Whether the `_iobuf` layout of the hand-made 500-STDIO:H matches NC-LIB is not measured: in the shell a getc loop counted 12 of 14 bytes, feof gave 0 after EOF and putchar printed nothing (nd-lang docs/measurements/file-access-2026-12-01.md section 5); the same program has not been run on lane 2."
+  - "NC-LIB reads a CR LF from a file as one LF in getc (12 of 14 bytes of `LINE 42` CR LF `TWO` CR LF, the same on lane 2; inference from the count, GETC's code not fully decoded). nd-lang docs/measurements/stdio-fs-2026-12-01.md."
   - "NC writes FORTRAN's language code 1 into its NRF, so the linker runs LINKER-AUTO-FORT:JOB for C (nd-lang docs/measurements/linker-auto-job-2026-12-01.md; linker page)."
   - "C fed to NC must be K&R 1978 style; ANSI prototypes are refused (~/ND500USERS/README.md)."
   - "Shell root: SYSTEM/DDBTABLES-G06.VTM (72185 bytes) is one byte shorter than the ND5000.IMG and floppy copy (72186) and SYSTEM/UE-ERMSG-EN-C06.ERR matches neither the floppy nor BD.IMG; both came from the nd500x repository's GUEST folder (populate-system.sh). Found by check_toolchain_files.py 2026-12-01; not changed."
@@ -163,12 +168,12 @@ files:
     shell:
       - {kind: nd500users, path: SYSTEM/USLIB3.NRF}
   - name: (C-INCLUDE)500-STDIO:H
-    size: 1751
-    md5: eec26573647947ad042e17066660ba27
+    size: 3685
+    md5: c4532b684809fbef1f669ccb5acf47b1
     content: text
     parity: plain
     original: false
-    purpose: "MADE BY HAND from 100-STDIO:H (floppy 10760A00-1). BUFSIZ 1024 and _NFILE 20 are the ND-100 values."
+    purpose: "MADE BY HAND from 100-STDIO:H (floppy 10760A00-1); the FILE layout (28 bytes), _NFILE 32, BUFSIZ 2048 and the flag bits are read from NC-LIB-A06's code and data (nd-lang docs/measurements/stdio-fs-2026-12-01.md section 3)."
     sources:
       - {kind: nd-lang, path: tools/image/nd500-c-include/500-STDIO.H, note: "master, plain text with LF; installed copy has even parity and CR LF"}
   - name: (C-INCLUDE)500-CTYPE:H
