@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="470" viewBox="0 0 720 470" font-family="Helvetica, Arial, sans-serif"><title>C.3 Switches on memory modules (3005)</title>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#000"/></marker></defs>
+<rect width="720" height="470" fill="#fff"/>
+<text x="360" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#000">C.3 SWITCHES ON MEMORY MODULES (3005)</text>
+<rect x="30" y="140" width="650" height="290" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="50" y="426" width="120" height="26" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="110" y="444" text-anchor="middle" font-size="12" fill="#000">C</text>
+<rect x="651.5" y="401" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="660" y="414" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">6</text>
+<rect x="190" y="140" width="24" height="38" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="202,148 214,122" fill="none" stroke="#000" stroke-width="3"/>
+<rect x="181.5" y="191" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="190" y="204" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<path d="M234,164 L234,152 A6,6 0 0 1 246,152 L246,164 z" fill="#fff" stroke="#000"/>
+<polyline points="237,164 235,172" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="243,164 245,172" fill="none" stroke="#000" stroke-width="1"/>
+<path d="M256,164 L256,152 A6,6 0 0 1 268,152 L268,164 z" fill="#fff" stroke="#000"/>
+<polyline points="259,164 257,172" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="265,164 267,172" fill="none" stroke="#000" stroke-width="1"/>
+<path d="M314,164 L314,152 A6,6 0 0 1 326,152 L326,164 z" fill="#fff" stroke="#000"/>
+<polyline points="317,164 315,172" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="323,164 325,172" fill="none" stroke="#000" stroke-width="1"/>
+<path d="M336,164 L336,152 A6,6 0 0 1 348,152 L348,164 z" fill="#fff" stroke="#000"/>
+<polyline points="339,164 337,172" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="345,164 347,172" fill="none" stroke="#000" stroke-width="1"/>
+<path d="M358,164 L358,152 A6,6 0 0 1 370,152 L370,164 z" fill="#fff" stroke="#000"/>
+<polyline points="361,164 359,172" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="367,164 369,172" fill="none" stroke="#000" stroke-width="1"/>
+<path d="M380,164 L380,152 A6,6 0 0 1 392,152 L392,164 z" fill="#fff" stroke="#000"/>
+<polyline points="383,164 381,172" fill="none" stroke="#000" stroke-width="1"/>
+<polyline points="389,164 391,172" fill="none" stroke="#000" stroke-width="1"/>
+<rect x="242.5" y="191" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="251" y="204" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">2</text>
+<rect x="344.5" y="191" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="353" y="204" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">3</text>
+<rect x="420" y="140" width="45" height="44" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="465" y="140" width="45" height="44" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="442" y="167" text-anchor="middle" font-size="11" fill="#000">MS</text>
+<text x="487" y="167" text-anchor="middle" font-size="11" fill="#000">LS</text>
+<polyline points="442,100 442,138" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<polyline points="442,100 487,100 487,138" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="465" y="70" text-anchor="middle" font-size="11" fill="#000">LOWER</text>
+<text x="465" y="85" text-anchor="middle" font-size="11" fill="#000">LIMIT</text>
+<rect x="456.5" y="191" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="465" y="204" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">4</text>
+<rect x="530" y="140" width="70" height="34" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M535,140 A10,8 0 0 1 555,140" fill="#fff" stroke="#000"/>
+<path d="M555,140 A10,8 0 0 1 575,140" fill="#fff" stroke="#000"/>
+<path d="M575,140 A10,8 0 0 1 595,140" fill="#fff" stroke="#000"/>
+<polyline points="620,100 565,100 565,130" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="590" y="70" text-anchor="middle" font-size="11" fill="#000">UPPER</text>
+<text x="590" y="85" text-anchor="middle" font-size="11" fill="#000">LIMIT</text>
+<rect x="556.5" y="191" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="565" y="204" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">5</text>
+</svg>

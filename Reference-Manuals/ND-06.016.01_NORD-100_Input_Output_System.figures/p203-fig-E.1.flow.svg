@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="520" viewBox="0 0 820 520" font-family="Arial, sans-serif" font-size="13">
+<rect width="820" height="520" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,0L10,5L0,10z"/></marker></defs>
+<rect x="40" y="60" width="640" height="400" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="60" y="52" width="140" height="14" fill="#fff" stroke="#000"/><text x="60" y="40">plug A</text>
+<rect x="290" y="52" width="140" height="14" fill="#fff" stroke="#000"/><text x="290" y="40">plug B</text>
+<rect x="520" y="52" width="140" height="14" fill="#fff" stroke="#000"/><text x="520" y="40">plug C</text>
+<text x="650" y="95" font-size="11">A</text>
+<text x="650" y="140" font-size="11">B</text>
+<text x="650" y="185" font-size="11">C</text>
+<text x="650" y="230" font-size="11">D</text>
+<text x="650" y="275" font-size="11">E</text>
+<text x="650" y="320" font-size="11">F</text>
+<text x="650" y="365" font-size="11">G</text>
+<text x="650" y="410" font-size="11">H</text>
+<path d="M700,70 Q715,70 715,260 L725,268 L715,276 Q715,450 700,450" fill="none" stroke="#000"/>
+<text x="735" y="250">rows</text><text x="735" y="266">marked</text><text x="735" y="282">with</text><text x="735" y="298">letters</text>
+<circle cx="650" cy="430" r="2" fill="#000"/>
+<circle cx="628" cy="430" r="2" fill="#000"/>
+<circle cx="606" cy="430" r="2" fill="#000"/>
+<circle cx="584" cy="430" r="2" fill="#000"/>
+<circle cx="562" cy="430" r="2" fill="#000"/>
+<circle cx="540" cy="430" r="2" fill="#000"/>
+<circle cx="518" cy="430" r="2" fill="#000"/>
+<circle cx="496" cy="430" r="2" fill="#000"/>
+<circle cx="474" cy="430" r="2" fill="#000"/>
+<circle cx="452" cy="430" r="2" fill="#000"/>
+<circle cx="430" cy="430" r="2" fill="#000"/>
+<circle cx="408" cy="430" r="2" fill="#000"/>
+<circle cx="386" cy="430" r="2" fill="#000"/>
+<circle cx="364" cy="430" r="2" fill="#000"/>
+<circle cx="342" cy="430" r="2" fill="#000"/>
+<circle cx="320" cy="430" r="2" fill="#000"/>
+<circle cx="298" cy="430" r="2" fill="#000"/>
+<circle cx="276" cy="430" r="2" fill="#000"/>
+<circle cx="254" cy="430" r="2" fill="#000"/>
+<circle cx="232" cy="430" r="2" fill="#000"/>
+<circle cx="210" cy="430" r="2" fill="#000"/>
+<circle cx="188" cy="430" r="2" fill="#000"/>
+<circle cx="166" cy="430" r="2" fill="#000"/>
+<circle cx="144" cy="430" r="2" fill="#000"/>
+<circle cx="122" cy="430" r="2" fill="#000"/>
+<circle cx="100" cy="430" r="2" fill="#000"/>
+<circle cx="78" cy="430" r="2" fill="#000"/>
+<circle cx="56" cy="430" r="2" fill="#000"/>
+<text x="56" y="450" font-size="11" text-anchor="middle">28</text>
+<text x="452" y="450" font-size="11" text-anchor="middle">10</text>
+<text x="474" y="450" font-size="11" text-anchor="middle">9</text>
+<text x="496" y="450" font-size="11" text-anchor="middle">8</text>
+<text x="650" y="450" font-size="11" text-anchor="middle">1</text>
+<rect x="467" y="270" width="14" height="30" fill="#000"/>
+<line x1="481" y1="270" x2="680" y2="270" stroke="#000" stroke-dasharray="6 4"/><line x1="481" y1="300" x2="680" y2="300" stroke="#000" stroke-dasharray="6 4"/>
+<line x1="467" y1="300" x2="467" y2="425" stroke="#000" stroke-dasharray="4 4"/><line x1="481" y1="300" x2="481" y2="425" stroke="#000" stroke-dasharray="4 4"/>
+<text x="260" y="200">This integrated circuit</text><text x="260" y="222">is placed in position 9E</text>
+<line x1="330" y1="230" x2="464" y2="280" stroke="#000" stroke-width="2" marker-end="url(#a)"/>
+<path d="M40,470 Q40,480 300,480 L360,490 L420,480 Q680,480 680,470" fill="none" stroke="#000"/>
+<text x="360" y="510" text-anchor="middle">columns marked with numbers</text>
+</svg>

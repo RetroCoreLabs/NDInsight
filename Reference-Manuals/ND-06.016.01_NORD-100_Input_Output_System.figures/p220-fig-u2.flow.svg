@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="190" viewBox="0 0 680 190" font-family="Arial" font-size="13">
+<rect width="680" height="190" fill="white"/>
+<text x="20" y="40">BD  0-23</text>
+<line x1="130" y1="35" x2="330" y2="35" stroke="black" stroke-width="1.6"/>
+<polygon points="330,35 350,22 460,22 480,35 460,48 350,48" fill="none" stroke="black" stroke-width="1.6"/>
+<text x="405" y="40" text-anchor="middle">DATA</text>
+<line x1="480" y1="35" x2="660" y2="35" stroke="black" stroke-width="1.6"/>
+<path d="M130,60 q0,8 8,8 L223.0,68 q6,0 6,8 q0,-8 6,-8 L320,68 q8,0 8,-8" fill="none" stroke="black"/>
+<path d="M332,60 q0,8 8,8 L399.0,68 q6,0 6,8 q0,-8 6,-8 L470,68 q8,0 8,-8" fill="none" stroke="black"/>
+<path d="M482,60 q0,8 8,8 L565.0,68 q6,0 6,8 q0,-8 6,-8 L652,68 q8,0 8,-8" fill="none" stroke="black"/>
+<text x="170" y="110">NO</text><text x="170" y="126">INFORMATION</text>
+<text x="370" y="110">BD - LINES</text><text x="370" y="126">CONTAINS</text><text x="370" y="142">DATA</text>
+<text x="520" y="110">NO INFORMATION</text>
+</svg>

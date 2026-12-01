@@ -1,0 +1,29 @@
+{
+ "signal": [
+  {
+   "name": "BD 0-23",
+   "wave": "z.=.z.",
+   "data": [
+    "DATA"
+   ]
+  },
+  {
+   "name": "meaning",
+   "wave": "=.=.=.",
+   "data": [
+    "NO INFORMATION",
+    "BD-LINES CONTAINS DATA",
+    "NO INFORMATION"
+   ]
+  }
+ ],
+ "head": {
+  "text": "BD0-23 convention (ND-06.016.01 p220, no figure number)"
+ },
+ "foot": {
+  "text": "ND draws the no-information parts as one plain middle line; the box is the time the lines carry DATA. Not to scale."
+ },
+ "config": {
+  "hscale": 2
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "signal": [
+  {
+   "name": "BREQ0 (active low)",
+   "wave": "1.0.1.",
+   "node": ".a.b.."
+  },
+  {
+   "name": "BREQ1 (active high)",
+   "wave": "0.1.0.",
+   "node": ".c.d.."
+  },
+  {
+   "name": "state",
+   "wave": "x.=.x.",
+   "data": [
+    "ACTIVE"
+   ]
+  }
+ ],
+ "edge": [
+  "a-|c LEADING EDGE [1]",
+  "b-|d TRAILING EDGE [2]"
+ ],
+ "head": {
+  "text": "Control signal convention (ND-06.016.01 p220, no figure number)"
+ },
+ "foot": {
+  "text": "[n] = row of the mark table. BREQ0 = NOT BREQ1. Grey (x) in the state row = NOT ACTIVE. Not to scale."
+ },
+ "config": {
+  "hscale": 2
+ }
+}

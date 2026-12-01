@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="420" viewBox="0 0 700 420" font-family="Helvetica, Arial, sans-serif"><title>C.1 Switches on the CPU module (3002)</title>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#000"/></marker></defs>
+<rect width="700" height="420" fill="#fff"/>
+<text x="350" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#000">C.1 SWITCHES ON THE CPU MODULE (3002)</text>
+<rect x="40" y="120" width="600" height="260" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="70.0" y="376" width="173.33333333333334" height="26" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="156.66666666666669" y="394" text-anchor="middle" font-size="12" fill="#000">C</text>
+<rect x="253.33333333333334" y="376" width="173.33333333333334" height="26" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="340.0" y="394" text-anchor="middle" font-size="12" fill="#000">B</text>
+<rect x="436.6666666666667" y="376" width="173.33333333333334" height="26" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="523.3333333333334" y="394" text-anchor="middle" font-size="12" fill="#000">A</text>
+<rect x="617.5" y="353" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="626" y="366" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">4</text>
+<rect x="250" y="120" width="40" height="44" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<rect x="290" y="120" width="40" height="44" rx="0" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<polyline points="330,70 270,70 270,120" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="338" y="74" text-anchor="start" font-size="12" fill="#000">ALD</text>
+<polyline points="400,92 310,92 310,120" fill="none" stroke="#000" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="408" y="96" text-anchor="start" font-size="12" fill="#000">CONSOLE</text>
+<rect x="241.5" y="61" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="250" y="74" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">1</text>
+<rect x="361.5" y="83" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="370" y="96" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">2</text>
+<rect x="301.5" y="171" width="17" height="18" rx="9" fill="#BFDFFF" stroke="#1f4e9e" stroke-width="0.8"/>
+<text x="310" y="184" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e6b">3</text>
+</svg>

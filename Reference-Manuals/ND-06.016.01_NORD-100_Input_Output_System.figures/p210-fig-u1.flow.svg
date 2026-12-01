@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="620" viewBox="0 0 760 620" font-family="Arial, sans-serif" font-size="13">
+<rect width="760" height="620" fill="#fff"/>
+<text x="40" y="30">COMPONENT SIDE</text>
+<path d="M40,40 L420,40 L420,370 L40,370 Z" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="410" y="50" width="22" height="70" fill="#fff" stroke="#000"/><text x="421" y="90" text-anchor="middle">A</text>
+<rect x="410" y="170" width="22" height="70" fill="#fff" stroke="#000"/><text x="421" y="210" text-anchor="middle">B</text>
+<rect x="410" y="290" width="22" height="70" fill="#fff" stroke="#000"/><text x="421" y="330" text-anchor="middle">C</text>
+<text x="380" y="56" font-size="11">cba</text>
+<line x1="384" y1="62" x2="384" y2="115" stroke="#000" stroke-dasharray="3 3"/>
+<line x1="392" y1="62" x2="392" y2="115" stroke="#000" stroke-dasharray="3 3"/>
+<line x1="400" y1="62" x2="400" y2="115" stroke="#000" stroke-dasharray="3 3"/>
+<polygon points="490,85 505,70 545,70 560,85 545,100 505,100" fill="#fff" stroke="#000"/>
+<rect x="490" y="190" width="70" height="32" fill="#fff" stroke="#000"/>
+<ellipse cx="525" cy="325" rx="36" ry="17" fill="#fff" stroke="#000"/>
+<text x="575" y="320">NORD-100</text><text x="575" y="338">BACKPLANE (BUS)</text>
+<text x="60" y="420" text-decoration="underline">Example:</text>
+<text x="60" y="465">DB 15<tspan baseline-shift="sub" font-size="10">0</tspan></text>
+<ellipse cx="190" cy="460" rx="36" ry="16" fill="#fff" stroke="#000"/>
+<text x="190" y="465" text-anchor="middle">Ca.23</text><line x1="226" y1="460" x2="276" y2="460" stroke="#000"/>
+<text x="60" y="520">RDAT 7<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<polygon points="154,515 168,501 212,501 226,515 212,529 168,529" fill="#fff" stroke="#000"/>
+<text x="190" y="520" text-anchor="middle">Ab12</text><line x1="226" y1="515" x2="276" y2="515" stroke="#000"/>
+<text x="60" y="575">CH. 6<tspan baseline-shift="sub" font-size="10"></tspan></text>
+<rect x="156" y="555" width="68" height="30" fill="#fff" stroke="#000"/>
+<text x="190" y="575" text-anchor="middle">Bc18</text><line x1="226" y1="570" x2="276" y2="570" stroke="#000"/>
+</svg>

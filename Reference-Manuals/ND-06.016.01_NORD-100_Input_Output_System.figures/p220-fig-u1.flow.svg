@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="Arial" font-size="13">
+<rect width="640" height="300" fill="white"/>
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="black"/></marker>
+<marker id="dh" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="black"/></marker></defs>
+<text x="220" y="30" text-anchor="middle">LEADING EDGE</text>
+<text x="350" y="30" text-anchor="middle">TRAILING EDGE</text>
+<line x1="250" y1="38" x2="250" y2="84" stroke="black" stroke-dasharray="4,4" marker-end="url(#dh)"/>
+<line x1="380" y1="38" x2="380" y2="84" stroke="black" stroke-dasharray="4,4" marker-end="url(#dh)"/>
+<text x="20" y="100">BREQ<tspan font-size="10" dy="4">0</tspan></text>
+<polyline points="100,94 250,94 250,124 380,124 380,94 540,94" fill="none" stroke="black" stroke-width="1.6"/>
+<line x1="160" y1="94" x2="100" y2="94" stroke="black" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="20" y="190">BREQ<tspan font-size="10" dy="4">1</tspan></text>
+<polyline points="100,184 250,184 250,154 380,154 380,184 540,184" fill="none" stroke="black" stroke-width="1.6"/>
+<line x1="160" y1="184" x2="100" y2="184" stroke="black" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M100,196 q0,8 8,8 L168.0,204 q6,0 6,8 q0,-8 6,-8 L240,204 q8,0 8,-8" fill="none" stroke="black"/>
+<path d="M252,196 q0,8 8,8 L309.0,204 q6,0 6,8 q0,-8 6,-8 L370,204 q8,0 8,-8" fill="none" stroke="black"/>
+<path d="M382,196 q0,8 8,8 L455.0,204 q6,0 6,8 q0,-8 6,-8 L532,204 q8,0 8,-8" fill="none" stroke="black"/>
+<text x="140" y="240">NOT</text><text x="140" y="256">ACTIVE</text>
+<text x="292" y="256">ACTIVE</text>
+<text x="420" y="240">NOT</text><text x="420" y="256">ACTIVE</text>
+</svg>

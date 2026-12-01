@@ -1,0 +1,665 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="762" height="750" viewBox="0 0 762 750" font-family="Courier New, monospace" font-size="13">
+<rect x="0" y="0" width="762" height="750" fill="white"/>
+<rect x="1" y="1" width="40" height="44" fill="#F2F2F2" stroke="black"/>
+<text x="21.0" y="28.0" text-anchor="middle" font-weight="bold">pin</text>
+<rect x="41" y="1" width="120" height="44" fill="#F2F2F2" stroke="black"/>
+<text x="101.0" y="28.0" text-anchor="middle" font-weight="bold">a</text>
+<rect x="161" y="1" width="60" height="44" fill="#F2F2F2" stroke="black"/>
+<text x="191.0" y="28.0" text-anchor="middle" font-weight="bold">SOURCE</text>
+<rect x="221" y="1" width="60" height="44" fill="#F2F2F2" stroke="black"/>
+<text x="251.0" y="28.0" text-anchor="middle" font-weight="bold">USED</text>
+<rect x="281" y="1" width="120" height="44" fill="#F2F2F2" stroke="black"/>
+<text x="341.0" y="28.0" text-anchor="middle" font-weight="bold">b</text>
+<rect x="401" y="1" width="60" height="44" fill="#F2F2F2" stroke="black"/>
+<text x="431.0" y="28.0" text-anchor="middle" font-weight="bold">SOURCE</text>
+<rect x="461" y="1" width="60" height="44" fill="#F2F2F2" stroke="black"/>
+<text x="491.0" y="28.0" text-anchor="middle" font-weight="bold">USED</text>
+<rect x="521" y="1" width="120" height="44" fill="#F2F2F2" stroke="black"/>
+<text x="581.0" y="28.0" text-anchor="middle" font-weight="bold">c</text>
+<rect x="641" y="1" width="60" height="44" fill="#F2F2F2" stroke="black"/>
+<text x="671.0" y="28.0" text-anchor="middle" font-weight="bold">SOURCE</text>
+<rect x="701" y="1" width="60" height="44" fill="#F2F2F2" stroke="black"/>
+<text x="731.0" y="28.0" text-anchor="middle" font-weight="bold">USED</text>
+<rect x="1" y="45" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="61" text-anchor="middle">1</text>
+<rect x="41" y="45" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="47" y="61" text-anchor="start">GND</text>
+<rect x="161" y="45" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="61" text-anchor="middle">P</text>
+<rect x="221" y="45" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="61" text-anchor="middle">CMI</text>
+<rect x="281" y="45" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="287" y="61" text-anchor="start">GND</text>
+<rect x="401" y="45" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="61" text-anchor="middle">P</text>
+<rect x="461" y="45" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="61" text-anchor="middle">CMI</text>
+<rect x="521" y="45" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="527" y="61" text-anchor="start">GND</text>
+<rect x="641" y="45" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="61" text-anchor="middle"></text>
+<rect x="701" y="45" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="61" text-anchor="middle"></text>
+<rect x="1" y="67" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="83" text-anchor="middle">2</text>
+<rect x="41" y="67" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="47" y="83" text-anchor="start">+5V</text>
+<rect x="161" y="67" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="83" text-anchor="middle">P</text>
+<rect x="221" y="67" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="83" text-anchor="middle">CMI</text>
+<rect x="281" y="67" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="287" y="83" text-anchor="start">+5V</text>
+<rect x="401" y="67" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="83" text-anchor="middle">P</text>
+<rect x="461" y="67" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="83" text-anchor="middle">CMI</text>
+<rect x="521" y="67" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="527" y="83" text-anchor="start">+5V</text>
+<rect x="641" y="67" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="83" text-anchor="middle"></text>
+<rect x="701" y="67" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="83" text-anchor="middle"></text>
+<rect x="1" y="89" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="105" text-anchor="middle">3</text>
+<rect x="41" y="89" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="47" y="105" text-anchor="start">BD 1</text>
+<rect x="161" y="89" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="105" text-anchor="middle">CMI</text>
+<rect x="221" y="89" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="105" text-anchor="middle">CMI</text>
+<rect x="281" y="89" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="287" y="105" text-anchor="start">BD 16</text>
+<rect x="401" y="89" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="105" text-anchor="middle">CMI</text>
+<rect x="461" y="89" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="105" text-anchor="middle">CMI</text>
+<rect x="521" y="89" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="527" y="105" text-anchor="start">BD 0</text>
+<rect x="641" y="89" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="105" text-anchor="middle">CMI</text>
+<rect x="701" y="89" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="105" text-anchor="middle">CMI</text>
+<rect x="1" y="111" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="127" text-anchor="middle">4</text>
+<rect x="41" y="111" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="47" y="127" text-anchor="start">BD 3</text>
+<rect x="161" y="111" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="127" text-anchor="middle">CMI</text>
+<rect x="221" y="111" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="127" text-anchor="middle">CMI</text>
+<rect x="281" y="111" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="287" y="127" text-anchor="start">BD 17</text>
+<rect x="401" y="111" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="127" text-anchor="middle">CMI</text>
+<rect x="461" y="111" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="127" text-anchor="middle">CMI</text>
+<rect x="521" y="111" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="527" y="127" text-anchor="start">BD 2</text>
+<rect x="641" y="111" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="127" text-anchor="middle">CMI</text>
+<rect x="701" y="111" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="127" text-anchor="middle">CMI</text>
+<rect x="1" y="133" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="149" text-anchor="middle">5</text>
+<rect x="41" y="133" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="47" y="149" text-anchor="start">BD 5</text>
+<rect x="161" y="133" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="149" text-anchor="middle">CMI</text>
+<rect x="221" y="133" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="149" text-anchor="middle">CMI</text>
+<rect x="281" y="133" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="287" y="149" text-anchor="start">BD 18</text>
+<rect x="401" y="133" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="149" text-anchor="middle">CMI</text>
+<rect x="461" y="133" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="149" text-anchor="middle">CMI</text>
+<rect x="521" y="133" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="527" y="149" text-anchor="start">BD 4</text>
+<rect x="641" y="133" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="149" text-anchor="middle">CMI</text>
+<rect x="701" y="133" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="149" text-anchor="middle">CMI</text>
+<rect x="1" y="155" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="171" text-anchor="middle">6</text>
+<rect x="41" y="155" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="47" y="171" text-anchor="start">BD 7</text>
+<rect x="161" y="155" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="171" text-anchor="middle">CMI</text>
+<rect x="221" y="155" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="171" text-anchor="middle">CMI</text>
+<rect x="281" y="155" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="287" y="171" text-anchor="start">BD 19</text>
+<rect x="401" y="155" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="171" text-anchor="middle">CMI</text>
+<rect x="461" y="155" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="171" text-anchor="middle">CMI</text>
+<rect x="521" y="155" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="527" y="171" text-anchor="start">BD 6</text>
+<rect x="641" y="155" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="171" text-anchor="middle">CMI</text>
+<rect x="701" y="155" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="171" text-anchor="middle">CMI</text>
+<rect x="1" y="177" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="193" text-anchor="middle">7</text>
+<rect x="41" y="177" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="47" y="193" text-anchor="start">BD 9</text>
+<rect x="161" y="177" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="193" text-anchor="middle">CMI</text>
+<rect x="221" y="177" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="193" text-anchor="middle">CMI</text>
+<rect x="281" y="177" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="287" y="193" text-anchor="start">BD 20</text>
+<rect x="401" y="177" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="193" text-anchor="middle">CMI</text>
+<rect x="461" y="177" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="193" text-anchor="middle">CMI</text>
+<rect x="521" y="177" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="527" y="193" text-anchor="start">BD 8</text>
+<rect x="641" y="177" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="193" text-anchor="middle">CMI</text>
+<rect x="701" y="177" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="193" text-anchor="middle">CMI</text>
+<rect x="1" y="199" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="215" text-anchor="middle">8</text>
+<rect x="41" y="199" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="47" y="215" text-anchor="start">BD 11</text>
+<rect x="161" y="199" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="215" text-anchor="middle">CMI</text>
+<rect x="221" y="199" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="215" text-anchor="middle">CMI</text>
+<rect x="281" y="199" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="287" y="215" text-anchor="start">BD 21</text>
+<rect x="401" y="199" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="215" text-anchor="middle">CMI</text>
+<rect x="461" y="199" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="215" text-anchor="middle">CMI</text>
+<rect x="521" y="199" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="527" y="215" text-anchor="start">BD 10</text>
+<rect x="641" y="199" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="215" text-anchor="middle">CMI</text>
+<rect x="701" y="199" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="215" text-anchor="middle">CMI</text>
+<rect x="1" y="221" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="237" text-anchor="middle">9</text>
+<rect x="41" y="221" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="47" y="237" text-anchor="start">BD 13</text>
+<rect x="161" y="221" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="237" text-anchor="middle">CMI</text>
+<rect x="221" y="221" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="237" text-anchor="middle">CMI</text>
+<rect x="281" y="221" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="287" y="237" text-anchor="start">BD 22</text>
+<rect x="401" y="221" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="237" text-anchor="middle">CMI</text>
+<rect x="461" y="221" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="237" text-anchor="middle">CMI</text>
+<rect x="521" y="221" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="527" y="237" text-anchor="start">BD 12</text>
+<rect x="641" y="221" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="237" text-anchor="middle">CMI</text>
+<rect x="701" y="221" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="237" text-anchor="middle">CMI</text>
+<rect x="1" y="243" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="259" text-anchor="middle">10</text>
+<rect x="41" y="243" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="47" y="259" text-anchor="start">BD 15</text>
+<rect x="161" y="243" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="259" text-anchor="middle">CMI</text>
+<rect x="221" y="243" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="259" text-anchor="middle">CMI</text>
+<rect x="281" y="243" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="287" y="259" text-anchor="start">BD 23</text>
+<rect x="401" y="243" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="259" text-anchor="middle">CMI</text>
+<rect x="461" y="243" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="259" text-anchor="middle">CMI</text>
+<rect x="521" y="243" width="120" height="22" fill="#E2F0D9" stroke="black" stroke-width="0.7"/>
+<text x="527" y="259" text-anchor="start">BD 14</text>
+<rect x="641" y="243" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="259" text-anchor="middle">CMI</text>
+<rect x="701" y="243" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="259" text-anchor="middle">CMI</text>
+<rect x="1" y="265" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="281" text-anchor="middle">11</text>
+<rect x="41" y="265" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="47" y="281" text-anchor="start">GND</text>
+<rect x="161" y="265" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="281" text-anchor="middle">P</text>
+<rect x="221" y="265" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="281" text-anchor="middle">CMI</text>
+<rect x="281" y="265" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="287" y="281" text-anchor="start">GND</text>
+<rect x="401" y="265" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="281" text-anchor="middle">P</text>
+<rect x="461" y="265" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="281" text-anchor="middle">CMI</text>
+<rect x="521" y="265" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="527" y="281" text-anchor="start">GND</text>
+<rect x="641" y="265" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="281" text-anchor="middle">P</text>
+<rect x="701" y="265" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="281" text-anchor="middle">CMI</text>
+<rect x="1" y="287" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="303" text-anchor="middle">12</text>
+<rect x="41" y="287" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="47" y="303" text-anchor="start">BREF</text>
+<rect x="161" y="287" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="303" text-anchor="middle">C</text>
+<rect x="221" y="287" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="303" text-anchor="middle">M</text>
+<rect x="281" y="287" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="287" y="303" text-anchor="start">LOAD</text>
+<rect x="401" y="287" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="303" text-anchor="middle">I</text>
+<rect x="461" y="287" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="303" text-anchor="middle">C</text>
+<rect x="521" y="287" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="527" y="303" text-anchor="start">BREQ</text>
+<rect x="641" y="287" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="303" text-anchor="middle">I</text>
+<rect x="701" y="287" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="303" text-anchor="middle">C</text>
+<rect x="1" y="309" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="325" text-anchor="middle">13</text>
+<rect x="41" y="309" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="47" y="325" text-anchor="start">PA 1</text>
+<rect x="161" y="309" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="325" text-anchor="middle"></text>
+<rect x="221" y="309" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="325" text-anchor="middle">I</text>
+<rect x="281" y="309" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="287" y="325" text-anchor="start">RESTART</text>
+<rect x="401" y="309" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="325" text-anchor="middle">I</text>
+<rect x="461" y="309" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="325" text-anchor="middle">C</text>
+<rect x="521" y="309" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="527" y="325" text-anchor="start">PA 0</text>
+<rect x="641" y="309" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="325" text-anchor="middle"></text>
+<rect x="701" y="309" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="325" text-anchor="middle">I</text>
+<rect x="1" y="331" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="347" text-anchor="middle">14</text>
+<rect x="41" y="331" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="47" y="347" text-anchor="start">PA 3</text>
+<rect x="161" y="331" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="347" text-anchor="middle"></text>
+<rect x="221" y="331" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="347" text-anchor="middle">I</text>
+<rect x="281" y="331" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="287" y="347" text-anchor="start">RUN</text>
+<rect x="401" y="331" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="347" text-anchor="middle">C</text>
+<rect x="461" y="331" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="347" text-anchor="middle">I</text>
+<rect x="521" y="331" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="527" y="347" text-anchor="start">PA 2</text>
+<rect x="641" y="331" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="347" text-anchor="middle"></text>
+<rect x="701" y="331" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="347" text-anchor="middle">I</text>
+<rect x="1" y="353" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="369" text-anchor="middle">15</text>
+<rect x="41" y="353" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="47" y="369" text-anchor="start">BINT 10</text>
+<rect x="161" y="353" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="369" text-anchor="middle">I</text>
+<rect x="221" y="353" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="369" text-anchor="middle">C</text>
+<rect x="281" y="353" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="287" y="369" text-anchor="start">CONTINUE</text>
+<rect x="401" y="353" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="369" text-anchor="middle">I</text>
+<rect x="461" y="353" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="369" text-anchor="middle">C</text>
+<rect x="521" y="353" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="527" y="369" text-anchor="start">BINT 11</text>
+<rect x="641" y="353" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="369" text-anchor="middle">I</text>
+<rect x="701" y="353" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="369" text-anchor="middle">C</text>
+<rect x="1" y="375" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="391" text-anchor="middle">16</text>
+<rect x="41" y="375" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="47" y="391" text-anchor="start">BINT 12</text>
+<rect x="161" y="375" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="391" text-anchor="middle">I</text>
+<rect x="221" y="375" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="391" text-anchor="middle">C</text>
+<rect x="281" y="375" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="287" y="391" text-anchor="start">STOP</text>
+<rect x="401" y="375" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="391" text-anchor="middle">I</text>
+<rect x="461" y="375" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="391" text-anchor="middle">C</text>
+<rect x="521" y="375" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="527" y="391" text-anchor="start">BINT 13</text>
+<rect x="641" y="375" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="391" text-anchor="middle">I</text>
+<rect x="701" y="375" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="391" text-anchor="middle">C</text>
+<rect x="1" y="397" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="413" text-anchor="middle">17</text>
+<rect x="41" y="397" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="47" y="413" text-anchor="start">PANREQ</text>
+<rect x="161" y="397" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="413" text-anchor="middle">I</text>
+<rect x="221" y="397" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="413" text-anchor="middle">C</text>
+<rect x="281" y="397" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="287" y="413" text-anchor="start">BLANK</text>
+<rect x="401" y="397" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="413" text-anchor="middle">I</text>
+<rect x="461" y="397" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="413" text-anchor="middle">I</text>
+<rect x="521" y="397" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="527" y="413" text-anchor="start">BINT 15</text>
+<rect x="641" y="397" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="413" text-anchor="middle">I</text>
+<rect x="701" y="397" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="413" text-anchor="middle">C</text>
+<rect x="1" y="419" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="435" text-anchor="middle">18</text>
+<rect x="41" y="419" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="47" y="435" text-anchor="start">BINPUT</text>
+<rect x="161" y="419" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="435" text-anchor="middle">CI</text>
+<rect x="221" y="419" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="435" text-anchor="middle">CM</text>
+<rect x="281" y="419" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="287" y="435" text-anchor="start">BPERR</text>
+<rect x="401" y="419" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="435" text-anchor="middle">M</text>
+<rect x="461" y="419" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="435" text-anchor="middle">CX</text>
+<rect x="521" y="419" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="527" y="435" text-anchor="start">BDAP</text>
+<rect x="641" y="419" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="435" text-anchor="middle">CI</text>
+<rect x="701" y="419" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="435" text-anchor="middle">MI</text>
+<rect x="1" y="441" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="457" text-anchor="middle">19</text>
+<rect x="41" y="441" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="47" y="457" text-anchor="start">BDRY</text>
+<rect x="161" y="441" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="457" text-anchor="middle">MI</text>
+<rect x="221" y="441" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="457" text-anchor="middle">CI</text>
+<rect x="281" y="441" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="287" y="457" text-anchor="start">BINACK</text>
+<rect x="401" y="441" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="457" text-anchor="middle">C</text>
+<rect x="461" y="441" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="457" text-anchor="middle">I</text>
+<rect x="521" y="441" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="527" y="457" text-anchor="start">BIOXE</text>
+<rect x="641" y="441" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="457" text-anchor="middle">C</text>
+<rect x="701" y="441" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="457" text-anchor="middle">I</text>
+<rect x="1" y="463" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="479" text-anchor="middle">20</text>
+<rect x="41" y="463" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="47" y="479" text-anchor="start">BAPR</text>
+<rect x="161" y="463" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="479" text-anchor="middle">CI</text>
+<rect x="221" y="463" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="479" text-anchor="middle">MI</text>
+<rect x="281" y="463" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="287" y="479" text-anchor="start">BMCL</text>
+<rect x="401" y="463" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="479" text-anchor="middle">CI</text>
+<rect x="461" y="463" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="479" text-anchor="middle">CMI</text>
+<rect x="521" y="463" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="527" y="479" text-anchor="start">BMEM</text>
+<rect x="641" y="463" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="479" text-anchor="middle">C</text>
+<rect x="701" y="463" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="479" text-anchor="middle">MI</text>
+<rect x="1" y="485" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="501" text-anchor="middle">21</text>
+<rect x="41" y="485" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="47" y="501" text-anchor="start">INCONTR</text>
+<rect x="161" y="485" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="501" text-anchor="middle">E</text>
+<rect x="221" y="485" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="501" text-anchor="middle">E</text>
+<rect x="281" y="485" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="287" y="501" text-anchor="start">BERROR</text>
+<rect x="401" y="485" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="501" text-anchor="middle">E</text>
+<rect x="461" y="485" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="501" text-anchor="middle">E</text>
+<rect x="521" y="485" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="527" y="501" text-anchor="start">OUTCONTR</text>
+<rect x="641" y="485" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="501" text-anchor="middle">E</text>
+<rect x="701" y="485" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="501" text-anchor="middle">E</text>
+<rect x="1" y="507" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="523" text-anchor="middle">22</text>
+<rect x="41" y="507" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="47" y="523" text-anchor="start">INIDENT</text>
+<rect x="161" y="507" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="523" text-anchor="middle">CI</text>
+<rect x="221" y="507" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="523" text-anchor="middle">I</text>
+<rect x="281" y="507" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="287" y="523" text-anchor="start">BCRQ</text>
+<rect x="401" y="507" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="523" text-anchor="middle">E</text>
+<rect x="461" y="507" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="523" text-anchor="middle">E</text>
+<rect x="521" y="507" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="527" y="523" text-anchor="start">OUTIDENT</text>
+<rect x="641" y="507" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="523" text-anchor="middle">CI</text>
+<rect x="701" y="507" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="523" text-anchor="middle">I</text>
+<rect x="1" y="529" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="545" text-anchor="middle">23</text>
+<rect x="41" y="529" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="47" y="545" text-anchor="start">INGRANT</text>
+<rect x="161" y="529" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="545" text-anchor="middle">CI</text>
+<rect x="221" y="529" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="545" text-anchor="middle">I</text>
+<rect x="281" y="529" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="287" y="545" text-anchor="start">BMINH</text>
+<rect x="401" y="529" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="545" text-anchor="middle">P</text>
+<rect x="461" y="529" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="545" text-anchor="middle">CM</text>
+<rect x="521" y="529" width="120" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="527" y="545" text-anchor="start">OUTGRANT</text>
+<rect x="641" y="529" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="545" text-anchor="middle">CI</text>
+<rect x="701" y="529" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="545" text-anchor="middle">I</text>
+<rect x="1" y="551" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="567" text-anchor="middle">24</text>
+<rect x="41" y="551" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="47" y="567" text-anchor="start">GND</text>
+<rect x="161" y="551" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="567" text-anchor="middle">P</text>
+<rect x="221" y="551" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="567" text-anchor="middle">CMI</text>
+<rect x="281" y="551" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="287" y="567" text-anchor="start">GND</text>
+<rect x="401" y="551" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="567" text-anchor="middle">P</text>
+<rect x="461" y="551" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="567" text-anchor="middle">CMI</text>
+<rect x="521" y="551" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="527" y="567" text-anchor="start">GND</text>
+<rect x="641" y="551" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="567" text-anchor="middle">P</text>
+<rect x="701" y="551" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="567" text-anchor="middle">CMI</text>
+<rect x="1" y="573" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="589" text-anchor="middle">25</text>
+<rect x="41" y="573" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="47" y="589" text-anchor="start">+15V</text>
+<rect x="161" y="573" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="589" text-anchor="middle">P</text>
+<rect x="221" y="573" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="589" text-anchor="middle">CMI</text>
+<rect x="281" y="573" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="287" y="589" text-anchor="start">+15V</text>
+<rect x="401" y="573" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="589" text-anchor="middle">P</text>
+<rect x="461" y="573" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="589" text-anchor="middle">CMI</text>
+<rect x="521" y="573" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="527" y="589" text-anchor="start">+15V</text>
+<rect x="641" y="573" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="589" text-anchor="middle">P</text>
+<rect x="701" y="573" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="589" text-anchor="middle">CMI</text>
+<rect x="1" y="595" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="611" text-anchor="middle">26</text>
+<rect x="41" y="595" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="47" y="611" text-anchor="start">An. Return</text>
+<rect x="161" y="595" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="611" text-anchor="middle">P</text>
+<rect x="221" y="595" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="611" text-anchor="middle">I</text>
+<rect x="281" y="595" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="287" y="611" text-anchor="start">An. Return</text>
+<rect x="401" y="595" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="611" text-anchor="middle">P</text>
+<rect x="461" y="595" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="611" text-anchor="middle">I</text>
+<rect x="521" y="595" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="527" y="611" text-anchor="start">An. Return</text>
+<rect x="641" y="595" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="611" text-anchor="middle">P</text>
+<rect x="701" y="595" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="611" text-anchor="middle">I</text>
+<rect x="1" y="617" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="633" text-anchor="middle">27</text>
+<rect x="41" y="617" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="47" y="633" text-anchor="start">-15V</text>
+<rect x="161" y="617" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="633" text-anchor="middle">P</text>
+<rect x="221" y="617" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="633" text-anchor="middle">CMI</text>
+<rect x="281" y="617" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="287" y="633" text-anchor="start">-15V</text>
+<rect x="401" y="617" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="633" text-anchor="middle">P</text>
+<rect x="461" y="617" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="633" text-anchor="middle">CMI</text>
+<rect x="521" y="617" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="527" y="633" text-anchor="start">-15V</text>
+<rect x="641" y="617" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="633" text-anchor="middle">P</text>
+<rect x="701" y="617" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="633" text-anchor="middle">CMI</text>
+<rect x="1" y="639" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="655" text-anchor="middle">28</text>
+<rect x="41" y="639" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="47" y="655" text-anchor="start">+12V</text>
+<rect x="161" y="639" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="655" text-anchor="middle">P</text>
+<rect x="221" y="639" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="655" text-anchor="middle">CI</text>
+<rect x="281" y="639" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="287" y="655" text-anchor="start">+12V</text>
+<rect x="401" y="639" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="655" text-anchor="middle">P</text>
+<rect x="461" y="639" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="655" text-anchor="middle">CI</text>
+<rect x="521" y="639" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="527" y="655" text-anchor="start">+12V</text>
+<rect x="641" y="639" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="655" text-anchor="middle">P</text>
+<rect x="701" y="639" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="655" text-anchor="middle">CI</text>
+<rect x="1" y="661" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="677" text-anchor="middle">29</text>
+<rect x="41" y="661" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="47" y="677" text-anchor="start">POW. SENSE</text>
+<rect x="161" y="661" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="677" text-anchor="middle">P</text>
+<rect x="221" y="661" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="677" text-anchor="middle">CI</text>
+<rect x="281" y="661" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="287" y="677" text-anchor="start">POW. SENSE</text>
+<rect x="401" y="661" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="677" text-anchor="middle">P</text>
+<rect x="461" y="661" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="677" text-anchor="middle">CI</text>
+<rect x="521" y="661" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="527" y="677" text-anchor="start">POW. SENSE</text>
+<rect x="641" y="661" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="677" text-anchor="middle">P</text>
+<rect x="701" y="661" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="677" text-anchor="middle">CI</text>
+<rect x="1" y="683" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="699" text-anchor="middle">30</text>
+<rect x="41" y="683" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="47" y="699" text-anchor="start">5V St.by</text>
+<rect x="161" y="683" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="699" text-anchor="middle">P</text>
+<rect x="221" y="683" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="699" text-anchor="middle">CM</text>
+<rect x="281" y="683" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="287" y="699" text-anchor="start">5V St.by</text>
+<rect x="401" y="683" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="699" text-anchor="middle">P</text>
+<rect x="461" y="683" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="699" text-anchor="middle">CM</text>
+<rect x="521" y="683" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="527" y="699" text-anchor="start">5V St.by</text>
+<rect x="641" y="683" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="699" text-anchor="middle">P</text>
+<rect x="701" y="683" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="699" text-anchor="middle">CM</text>
+<rect x="1" y="705" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="721" text-anchor="middle">31</text>
+<rect x="41" y="705" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="47" y="721" text-anchor="start">+5V</text>
+<rect x="161" y="705" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="721" text-anchor="middle">P</text>
+<rect x="221" y="705" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="721" text-anchor="middle">CMI</text>
+<rect x="281" y="705" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="287" y="721" text-anchor="start">+5V</text>
+<rect x="401" y="705" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="721" text-anchor="middle">P</text>
+<rect x="461" y="705" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="721" text-anchor="middle">CMI</text>
+<rect x="521" y="705" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="527" y="721" text-anchor="start">+5V</text>
+<rect x="641" y="705" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="721" text-anchor="middle">P</text>
+<rect x="701" y="705" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="721" text-anchor="middle">CMI</text>
+<rect x="1" y="727" width="40" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="21.0" y="743" text-anchor="middle">32</text>
+<rect x="41" y="727" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="47" y="743" text-anchor="start">GND</text>
+<rect x="161" y="727" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="191.0" y="743" text-anchor="middle">P</text>
+<rect x="221" y="727" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="251.0" y="743" text-anchor="middle">CMI</text>
+<rect x="281" y="727" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="287" y="743" text-anchor="start">GND</text>
+<rect x="401" y="727" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="431.0" y="743" text-anchor="middle">P</text>
+<rect x="461" y="727" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="491.0" y="743" text-anchor="middle">CMI</text>
+<rect x="521" y="727" width="120" height="22" fill="#EEEEEE" stroke="black" stroke-width="0.7"/>
+<text x="527" y="743" text-anchor="start">GND</text>
+<rect x="641" y="727" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="671.0" y="743" text-anchor="middle">P</text>
+<rect x="701" y="727" width="60" height="22" fill="white" stroke="black" stroke-width="0.7"/>
+<text x="731.0" y="743" text-anchor="middle">CMI</text>
+<line x1="278" y1="1" x2="278" y2="749" stroke="black" stroke-width="0.7"/>
+<line x1="518" y1="1" x2="518" y2="749" stroke="black" stroke-width="0.7"/>
+</svg>
