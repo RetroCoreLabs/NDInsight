@@ -210,9 +210,10 @@ emulation:
     note: >-
       The layout nd500x serialises. Attributed in the handler comment to SINTRAN
       III System Supervisor (ND-830003) Appendix C and ND-60052-04-EN NORD FILE
-      SYSTEM section 3.1.4. IMPORTANT: the MIDDLE FIELDS ARE KNOWN TO BE
-      BYTE-SHIFTED in our implementation (see discrepancies) - do NOT treat this
-      table as a proven on-the-wire layout.
+      SYSTEM section 3.1.4. The offsets agree with the entries measured on lane 2
+      (probe G50V, nd-lang docs/measurements/sintran-commands-2026-12-02.md section
+      6; the ND-100's MONPQ gave the same words): 22, 24 and 34 hold the user
+      index * 400B + the file number, 32 the user index, 60 a disc address.
     fields:
       - offset: 0
         size: 2
@@ -295,12 +296,10 @@ emulation:
       evidence: "nd-lang tools/image/nd500-probes/G50V.PLNC on SINTRAN III VSX/500 L on nd100x with its ND-5000 (lane 2), one run, 2026-12-02, and FILE-STATISTICS before and after it (nd-lang docs/measurements/sintran-commands-2026-12-02.md section 6)"
     - claim: "ndmonlib gives the dates, the open count, the access word and a contiguous file's pages from the side file, the indexes from USERS.JSON, the byte count from before the open. Not kept: the device word and the disc address (0), bit 12 of a file with no write date, the pages of an indexed file (its bytes rounded up), the pages of a file being written (those from before are given), the count of a file off a pack that has some of the keys but no count (1 is given); a scratch file has no side file: its dates are the host's change, read and write times 30 years back, its count 1 (BUGS.md M48)."
       evidence: 'ndmonlib test/unit/test_file_info.c test_object_entry'
-    - claim: 'The PagesInFile field is correct.'
-      evidence: >-
-        /home/ronny/repos/nd500x/docs/MON_COMPLETENESS_MATRIX.md row 41B:
-        "page-count field correct; middle fields byte-shifted (DEFERRED, NC only
-        reads pages)". NC is the only observed consumer and reads only the page
-        count, which is why the shift was survivable.
+    - claim: "The middle fields are not byte-shifted: every field ndmonlib writes lies at the offset measured on lane 2 (22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 44, 48, 52, 56, 60). The device word (30) and the disc address (60) lie there but are 0."
+      evidence: 'object_entry_to_buffer in ndmonlib src/support/mon_file_table.c against probe G50V, nd-lang docs/measurements/sintran-commands-2026-12-02.md section 6'
+    - claim: 'The byte count is stored as the count less one, 37777777777B for no bytes.'
+      evidence: 'probe G50V on lane 2, the same section'
     - claim: "A file put into the host folder by hand gets its dates and open count stored in the side file at its first open: created and written from the host's modification time, 30 years back (113B gives the rule), read 0, count 0; then that open counts. The true host times are kept beside, in ndfs.host_created and ndfs.host_written. A later host edit (a host time after the one kept) counts as a write at the next open, not while a program has the file open for writing. The open of a file in a folder that cannot be written stops, as the keys cannot be stored."
       evidence: 'ndmonlib 691f18a, file_dates_sync in src/support/mon_file_table.c; test/unit/test_file_info.c (BUGS.md M51); nd-lang docs/measurements/dates-built-2026-12-02.md'
     - claim: 'The object-entry dates honour the pinned clock.'
@@ -320,24 +319,13 @@ emulation:
       comment; the appendix has not been re-read to confirm them.
     - >-
       The 64-byte layout is attributed to ND-830003 Appendix C / ND-60052-04-EN
-      3.1.4 in a source comment; neither was re-read in this pass, and the
-      implementation is known to disagree with itself (below).
-    - >-
-      The "BytesInFile stored as value-1" convention is recorded in the handler
-      comment but not independently confirmed.
+      3.1.4 in a source comment; neither was re-read in this pass. The offsets
+      themselves are measured (above).
 
   discrepancies:
-    - was: >-
-        The nd500x-emitted object entry is a faithful 64-byte SINTRAN object
-        entry.
-      is: >-
-        It is NOT. The MIDDLE FIELDS ARE BYTE-SHIFTED. The defect is KNOWN and
-        DEFERRED, because the only observed consumer (NC) reads only the page
-        count, which lands correctly. Anyone relying on any other field must fix
-        the layout first.
-      evidence: >-
-        /home/ronny/repos/nd500x/docs/MON_COMPLETENESS_MATRIX.md row 41B, status
-        PARTIAL.
+    - was: 'The middle fields of the entry are byte-shifted (nd500x docs/MON_COMPLETENESS_MATRIX.md row 41B).'
+      is: 'They lie at the measured offsets (verified, above).'
+      evidence: 'object_entry_to_buffer in ndmonlib src/support/mon_file_table.c; probe G50V on lane 2'
 
   sources:
     - doc: 'SINTRAN III Monitor Calls (ND-860228.2 EN)'
@@ -346,8 +334,8 @@ emulation:
       note: 'Attributed source of the 64-byte layout (not re-read in this pass).'
     - doc: 'ND-60052-04-EN NORD FILE SYSTEM, section 3.1.4'
       note: 'Attributed source of the object-entry structure (not re-read in this pass).'
-    - doc: /home/ronny/repos/nd500x/docs/MON_COMPLETENESS_MATRIX.md
-      note: 'Row 41B - PARTIAL, middle fields byte-shifted.'
+    - doc: nd-lang docs/measurements/sintran-commands-2026-12-02.md section 6
+      note: 'The entry as measured on lane 2 (probe G50V).'
     - commit: '4fa340a (nd500x) - object-entry dates routed through the pinnable clock'
 
 changes:
@@ -361,3 +349,8 @@ changes:
     old: "a file with no keys gave the host file's times and an open count of 1; the pinned instant replaced the dates"
     new: 'dates and open count stored at the first open; a later host edit counts as a write; what is still not kept, by name; the pinned instant in the dates made while pinned'
     why: 'ndmonlib 691f18a (BUGS.md M51, M48; nd-lang docs/measurements/dates-built-2026-12-02.md)'
+  - date: '2026-12-02'
+    field: emulation.object_entry_layout, emulation.verified, emulation.unverified, emulation.discrepancies, emulation.sources
+    old: the middle fields are byte-shifted; the byte count less one not confirmed
+    new: the fields lie at the measured offsets; the byte count less one is measured
+    why: 'the layout of ndmonlib compared with probe G50V on lane 2'
