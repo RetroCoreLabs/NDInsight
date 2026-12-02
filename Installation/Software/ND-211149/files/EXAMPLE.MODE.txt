@@ -1,0 +1,18 @@
+@cc --> compile and link test example
+@create-file example:nrf,,,,
+@nc
+option d-
+compile (cat-nc-500)example,,example
+exit
+@link-load
+ab-ba-on-err off
+rel-dom example
+del-dom example
+set-dom "example"
+open-seg "example",,,
+lo-tr-dis all
+load example
+load (cat-nc-500)nc-lib
+load cat-lib
+exit
+@nd example

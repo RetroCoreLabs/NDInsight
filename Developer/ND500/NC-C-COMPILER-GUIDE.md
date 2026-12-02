@@ -214,11 +214,17 @@ definitions :
 
 ## 8. Include files
 
-### There are no vendor header files
+### The vendor header files (found 2026-12-02)
 
-No `STDIO:H`, `CTYPE:H` or other NC header file has been found: not in this repository, not on the
-media it was built from, not on the pack [searched 5 October 2026]. The header list in the CC-500 manual
-(section 1.2) belongs to CC-500. Section 9 shows how to use the C library without headers.
+ND's own NC headers are on the floppy `cat-nc-500.img` (user CAT-NC-500): `CTYPE`, `ERRNO`, `FCNTL`,
+`FILE`, `MATH`, `MEMORY`, `SETJMP`, `STAT`, `STDIO`, `STRING`, `TIME`, `TIMEB`, `TIMES` and `TYPES`, each
+as `NAME-A06:H` (1989-06-05, even parity, LF line ends). Full list, sizes, md5 and the text of each:
+[ND-211149 TOOLCHAIN.md](../../Installation/Software/ND-211149/TOOLCHAIN.md). There is no varargs header.
+
+Install them under one user as `NAME:H` (without `-A06`) and give `DIRECTORY <that user>` in NC; then
+`#include <stdio.h>` works [measured on nd500x and on SINTRAN III VSX/500 L under nd100x, 2026-12-02].
+NC predefines `ND500`, so STDIO:H's `getc`/`putc` macros are used. (Before 2026-10-05 no header had
+been found, and section 9 below was written for that case; it still works.)
 
 ### How NC finds an include file [all measured with PREPROCESS]
 
@@ -246,6 +252,12 @@ and `"name.h"` for headers beside the source.
 
 ### Traps
 
+- **ND's own `EXAMPLE:MODE` (same floppy) sets no `DIRECTORY`,** so under it `#include <stdio.h>`
+  in EXAMPLE:C is not found [measured on both emulator lanes]. Add `DIRECTORY <user>` before `compile`.
+- **Open: `putchar`/`putc` with ND's STDIO:H on SINTRAN III under nd100x (lane 2).** A source that uses
+  the `putc` macro (it stores into `static int _ctmp` from the header) passes NC's checks, then CAT-500
+  stops with `undeclared CAT identifier` at that line and writes an empty NRF; the same source compiles,
+  links and runs on nd500x [measured 2026-12-02, nd-lang BUGS.md P19]. Which lane is wrong is not known.
 - **SINTRAN abbreviates file names, and NC inherits that.** With `DIRECTORY RONNY`,
   `#include <mydefs.h>` picked up `(RONNY)MYDEFS2:H` without any message, because `MYDEFS` is an
   unambiguous abbreviation of `MYDEFS2` under that user. Do not give one header a name that is the

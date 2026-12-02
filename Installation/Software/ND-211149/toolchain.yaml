@@ -14,14 +14,15 @@ state:
     detail: >-
       nd500x --monitor: a hello program compiles, links and runs. HW:NRF and HW:LIST are byte-equal to
       lane 2 when the shell runs as user SYSTEM with its clock set to the lane-2 time (the NRF holds the
-      source name and the date); the :DOM differs only in the link lock. With the hand-made headers,
-      `#include <500-stdio.h>` and a string.h program compile, link and run. fopen for writing runs
+      source name and the date); the :DOM differs only in the link lock. With ND's own headers (floppy cat-nc-500.img, 2026-12-02)
+      and `DIRECTORY` set, `#include <stdio.h>` works: ND's EXAMPLE:C and the probes NCD and FS compile,
+      link and run, and give the same output as lane 2 where lane 2 compiles them. fopen for writing runs
       since ndmonlib f65f455 (nd500x ac3101c), which keeps each file's access word and builds 237B
       SFACC: the 237B test program FW prints `OPEN 1` and `END` as on lane 2, and FW1:SYMB (5 bytes
       `ABC` CR LF) gets public R, friend R, own RWACD, as lane 2 gave it. The stdio program FS
       (fopen w/r, fprintf, getc, feof, ferror, fileno, putchar) gives the same console bytes as on
-      lane 2 since 500-STDIO:H has NC-LIB-A06's own FILE layout (28 bytes, _NFILE 32), read from the
-      library's code and data: putchar and fprintf(stdout) print, fileno(stdout) is 1, feof is 1
+      lane 2 since 2026-12-01 (then with a hand-made header whose FILE layout, 28 bytes and _NFILE 32,
+      was read from NC-LIB's code; ND's STDIO:H has the same layout): putchar and fprintf(stdout) print, fileno(stdout) is 1, feof is 1
       after the end. getc counts 12 of the file's 14 bytes on both (a CR LF read as one LF,
       inference). The empty line before `program ... terminated` is NC-LIB's own text, which starts
       with CR LF.
@@ -35,10 +36,15 @@ state:
     result: runs
     detail: >-
       ND5000.IMG has NC-A06, CAT-CAT5-B06, NC-LIB, CAT-LIB and USLIB3 on SYSTEM: `@NC-A`,
-      `compile HW,"HW","HW"`, link with LINKER-B01, `@ND HW` prints HELLO WORLD. No header file exists
-      on the pack, so `#include <stdio.h>` fails there.
+      `compile HW,"HW","HW"`, link with LINKER-B01, `@ND HW` prints HELLO WORLD. ND5000.IMG has no
+      header file; ~/lane2-packs/nc500/ND5000-NC.IMG is a kept copy with ND's fourteen headers on SYSTEM
+      as NAME:H and NC-LIB-A06-10274:NRF beside NC-LIB. With the headers and `DIRECTORY` set, EXAMPLE,
+      NCD and FS (old header) give the same output and the same NRF bytes as the shell. Open: a source
+      that uses ND's putc macro (putchar) stops in CAT-500 with `undeclared CAT identifier` here, while
+      the shell compiles and runs it (nd-lang BUGS.md P19).
     evidence:
       - nd-lang docs/measurements/nc-hello-2026-11-30.md section 1
+      - nd-lang docs/measurements/stdio-fs-2026-12-01.md sections 4 and 5
 manuals:
   - id: ND-60.214.01
     title: CC-100 and CC-500 C-Compiler User Manual
@@ -78,11 +84,37 @@ install: |
   - **Linking C needs the C auto job text under the name `LINKER-AUTO-FORT:JOB`**, because NC writes
     language code 1 (FORTRAN) into its objects. See the ND Linker page,
     [ND-211224 TOOLCHAIN.md](../ND-211224/TOOLCHAIN.md).
-  - **Header files.** None exists on any image read (366 NDFS images). The nine `500-*:H` files listed
-    below are **made by hand, NOT ORIGINAL**, in nd-lang `tools/image/nd500-c-include/`, each marked in
-    its first line. Installed under user C-INCLUDE with even parity and CR LF:
-    `ndparity --root <root> COPY-IN <file> "(C-INCLUDE)500-NAME:H"`. NC does **not** add `500-` as the
-    manual says CC-500 does: write `DIRECTORY C-INCLUDE` in NC and `#include <500-stdio.h>` in the source.
+  - **Header files: ND's own, from the floppy `cat-nc-500.img`** (1,261,568 bytes, md5
+    1ab0752a407b3858537e594c3bdffeea, volume FLOPPY, the owner's vendor folder `500/FraTor/nc`). Its one
+    user, CAT-NC-500, holds 18 files:
+
+    | File | Created | Bytes | md5 |
+    |---|---|---|---|
+    | CTYPE-A06:H | 1989-06-05 10:59:56 | 1078 | 00c9137f0b2e0543d15d06ce75614d77 |
+    | ERRNO-A06:H | 1989-06-05 11:00:01 | 1906 | 86c94c22c77f32efb7d656885983e136 |
+    | FCNTL-A06:H | 1989-06-05 11:00:07 | 1128 | c46b2da3d45cddf070df2ee5bbd6630a |
+    | FILE-A06:H | 1989-06-05 11:00:13 | 1111 | b9897f44de9bc0f27687a89a4cf3b450 |
+    | MATH-A06:H | 1989-06-05 11:00:16 | 1974 | 0f7490fade39e50ddab010c8643c730f |
+    | MEMORY-A06:H | 1989-06-05 11:00:20 | 164 | 2d042c2f59bdba7f2498463d0d2f8674 |
+    | SETJMP-A06:H | 1989-06-05 11:00:29 | 334 | 28d195743298161a61c2bdbea180ada5 |
+    | STAT-A06:H | 1989-06-05 11:00:35 | 1674 | 5676101cdc8908d54b148a1b17711a69 |
+    | STDIO-A06:H | 1989-06-05 11:00:40 | 2560 | 2784ed557ac25169fcb56319ed828018 |
+    | STRING-A06:H | 1989-06-05 11:00:45 | 391 | da25a3f0508fb017022596faed928cd6 |
+    | TIME-A06:H | 1989-06-05 11:00:48 | 1051 | 7f29666a7c1c41cd89ac8fe612353c60 |
+    | TIMEB-A06:H | 1989-06-05 11:00:51 | 551 | cfb10fdffb07577c930882b778a885ab |
+    | TIMES-A06:H | 1989-06-05 11:00:56 | 427 | c707663fc9efe7aa65f8cfbe245a560d |
+    | TYPES-A06:H | 1989-06-05 11:01:02 | 570 | 20c63c996598d44e4feba681a65b7ede |
+    | EXAMPLE:C | 1989-06-05 11:01:04 | 227 | 07bc0886390790c004c7f5d0acaa355b |
+    | EXAMPLE:MODE | 1989-06-05 11:01:06 | 322 | 922eaaba815bcb419ec16946f26de99d |
+    | NC-LIB-A06-10274:NRF | 1989-11-22 09:06:32 | 104068 | 9b366bc10a6a4e8f4567259d3d608c8c |
+    | NC-A06:DOM | 1990-11-21 13:00:31 | 333041 | fef972e52da476cc3ebfc7904056ee2e |
+
+    The headers have even parity and LF line ends. NC looks for `#include <stdio.h>` as `STDIO:H` in
+    the user given with NC's `DIRECTORY` command only, so install them as `NAME:H` (no `-A06`) and type
+    `DIRECTORY <user>` first. NC predefines `ND500`, so STDIO:H's getc and putc macros are used. The
+    nine hand-made `500-*:H` files of 2026-12-01 are replaced; only `500-VARARGS:H` is left (no varargs
+    header on the floppy), still NOT ORIGINAL. NC-A06:DOM on the floppy is the same bytes as the one in
+    use; NC-LIB-A06-10274 is a later NC-LIB (see its entry below).
   - Sources must carry CR LF line ends; put them in with `ndparity COPY-IN` (even parity).
 copy_out: |
   ```
@@ -95,10 +127,12 @@ copy_out: |
   and both `CAT-LIB.NRF` and `CAT-LIB-B06.NRF`.
 
   NC runs from the shell root's SYSTEM; the C auto job must be the user's own `LINKER-AUTO-FORT.JOB`
-  (see the linker page). The hand-made headers are NOT in `~/ND500USERS`; they were tried in a
-  private root only.
+  (see the linker page). ND's headers are in `~/ND500USERS/SYSTEM` as `NAME.H` (type `DIRECTORY
+  SYSTEM` in NC), and NC-LIB-A06-10274.NRF beside NC-LIB, not the default.
 faults:
-  - "No ND-500 C header file exists on any image read (nd-lang docs/BUGS.md P11). The nine hand-made files are NOT ORIGINAL; replace them when the real ones turn up."
+  - "ND's own headers were found on the floppy cat-nc-500.img (2026-12-02) and replace the hand-made ones. The hand-made 500-STDIO:H had the FILE layout, _NFILE, BUFSIZ and the decoded flag bits right (read from NC-LIB's code); the copies of ND-100 headers were wrong where the ND-500 differs: jmp_buf (int[10] against ND's int[2]), HUGE (the ND-100 value against MAXFLOAT 5.78960377169117e76), the ctype table name (_ctype_ against _ctype) and toupper/tolower (ND has only _toupper/_tolower), the ctype bit _X (0100 against ND's 0200; ND has _B 0100 for blank), MEMORY:H declared memcmp (ND does not), and FCNTL:H lacked O_CREAT, O_TRUNC, O_EXCL and the SINTRAN O_S3 flags and had BSD's F_GETOWN/F_SETOWN (its O_NDELAY 4 and O_APPEND 8 match ND). ERRNO 1 to 34 match; ND adds ENOMSG 35, EIDRM 36 and declares errno and OSerrno. nd-lang docs/measurements/stdio-fs-2026-12-01.md section 4."
+  - "The floppy's EXAMPLE:MODE sets no include DIRECTORY, and NC then does not find `<stdio.h>` (measured on both lanes); the MODE file only works where a directory is set."
+  - "No varargs header is on the floppy; 500-VARARGS:H stays made by hand (nd-lang docs/BUGS.md P11)."
   - "NC does not put `500-` in front of an angle-bracket include name, unlike what ND-60.214.01 section 5.4 says for CC-500 (measured, nd-lang docs/measurements/nd500-c-headers-2026-12-01.md section 3)."
   - "NC-LIB reads a CR LF from a file as one LF in getc (12 of 14 bytes of `LINE 42` CR LF `TWO` CR LF, the same on lane 2; inference from the count, GETC's code not fully decoded). nd-lang docs/measurements/stdio-fs-2026-12-01.md."
   - "NC writes FORTRAN's language code 1 into its NRF, so the linker runs LINKER-AUTO-FORT:JOB for C (nd-lang docs/measurements/linker-auto-job-2026-12-01.md; linker page)."
@@ -115,6 +149,7 @@ files:
     sources:
       - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/NC-A06:DOM}
       - {kind: host-folder, path: FraTor/nc/nc-a06.dom}
+      - {kind: image, path: 500/FraTor/nc/cat-nc-500.img, sintran: CAT-NC-500/NC-A06:DOM}
     shell:
       - {kind: nd500users, path: SYSTEM/NC-A06.DOM}
   - name: (SYSTEM)CAT-CAT5-B06:DOM
@@ -167,87 +202,228 @@ files:
       - {kind: archive, path: images/af1c6cb259465ea03f33d68f7eb32da4/Unique START part 2.img.gz, volume: UNIQUE, sintran: FLOPPY-USER/USLIB3:NRF}
     shell:
       - {kind: nd500users, path: SYSTEM/USLIB3.NRF}
-  - name: (C-INCLUDE)500-STDIO:H
-    size: 3685
-    md5: c4532b684809fbef1f669ccb5acf47b1
+  - name: (CAT-NC-500)CTYPE-A06:H
+    size: 1078
+    md5: 00c9137f0b2e0543d15d06ce75614d77
     content: text
-    parity: plain
-    original: false
-    purpose: "MADE BY HAND from 100-STDIO:H (floppy 10760A00-1); the FILE layout (28 bytes), _NFILE 32, BUFSIZ 2048 and the flag bits are read from NC-LIB-A06's code and data (nd-lang docs/measurements/stdio-fs-2026-12-01.md section 3)."
+    parity: even
+    original: true
+    purpose: "character class macros over the table _ctype (indexed with offset 1). Created 1989-06-05 10:59:56; LF line ends. NC finds it as CTYPE:H in the DIRECTORY user."
     sources:
-      - {kind: nd-lang, path: tools/image/nd500-c-include/500-STDIO.H, note: "master, plain text with LF; installed copy has even parity and CR LF"}
-  - name: (C-INCLUDE)500-CTYPE:H
-    size: 1084
-    md5: 48d5ec09b53514c8843176c86ba5a361
+      - {kind: image, path: 500/FraTor/nc/cat-nc-500.img, sintran: CAT-NC-500/CTYPE-A06:H}
+      - {kind: nd-lang, path: tools/image/nd500-c-include/CTYPE.H, md5: 9d80d69b275753c8f74df561945b028c, note: "bit 7 cleared, nothing else changed"}
+    shell:
+      - {kind: nd500users, path: SYSTEM/CTYPE.H}
+    full_text: files/CTYPE-A06.H.txt
+  - name: (CAT-NC-500)ERRNO-A06:H
+    size: 1906
+    md5: 86c94c22c77f32efb7d656885983e136
     content: text
-    parity: plain
-    original: false
-    purpose: MADE BY HAND from 100-CTYPE:H, unchanged lines.
+    parity: even
+    original: true
+    purpose: "errno numbers 1 to 36 and extern errno, OSerrno. Created 1989-06-05 11:00:01; LF line ends. NC finds it as ERRNO:H in the DIRECTORY user."
     sources:
-      - {kind: nd-lang, path: tools/image/nd500-c-include/500-CTYPE.H}
-  - name: (C-INCLUDE)500-ERRNO:H
-    size: 1144
-    md5: 25f4c7c9f64a641d86e444b9b5d42e41
+      - {kind: image, path: 500/FraTor/nc/cat-nc-500.img, sintran: CAT-NC-500/ERRNO-A06:H}
+      - {kind: nd-lang, path: tools/image/nd500-c-include/ERRNO.H, md5: 203969bd47dbef0abf0384f45f0ae22e, note: "bit 7 cleared, nothing else changed"}
+    shell:
+      - {kind: nd500users, path: SYSTEM/ERRNO.H}
+    full_text: files/ERRNO-A06.H.txt
+  - name: (CAT-NC-500)FCNTL-A06:H
+    size: 1128
+    md5: c46b2da3d45cddf070df2ee5bbd6630a
     content: text
-    parity: plain
-    original: false
-    purpose: MADE BY HAND from 100-ERRNO:H, unchanged lines.
+    parity: even
+    original: true
+    purpose: "open and fcntl flags, with the SINTRAN ones O_S3NABBR, O_S3CHAR, O_S3SEG, O_S3COM, O_S3BYTE. Created 1989-06-05 11:00:07; LF line ends. NC finds it as FCNTL:H in the DIRECTORY user."
     sources:
-      - {kind: nd-lang, path: tools/image/nd500-c-include/500-ERRNO.H}
-  - name: (C-INCLUDE)500-FCNTL:H
-    size: 1288
-    md5: 98d6986d6205f1d0bcd37530dededf87
+      - {kind: image, path: 500/FraTor/nc/cat-nc-500.img, sintran: CAT-NC-500/FCNTL-A06:H}
+      - {kind: nd-lang, path: tools/image/nd500-c-include/FCNTL.H, md5: 29100f8e67ce98b0d6c6c84b6c860667, note: "bit 7 cleared, nothing else changed"}
+    shell:
+      - {kind: nd500users, path: SYSTEM/FCNTL.H}
+    full_text: files/FCNTL-A06.H.txt
+  - name: (CAT-NC-500)FILE-A06:H
+    size: 1111
+    md5: b9897f44de9bc0f27687a89a4cf3b450
     content: text
-    parity: plain
-    original: false
-    purpose: MADE BY HAND from 100-FCNTL:H, unchanged lines.
+    parity: even
+    original: true
+    purpose: "the open flags of FCNTL:H without the fcntl requests, plus the access test values R_OK..F_OK. Created 1989-06-05 11:00:13; LF line ends. NC finds it as FILE:H in the DIRECTORY user."
     sources:
-      - {kind: nd-lang, path: tools/image/nd500-c-include/500-FCNTL.H}
-  - name: (C-INCLUDE)500-MATH:H
-    size: 899
-    md5: 44c155d5905d2522a5d543c78530826c
+      - {kind: image, path: 500/FraTor/nc/cat-nc-500.img, sintran: CAT-NC-500/FILE-A06:H}
+      - {kind: nd-lang, path: tools/image/nd500-c-include/FILE.H, md5: 66573baf7ecca9386a4c8fff951ee74e, note: "bit 7 cleared, nothing else changed"}
+    shell:
+      - {kind: nd500users, path: SYSTEM/FILE.H}
+    full_text: files/FILE-A06.H.txt
+  - name: (CAT-NC-500)MATH-A06:H
+    size: 1974
+    md5: 0f7490fade39e50ddab010c8643c730f
     content: text
-    parity: plain
-    original: false
-    purpose: MADE BY HAND from 100-MATH:H; HUGE is the ND-100 value.
+    parity: even
+    original: true
+    purpose: "maths functions; HARDWARE selects ND-500 micro-code instructions; HUGE = MAXFLOAT 5.78960377169117e76. Created 1989-06-05 11:00:16; LF line ends. NC finds it as MATH:H in the DIRECTORY user."
     sources:
-      - {kind: nd-lang, path: tools/image/nd500-c-include/500-MATH.H}
-  - name: (C-INCLUDE)500-SETJMP:H
-    size: 516
-    md5: f88c38afb22328037a827c7321f908ef
+      - {kind: image, path: 500/FraTor/nc/cat-nc-500.img, sintran: CAT-NC-500/MATH-A06:H}
+      - {kind: nd-lang, path: tools/image/nd500-c-include/MATH.H, md5: c5a12b73dd1beb5b8b991522c4b92ea3, note: "bit 7 cleared, nothing else changed"}
+    shell:
+      - {kind: nd500users, path: SYSTEM/MATH.H}
+    full_text: files/MATH-A06.H.txt
+  - name: (CAT-NC-500)MEMORY-A06:H
+    size: 164
+    md5: 2d042c2f59bdba7f2498463d0d2f8674
     content: text
-    parity: plain
-    original: false
-    purpose: MADE BY HAND from 100-SETJMP:H; jmp_buf int[10] not proven for the ND-500.
+    parity: even
+    original: true
+    purpose: "memccpy, memchr, memcpy, memset (no memcmp). Created 1989-06-05 11:00:20; LF line ends. NC finds it as MEMORY:H in the DIRECTORY user."
     sources:
-      - {kind: nd-lang, path: tools/image/nd500-c-include/500-SETJMP.H}
+      - {kind: image, path: 500/FraTor/nc/cat-nc-500.img, sintran: CAT-NC-500/MEMORY-A06:H}
+      - {kind: nd-lang, path: tools/image/nd500-c-include/MEMORY.H, md5: 3ab9601749b3050669f9dfffcf8d184c, note: "bit 7 cleared, nothing else changed"}
+    shell:
+      - {kind: nd500users, path: SYSTEM/MEMORY.H}
+    full_text: files/MEMORY-A06.H.txt
+  - name: (CAT-NC-500)SETJMP-A06:H
+    size: 334
+    md5: 28d195743298161a61c2bdbea180ada5
+    content: text
+    parity: even
+    original: true
+    purpose: "jmp_buf is int[2]. Created 1989-06-05 11:00:29; LF line ends. NC finds it as SETJMP:H in the DIRECTORY user."
+    sources:
+      - {kind: image, path: 500/FraTor/nc/cat-nc-500.img, sintran: CAT-NC-500/SETJMP-A06:H}
+      - {kind: nd-lang, path: tools/image/nd500-c-include/SETJMP.H, md5: 44aadd9029e0949f6203af896b7cb8f8, note: "bit 7 cleared, nothing else changed"}
+    shell:
+      - {kind: nd500users, path: SYSTEM/SETJMP.H}
+    full_text: files/SETJMP-A06.H.txt
+  - name: (CAT-NC-500)STAT-A06:H
+    size: 1674
+    md5: 5676101cdc8908d54b148a1b17711a69
+    content: text
+    parity: even
+    original: true
+    purpose: "struct stat and the file mode bits. Created 1989-06-05 11:00:35; LF line ends. NC finds it as STAT:H in the DIRECTORY user."
+    sources:
+      - {kind: image, path: 500/FraTor/nc/cat-nc-500.img, sintran: CAT-NC-500/STAT-A06:H}
+      - {kind: nd-lang, path: tools/image/nd500-c-include/STAT.H, md5: e874e4c92b316828464662f03059730d, note: "bit 7 cleared, nothing else changed"}
+    shell:
+      - {kind: nd500users, path: SYSTEM/STAT.H}
+    full_text: files/STAT-A06.H.txt
+  - name: (CAT-NC-500)STDIO-A06:H
+    size: 2560
+    md5: 2784ed557ac25169fcb56319ed828018
+    content: text
+    parity: even
+    original: true
+    purpose: "FILE = struct _iobuf (28 bytes), _NFILE 32, BUFSIZ 2048 (1024 under ND100), flag bits 0001-01000, getc/putc macros under ND500. Created 1989-06-05 11:00:40; LF line ends. NC finds it as STDIO:H in the DIRECTORY user."
+    sources:
+      - {kind: image, path: 500/FraTor/nc/cat-nc-500.img, sintran: CAT-NC-500/STDIO-A06:H}
+      - {kind: nd-lang, path: tools/image/nd500-c-include/STDIO.H, md5: bbc2225be57c77aeb10391d8cd23cf28, note: "bit 7 cleared, nothing else changed"}
+    shell:
+      - {kind: nd500users, path: SYSTEM/STDIO.H}
+    full_text: files/STDIO-A06.H.txt
+  - name: (CAT-NC-500)STRING-A06:H
+    size: 391
+    md5: da25a3f0508fb017022596faed928cd6
+    content: text
+    parity: even
+    original: true
+    purpose: "string functions, also strcpyn, strcatn, index, rindex, strtol, atol. Created 1989-06-05 11:00:45; LF line ends. NC finds it as STRING:H in the DIRECTORY user."
+    sources:
+      - {kind: image, path: 500/FraTor/nc/cat-nc-500.img, sintran: CAT-NC-500/STRING-A06:H}
+      - {kind: nd-lang, path: tools/image/nd500-c-include/STRING.H, md5: 9a9a5b75a4bb1035e2b4f0b48513a735, note: "bit 7 cleared, nothing else changed"}
+    shell:
+      - {kind: nd500users, path: SYSTEM/STRING.H}
+    full_text: files/STRING-A06.H.txt
+  - name: (CAT-NC-500)TIME-A06:H
+    size: 1051
+    md5: 7f29666a7c1c41cd89ac8fe612353c60
+    content: text
+    parity: even
+    original: true
+    purpose: "struct tm and the time functions. Created 1989-06-05 11:00:48; LF line ends. NC finds it as TIME:H in the DIRECTORY user."
+    sources:
+      - {kind: image, path: 500/FraTor/nc/cat-nc-500.img, sintran: CAT-NC-500/TIME-A06:H}
+      - {kind: nd-lang, path: tools/image/nd500-c-include/TIME.H, md5: 3583f74eed951f876c96b888f37e2ae1, note: "bit 7 cleared, nothing else changed"}
+    shell:
+      - {kind: nd500users, path: SYSTEM/TIME.H}
+    full_text: files/TIME-A06.H.txt
+  - name: (CAT-NC-500)TIMEB-A06:H
+    size: 551
+    md5: cfb10fdffb07577c930882b778a885ab
+    content: text
+    parity: even
+    original: true
+    purpose: "struct timeb. Created 1989-06-05 11:00:51; LF line ends. NC finds it as TIMEB:H in the DIRECTORY user."
+    sources:
+      - {kind: image, path: 500/FraTor/nc/cat-nc-500.img, sintran: CAT-NC-500/TIMEB-A06:H}
+      - {kind: nd-lang, path: tools/image/nd500-c-include/TIMEB.H, md5: 0ad68882e93dd4b8a757ef4878138abe, note: "bit 7 cleared, nothing else changed"}
+    shell:
+      - {kind: nd500users, path: SYSTEM/TIMEB.H}
+    full_text: files/TIMEB-A06.H.txt
+  - name: (CAT-NC-500)TIMES-A06:H
+    size: 427
+    md5: c707663fc9efe7aa65f8cfbe245a560d
+    content: text
+    parity: even
+    original: true
+    purpose: "struct tms. Created 1989-06-05 11:00:56; LF line ends. NC finds it as TIMES:H in the DIRECTORY user."
+    sources:
+      - {kind: image, path: 500/FraTor/nc/cat-nc-500.img, sintran: CAT-NC-500/TIMES-A06:H}
+      - {kind: nd-lang, path: tools/image/nd500-c-include/TIMES.H, md5: 859ea823c0ccc5f6905543f99c2e6f0c, note: "bit 7 cleared, nothing else changed"}
+    shell:
+      - {kind: nd500users, path: SYSTEM/TIMES.H}
+    full_text: files/TIMES-A06.H.txt
+  - name: (CAT-NC-500)TYPES-A06:H
+    size: 570
+    md5: 20c63c996598d44e4feba681a65b7ede
+    content: text
+    parity: even
+    original: true
+    purpose: "system types. Created 1989-06-05 11:01:02; LF line ends. NC finds it as TYPES:H in the DIRECTORY user."
+    sources:
+      - {kind: image, path: 500/FraTor/nc/cat-nc-500.img, sintran: CAT-NC-500/TYPES-A06:H}
+      - {kind: nd-lang, path: tools/image/nd500-c-include/TYPES.H, md5: 215bfc83a71de9ab3564b1d3ad39ac42, note: "bit 7 cleared, nothing else changed"}
+    shell:
+      - {kind: nd500users, path: SYSTEM/TYPES.H}
+    full_text: files/TYPES-A06.H.txt
   - name: (C-INCLUDE)500-VARARGS:H
     size: 786
     md5: ec7d4d40688f5cd9264b0a6130c63aa1
     content: text
     parity: plain
     original: false
-    purpose: MADE BY HAND from 100-VARARGS:H; char, short and double arguments not proven.
+    purpose: "MADE BY HAND from 100-VARARGS:H; char, short and double arguments not proven. The NC-A06 floppy has no varargs header, so this is the one header still not original (nd-lang BUGS.md P11)."
     sources:
       - {kind: nd-lang, path: tools/image/nd500-c-include/500-VARARGS.H}
-  - name: (C-INCLUDE)500-STRING:H
-    size: 538
-    md5: 7ed22e27dcd851970522d234d34fd10d
-    content: text
-    parity: plain
-    original: false
-    purpose: MADE BY HAND from ND-60.214.01 section 7.3.6 (no ND-100 file exists).
+  - name: (CAT-NC-500)NC-LIB-A06-10274:NRF
+    size: 104068
+    md5: 9b366bc10a6a4e8f4567259d3d608c8c
+    content: binary
+    parity: n/a
+    original: true
+    purpose: "A later NC-LIB: its first module text is NC-LIB-A06.FROM.891117 (the one in use says FROM.890116). Created 1989-11-22 09:06:32. Same 104 modules; 19 changed, the OPEN module grows from 5187 to 7576 bytes and adds the entry SEGMENT_NUMBER and calls to RESERVERESOURCE, RELEASERESOURCE, CLOSEFILE, MAP_S3_ERROR; also changed FREAD, EXECVE/EXECLP/EXECVP, _FILBUF/GETC/_GETC, _FLSBUF/PUTC/_PUTC, FFLUSH, CLOSE/DUP2/SYNC, READ, WRITE, FSYNC, STAT and friends, POW, STRTOK, ECVT/FCVT, LSEEK, ISATTY, S3__FD, DUP, STRTOL. _IOB is unchanged. Not the default: kept beside NC-LIB by its own name. nd-lang docs/measurements/stdio-fs-2026-12-01.md section 5."
     sources:
-      - {kind: nd-lang, path: tools/image/nd500-c-include/500-STRING.H}
-  - name: (C-INCLUDE)500-MEMORY:H
-    size: 553
-    md5: 8faa369a236cd5166c565b8ee7b75898
+      - {kind: image, path: 500/FraTor/nc/cat-nc-500.img, sintran: CAT-NC-500/NC-LIB-A06-10274:NRF}
+    shell:
+      - {kind: nd500users, path: SYSTEM/NC-LIB-A06-10274.NRF}
+  - name: (CAT-NC-500)EXAMPLE:C
+    size: 227
+    md5: 07bc0886390790c004c7f5d0acaa355b
     content: text
-    parity: plain
-    original: false
-    purpose: MADE BY HAND from ND-60.214.01 section 7.3.12 (no ND-100 file exists).
+    parity: even
+    original: true
+    purpose: "ND's test program: prints --- Test Example --- and i = n --> j = n*n for 0 to 15. Created 1989-06-05 11:01:04. Same output on both lanes with the real STDIO:H (nd-lang tools/image/nd500-probes/EXAMPLE.C)."
     sources:
-      - {kind: nd-lang, path: tools/image/nd500-c-include/500-MEMORY.H}
+      - {kind: image, path: 500/FraTor/nc/cat-nc-500.img, sintran: CAT-NC-500/EXAMPLE:C}
+    full_text: files/EXAMPLE.C.txt
+  - name: (CAT-NC-500)EXAMPLE:MODE
+    size: 322
+    md5: 922eaaba815bcb419ec16946f26de99d
+    content: text
+    parity: even
+    original: true
+    purpose: "ND's mode file that compiles EXAMPLE with NC (option d-), links it with LINKER (NC-LIB of CAT-NC-500, CAT-LIB) and runs it. It sets no include DIRECTORY, so #include <stdio.h> is not found unless one is set (measured on both lanes). Created 1989-06-05 11:01:06."
+    sources:
+      - {kind: image, path: 500/FraTor/nc/cat-nc-500.img, sintran: CAT-NC-500/EXAMPLE:MODE}
+    full_text: files/EXAMPLE.MODE.txt
   - name: (SYSTEM)DDBTABLES-G06:VTM
     size: 72186
     md5: 6c147537db056cae6594e72c5a331807
