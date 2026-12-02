@@ -11,18 +11,17 @@ state:
   shell:
     result: runs
     detail: >-
-      nd500x --monitor (nd500x 37b8a93, ndmonlib abe78a5), run as LANE2 with the domain files and the
-      DESC of the lane-2 install in SYSTEM: COMPILE of nd-lang probe CIO1 gives 0 errors, 1 warning,
-      1 obsolete; the NRF is byte-equal to SINTRAN III's and the listing differs only in the clock
-      (date, CPU time). Linked with COBOL-85-LIB-K01 and EXCEPT-LIB-D02, CIO1 runs to its end: its
-      data file CIO1-D:DATA is SINTRAN III's 49 bytes, its console bytes carry no bit 7, and its output
-      is SINTRAN III's except the READs: the shell splits the records at CR LF (RECORDS 0004), SINTRAN
-      III on lane 2 gave the first 40 bytes, CR LF included, as one record (RECORDS 0001); cause not
-      found. Fixed on the way: 421B for segment files of another user and for scratch and file
-      segments (COBOL asks 422B for the segment after the named ones; ILLEGAL PARAMETER before), 256B
-      the stored file type, the segment write-back (only pages written into), 144B function 1 (the
-      sequential file is written at CLOSE), 45B status of a read-only open, 336B function 12B (356B on
-      the 7-bit console; the ND Linker's call had left 8-bit mode on for the next program).
+      nd500x --monitor (nd500x f8353a1), run as LANE2 with the domain files and the DESC of the lane-2
+      install in SYSTEM: COMPILE of nd-lang probe CIO1 gives 0 errors, 1 warning, 1 obsolete; the NRF
+      is byte-equal to SINTRAN III's and the listing differs only in the clock (date, CPU time). Linked
+      with COBOL-85-LIB-K01 and EXCEPT-LIB-D02, CIO1 runs to its end with the output and the data file
+      CIO1-D:DATA (49 bytes) of SINTRAN III on lane 2, its console bytes without bit 7; the READ splits
+      the text file at CR LF (RECORDS 0004). Fixed on the way: 421B for segment files of another user
+      and for scratch and file segments (COBOL asks 422B for the segment after the named ones; ILLEGAL
+      PARAMETER before), 256B the stored file type, the segment write-back (only pages written into),
+      144B function 1 (the sequential file is written at CLOSE), 45B status of a read-only open, 336B
+      function 12B (356B on the 7-bit console; the ND Linker's call had left 8-bit mode on for the next
+      program).
     evidence:
       - nd-lang docs/measurements/planc-cobol-io-2026-12-01.md section 4
       - nd-lang docs/measurements/moncall-421b-old-format-2026-12-01.md sections 5 and 6
@@ -34,10 +33,14 @@ state:
       Installed with ND's COPY-DOMAIN way (below) on a pack with the reentrant ND-500-MONITOR and the
       LINKAGE-LOADER. Since nd100x db2b11b (a DMEMRD on a page not in memory answers a page fault)
       "@ND COBOL" starts; as LANE2 CIO1 compiles, links with COBOL-85-LIB-K01 and EXCEPT-LIB-D02 and
-      runs: DISPLAYs, OPEN/WRITE/CLOSE status 00, CIO1-D:DATA 49 bytes, the READ gives the whole file
-      as one record, then status 10 and runtime error 46 on the read past the end.
+      runs: DISPLAYs, OPEN/WRITE/CLOSE status 00, CIO1-D:DATA 49 bytes, four records read (RECORDS
+      0004), then status 10 and runtime error 46 on the read past the end, as in the nd500x shell.
+      Before nd100x a2922d8 (nd500x f8353a1) the READ gave the whole file as one record: the run-time
+      looks for LF with SLOCA in the file's segment page, that page was not in memory, and the
+      emulated ND-5000 restarted the SLOCA at the end of the record (an emulator fault, not SINTRAN's).
     evidence:
       - nd-lang docs/measurements/planc-cobol-io-2026-12-01.md section 4
+      - nd-lang docs/BUGS.md P15
       - nd100x tools/installs/cobol-85-k01/install.py
 manuals:
   - id: ND-60.144.3
@@ -80,8 +83,7 @@ copy_out: |
   installed pack (`ndtool -x -F 'SYSTEM/DESCRIPTION-FILE:DESC'`) and put it with the three files in
   the shell root's SYSTEM. `~/ND500USERS/SYSTEM/COBOL-85-LIB.NRF` is the same file as
   COBOL-85-LIB-K01:NRF.
-faults:
-  - "Shell: READ of a TEXT-FILE (RECORDING MODE T) splits the records at CR LF where SINTRAN III on lane 2 gave the file as one record; cause not found (nd-lang BUGS.md P15)."
+faults: []
 files:
   - name: (SYSTEM)COBOL-85-K01:PSEG
     size: 265213
