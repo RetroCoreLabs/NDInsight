@@ -13,7 +13,7 @@ state:
     detail: >-
       nd100x --shell: PLANC-100-C (installed as PLANC-100:PROG) and PLANC-100-F00 compile
       tests/oracle100/AS1.PLNC; AS1.LIST (632 bytes) and AS1.BRF (250 bytes) are byte-equal to lane 2.
-      PLANC-100-A-I01 and -B-I01 stop at MON 27B (GetRTDescr, no ND-100 form; owner question).
+      PLANC-100-A-I01 and -B-I01 (ndmonlib a797b0b) pass 27B and 323B and then repeat 27B, 323B, 34B, 33B with no output, the same as under SINTRAN III on lane 2, where they never print a prompt either; so no compile can be compared (section 22).
     evidence:
       - nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md sections 9, 11, 13
   lane2:
@@ -48,7 +48,7 @@ copy_out: |
   ```
   Then `RUN-PROGRAM PLANC-100` and `COMPILE AS1:PLNC,"AS1:LIST","AS1"`, `EXIT`.
 faults:
-  - "PLANC-100-A-I01, -B-I01: MON 27B has no ND-100 form in ndmonlib (it reads word 24B of the RT description, RSEGM); owner question."
+  - "PLANC-100-A-I01, -B-I01: run as :PROG files, both loop with no output on lane 2 and in the shell (27B, 323B with segment 0, 34B, 33B). How they are meant to be started (inference: with a reentrant segment, RSEGM not 0) is not found."
   - "Fixed earlier: PLANC-100-F00 looped because nd100x loaded Bank 2 of a 2-bank :PROG from the wrong file offset (it is at 0x20200; nd100x 5a2ea22)."
   - "Faults of the real compiler: nd-lang docs/real-compiler-faults.md."
 files:
@@ -78,7 +78,7 @@ files:
     content: binary
     parity: n/a
     original: true
-    purpose: PLANC-100 A, I01 (stops at 27B in the shell).
+    purpose: PLANC-100 A, I01 (loops with no output, lane 2 and shell).
     sources:
       - {kind: image, path: c3/1325.img, sintran: SYSTEM/PLANC-100-A-I01:PROG}
   - name: (SYSTEM)PLANC-100-B-I01:PROG
@@ -87,6 +87,6 @@ files:
     content: binary
     parity: n/a
     original: true
-    purpose: PLANC-100 B, I01 (stops at 27B in the shell).
+    purpose: PLANC-100 B, I01 (loops with no output, lane 2 and shell).
     sources:
       - {kind: image, path: c3/1325.img, sintran: SYSTEM/PLANC-100-B-I01:PROG}

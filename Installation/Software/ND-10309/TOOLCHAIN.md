@@ -12,7 +12,7 @@ Back to the [compiler and tool overview](../toolchain/README.md). Product page: 
 
 | Where | State |
 |---|---|
-| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs, byte-equal**. nd100x --shell: PLANC-100-C (installed as PLANC-100:PROG) and PLANC-100-F00 compile tests/oracle100/AS1.PLNC; AS1.LIST (632 bytes) and AS1.BRF (250 bytes) are byte-equal to lane 2. PLANC-100-A-I01 and -B-I01 stop at MON 27B (GetRTDescr, no ND-100 form; owner question). Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md sections 9, 11, 13. |
+| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs, byte-equal**. nd100x --shell: PLANC-100-C (installed as PLANC-100:PROG) and PLANC-100-F00 compile tests/oracle100/AS1.PLNC; AS1.LIST (632 bytes) and AS1.BRF (250 bytes) are byte-equal to lane 2. PLANC-100-A-I01 and -B-I01 (ndmonlib a797b0b) pass 27B and 323B and then repeat 27B, 323B, 34B, 33B with no output, the same as under SINTRAN III on lane 2, where they never print a prompt either; so no compile can be compared (section 22). Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md sections 9, 11, 13. |
 | Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **runs**. PLANC-100-C compiles AS1.PLNC (the reference for the shell); nd-lang's planc100-oracle.sh runs PLANC-100 F/I there. Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 13; nd-lang docs/measurements/planc100-f-vs-g-2026-10-18.md. |
 
 No real ND hardware was used for any result on this page.
@@ -25,8 +25,8 @@ No real ND hardware was used for any result on this page.
 |---|---|---|---|---|---|
 | `(SYSTEM)PLANC-100:PROG` | 169984 | `284b53c6348ef0989f6cc4bcb5a9c7a7` | binary | n/a | PLANC-100-C (version E), installed under the name PLANC-100:PROG. |
 | `(SYSTEM)PLANC-100-F00:PROG` | 169984 | `4794f7248f1e2f28c580ec5155dc0d91` | binary | n/a | PLANC-100 F00. |
-| `(SYSTEM)PLANC-100-A-I01:PROG` | 397312 | `4f07299efceb58d2b8f1c43163956e5e` | binary | n/a | PLANC-100 A, I01 (stops at 27B in the shell). |
-| `(SYSTEM)PLANC-100-B-I01:PROG` | 395264 | `2f7325626698969228ef0ece9db9ec70` | binary | n/a | PLANC-100 B, I01 (stops at 27B in the shell). |
+| `(SYSTEM)PLANC-100-A-I01:PROG` | 397312 | `4f07299efceb58d2b8f1c43163956e5e` | binary | n/a | PLANC-100 A, I01 (loops with no output, lane 2 and shell). |
+| `(SYSTEM)PLANC-100-B-I01:PROG` | 395264 | `2f7325626698969228ef0ece9db9ec70` | binary | n/a | PLANC-100 B, I01 (loops with no output, lane 2 and shell). |
 
 ### Where each file comes from and where the shell has it
 
@@ -74,7 +74,7 @@ Then `RUN-PROGRAM PLANC-100` and `COMPILE AS1:PLNC,"AS1:LIST","AS1"`, `EXIT`.
 
 ## Known faults and open questions
 
-- PLANC-100-A-I01, -B-I01: MON 27B has no ND-100 form in ndmonlib (it reads word 24B of the RT description, RSEGM); owner question.
+- PLANC-100-A-I01, -B-I01: run as :PROG files, both loop with no output on lane 2 and in the shell (27B, 323B with segment 0, 34B, 33B). How they are meant to be started (inference: with a reentrant segment, RSEGM not 0) is not found.
 - Fixed earlier: PLANC-100-F00 looped because nd100x loaded Bank 2 of a 2-bank :PROG from the wrong file offset (it is at 0x20200; nd100x 5a2ea22).
 - Faults of the real compiler: nd-lang docs/real-compiler-faults.md.
 
