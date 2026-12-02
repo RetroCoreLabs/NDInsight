@@ -9,19 +9,24 @@ summary: >-
   Meant as a second oracle (after PLANC-500) for ndmonlib's file and terminal paths.
 state:
   shell:
-    result: stops
+    result: runs
     detail: >-
-      nd500x --monitor (nd500x c555dc4, ndmonlib 043f4b5), run as LANE2 with the domain files and the
+      nd500x --monitor (nd500x 37b8a93, ndmonlib abe78a5), run as LANE2 with the domain files and the
       DESC of the lane-2 install in SYSTEM: COMPILE of nd-lang probe CIO1 gives 0 errors, 1 warning,
       1 obsolete; the NRF is byte-equal to SINTRAN III's and the listing differs only in the clock
-      (date, CPU time). Linked with COBOL-85-LIB-K01 and EXCEPT-LIB-D02, CIO1 prints its DISPLAY lines
-      and stops at its first WRITE: 144B DeviceFunction function 1 (Write-Record) on a disk file is not
-      measured, so ndmonlib stops by name. Fixed on the way: 421B for segment files of another user and
-      for scratch and file segments (COBOL asks 422B for the segment after the named ones; ILLEGAL
-      PARAMETER before), 256B the stored file type, the segment write-back (only pages written into).
+      (date, CPU time). Linked with COBOL-85-LIB-K01 and EXCEPT-LIB-D02, CIO1 runs to its end: its
+      data file CIO1-D:DATA is SINTRAN III's 49 bytes, its console bytes carry no bit 7, and its output
+      is SINTRAN III's except the READs: the shell splits the records at CR LF (RECORDS 0004), SINTRAN
+      III on lane 2 gave the first 40 bytes, CR LF included, as one record (RECORDS 0001); cause not
+      found. Fixed on the way: 421B for segment files of another user and for scratch and file
+      segments (COBOL asks 422B for the segment after the named ones; ILLEGAL PARAMETER before), 256B
+      the stored file type, the segment write-back (only pages written into), 144B function 1 (the
+      sequential file is written at CLOSE), 45B status of a read-only open, 336B function 12B (356B on
+      the 7-bit console; the ND Linker's call had left 8-bit mode on for the next program).
     evidence:
       - nd-lang docs/measurements/planc-cobol-io-2026-12-01.md section 4
       - nd-lang docs/measurements/moncall-421b-old-format-2026-12-01.md sections 5 and 6
+      - nd-lang docs/measurements/moncall-144b-write-2026-12-02.md
       - nd-lang docs/BUGS.md P15
   lane2:
     result: runs
@@ -76,7 +81,7 @@ copy_out: |
   the shell root's SYSTEM. `~/ND500USERS/SYSTEM/COBOL-85-LIB.NRF` is the same file as
   COBOL-85-LIB-K01:NRF.
 faults:
-  - "Shell: a program's WRITE to a TEXT-FILE stops at 144B function 1, not measured (nd-lang BUGS.md P15)."
+  - "Shell: READ of a TEXT-FILE (RECORDING MODE T) splits the records at CR LF where SINTRAN III on lane 2 gave the file as one record; cause not found (nd-lang BUGS.md P15)."
 files:
   - name: (SYSTEM)COBOL-85-K01:PSEG
     size: 265213

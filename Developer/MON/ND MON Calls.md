@@ -10997,7 +10997,7 @@ Performs various operations on floppy disks, magnetic tapes, Versatec plotters, 
 | `Buffer` | INTEGER2[1024] | IO | Buffer used for data transfer to and from the device. |
 | `DeviceNo` | INTEGER2 | I | Logical device number (or open-file number). See appendix B. |
 | `DeviceParam1` | INTEGER2 | I | First device dependent parameter. See the following pages. |
-| `DeviceParam2` | INTEGER2 | I | Second device dependent parameter. See the following pages. |
+| `DeviceParam2` | INTEGER2 | I | Second device dependent parameter. See the following pages. (Measured on a disk  |
 
 #### See Also
 
