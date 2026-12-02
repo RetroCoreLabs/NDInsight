@@ -12,8 +12,8 @@ Back to the [compiler and tool overview](../toolchain/README.md). Product page: 
 
 | Where | State |
 |---|---|
-| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs**. nd500x --monitor, in a private root with the HD00_imaged.img DOMAIN-USER files: a 4-line program compiles (`- NO MESSAGES`), links with the FORTRAN auto job (FORTRAN-LIB and EXCEPT-LIB through SPECIAL-LOAD) and prints HELLO. `FORMAT(5HHELLO)` prints ELLO (first character taken as carriage control; inference, not compared on lane 2). The compiler is NOT in `~/ND500USERS`. Evidence: nd-lang docs/plan-monitor-calls.md M6b (FORTRAN-500-K02 row); nd-lang docs/measurements/linker-auto-job-2026-12-01.md section 4; ~/ND500USERS/README.md "Link auto jobs (2026-12-01)". |
-| Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **fails**. ND5000.IMG has no FORTRAN compiler, no FORTRAN-LIB and no EXCEPT-LIB. An object made in the shell and put on a pack copy does not link there with the pack's job file (3 undefined: #CLS, #EXCEPT, #FIO) and the domain stops with PROTECT VIOLATION. Evidence: nd-lang docs/measurements/linker-auto-job-2026-12-01.md sections 2 and 5. |
+| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs**. nd500x --monitor (nd500x c51f895, ndmonlib 060a532), compiler installed in `~/ND500USERS` DOMAIN-USER from HD00_imaged.img, run as user DOMAIN-USER: program F5IO (terminal input, OPEN STATUS='UNKNOWN', write and read back a data file) compiles with an NRF byte-equal to lane 2, links, and runs with terminal output and data file equal to lane 2. Fixed on the way: 1B on device 0 parity, 12B ending the command line (double FTN: prompt), typed-ahead bytes after the linker (316B), and 50B with a file number given (174B). Evidence: nd-lang docs/measurements/fortran500-2026-12-02.md. |
+| Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **runs**. A private copy of the COBOL-500 lane-2 pack with the HD00_imaged.img FORTRAN install put on with ndtool (`~/lane2-packs/fortran500/FORTRAN500.IMG`): F5IO compiles, links and runs. Evidence: nd-lang docs/measurements/fortran500-2026-12-02.md. |
 
 No real ND hardware was used for any result on this page.
 
@@ -89,7 +89,7 @@ ndtool -x -o /tmp/ndl-x -F 'DOMAIN-USER/DESCRIPTION-FILE:DESC' <ND images>/HDD/H
 ```
 
 `FORTRAN-LIB-K02.NRF` and `EXCEPT-LIB-D02.NRF` are in `~/ND500USERS/SYSTEM` (taken from
-HD00_imaged.img, 2026-11-30). The compiler itself is not.
+HD00_imaged.img, 2026-11-30). The compiler is in `~/ND500USERS/DOMAIN-USER` since 2026-12-02.
 
 ## Manuals
 
@@ -99,9 +99,7 @@ HD00_imaged.img, 2026-11-30). The compiler itself is not.
 
 ## Known faults and open questions
 
-- The compiler is not in `~/ND500USERS`; runs so far used a private root.
-- Lane 2 has no FORTRAN at all (ND5000.IMG), so shell output cannot be compared there.
-- The installer `IN-FORT-XX-K02:PROG` was not run.
+- The installer `IN-FORT-XX-K02:PROG` was started on lane 2 but not run through: its menu (Select module, 1-5) is not the one the nd100x install scripts answer. Both lanes use the HD00_imaged.img install.
 - Earlier fault, fixed: MON 45B gave TYPRING 0 for unit 1 and WRITE(1,..) called address 0 (ndmonlib 52ec740, BUGS.md M27).
 
 ---
