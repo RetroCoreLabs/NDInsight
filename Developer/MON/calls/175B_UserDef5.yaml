@@ -64,3 +64,31 @@ extraction:
   version: '1.0'
   validated: true
   ocr_corrected: true
+emulation:
+  status: not_implemented
+  last_updated: '2026-12-02'
+  usage: >-
+    Taken by sintranx (RetroCoreLabs/sintranx) as its window and screen call - NOT an ND call.
+    One number with a function code in the first parameter, as 200B XMSG works: open and close a
+    window, add screen elements (label, button, list, text panel), wait for or poll the window's
+    events (mouse move, click, keys, resize, close). ND-100, ND-500 and sintranx's own native
+    programs use the same call. Every window and element belongs to the calling program and is
+    released with everything else it holds when the program ends.
+  implementation: >-
+    The real implementation, the function code table and the argument records live in sintranx
+    (src/docs/plan-native-apps.md, and the source when it is built). This file only records that
+    the number is in use; keep it in step when the call changes.
+  verified:
+    - claim: 175B has no handler in the K, L and M MON tables, and no product file or kernel code found calls it.
+      evidence: 'MCTAB/MPPTAB/TMCTAB/GOTAB read from the carved K, L and M images; L07 MCTAB 006015 = 0, TMCTAB 005516 low byte 1 (RT programs only), GOTAB 071430 = MFELL. K GOTAB not confirmed.'
+    - claim: 170B-174B have kernel code (COSMOS X.25 uses 170B-173B), the ND-500 code for 415B calls 176B, Telex (ND-10732) installs 177B.
+      evidence: 'carved tables; ND-60.128.5 SINTRAN III Reference Manual; SINTRAN III Release Information'
+  unverified:
+    - What MON 175B does today on a running SINTRAN (lane 2), from a background ND-100 program and from an ND-500 program (CALLG segment 31, offset 175B). Asked of nd-lang 2026-12-02.
+    - TPS reserves the user range when installed (manuals disagree, 170B-175B or 170B-177B); sintranx does not run TPS.
+changes:
+  - date: '2026-12-02'
+    field: emulation
+    old: (none)
+    new: 175B taken by sintranx as its window and screen call; usage, the evidence that the number is free, and what is not yet measured.
+    why: Owner decision 2026-12-02 (sintranx src/docs/plan-native-apps.md); the implementation lives in sintranx.
