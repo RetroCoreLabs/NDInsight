@@ -78,6 +78,24 @@ emulation:
     The real implementation, the function code table and the argument records live in sintranx
     (src/docs/plan-native-apps.md, and the source when it is built). This file only records that
     the number is in use; keep it in step when the call changes.
+  status_note: >-
+    The service (function codes, ownership, limits, event queues) is built and unit-tested in
+    sintranx (src/win/wincall.h, tests/test_wincall.c) and reached by sintranx's native programs.
+    Not yet reachable from ND-100 or ND-500 programs: ndmonlib needs a host hook for an ND-100
+    entry (asked of nd-lang 2026-12-02); the ND-100 and ND-500 calling forms are not defined.
+  function_codes:
+    radix: decimal
+    source:
+      doc: 'sintranx src/win/wincall.h (our own call; no ND source)'
+    note: One call record carries every function - function, handle, x, y, w, h, flags, text (80 bytes, zero-ended), event (kind, window, element, x, y, lost), status. Status 0, or -1 bad function, -2 bad argument, -3 no such handle (closed, never made, or another program's), -4 wrong kind, -5 over a limit, -6 no event (poll), -7 woken.
+    codes:
+      - {code: 1, name: Open-Window, description: 'in title (text), w, h (32-2000 pixels); out handle', status: implemented}
+      - {code: 2, name: Close-Window, description: 'in handle; its elements go with it', status: implemented}
+      - {code: 3, name: Add-Label, description: 'in window handle, x, y, text; out handle', status: implemented}
+      - {code: 4, name: Add-Button, description: 'in window handle, x, y, text; out handle', status: implemented}
+      - {code: 5, name: Wait-Event, description: 'in flags (1 = poll, answer at once); out event: 1 click on a button, 2 the close box', status: implemented}
+      - {code: 6, name: Set-Text, description: 'in label or button handle, text', status: implemented}
+  limits: '16 windows and 128 elements per program, 32 programs at once, 512 handles in all, 64 queued events per program (a full queue drops events and flags lost on the next one)'
   verified:
     - claim: 175B has no handler in the K, L and M MON tables, and no product file or kernel code found calls it.
       evidence: 'MCTAB/MPPTAB/TMCTAB/GOTAB read from the carved K, L and M images; L07 MCTAB 006015 = 0, TMCTAB 005516 low byte 1 (RT programs only), GOTAB 071430 = MFELL. K GOTAB not confirmed.'
@@ -92,3 +110,8 @@ changes:
     old: (none)
     new: 175B taken by sintranx as its window and screen call; usage, the evidence that the number is free, and what is not yet measured.
     why: Owner decision 2026-12-02 (sintranx src/docs/plan-native-apps.md); the implementation lives in sintranx.
+  - date: '2026-12-02'
+    field: emulation.function_codes, emulation.limits, emulation.status_note
+    old: (none)
+    new: the six function codes, the call record, status codes and limits as built in sintranx src/win/wincall.h
+    why: the 175B service was built (owner go 2026-12-02); this file is kept in step with the call
