@@ -136,7 +136,7 @@ calling:
     available: true
     params:
       - {name: DeviceNumber, loc: reg, regs: [T], kind: int16, source: {doc: manual, page: 537, example: mac, note: 'LDT LDN'}}
-      - {name: Buffer, loc: reg_addr, regs: [A], kind: buffer, bytes: 44, io: IO, source: {doc: manual, page: 537, example: mac, note: 'LDA (BUF; *+26/ makes 22 words; IO: for a terminal with nobody logged in only word 9 is written'}}
+      - {name: Buffer, loc: reg_addr, regs: [A], kind: buffer, bytes: 44, io: IO, when: success, source: {doc: manual, page: 537, example: mac, note: 'LDA (BUF; *+26/ makes 22 words; IO: for a terminal with nobody logged in only word 9 is written'}}
     result:
       - {name: ReturnStatus, reg: A}
     return:

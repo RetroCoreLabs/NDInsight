@@ -95,8 +95,9 @@ calling:
   nd100:
     available: true
     params: []
-    result: []
-    return: {form: skip_on_ok, error_reg: A, source: {doc: manual, page: 365, example: mac, note: 'JMP ERROR after MON 242'}}
+    result:
+      - {name: ReturnStatus, reg: A}
+    return: {form: skip_on_ok, error_reg: A, source: {doc: measured, note: 'nd-lang docs/measurements/sessions-2026-12-02.md section 4'}}
 # Every change to this file since 2026-11-30: the field, the old and the new text, and why.
 changes:
   - date: '2026-12-02'

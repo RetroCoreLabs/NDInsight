@@ -138,7 +138,7 @@ calling:
   nd100:
     available: true
     params:
-      - {name: Buff, loc: reg_addr, regs: [A], kind: buffer, bytes: 64, io: O, source: {doc: manual, page: 297, example: mac, note: 'LDA (BUFF; *+40/ makes 32 words'}}
+      - {name: Buff, loc: reg_addr, regs: [A], kind: buffer, bytes: 64, io: O, when: success, source: {doc: manual, page: 297, example: mac, note: 'LDA (BUFF; *+40/ makes 32 words'}}
       - {name: UserName, loc: reg_addr, regs: [X], kind: text, bytes: 64, source: {doc: manual, page: 297, example: mac, note: 'LDX (USER'}}
     result: []
     return:
