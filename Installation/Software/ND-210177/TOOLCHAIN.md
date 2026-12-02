@@ -2,7 +2,7 @@
 
 # COBOL-85: files, install and state
 
-ND COBOL-85 for ND-500/ND-5000 (ND-210177), ND-500, versions K01 (installed on a lane-2 pack, does not start there); J02 (floppy, not used).
+ND COBOL-85 for ND-500/ND-5000 (ND-210177), ND-500, versions K01 (installed on a lane-2 pack, runs there); J02 (floppy, not used).
 
 The ND-500 COBOL-85 compiler COBOL-85-K01, an old-format domain (:PSEG/:DSEG/:LINK with an entry in DESCRIPTION-FILE:DESC), and its run-time library COBOL-85-LIB-K01, from floppy 210177K01-XX-01D. Meant as a second oracle (after PLANC-500) for ndmonlib's file and terminal paths.
 
@@ -12,8 +12,8 @@ Back to the [compiler and tool overview](../toolchain/README.md). Product page: 
 
 | Where | State |
 |---|---|
-| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **stops**. nd500x --monitor with the three domain files and the DESC that the lane-2 install made: the compiler starts and prints "ND COBOL-85 Compiler - Version K01" and "*". COMPILE of a small program prints ILLEGAL PARAMETER (after its second 422B GetScratchSegment) and writes an empty NRF. Evidence: nd-lang docs/measurements/planc-cobol-io-2026-12-01.md section 2; nd-lang docs/measurements/moncall-422b-in-use-2026-12-01.md; nd-lang docs/BUGS.md P15. |
-| Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **stops**. Installed with ND's COPY-DOMAIN way (below) on a pack with the reentrant ND-500-MONITOR and the LINKAGE-LOADER; COBOL shows as an initialized standard domain. "@ND COBOL" then prints nothing, not even the banner, in more than 10 minutes. Cause not known. Evidence: nd-lang docs/measurements/planc-cobol-io-2026-12-01.md section 2; nd100x tools/installs/cobol-85-k01/install.py. |
+| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **stops**. nd500x --monitor (nd500x c555dc4, ndmonlib 043f4b5), run as LANE2 with the domain files and the DESC of the lane-2 install in SYSTEM: COMPILE of nd-lang probe CIO1 gives 0 errors, 1 warning, 1 obsolete; the NRF is byte-equal to SINTRAN III's and the listing differs only in the clock (date, CPU time). Linked with COBOL-85-LIB-K01 and EXCEPT-LIB-D02, CIO1 prints its DISPLAY lines and stops at its first WRITE: 144B DeviceFunction function 1 (Write-Record) on a disk file is not measured, so ndmonlib stops by name. Fixed on the way: 421B for segment files of another user and for scratch and file segments (COBOL asks 422B for the segment after the named ones; ILLEGAL PARAMETER before), 256B the stored file type, the segment write-back (only pages written into). Evidence: nd-lang docs/measurements/planc-cobol-io-2026-12-01.md section 4; nd-lang docs/measurements/moncall-421b-old-format-2026-12-01.md sections 5 and 6; nd-lang docs/BUGS.md P15. |
+| Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **runs**. Installed with ND's COPY-DOMAIN way (below) on a pack with the reentrant ND-500-MONITOR and the LINKAGE-LOADER. Since nd100x db2b11b (a DMEMRD on a page not in memory answers a page fault) "@ND COBOL" starts; as LANE2 CIO1 compiles, links with COBOL-85-LIB-K01 and EXCEPT-LIB-D02 and runs: DISPLAYs, OPEN/WRITE/CLOSE status 00, CIO1-D:DATA 49 bytes, the READ gives the whole file as one record, then status 10 and runtime error 46 on the read past the end. Evidence: nd-lang docs/measurements/planc-cobol-io-2026-12-01.md section 4; nd100x tools/installs/cobol-85-k01/install.py. |
 
 No real ND hardware was used for any result on this page.
 
@@ -66,7 +66,8 @@ DESCRIPTION-FILE:DESC (`Domain no. 2: COBOL-85-K01`). Measured 2026-12-01 by Cla
 The pack is kept (WSL) as `~/lane2-packs/cobol500/COBOL500.IMG`, with a README.
 
 Link: ND Linker B01, `OPEN-DOMAIN "NAME"`, `LOAD NAME`, `LOAD (SYSTEM)COBOL-85-LIB-K01`, `CLOSE`.
-Not reached yet on either lane, since no compile has worked.
+The pack has no LINKER-AUTO-COB:JOB; the linker warns and goes on. EXCEPT-LIB-D02 must be loaded
+too, or names stay undefined.
 
 ## Copy out to the shell root
 
@@ -85,8 +86,7 @@ COBOL-85-LIB-K01:NRF.
 
 ## Known faults and open questions
 
-- Lane 2: @ND COBOL prints nothing (nd-lang BUGS.md P15).
-- Shell: COMPILE prints ILLEGAL PARAMETER (nd-lang BUGS.md P15).
+- Shell: a program's WRITE to a TEXT-FILE stops at 144B function 1, not measured (nd-lang BUGS.md P15).
 
 ---
 Data: [toolchain.yaml](toolchain.yaml). Check: `python3 Installation/Software/toolchain/check_toolchain_files.py`.

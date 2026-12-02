@@ -32,13 +32,15 @@
 | [12B](#12b-setcommandbuffer-setcm) | [SetCommandBuffer](#12b-setcommandbuffer-setcm) | SETCM | Transfers a string to the command buffer. The command buffer... |
 | [13B](#13b-clearinbuffer-cibuf) | [ClearInBuffer](#13b-clearinbuffer-cibuf) | CIBUF | Clears a device input buffer. Input from character devices, ... |
 | [14B](#14b-clearoutbuffer-cobuf) | [ClearOutBuffer](#14b-clearoutbuffer-cobuf) | COBUF | Clears a device output buffer. Output to character devices, ... |
+| [15B](#15b-setup-setup) | [SETUP](#15b-setup-setup) | SETUP | Not in the Monitor Calls manual (ND-860228.2 EN). From an ND... |
 | [16B](#16b-getterminaltype-mgtty) | [GetTerminalType](#16b-getterminaltype-mgtty) | MGTTY | Gets the terminal type. The terminal type tells SINTRAN III ... |
 | [17B](#17b-setterminaltype-mstty) | [SetTerminalType](#17b-setterminaltype-mstty) | MSTTY | Sets the type of a terminal. The terminal type tells SINTRAN... |
-| [20B](#20b-wci-wci) | [WCI](#20b-wci-wci) | WCI | Internal monitor call WCI (the manual section 2.14 table giv... |
+| [20B](#20b-wci-wci) | [WCI](#20b-wci-wci) | WCI | The manual (section 2.14) gives only the short name WCI. Fro... |
 | [21B](#21b-inupto8bytes-m8inb) | [InUpTo8Bytes](#21b-inupto8bytes-m8inb) | M8INB | See also In8Bytes, InByte, InString, In4x2Bytes, and Out8Byt... |
 | [22B](#22b-outupto8bytes-m8out) | [OutUpTo8Bytes](#22b-outupto8bytes-m8out) | M8OUT | Writes up to 8 characters to a device, e.g. a terminal or an... |
 | [23B](#23b-in8bytes-b8inb) | [In8Bytes](#23b-in8bytes-b8inb) | B8INB | Reads 8 bytes from a device. The input is fast, but the moni... |
 | [24B](#24b-out8bytes-b8out) | [Out8Bytes](#24b-out8bytes-b8out) | B8OUT | Writes 8 bytes to a character device, e.g. a terminal. All 8... |
+| [25B](#25b-setposition) | [SetPosition](#25b-setposition) |  | Not in the Monitor Calls manual (ND-860228.2 EN) nor in its ... |
 | [26B](#26b-getlastbyte-lastc) | [GetLastByte](#26b-getlastbyte-lastc) | LASTC | Gets the last character typed on a terminal. The monitor cal... |
 | [27B](#27b-getrtdescr-rtdsc) | [GetRTDescr](#27b-getrtdescr-rtdsc) | RTDSC | Reads an RT description. The RT description contains various... |
 | [30B](#30b-getownrtaddress-getrt) | [GetOwnRTAddress](#30b-getownrtaddress-getrt) | GETRT | Gets the address of the calling program's RT description. Ba... |
@@ -51,6 +53,7 @@
 | [37B](#37b-readadchannel-airdw) | [ReadADChannel](#37b-readadchannel-airdw) | AIRDW | Reads an analog to digital channel.... |
 | [40B](#40b-closespoolingfile-spclo) | [CloseSpoolingFile](#40b-closespoolingfile-spclo) | SPCLO | Appends an opened file to a spooling queue. You specify a te... |
 | [41B](#41b-readobjectentry-robje) | [ReadObjectEntry](#41b-readobjectentry-robje) | ROBJE | Gets information about an opened file. An object entry descr... |
+| [42B](#42b-openfrombuffer) | [OpenFromBuffer](#42b-openfrombuffer) |  | Not in the Monitor Calls manual (ND-860228.2 EN); named here... |
 | [43B](#43b-closefile-close) | [CloseFile](#43b-closefile-close) | CLOSE | Closes one or more files. Files must be opened before they a... |
 | [44B](#44b-getuserentry-ruser) | [GetUserEntry](#44b-getuserentry-ruser) | RUSER | Gets information about a user. The user entry in the directo... |
 | [45B](#45b-gettypering-gtypr) | [GetTypeRing](#45b-gettypering-gtypr) | GTYPR | Return file/device information for a unit. Given an open-fil... |
@@ -449,6 +452,7 @@
 | [OpenFile](#50b-openfile-open) | [50B](#50b-openfile-open) | OPEN | Opens a file. You cannot access a file before you open it. S... |
 | [OpenFileByIndex](#351b-openfilebyindex-iopen) | [351B](#351b-openfilebyindex-iopen) | IOPEN | Open a file by its directory, user and file-object indexes (... |
 | [OpenFileInfo](#257b-openfileinfo-fopen) | [257B](#257b-openfileinfo-fopen) | FOPEN | Gets information about an open file. You specify the file na... |
+| [OpenFromBuffer](#42b-openfrombuffer) | [42B](#42b-openfrombuffer) |  | Not in the Monitor Calls manual (ND-860228.2 EN); named here... |
 | [Out8Bytes](#24b-out8bytes-b8out) | [24B](#24b-out8bytes-b8out) | B8OUT | Writes 8 bytes to a character device, e.g. a terminal. All 8... |
 | [OutBufferSpace](#67b-outbufferspace-osize) | [67B](#67b-outbufferspace-osize) | OSIZE | Gets the number of free bytes in the output buffer (number o... |
 | [OutByte](#2b-outbyte-outbt) | [2B](#2b-outbyte-outbt) | OUTBT | Writes one byte to a character device, e.g. a terminal or an... |
@@ -499,6 +503,7 @@
 | [SetOutRegisters](#166b-setoutregisters-dolw) | [166B](#166b-setoutregisters-dolw) | DOLW | Set device-interface (output) registers (manual section 2.14... |
 | [SetPeripheralName](#234b-setperipheralname-spefi) | [234B](#234b-setperipheralname-spefi) | SPEFI | Defines a peripheral file, e.g. a printer. You connect a fil... |
 | [SetPermanentOpen](#236b-setpermanentopen-sperd) | [236B](#236b-setpermanentopen-sperd) | SPERD | Sets a file permanently open. The file is not closed by Clos... |
+| [SetPosition](#25b-setposition) | [25B](#25b-setposition) |  | Not in the Monitor Calls manual (ND-860228.2 EN) nor in its ... |
 | [SetProcessName](#425b-setprocessname-sprnam) | [425B](#425b-setprocessname-sprnam) | SPRNAM | Defines a new name for your process.... |
 | [SetProcessPriority](#507b-setprocesspriority-sprio) | [507B](#507b-setprocesspriority-sprio) | SPRIO | Sets the priority for a process in the ND-500. The prioritie... |
 | [SetRemoteAccess](#316b-setremoteaccess-srlmo) | [316B](#316b-setremoteaccess-srlmo) | SRLMO | Switches remote file access on and off. The COSMOS network a... |
@@ -508,6 +513,7 @@
 | [SetTemporaryFile](#233b-settemporaryfile-stefi) | [233B](#233b-settemporaryfile-stefi) | STEFI | Defines a file to store information temporarily. The file ca... |
 | [SetTerminalName](#275b-setterminalname-strfi) | [275B](#275b-setterminalname-strfi) | STRFI | Defines the file name to be used for terminals. This is norm... |
 | [SetTerminalType](#17b-setterminaltype-mstty) | [17B](#17b-setterminaltype-mstty) | MSTTY | Sets the type of a terminal. The terminal type tells SINTRAN... |
+| [SETUP](#15b-setup-setup) | [15B](#15b-setup-setup) | SETUP | Not in the Monitor Calls manual (ND-860228.2 EN). From an ND... |
 | [SetUserParam](#56b-setuserparam-paset) | [56B](#56b-setuserparam-paset) | PASET | Sets information about a background program. Use GetUserPara... |
 | [SIBASFunction](#432b-sibasfunction-sibfu) | [432B](#432b-sibasfunction-sibfu) | SIBFU | Various SIBAS functions (manual section 2.14, short name SIB... |
 | [StartOnInterrupt](#106b-startoninterrupt-conct) | [106B](#106b-startoninterrupt-conct) | CONCT | StartOnInterrupt connects an RT program to interrupts from a... |
@@ -547,7 +553,7 @@
 | [UserDef7](#177b-userdef7-us7) | [177B](#177b-userdef7-us7) | US7 | User-defined monitor call. You can implement up to 8 monitor... |
 | [WaitForRestart](#135b-waitforrestart-rtwt) | [135B](#135b-waitforrestart-rtwt) | RTWT | Sets the RT program in a waiting state. It is restarted by S... |
 | [WarningMessage](#64b-warningmessage-ermsg) | [64B](#64b-warningmessage-ermsg) | ERMSG | Outputs a file system error message. Appendix A shows the me... |
-| [WCI](#20b-wci-wci) | [20B](#20b-wci-wci) | WCI | Internal monitor call WCI (the manual section 2.14 table giv... |
+| [WCI](#20b-wci-wci) | [20B](#20b-wci-wci) | WCI | The manual (section 2.14) gives only the short name WCI. Fro... |
 | [WriteBlock](#10b-writeblock-wpage) | [10B](#10b-writeblock-wpage) | WPAGE | Writes randomly to a file. You write one block at a time. Th... |
 | [WriteDirEntry](#311b-writedirentry-wdien) | [311B](#311b-writedirentry-wdien) | WDIEN | Changes the information about a directory. The complete cont... |
 | [WriteDiskPage](#271b-writediskpage-wdpag) | [271B](#271b-writediskpage-wdpag) | WDPAG | Writes to one or more pages in a directory. Any page can be ... |
@@ -767,6 +773,7 @@
 | **SETBS** | [SetBlockSize](#76b-setblocksize-setbs) | [76B](#76b-setblocksize-setbs) | Sets the block size of an opened file. Monitor calls which r... |
 | **SETBT** | [SetStartByte](#74b-setstartbyte-setbt) | [74B](#74b-setstartbyte-setbt) | Sets the next byte to be read or written in an opened mass-s... |
 | **SETCM** | [SetCommandBuffer](#12b-setcommandbuffer-setcm) | [12B](#12b-setcommandbuffer-setcm) | Transfers a string to the command buffer. The command buffer... |
+| **SETUP** | [SETUP](#15b-setup-setup) | [15B](#15b-setup-setup) | Not in the Monitor Calls manual (ND-860228.2 EN). From an ND... |
 | **SFACC** | [SetFileAccess](#237b-setfileaccess-sfacc) | [237B](#237b-setfileaccess-sfacc) | Sets the access protection for a file. You should specify th... |
 | **SGMTY** | [SegmentFunction](#341b-segmentfunction-sgmty) | [341B](#341b-segmentfunction-sgmty) | This is a multifunction monitor call used to change the acti... |
 | **SIBFU** | [SIBASFunction](#432b-sibasfunction-sibfu) | [432B](#432b-sibasfunction-sibfu) | Various SIBAS functions (manual section 2.14, short name SIB... |
@@ -816,7 +823,7 @@
 | **USCNT** | [UserControl](#260b-usercontrol-uscnt) | [260B](#260b-usercontrol-uscnt) | Set user control of a device (manual section 2.14, short nam... |
 | **USTRK** | [SwitchUserBreak](#405b-switchuserbreak-ustrk) | [405B](#405b-switchuserbreak-ustrk) | Switches user-defined escape handling on and off. The user-d... |
 | **WAITF** | [AwaitFileTransfer](#121b-awaitfiletransfer-waitf) | [121B](#121b-awaitfiletransfer-waitf) | Checks that a data transfer to or from a mass-storage file i... |
-| **WCI** | [WCI](#20b-wci-wci) | [20B](#20b-wci-wci) | Internal monitor call WCI (the manual section 2.14 table giv... |
+| **WCI** | [WCI](#20b-wci-wci) | [20B](#20b-wci-wci) | The manual (section 2.14) gives only the short name WCI. Fro... |
 | **WDIEN** | [WriteDirEntry](#311b-writedirentry-wdien) | [311B](#311b-writedirentry-wdien) | Changes the information about a directory. The complete cont... |
 | **WDISK** | [WriteScratchFile](#6b-writescratchfile-wdisk) | [6B](#6b-writescratchfile-wdisk) | Writes randomly to the scratch file. One block is transferre... |
 | **WDPAG** | [WriteDiskPage](#271b-writediskpage-wdpag) | [271B](#271b-writediskpage-wdpag) | Writes to one or more pages in a directory. Any page can be ... |
@@ -2181,6 +2188,26 @@ DEVNO, ...
 
 ---
 
+### 15B - SETUP (SETUP)
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue)
+
+Not in the Monitor Calls manual (ND-860228.2 EN). From an ND-100 program it writes five words at the address in X that describe a buffer of A:D bytes starting at the word address in T. MAC-1415C makes this call when it assembles from a file. The name is the worker's symbol in SINTRAN III L07 SYMBOL-1-LIST (SETUP=103417).
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `ByteCount` | INTEGER | I | A:D, a double word (A high, D low), the number of bytes in the buffer. |
+| `Buffer` | INTEGER | I | T, the word address of the buffer. |
+| `Block` | ARRAY | O | X, the address of five words that are written. |
+
+*Source: none (not in ND-860228.2 EN), Page 0*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
 ### 16B - GetTerminalType (MGTTY)
 
 ![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![ND-500](https://img.shields.io/badge/ND--500-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue) ![RT](https://img.shields.io/badge/RT-Yes-blue)
@@ -2417,7 +2444,18 @@ TYPE, ...
 
 ![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![System](https://img.shields.io/badge/System-Yes-blue)
 
-Internal monitor call WCI (the manual section 2.14 table gives only the short name WCI, with no long name or description) (manual section 2.14, short name WCI). UNVERIFIED - the handler body is not present in the available source tree; only the dispatch/name is known.
+The manual (section 2.14) gives only the short name WCI. From an ND-100 program it writes the low byte of A into the buffer described by the five-word block at X that 15B SETUP made, at the byte after the current one. Worker MCTAB[20B] = 103463B in segment 006-S3FS (SINTRAN III VSX/500 L).
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `Byte` | INTEGER | I | A, the byte (its low eight bits). |
+| `Block` | ARRAY | IO | X, the five-word block of 15B SETUP. |
+
+#### See Also
+
+SETUP (15B), SetPosition (25B)
 
 #### Examples
 
@@ -2924,6 +2962,25 @@ BYTES, 'HELLO!!!'
 </details>
 
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 373*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 25B - SetPosition
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue)
+
+Not in the Monitor Calls manual (ND-860228.2 EN) nor in its table of short names; named here after what it does. From an ND-100 program it sets the current byte of the buffer described by the five-word block at X (made by 15B SETUP) to byte D. MAC-1415C calls it after 15B when it assembles from a file.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `Position` | INTEGER | I | D, the byte to make current (1 is the first byte; 0 the place before it). |
+| `Block` | ARRAY | IO | X, the five-word block of 15B SETUP. |
+
+*Source: none (not in ND-860228.2 EN), Page 0*
 
 [↑ Back to Top](#table-of-contents)
 
@@ -4182,6 +4239,27 @@ BUFF, 0
 </details>
 
 *Source: SINTRAN III Monitor Calls (ND-860228.2 EN), Page 401*
+
+[↑ Back to Top](#table-of-contents)
+
+---
+
+### 42B - OpenFromBuffer
+
+![ND-100](https://img.shields.io/badge/ND--100-Yes-green) ![User](https://img.shields.io/badge/User-Yes-blue)
+
+Not in the Monitor Calls manual (ND-860228.2 EN); named here after what it does. From an ND-100 program it opens a file as 50B OpenFile does, with the name taken from the buffer that 15B SETUP and 20B WCI fill: the bytes from the first up to the current one. MAC-1415C calls it when it assembles from a file.
+
+#### Parameters
+
+| Name | Type | I/O | Description |
+|------|------|-----|-------------|
+| `FileType` | STRING | I | A, the address of the default type, as for 50B. |
+| `AccessCode` | INTEGER | I | T, the access code, as for 50B. |
+| `Block` | ARRAY | I | X, the five-word block of 15B SETUP; the name is in its buffer. |
+| `FileNo` | INTEGER | O | A on the skip return, the file number. |
+
+*Source: none (not in ND-860228.2 EN), Page 0*
 
 [↑ Back to Top](#table-of-contents)
 
@@ -25035,8 +25113,8 @@ Fast disk transfer / event / start service for the ND-500. Provides eight functi
 This documentation was automatically generated from YAML files extracted from the
 SINTRAN III Monitor Calls reference manual (ND-860228.2 EN).
 
-- **Total Monitor Calls:** 265
-- **Calls with Short Names:** 265
+- **Total Monitor Calls:** 268
+- **Calls with Short Names:** 266
 - **Extraction Date:** 2025-01-06
 
 For technical details about the extraction process, see:
