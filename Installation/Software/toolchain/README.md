@@ -19,6 +19,7 @@ Two places a program runs here, neither real ND hardware: **the shell** (nd100x 
 | COBOL-85 | ND-210177 | K01 (installed on a lane-2 pack, runs there); J02 (floppy, not used) | 4 | runs | runs | [ND-210177](../ND-210177/TOOLCHAIN.md) |
 | FORTRAN-500 K02 | ND-210190 | K02 | 7 | runs | runs | [ND-210190](../ND-210190/TOOLCHAIN.md) |
 | PLANC-500 | ND-210310 | G00 (in use); H00 (floppy, not used) | 6 | runs, byte-equal | runs | [ND-210310](../ND-210310/TOOLCHAIN.md) |
+| NOTIS-WP for ND-500 (WP-500) | ND-210526 | N08 (installed on HD00_imaged.img, user DOMAIN-USER) | 10 | stops | not tried | [ND-210526](../ND-210526/TOOLCHAIN.md) |
 | AUTOMAKE-500 | ND-210887 | C00 (in use); B00 (PD sheet) | 1 | not tried | not tried | [ND-210887](../ND-210887/TOOLCHAIN.md) |
 | ND C (NC-A06 + CAT-500) | ND-211149 | NC-A06, CAT-CAT5-B06 | 16 (9 not original) | runs, byte-equal | runs | [ND-211149](../ND-211149/TOOLCHAIN.md) |
 | LED | ND-211160 | LED-B03, LED-FORTRAN-A01, LED-CONV (shell name LED-NEW), LED-DEBUGGER-B03 | 6 | runs | not tried | [ND-211160](../ND-211160/TOOLCHAIN.md) |
