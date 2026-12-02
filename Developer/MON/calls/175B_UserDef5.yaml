@@ -113,8 +113,12 @@ emulation:
       evidence: 'MCTAB/MPPTAB/TMCTAB/GOTAB read from the carved K, L and M images; L07 MCTAB 006015 = 0, TMCTAB 005516 low byte 1 (RT programs only), GOTAB 071430 = MFELL. K GOTAB not confirmed.'
     - claim: 170B-174B have kernel code (COSMOS X.25 uses 170B-173B), the ND-500 code for 415B calls 176B, Telex (ND-10732) installs 177B.
       evidence: 'carved tables; ND-60.128.5 SINTRAN III Reference Manual; SINTRAN III Release Information'
+    - claim: On SINTRAN III VSX/500 L an ND-100 background program (A 1, D 2, T 3, X 4) is ended by MON 175B, neither return taken; the terminal shows ERROR 00 AT 11; ILLEGAL MONITOR CALL and 175, 11 being the address after the MON.
+      evidence: 'lane 2 (nd100x, no real ND hardware), probe MONTD.MAC, user LANE2; nd-lang docs/measurements/mon-175b-2026-12-02.md section 1'
+    - claim: On SINTRAN III VSX/500 L an ND-500 program (CALLG segment 31 offset 175B) gets the error return (K set), error code 1013B, with nothing written; it goes on. 100B gave the same code.
+      evidence: 'lane 2 (nd100x with its emulated ND-5000, no real ND hardware), probe G175J.s, four cases; nd-lang docs/measurements/mon-175b-2026-12-02.md section 2'
   unverified:
-    - What MON 175B does today on a running SINTRAN (lane 2), from a background ND-100 program and from an ND-500 program (CALLG segment 31, offset 175B). Asked of nd-lang 2026-12-02.
+    - What MON 175B answers on SINTRAN III to a user with SYSTEM or RT rights, to an RT program, with other registers, and through PLANC-500 MONITOR_CALL (not measured).
     - TPS reserves the user range when installed (manuals disagree, 170B-175B or 170B-177B); sintranx does not run TPS.
 changes:
   - date: '2026-12-02'
@@ -142,3 +146,8 @@ changes:
     old: not reachable from ND-100 or ND-500 programs
     new: reachable from both, with the registers of the return
     why: built in sintranx (plan step W4), tests nd100_window and nd500_window
+  - date: '2026-12-02'
+    field: emulation.verified, emulation.unverified
+    old: what SINTRAN III answers was asked of nd-lang
+    new: measured on lane 2 from an ND-100 background program and from an ND-500 program
+    why: nd-lang docs/measurements/mon-175b-2026-12-02.md
