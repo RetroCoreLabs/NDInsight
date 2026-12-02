@@ -81,9 +81,9 @@ emulation:
   status_note: >-
     Built and unit-tested in sintranx (src/win/wincall.h, tests/test_wincall.c) to its design
     src/docs/window-call-design.md, which defines every field, and reached by sintranx's native
-    programs. Not yet reachable from ND-100 or ND-500 programs (sintranx plan W4); the decided
-    forms are the block's address in A on the ND-100 (status also back in A) and as argument 1
-    of CALLG on the ND-500.
+    programs and by ND-100 and ND-500 programs (src/run/mon175.c). ND-100: the block's word address
+    in A, one return (P+1), the status also in A. ND-500: CALLG to segment 31 offset 175B, argument
+    1 is the block, K cleared, the status also in W1.
   function_codes:
     radix: octal
     source:
@@ -137,3 +137,8 @@ changes:
     old: functions 0, 1, 100, 101, 200, 204, 300 and events 1 and 2
     new: also 102-104, 201-203, 205, 302-304, events 3 to 10, the resizable and maximise flags, 16 timers a program
     why: built in sintranx (plan step W2b); 301 is not built, no event has data for it yet
+  - date: '2026-12-02'
+    field: emulation.status_note
+    old: not reachable from ND-100 or ND-500 programs
+    new: reachable from both, with the registers of the return
+    why: built in sintranx (plan step W4), tests nd100_window and nd500_window
