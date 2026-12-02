@@ -41,7 +41,7 @@ Two places a program runs here, neither real ND hardware: **the shell** (nd100x 
 | GPM (macro processor) | not known | 2365B | 2 | runs, byte-equal | runs | [ND-GPM](../ND-GPM/TOOLCHAIN.md) |
 | MAC (ND-100 assembler) | not known | MAC-1415C, MAC-1628C, FMAC-1408D, FMAC-1920C | 5 | runs, byte-equal | runs | [ND-MAC](../ND-MAC/TOOLCHAIN.md) |
 | NDP compiler | not known | E (Version 5.3, AUGUST 1, 1986) | 3 | runs, byte-equal | runs | [ND-NDP](../ND-NDP/TOOLCHAIN.md) |
-| NPL (NORD PL) | not known | 1896D | 2 | runs | runs | [ND-NPL](../ND-NPL/TOOLCHAIN.md) |
+| NPL (NORD PL) | not known | 1896D | 2 | runs, byte-equal | runs | [ND-NPL](../ND-NPL/TOOLCHAIN.md) |
 | PICASSO | not known | not known | 1 | runs, byte-equal | runs | [ND-PICASSO](../ND-PICASSO/TOOLCHAIN.md) |
 | QED | not known | 1644L (QED 4.3) | 2 | runs | runs | [ND-QED](../ND-QED/TOOLCHAIN.md) |
 

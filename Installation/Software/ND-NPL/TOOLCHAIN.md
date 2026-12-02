@@ -12,7 +12,7 @@ Back to the [compiler and tool overview](../toolchain/README.md). Product page: 
 
 | Where | State |
 |---|---|
-| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs**. nd100x --shell: compiles a four-line source typed on stdin and prints END OF COMPILATION, 0 ERRORS. A file compile in the shell is not recorded. Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 4 (second run). |
+| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs, byte-equal**. nd100x --shell: NPL-1896D:PROG with `@DEV NSRC:NPL,"NSRC:LIST","NSRC:MAC"` on a file source prints END OF COMPILATION, 0 ERRORS DETECTED as lane 2 (the same :PROG on SYSTEM); NSRC:LIST byte-equal, NSRC:MAC equal with the parity bit put back (the shell keeps it in the .xat flag ndfs.parity). Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 4 (second run); nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 20. |
 | Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **runs**. nd-lang's NPL oracle runs the real NPL-1896D under SINTRAN (tools/oracle/npl-oracle.sh). Evidence: nd-lang tools/oracle/README.md. |
 
 No real ND hardware was used for any result on this page.

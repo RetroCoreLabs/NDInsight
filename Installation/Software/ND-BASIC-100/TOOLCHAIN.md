@@ -12,7 +12,7 @@ Back to the [compiler and tool overview](../toolchain/README.md). Product page: 
 
 | Where | State |
 |---|---|
-| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs**. nd100x --shell, input `10 PRINT "HELLO"`, `20 END`, `RUN`: prints HELLO, then BYE, as lane 2. Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 7. |
+| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs**. nd100x --shell: a FOR loop printing I*I, LIST, RUN, BYE. With the machine of lane 2 (ND-120/CX, 32-bit floating point) both print 0 0 0; with 48-bit floating point the shell prints 1 4 9. This BASIC (January 85) needs 48-bit floating point. The shell does not echo piped input; lane 2 does. Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 7; nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 20. |
 | Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **runs**. The reference for the shell run. Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 7. |
 
 No real ND hardware was used for any result on this page.

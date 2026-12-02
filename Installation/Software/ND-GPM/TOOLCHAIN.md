@@ -12,7 +12,7 @@ Back to the [compiler and tool overview](../toolchain/README.md). Product page: 
 
 | Where | State |
 |---|---|
-| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs, byte-equal**. nd100x --shell: input `Y`, `"GPMOUT"`, `GSRC`, an empty line writes GPMOUT.SYMB (25 bytes) byte-equal to lane 2, then prints AMBIGUOUS FILE NAME, as lane 2 does. Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 7. |
+| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs, byte-equal**. nd100x --shell: input `Y"GPMOUT"` (the name on the line of the Y answer), `GSRC`, an empty line writes GPMOUT.SYMB (37 bytes) byte-equal to lane 2 and prints the same text. Given `Y` alone, both lanes take the CR as an empty output file name and print AMBIGUOUS FILE NAME (the shell printed NO SUCH FILE NAME until ndmonlib 5827146). Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 7; nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 20. |
 | Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **runs**. The reference for the shell run. Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 7. |
 
 No real ND hardware was used for any result on this page.

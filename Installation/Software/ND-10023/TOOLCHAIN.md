@@ -12,7 +12,7 @@ Back to the [compiler and tool overview](../toolchain/README.md). Product page: 
 
 | Where | State |
 |---|---|
-| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs, byte-equal**. nd100x --shell: `COMPILE FSRC,1,"FOBJ"`, `EXIT` on a 4-line source prints the listing and `4 LINES COMPILED . OCTAL SIZE= 43`; FOBJ.BRF (136 bytes) byte-equal to lane 2. Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 7. |
+| Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs, byte-equal**. nd100x --shell: `COMPILE FSRC,1,"FOBJ"`, `EXIT` on a 5-line source prints the listing and `5 LINES COMPILED . OCTAL SIZE= 46` as lane 2; FOBJ.BRF (142 bytes) byte-equal to lane 2 (rerun 2026-12-02). Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 7; nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 20. |
 | Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **runs**. The reference for the shell run. Evidence: nd-lang docs/measurements/nd100-compilers-shell-2026-11-30.md section 7. |
 
 No real ND hardware was used for any result on this page.
