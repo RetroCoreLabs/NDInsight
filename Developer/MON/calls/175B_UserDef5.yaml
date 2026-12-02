@@ -79,23 +79,25 @@ emulation:
     (src/docs/plan-native-apps.md, and the source when it is built). This file only records that
     the number is in use; keep it in step when the call changes.
   status_note: >-
-    The service (function codes, ownership, limits, event queues) is built and unit-tested in
-    sintranx (src/win/wincall.h, tests/test_wincall.c) and reached by sintranx's native programs.
-    Not yet reachable from ND-100 or ND-500 programs: ndmonlib needs a host hook for an ND-100
-    entry (asked of nd-lang 2026-12-02); the ND-100 and ND-500 calling forms are not defined.
+    Built and unit-tested in sintranx (src/win/wincall.h, tests/test_wincall.c) to its design
+    src/docs/window-call-design.md, which defines every field, and reached by sintranx's native
+    programs. Not yet reachable from ND-100 or ND-500 programs (sintranx plan W4); the decided
+    forms are the block's address in A on the ND-100 (status also back in A) and as argument 1
+    of CALLG on the ND-500.
   function_codes:
-    radix: decimal
+    radix: octal
     source:
-      doc: 'sintranx src/win/wincall.h (our own call; no ND source)'
-    note: One call record carries every function - function, handle, x, y, w, h, flags, text (80 bytes, zero-ended), event (kind, window, element, x, y, lost), status. Status 0, or -1 bad function, -2 bad argument, -3 no such handle (closed, never made, or another program's), -4 wrong kind, -5 over a limit, -6 no event (poll), -7 woken.
+      doc: 'sintranx src/docs/window-call-design.md and src/win/wincall.h (our own call; no ND source)'
+    note: 'One request block in the program''s memory carries every function; fields by byte offset, 16-bit high byte first, 32-bit high word first. Header 16 bytes - 0 function, 2 version (1), 4 size (32 bits), 8 status (out), 10 flags, 12 detail (out: offset of the field at fault), 14 reserved. Text by address (32 bits) and length in bytes, ISO 8859-1. Handles 32 bits: kind, generation, slot. Status 0, or -1 bad function, -2 bad argument, -3 no such handle (closed, never made, or another program''s), -4 wrong kind, -5 over a limit (detail is QUERY''s offset of it), -6 no event, -7 woken (program being stopped), -8 bad address, -9 bad version, -10 too old, -11 reserved not zero, -12 bad size.'
     codes:
-      - {code: 1, name: Open-Window, description: 'in title (text), w, h (32-2000 pixels); out handle', status: implemented}
-      - {code: 2, name: Close-Window, description: 'in handle; its elements go with it', status: implemented}
-      - {code: 3, name: Add-Label, description: 'in window handle, x, y, text; out handle', status: implemented}
-      - {code: 4, name: Add-Button, description: 'in window handle, x, y, text; out handle', status: implemented}
-      - {code: 5, name: Wait-Event, description: 'in flags (1 = poll, answer at once); out event: 1 click on a button, 2 the close box', status: implemented}
-      - {code: 6, name: Set-Text, description: 'in label or button handle, text', status: implemented}
-  limits: '16 windows and 128 elements per program, 32 programs at once, 512 handles in all, 64 queued events per program (a full queue drops events and flags lost on the next one)'
+      - {code: 0, name: Query, description: 'out 16 version, 18 lowest layout version, 20 feature bits (32), 24 windows, 26 elements, 28 events, 30 text bytes, 32 batch bytes (32), 36 screen width, 38 screen height; size 40', status: implemented}
+      - {code: 1, name: Hello, description: 'in 16 interface version needed; size 20', status: implemented}
+      - {code: 100, name: Open-Window, description: 'in 16 width, 18 height (32-2000 pixels), 20 flags (2 = no close box, 10 octal = minimise button), 24 title address (32), 28 title length; out 32 handle; size 36', status: implemented}
+      - {code: 101, name: Close-Window, description: 'in 16 window (32); its elements go with it; size 20', status: implemented}
+      - {code: 200, name: Create-Element, description: 'in 16 kind (1 label, 2 button, 3 container), 20 parent (32), 24 x, 26 y, 28 width, 30 height (0 = natural), 32 text address (32), 36 text length; out 40 handle; size 44', status: implemented}
+      - {code: 204, name: Set-Text, description: 'in 16 label or button (32), 20 text address (32), 24 text length; size 28', status: implemented}
+      - {code: 300, name: Wait-Event, description: 'in 16 timeout ms (32; 0 at once, -1 no limit), 20 mask (32; bit n = kind n, 0 = all); out 24 event record of 32 bytes - 0 kind (1 click, 2 close box), 2 lost count, 4 window (32), 8 element (32), 12 x, 14 y, 16 buttons, 18 key, 20 character, 24 value (32), 28 time ms (32); size 56', status: implemented}
+  limits: '16 windows, 256 elements and 64 queued events per program, text 4096 bytes, 32 programs at once, request block 256 bytes (a full queue drops events; the next one delivered says how many)'
   verified:
     - claim: 175B has no handler in the K, L and M MON tables, and no product file or kernel code found calls it.
       evidence: 'MCTAB/MPPTAB/TMCTAB/GOTAB read from the carved K, L and M images; L07 MCTAB 006015 = 0, TMCTAB 005516 low byte 1 (RT programs only), GOTAB 071430 = MFELL. K GOTAB not confirmed.'
@@ -115,3 +117,8 @@ changes:
     old: (none)
     new: the six function codes, the call record, status codes and limits as built in sintranx src/win/wincall.h
     why: the 175B service was built (owner go 2026-12-02); this file is kept in step with the call
+  - date: '2026-12-02'
+    field: emulation.function_codes, emulation.limits, emulation.status_note
+    old: function codes 1-6 with one fixed record and 80-byte texts
+    new: the request block by byte offset, octal function codes in blocks, 32-bit handles, text by address and length, nested elements, wait with timeout and mask
+    why: sintranx rebuilt the call to its design (window-call-design.md, confirmed by the owner 2026-12-02)
