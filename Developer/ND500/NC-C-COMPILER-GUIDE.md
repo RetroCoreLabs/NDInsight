@@ -271,8 +271,9 @@ and `"name.h"` for headers beside the source.
 
 ## 9. The C library without header files
 
-The linker's auto job loads `NC-LIB` (the C library; its records are stamped `NC-LIB-A06.FROM.890116`)
-and `CAT-LIB` (runtime and mathematics) into every C program. Functions can be called without a header
+The linker's auto job loads `NC-LIB` (the C library; its records are stamped `NC-LIB-A06.FROM.890116` on
+ND5000.IMG, and `NC-LIB-A06.FROM.891117`, the November 1989 build, in the shell roots and on
+ND5000-NC.IMG) and `CAT-LIB` (runtime and mathematics) into every C program. Functions can be called without a header
 [measured]: `printf`, `fprintf`, `fopen`, `fclose`, `fgets`, `strlen`, `exit`. The entry names in the
 library file also include `sprintf`, `scanf`, `fscanf`, `sscanf`, `malloc`, `free`, `memcpy`, `fputs`
 and `errno`; those were not run.

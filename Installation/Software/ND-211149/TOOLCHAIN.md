@@ -13,7 +13,7 @@ Back to the [compiler and tool overview](../toolchain/README.md). Product page: 
 | Where | State |
 |---|---|
 | Shell (nd100x `--shell` / nd500x `--monitor`, ndmonlib answers the monitor calls) | **runs, byte-equal**. nd500x --monitor: a hello program compiles, links and runs. HW:NRF and HW:LIST are byte-equal to lane 2 when the shell runs as user SYSTEM with its clock set to the lane-2 time (the NRF holds the source name and the date); the :DOM differs only in the link lock. With ND's own headers (floppy cat-nc-500.img, 2026-12-02) and `DIRECTORY` set, `#include <stdio.h>` works: ND's EXAMPLE:C and the probes NCD and FS compile, link and run, and give the same output as lane 2 where lane 2 compiles them. fopen for writing runs since ndmonlib f65f455 (nd500x ac3101c), which keeps each file's access word and builds 237B SFACC: the 237B test program FW prints `OPEN 1` and `END` as on lane 2, and FW1:SYMB (5 bytes `ABC` CR LF) gets public R, friend R, own RWACD, as lane 2 gave it. The stdio program FS (fopen w/r, fprintf, getc, feof, ferror, fileno, putchar) gives the same console bytes as on lane 2 since 2026-12-01 (then with a hand-made header whose FILE layout, 28 bytes and _NFILE 32, was read from NC-LIB's code; ND's STDIO:H has the same layout): putchar and fprintf(stdout) print, fileno(stdout) is 1, feof is 1 after the end. getc counts 12 of the file's 14 bytes on both (a CR LF read as one LF, inference). The empty line before `program ... terminated` is NC-LIB's own text, which starts with CR LF. Evidence: nd-lang docs/measurements/stdio-fs-2026-12-01.md; nd-lang docs/measurements/nc-hello-2026-11-30.md; nd-lang docs/measurements/nd500-c-headers-2026-12-01.md; nd-lang docs/measurements/file-access-2026-12-01.md; nd-lang docs/plan-monitor-calls.md M6b. |
-| Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **runs**. ND5000.IMG has NC-A06, CAT-CAT5-B06, NC-LIB, CAT-LIB and USLIB3 on SYSTEM: `@NC-A`, `compile HW,"HW","HW"`, link with LINKER-B01, `@ND HW` prints HELLO WORLD. ND5000.IMG has no header file; ~/lane2-packs/nc500/ND5000-NC.IMG is a kept copy with ND's fourteen headers on SYSTEM as NAME:H and NC-LIB-A06-10274:NRF beside NC-LIB. With the headers and `DIRECTORY` set, EXAMPLE, NCD and FS (old header) give the same output and the same NRF bytes as the shell. Open: a source that uses ND's putc macro (putchar) stops in CAT-500 with `undeclared CAT identifier` here, while the shell compiles and runs it (nd-lang BUGS.md P19). Evidence: nd-lang docs/measurements/nc-hello-2026-11-30.md section 1; nd-lang docs/measurements/stdio-fs-2026-12-01.md sections 4 and 5. |
+| Lane 2 (SINTRAN III VSX/500 L booted on nd100x) | **runs**. ND5000.IMG has NC-A06, CAT-CAT5-B06, NC-LIB, CAT-LIB and USLIB3 on SYSTEM: `@NC-A`, `compile HW,"HW","HW"`, link with LINKER-B01, `@ND HW` prints HELLO WORLD. ND5000.IMG has no header file; ~/lane2-packs/nc500/ND5000-NC.IMG is a kept copy with ND's fourteen headers on SYSTEM as NAME:H, and its NC-LIB:NRF is the November 1989 library (NC-LIB-A06-10274), with the January 1989 one as NC-LIB-A06:NRF; ND5000.IMG has the January one as NC-LIB:NRF. With the headers and `DIRECTORY` set, EXAMPLE, NCD and FS (old header) give the same output and the same NRF bytes as the shell. Open: a source that uses ND's putc macro (putchar) stops in CAT-500 with `undeclared CAT identifier` here, while the shell compiles and runs it (nd-lang BUGS.md P19). Evidence: nd-lang docs/measurements/nc-hello-2026-11-30.md section 1; nd-lang docs/measurements/stdio-fs-2026-12-01.md sections 4 and 5. |
 
 No real ND hardware was used for any result on this page.
 
@@ -25,7 +25,7 @@ No real ND hardware was used for any result on this page.
 |---|---|---|---|---|---|
 | `(SYSTEM)NC-A06:DOM` | 333041 | `fef972e52da476cc3ebfc7904056ee2e` | binary | n/a | The C compiler (front end and command shell). Started as NC-A. |
 | `(SYSTEM)CAT-CAT5-B06:DOM` | 280957 | `35073c52cf49d10d157d37a04878c4be` | binary | n/a | The CAT-500 code generator; NC starts it with MON 317B, and it starts NC again. |
-| `(SYSTEM)NC-LIB:NRF` | 101442 | `aa7c8c027b363d5e7a85a8f232f99da3` | binary | n/a | C run-time library (95 modules), loaded by the C auto job. |
+| `(SYSTEM)NC-LIB:NRF, the January 1989 build (NC-LIB-A06)` | 101442 | `aa7c8c027b363d5e7a85a8f232f99da3` | binary | n/a | C run-time library of January 1989 (first module text NC-LIB-A06.FROM.890116). On ND5000.IMG it is NC-LIB:NRF, which the C auto job loads. In the shell roots it is NC-LIB-A06 since 2026-12-02; NC-LIB there is the November 1989 build. |
 | `(SYSTEM)CAT-LIB:NRF` | 220885 | `716ae66fe6245bed8127a59286ec289c` | binary | n/a | CAT-500 run-time library (442 modules), loaded by the C auto job. |
 | `(SYSTEM)USLIB3:NRF` | 522441 | `6cea01246937f26c71482e9008dcccfc` | binary | n/a | A library beside the C libraries on the pack; which program needs it is not known. |
 | `(CAT-NC-500)CTYPE-A06:H` | 1078 | `00c9137f0b2e0543d15d06ce75614d77` | text | even | character class macros over the table _ctype (indexed with offset 1). Created 1989-06-05 10:59:56; LF line ends. NC finds it as CTYPE:H in the DIRECTORY user. |
@@ -43,7 +43,7 @@ No real ND hardware was used for any result on this page.
 | `(CAT-NC-500)TIMES-A06:H` | 427 | `c707663fc9efe7aa65f8cfbe245a560d` | text | even | struct tms. Created 1989-06-05 11:00:56; LF line ends. NC finds it as TIMES:H in the DIRECTORY user. |
 | `(CAT-NC-500)TYPES-A06:H` | 570 | `20c63c996598d44e4feba681a65b7ede` | text | even | system types. Created 1989-06-05 11:01:02; LF line ends. NC finds it as TYPES:H in the DIRECTORY user. |
 | `(C-INCLUDE)500-VARARGS:H` **NOT ORIGINAL** | 786 | `ec7d4d40688f5cd9264b0a6130c63aa1` | text | plain | MADE BY HAND from 100-VARARGS:H; char, short and double arguments not proven. The NC-A06 floppy has no varargs header, so this is the one header still not original (nd-lang BUGS.md P11). |
-| `(CAT-NC-500)NC-LIB-A06-10274:NRF` | 104068 | `9b366bc10a6a4e8f4567259d3d608c8c` | binary | n/a | A later NC-LIB: its first module text is NC-LIB-A06.FROM.891117 (the one in use says FROM.890116). Created 1989-11-22 09:06:32. Same 104 modules; 19 changed, the OPEN module grows from 5187 to 7576 bytes and adds the entry SEGMENT_NUMBER and calls to RESERVERESOURCE, RELEASERESOURCE, CLOSEFILE, MAP_S3_ERROR; also changed FREAD, EXECVE/EXECLP/EXECVP, _FILBUF/GETC/_GETC, _FLSBUF/PUTC/_PUTC, FFLUSH, CLOSE/DUP2/SYNC, READ, WRITE, FSYNC, STAT and friends, POW, STRTOK, ECVT/FCVT, LSEEK, ISATTY, S3__FD, DUP, STRTOL. _IOB is unchanged. Not the default: kept beside NC-LIB by its own name. nd-lang docs/measurements/stdio-fs-2026-12-01.md section 5. |
+| `(CAT-NC-500)NC-LIB-A06-10274:NRF` | 104068 | `9b366bc10a6a4e8f4567259d3d608c8c` | binary | n/a | The default C run-time library since 2026-12-02 (NC-LIB in the shell roots and on the lane-2 pack ND5000-NC.IMG). Its first module text is NC-LIB-A06.FROM.891117 (the January build says FROM.890116). Created 1989-11-22 09:06:32. Same 104 modules; 19 changed, the OPEN module grows from 5187 to 7576 bytes and adds the entry SEGMENT_NUMBER and calls to RESERVERESOURCE, RELEASERESOURCE, CLOSEFILE, MAP_S3_ERROR; also changed FREAD, EXECVE/EXECLP/EXECVP, _FILBUF/GETC/_GETC, _FLSBUF/PUTC/_PUTC, FFLUSH, CLOSE/DUP2/SYNC, READ, WRITE, FSYNC, STAT and friends, POW, STRTOK, ECVT/FCVT, LSEEK, ISATTY, S3__FD, DUP, STRTOL. _IOB is unchanged. nd-lang docs/measurements/stdio-fs-2026-12-01.md sections 5 and 6. |
 | `(CAT-NC-500)EXAMPLE:C` | 227 | `07bc0886390790c004c7f5d0acaa355b` | text | even | ND's test program: prints --- Test Example --- and i = n --> j = n*n for 0 to 15. Created 1989-06-05 11:01:04. Same output on both lanes with the real STDIO:H (nd-lang tools/image/nd500-probes/EXAMPLE.C). |
 | `(CAT-NC-500)EXAMPLE:MODE` | 322 | `922eaaba815bcb419ec16946f26de99d` | text | even | ND's mode file that compiles EXAMPLE with NC (option d-), links it with LINKER (NC-LIB of CAT-NC-500, CAT-LIB) and runs it. It sets no include DIRECTORY, so #include <stdio.h> is not found unless one is set (measured on both lanes). Created 1989-06-05 11:01:06. |
 | `(SYSTEM)DDBTABLES-G06:VTM` | 72186 | `6c147537db056cae6594e72c5a331807` | binary | n/a | Terminal type tables, read by the linker's and editors' terminal set-up (populate-system.sh requires a DDBTABLES*.VTM). |
@@ -60,10 +60,9 @@ No real ND hardware was used for any result on this page.
   - from nd100x-pack: `ND5000.IMG`, as `SYSTEM/CAT-CAT5-B06:DOM`
   - from host-folder: `CAT5-CAT/cat-cat5-b06.dom`
   - shell root: nd500users: `SYSTEM/CAT-CAT5-B06.DOM`
-- `(SYSTEM)NC-LIB:NRF`
+- `(SYSTEM)NC-LIB:NRF, the January 1989 build (NC-LIB-A06)`
   - from nd100x-pack: `ND5000.IMG`, as `SYSTEM/NC-LIB:NRF`
   - from archive: `images/af1c6cb259465ea03f33d68f7eb32da4/Unique START part 2.img.gz`, volume `UNIQUE`, as `FLOPPY-USER/NC-LIB-A06:NRF`
-  - shell root: nd500users: `SYSTEM/NC-LIB.NRF`
   - shell root: nd500users: `SYSTEM/NC-LIB-A06.NRF`
 - `(SYSTEM)CAT-LIB:NRF`
   - from nd100x-pack: `ND5000.IMG`, as `SYSTEM/CAT-LIB:NRF`
@@ -136,6 +135,7 @@ No real ND hardware was used for any result on this page.
 - `(CAT-NC-500)NC-LIB-A06-10274:NRF`
   - from image: `500/FraTor/nc/cat-nc-500.img`, as `CAT-NC-500/NC-LIB-A06-10274:NRF`
   - shell root: nd500users: `SYSTEM/NC-LIB-A06-10274.NRF`
+  - shell root: nd500users: `SYSTEM/NC-LIB.NRF`
 - `(CAT-NC-500)EXAMPLE:C`
   - from image: `500/FraTor/nc/cat-nc-500.img`, as `CAT-NC-500/EXAMPLE:C`
   - shell root: not installed there
@@ -861,12 +861,13 @@ cp /tmp/ndl-x/NC-A06.DOM ~/ND500USERS/SYSTEM/
 ```
 The same for CAT-CAT5-B06:DOM, NC-LIB:NRF, CAT-LIB:NRF, USLIB3:NRF. `~/ND500USERS/populate-system.sh`
 copies them from the owner's vendor folder (`ND/500/FraTor/nc`, `CAT5-CAT`, `c-libs`) and fails
-loudly when one is missing. The shell root keeps both `NC-LIB.NRF` and `NC-LIB-A06.NRF` (same bytes),
-and both `CAT-LIB.NRF` and `CAT-LIB-B06.NRF`.
+loudly when one is missing. The shell root's `NC-LIB.NRF` is the November 1989 library, the same bytes as
+`NC-LIB-A06-10274.NRF`; `NC-LIB-A06.NRF` is the January 1989 one. `CAT-LIB.NRF` and `CAT-LIB-B06.NRF`
+are the same bytes.
 
 NC runs from the shell root's SYSTEM; the C auto job must be the user's own `LINKER-AUTO-FORT.JOB`
 (see the linker page). ND's headers are in `~/ND500USERS/SYSTEM` as `NAME.H` (type `DIRECTORY
-SYSTEM` in NC), and NC-LIB-A06-10274.NRF beside NC-LIB, not the default.
+SYSTEM` in NC). To link with the January 1989 library, type `LOAD NC-LIB-A06` before `CLOSE`.
 
 ## Manuals
 

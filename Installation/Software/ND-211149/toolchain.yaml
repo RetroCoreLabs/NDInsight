@@ -38,7 +38,8 @@ state:
       ND5000.IMG has NC-A06, CAT-CAT5-B06, NC-LIB, CAT-LIB and USLIB3 on SYSTEM: `@NC-A`,
       `compile HW,"HW","HW"`, link with LINKER-B01, `@ND HW` prints HELLO WORLD. ND5000.IMG has no
       header file; ~/lane2-packs/nc500/ND5000-NC.IMG is a kept copy with ND's fourteen headers on SYSTEM
-      as NAME:H and NC-LIB-A06-10274:NRF beside NC-LIB. With the headers and `DIRECTORY` set, EXAMPLE,
+      as NAME:H, and its NC-LIB:NRF is the November 1989 library (NC-LIB-A06-10274), with the January 1989
+      one as NC-LIB-A06:NRF; ND5000.IMG has the January one as NC-LIB:NRF. With the headers and `DIRECTORY` set, EXAMPLE,
       NCD and FS (old header) give the same output and the same NRF bytes as the shell. Open: a source
       that uses ND's putc macro (putchar) stops in CAT-500 with `undeclared CAT identifier` here, while
       the shell compiles and runs it (nd-lang BUGS.md P19).
@@ -123,12 +124,13 @@ copy_out: |
   ```
   The same for CAT-CAT5-B06:DOM, NC-LIB:NRF, CAT-LIB:NRF, USLIB3:NRF. `~/ND500USERS/populate-system.sh`
   copies them from the owner's vendor folder (`ND/500/FraTor/nc`, `CAT5-CAT`, `c-libs`) and fails
-  loudly when one is missing. The shell root keeps both `NC-LIB.NRF` and `NC-LIB-A06.NRF` (same bytes),
-  and both `CAT-LIB.NRF` and `CAT-LIB-B06.NRF`.
+  loudly when one is missing. The shell root's `NC-LIB.NRF` is the November 1989 library, the same bytes as
+  `NC-LIB-A06-10274.NRF`; `NC-LIB-A06.NRF` is the January 1989 one. `CAT-LIB.NRF` and `CAT-LIB-B06.NRF`
+  are the same bytes.
 
   NC runs from the shell root's SYSTEM; the C auto job must be the user's own `LINKER-AUTO-FORT.JOB`
   (see the linker page). ND's headers are in `~/ND500USERS/SYSTEM` as `NAME.H` (type `DIRECTORY
-  SYSTEM` in NC), and NC-LIB-A06-10274.NRF beside NC-LIB, not the default.
+  SYSTEM` in NC). To link with the January 1989 library, type `LOAD NC-LIB-A06` before `CLOSE`.
 faults:
   - "ND's own headers were found on the floppy cat-nc-500.img (2026-12-02) and replace the hand-made ones. The hand-made 500-STDIO:H had the FILE layout, _NFILE, BUFSIZ and the decoded flag bits right (read from NC-LIB's code); the copies of ND-100 headers were wrong where the ND-500 differs: jmp_buf (int[10] against ND's int[2]), HUGE (the ND-100 value against MAXFLOAT 5.78960377169117e76), the ctype table name (_ctype_ against _ctype) and toupper/tolower (ND has only _toupper/_tolower), the ctype bit _X (0100 against ND's 0200; ND has _B 0100 for blank), MEMORY:H declared memcmp (ND does not), and FCNTL:H lacked O_CREAT, O_TRUNC, O_EXCL and the SINTRAN O_S3 flags and had BSD's F_GETOWN/F_SETOWN (its O_NDELAY 4 and O_APPEND 8 match ND). ERRNO 1 to 34 match; ND adds ENOMSG 35, EIDRM 36 and declares errno and OSerrno. nd-lang docs/measurements/stdio-fs-2026-12-01.md section 4."
   - "The floppy's EXAMPLE:MODE sets no include DIRECTORY, and NC then does not find `<stdio.h>` (measured on both lanes); the MODE file only works where a directory is set."
@@ -164,18 +166,17 @@ files:
       - {kind: host-folder, path: CAT5-CAT/cat-cat5-b06.dom}
     shell:
       - {kind: nd500users, path: SYSTEM/CAT-CAT5-B06.DOM}
-  - name: (SYSTEM)NC-LIB:NRF
+  - name: (SYSTEM)NC-LIB:NRF, the January 1989 build (NC-LIB-A06)
     size: 101442
     md5: aa7c8c027b363d5e7a85a8f232f99da3
     content: binary
     parity: n/a
     original: true
-    purpose: C run-time library (95 modules), loaded by the C auto job.
+    purpose: "C run-time library of January 1989 (first module text NC-LIB-A06.FROM.890116). On ND5000.IMG it is NC-LIB:NRF, which the C auto job loads. In the shell roots it is NC-LIB-A06 since 2026-12-02; NC-LIB there is the November 1989 build."
     sources:
       - {kind: nd100x-pack, path: ND5000.IMG, sintran: SYSTEM/NC-LIB:NRF}
       - {kind: archive, path: images/af1c6cb259465ea03f33d68f7eb32da4/Unique START part 2.img.gz, volume: UNIQUE, sintran: FLOPPY-USER/NC-LIB-A06:NRF}
     shell:
-      - {kind: nd500users, path: SYSTEM/NC-LIB.NRF}
       - {kind: nd500users, path: SYSTEM/NC-LIB-A06.NRF}
   - name: (SYSTEM)CAT-LIB:NRF
     size: 220885
@@ -399,11 +400,12 @@ files:
     content: binary
     parity: n/a
     original: true
-    purpose: "A later NC-LIB: its first module text is NC-LIB-A06.FROM.891117 (the one in use says FROM.890116). Created 1989-11-22 09:06:32. Same 104 modules; 19 changed, the OPEN module grows from 5187 to 7576 bytes and adds the entry SEGMENT_NUMBER and calls to RESERVERESOURCE, RELEASERESOURCE, CLOSEFILE, MAP_S3_ERROR; also changed FREAD, EXECVE/EXECLP/EXECVP, _FILBUF/GETC/_GETC, _FLSBUF/PUTC/_PUTC, FFLUSH, CLOSE/DUP2/SYNC, READ, WRITE, FSYNC, STAT and friends, POW, STRTOK, ECVT/FCVT, LSEEK, ISATTY, S3__FD, DUP, STRTOL. _IOB is unchanged. Not the default: kept beside NC-LIB by its own name. nd-lang docs/measurements/stdio-fs-2026-12-01.md section 5."
+    purpose: "The default C run-time library since 2026-12-02 (NC-LIB in the shell roots and on the lane-2 pack ND5000-NC.IMG). Its first module text is NC-LIB-A06.FROM.891117 (the January build says FROM.890116). Created 1989-11-22 09:06:32. Same 104 modules; 19 changed, the OPEN module grows from 5187 to 7576 bytes and adds the entry SEGMENT_NUMBER and calls to RESERVERESOURCE, RELEASERESOURCE, CLOSEFILE, MAP_S3_ERROR; also changed FREAD, EXECVE/EXECLP/EXECVP, _FILBUF/GETC/_GETC, _FLSBUF/PUTC/_PUTC, FFLUSH, CLOSE/DUP2/SYNC, READ, WRITE, FSYNC, STAT and friends, POW, STRTOK, ECVT/FCVT, LSEEK, ISATTY, S3__FD, DUP, STRTOL. _IOB is unchanged. nd-lang docs/measurements/stdio-fs-2026-12-01.md sections 5 and 6."
     sources:
       - {kind: image, path: 500/FraTor/nc/cat-nc-500.img, sintran: CAT-NC-500/NC-LIB-A06-10274:NRF}
     shell:
       - {kind: nd500users, path: SYSTEM/NC-LIB-A06-10274.NRF}
+      - {kind: nd500users, path: SYSTEM/NC-LIB.NRF}
   - name: (CAT-NC-500)EXAMPLE:C
     size: 227
     md5: 07bc0886390790c004c7f5d0acaa355b
