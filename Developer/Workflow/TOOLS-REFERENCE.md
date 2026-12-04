@@ -290,6 +290,21 @@ EXIT
 
 **Note:** Used for ND-500 CPU programs only
 
+**Features** (from the product information sheet): an include command, macros, conditional
+assembly. Commands follow the SINTRAN III command rules (abbreviated parts, missing parameters
+are asked for); `HELP <command name>` lists the commands.
+
+**Product:** ND-10311, Assembler for ND-500. The program file is `ASSEMBLER-500:BPUN` on the
+floppy `ND-10311A`.
+
+- Product information sheet: [ND-10311-A1-EN](../../Installation/Product-Info/ND-10311-A1-EN.md)
+- Product and install page: [ND-10311](../../Installation/Software/ND-10311/README.md),
+  version A: [ND-10311A](../../Installation/Software/ND-10311/ND-10311A/README.md)
+- Floppy images: the Norsk Data software archive,
+  [product ND-10311](https://retrocorelabs.github.io/norskdata-software-archive/#/products/ND-10311)
+- Loading it on SINTRAN III (`@DUMP-REENTRANT ASSEMBLER,,(BPUN-FILES)ASSEMBLER-500:BPUN`):
+  [LINKING-GUIDE.md](LINKING-GUIDE.md)
+
 ---
 
 ## Linkers & Loaders

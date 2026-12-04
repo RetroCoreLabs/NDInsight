@@ -9,6 +9,10 @@ run it, under real SINTRAN III VSX/500. Three chapters, one for each tool:
 | [PLANC-500-COMPILER-GUIDE.md](PLANC-500-COMPILER-GUIDE.md) | PLANC-500 version G: compiling a PLANC module to `:NRF` on the ND-500 |
 | [ND-LINKER-PRACTICAL-GUIDE.md](ND-LINKER-PRACTICAL-GUIDE.md) | The ND Linker (LINKER-B01): the link session, the auto jobs that `CLOSE` runs, several object files, why a domain file shows 6.3 MB, `COMPRESS`, running the result |
 
+The ND-500 Assembler (ND-10311, `ASSEMBLER-500:BPUN`) has no chapter yet: it has not been run here.
+What is known is in [TOOLS-REFERENCE.md](../Workflow/TOOLS-REFERENCE.md#assembler-500---nd-500-assembler)
+and its product information sheet [ND-10311-A1-EN](../../Installation/Product-Info/ND-10311-A1-EN.md).
+
 ## How to read the evidence tags
 
 Every statement in these chapters says how it is known:
