@@ -688,6 +688,28 @@ Close these, in order:
 ### 4c. DEFERRED (explicitly not now)
 
 - The 87 stale-dispatch ND-100 folders; the 34 `WORKER CHANGED` folders; the 94 missing folders.
+### 4b2. Command processor (003-S3CP) carve, 2026-12-04
+
+For sintranx, which ports SINTRAN's command parsing step by step into its @ prompt. Files:
+`tools/sintran-segment-carver/versions/L-VSX-500/re/command-processor/` (`README.md` is the
+index, `ITEM1-MAIN-COMMAND-LOOP.md` .. `ITEM6-PROGRAM-START-RECOVER.md`), commits `069b4615`
+and `41285655`.
+
+- Proven: main loop (`050316`, GCOM `035567`, dispatcher SINCO `051611`; parameter reader is
+  SGPAR `035700`, not GPAR `035720`); name compare and abbreviation rule (COMAB `035344`, ABL1
+  `035457`, CLASS `035434`); ILLEGAL COMMAND printer `066755`; MODE `102555` (stack at M[B-51],
+  depth B-52, end of file pops at `042470`, abort `050040` closes all levels).
+- Partly: errors 341B/342B (texts in 014-S3ERRP sit side by side; number-to-text table not
+  decoded); batch (B-103 = 1 at `061722`, end `066663`, abort text `067057`; job lines read
+  through S3IMED EDIT `026060`, not decoded); unknown word goes to RECOVER `070134` (reentrant
+  table `044002`, class table `045503`, error 343B).
+- Self-contained, runnable as real code in tests: CLASS, ABL1, COMAB, ABLOO `035351`, and the
+  S3IMED stack and read/write routines.
+- Open: EDIT `026060`; the error number-to-text table; resident `015772`; BATCH and
+  APPEND-BATCH bodies; RECOVER's :PROG path `070374` and reentrant start `070213`; who sets
+  frame cells B-35, B-36, B-37, B-40, B-75, B-140; lane 2 accepts lower case and a mode-job
+  space after `@` differently from what the bytes suggest (to be settled by running the code).
+
 - Promote `003-S3CP` + `044-S3IDPIT` into `segments-ref/` (unblocks resident-worker rows).
 - Disassemble `MOINF` (`032600B`) and confirm from bytes that it reads `MCTAB[N]` (currently INFERRED;
   this is what the NC oracle promises other teams).
