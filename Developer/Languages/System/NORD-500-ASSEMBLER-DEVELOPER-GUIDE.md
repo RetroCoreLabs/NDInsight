@@ -8,6 +8,22 @@
 
 **For Expert-Level Content:** See [NORD-500-ASSEMBLER-EXPERT-GUIDE.md](NORD-500-ASSEMBLER-EXPERT-GUIDE.md)
 
+**The product:** ND-10311, Assembler for ND-500.
+
+- Product information sheet: [ND-10311-A1-EN](../../../Installation/Product-Info/ND-10311-A1-EN.md)
+- Install page: [ND-10311](../../../Installation/Software/ND-10311/README.md)
+- Reference manual: [ND-60.113.02 NORD-500 Assembler Reference Manual](../../../Reference-Manuals/ND-60.113.02%20EN%20Assembler%20Reference%20Manual.md)
+  (second edition 05/80; it says it describes "language, version 1", and its example listings
+  were printed by assembler 2.5)
+- Tool summary: [TOOLS-REFERENCE.md](../../Workflow/TOOLS-REFERENCE.md#assembler-500---nd-500-assembler)
+
+**Two versions of the program are known** (read from the version text inside each file, 2026-12-04):
+
+| Version | Where | Commands |
+|---|---|---|
+| `NORD-500 ASSEMBLER 2.13', 10 JUNE 1981` | `ASSEMBLER-500:BPUN` on floppy `ND-10311A`, in the [Norsk Data software archive](https://retrocorelabs.github.io/norskdata-software-archive/#/products/ND-10311) | HELP, EXIT, LINES, ASSEMBLE, LIST, NO-LIST, PRINT-MACRO, TABLE-SIZES - the eight of the manual |
+| `ND-500 ASSEMBLER 2.15', 13 JANUARY 1982` | a private `ASSEMBLER-500:PROG` (file date 1990-09-24), not in the archive | the same, plus a line editor the manual does not describe: APPEND, INSERT, DELETE, EDIT, SUBSTITUTE, SORT, READ, WRITE, MACRO, VALUE, LOG-EDIT, MARGINS, TABULATORS ... |
+
 ---
 
 ## Table of Contents
