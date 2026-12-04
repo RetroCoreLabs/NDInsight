@@ -1,17 +1,19 @@
 # Developing for the ND-500 / ND-5000 with NC and PLANC
 
 How to write a program in C or PLANC, compile it on the ND-500/5000 itself, link it with the ND Linker and
-run it, under real SINTRAN III VSX/500. Three chapters, one for each tool:
+run it, under real SINTRAN III VSX/500. Four chapters, one for each tool (the fourth, the assembler, was run without SINTRAN):
 
 | Chapter | Covers |
 |---|---|
 | [NC-C-COMPILER-GUIDE.md](NC-C-COMPILER-GUIDE.md) | The NC compiler (Norsk Data C, version A06): commands, options, include files, the C library without header files, arguments, diagnostics |
 | [PLANC-500-COMPILER-GUIDE.md](PLANC-500-COMPILER-GUIDE.md) | PLANC-500 version G: compiling a PLANC module to `:NRF` on the ND-500 |
 | [ND-LINKER-PRACTICAL-GUIDE.md](ND-LINKER-PRACTICAL-GUIDE.md) | The ND Linker (LINKER-B01): the link session, the auto jobs that `CLOSE` runs, several object files, why a domain file shows 6.3 MB, `COMPRESS`, running the result |
+| [ASSEMBLER-500-GUIDE.md](ASSEMBLER-500-GUIDE.md) | The ND-500 Assembler (ND-10311, version 2.15): its commands, `ASSEMBLE`, the listing, the error messages, monitor calls with `CALLG`, two example programs that were assembled and run ([examples/assembler-500/](examples/assembler-500/)) |
 
-The ND-500 Assembler (ND-10311, `ASSEMBLER-500:BPUN`) has no chapter yet: it has not been run here.
-What is known is in [TOOLS-REFERENCE.md](../Workflow/TOOLS-REFERENCE.md#assembler-500---nd-500-assembler)
-and its product information sheet [ND-10311-A1-EN](../../Installation/Product-Info/ND-10311-A1-EN.md).
+The assembler chapter was measured in the emulators' shell mode (no SINTRAN; the tag [measured, shell]
+is explained there), and linked with the host linker `ndlink`, not the vendor ND Linker. More on the
+product: [TOOLS-REFERENCE.md](../Workflow/TOOLS-REFERENCE.md#assembler-500---nd-500-assembler) and its
+product information sheet [ND-10311-A1-EN](../../Installation/Product-Info/ND-10311-A1-EN.md).
 
 ## How to read the evidence tags
 
