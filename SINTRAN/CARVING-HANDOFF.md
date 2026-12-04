@@ -685,9 +685,6 @@ Close these, in order:
 - Audit the ND-500 table in the full index: give it a real worker/segment/status column, and delete
   the unsupported "always byte-verified" prose.
 
-### 4c. DEFERRED (explicitly not now)
-
-- The 87 stale-dispatch ND-100 folders; the 34 `WORKER CHANGED` folders; the 94 missing folders.
 ### 4b2. Command processor (003-S3CP) carve, 2026-12-04
 
 For sintranx, which ports SINTRAN's command parsing step by step into its @ prompt. Files:
@@ -710,6 +707,9 @@ and `41285655`.
   frame cells B-35, B-36, B-37, B-40, B-75, B-140; lane 2 accepts lower case and a mode-job
   space after `@` differently from what the bytes suggest (to be settled by running the code).
 
+### 4c. DEFERRED (explicitly not now)
+
+- The 87 stale-dispatch ND-100 folders; the 34 `WORKER CHANGED` folders; the 94 missing folders.
 - Promote `003-S3CP` + `044-S3IDPIT` into `segments-ref/` (unblocks resident-worker rows).
 - Disassemble `MOINF` (`032600B`) and confirm from bytes that it reads `MCTAB[N]` (currently INFERRED;
   this is what the NC oracle promises other teams).
