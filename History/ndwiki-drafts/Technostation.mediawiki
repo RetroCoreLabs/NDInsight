@@ -1,0 +1,109 @@
+The '''Technostation''' was a family of CAD/CAM workstations made by [[Norsk Data]] and announced in June 1988<ref name="techmonitor">[https://www.techmonitor.ai/technology/norsk_data_adds_workstation_variants_of_new_nd5000_mini Tech Monitor, 22 June 1988: "Norsk Data adds workstation variants of new ND-5000 mini"]</ref>. It was built for one purpose: to run Norsk Data's [[Technovision]] CAD/CAM software. Where earlier Technovision sites needed a central computer in a machine room and a pile of separate boxes on every designer's desk, the Technostation put a complete [[ND-5000 family|ND-5000]] computer, purpose-built graphics and an ergonomic working place into one product that could stand in an ordinary office. In Norsk Data's words, "all the components of previous solutions are now integrated into one single, exceptionally user-friendly unit"<ref name="nd161">Norsk Data product sheet ''TECHNOSTATION - CAD/CAM Workstation Family'' (ND-161).</ref>.
+
+The Technostation was, according to the NDwiki [[Norsk Data]] article, "extremely well received by international press, and even won a design award"; which award is not known.
+
+== History ==
+
+=== Technovision before the Technostation ===
+Technovision did not start at Norsk Data. In 1977 the German computer maker Dietz Computer Systeme of Mülheim an der Ruhr founded ''Dietz Technovision GmbH'' together with the Swiss civil engineer Heinz Hossdorf, to make software for computer-aided design. Hossdorf left in 1979. The subsidiary went its own way and ran its software on American superminicomputers rather than on Dietz's own machines<ref name="dewiki">[https://de.wikipedia.org/wiki/Dietz-Computer-Systeme German Wikipedia: Dietz-Computer-Systeme]</ref>. Around 1980 it ran on the Perkin-Elmer 3200 with Tektronix vector terminals, sold as T2000 (2D) and T3000 (2D and 3D)<ref>[https://en.wikipedia.org/wiki/Dietz_Computer_Systems English Wikipedia: Dietz Computer Systems]</ref>. In May 1982 T2000 was offered as a CAD add-on for DEC VAX-11, Perkin-Elmer 3200 and Prime 750; a workstation then had a vector refresh screen, a menu tablet and a text terminal<ref>[https://www.computerwoche.de/article/2863479/cad-paket-als-zusatznutzen.html Computerwoche, 7 May 1982]</ref>.
+
+In July 1983 Norsk Data bought 80% of Dietz for five million German marks, with an option on the remaining 20% within four years<ref>[https://www.computerwoche.de/article/2852348/norsk-data-erwirbt-80-prozent-der-dietz-kg.html Computerwoche, 15 July 1983]</ref><ref>[https://www.computerwoche.de/a/norsk-data-will-dietz-rest-kaufen,1180341 Computerwoche, 23 September 1983: "Norsk Data will Dietz-Rest kaufen"]</ref>, and owned the whole company from 1986<ref name="dewiki"/>. Technovision was moved onto the [[ND-500]], and from then on ran only on the ND-500 and ND-5000 machines<ref name="ndsw">Norsk Data product sheets for the Technovision modules, ND 210702-210917.</ref>.
+
+=== The workstations of the ND-500 years ===
+A Technovision site of the mid-1980s was a central ND-500 computer with workstations attached. At CeBIT in March 1986 Norsk Data offered an entry package of an [[ND-500|ND-530]], two workstations and the base software for just under 300,000 DM; an ND-570 could drive up to 16 workstations<ref>[https://www.computerwoche.de/article/2819254/cad-einstiegspaket-von-norsk-data.html Computerwoche, 28 March 1986]</ref>.
+
+Each workstation was four separate pieces of equipment: a large graphics monitor, a drawing tablet used to give commands, a graphics controller box that drove the monitor and read the tablet, and a text terminal for starting the program, messages and typed commands. The text terminal and the controller each had their own line, so every working place used two ports on the host<ref name="ndsh">Norsk Data Service Handbook ND-NDSH02-03-EN, chapter 13 "Workstations", pages dated 16-17 January 1990.</ref><ref name="nd9752">Norsk Data product sheet ND 9752 Technostyle.</ref>.
+
+{| class="wikitable"
+! Workstation !! Graphics controller !! Monitor !! Tablet !! Text terminal
+|-
+| ND 9791 || Sigmex 6145 || Conrac 7351 || Summagraphics MM 1201 || Tandberg TDV 2200/9
+|-
+| ND 9792 || Ramtek 4225 || Conrac 7351 || Summagraphics MM 1201 || Tandberg TDV 2200/9
+|-
+| ND 9780 (monochrome) || Pericom MG 600 || built into the Pericom || Summagraphics MM 1201 || Tandberg TDV 2200/9
+|-
+| ND 9752 ''Technostyle'' || Sigmex 6145 || Sony GDM 1950 || Aristo TAB 303 in a ''CLOU I'' desk unit || Sharp flat screen and Tandberg keyboard, in the CLOU I
+|-
+| TWS 12 || a PC (ND OWS 12 with upgrade kit ND 110276) || Conrac 7311 || Summagraphics MM 1201 || the same PC
+|}
+All from the service handbook<ref name="ndsh"/>. The Technostyle already pointed the way to the Technostation: tablet, flat screen and keyboard were gathered into one desk unit, the CLOU I.
+
+=== The Technostation ===
+The Technostation was announced in June 1988 in four models priced from 30,000 to 80,000 pounds<ref name="techmonitor"/>. Norsk Data presented it as its "32-bit super-minicomputer technology" in "a compact workstation packaging", with a graphics board designed by its own engineers "to give maximum TECHNOVISION performance", the new ''DOMINO'' I/O architecture and "innovative mechanical design"<ref name="nd161"/>. It was quiet (42 dBA) and meant for office use<ref name="nd161"/>. By January 1990 a fifth model had been added<ref name="ndsh"/>, and the basic Technovision software for the Technostation had reached revision B01<ref name="nd895496">Norsk Data installation description ND-895496-1-EN, basic Technovision software for Technostation, January 1990.</ref>.
+
+=== The end ===
+Norsk Data blamed much of its 1991 loss on the cost of moving Technovision to Unix<ref>[https://www.computerwoche.de/article/2820965/norsk-data-erik-engebretsen-verlaesst-ein-schlingerndes-schiff.html Computerwoche, 31 July 1992]</ref>. In 1992 Intergraph Deutschland GmbH took over the Technovision division (letter of intent March 1992), with about 120 staff and about 300 customers<ref>[https://www.computerwoche.de/a/deutsche-intergraph-erwirbt-cad-division-von-norsk-data,1133392 Computerwoche, 27 March 1992]</ref>; the NDwiki [[Technovision]] article dates the sale to 1993. What Intergraph did with Technovision and the Technostation afterwards is not known.
+
+== Hardware ==
+A Technostation is three things: the computer cabinet, the colour monitor, and the ''operation unit'' on the desk. One cabinet serves one or two working places; a two-user model has a second graphics controller, monitor and operation unit<ref name="nd161"/><ref name="ndsh"/>.
+
+=== The computer cabinet ===
+The service handbook calls the computer an "ND5000 satellite"<ref name="ndsh"/>. It has three kinds of processor working in parallel<ref name="nd161"/>:
+* '''System CPU:''' an ND-5000 CPU (32-bit CMOS gate array, 4-level pipeline, 70 ns cycle, microcoded 64-bit floating point). Model 21 has the ND-5200 board (ND 320001), the other models the ND-5500/5700 board (ND 320002)<ref name="ndsh"/>.
+* '''I/O processor:''' an [[ND-120 CPU|ND-120]] CPU (16-bit CMOS gate array, 51 ns cycle) with 2 MB (one-user models) or 4 MB (two-user models)<ref name="nd161"/><ref name="ndsh"/>.
+* '''Graphics:''' one or two "big graphic" controller boards, called ''LEONARDO'' in the handbook: a 16.5 MHz Motorola MC68020 with a 20 MHz VLSI vector processor and 2 MB memory, drawing 100,000 vectors per second into planes of 2048 x 1024, of which 1280 x 1024 is shown at 60 Hz non-interlaced, in 16 colours as standard or 256 out of 16 million<ref name="nd161"/><ref name="ndsh"/>.
+
+Other boards in the cabinet: a double bus controller joining the ND-100 bus and the Multi-Function Bus, 4 or 8 MB of Multi-Function Bus memory, a SCSI/floppy controller and an 8-line terminal card. Storage is a 310 MB CDC 5¼" disk, a 155 MB streamer and a Toshiba 5¼" floppy drive. A ROM on the backplane holds the CPU number and the ND-5000 CPU type of the cabinet<ref name="ndsh"/>. Several parts (panel control, plug boards, disk board) carry the name ''PLUTO/TECHNOSTATION'' in the handbook<ref name="ndsh"/>.
+
+=== The monitor ===
+A 19" "Superfine pitch Trinitron" colour monitor with a flat face and 110 MHz bandwidth<ref name="nd161"/>, by Sony (the handbook names it both GDM 1950 and GDM 1952)<ref name="ndsh"/>. It is fed with composite RGB video from the graphics controller<ref name="ndsh"/>.
+
+=== The operation unit (CLOU II) ===
+The desk unit, called ''CLOU II'' in the handbook, holds the tablet with stylus (Aristo TAB 303, 300 mm square active area, 0.05 mm resolution), two 640 x 400 electroluminescent flat screens by Sharp (the "dialogue displays", which swivel ±15°) and a Technostation keyboard with programmable keys, "NOTIS-compatible"<ref name="nd161"/><ref name="ndsh"/>. The two flat screens took over the job of the separate Tandberg TDV 2200 text terminal of the older workstations. One cable with four RS-422 lines joins the operation unit to the cabinet: one for each flat screen, one for the tablet and one for the keyboard<ref name="ndsh"/>. A later unit of the same line is described in [[CLOU III Serial xxxx]].
+
+=== Connections and options ===
+Four RS-232C serial ports, an X.21/X.25 connector, Ethernet, Megalink or HDLC as options, and a SCSI connector for an external tape<ref name="nd161"/>. Options listed in the handbook: a Tech Table for monitor and CLOU, a Sharp JX 720 eight-colour hard copy printer for the screen, laser printers, an Ethernet II board and a second 310 MB disk<ref name="ndsh"/>.
+
+== Models ==
+{| class="wikitable"
+! !! Model 21 !! Model 51 !! Model 71 !! Model 52 !! Model 72
+|-
+| Product number || ND 9741 || ND 9742 || ND 9740 || ND 9743 || ND 9744
+|-
+| CPU || ND-5200 || ND-5500 || ND-5700 || ND-5500 || ND-5700
+|-
+| Working places || 1 || 1 || 1 || 2 || 2
+|-
+| Relative CPU performance || 1 || 4 || - || 4 || 7
+|-
+| Cache data / instruction || - || 64 / 320 || - || 64 / 320 || 64 / 320
+|-
+| System memory, standard / max (MB) || 4 / 48 || 4 / 48 || - || 8 / 48 || 8 / 48
+|-
+| I/O processor memory, standard / max (MB) || 2 / 6 || 2 / 6 || 2 || 4 / 6 || 4 / 6
+|-
+| Disk, standard || 155 MB || 155 MB || - || 310 MB || 310 MB
+|}
+The 1988 product sheet lists four models<ref name="nd161"/>; Model 71 appears only in the 1990 service handbook<ref name="ndsh"/>, so its column has only the handbook's figures. The first digit of the model name follows the CPU (2 = ND-5200, 5 = ND-5500, 7 = ND-5700) and the second gives the number of working places. Every model could be upgraded to the next<ref name="nd161"/>.
+
+{| class="wikitable"
+! !! Height !! Width !! Depth !! Weight
+|-
+| Monitor || 446 mm || 480 mm || 535 mm || 36 kg
+|-
+| Operation unit || 225 mm || 620 mm || 645 mm || 14 kg
+|-
+| Computer cabinet || 640 mm || 300 mm || 790 mm || 40 kg
+|}
+220 V with battery backup; the computer cabinet uses 600 W<ref name="nd161"/>.
+
+== Software ==
+The Technostation runs SINTRAN III, the full range of Technovision software and ND-COSMOS networking, plus ''TECHNET'', a networking concept "specially developed for use with this top-of-the-range workstation"<ref name="nd161"/>.
+
+Technovision was sold as modules: TECH2D (2D drawing, ND 210702, the base for all others), TECHNORM (standard parts), TECHFTN (FORTRAN interface), TECHLIST (parts lists), TECHARC (drawing archive on the SIBAS database), TECH3D, TECHVAR (variant drawings driven by parameters) and TECHNOTIS (link to [[ND-NOTIS]])<ref name="ndsw"/>. The basic software for the Technostation (ND 211471) bundles TECH2D, TECHLIST, TECHARC, TECHAPT (NC programming), TECHIGES (IGES exchange), TECHVAR, TECHSURF (surfaces), TECHMILL (milling), TECHSOLID and TECHSHEET (sheet metal). It installs on the SINTRAN user ''T2000-CAD'' - a name that goes back to the old T2000 product - and ends with the message "TECHNOVISION IS READY FOR USE!"<ref name="nd895496"/>.
+
+For service, Norsk Data shipped the test program TECH-GSU-A00 on the floppy "TECH-GSU" (ND 250386)<ref name="ndsh"/>. The NORSIGD GPGS-F graphics library had a device driver for the "ND Technostation", driver number 73<ref>NORSIGD, [http://www.norsigd.no/GPGS_manual/GPGS_manual.pdf GPGS-F User's Guide], 8th edition, 1995, appendix E.</ref>.
+
+== Surviving systems ==
+Norsk Teknisk Museum in Oslo has a complete Technostation 51 from 1988-89, object NTM 20320<ref>[https://digitaltmuseum.no/021028793979/dataanlegg DigitaltMuseum: dataanlegg, NTM 20320]</ref>, with:
+* the 19" monitor, 40 kg, which the museum believes was "probably made in Asia and fitted with ND badges"<ref>[https://digitaltmuseum.no/011024228539/monitor DigitaltMuseum: monitor, NTM 20320.4]</ref>;
+* the drawing table with pen, keyboard and two small screens - the CLOU II<ref>[https://digitaltmuseum.no/011024228542/tegnemaskin DigitaltMuseum: drawing table, NTM 20320.5]</ref>;
+* two floppies, "OCE Plotter drivers og Plot Director PC", from 1989-90<ref name="ntmsw">[https://digitaltmuseum.no/011024228535/programvare DigitaltMuseum: software, NTM 20320.1]</ref>.
+The museum gives the price of a new Technovision system as 600,000 NOK, and says the system was later replaced by "a more modern machine", mainly to make it easier to talk to the customers' own computers<ref name="ntmsw"/>.
+
+== References ==
+<references/>
+
+[[Category:Norsk Data hardware]]
+[[Category:Technovision]]
