@@ -19,7 +19,7 @@ Second run, later the same day (same machine set-up, logged in as user NOTIS, th
 | `bg-7bit-type100-fetch-as-notis.hex.txt` | 7 bits + parity | Login NOTIS, `@NOTIS-BG`, type 100, Archive, Fetch of chart `BG-EX01-EN-C04:CDBG` and data `BG-EX02-EN-C04:DABG` (drawer SINTRAN, folder NOTIS), SHIFT+PRINT as `ESC [ 45 _` (answer: "This terminal has no graphic option"), END as `ESC [ 48 _` (BG exits), logout. |
 | `bg-8bit-type100-chart-as-notis.hex.txt` | 8 bits, no parity | The same steps. SHIFT+PRINT sent as the single byte `A2` (answer: the same "no graphic option" message), END sent as the single byte `A3` (BG exits). The pauses after the later `A2` bytes and after `A3` are the debugger holding the machine, not BG. |
 
-## Results of the second run (these correct the first run)
+## Results of the second run
 
 - **The 8-bit line does NOT make BG draw.** SHIFT+PRINT gives "This terminal has no graphic option. You may use
   PRINT but not SHIFT+PRINT" on the 8-bit line too. In the first run the message was never seen only because
@@ -97,52 +97,19 @@ repository Supermagnum/Tandberg; disassembled with `z80dasm`). Read in order fro
 **So a TDV 2200/9 S with the graphic option answers `ESC " 17 h` with
 `TD720 FW067 V1.4 (C) Copyright Digital Engineering, Inc. 1984` followed by CR (0D)**, as long as the host has
 not changed the end characters. A terminal without the option has no such board and sends nothing.
-BG tests the second character of the answer (`D` here) for `O` and `W`; neither matches, so BG keeps the
-terminal type it had.
+BG tests character 1 of a SECOND read of up to 7 bytes for `O` and `W`. GUESS, not validated: the first read
+takes `TD720 `, so the second starts `FW...` and gives `W` (type 106). Needs a run on the machine.
 
 Still NOT done: nobody has sent this answer to BG on a machine yet, so "BG then draws" is not seen.
 
-NOT known yet:
-- whether BG then really draws, and what it sends. Not tried on the machine yet.
-- RetroTerm's notes read `ESC " 17 h` as "show the graphics plane", with no answer. For BG it is also the
-  question "do you have graphics".
 
-## Third run: where BG decides (Ghidra reading plus one live stop) - NOT finished
+## Dead ends (kept short so nobody repeats them)
 
-Program `BG-UI0-EN-C04:PROG`. Addresses are word addresses as Ghidra shows them. "Live" = read from the
-running program on the test copy, stopped at `c79a` (the bytes there matched the file).
-
-- In the key handling at `195e`-`19ab`, key group 4 with sub-code 2 (PRINT) stores action 14 and sub-code 3
-  (SHIFT+PRINT) stores action 15 into `40ea`. **14 and 15 are action numbers here, not the message numbers**
-  of the texts "14This terminal has no graphic option" and "15Unknown graphic terminal" that are also in the
-  program file. An earlier note in the product README treated them as the same thing; that was wrong.
-- In front of SHIFT+PRINT there is a guard (`198c`: load word `3dda`, `198e`: jump to `19a4` if zero). `19a4`
-  calls the message routine with the numbers 52 and 64. The code at `198c` is the same in the running
-  program (live). The record at `3dd8` is filled by the routine at `5ac5`, which sets word 2 from a value
-  fetched by name. The name table (live, data address `4b41`) reads
-  `SIN-COMM EXPERTLE LANGUAGE AUTHORIZ MAILINFO USERNAME`: user-profile keywords, nothing about graphics.
-  So this guard is about the user's profile, and it is NOT the "no graphic option" check.
-- A stop placed on `198c` did NOT fire when SHIFT+PRINT printed "no graphic option" on the 7-bit line. So the
-  message was printed without passing that guard.
-- **Where message 14 is chosen is still not found.** Read 2026-12-05: every place in BG-UI0 that loads the
-  number 14 (`SAA 0xE`, 14 places). None chooses a message:
-  - `1972`: action number for PRINT (see above).
-  - `aa80`: argument to a screen-library query (`c3bb`, "does the terminal's table have entry 14"); the result
-    sets the flag `bcf3`. The two 15s just before it (`aa75`, `aa7b`) are a text length.
-  - `b5ea` `b60a` `b672` `b7e4` `bc31` `d7b8` `d7d8` `d9be`: function code 14 passed to the library routine `d040`.
-  - `cafb`: a length passed to `cf15`. `eba2`: a length passed to `e77b`. `1aa0`: a text length. `d83f`: data.
-  Also read: the message routine `0dc2` is called from 9 places, never with a literal 14. Message 52, the one
-  the guard at `198c` leads to, is "You are not authorized to do this" (text in the program file), which fits
-  the user-profile record. The constant `0x1036` at `c712` is the library's "terminal type not in the table"
-  error, not message 14.
-  So in BG-UI0 the number 14 never reaches the message routine as a plain constant. Either it is computed or
-  passed in a variable, or the choice is made in another of BG's program files. Next thing to try: stop the
-  machine inside the message routine (`0dc2`) when the text appears and read the number it was given and who
-  called it.
-- Debugger notes for the next try: BG keeps code and data in separate address spaces (read data with
-  `dspace:0x...`); the hex column of the memory read can be wrong while the base64 field is right; a stop at
-  `c443` fires on a key press on the 8-bit line but not on the 7-bit line; after the last stop at `c79a` the test
-  copy did not continue and was thrown away.
+Before the answer above was found, the message was hunted in `BG-UI0-EN-C04:PROG`. None of these is the cause:
+`40ea` = 14/15 are ACTION numbers (PRINT, SHIFT+PRINT), not message numbers; the guard at `198c` (word `3dda`) is
+the user-profile check behind message 52 "You are not authorized"; none of the 14 places that load 14 picks a
+message; the readers of `c66b` do not print it. BG keeps code and data in separate address spaces (read data with
+`dspace:0x...` in the debugger).
 
 ## What the bytes show (first run)
 
@@ -167,10 +134,7 @@ running program on the test copy, stopped at `c79a` (the bytes there matched the
 - **8-bit line, EXIT key:** RetroTerm sent `1B 5B 34 38 5F` (ESC `[48_`); BG did not take it as EXIT. The same
   key as `9B 34 38 5F` made BG ring the bell (`07`) three times. What a real TDV sends for a function key on an
   8-bit line is NOT known.
-- **`ESC " 17 h`** is sent on both lines. RetroTerm's Norsk Data graphics part
-  (`NorskDataGraphicsModule.cs`) reads it as "show the graphics plane". That part treats an ND graphic terminal
-  as a Tektronix 4014 with ND extensions (`ESC " ...` commands); that reading comes from RetroTerm's own notes
-  and has not been checked against a chart drawn by BG.
+- **`ESC " 17 h`** is sent on both lines. It is the identify request (see "FOUND 2026-12-05" above).
 
 ## Line drop (TCP connection closed), measured in the same run
 
@@ -186,6 +150,5 @@ escape; the exact path in SINTRAN from "carrier missing" to "stop the program" h
 
 ## Not captured yet
 
-- A chart being drawn. No longer blocked by the keys (SHIFT+PRINT is the byte `A2`); blocked because BG still
-  refuses, for a reason not found yet.
+- A chart being drawn. Needs a RetroTerm that answers the identify request first.
 - The TPE terminal test programs.
