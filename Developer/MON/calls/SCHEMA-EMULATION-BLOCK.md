@@ -176,6 +176,47 @@ Worked examples: `2B_OutByte.yaml` (values in registers, skip return), `22B_OutU
 (bytes packed into A, D, L, X), `162B_OutString.yaml` (a list of addresses in A, status in A,
 no skip; a different list length on the two CPUs). Each file logs the block in `changes:`.
 
+## The `variants:` block (optional, added 2026-12-05)
+
+One row per function code, device kind or named error case, **per CPU form** (an ND-100 row
+and an ND-500 row are two rows). ndmonlib's `tools/generate_mon_catalogue.py` reads it into
+`metadata/mon_catalogue.json` and the MON book. A call without the block shows "variants not
+listed", never 100%. Every mark cites its evidence; a mark that is not known is left out
+(the book shows it as "not checked"), never guessed.
+
+```yaml
+variants:
+  - id: nd100_f2              # lower-case C name, unique in the file; starts with the CPU form
+    cpu: nd100                # nd100 | nd500  (.snx follows nd500 until sintranx tests it)
+    what: 'Function 2 (read current value), subindex 0, user SYSTEM'
+    built: 'mon_work_343B_Configuration, confg_answers column 2'    # the code that does it
+    stops: '...'              # instead of built: the case stops the program by name (why)
+    measured: 'nd-lang probe MONIE on lane 2 (docs/measurements/...)' # lane 2 evidence
+    note: '...'               # optional
+```
+
+- `built` and `stops` are text naming the code; at most one of them. The code carries a tag
+  `/* V:<oct>B.<id> */` at that case; `generate_mon_catalogue.py --check` fails when a row
+  marked built or stops has no tag, or a tag has no row.
+- **tested** is not written here: it is a test function named `test_<oct>B_<id>` in ndmonlib
+  `test/`, found by the script.
+- `measured` is a lane-2 measurement only (SINTRAN III VSX/500 L on nd100x), probe and
+  measurement file named.
+
+## The `limits:` block (optional, added 2026-12-05)
+
+ndmonlib's own limits, kept apart from the manual's. The manual's limits are the
+`compatibility:` block (ND-100 / ND-500, user, RT and system programs) and are not repeated;
+"no ND-100 form" is a `calling.nd100` that is missing or `available: false`.
+
+```yaml
+limits:
+  shell_mode_only: true       # only reached in nd100x/nd500x --shell, or sintranx (no SINTRAN under it)
+  ndmonlib:                   # what ndmonlib does not do that SINTRAN III does, each with its source
+    - what: 'Only user SYSTEM is answered; another user stops by name'
+      source: 'src/handlers/mon_343B_Configuration.c; BUGS.md M67'
+```
+
 ## Reference example
 
 See `144B_DeviceFunction.yaml` - it is the fullest worked example (function-code
