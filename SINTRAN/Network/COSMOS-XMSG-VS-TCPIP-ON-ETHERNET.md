@@ -531,8 +531,14 @@ e.g. card 0 for ENNS0 and card 1 for TCP/IP. **NOT VALIDATED** as a documented N
 D02): a telnet login (from the Windows host to 192.168.199.40 port 23, and also from the ND's
 own `TELNET-CLIEN-D01` to its own address) lands on terminal **1029** in `@WHO-IS-ON`. It is
 NOT one of TADADM's TADs: `@TAD` during the session still listed TAD 768 (the FTP server) and
-769-777 all `Discon`. So telnet does not use the TADADM TADs that FTP uses. **NOT VALIDATED:**
-what kind of device terminal 1029 is and how keystrokes reach it.
+769-777 all `Discon`. So telnet does not use the TADADM TADs that FTP uses. ND's
+SINTRAN M release information ties telnet to SINTRAN's own MTAD terminals, not to TADADM: it
+adds MON 336B (IOMTY) function 26B, "get protocol ID and MTAD ID from the MTAD data field",
+input a logical device number, and "Protocol ID = 1 (Telnet)" gives the peer's IP address in
+MTAD IDs 1-2 and its port in MTAD ID 4 (`SINTRAN/Release-Documentation/ND-860230-7A-EN SINTRAN III - Release Information - M-Version.md`,
+section 3.1.8, page 27). **NOT VALIDATED:** that terminal 1029 is such an MTAD terminal (a
+program calling MON 336B function 26B with 1029 would settle it), and the message path from the
+card to the MTAD. `@LIST-DEVICE 1029` answered only `NOT RESERVED`.
 11. Two Ethernet II cards (one COSMOS, one TCP/IP) as a documented ND configuration; one card carrying both.
 
 Not covered: the C# implementation in `SINTRAN/XMSG/SRC/Xmsg.Ethernet/` (an emulation of the COSMOS
