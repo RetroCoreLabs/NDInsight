@@ -102,6 +102,10 @@ Norsk Teknisk Museum in Oslo has a complete Technostation 51 from 1988-89, objec
 * two floppies, "OCE Plotter drivers og Plot Director PC", from 1989-90<ref name="ntmsw">[https://digitaltmuseum.no/011024228535/programvare DigitaltMuseum: software, NTM 20320.1]</ref>.
 The museum gives the price of a new Technovision system as 600,000 NOK, and says the system was later replaced by "a more modern machine", mainly to make it easier to talk to the customers' own computers<ref name="ntmsw"/>.
 
+== See also ==
+* [[Technovision]] - the CAD/CAM software the Technostation was built for, its history and its older workstations
+* [[CLOU III Serial xxxx]]
+
 == References ==
 <references/>
 
