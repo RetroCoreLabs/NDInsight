@@ -532,7 +532,7 @@ D02): a telnet login (from the Windows host to 192.168.199.40 port 23, and also 
 own `TELNET-CLIEN-D01` to its own address) lands on terminal **1029** in `@WHO-IS-ON`. It is
 NOT one of TADADM's TADs: `@TAD` during the session still listed TAD 768 (the FTP server) and
 769-777 all `Discon`. So telnet does not use the TADADM TADs that FTP uses. ND's
-SINTRAN M release information ties telnet to SINTRAN's own MTAD terminals, not to TADADM: it
+SINTRAN M release information ties telnet to SINTRAN's MTAD terminals: it
 adds MON 336B (IOMTY) function 26B, "get protocol ID and MTAD ID from the MTAD data field",
 input a logical device number, and "Protocol ID = 1 (Telnet)" gives the peer's IP address in
 MTAD IDs 1-2 and its port in MTAD ID 4 (`SINTRAN/Release-Documentation/ND-860230-7A-EN SINTRAN III - Release Information - M-Version.md`,

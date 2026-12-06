@@ -142,6 +142,7 @@ The core SINTRAN III operating-system manual set. (The **SINTRAN III Monitor Cal
 | **SINTRAN II Operator's Guide** | ND-60.044.01 | 2,919 | Operator's guide for the earlier SINTRAN II system |
 | **SINTRAN III Utilities Manual** | ND-60.151.3 EN | 2,257 | SINTRAN III utility programs manual |
 | **Disk Mirroring Operator Guide** | ND-30.070.1 EN | 2,779 | Operating a mirrored-disk SINTRAN system, 72 pages with preface, chapters and an appendix. Operator-facing software guide - the disk *controller* hardware manuals are in [Devices/](Devices/README.md) |
+| **[Butterfly Technovision Workstation Guide](ND-30084-1-EN.md)** | ND-30.084.1 | 2,626 | Workstation guide for the Butterfly Technovision workstation |
 | **SINTRAN III - How to order it** | ND-30.053.01 | 1,849 | SINTRAN III ordering / product-structure guide |
 | **SINTRAN III Real Time Loader - System Documentation** | ND-60.072.02 | 1,620 | RT loader internal / system documentation |
 | **SINTRAN Utility Programs** | ND-10022S | 1,158 | SINTRAN utility programs package (version S) |

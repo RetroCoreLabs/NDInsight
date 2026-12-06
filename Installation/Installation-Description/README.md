@@ -428,6 +428,7 @@ Each document is a short, standardised form: product name, ND document number, p
 
 | Product | Document # | Type | Description |
 |---|---|---|---|
+| **[TECHNOGSU Graphics Service Utilities - Product Information](./ND-895174-1-EN.md)** | ND-895174-1-EN | PI | Main product information for the Graphics Service Utilities (product number 250386A); the delivery list is the next row. |
 | **[TECHNOGSU Graphics Service Utilities](./ND-895174-S1-EN.md)** | ND-895174-S1-EN | Delivery List | Product structure sheet for TECHNOGSU Graphics Service Utilities A00, no manuals listed. |
 | **[Basic TECHNOVISION Software for TECHNOSTATION](./ND-895496-1-EN.md)** | ND-895496-1-EN | PI | Revision B01 packaging of TECHNOVISION CAD/CAM modules (TECH2D, TECHMILL, etc.) for TECHNOSTATION installs. |
 | **[TECHNOVISION Postprocessor Generator (TECHPPG)](./ND-895519-1-EN.md)** | ND-895519-1-EN | PI | New product: FORTRAN-source software tool for generating postprocessors on ND500/5000, delivered as sources/NRF libraries. |
@@ -512,6 +513,7 @@ Each document is a short, standardised form: product name, ND document number, p
 | **[Y for ND-500/5000](./ND-300001-1-EN.md)** | ND-300001-1-EN | PI | New product: screen-clear/cursor-home utility Y ported to ND-500/5000, single-file diskette listing. |
 | **[REPRO for ND-500](./ND-895065-S1-EN.md)** | ND-895065-S1-EN | Delivery List | Delivery list for REPRO for ND-500 version D10, diskette-only, no manual. |
 | **[SPRINT Spooling System (German)](./ND-895072-S1-EN.md)** | ND-895072-S1-EN | Delivery List | Product structure sheet for SPRINT Spooling System German version A04, replaces revision A03. |
+| **[Graphic Server for Leonardo - Product Information](./ND-895089-3-EN.md)** | ND-895089-3-EN | PI | Main product information for Graphic Server for Leonardo (211476D), including the Graphic Controller Technostation (110339); the delivery list is the next row. |
 | **[Graphic Server for Leonardo](./ND-895089-S3-EN.md)** | ND-895089-S3-EN | Delivery List | Product structure sheet for Graphic Server for Leonardo D01, no manuals listed. |
 | **[ND Dialogue Processor (NDP) and NDP-Compiler](./ND-895099-S01-EN.md)** | ND-895099-S01-EN | Delivery List | Delivery list for NDP and NDP-Compiler version F00 for ND-110/500(0), with NDP Reference Manual. |
 | **[Standard XCOM Installation Procedure](./ND-895240-S1-EN.md)** | ND-895240-S1-EN | Delivery List | Delivery list for Standard XCOM installation procedure, no manuals, one diskette. |
