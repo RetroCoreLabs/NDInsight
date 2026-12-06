@@ -527,7 +527,12 @@ e.g. card 0 for ENNS0 and card 1 for TCP/IP. **NOT VALIDATED** as a documented N
 7. Which SINTRAN user holds `MON-CALL-1B-A00` and `PLANC-1BANK-F00`.
 8. That the ND TCP/IP product has no inetd-like service dispatcher (none found).
 9. A FORTRAN program using SLIB.
-10. How telnet keystrokes travel between the card and the TAD. The firmware reverse engineering leaves this open too: of the card's two XMSG users, the telnet session layer only sets sessions up, and the TCPD client moves fixed 80-byte-in / 79-byte-out messages that look like command/status, not a character stream; no TAD opcodes were found (`Installation/Communication/TCP/RE/TELNET-XMSG-SIN.md` sections 6 and 8, questions 1-2). Settling it needs TCPP-D02:PROG and TADADM read, or a live trace.
+10. How telnet keystrokes travel between the card and the TAD. The firmware reverse engineering leaves this open too: of the card's two XMSG users, the telnet session layer only sets sessions up, and the TCPD client moves fixed 80-byte-in / 79-byte-out messages that look like command/status, not a character stream; no TAD opcodes were found (`Installation/Communication/TCP/RE/TELNET-XMSG-SIN.md` sections 6 and 8, questions 1-2). MEASURED 2026-12-06 on the RetroCore TCP/IP test machine (SINTRAN VSX/500 M, COSMOS TCP/IP
+D02): a telnet login (from the Windows host to 192.168.199.40 port 23, and also from the ND's
+own `TELNET-CLIEN-D01` to its own address) lands on terminal **1029** in `@WHO-IS-ON`. It is
+NOT one of TADADM's TADs: `@TAD` during the session still listed TAD 768 (the FTP server) and
+769-777 all `Discon`. So telnet does not use the TADADM TADs that FTP uses. **NOT VALIDATED:**
+what kind of device terminal 1029 is and how keystrokes reach it.
 11. Two Ethernet II cards (one COSMOS, one TCP/IP) as a documented ND configuration; one card carrying both.
 
 Not covered: the C# implementation in `SINTRAN/XMSG/SRC/Xmsg.Ethernet/` (an emulation of the COSMOS
