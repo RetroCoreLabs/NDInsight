@@ -1,0 +1,338 @@
+# TADADM - the TAD administrator, carved
+
+Goal: understand TADADM well enough to plug telnet (TCP/IP) and XMSG `CONNECT-TO` into
+sintranx. Started 2026-12-06. Every line below is tagged: **READ** = read from the file's
+bytes, **DOC** = quoted from an ND document, **OPEN** = not known yet.
+
+## 0. Summary so far (2026-12-06)
+
+READ from the M image unless marked:
+
+1. TADADM is a built-in RT program of SINTRAN (RT description in the J generation source),
+   loaded at 110000B, entry 113554B.
+2. Start-up: request privilege, open one XMSG port (kept in variable 110561), get its magic
+   number, then build, send and receive one letter to/from XROUT.
+3. Main loop: XFRCV with wake-up on that port; per message XFMST, then
+   - status 2: count free and busy TADs (`PORTNO` zero or not) and send a 14B-byte answer;
+   - otherwise: XFREA into a buffer in TADADM, test a type word (22B), take a terminal
+     number from the message, TAD index = number - 768, require that TAD free, set its
+     `PORTNO`, clear its `DERROR`s and one `DFLAG` bit, then XFP2M on the port.
+4. TADADM reads and writes TAD datafields in SINTRAN memory directly through two privileged
+   helpers (alternative page table), at field offsets that all match the M release
+   information's datafield table (section 3a).
+5. SINTRAN's TAD driver (source in J and L) carries the characters once TADADM has bound the
+   TAD (section 5a).
+
+For sintranx: a remote terminal needs both halves - a TADADM-like server on an XMSG port that
+binds terminal numbers 768 upward to remote ports, and the TAD driver's message protocol on
+each bound port. Open points are listed in each section.
+
+## 1. The files
+
+| File | Version | Where | Size |
+|---|---|---|---|
+| `(SYSTEM)COS-TADADM:BPUN` | K, revision 01 (READ: banner text) | this repository, `SINTRAN/XMSG/COS-TADADM.BPUN` | 8035 bytes |
+| `(SYSTEM)COS-TADADM:BPUN` | M, revision 00 (READ: banner text) | the RetroCore TCP/IP test pack (`WD0-TCP.IMG`, SINTRAN VSX/500 M) | 7453 bytes |
+| `COS-TADADM:BPUN` | J | the version J distribution floppies (`SINTRAN/NPL-SOURCE-2/README.md`) | not copied |
+
+SINTRAN's own half of TAD is NPL source in version J: `SINTRAN/NPL-SOURCE-2/NPL-CLEAN/06-COS-TAD-RES-CODE.NPL`
+and `20-COS-TAD-POF-CODE.NPL` (the M pack also holds `(NPL)06-COS-TAD-RES-C:NPL` and
+`(NPL)20-COS-TAD-POF-C:NPL`). TADADM's own source is not in the repository.
+
+## 2. The M file's layout (READ)
+
+`:BPUN` absolute binary: the text `125001` CR `110000` CR, then `!`, then load address
+110000B, word count 7204B (3716 words), the words, and a 16-bit sum. The sum checks
+(3162B both), so the image is intact. Load at 110000B. The entry is NOT 125001B (that value
+is outside the image); see section 3a.
+
+To disassemble: unpack the words and run `nd100-dis -a -b 0110000` on them (little-endian
+words).
+
+## 3. Monitor calls in the M image (READ, by scanning the disassembly)
+
+| Call | Count |
+|---|---|
+| 200B XMSGFunction | 11 |
+| 123B ReleaseResource | 3 |
+| 122B ReserveResource | 2 |
+| 124B ForceReserve | 1 |
+| 100B StartRTProgram, 104B SuspendProgram, 105B StopRTProgram | 1 each |
+| 152B GetRTName | 1 |
+| 64B WarningMessage, 2B OutByte | 1 each |
+
+The XMSG functions it uses, from its own error texts (READ): request privilege, open port,
+get message space, write to message, send message, receive and read header, inspect letter
+from XROUT, release message space, dummy function (XFDUM). Its XMSG port name is `*TADADM`.
+
+## 2a. TADADM is a built-in RT program of SINTRAN (READ, version J source and M06 symbols)
+
+SINTRAN's own generation source defines its RT description: `TADAD, 0;1040;0;0;0;0;110000;5BADM`
+(`SINTRAN/NPL-SOURCE-2/NPL-CLEAN/03-SIN3-GEN.NPL` line 273) - start address 110000B, the same
+address the `:BPUN` loads at and whose first word jumps to the entry. Its segment is set up in
+`04-SIN4-GEN.NPL` line 460 (`SG36, ... % TADADM SEGMENT`). In M06, `TADAD` = 014440B
+(`SINTRAN/NPL-SOURCE/SYMBOLS/M06/SYMBOL-2-LIST.SYMB.TXT` line 382).
+
+The M06 addresses of the driver entries TADADM calls: `INIBD` = 076300B, `INISN` = 076370B,
+`BDRIN` = 076460B, `STOTA` = 077565B, `BDDSC` = 077721B (same file). None of these values
+appears as a word in the M TADADM image (READ: scanned all 3716 words), so TADADM does not
+hold them as constants. How it finds them: **OPEN** (the "Sintran link address" check is the
+first place to look).
+
+## 3a. Entry and the XMSG start-up chain (READ, M image)
+
+Word 110000 is `JMP I 2` through word 110002 = 113554B, the real entry (the text header's
+`125001` is not inside the image, so it is not the entry; what it is: **OPEN**). The words
+110006-110071 are two small privileged helpers (READ): with interrupts off they set the
+SSPTM status bit (alternative page table), take an address from the word list after the call
+(`LDT ,B 0` / `LDX ,B -3`), and do `LDATX` (110023, read a word) or `STATX` (110056, write a
+word) - a "read SINTRAN memory" and a "write SINTRAN memory" routine.
+
+Callers (READ): their addresses 110006 / 110037 sit as words in 15 routine descriptors
+(114175, 114340, 114345, 114527, ...). Three call sites read so far (114047, 114232, 114253)
+share one shape: a loop with `SAT 137` and `SKP IF DT GRE SX` (X runs 0..137B), `LDA I ,X`
+from a table, the entry copied to B, `JPL I` to the routine, and a small negative word after
+the call (`177775` = -3, `177766` = -10B). This matches the `CLEAN` fragment in section 4
+(`FOR X:=0 TO 137` over `BADTBL`): TADADM walks a table of up to 140B TAD datafield addresses
+and reads or writes fields of each datafield in SINTRAN memory, the trailing word being the
+field offset.
+
+The TAD input datafield layout is printed in the M release information (DOC:
+`SINTRAN/Release-Documentation/ND-860230-7A-EN SINTRAN III - Release Information - M-Version.md`,
+pages 87-88, around line 3940): offset -3 = `PORTNO` (port number of open port), -10B =
+`BRKTAB`, -14B `NOBUFF`, -13B `FBSIZ`, -21B `TADTYP`, 0 `TDRADDR`, 1 `XDFOPP`, 5 `OSVTPN`
+(SINTRAN version and TAD protocol number of partner), 12B `DFOPP`, 13B `DERROR`, 42B `FLAGB`.
+All 28 call sites of the two helpers (READ, word after each `JPL I`), against that table:
+
+| Word after call | Offset | Field (M release info) | Call sites |
+|---|---|---|---|
+| 177775 | -3 | `PORTNO` port number of open port | 10 |
+| 177766 | -12B | `DFLAG` device flag bits | 5 |
+| 177757 | -21B | `TADTYP` TAD type | 3 |
+| 000042 | 42B | `FLAGB` background flags | 3 |
+| 000013 | 13B | `DERROR` error code | 2 |
+| 177765 | -13B | `FBSIZ` size of XMSG buffers | 1 |
+| 177770 | -10B | `BRKTAB` pointer to break table | 1 |
+| 177777 | -1 | `DRIVER` saved L-register of input driver | 1 |
+| 000000 | 0 | `TDRADDR` address of datafield in resident | 1 |
+| 177733 | -45B | not in the printed table (it starts lower down the page) | 1 |
+
+Every value but one lands on a named datafield field, so the trailing word IS the field
+offset (READ, settled). (Earlier text here read `177766` as -10B; it is -12B, `DFLAG`.)
+TADADM reads and writes TAD datafields in SINTRAN memory directly: the port, the flags,
+the TAD type, the error code, the buffer size. **OPEN:** field -45B.
+
+Read or write (READ): the disassembler's `; -> nnnnnn` after `JPL I n` is the address of the
+pointer word (P + n), not the target; the target is the word stored there. Pointer words
+holding 110037 (write helper): 114345, 114527, 115360. Holding 110006 (read helper): the
+rest. So the WRITES into SINTRAN are 10 sites:
+
+| Site | Field written |
+|---|---|
+| 114371, 115271 | `PORTNO` |
+| 114374, 114377 | `DERROR` |
+| 114256, 114404 | `DFLAG` (114256 follows a read of `DFLAG` at 114253: read-change-write) |
+| 114456 | `TADTYP` |
+| 115266 | `DRIVER` |
+| 115276 | `FLAGB` |
+| 114407 | field -45B |
+
+The block 114365-114407 writes `PORTNO`, `DERROR` twice, `DFLAG` and field -45B one after
+another. Read instruction by instruction (READ, 114364-114420):
+
+1. 114370-114371: A from a local variable, written to `PORTNO`.
+2. 114373-114374: A cleared, written to `DERROR` (B = the datafield).
+3. 114376-114377: B := X (a second datafield address), A still 0, written to `DERROR` of
+   that one too - the two are likely the input and output datafields of one TAD (**OPEN**,
+   not validated).
+4. 114401-114404: `DFLAG` read, one bit cleared (`BSET ZRO 150 DA`), written back.
+5. 114406-114407: A := 0, written to field -45B.
+6. 114414-114416: `PORTNO` read back; if 0, jump to 114465.
+7. 114417: T := 27B (23, XFP2M - port to magic number) and a call follows.
+
+So this block stores a port into a TAD, clears its errors and one flag bit, then asks XMSG
+for that port's magic number. **OPEN:** the value stored as `PORTNO` (where the local comes
+from), which `DFLAG` bit is cleared.
+
+Callers (READ): nothing points at the block; it is reached by two plain jumps, 114211 and
+114261 (`JMP` to 114364). The code before them (114146-114261) is a decision on a record
+addressed by B:
+
+- 114146-114150: word B+5, shifted right 8 (its high byte), stored in a local.
+- 114151-114155: word B+1 compared with 22B; equal -> 114212, else -> 114207/114211.
+- 114212-114215: word B+11B compared with a stored value; different -> 114262.
+- 114216-114226: word B+7 minus a stored base = an index X; X must be 0..137B; then
+  `LDA I ,X` from the TAD table gives a datafield address (zero -> 114274).
+- 114231-114237: that TAD's `PORTNO` is read; if not zero -> another path (114267).
+- 114243-114257: with SSPTM set, word B+1 tested; word B+4 set to 1 or the TAD's `DFLAG`
+  bit cleared (`BSET ZRO 50 DA`, read-change-write via 114253/114256).
+- 114261: jump into the set-up block.
+
+So: a record with a field at B+7 that selects a TAD by number (minus a base), a free TAD is
+required (its `PORTNO` must be 0), and then the TAD gets its port set. That is the shape of
+"connect request -> pick the TAD -> bind it".
+
+Settled (READ):
+- **The base is 1400B = 768**, the first TAD number: the word subtracted at 114217 (`SUB 116`
+  -> word 114335) holds 001400. So word B+7 is a TAD (terminal) number, and the TAD index is
+  that number minus 768.
+- **B points at a buffer inside TADADM, filled from a received message**: at 114100-114105
+  T := 6 (XFREA, read from message to user buffer) and a call through 114163; at
+  114110-114111 B := word 114201 = 111662B, an address inside the TADADM image. The same
+  call pointer 114163 is used with T = 14B (XFSND) at 114073/114142 and T = 7 (XFWRI) at
+  114134, so 114163 is TADADM's XMSG-call routine.
+
+So the 22B test and the TAD number at B+7 are fields of a MESSAGE TADADM received.
+**OPEN:** the message layout (B+1 = 22B, B+2, B+5 high byte, B+11B).
+
+Compared with the wire (DOC, `TAD-Message-Formats.md` lines 1376-1404): the frames that cross
+the wire for a connect are CONNECT (`*TADADM` + target name), ACCEPT, SESSION-SETUP
+(`06 00 1B 00 1C 01 00 FF 00`) and PORT-ASSIGN, whose `00 0B 02 03 XX` element carries the TAD
+index with LU = 768 + XX. TADADM's "terminal number minus 768" is the same numbering. None of
+the wire frames has a word 22B at its second word, so the message TADADM tests at 114151 is
+not obviously one of them; it may be a SINTRAN-internal message (for example from XROUT or
+from SINTRAN's TAD side).
+
+What comes before (READ, 114017-114100), the top of TADADM's message dispatch:
+
+1. 114017-114024: a value compared with 4; equal -> error path (A := -1, routine 114167).
+2. 114025-114031: T := 11B (9, XFMST - get message status) through the XMSG-call routine
+   114163; the result is stored.
+3. 114032-114035: a status word compared with 2; not 2 -> 114077 (the read-and-dispatch
+   path above, which reads the message with XFREA and tests word B+1 for 22B).
+4. If it IS 2 (114036-114056): two counters are cleared, then X runs 0..137B over the TAD
+   table; for every TAD that exists, its `PORTNO` is read; `PORTNO` zero -> one counter +1,
+   non-zero -> the other +1. So it counts free and busy TADs.
+5. 114057-114073: A := 14B, an XFWRI (T = 7, with bit 140 set) writes 14B bytes, and an
+   XFSND (T = 14B) sends the answer back.
+
+So TADADM answers one kind of message (status 2) with a count of free and busy TADs - which
+fits the "how many TADs are free" answer a list-systems style request would need - and
+every other message goes to the connect path. **OPEN:** what the status word compared with
+2 is (a message type from XFMST, or a field of the letter), and the 14B-byte answer layout.
+
+The main receive loop (READ, 113777-114016): A := the port (a local), T := 15B (13, XFRCV -
+receive a message on a port) with `BSET ONE 160 DT` (bit 14, XFWAK - wake the task on a
+status change) through the XMSG-call routine 114163. If the result is nothing, it loops back
+to 113777 (via a check at 114001 that jumps to 113744 when a flag is zero). When a message
+is there, the registers are saved and the dispatch above (114017) runs.
+
+The routine at 113744-113766 calls XFDUM (T = 0) and compares the X it gets back with a stored
+value; a different X gives error 2 - this is how TADADM notices "X-message has been
+restarted" (the XMSG incarnation changed). **NOT VALIDATED:** that the stored value is the
+incarnation; the error texts fit.
+
+The port is the same one (READ): the XFOPN result is stored at 113572 by `STA I 131`, through
+the pointer word 113723 = 110561; the receive loop loads its port at 114002 by `LDA I 157`,
+through the pointer word 114161 = 110561. Both use variable 110561. **OPEN:** where the name
+`*TADADM` is given to that port (the XFP2M call right after XFOPN and the send with option bit
+10 to XROUT are the candidates).
+
+From 113554B it runs a chain of XMSG calls (function code in T, decimal names from
+`SINTRAN/XMSG/xmsg-constants.json`). On a failure it loads an error number into A and jumps
+to 113717B. The numbers match the order of its error texts:
+
+| Address | MON 200B with T = | Error no. | Error text |
+|---|---|---|---|
+| 113557 | 36B = 30 XFPRV, A = -1 | 0 | Request privilege. |
+| 113565 | 12B = 10 XFOPN | 1 | Open port. |
+| 113575 | 27B = 23 XFP2M | (stored, no error number) | - |
+| 113623 | 2 XFGET | 2 | Get message space. |
+| 113636 | 7 XFWRI | 3 | Write to message. |
+| 113650 | 14B = 12 XFSND, with option bit 10 set | 4 | Send message. |
+| 113660 | 40B = 32 XFRRH, with bit 15 XFWTF (wait) | 5 | Receive & read header. |
+| 113671 | (X not zero after the receive) | 6 | Inspect letter from Xrout. |
+| 113675 | 3 XFREL | 7 | Release message space. |
+| 113703 | 0 XFDUM | 10B = 8 | Dummy function (XFDUM). |
+
+Option bit 10 is not among the named bits in `xmsg-constants.json` (9 XFSEC, 12 XFBNC, 13
+XFHIP, 14 XFWAK, 15 XFWTF). What it means: **OPEN**. Where the send goes (the XFP2M result
+is used): **OPEN** - read 113575-113650 with the data words it loads.
+
+## 3b. Where the other monitor calls sit (READ, M image)
+
+All 11 MON 200B sites: the nine of the start-up chain above (113557-113703), one at 113344
+and one at 113752 (T = 0, XFDUM). The rest: 122B/123B/124B (reserve, release, force reserve)
+and 100B (start RT program) between 113213 and 113260, 105B (stop RT program) at 113334, 64B
+(warning message) at 114517, 104B (suspend) at 114747, 152B (get RT name) at 116047.
+
+So TADADM itself makes very few XMSG calls. **OPEN:** whether the start-up chain is also
+the per-connection code (it is entered with `JPL`, so it may be a routine called more than
+once), and where the TAD traffic itself is handled. SINTRAN's own TAD driver is NPL source in
+version J: `06-COS-TAD-RES-CODE.NPL` (766 lines, "TAD RESIDENT PART": per-TAD stacks in
+physical memory, `TSBANK`/`TSSIZE`/`TSTADD`) and `20-COS-TAD-POF-CODE.NPL` (2216 lines).
+
+## 4. Texts that say what it does (READ)
+
+- "TADADM requires version L of SINTRAN or a later version." / "Sintran link addr..." /
+  "Please consult your Sintran listing." - so it uses SINTRAN addresses that depend on the
+  SINTRAN version. **OPEN:** which addresses.
+- "X-message is not running! - I am now stopping." / "X-message has been restarted! - I am
+  now stopping."
+- The `@TAD` listing header: `TAD/TYP RESERV ESCAP PORTNO - PORTNO TERMNO USER SYSTEM`, and
+  the states `No`, `Enab`, `Disab`, `Discon`.
+- Connection results: "Connection lost!", "User unknown.", "Not received!".
+
+The K file also carries leftover pieces of TADADM's NPL source in its slack (READ), among them:
+- `T:=XFWHD; CALL BXMSG` (build message), `T:=XFSND BONE XFWTF` (send and wait);
+- `X:=BDPORT` (its port), `IF A=XEIMA OR A=XERNA`;
+- a routine `CLEAN`, "called when XMSG is stopped to stop and reset ports of all TADs active
+  at the time", which loops `FOR X:=0 TO 137` over a table `BADTBL` (so up to 140B = 96 TADs).
+These are fragments, not the program's code; the code itself is to be read from the
+disassembly.
+
+## 5. Measured on the TCP/IP test machine (2026-12-06)
+
+- `@TAD` lists TADs 768-777; 768 is held by `FTP-Server-C07`, the rest `Discon`.
+- A telnet login is on terminal 1029, not on any of these TADs (see
+  `SINTRAN/Network/COSMOS-XMSG-VS-TCPIP-ON-ETHERNET.md`). **OPEN:** whether 1029 is
+  one of SINTRAN's MTAD terminals, and whether `CONNECT-TO` uses TADADM's TADs (not
+  measured here).
+
+## 5a. How TADADM and SINTRAN's TAD driver split the work (READ, version J NPL source)
+
+From `SINTRAN/NPL-SOURCE-2/NPL-CLEAN/20-COS-TAD-POF-CODE.NPL` lines 1125-1206 (version J,
+1985; the M behaviour is not yet compared):
+
+- The TAD driver lives in SINTRAN. Its entry points (comment at line 1129): `INIBDR` "initial
+  start, called from TADADM in connection-phase"; `INISND` "initial send, called from TADADM
+  to send start-buffer"; `BDRINP` the input driver, "activated first time from INIBDR else
+  activated by XMSG when receiving a buffer"; `BERESP` escape response; `STOTAD` stop a TAD
+  ("the port is disconnected if open"); `BDDSCN` disconnect without logging out; `BDROUT` the
+  output driver, "activated from output calls".
+- `INIBDR` (level 10, "programmed from TADADM with B = TAD input-datafield"): opens an XMSG
+  port if the datafield's `PORTNO` is 0, reserves `NOBUFF` buffers of `FBSIZ` bytes with XFGET
+  into the output datafield's free pool, stores the port in `PORTNO`, returns to TADADM.
+- `INISND`: takes a buffer from the pool, `XFSCM` (set current), writes a dummy-message
+  header (`XFWHD` with `DMMES` = `7DUMM`), sends it with `XFSND` to `DFOPP.PARTNER` (the remote
+  port, in the output datafield), then `XFWDF` with `BDRINP` - XMSG wakes the input driver
+  when a buffer arrives - sets the line-OK bit, resets the stacks and enters receive mode.
+- Message types named in the driver (lines 1145-1161): DUMM (dummy / empty buffer), ESCA
+  (escape), RLOC (remote local, rubout NORD-NET), DCON (disconnect), CERS (CESC response),
+  RECO (reset confirm), NWRE (nowait restart), ISRS (ISIZE response), ERRS (error response),
+  TREP (TREPP status), RFI, ESRS / EDRS (escape response, escape enabled / disabled).
+- The driver reads and writes the TAD messages directly in XMSG buffers (`DRXACC`, `CREMES`,
+  `GETMES`, `BYTPUT`, `BYTGET`, ...), and serves the terminal monitor calls for a TAD
+  (`BB4INW` MON 63, `BB8INP` MON 310, `PISIZ` ISIZE, `BOSIZ` OSIZE).
+
+Version L has the same driver with the same entry points: `SINTRAN/NPL-SOURCE/NPL/MP-P2-TAD.NPL`
+(`@DEV (S-S-L)MP-P2-TAD:NPL`, 988 lines, with addresses), comment at line 307, `INIBDR` at
+075130B and `INISND` at 075220B (lines 382, 398); L adds `TDRINP` to the entry list (line 363).
+
+What the wire already shows (earlier captures, `SINTRAN/TAD/TAD-Message-Formats.md` around
+lines 1379-1406 and 1582): `CONNECT-TO` sends an XROUT letter addressed to `*TADADM` with the
+target system name (`*TADADM` `00` `FE 04` `"D102"`), and `*TADADM` is the only name seen on
+the wire in XROUT letters; list-systems is also a `*TADADM` letter.
+
+So the split in J is: TADADM accepts the connection and picks the TAD (datafield, partner
+port); SINTRAN's driver then carries every character over XMSG. For sintranx this means a
+remote session needs the driver half (TAD messages on an XMSG port, woken per buffer) plus the
+TADADM half (who may connect, which TAD, `PARTNER`). **OPEN:** that M works the same way; how
+TADADM receives the connect request (its XMSG name `*TADADM`) and calls `INIBDR`/`INISND`.
+
+## 6. Next
+
+1. Find TADADM's main loop from the start address 125001B and name its routines.
+2. Read how it answers a connect letter from XROUT and binds a TAD to a remote port.
+3. Read which SINTRAN addresses it uses (the "link address" check).
+4. Compare with SINTRAN's TAD driver source (version J NPL) for the TAD side.
