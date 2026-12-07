@@ -75,6 +75,9 @@ Steps:
    Tried 2026-12-07: words 4730-4737 of the carved `M-VSX-500/resident/SINTRAN-DATA_commoncode.bin`
    (read as word = offset/2) hold code-like values (046017, 070030, ...), so that file does not start at
    address 0 or is not this area - its load address must be found first. NOT a result.
+   Checked: EXTRACTING-RESIDENT-CODE.md says that file IS at base 0, so 4733 there is common CODE, not
+   these variables. They must live in another area (a data bank or a POF page), or this carve is not
+   the M06 build the symbols came from. OPEN.
 
 ## Order
 
