@@ -384,6 +384,18 @@ TADADM receives the connect request (its XMSG name `*TADADM`) and calls `INIBDR`
   If the message is in XROUT format (appendix B), bytes 2-3 are the length of the rest, and 22B means
   "the rest is 18 bytes, 22 bytes in all". **That last step is NOT VALIDATED**: the captured XSLET letter
   has length 20, so the message TADADM tests is not that letter unchanged.
+- **Ghidra (2026-12-07, Ronny loaded `COS-TADADM.BPUN` with the BPUN loader; addresses in hex word
+  addresses).** Confirms the read above: 0x9855 XFREA from displacement 0 into 0x93B9, 0x985E B := 0x93B9.
+  NEW: before the 22B test there is a second test. 0x9860-0x9864: X := 0x95BA, word B+2 (message bytes
+  4-5) compared with word X+2 = 0x95BC (= 0x0600 in the image); only if EQUAL does it go on to 0x987C,
+  where B+5's high byte is saved and B+1 is compared with 0x12 (22B). Equal -> 0x98A0: word B+9 compared
+  with the word at 0x910C, then TAD index = B+7 minus a base, must be 0..0x5F and free.
+  The words at 0x95BA are `0000 0000 0600 1B00 1C01 0000 0B02 0000 1102 0000 FF00`: TAD elements
+  (`0B 02` is the logical-unit element 7LUN that RetroIO's TadServer sends as `0B 02 03 02`; `FF 00`
+  ends a chain). A second block at 0x95C7 starts `0018 0007 0500 0000 0000 1F03 ...` (`1F` = OPSV).
+  So the message TADADM checks is compared against TAD-message data it holds itself. Which message it
+  is, and what 22B means, is still **OPEN**. Comments with these findings are set in the Ghidra
+  program at 0x9855, 0x985E, 0x9861 and 0x987F.
 - **Next (Ronny, 2026-12-07): reverse engineer TADADM** - follow its XFREA call in K to the buffer and
   displacement, so B is known, then read which field of the letter word B+1 is.
 
