@@ -288,6 +288,11 @@ disassembly.
   `SINTRAN/Network/COSMOS-XMSG-VS-TCPIP-ON-ETHERNET.md`). **OPEN:** whether 1029 is
   one of SINTRAN's MTAD terminals, and whether `CONNECT-TO` uses TADADM's TADs (not
   measured here).
+- MEASURED 2026-12-07: 1029 IS an MTAD terminal. `*DUMP-DATAFIELD 2005,I,` in
+  `@SINTRAN-SERVICE-PROGRAM` prints the MTAD layout (`MTDFLI`, `MTRTP`, `MTDFTYP` 11B, `MTFLAG`,
+  `MTMID`); `*DUMP-DATAFIELD 1400,I,` (TAD 768) prints the TAD layout (`TADTYP` 377B, `NOBUFF` 3,
+  `FBSIZ` 410B, `PORTNO` 5, `BUFFID`) - the same field names as the release information table used
+  in section 3a. So telnet does not go through TADADM at all.
 
 ## 5a. How TADADM and SINTRAN's TAD driver split the work (READ, version J NPL source)
 
