@@ -422,6 +422,14 @@ TADADM receives the connect request (its XMSG name `*TADADM`) and calls `INIBDR`
   **New fact from FindFreeTadOfType:** the high byte of message word B+5, saved at 0x987E into word
   0x95C5, is the TERMINAL TYPE the caller wants: a TAD is chosen only if its TADTYP field equals it
   (or the TAD's type is 0xFF, any). So the connect message carries a wanted terminal type.
+- **CORRECTION from the Ghidra main loop (0x9816, 2026-12-07):** the branch earlier described as
+  "status 2 / any other status" is on the MESSAGE TYPE that XFRCV returns in T (xmsg-constants.json):
+  T = 0 no message (idle work), T = 4 XMTRE (returned undelivered, released), T = 2 XMROU (routed via
+  XROUT = the CONNECT LETTER -> count free/busy TADs and answer with 12 bytes), any other type = a normal
+  message straight from a remote port -> XFREA and the 0x0600 / 22B tests. **So the 22B message is NOT
+  the connect letter** - it is a later direct message from the caller's port. That is why the captured
+  letter's length (20) did not match. Which TAD message it is: OPEN. Candidates to check against RetroIO
+  and the captures: the caller's first message on the connection after the accept.
 - **Next (Ronny, 2026-12-07): reverse engineer TADADM** - follow its XFREA call in K to the buffer and
   displacement, so B is known, then read which field of the letter word B+1 is.
 
