@@ -396,6 +396,32 @@ TADADM receives the connect request (its XMSG name `*TADADM`) and calls `INIBDR`
   So the message TADADM checks is compared against TAD-message data it holds itself. Which message it
   is, and what 22B means, is still **OPEN**. Comments with these findings are set in the Ghidra
   program at 0x9855, 0x985E, 0x9861 and 0x987F.
+- **Function names set in Ghidra (2026-12-07, K version, hex word addresses).** Every name rests on the
+  code read; the Ghidra function comments give the evidence and mark what is NOT VALIDATED.
+
+  | Address | Name | What it does |
+  |---|---|---|
+  | 0x9006 / 0x901F | ReadSintranWord / WriteSintranWord | datafield field at an inline offset, LDATX/STATX when bit 11 of B+3 |
+  | 0x903B / 0x9054 | ReadSintranDouble / WriteSintranDouble | same, double word (LDDTX/STDTX) |
+  | 0x9070 | ReadSintranWordToX | one field into X (LDXTX) |
+  | 0x9088 / 0x90A0 | PcrEnterSaved / PcrLeaveRestore | around every XMSG call: page control register 0x4B8E/0x4C8E (purpose NOT VALIDATED) |
+  | 0x90B3 | StartLevel10Routine | IRW into level-10 registers + MST: runs a TAD driver routine on level 10 |
+  | 0x96EC | AbortTadadm | MON 105 on itself |
+  | 0x96FA | XmsgCall | MON 200, error return first |
+  | 0x970C, 0x9721, 0x9728, 0x972C, 0x9738, 0x9747 | PrintText, PrintNewline, PrintChar, DigitToChar, PrintOctal, PrintDecimal | console output (MON 2) |
+  | 0x9782 | TadadmStart | entry: XFPRV, XFOPN, name the port, loop |
+  | 0x9985 | FindFreeTadOfType | round-robin over 96 TADs: TADTYP equal to the wanted type (or 0xFF) and PORTNO 0 |
+  | 0x99BB | TadNeedsService | field tests, names NOT VALIDATED |
+  | 0x99D9 | ServiceNextTadOrHold | idle loop; HOLD when nothing to do |
+  | 0x9A11 | CheckTadPeersAlive | XFM2P on each busy TAD's remote magic number; XEIMA -> close the TAD |
+  | 0x9A70 | SendHeaderToTadPeer | XFGET, XFSCM, XFWHD, XFSND (secure) to the TAD's remote magic number |
+  | 0x9AB6 | ReleaseMessage | XFREL |
+  | 0x9ABE | ShutdownAllTadsAndAbort | frees every TAD, prints the busy ones, aborts |
+  | 0x9E1A | XroutRequest | XFGET, XFWRI 10 bytes, XFSND to XROUT, XFRCV wait |
+
+  **New fact from FindFreeTadOfType:** the high byte of message word B+5, saved at 0x987E into word
+  0x95C5, is the TERMINAL TYPE the caller wants: a TAD is chosen only if its TADTYP field equals it
+  (or the TAD's type is 0xFF, any). So the connect message carries a wanted terminal type.
 - **Next (Ronny, 2026-12-07): reverse engineer TADADM** - follow its XFREA call in K to the buffer and
   displacement, so B is known, then read which field of the letter word B+1 is.
 
