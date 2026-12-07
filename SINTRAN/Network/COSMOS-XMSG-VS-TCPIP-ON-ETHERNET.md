@@ -575,8 +575,15 @@ values MON 336B function 26B returns for it. `@LIST-DEVICE 1029` answered only `
     | 15 | MBSID | cleared at connect, with offsets 25, 35, 45, 55 (meaning: OPEN) |
     | 21 | MBTNO | the logical device number of the terminal SINTRAN gave |
 
+    **The buffers, READ 2026-12-07** (MTG00 / MTP00, `MP-P2-TERM-DRIV.NPL` lines 2694-2760): both are
+    byte ring buffers. The read and write pointers are BYTE indices (the driver uses the byte instructions
+    LBYT / SBYT on buffer start + index) and wrap to 0 at the size word; read = write means empty. The
+    buffer start and size are SINTRAN variables (MTIBSTA, MTIMAX, MTOBSTA, MTOMAX) copied into the mailbox
+    at connect; their values are set at run time, not in the source. Each output character is ANDed with
+    MTMASK: 177 when the terminal's TINFO has 58BIT set and 5UMOD clear, otherwise 377 (lines 2102-2111,
+    as written there).
     Answer codes seen in PIOMMTAD: 0 = done, 9MTNF (1) = no free MTAD datafield, 316 (octal) = the line is
-    not connected. **OPEN:** the units of the pointers (bytes or words), where the buffers sit, and which
+    not connected. **OPEN:** the run-time values of the buffer start and size, and which
     SINTRAN version this source is (s3vs-4); the K03 symbol table does not list MBREQ/MBINP. In RetroIO: `RetroIO.Protocols.Xmsg.Node/src/Tad/MtadMailbox.cs` (with an octal test).
 11. Two Ethernet II cards (one COSMOS, one TCP/IP) as a documented ND configuration; one card carrying both.
 
