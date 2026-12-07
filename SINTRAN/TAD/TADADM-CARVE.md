@@ -353,6 +353,23 @@ remote session needs the driver half (TAD messages on an XMSG port, woken per bu
 TADADM half (who may connect, which TAD, `PARTNER`). **OPEN:** that M works the same way; how
 TADADM receives the connect request (its XMSG name `*TADADM`) and calls `INIBDR`/`INISND`.
 
+## 5b. What the C# code already has (READ, 2026-12-07)
+
+RetroIO already answers a `CONNECT-TO` from the TADADM side, at the WIRE level:
+`RetroIO.Protocols.Xmsg.Node/src/Tad/TadTerminalResponder.cs` ("answers an incoming connect-to
+(SYSTEM-TAD) session", replying from the TADADM well-known port 2). Its frames are copied from the
+capture `2026-04-09-0025-tad-connect-to-d102-from-d100.pcapng` (accept trailer
+`01 02 0000 02 02 000A`); its own remarks mark the sequencing as INFERRED. The client side is
+`TadSession.cs` / `TadAskerSession.cs` / `TadConnectClient.cs`, the TAD opcodes are in
+`RetroIO.Protocols.Xmsg/src/SubProtocol/TadOpcodes.cs` and `TadOp.cs`. A copy of the older code
+is in this repository under `SINTRAN/XMSG/SRC/Xmsg.Node/Tad/`.
+
+What the C# does NOT have, and this carve adds: TADADM's inside - the start-up (XSNAM `*TADADM`
+to XROUT), the free/busy count answer, the choice of TAD by terminal number - 768, and the
+datafield fields it writes in SINTRAN. The value 22B is not in the C# code either (no TAD
+opcode 0x12 in `TadOpcodes.cs`, no 22B in the responder), which fits 22B being a SINTRAN-internal
+message rather than a wire frame - still **OPEN**.
+
 ## 6. Next
 
 1. Find TADADM's main loop from the start address 125001B and name its routines.
