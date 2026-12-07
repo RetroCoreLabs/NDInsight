@@ -466,12 +466,16 @@ TADADM receives the connect request (its XMSG name `*TADADM`) and calls `INIBDR`
   if it is 0 the TAD did not stay taken and the answer is code 3. What clears it: **NOT VALIDATED**.
 - **Where the expected 7PASS value comes from, READ 2026-12-07 (Ghidra, version K):** TADADM has a SECOND
   entry point. Word 0x9000 jumps to TadadmStart (0x9782); word 0x9001 is `JMP I *0x9003`, and 0x9003 holds
-  0x95E2. That code is entered with a pointer to a parameter block (in T) and its return address (in L).
-  It copies block word 0 to 0x910C - the value a full 7CORQ's 7PASS must equal - and words 2..10 to
-  0x9108, 0x9109, 0x910D, 0x910E, 0x910F, 0x9110, 0x9111 and two more (pointer table at 0x9650; 0x910E..
-  0x9111 are the values later passed to StartLevel10Routine). It then checks that the required words are
-  non-zero and prints a message if not. So 7PASS is a value handed to TADADM when it is set up.
-  **OPEN:** who calls the second entry point and with what block (a start-up command, or SINTRAN itself).
+  0x95E2. That code is TADADM's **link-to-SINTRAN routine** - its own messages say so:
+  "Sintran link addresses corrupted in array SINADD", "Please consult your Sintran listing",
+  "TADADM requires version K of SINTRAN or a later version", "TADADM has not been started".
+  It is entered with a pointer to SINTRAN's **SINADD** array (in T). Word 0 goes to 0x910C - the value a
+  full 7CORQ's 7PASS must equal - and words 2..10 to 0x9108, 0x9109, 0x910D, 0x910E, 0x910F, 0x9110,
+  0x9111, 0x910A, 0x910B (pointer table 0x9650; 0x910E..0x9111 are later passed to StartLevel10Routine).
+  Words 2..7 must be non-zero, else the SINADD message. So the 7PASS value is supplied BY SINTRAN, not
+  typed by an operator. **OPEN:** what SINADD word 0 is (SINADD is not in our NPL sources) and which
+  command enters here (the manual's START-TADADM "links to SINTRAN", ND-60.128.5 - NOT VALIDATED that it
+  is this entry).
 - **A direct message that is not a 7CORQ** (B+2 differs from 06 00, test at 0x9863) is answered from a
   third block at 0x95D9 (words `0004 00FE 0100 0041 0008 0102 0000 0202 0000 F800`), with the low byte of
   the received first word copied into it. FE matches 7REJE by value. Which bytes go out: **OPEN**. 
