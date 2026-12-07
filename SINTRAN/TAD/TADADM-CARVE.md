@@ -353,6 +353,30 @@ remote session needs the driver half (TAD messages on an XMSG port, woken per bu
 TADADM half (who may connect, which TAD, `PARTNER`). **OPEN:** that M works the same way; how
 TADADM receives the connect request (its XMSG name `*TADADM`) and calls `INIBDR`/`INISND`.
 
+## 5a2. Value 22B - what reading the source settled, and what it did not (2026-12-07)
+
+- **The SINTRAN source does not send it.** In the J and L NPL sources TADADM appears only as the CALLER
+  of the TAD driver (`INIBDR`, `INISND`, `20-COS-TAD-POF-CODE.NPL` line 1130, `MP-P2-TAD.NPL` line 307).
+  No NPL routine builds a message for TADADM.
+- **What TADADM receives is a letter forwarded by XROUT, header included** (READ: `ND-60.164.3 EN COSMOS
+  Programmer Guide`, appendix B section 3.4: for a port named with XSNAM "the whole message is forwarded").
+  The layout of such a message (appendix B section 2): byte 0 serial number, byte 1 service number (XSLET =
+  65 = 0x41), bytes 2-3 length of the rest in bytes, then parameter blocks `type, length, data` on even
+  boundaries (strings have negative type).
+- **The captured letter to `*TADADM`** (`SINTRAN/Devices/HDLC/HDLC-ALL.md`, "Line 16"):
+  `00 41 0014 | FF 07 "*TADADM" 00 | FE 04 "D102" | 04 02 0001` = serial 0, XSLET, length 20,
+  parameter 1 port name, parameter 2 system name, parameter 4 "local area only" = 1.
+  Its length word is 0x14 = 24B, NOT 22B, so "word B+1 = the XROUT length word" does not fit this letter
+  as captured - unless the far XROUT changes the letter before forwarding (for example drops the system
+  name). **NOT VALIDATED either way.**
+- **Live measurement failed (2026-12-07, D102, DAP 4102):** a breakpoint at TADADM's K address 114177
+  (`LDA ,B 1` before `SAT 22`) is hit at once by OTHER programs at the same virtual address (the word
+  there was not 044401). A virtual-address breakpoint cannot single out one RT program. The K TADADM
+  (D100/D102, md5 513c5cd1..., 3736 words at 110000B) is NOT the M one (TCP-M): the 22B test is at
+  114200 in K, 114151 in M.
+- **Next (Ronny, 2026-12-07): reverse engineer TADADM** - follow its XFREA call in K to the buffer and
+  displacement, so B is known, then read which field of the letter word B+1 is.
+
 ## 5b. What the C# code already has (READ, 2026-12-07)
 
 RetroIO already answers a `CONNECT-TO` from the TADADM side, at the WIRE level:
