@@ -1,6 +1,6 @@
 # Plan: the open questions about SINTRAN remote logins
 
-**Next:** U4 - find who writes mailbox words 23 and 24; U3 - what bit 2 of MBFLG means (the card always sets it).
+**Next:** U4 - what card routine 0x2ba7e returns (the event in words 24-25); U3 - what bit 2 of MBFLG means (the card always sets it).
 
 Outstanding work only; delete an item when it is answered and written into RetroIO, the docs and the
 skill file (`xmsg-decode/remote-login-paths.md`). What is already known: [TADADM-CARVE.md](TADADM-CARVE.md)
@@ -62,7 +62,8 @@ Steps:
    MTRSMB (line 2096) only clears 0, 1 and 15..55.
    NAMED 2026-12-07: word 23 = MBPID (card process id, 5), words 24-25 = MBEVE (card event, 2 and 0),
    in the L07 FILSYS symbol table. SINTRAN's MTKPIOC (line 3257) reads them to kick the card back.
-   Left: the card code that stores them. Next lead: the card program's other writes into the
+   READ in the card: routine 0x1c4ce (puts a mailbox on the kick ring) stores word 0x7bbf4 into
+   MBPID and the result of routine 0x2ba7e(2, long at 0x7bc0c) into MBEVE. Left: what 0x2ba7e is. Next lead: the card program's other writes into the
    mailbox page (byte offsets 0x26 and 0x28), or a second session read before the first byte is typed.
 2. Find in the card's program (as U3 step 2) what it writes there. MBSID suggests "session id" - a GUESS,
    NOT VALIDATED.
