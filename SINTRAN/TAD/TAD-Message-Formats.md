@@ -154,7 +154,7 @@ noted:
 
 | Hex | Symbol (2026-07-06 symbol-table hunt) | Dir (wire) | Data | Where seen | Reading |
 |----:|---|:----------:|-----:|------------|--------------|
-| `0x06` | **7CORQ** [CANDIDATE — "COnnect ReQuest", paired with 7CORS=7] | asker→host | 0 | session-setup chain | the session/connect request marker |
+| `0x06` | **7CORQ** connect request (SETTLED 2026-12-07: K03 symbol 7CORQ=6, TADADM code, live on SINTRAN L) | asker→host | 0 | session-setup chain | short form 9 bytes `06 00 1B 00 1C 01 type FF 00`, full form 18 bytes - see [TADADM-CARVE.md](TADADM-CARVE.md) |
 | `0x07` | **7CORS** [CANDIDATE — "COnnect ReSponse"] | host→asker | 5 | port-assign: `00 00 <node> <port16>` | **assigned terminal port** [effect VERIFIED] |
 | `0x0B` | **7LUN** [STRONG — symbol `7LUN=13B`, and the wire byte IS the LU index (LU = 768 + XX, §22.4): name and measurement CONVERGE] | host→asker | 2 | port-assign: `03 XX` | the TAD **Logical Unit Number** |
 | `0x15` | 7FBSI [WEAK candidate] | host→asker | 2 | port-assign: `01 08` | advertises the `0x0108` terminal class [INFERRED] |

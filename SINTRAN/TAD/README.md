@@ -127,6 +127,15 @@ TAD documentation is based on:
 
 ---
 
+## Remote logins (2026-12-07)
+
+- [TADADM-CARVE.md](TADADM-CARVE.md) - how TADADM hands out TADs for `CONNECT-TO`: the 7CORQ connect
+  request (9-byte short form, 18-byte full form), the 7CORS accept and refusal codes, and where the
+  7PASS value comes from.
+- Telnet does NOT use a TAD: it uses an MTAD terminal fed through a shared-memory mailbox - see
+  [../Network/COSMOS-XMSG-VS-TCPIP-ON-ETHERNET.md](../Network/COSMOS-XMSG-VS-TCPIP-ON-ETHERNET.md) item 10.
+- C# reference: RetroIO `RetroIO.Protocols.Xmsg.Node/src/Tad/TadOp.cs` and `MtadMailbox.cs`.
+
 ## Version History
 
 | Date | Version | Changes |
