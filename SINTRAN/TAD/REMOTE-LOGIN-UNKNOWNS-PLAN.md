@@ -17,8 +17,11 @@ Steps:
    SINTRAN entry points (OFRND, LOGPH, SLV1x, four unnamed); word 0 = 0 has no name.
 2. Find who calls TADADM's entry 110001 (`BADM=110001` in `0.SIN-GEN.NPL`): search the SINTRAN source and
    the carved image (`SEGFIL0.DATA`) for a jump to 110001. The caller builds T, so it shows SINADD.
-3. Read the same word on the other machines (D100, the TCP/IP machine M, lane 2 L). If it is non-zero
-   anywhere, that value against the machine's setup is a clue.
+3. Read the same word on the other machines. Tried 2026-12-07 on the TCP/IP machine (SINTRAN M): its
+   TADADM is a DIFFERENT build - entry 110001 jumps to 112733, not 112742 as on K, and the words near
+   K's pointer table (113106..113122) do not have K's layout. 110414 there holds 1, but it is NOT proven
+   to be the same variable. Needs M's own TADADM read (its copy routine at 112733) before comparing.
+   Still to read: D100.
 
 Needs: a free terminal on D102 and D100; no debugger. Step 2 may need Ghidra (ask before taking it).
 
