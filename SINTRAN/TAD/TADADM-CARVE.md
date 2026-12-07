@@ -446,7 +446,7 @@ TADADM receives the connect request (its XMSG name `*TADADM`) and calls `INIBDR`
   compared with the word at 0x910C.
   - **Length 18:** the caller asks for ONE PARTICULAR TAD; it is given only if the 7PASS value matches and
     that TAD is free.
-  - **Any other length** (the short form RetroIO sends, 10 bytes: `06 00 1B 00 1C 01 00 00 FF 00`): 0x989D -> FindFreeTadOfType hands out any
+  - **Any other length** (the short form, 9 bytes: `06 00 1B 00 1C 01 00 FF 00`, MEASURED 2026-12-07 as the real CONNECT-TO's request on SINTRAN L - nd-lang `docs/measurements/tad-login-lane2-2026-12-07.md` step 5; TADADM's 28-byte write there is the 4-byte head `00 00 00 18` plus the 24-byte answer that matches the 0x95C7 block): 0x989D -> FindFreeTadOfType hands out any
     free TAD whose type matches the 7BADT value.
   READ, not measured. **OPEN:** where the word at 0x910C (the expected 7PASS value) comes from, the meaning
   of 7KEYI, and the 4-byte prefix before the length word (word B+0).
