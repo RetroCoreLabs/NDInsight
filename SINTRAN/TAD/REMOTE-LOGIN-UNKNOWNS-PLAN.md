@@ -1,6 +1,7 @@
 # Plan: the open questions about SINTRAN remote logins
 
-**Next:** U3/U4 - read the TCP/IP card's program (now open in Ghidra) for word 4 bit 2 and words 23, 24, 27.
+**Next:** U4 - follow TELNET_sub_1C87C and func 0x1b912 in the card's program (`TCP-SER-B0-D02.BIN`,
+Ghidra) to see how the record from TELNET_sock_1B7F0 reaches the mailbox; then U3 (MBFLG bit 2).
 
 Outstanding work only; delete an item when it is answered and written into RetroIO, the docs and the
 skill file (`xmsg-decode/remote-login-paths.md`). What is already known: [TADADM-CARVE.md](TADADM-CARVE.md)
@@ -55,6 +56,9 @@ Steps:
 1. Done 2026-12-07: read on two live sessions (table in the network doc). 15, 25, 35 = 0; 45 and 55 are
    inside the input buffer. SOLVED: 30-31 = client IP address, 33 = client TCP port (measured).
    Still open: 23, 24, 27 (always 5, 2, 1) and 32 (always 0).
+   LEAD (NOT VALIDATED), 2026-12-07: the card's TELNET_sock_1B7F0 (0x1b7f0) builds a record of
+   [table value, 5, 1, client address, client port] and passes it to TELNET_sub_1C87C - the same values
+   the mailbox holds at 23, 27, 30-31 and 33. Word 24 (2) has no partner in it.
 2. Find in the card's program (as U3 step 2) what it writes there. MBSID suggests "session id" - a GUESS,
    NOT VALIDATED.
 
