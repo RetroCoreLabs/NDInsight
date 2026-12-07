@@ -557,8 +557,27 @@ values MON 336B function 26B returns for it. `@LIST-DEVICE 1029` answered only `
     output driver (MTOUD). The answer goes back in the mailbox and SINTRAN kicks the card (MTKPIOC).
     This matches the measurement above: terminal 1029's datafield has `MTDFTYP` = 000011 = type 11.
     No free datafield answers 9MTNF; a request for a line that is not connected answers 316.
-    **OPEN:** the mailbox layout (offsets MBREQ, MBINP, MBIDF, MBODF and the buffers - the symbol values
-    are in the symbol tables, not yet read), and which version this source is (s3vs-4).
+    **The MTAD mailbox, READ 2026-12-07** (word offsets in octal; names and values from
+    `SINTRAN/NPL-SOURCE/s3vs-4.symb`, use from MTMBINI at `MP-P2-TERM-DRIV.NPL` line 2067 and PIOMMTAD):
+
+    | Offset | Name | Set up by SINTRAN to / used as |
+    |---|---|---|
+    | 0 | MBIDF | the input datafield address (0 = no MTAD connected) |
+    | 1 | MBODF | the output datafield address |
+    | 2 | MBREQ | request from the card: 1 = 5MTCN connect, 2 = 5MTDC disconnect, 0 = none |
+    | 3 | MBRES | the answer word; written together with MBREQ when SINTRAN answers (which word gets the code: NOT VALIDATED) |
+    | 5 | MBIBU | input buffer start (MTIBSTA) |
+    | 6 / 7 | MBINR / MBINW | input read / write pointer, both 0 at start; MBINP = 6 is the pair SINTRAN compares |
+    | 10 | MBINM | input buffer size (MTIMAX) |
+    | 11 | MBOBU | output buffer start (MTOBSTA) |
+    | 12 / 13 | MBOUR / MBOUW | output read / write pointer, 0 at start |
+    | 14 | MBOUM | output buffer size (MTOMAX) |
+    | 15 | MBSID | cleared at connect, with offsets 25, 35, 45, 55 (meaning: OPEN) |
+    | 21 | MBTNO | the logical device number of the terminal SINTRAN gave |
+
+    Answer codes seen in PIOMMTAD: 0 = done, 9MTNF (1) = no free MTAD datafield, 316 (octal) = the line is
+    not connected. **OPEN:** the units of the pointers (bytes or words), where the buffers sit, and which
+    SINTRAN version this source is (s3vs-4); the K03 symbol table does not list MBREQ/MBINP.
 11. Two Ethernet II cards (one COSMOS, one TCP/IP) as a documented ND configuration; one card carrying both.
 
 Not covered: the C# implementation in `SINTRAN/XMSG/SRC/Xmsg.Ethernet/` (an emulation of the COSMOS
