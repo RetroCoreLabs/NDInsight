@@ -536,9 +536,14 @@ SINTRAN M release information ties telnet to SINTRAN's MTAD terminals: it
 adds MON 336B (IOMTY) function 26B, "get protocol ID and MTAD ID from the MTAD data field",
 input a logical device number, and "Protocol ID = 1 (Telnet)" gives the peer's IP address in
 MTAD IDs 1-2 and its port in MTAD ID 4 (`SINTRAN/Release-Documentation/ND-860230-7A-EN SINTRAN III - Release Information - M-Version.md`,
-section 3.1.8, page 27). **NOT VALIDATED:** that terminal 1029 is such an MTAD terminal (a
-program calling MON 336B function 26B with 1029 would settle it), and the message path from the
-card to the MTAD. `@LIST-DEVICE 1029` answered only `NOT RESERVED`.
+section 3.1.8, page 27). **MEASURED 2026-12-07: terminal 1029 IS an MTAD terminal.** Logged in
+over telnet (on 1029 per `@WHO-IS-ON`), `@SINTRAN-SERVICE-PROGRAM` then `*DUMP-DATAFIELD 2005,I,`
+(2005B = 1029) printed the MTAD layout - fields `MTDFLI`, `MTRTP`, `MTDFTYP` (000011),
+`MTFLAG` (000020), `MTMID`, and no `PORTNO`/`NOBUFF`/`FBSIZ`. For comparison
+`*DUMP-DATAFIELD 1400,I,` (768, a TADADM TAD) printed the TAD layout - `TADTYP` 000377,
+`NOBUFF` 3, `FBSIZ` 410B, `PORTNO` 5, `OSVTPN`, `BUFFID`. So telnet sessions use SINTRAN's MTAD
+terminals, not TADADM's TADs. **OPEN:** the message path from the card to the MTAD, and the
+values MON 336B function 26B returns for it. `@LIST-DEVICE 1029` answered only `NOT RESERVED`.
 11. Two Ethernet II cards (one COSMOS, one TCP/IP) as a documented ND configuration; one card carrying both.
 
 Not covered: the C# implementation in `SINTRAN/XMSG/SRC/Xmsg.Ethernet/` (an emulation of the COSMOS
