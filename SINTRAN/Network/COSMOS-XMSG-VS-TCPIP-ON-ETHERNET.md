@@ -582,8 +582,34 @@ values MON 336B function 26B returns for it. `@LIST-DEVICE 1029` answered only `
     at connect; their values are set at run time, not in the source. Each output character is ANDed with
     MTMASK: 177 when the terminal's TINFO has 58BIT set and 5UMOD clear, otherwise 377 (lines 2102-2111,
     as written there).
+    **MEASURED 2026-12-07 on the TCP/IP machine (SINTRAN VSX/500 M), a live telnet session on terminal
+    1029.** The machine's AIP-CONFIG already uses the loopback address 192.168.199.40 (the physical
+    ND-100's 192.168.1.201 is commented out since 2026-12-06), and port 23 answered from Windows.
+    `*DUMP-DATAFIELD 2005,O,` gave `MTMBPH` 002141 (physical page of the mailbox) and `MTMBLG` 102000.
+    Page 2141 octal = bank 21, offset 102000, so `@LOOK-AT PHYSICAL` then `4302000/` reads the mailbox
+    (no debugger):
+
+    | Word (octal) | Value | Means |
+    |---|---|---|
+    | 0 MBIDF | 062267 | = the input datafield (the input dump's `TDRADDR` 062267) - proves the address |
+    | 1 MBODF | 062302 | = the output datafield |
+    | 2 / 3 MBREQ / MBRES | 0 / 0 | no request open |
+    | 4 | 000005 | not named in the source routines read; OPEN |
+    | 5 MBIBU | 000040 | input buffer starts at mailbox word 40 |
+    | 6 / 7 MBINR / MBINW | 12 / 12 | input empty; 10 bytes have passed |
+    | 10 MBINM | 100 | input buffer 64 bytes (32 words, ends at word 100) |
+    | 11 MBOBU | 100 | output buffer starts at mailbox word 100 |
+    | 12 / 13 MBOUR / MBOUW | 361 / 361 | output empty; 241 bytes have passed |
+    | 14 MBOUM | 600 | output buffer 384 bytes (192 words, ends at word 400) |
+    | 15..20 | 0 | |
+    | 21 MBTNO | 002005 | = 1029, the terminal |
+
+    The input buffer (words 40..44) held `1B1B 5359 5354 454D 0D0D` = ESC ESC SYSTEM CR CR - exactly
+    what was typed over telnet, 10 bytes, matching MBINR = 12 octal. So the pointers are byte indices
+    and the bytes are packed high byte first. So for this machine the buffer start and size, OPEN above,
+    are: input at word 40, 64 bytes; output at word 100, 384 bytes; mailbox 400 octal words long.
     Answer codes seen in PIOMMTAD: 0 = done, 9MTNF (1) = no free MTAD datafield, 316 (octal) = the line is
-    not connected. **OPEN:** the run-time values of the buffer start and size, and which
+    not connected. **OPEN:** whether other machines use the same buffer sizes, word 4, and which
     SINTRAN version this source is (s3vs-4); the K03 symbol table does not list MBREQ/MBINP. In RetroIO: `RetroIO.Protocols.Xmsg.Node/src/Tad/MtadMailbox.cs` (with an octal test).
 11. Two Ethernet II cards (one COSMOS, one TCP/IP) as a documented ND configuration; one card carrying both.
 
