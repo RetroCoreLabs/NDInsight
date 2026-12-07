@@ -245,9 +245,21 @@ to 113717B. The numbers match the order of its error texts:
 | 113675 | 3 XFREL | 7 | Release message space. |
 | 113703 | 0 XFDUM | 10B = 8 | Dummy function (XFDUM). |
 
-Option bit 10 is not among the named bits in `xmsg-constants.json` (9 XFSEC, 12 XFBNC, 13
-XFHIP, 14 XFWAK, 15 XFWTF). What it means: **OPEN**. Where the send goes (the XFP2M result
-is used): **OPEN** - read 113575-113650 with the data words it loads.
+Option bit 10 on XFSND is `XFROU`, "message to be sent to XROUT" (`xmsg-constants.json`
+option bits; an earlier note here missed it). The letter it sends is in the image at
+110607-110615 (READ, big-endian words):
+
+| Word | Value | Meaning |
+|---|---|---|
+| 110607 | 000102B = 66 | `XSNAM` - "give name to this port" (XROUT service code, `xmsg-constants.json`) |
+| 110610 | 000010B = 8 | length (OPEN: of the rest, 8 bytes = FF 07 + 6 of the name? not checked) |
+| 110611 | `FF 07` | the same `FF` + length 7 that precedes the name in the captured CONNECT letter |
+| 110612-110615 | `*TADADM'` | the name, 7 characters, `'` end mark |
+
+So the start-up chain is: XFPRV, XFOPN, XFP2M, XFGET, XFWRI this XSNAM letter, XFSND to XROUT,
+wait for XROUT's answer (XFRRH), check it ("Inspect letter from Xrout"), XFREL. That is how the
+port gets the name `*TADADM` (READ, settled). For sintranx: a TADADM-like server opens a port
+and names it `*TADADM` with an XSNAM letter to XROUT.
 
 ## 3b. Where the other monitor calls sit (READ, M image)
 
