@@ -544,6 +544,21 @@ over telnet (on 1029 per `@WHO-IS-ON`), `@SINTRAN-SERVICE-PROGRAM` then `*DUMP-D
 `NOBUFF` 3, `FBSIZ` 410B, `PORTNO` 5, `OSVTPN`, `BUFFID`. So telnet sessions use SINTRAN's MTAD
 terminals, not TADADM's TADs. **OPEN:** the message path from the card to the MTAD, and the
 values MON 336B function 26B returns for it. `@LIST-DEVICE 1029` answered only `NOT RESERVED`.
+    **READ 2026-12-07 in the SINTRAN source (`SINTRAN/NPL-SOURCE/NPL/MP-P2-PIOC-DRIV.NPL` lines 33-140,
+    `MP-P2-TERM-DRIV.NPL` lines 2025-3300): telnet characters do NOT travel by XMSG.** The card and
+    SINTRAN share memory. The card puts entries into its "PIOC to ND-100" ring; each entry has a
+    level field: 5 = an XMSG kick, 20 (octal) = start an RT program, anything else = a **"PIOC-MTAD
+    kick"**. For an MTAD kick SINTRAN finds a kick list in the card's memory (through the port directory,
+    offset MTKIC), and its routine MTDMFUNC walks that list: each element names an **MTAD mailbox** in
+    the card's memory. PIOMMTAD then reads the mailbox: a request word (MBREQ) of 5MTCN = connect
+    (SINTRAN takes a free MTAD datafield from the MTDFLI chain, marks it **MTAD type 11** and
+    initialises the mailbox) or 5MTDC = disconnect; otherwise it compares the mailbox input pointers
+    (MBINP) and runs the MTAD input driver (MTIND) when characters are waiting, and always runs the
+    output driver (MTOUD). The answer goes back in the mailbox and SINTRAN kicks the card (MTKPIOC).
+    This matches the measurement above: terminal 1029's datafield has `MTDFTYP` = 000011 = type 11.
+    No free datafield answers 9MTNF; a request for a line that is not connected answers 316.
+    **OPEN:** the mailbox layout (offsets MBREQ, MBINP, MBIDF, MBODF and the buffers - the symbol values
+    are in the symbol tables, not yet read), and which version this source is (s3vs-4).
 11. Two Ethernet II cards (one COSMOS, one TCP/IP) as a documented ND configuration; one card carrying both.
 
 Not covered: the C# implementation in `SINTRAN/XMSG/SRC/Xmsg.Ethernet/` (an emulation of the COSMOS
