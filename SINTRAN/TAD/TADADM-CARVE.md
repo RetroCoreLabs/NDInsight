@@ -457,13 +457,16 @@ TADADM receives the connect request (its XMSG name `*TADADM`) and calls `INIBDR`
   that is NOT inside the 24-byte success block at 0x95C7 but in a SECOND block at 0x95D5: length word 4,
   then `00 | 07 01 code` - a 7CORS (0x07, connect response) element with one data byte, the result code.
   The success block is the same element with five bytes, `00 | 07 05 system port`. So 0x07 IS 7CORS by
-  TADADM's own use, and a refusal is a 4-byte 7CORS carrying the code. A third block at 0x95D9 starts
-  `00 FE` (FE = REJE?) - OPEN. Codes seen: 6 = wrong 7PASS,
+  TADADM's own use, and a refusal is a 4-byte 7CORS carrying the code. Codes seen: 6 = wrong 7PASS,
   4 = bad or missing TAD number, 2 = no free TAD of the wanted type (short form: FindFreeTadOfType's
   plain return at 0x989E, using the usual ND rule plain return = fail, skip return = success).
   Code 5 is set when the asked-for TAD is in use and SendHeaderToTadPeer to its owner takes the skip
-  return - meaning (TAD busy?) **NOT VALIDATED**. Code 3 comes from 0x994B, whose lead-in does not
-  disassemble cleanly - **OPEN**. 
+  return - meaning (TAD busy?) **NOT VALIDATED**. Code 3 (0x9924 -> 0x994B): on the granted path (0x990A)
+  TADADM fills the TAD's datafield, starts the TAD's level-10 routine, then reads datafield word -3 again;
+  if it is 0 the TAD did not stay taken and the answer is code 3. What clears it: **NOT VALIDATED**.
+- **A direct message that is not a 7CORQ** (B+2 differs from 06 00, test at 0x9863) is answered from a
+  third block at 0x95D9 (words `0004 00FE 0100 0041 0008 0102 0000 0202 0000 F800`), with the low byte of
+  the received first word copied into it. FE matches 7REJE by value. Which bytes go out: **OPEN**. 
 - **Next (Ronny, 2026-12-07): reverse engineer TADADM** - follow its XFREA call in K to the buffer and
   displacement, so B is known, then read which field of the letter word B+1 is.
 
