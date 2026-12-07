@@ -59,7 +59,10 @@ Steps:
    Left: who writes words 23 and 24 (5 and 2). Not the card's connect code, not its memory set-up
    (0x1c6e2), not SINTRAN's MTMBINI. Not SINTRAN's MTSTART either (read 2026-12-07,
    MP-P2-TERM-DRIV.NPL lines 2151-2202: it writes only MBREQ and MBRES, one double store at EREQ).
-   MTRSMB (line 2096) only clears 0, 1 and 15..55. Next lead: the card program's other writes into the
+   MTRSMB (line 2096) only clears 0, 1 and 15..55.
+   NAMED 2026-12-07: word 23 = MBPID (card process id, 5), words 24-25 = MBEVE (card event, 2 and 0),
+   in the L07 FILSYS symbol table. SINTRAN's MTKPIOC (line 3257) reads them to kick the card back.
+   Left: the card code that stores them. Next lead: the card program's other writes into the
    mailbox page (byte offsets 0x26 and 0x28), or a second session read before the first byte is typed.
 2. Find in the card's program (as U3 step 2) what it writes there. MBSID suggests "session id" - a GUESS,
    NOT VALIDATED.
