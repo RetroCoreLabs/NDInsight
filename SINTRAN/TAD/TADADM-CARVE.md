@@ -453,13 +453,17 @@ TADADM receives the connect request (its XMSG name `*TADADM`) and calls `INIBDR`
 - **The full-form check, READ 2026-12-07 in Ghidra (0x98A0, version K):** the 7PASS value (B+9) must equal
   the word at 0x910C, else result code 6. Then TAD index = 7LUN value (B+7) - 768; outside 0..95, or no
   TAD in table 0x9115 at that index, gives code 4. Otherwise TADADM reads the TAD's datafield word -3 to
-  see if it is in use. The result code is written into the LOW byte of word 0x95D7, inside the 24-byte
-  answer block at 0x95C7 (high byte kept), and the block is sent back. Codes seen: 6 = wrong 7PASS,
+  see if it is in use. The result code is written into the LOW byte of word 0x95D7. CORRECTION (same day):
+  that is NOT inside the 24-byte success block at 0x95C7 but in a SECOND block at 0x95D5: length word 4,
+  then `00 | 07 01 code` - a 7CORS (0x07, connect response) element with one data byte, the result code.
+  The success block is the same element with five bytes, `00 | 07 05 system port`. So 0x07 IS 7CORS by
+  TADADM's own use, and a refusal is a 4-byte 7CORS carrying the code. A third block at 0x95D9 starts
+  `00 FE` (FE = REJE?) - OPEN. Codes seen: 6 = wrong 7PASS,
   4 = bad or missing TAD number, 2 = no free TAD of the wanted type (short form: FindFreeTadOfType's
   plain return at 0x989E, using the usual ND rule plain return = fail, skip return = success).
   Code 5 is set when the asked-for TAD is in use and SendHeaderToTadPeer to its owner takes the skip
   return - meaning (TAD busy?) **NOT VALIDATED**. Code 3 comes from 0x994B, whose lead-in does not
-  disassemble cleanly - **OPEN**. So the answer to a refused request is the same block with a non-zero code in it.
+  disassemble cleanly - **OPEN**. 
 - **Next (Ronny, 2026-12-07): reverse engineer TADADM** - follow its XFREA call in K to the buffer and
   displacement, so B is known, then read which field of the letter word B+1 is.
 
