@@ -450,6 +450,13 @@ TADADM receives the connect request (its XMSG name `*TADADM`) and calls `INIBDR`
     free TAD whose type matches the 7BADT value.
   READ, not measured. **OPEN:** where the word at 0x910C (the expected 7PASS value) comes from, the meaning
   of 7KEYI, and the 4-byte prefix before the length word (word B+0).
+- **The full-form check, READ 2026-12-07 in Ghidra (0x98A0, version K):** the 7PASS value (B+9) must equal
+  the word at 0x910C, else result code 6. Then TAD index = 7LUN value (B+7) - 768; outside 0..95, or no
+  TAD in table 0x9115 at that index, gives code 4. Otherwise TADADM reads the TAD's datafield word -3 to
+  see if it is in use. The result code is written into the LOW byte of word 0x95D7, inside the 24-byte
+  answer block at 0x95C7 (high byte kept), and the block is sent back. Codes seen: 6 = wrong 7PASS,
+  4 = bad or missing TAD number, 5, 3, 2 = set at 0x98CD / 0x98D7 / 0x98DC, **OPEN**: which conditions
+  lead there. So the answer to a refused request is the same block with a non-zero code in it.
 - **Next (Ronny, 2026-12-07): reverse engineer TADADM** - follow its XFREA call in K to the buffer and
   displacement, so B is known, then read which field of the letter word B+1 is.
 
