@@ -577,7 +577,7 @@ values MON 336B function 26B returns for it. `@LIST-DEVICE 1029` answered only `
 
     Answer codes seen in PIOMMTAD: 0 = done, 9MTNF (1) = no free MTAD datafield, 316 (octal) = the line is
     not connected. **OPEN:** the units of the pointers (bytes or words), where the buffers sit, and which
-    SINTRAN version this source is (s3vs-4); the K03 symbol table does not list MBREQ/MBINP.
+    SINTRAN version this source is (s3vs-4); the K03 symbol table does not list MBREQ/MBINP. In RetroIO: `RetroIO.Protocols.Xmsg.Node/src/Tad/MtadMailbox.cs` (with an octal test).
 11. Two Ethernet II cards (one COSMOS, one TCP/IP) as a documented ND configuration; one card carrying both.
 
 Not covered: the C# implementation in `SINTRAN/XMSG/SRC/Xmsg.Ethernet/` (an emulation of the COSMOS
