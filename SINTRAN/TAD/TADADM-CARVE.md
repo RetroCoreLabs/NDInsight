@@ -480,6 +480,20 @@ TADADM receives the connect request (its XMSG name `*TADADM`) and calls `INIBDR`
   **OPEN:** what SINADD word 0 means (SINADD is not in our NPL sources) and which
   command enters here (the manual's START-TADADM "links to SINTRAN", ND-60.128.5 - NOT VALIDATED that it
   is this entry).
+- **Second Ghidra pass, 2026-12-07 (a helper session read these; NOT re-checked by me - Ghidra was handed
+  back to another session; treat as NOT VALIDATED until re-read):**
+  - SendHeaderToTadPeer (0x9A70) has three exits: plain return when one of its XMSG calls fails (T = 2, 8,
+    5, or the XFSND with an error other than -0x13/-0x19); one skip when the check at 0x99BB refuses or
+    the XFSND succeeds; two skips when the XFSND fails with exactly -0x13 (-19) or -0x19 (-25). At 0x98B3
+    the one-skip exit leads to result code 5 and the two-skip exit goes on to start the TAD. So code 5 =
+    "the asked-for TAD's current owner still answers (or 0x99BB refuses)"; a TAD whose old owner is gone
+    (XMSG errors -19 / -25) is taken over. Meaning of 0x99BB's test: OPEN.
+  - Not-a-7CORQ answer (0x9865): XFWRI from 0x95D8 with D = 8, then XFSND. If XFWRI takes A = buffer and
+    D = byte count, the 8 bytes sent are `0000 0004 00FE 01xx` (xx = low byte of the received first word).
+  - Granted path (0x990A): datafield -2 (double) <- *0x918B, -3 <- *0x918D, +0xB <- 0 then X, -0x0A bit 13
+    cleared, -0x25 <- 0; then StartLevel10Routine(*0x910E), re-read -3 (0 -> code 3), then an XMSG call
+    with T = 0x17 and the accept reply. Field meanings: OPEN.
+  - No unnamed functions are left.
 - **A direct message that is not a 7CORQ** (B+2 differs from 06 00, test at 0x9863) is answered from a
   third block at 0x95D9 (words `0004 00FE 0100 0041 0008 0102 0000 0202 0000 F800`), with the low byte of
   the received first word copied into it. FE matches 7REJE by value. Which bytes go out: **OPEN**. 
