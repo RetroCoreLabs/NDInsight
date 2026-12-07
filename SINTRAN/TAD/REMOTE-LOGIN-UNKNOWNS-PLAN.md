@@ -1,0 +1,70 @@
+# Plan: the open questions about SINTRAN remote logins
+
+**Next:** U1 - read the live SINADD array on D102 with `@LOOK-AT`, then look for the code that fills it.
+
+Outstanding work only; delete an item when it is answered and written into RetroIO, the docs and the
+skill file (`xmsg-decode/remote-login-paths.md`). What is already known: [TADADM-CARVE.md](TADADM-CARVE.md)
+and [../Network/COSMOS-XMSG-VS-TCPIP-ON-ETHERNET.md](../Network/COSMOS-XMSG-VS-TCPIP-ON-ETHERNET.md) item 10.
+
+## U1 - What SINADD word 0 is (the 7PASS value; 0 on D102)
+
+What we know: TADADM's link entry (0x9001 -> 0x95E2) gets a pointer to SINTRAN's SINADD array in T and
+copies word 0 to 0x910C. The name SINADD is in neither NPL source set; the only hit in the SINTRAN image
+is TADADM's own error text.
+
+Steps:
+1. On D102, read TADADM's words 0x9108..0x9111 with `@LOOK-AT SEGMENT 36` (already partly done: 110406,
+   110407, 110410, 110416). Each value is a SINTRAN resident address. Look them up in the K03 symbol
+   table: the names of words 2..10 tell what kind of array SINADD is, and so where word 0 comes from.
+2. Find who calls TADADM's entry 110001 (`BADM=110001` in `0.SIN-GEN.NPL`): search the SINTRAN source and
+   the carved image (`SEGFIL0.DATA`) for a jump to 110001. The caller builds T, so it shows SINADD.
+3. Read the same word on the other machines (D100, the TCP/IP machine M, lane 2 L). If it is non-zero
+   anywhere, that value against the machine's setup is a clue.
+
+Needs: a free terminal on D102 and D100; no debugger. Step 2 may need Ghidra (ask before taking it).
+
+## U2 - Refusal code 5
+
+What we know: a helper session read it as "the TAD's owner still answers"; I have not checked it.
+
+Steps:
+1. Re-read the code path that writes 5 into the 0x95D5 block (needs Ghidra - ask first).
+2. Measure it: send a FULL 7CORQ for a TAD that is in use (log one in with CONNECT-TO, then ask for the
+   same TAD number). Cheapest on lane 2 (L) with the nd-lang tooling, which already logs TADADM's
+   messages; ask the sintranx / nd-lang session.
+
+## U3 - Bit 2 of MBFLG (telnet mailbox word 4; measured value 5 = bits 0 and 2)
+
+What we know: SINTRAN tests only bit 0 (5CLRS) and bit 3 (5PCHK). The card sets the word.
+
+Steps:
+1. Search every NPL file and symbol table for another 5xxxx = 2 used with `MBFLG`.
+2. Read the TCP/IP card's own program (68000 code in `(TCP-IP)TCP-SER-B0..B3:BPUN`; layout in
+   `Installation/Communication/Ethernet/x/stripped/README-tcp-ser-b05-image.md`): find where it writes
+   mailbox word 4 and what it sets bit 2 for.
+3. Measure: read word 4 again with a second telnet client that behaves differently (e.g. a client that
+   refuses binary mode) and see whether bit 2 changes.
+
+## U4 - Mailbox words 15, 25, 35, 45, 55 (MBSID and the next four)
+
+What we know: SINTRAN only clears them, at connect and in MTMBINI (MP-P2-TERM-DRIV.NPL lines 2081,
+2099); it never reads them. So they belong to the card.
+
+Steps:
+1. Read them on the live mailbox (`@LOOK-AT PHYSICAL`, 4302015.. and 4302025..) during a telnet session.
+2. Find in the card's program (as U3 step 2) what it writes there. MBSID suggests "session id" - a GUESS,
+   NOT VALIDATED.
+
+## U5 - Are the buffer sizes the same on every machine?
+
+Measured once (TCP/IP machine M): input 64 bytes at word 40, output 384 bytes at word 100.
+
+Steps:
+1. Open a second telnet session at the same time and read its mailbox (MTMBPH of its datafield).
+2. Find where the card or SINTRAN chooses these values (MTMBINI copies MTIBSTA/MTIMAX/MTOBSTA/MTOMAX;
+   find who sets those).
+
+## Order
+
+U1 (cheap, machine only) -> U4 step 1 and U5 step 1 (one more telnet session, same visit) -> U3/U4 card
+program reading -> U2 (needs another session's lane or Ghidra).
