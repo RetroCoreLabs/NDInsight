@@ -72,6 +72,9 @@ Steps:
    match the mailbox (input start 40), so either MEMORY is the wrong address space or this M build has
    other addresses - NOT a result. Next: read them with `@LOOK-AT PHYSICAL` after finding the
    resident page mapping, or carve the M image for the initial values.
+   Tried 2026-12-07: words 4730-4737 of the carved `M-VSX-500/resident/SINTRAN-DATA_commoncode.bin`
+   (read as word = offset/2) hold code-like values (046017, 070030, ...), so that file does not start at
+   address 0 or is not this area - its load address must be found first. NOT a result.
 
 ## Order
 
