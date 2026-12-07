@@ -473,7 +473,11 @@ TADADM receives the connect request (its XMSG name `*TADADM`) and calls `INIBDR`
   full 7CORQ's 7PASS must equal - and words 2..10 to 0x9108, 0x9109, 0x910D, 0x910E, 0x910F, 0x9110,
   0x9111, 0x910A, 0x910B (pointer table 0x9650; 0x910E..0x9111 are later passed to StartLevel10Routine).
   Words 2..7 must be non-zero, else the SINADD message. So the 7PASS value is supplied BY SINTRAN, not
-  typed by an operator. **OPEN:** what SINADD word 0 is (SINADD is not in our NPL sources) and which
+  typed by an operator. **MEASURED 2026-12-07 on D102 (SINTRAN VSX/500 K):** `@LOOK-AT SEGMENT 36`,
+  then `110000/` = 125002 (TADADM's first word, so the address is right) and `110414/` (0x910C) =
+  **000000**. The neighbouring words the same routine fills are set (110410/ 062733, 110416/ 050271,
+  110406/ 000113, 110407/ 000500), so TADADM had linked: on this machine a full 7CORQ needs 7PASS = 0.
+  **OPEN:** what SINADD word 0 means (SINADD is not in our NPL sources) and which
   command enters here (the manual's START-TADADM "links to SINTRAN", ND-60.128.5 - NOT VALIDATED that it
   is this entry).
 - **A direct message that is not a 7CORQ** (B+2 differs from 06 00, test at 0x9863) is answered from a
