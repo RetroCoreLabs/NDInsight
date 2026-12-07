@@ -594,7 +594,7 @@ values MON 336B function 26B returns for it. `@LIST-DEVICE 1029` answered only `
     | 0 MBIDF | 062267 | = the input datafield (the input dump's `TDRADDR` 062267) - proves the address |
     | 1 MBODF | 062302 | = the output datafield |
     | 2 / 3 MBREQ / MBRES | 0 / 0 | no request open |
-    | 4 | 000005 | not named in the source routines read; OPEN |
+    | 4 MBFLG | 000005 | client flags: bit 0 = 5CLRS "client wants kick" (RSTTEST), bit 3 = 5PCHK "client is able to check parity" (off here); bit 2 is set but not named in the source - OPEN |
     | 5 MBIBU | 000040 | input buffer starts at mailbox word 40 |
     | 6 / 7 MBINR / MBINW | 12 / 12 | input empty; 10 bytes have passed |
     | 10 MBINM | 100 | input buffer 64 bytes (32 words, ends at word 100) |
@@ -609,7 +609,7 @@ values MON 336B function 26B returns for it. `@LIST-DEVICE 1029` answered only `
     and the bytes are packed high byte first. So for this machine the buffer start and size, OPEN above,
     are: input at word 40, 64 bytes; output at word 100, 384 bytes; mailbox 400 octal words long.
     Answer codes seen in PIOMMTAD: 0 = done, 9MTNF (1) = no free MTAD datafield, 316 (octal) = the line is
-    not connected. **OPEN:** whether other machines use the same buffer sizes, word 4, and which
+    not connected. **OPEN:** whether other machines use the same buffer sizes, bit 2 of MBFLG, and which
     SINTRAN version this source is (s3vs-4); the K03 symbol table does not list MBREQ/MBINP. In RetroIO: `RetroIO.Protocols.Xmsg.Node/src/Tad/MtadMailbox.cs` (with an octal test).
 11. Two Ethernet II cards (one COSMOS, one TCP/IP) as a documented ND configuration; one card carrying both.
 
