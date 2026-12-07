@@ -57,7 +57,10 @@ Steps:
    Still open: 23, 24, 27 (always 5, 2, 1) and 32 (always 0).
    READ in the card (0x1c87c): it writes request=1, MBFLG=5, word 27=1, address 30-31, port 32-33.
    Left: who writes words 23 and 24 (5 and 2). Not the card's connect code, not its memory set-up
-   (0x1c6e2), not SINTRAN's MTMBINI. Next lead: SINTRAN's MTSTART monitor call and whatever calls it.
+   (0x1c6e2), not SINTRAN's MTMBINI. Not SINTRAN's MTSTART either (read 2026-12-07,
+   MP-P2-TERM-DRIV.NPL lines 2151-2202: it writes only MBREQ and MBRES, one double store at EREQ).
+   MTRSMB (line 2096) only clears 0, 1 and 15..55. Next lead: the card program's other writes into the
+   mailbox page (byte offsets 0x26 and 0x28), or a second session read before the first byte is typed.
 2. Find in the card's program (as U3 step 2) what it writes there. MBSID suggests "session id" - a GUESS,
    NOT VALIDATED.
 
