@@ -1,6 +1,6 @@
 # Plan: the open questions about SINTRAN remote logins
 
-**Next:** U3 - what bit 2 of MBFLG means (the card always sets it).
+**Next:** U4 - word 27 (=1) and word 32; U5 - who sets the buffer sizes. (U3 solved 2026-12-07: MBFLG bit 2 = 5REMC remote connection, from the symbol tables.)
 
 Outstanding work only; delete an item when it is answered and written into RetroIO, the docs and the
 skill file (`xmsg-decode/remote-login-paths.md`). What is already known: [TADADM-CARVE.md](TADADM-CARVE.md)
@@ -33,18 +33,6 @@ datafield that field 1 of the TAD datafield points to. Left: name those fields f
 1. Read 0x99bb's fields live on D102 for a free TAD and an in-use TAD (`@LOOK-AT RESIDENT`), so the values
    show what they are. Leave terminal 8 on D102 alone (retrocore-term's test).
 2. Or provoke it: a full 7CORQ for a TAD in use, on lane 2 (ask sintranx / nd-lang).
-
-## U3 - Bit 2 of MBFLG (telnet mailbox word 4; measured value 5 = bits 0 and 2)
-
-What we know: SINTRAN tests only bit 0 (5CLRS) and bit 3 (5PCHK). The card sets the word.
-
-Steps:
-1. Search every NPL file and symbol table for another 5xxxx = 2 used with `MBFLG`.
-2. Read the TCP/IP card's own program (68000 code in `(TCP-IP)TCP-SER-B0..B3:BPUN`; layout in
-   `Installation/Communication/Ethernet/x/stripped/README-tcp-ser-b05-image.md`): find where it writes
-   mailbox word 4 and what it sets bit 2 for.
-3. Measure: read word 4 again with a second telnet client that behaves differently (e.g. a client that
-   refuses binary mode) and see whether bit 2 changes.
 
 ## U4 - Mailbox words 15, 25, 35, 45, 55 (MBSID and the next four)
 

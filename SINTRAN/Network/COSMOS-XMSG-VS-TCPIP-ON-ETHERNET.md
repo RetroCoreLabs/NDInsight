@@ -594,7 +594,7 @@ values MON 336B function 26B returns for it. `@LIST-DEVICE 1029` answered only `
     | 0 MBIDF | 062267 | = the input datafield (the input dump's `TDRADDR` 062267) - proves the address |
     | 1 MBODF | 062302 | = the output datafield |
     | 2 / 3 MBREQ / MBRES | 0 / 0 | no request open |
-    | 4 MBFLG | 000005 | client flags: bit 0 = 5CLRS "client wants kick" (RSTTEST), bit 3 = 5PCHK "client is able to check parity" (off here); bit 2 is set but not named in the source - OPEN |
+    | 4 MBFLG | 000005 | client flags (bit numbers from the symbol tables): bit 0 = 58BIO 8-bit line (MTDFINI sets 58BIT), bit 1 = 5CLRS "client wants kick" (RSTTEST, off here), bit 2 = 5REMC remote connection (MTDFINI sets 5MTRC), bit 3 = 5PCHK "client is able to check parity" (off here). Corrected 2026-12-07: earlier text put 5CLRS at bit 0 |
     | 5 MBIBU | 000040 | input buffer starts at mailbox word 40 |
     | 6 / 7 MBINR / MBINW | 12 / 12 | input empty; 10 bytes have passed |
     | 10 MBINM | 100 | input buffer 64 bytes (32 words, ends at word 100) |
@@ -636,7 +636,7 @@ values MON 336B function 26B returns for it. `@LIST-DEVICE 1029` answered only `
     writes it into the mailbox - word 2 (request) = 1 = connect, word 4 (MBFLG) = the constant 5, word 27
     = 1, words 30-31 = client address, words 32-33 = client port as one 32-bit value (so word 32 is 0) -
     then puts an entry in its kick ring to SINTRAN (ring at 0x7bc08, 512 entries). So MBFLG = 5 is the
-    card's fixed value. Not written there: words 23 and 24 (5 and 2). No card code tests bit 2 of MBFLG
+    card's fixed value. Not written there: words 23 and 24 (5 and 2). (MBFLG bit 2 is 5REMC, see the table above.) No card code tests bit 2 of MBFLG
     with a bit-test instruction (byte search); its meaning stays OPEN.
     The card also lays out the shared memory itself (TELNET_sub_1C6E2, 0x1c6e2): a 0x800-byte kick-ring
     area, then 48 mailboxes of 0x200 bytes = 400 octal words each (matching the measured spacing). Its
@@ -648,7 +648,7 @@ values MON 336B function 26B returns for it. `@LIST-DEVICE 1029` answered only `
     structures - NOT VALIDATED). Words 45 and 55, which MTMBINI also clears, lie inside the input
     buffer (words 40..77). Meanings: OPEN; the card's own program is the place to look.
     Answer codes seen in PIOMMTAD: 0 = done, 9MTNF (1) = no free MTAD datafield, 316 (octal) = the line is
-    not connected. **OPEN:** whether other machines use the same buffer sizes, bit 2 of MBFLG, and which
+    not connected. **OPEN:** whether other machines use the same buffer sizes, and which
     SINTRAN version this source is (s3vs-4); the K03 symbol table does not list MBREQ/MBINP. In RetroIO: `RetroIO.Protocols.Xmsg.Node/src/Tad/MtadMailbox.cs` (with an octal test).
 11. Two Ethernet II cards (one COSMOS, one TCP/IP) as a documented ND configuration; one card carrying both.
 
