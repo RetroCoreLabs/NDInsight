@@ -1,6 +1,6 @@
 # Plan: the open questions about SINTRAN remote logins
 
-**Next:** U1 - read the live SINADD array on D102 with `@LOOK-AT`, then look for the code that fills it.
+**Next:** U1 step 2 - find the SINTRAN code that calls TADADM's entry 110001 and builds SINADD.
 
 Outstanding work only; delete an item when it is answered and written into RetroIO, the docs and the
 skill file (`xmsg-decode/remote-login-paths.md`). What is already known: [TADADM-CARVE.md](TADADM-CARVE.md)
@@ -13,9 +13,8 @@ copies word 0 to 0x910C. The name SINADD is in neither NPL source set; the only 
 is TADADM's own error text.
 
 Steps:
-1. On D102, read TADADM's words 0x9108..0x9111 with `@LOOK-AT SEGMENT 36` (already partly done: 110406,
-   110407, 110410, 110416). Each value is a SINTRAN resident address. Look them up in the K03 symbol
-   table: the names of words 2..10 tell what kind of array SINADD is, and so where word 0 comes from.
+1. Done 2026-12-07: the whole array is read and looked up - table in TADADM-CARVE.md. It is a list of
+   SINTRAN entry points (OFRND, LOGPH, SLV1x, four unnamed); word 0 = 0 has no name.
 2. Find who calls TADADM's entry 110001 (`BADM=110001` in `0.SIN-GEN.NPL`): search the SINTRAN source and
    the carved image (`SEGFIL0.DATA`) for a jump to 110001. The caller builds T, so it shows SINADD.
 3. Read the same word on the other machines (D100, the TCP/IP machine M, lane 2 L). If it is non-zero

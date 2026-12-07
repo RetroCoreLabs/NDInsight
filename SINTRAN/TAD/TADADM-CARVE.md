@@ -477,6 +477,27 @@ TADADM receives the connect request (its XMSG name `*TADADM`) and calls `INIBDR`
   then `110000/` = 125002 (TADADM's first word, so the address is right) and `110414/` (0x910C) =
   **000000**. The neighbouring words the same routine fills are set (110410/ 062733, 110416/ 050271,
   110406/ 000113, 110407/ 000500), so TADADM had linked: on this machine a full 7CORQ needs 7PASS = 0.
+  **The whole array, MEASURED 2026-12-07 18:11 on D102** (`@LOOK-AT SEGMENT 36`), with the K03 symbol
+  table names where one value has exactly one or an obvious name (K03 is the closest table we have to
+  D102's SINTRAN K - NOT VALIDATED that it is the same build):
+
+  | SINADD word | TADADM word (octal) | Value | K03 name(s) |
+  |---|---|---|---|
+  | 0 | 110414 (0x910C) | 000000 | - (the 7PASS value) |
+  | 2 | 110410 (0x9108) | 062733 | OFRND |
+  | 3 | 110411 (0x9109) | 011577 | LOGPH |
+  | 4 | 110415 (0x910D) | 027440 | SLV10 = SLV11 = SLV12 = SLV13 |
+  | 5 | 110416 (0x910E) | 050271 | none |
+  | 6 | 110417 (0x910F) | 050361 | none |
+  | 7 | 110420 (0x9110) | 051512 | none |
+  | 8 | 110421 (0x9111) | 051642 | none |
+  | 9 | 110412 (0x910A) | 000001 | (a count or flag, not an address - GUESS) |
+  | 10 | 110413 (0x910B) | 004010 | CURPR or 9FSSG |
+
+  So SINADD is a list of SINTRAN entry points and variables TADADM needs (OFRND, LOGPH, the level-switch
+  routine SLV1x; words 5..8 are the ones passed to StartLevel10Routine). That makes word 0 most likely a
+  plain value, not an address - a GUESS, NOT VALIDATED. Words 5..8 have no K03 name; finding them in the
+  source the SINTRAN K image was built from would name them.
   **OPEN:** what SINADD word 0 means (SINADD is not in our NPL sources) and which
   command enters here (the manual's START-TADADM "links to SINTRAN", ND-60.128.5 - NOT VALIDATED that it
   is this entry).
