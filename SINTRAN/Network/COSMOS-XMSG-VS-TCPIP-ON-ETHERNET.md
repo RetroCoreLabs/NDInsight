@@ -608,6 +608,29 @@ values MON 336B function 26B returns for it. `@LIST-DEVICE 1029` answered only `
     what was typed over telnet, 10 bytes, matching MBINR = 12 octal. So the pointers are byte indices
     and the bytes are packed high byte first. So for this machine the buffer start and size, OPEN above,
     are: input at word 40, 64 bytes; output at word 100, 384 bytes; mailbox 400 octal words long.
+    **Second reading, MEASURED 2026-12-07 18:13, two telnet sessions at once (terminals 1028 and 1029).**
+    Both mailboxes are in physical page 2141, 400 octal words apart: 1028 at offset 102400 (`4302400/`),
+    1029 at 102000. Both have the SAME buffer layout and sizes (input word 40, 64 bytes; output word 100,
+    384 bytes) and MBFLG = 5. Words 15..20 are 0 in both. Words 22..37 (octal):
+
+    | Word | 1028 | 1029 |
+    |---|---|---|
+    | 22 | 0 | 0 |
+    | 23 | 000005 | 000005 |
+    | 24 | 000002 | 000002 |
+    | 25 | 0 | 0 |
+    | 26 MBPFL | 0 | 0 |
+    | 27 | 000001 | 000001 |
+    | 30 | 140250 | 140250 |
+    | 31 | 143401 | 143401 |
+    | 32 | 0 | 0 |
+    | 33 | 150354 | 122711 |
+    | 34..37 | 0 | 0 |
+
+    Word 33 is the only one that differs between the two sessions. No source read names words 22..25,
+    27..37 for this mailbox (the symbol table has MB* names at 22, 23, 27 but they may belong to other
+    structures - NOT VALIDATED). Words 45 and 55, which MTMBINI also clears, lie inside the input
+    buffer (words 40..77). Meanings: OPEN; the card's own program is the place to look.
     Answer codes seen in PIOMMTAD: 0 = done, 9MTNF (1) = no free MTAD datafield, 316 (octal) = the line is
     not connected. **OPEN:** whether other machines use the same buffer sizes, bit 2 of MBFLG, and which
     SINTRAN version this source is (s3vs-4); the K03 symbol table does not list MBREQ/MBINP. In RetroIO: `RetroIO.Protocols.Xmsg.Node/src/Tad/MtadMailbox.cs` (with an octal test).

@@ -1,6 +1,6 @@
 # Plan: the open questions about SINTRAN remote logins
 
-**Next:** U1 step 2 - find the SINTRAN code that calls TADADM's entry 110001 and builds SINADD.
+**Next:** U3/U4 - read the TCP/IP card's program for mailbox words 4 (bit 2), 23..33; U1 step 2 next.
 
 Outstanding work only; delete an item when it is answered and written into RetroIO, the docs and the
 skill file (`xmsg-decode/remote-login-paths.md`). What is already known: [TADADM-CARVE.md](TADADM-CARVE.md)
@@ -54,17 +54,19 @@ What we know: SINTRAN only clears them, at connect and in MTMBINI (MP-P2-TERM-DR
 2099); it never reads them. So they belong to the card.
 
 Steps:
-1. Read them on the live mailbox (`@LOOK-AT PHYSICAL`, 4302015.. and 4302025..) during a telnet session.
+1. Done 2026-12-07: read on two live sessions (table in the network doc). 15, 25, 35 = 0; 45 and 55 are
+   inside the input buffer. Words 23, 24, 27, 30, 31, 33 hold values; only 33 differs per session.
 2. Find in the card's program (as U3 step 2) what it writes there. MBSID suggests "session id" - a GUESS,
    NOT VALIDATED.
 
 ## U5 - Are the buffer sizes the same on every machine?
 
-Measured once (TCP/IP machine M): input 64 bytes at word 40, output 384 bytes at word 100.
+Measured on two sessions of the TCP/IP machine M: both input 64 bytes at word 40, output 384 bytes at
+word 100; mailboxes 400 octal words apart in one page. Only one machine has TCP/IP, so "every machine"
+can only be answered from the source.
 
 Steps:
-1. Open a second telnet session at the same time and read its mailbox (MTMBPH of its datafield).
-2. Find where the card or SINTRAN chooses these values (MTMBINI copies MTIBSTA/MTIMAX/MTOBSTA/MTOMAX;
+1. Find where the card or SINTRAN chooses these values (MTMBINI copies MTIBSTA/MTIMAX/MTOBSTA/MTOMAX;
    find who sets those).
 
 ## Order
