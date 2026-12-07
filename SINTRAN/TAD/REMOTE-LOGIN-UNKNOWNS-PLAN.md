@@ -21,7 +21,8 @@ Steps:
    TADADM is a DIFFERENT build - entry 110001 jumps to 112733, not 112742 as on K, and the words near
    K's pointer table (113106..113122) do not have K's layout. 110414 there holds 1, but it is NOT proven
    to be the same variable. Needs M's own TADADM read (its copy routine at 112733) before comparing.
-   Still to read: D100.
+   D100 (SINTRAN K, same TADADM build: entry -> 112742): 110414 = 0, as on D102. So both K machines
+   need 7PASS = 0; the M machine's value waits for reading its build.
 
 Needs: a free terminal on D102 and D100; no debugger. Step 2 may need Ghidra (ask before taking it).
 
