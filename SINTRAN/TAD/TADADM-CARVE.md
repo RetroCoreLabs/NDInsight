@@ -455,8 +455,11 @@ TADADM receives the connect request (its XMSG name `*TADADM`) and calls `INIBDR`
   TAD in table 0x9115 at that index, gives code 4. Otherwise TADADM reads the TAD's datafield word -3 to
   see if it is in use. The result code is written into the LOW byte of word 0x95D7, inside the 24-byte
   answer block at 0x95C7 (high byte kept), and the block is sent back. Codes seen: 6 = wrong 7PASS,
-  4 = bad or missing TAD number, 5, 3, 2 = set at 0x98CD / 0x98D7 / 0x98DC, **OPEN**: which conditions
-  lead there. So the answer to a refused request is the same block with a non-zero code in it.
+  4 = bad or missing TAD number, 2 = no free TAD of the wanted type (short form: FindFreeTadOfType's
+  plain return at 0x989E, using the usual ND rule plain return = fail, skip return = success).
+  Code 5 is set when the asked-for TAD is in use and SendHeaderToTadPeer to its owner takes the skip
+  return - meaning (TAD busy?) **NOT VALIDATED**. Code 3 comes from 0x994B, whose lead-in does not
+  disassemble cleanly - **OPEN**. So the answer to a refused request is the same block with a non-zero code in it.
 - **Next (Ronny, 2026-12-07): reverse engineer TADADM** - follow its XFREA call in K to the buffer and
   displacement, so B is known, then read which field of the letter word B+1 is.
 
