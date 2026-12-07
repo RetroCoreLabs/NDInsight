@@ -56,7 +56,8 @@ Steps:
    inside the input buffer. SOLVED: 30-31 = client IP address, 33 = client TCP port (measured).
    Still open: 23, 24, 27 (always 5, 2, 1) and 32 (always 0).
    READ in the card (0x1c87c): it writes request=1, MBFLG=5, word 27=1, address 30-31, port 32-33.
-   Left: who writes words 23 and 24 (5 and 2).
+   Left: who writes words 23 and 24 (5 and 2). Not the card's connect code, not its memory set-up
+   (0x1c6e2), not SINTRAN's MTMBINI. Next lead: SINTRAN's MTSTART monitor call and whatever calls it.
 2. Find in the card's program (as U3 step 2) what it writes there. MBSID suggests "session id" - a GUESS,
    NOT VALIDATED.
 

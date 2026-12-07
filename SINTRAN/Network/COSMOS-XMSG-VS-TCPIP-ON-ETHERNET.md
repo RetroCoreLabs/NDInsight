@@ -638,6 +638,11 @@ values MON 336B function 26B returns for it. `@LIST-DEVICE 1029` answered only `
     then puts an entry in its kick ring to SINTRAN (ring at 0x7bc08, 512 entries). So MBFLG = 5 is the
     card's fixed value. Not written there: words 23 and 24 (5 and 2). No card code tests bit 2 of MBFLG
     with a bit-test instruction (byte search); its meaning stays OPEN.
+    The card also lays out the shared memory itself (TELNET_sub_1C6E2, 0x1c6e2): a 0x800-byte kick-ring
+    area, then 48 mailboxes of 0x200 bytes = 400 octal words each (matching the measured spacing). Its
+    "TELNET_TearDownConnection" (0x1b454, a name given earlier, wrong) actually finds a free mailbox (error
+    0x4F85 when none). SINTRAN's MTMBINI (MP-P2-TERM-DRIV.NPL 2067-2101) does not write words 23/24
+    either. Next lead: MTSTART, a "monitor call to activate MTAD driver" taking a mailbox address.
     Word 33 is the only one that differs between the two sessions. No source read names words 22..25,
     27..37 for this mailbox (the symbol table has MB* names at 22, 23, 27 but they may belong to other
     structures - NOT VALIDATED). Words 45 and 55, which MTMBINI also clears, lie inside the input
