@@ -430,6 +430,26 @@ TADADM receives the connect request (its XMSG name `*TADADM`) and calls `INIBDR`
   the connect letter** - it is a later direct message from the caller's port. That is why the captured
   letter's length (20) did not match. Which TAD message it is: OPEN. Candidates to check against RetroIO
   and the captures: the caller's first message on the connection after the accept.
+- **22B SETTLED (2026-12-07), by matching three sources that agree field for field:**
+  1. TADADM's own block at 0x95BA: `0000 0000 | 06 00 | 1B 00 | 1C 01 .. | 00 | 0B 02 .. .. | 11 02 .. .. | FF 00`
+     and its second block at 0x95C7: `00 18 | 00 07 05 00 .... | 1F 03 ...` - a LENGTH word in front of the
+     TAD elements (0x18 = 24 = the 24-byte port assignment RetroIO's `TadServer.cs` copies from a real capture).
+  2. The opcode names in SINTRAN's symbol table `SINTRAN/NPL-SOURCE/SYMBOLS/K03/*.SYMB.TXT`:
+     `7CORQ=000006`, `7KEYI=000033` (0x1B), `7BADT=000034` (0x1C), `7LUN=000013` (0x0B), `7PASS=000021` (0x11).
+  3. RetroIO's caller (`TadConnectClient.cs` session-setup) sends `06 00 | 1B 00 | 1C 01 00 | FF 00`.
+
+  So the direct message TADADM reads is the caller's **connect request (7CORQ)**: word B+1 is the length of
+  its element chain and **22B = 18 bytes = the FULL form**: 7CORQ, 7KEYI, 7BADT (one byte: terminal type),
+  a fill byte, 7LUN (two bytes: the TAD number asked for), 7PASS (two bytes), FF 00. Field by field:
+  B+2 = `06 00` (checked first, against the block), B+5 high byte = the 7BADT value (saved to 0x95C5 =
+  wanted terminal type), B+7 = the 7LUN value (TAD number, minus 768 = index 0..95), B+9 = the 7PASS value,
+  compared with the word at 0x910C.
+  - **Length 18:** the caller asks for ONE PARTICULAR TAD; it is given only if the 7PASS value matches and
+    that TAD is free.
+  - **Any other length** (the short form RetroIO sends, 8 bytes): 0x989D -> FindFreeTadOfType hands out any
+    free TAD whose type matches the 7BADT value.
+  READ, not measured. **OPEN:** where the word at 0x910C (the expected 7PASS value) comes from, the meaning
+  of 7KEYI, and the 4-byte prefix before the length word (word B+0).
 - **Next (Ronny, 2026-12-07): reverse engineer TADADM** - follow its XFREA call in K to the buffer and
   displacement, so B is known, then read which field of the letter word B+1 is.
 
