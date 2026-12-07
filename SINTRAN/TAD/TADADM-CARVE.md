@@ -498,6 +498,14 @@ TADADM receives the connect request (its XMSG name `*TADADM`) and calls `INIBDR`
   routine SLV1x; words 5..8 are the ones passed to StartLevel10Routine). That makes word 0 most likely a
   plain value, not an address - a GUESS, NOT VALIDATED. Words 5..8 have no K03 name; finding them in the
   source the SINTRAN K image was built from would name them.
+- **Refusal code 5, READ 2026-12-07 (TADADM K, Ghidra, re-read by me):** the connect code calls
+  SendHeaderToTadPeer (0x9a70) at 0x98b3; its middle exit (0x98b5) jumps to 0x98cd, which writes 5 into
+  the 0x95D5 refusal block. That exit is taken only when 0x99bb returns without a skip. 0x99bb calls
+  0x9070, which loads B from field 1 of the TAD datafield (XDFOPP in the M table), then reads field -10B
+  there. If it is 0 the check passes. Otherwise it reads field 5 (bit 11 of word 3 set) or field 50B (clear),
+  keeps the low byte, and passes only when that byte is above 3. Field NAMES: NOT VALIDATED - the printed
+  tables are version M, this binary is K, and in M's TAD OUTPUT table -10/5/50 are SCREEN/POOLL1/TRM2OEV,
+  which do not read as a sensible check. The helper session's "owner still answers" is withdrawn.
   **OPEN:** what SINADD word 0 means (SINADD is not in our NPL sources) and which
   command enters here (the manual's START-TADADM "links to SINTRAN", ND-60.128.5 - NOT VALIDATED that it
   is this entry).
