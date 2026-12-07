@@ -184,6 +184,12 @@ Settled (READ):
 
 So the 22B test and the TAD number at B+7 are fields of a MESSAGE TADADM received.
 **OPEN:** the message layout (B+1 = 22B, B+2, B+5 high byte, B+11B).
+Checked 2026-12-07 and NOT settled by reading: 22B (18) matches no XMSG function, option or
+XROUT service code that fits (`xmsg-constants.json` has 18 only as XFABR, the XROUT error XRNXD and
+a crash code), and no captured wire frame has 0x0012 as its second word. The XFREA at 114100 may
+read from a displacement, so B+1 need not be the frame's second word. What settles it: a live
+measurement - a breakpoint at 114151 in TADADM while a `CONNECT-TO` arrives, reading the buffer
+at 111662B (DAP on the receiving machine).
 
 Compared with the wire (DOC, `TAD-Message-Formats.md` lines 1376-1404): the frames that cross
 the wire for a connect are CONNECT (`*TADADM` + target name), ACCEPT, SESSION-SETUP
