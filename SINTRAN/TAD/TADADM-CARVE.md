@@ -374,6 +374,16 @@ TADADM receives the connect request (its XMSG name `*TADADM`) and calls `INIBDR`
   there was not 044401). A virtual-address breakpoint cannot single out one RT program. The K TADADM
   (D100/D102, md5 513c5cd1..., 3736 words at 110000B) is NOT the M one (TCP-M): the 22B test is at
   114200 in K, 114151 in M.
+- **READ in the K disassembly (2026-12-07): the read call and B.** 114126-114133: `SAT 6` (T = 6 =
+  XFREA, `xmsg-constants.json`), `LDA I 65` -> word 110612 (byte count) then `COPY SA DD` (D = count),
+  `LDA 76` -> word 114227 = 111671 (A = buffer), `COPY 0 DX` (X = displacement 0), then `JPL I 56` ->
+  113372 = a bare `MON 200`. Register use per `SINTRAN/XMSG/DOC/XMSG-API.md` (XFREA: D = NBYTES,
+  A = UADD, X = DISP). Then 114136-114137 `LDA 71` -> the same word 114227, `COPY SA DB`: **B = 111671
+  = the start of the buffer the message was read into from byte 0.** So word B+1 is message bytes 2-3,
+  B+5 high byte is byte 10, B+7 is bytes 14-15 (the TAD number), B+11B is bytes 18-19.
+  If the message is in XROUT format (appendix B), bytes 2-3 are the length of the rest, and 22B means
+  "the rest is 18 bytes, 22 bytes in all". **That last step is NOT VALIDATED**: the captured XSLET letter
+  has length 20, so the message TADADM tests is not that letter unchanged.
 - **Next (Ronny, 2026-12-07): reverse engineer TADADM** - follow its XFREA call in K to the buffer and
   displacement, so B is known, then read which field of the letter word B+1 is.
 
