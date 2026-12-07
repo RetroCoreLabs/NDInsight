@@ -15,7 +15,12 @@ is TADADM's own error text.
 Steps:
 1. Done 2026-12-07: the whole array is read and looked up - table in TADADM-CARVE.md. It is a list of
    SINTRAN entry points (OFRND, LOGPH, SLV1x, four unnamed); word 0 = 0 has no name.
-2. Find who calls TADADM's entry 110001 (`BADM=110001` in `0.SIN-GEN.NPL`): search the SINTRAN source and
+2. READ 2026-12-08 in s3vs-4.symb line 1126: TADADM runs as the RT program TADAD ("TAD ADMINISTRATOR
+   RT-DESCRIPTION"), start address 110000 on segment 5BADM, priority 40. `BADM=110001` in 0.SIN-GEN is
+   only a generation symbol; no NPL code jumps to it, and 5BADM appears only in CLEALLSEGS / XRELES
+   (marking the segment OK / not OK). So nothing in the source we have hands TADADM a SINADD pointer;
+   who sets T before TADADM's link entry is still OPEN (perhaps code in the missing XMSG part).
+   Old text: Find who calls TADADM's entry 110001 (`BADM=110001` in `0.SIN-GEN.NPL`): search the SINTRAN source and
    the carved image (`SEGFIL0.DATA`) for a jump to 110001. The caller builds T, so it shows SINADD.
 3. Read the same word on the other machines. Tried 2026-12-07 on the TCP/IP machine (SINTRAN M): its
    TADADM is a DIFFERENT build - entry 110001 jumps to 112733, not 112742 as on K, and the words near
