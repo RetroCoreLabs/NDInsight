@@ -66,6 +66,12 @@ can only be answered from the source.
 Steps:
 1. Find where the card or SINTRAN chooses these values (MTMBINI copies MTIBSTA/MTIMAX/MTOBSTA/MTOMAX;
    find who sets those).
+   2026-12-07: no store to MTIBSTA/MTIMAX/MTOBSTA/MTOMAX exists in the NPL source we have (only reads in
+   MTMBINI and the byte movers). They are resident variables: K03 106023-106026, L07 4732-4735,
+   M06 4733-4736. `@LOOK-AT MEMORY` 4732-4737 on the TCP/IP machine (M) read all zero, which does NOT
+   match the mailbox (input start 40), so either MEMORY is the wrong address space or this M build has
+   other addresses - NOT a result. Next: read them with `@LOOK-AT PHYSICAL` after finding the
+   resident page mapping, or carve the M image for the initial values.
 
 ## Order
 
