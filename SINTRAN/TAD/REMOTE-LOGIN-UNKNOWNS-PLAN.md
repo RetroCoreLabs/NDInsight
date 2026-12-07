@@ -1,6 +1,6 @@
 # Plan: the open questions about SINTRAN remote logins
 
-**Next:** U3/U4 - read the TCP/IP card's program for mailbox words 4 (bit 2), 23..33; U1 step 2 next.
+**Next:** U3/U4 - read the TCP/IP card's program (now open in Ghidra) for word 4 bit 2 and words 23, 24, 27.
 
 Outstanding work only; delete an item when it is answered and written into RetroIO, the docs and the
 skill file (`xmsg-decode/remote-login-paths.md`). What is already known: [TADADM-CARVE.md](TADADM-CARVE.md)
@@ -53,7 +53,8 @@ What we know: SINTRAN only clears them, at connect and in MTMBINI (MP-P2-TERM-DR
 
 Steps:
 1. Done 2026-12-07: read on two live sessions (table in the network doc). 15, 25, 35 = 0; 45 and 55 are
-   inside the input buffer. Words 23, 24, 27, 30, 31, 33 hold values; only 33 differs per session.
+   inside the input buffer. SOLVED: 30-31 = client IP address, 33 = client TCP port (measured).
+   Still open: 23, 24, 27 (always 5, 2, 1) and 32 (always 0).
 2. Find in the card's program (as U3 step 2) what it writes there. MBSID suggests "session id" - a GUESS,
    NOT VALIDATED.
 

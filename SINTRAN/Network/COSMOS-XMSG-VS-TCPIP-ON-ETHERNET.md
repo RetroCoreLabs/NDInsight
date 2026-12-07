@@ -627,6 +627,10 @@ values MON 336B function 26B returns for it. `@LIST-DEVICE 1029` answered only `
     | 33 | 150354 | 122711 |
     | 34..37 | 0 | 0 |
 
+    **Decoded, MEASURED 2026-12-07 20:52:** words 30-31 = 140250 143401 octal = C0A8 C701 =
+    **192.168.199.1, the telnet client's IP address** (the Windows host). Word 33 = **the client's TCP
+    port**: a third session went out from Windows port 4039 (`Get-NetTCPConnection`) and word 33 held
+    007707 octal = 4039. Word 32 was 0 each time. Words 23, 24, 27 (5, 2, 1) are still OPEN.
     Word 33 is the only one that differs between the two sessions. No source read names words 22..25,
     27..37 for this mailbox (the symbol table has MB* names at 22, 23, 27 but they may belong to other
     structures - NOT VALIDATED). Words 45 and 55, which MTMBINI also clears, lie inside the input
