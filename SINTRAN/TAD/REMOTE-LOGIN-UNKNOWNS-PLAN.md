@@ -29,6 +29,11 @@ Steps:
    until disassembled. Caller still OPEN. Note: as an instruction 110001 is FMU *+1 (opcode 110000 =
    FMU, displacement 1), so a word of that value is not by itself a call to TADADM; a caller would
    need a JPL I through a word holding 110001, with segment 5BADM mapped.
+   Raw neighbours (octal words, hit marked *): commoncode 016026.. = 000327 125324 131112 131405 005613
+   015753 *110001 011133 050133; S3COM offset 56026.. = 173777 044011 171036 135005 135005 124006
+   *110001 132066 016036 000002; S3COM offset 65170.. = 124004 044012 124002 044011 135743 125742
+   *110001 004474. In the second, 124006 (JMP *+6) jumps over the hit, so it sits in a block of data
+   words - a candidate address table. Next: open S3COM in Ghidra at base 30000 and read who uses it.
    Old text: Find who calls TADADM's entry 110001 (`BADM=110001` in `0.SIN-GEN.NPL`): search the SINTRAN source and
    the carved image (`SEGFIL0.DATA`) for a jump to 110001. The caller builds T, so it shows SINADD.
 3. Read the same word on the other machines. Tried 2026-12-07 on the TCP/IP machine (SINTRAN M): its
