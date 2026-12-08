@@ -139,6 +139,10 @@ Steps:
    Checked: EXTRACTING-RESIDENT-CODE.md says that file IS at base 0, so 4733 there is common CODE, not
    these variables. They must live in another area (a data bank or a POF page), or this carve is not
    the M06 build the symbols came from. OPEN.
+   Tried 2026-12-08: searched the whole M SEGFIL0 carve (inputs/m-segfil0-be.bin) for four words in a
+   row 40, x, 100, y with x and y in a few plausible max values (64 bytes / 384 bytes in words or
+   bytes): no match. The units of MTIMAX/MTOMAX are not known, so this search could miss them - NOT a
+   result. Next: read MTMBINI's code in the carve to see how it uses them, which gives the units.
 
 ## Order
 
