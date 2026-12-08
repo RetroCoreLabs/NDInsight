@@ -153,6 +153,12 @@ Steps:
    is OPEN - GUESS, NOT VALIDATED: the card, or code in the missing part. Next: read them on a running
    machine with @LOOK-AT on the right space, or set a DAP write breakpoint (needs Ronny's OK).
 
+## Debugger steps (Ronny's answer 2026-12-08: do them only while he watches the RetroCore console)
+
+- U1: DAP instruction breakpoint at 0x9001 on D100 (port 4100), then one CONNECT-TO D100; the stop shows
+  the caller. RetroCore breakpoints cannot be removed and fire in any program at that address.
+- U5: DAP write watch on the four buffer-size words on the TCP/IP machine, then one telnet session.
+
 ## Order
 
 U1 (cheap, machine only) -> U4 step 1 and U5 step 1 (one more telnet session, same visit) -> U3/U4 card
