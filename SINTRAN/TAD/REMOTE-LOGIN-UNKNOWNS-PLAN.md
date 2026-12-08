@@ -34,6 +34,9 @@ Steps:
    *110001 132066 016036 000002; S3COM offset 65170.. = 124004 044012 124002 044011 135743 125742
    *110001 004474. In the second, 124006 (JMP *+6) jumps over the hit, so it sits in a block of data
    words - a candidate address table. Next: open S3COM in Ghidra at base 30000 and read who uses it.
+   Searched 2026-12-08: no word in S3COM equals 106026..106034 or 115174 (the hit addresses at base
+   30000), so nothing points at these blocks by absolute address. A relative reference is still
+   possible - NOT proof either way. Next: disassemble S3COM from 106000 in Ghidra.
    Old text: Find who calls TADADM's entry 110001 (`BADM=110001` in `0.SIN-GEN.NPL`): search the SINTRAN source and
    the carved image (`SEGFIL0.DATA`) for a jump to 110001. The caller builds T, so it shows SINADD.
 3. Read the same word on the other machines. Tried 2026-12-07 on the TCP/IP machine (SINTRAN M): its
