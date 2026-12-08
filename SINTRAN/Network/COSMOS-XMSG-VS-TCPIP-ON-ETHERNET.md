@@ -630,11 +630,14 @@ values MON 336B function 26B returns for it. `@LIST-DEVICE 1029` answered only `
     **Decoded, MEASURED 2026-12-07 20:52:** words 30-31 = 140250 143401 octal = C0A8 C701 =
     **192.168.199.1, the telnet client's IP address** (the Windows host). Word 33 = **the client's TCP
     port**: a third session went out from Windows port 4039 (`Get-NetTCPConnection`) and word 33 held
-    007707 octal = 4039. Word 32 was 0 each time. Words 23, 24, 27 (5, 2, 1) are still OPEN.
+    007707 octal = 4039. Word 32 was 0 each time. Words 23-25 are MBPID / MBEVE (see U4 in the plan); word 27 (= 1) is OPEN.
     **What the card writes, READ 2026-12-07 in its own program** (68000 code, `TCP-SER-B0-D02.BIN` in
     Ghidra): on a new telnet client, TELNET_sock_1B7F0 builds a record and TELNET_sub_1C87C (0x1c87c)
     writes it into the mailbox - word 2 (request) = 1 = connect, word 4 (MBFLG) = the constant 5, word 27
     = 1, words 30-31 = client address, words 32-33 = client port as one 32-bit value (so word 32 is 0) -
+    [READ 2026-12-08: the record is built by the only caller, 0x1b938: the 5 (0x1b908) and the 1 for
+    word 27 (0x1b8ca) are constants there, and the port is a 16-bit word zero-extended with andi 0xffff,
+    so word 32 is always 0]
     then puts an entry in its kick ring to SINTRAN (ring at 0x7bc08, 512 entries). So MBFLG = 5 is the
     card's fixed value. Not written there: words 23 and 24 (5 and 2). (MBFLG bit 2 is 5REMC, see the table above.) No card code tests bit 2 of MBFLG
     with a bit-test instruction (byte search); its meaning stays OPEN.
