@@ -41,6 +41,10 @@ Steps:
    at 106015 054015 = STA *+15 -> 106032, and at 106023 054007 = STA *+7 -> 106032. So 106032 is a
    VARIABLE that this code writes; 110001 is only the value the carve caught there. This S3COM hit is
    NOT a pointer to TADADM. Left: the hit at S3COM 115174 and commoncode 016032 (decode the same way).
+   S3COM 115174, decoded 2026-12-08: the only P-relative memory reference to it from 115074..115213 is
+   115144 044030 = LDA *+30, which loads the word into A as a constant. What the code does with A next
+   is NOT read yet (it could be an address handed on, or just a number). Indirect JMP/JPL references
+   were not part of that scan. Left: follow A after 115144; then commoncode 016032.
    Old text: Find who calls TADADM's entry 110001 (`BADM=110001` in `0.SIN-GEN.NPL`): search the SINTRAN source and
    the carved image (`SEGFIL0.DATA`) for a jump to 110001. The caller builds T, so it shows SINADD.
 3. Read the same word on the other machines. Tried 2026-12-07 on the TCP/IP machine (SINTRAN M): its
