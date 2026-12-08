@@ -1,6 +1,6 @@
 # Plan: the open questions about SINTRAN remote logins
 
-**Next:** U4 - word 27 (=1) and word 32; U5 - who sets the buffer sizes. (U3 solved 2026-12-07: MBFLG bit 2 = 5REMC remote connection, from the symbol tables.)
+**Next:** U4 - who reads word 27 (=1, constant from card 0x1b8ca); U5 - who sets the buffer sizes. (U3 solved 2026-12-07: MBFLG bit 2 = 5REMC remote connection, from the symbol tables.)
 
 Outstanding work only; delete an item when it is answered and written into RetroIO, the docs and the
 skill file (`xmsg-decode/remote-login-paths.md`). What is already known: [TADADM-CARVE.md](TADADM-CARVE.md)
@@ -101,7 +101,15 @@ Steps:
    30-31 = the record's long at +0xa (client address), words 32-33 = the record's long at +0xe (client
    port as a 32-bit value, so word 32 is its high half - 0 for any port below 65536). Then it calls
    0x1c4ce (the kick). So the 5 in MBFLG and the 1 in word 27 come from the CALLER's record, not from
-   constants in this routine. Next: find the callers of 0x1c87c and what they put at record +6 and +8.
+   constants in this routine.
+   READ 2026-12-08: the only caller is 0x1b938. It builds the record at (0x26,A6): +0 = mailbox
+   pointer from the table at 0x7ba2e, +4 = long constant 5 (so MBFLG = 5 is set HERE), +8 = word
+   constant 1 (set at 0x1b8ca, only after routine 0x1de08 returned 0), +0xa = long at (A1+0x16)+4
+   (client address), +0xe = the 16-bit word at (A1+0x16)+2, zero-extended with andi #0xffff (client
+   port). The +0x16 block has the socket-address layout (port at +2, address at +4) - its NAME is a
+   GUESS, NOT VALIDATED. DONE: word 32 is always 0 because the port is a 16-bit value zero-extended
+   into a long. Word 27 = constant 1 written at connect; what it MEANS is still OPEN (nothing in
+   SINTRAN reads it - see above; look for a card routine that reads byte 0x2e of a mailbox).
 2. Find in the card's program (as U3 step 2) what it writes there. MBSID suggests "session id" - a GUESS,
    NOT VALIDATED.
 
