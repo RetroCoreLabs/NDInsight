@@ -95,6 +95,13 @@ Steps:
    MBPID and the result of routine 0x2ba7e(2, long at 0x7bc0c) into MBEVE. 0x2ba7e is integer power, so MBEVE = 2 to the power of the long at 0x7bc0c
    (17 for the measured 00020000 hex): a one-bit event mask. U4 words 23-25 are DONE.
    Left in U4: word 27 (= 1, set by the card at connect) and word 32 (high half of the port).
+   READ 2026-12-08 in Ghidra (TCP-SER-B0-D02.BIN, 0x1c87c..0x1c8be): the connect routine takes a
+   pointer to a record in (0x14,A6) and copies it into the mailbox (A1): word 2 = 1 (request), word 4 =
+   low half of the record's long at +4, word 27 octal (byte 0x2e) = the record's word at +8, words
+   30-31 = the record's long at +0xa (client address), words 32-33 = the record's long at +0xe (client
+   port as a 32-bit value, so word 32 is its high half - 0 for any port below 65536). Then it calls
+   0x1c4ce (the kick). So the 5 in MBFLG and the 1 in word 27 come from the CALLER's record, not from
+   constants in this routine. Next: find the callers of 0x1c87c and what they put at record +6 and +8.
 2. Find in the card's program (as U3 step 2) what it writes there. MBSID suggests "session id" - a GUESS,
    NOT VALIDATED.
 
