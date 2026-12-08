@@ -36,7 +36,11 @@ Steps:
    words - a candidate address table. Next: open S3COM in Ghidra at base 30000 and read who uses it.
    Searched 2026-12-08: no word in S3COM equals 106026..106034 or 115174 (the hit addresses at base
    30000), so nothing points at these blocks by absolute address. A relative reference is still
-   possible - NOT proof either way. Next: disassemble S3COM from 106000 in Ghidra.
+   possible - NOT proof either way.
+   Decoded by hand 2026-12-08 (ND-100 opcodes: STA = 054000, LDA = 044000, mode bits 0 = P-relative):
+   at 106015 054015 = STA *+15 -> 106032, and at 106023 054007 = STA *+7 -> 106032. So 106032 is a
+   VARIABLE that this code writes; 110001 is only the value the carve caught there. This S3COM hit is
+   NOT a pointer to TADADM. Left: the hit at S3COM 115174 and commoncode 016032 (decode the same way).
    Old text: Find who calls TADADM's entry 110001 (`BADM=110001` in `0.SIN-GEN.NPL`): search the SINTRAN source and
    the carved image (`SEGFIL0.DATA`) for a jump to 110001. The caller builds T, so it shows SINADD.
 3. Read the same word on the other machines. Tried 2026-12-07 on the TCP/IP machine (SINTRAN M): its
