@@ -110,6 +110,11 @@ Steps:
    GUESS, NOT VALIDATED. DONE: word 32 is always 0 because the port is a 16-bit value zero-extended
    into a long. Word 27 = constant 1 written at connect; what it MEANS is still OPEN (nothing in
    SINTRAN reads it - see above; look for a card routine that reads byte 0x2e of a mailbox).
+   Searched 2026-12-08 (byte scan of TCP-SER-B0-D02.BIN, file offset = address, checked at 0x1c8a4):
+   in the telnet code 0x1a000..0x1d000 no move.w / tst.w / cmp.w reads (0x2e,An); in the whole image the
+   only cmpi.w on (0x2e,..) is 0x14a24 on (0x2e,A6), a stack frame. So no plain read of word 27 was
+   found. Other addressing forms (index, word moved as part of a long) were NOT covered - not proof.
+   Word 27 may be written and never read (both SINTRAN and the card) - GUESS, NOT VALIDATED.
 2. Find in the card's program (as U3 step 2) what it writes there. MBSID suggests "session id" - a GUESS,
    NOT VALIDATED.
 
