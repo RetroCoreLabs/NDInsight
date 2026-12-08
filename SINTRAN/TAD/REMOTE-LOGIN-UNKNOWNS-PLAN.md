@@ -44,7 +44,11 @@ Steps:
    S3COM 115174, decoded 2026-12-08: the only P-relative memory reference to it from 115074..115213 is
    115144 044030 = LDA *+30, which loads the word into A as a constant. What the code does with A next
    is NOT read yet (it could be an address handed on, or just a number). Indirect JMP/JPL references
-   were not part of that scan. Left: follow A after 115144; then commoncode 016032.
+   were not part of that scan.
+   Followed 2026-12-08: the next word, 115145 = 131020, is JAZ *+20 (jump to 115165 if A is zero;
+   ND-100 conditional jump group 130000, JAZ = 131000). So the word at 115174 is TESTED for zero - it
+   is used as a value or flag, not jumped through. Words: 115140.. = 170403 146141 135741 004600
+   *044030 131020 146106 153200 142006 124016. Left: commoncode 016032.
    Old text: Find who calls TADADM's entry 110001 (`BADM=110001` in `0.SIN-GEN.NPL`): search the SINTRAN source and
    the carved image (`SEGFIL0.DATA`) for a jump to 110001. The caller builds T, so it shows SINADD.
 3. Read the same word on the other machines. Tried 2026-12-07 on the TCP/IP machine (SINTRAN M): its
