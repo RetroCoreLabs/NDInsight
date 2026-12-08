@@ -26,7 +26,9 @@ Steps:
    Searched 2026-12-08: the word 110001 occurs in the K carve only at commoncode 016032 and S3COM
    (base 30000) offsets 56032 / 65174, and S3OPCSV the same two; the neighbours look like instruction
    sequences, so these are most likely the instruction 110001, not an address - NOT proof either way
-   until disassembled. Caller still OPEN.
+   until disassembled. Caller still OPEN. Note: as an instruction 110001 is FMU *+1 (opcode 110000 =
+   FMU, displacement 1), so a word of that value is not by itself a call to TADADM; a caller would
+   need a JPL I through a word holding 110001, with segment 5BADM mapped.
    Old text: Find who calls TADADM's entry 110001 (`BADM=110001` in `0.SIN-GEN.NPL`): search the SINTRAN source and
    the carved image (`SEGFIL0.DATA`) for a jump to 110001. The caller builds T, so it shows SINADD.
 3. Read the same word on the other machines. Tried 2026-12-07 on the TCP/IP machine (SINTRAN M): its
