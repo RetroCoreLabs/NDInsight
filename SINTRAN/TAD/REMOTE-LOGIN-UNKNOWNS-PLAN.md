@@ -143,6 +143,15 @@ Steps:
    row 40, x, 100, y with x and y in a few plausible max values (64 bytes / 384 bytes in words or
    bytes): no match. The units of MTIMAX/MTOMAX are not known, so this search could miss them - NOT a
    result. Next: read MTMBINI's code in the carve to see how it uses them, which gives the units.
+   READ 2026-12-08 in s3vs-4.symb (lines 46870-46882, 47505-47532): MTMBINI loads each with A:= (a
+   memory load, so they are VARIABLES, not constants) and stores them into MBIBU/MBINM/MBOBU/MBOUM; the
+   byte movers compare a BYTE index against MTIMAX/MTOMAX and wrap to 0, so the maxima are counted in
+   BYTES (expected 100 and 600 octal for the measured 64 and 384). The pattern search above did include
+   40,100,100,600 and found nothing. In the K carve (resident/SINTRAN-DATA_commoncode.bin, base 0)
+   words 106023-106026 (K03's addresses) are all 0, like the M LOOK-AT read. So in the saved image they
+   are 0 and something fills them at run time; nothing in our NPL source stores to them. Who fills them
+   is OPEN - GUESS, NOT VALIDATED: the card, or code in the missing part. Next: read them on a running
+   machine with @LOOK-AT on the right space, or set a DAP write breakpoint (needs Ronny's OK).
 
 ## Order
 
