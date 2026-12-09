@@ -1,12 +1,24 @@
 # Plan: the open questions about SINTRAN remote logins
 
-**Next:** U4 - who reads word 27 (=1, constant from card 0x1b8ca); U5 - who sets the buffer sizes. (U3 solved 2026-12-07: MBFLG bit 2 = 5REMC remote connection, from the symbol tables.)
+**Next:** U1 leftover - which user's password (name at 0xB305) and which command passes X=1; U4 - who reads word 27 (=1, constant from card 0x1b8ca); U5 - who sets the buffer sizes. (U3 solved 2026-12-07: MBFLG bit 2 = 5REMC remote connection, from the symbol tables.)
 
 Outstanding work only; delete an item when it is answered and written into RetroIO, the docs and the
 skill file (`xmsg-decode/remote-login-paths.md`). What is already known: [TADADM-CARVE.md](TADADM-CARVE.md)
 and [../Network/COSMOS-XMSG-VS-TCPIP-ON-ETHERNET.md](../Network/COSMOS-XMSG-VS-TCPIP-ON-ETHERNET.md) item 10.
 
 ## U1 - What SINADD word 0 is (the 7PASS value; 0 on D102)
+
+**SOLVED in Ghidra 2026-12-09 (K images, read in the code):** the caller of TADADM's link entry 110001 is
+commoncode routine 015770 (0x1BF8, "CallTadadmLink"), reached from S3COM 115141 (0x9A61), the routine
+behind the TADADM / START-TADADM / STOP-TADADM commands (their error texts: "TADADM IS NOT INCLUDED IN
+THIS SYSTEM", "NO MORE XT-BLOCKS (TASK BLOCKS) AVAILABLE", "TADADM ALREADY IN USE", "TADADM NOT
+LOADED"). It reserves resource 0x093C (MON 122B), and when its X argument is 1 it does MON 44B RUSER
+(GetUserEntry) into a buffer at 0xB24A and stores **word 9 of the user entry - the PASSWORD hash (bytes
+18-19, user-entry.md)** in 0x1BEB = SINADD word 0. Then it enters segment 36B (S3TAD, TADADM at
+110000) and calls 110001 with T = 0x1BEB. So **7PASS = the password hash of a user; 0 = no password**
+(D102 and D100 hold 0). The earlier "no hit is a call" was WRONG: the call is JPL I through a pointer
+word (0x1C1A in commoncode, 0x827E-in-Ghidra in S3COM), which a direct-reference scan cannot see.
+Still OPEN: WHICH user (the name at 0xB305 is empty in the saved image) and which command passes X = 1.
 
 What we know: TADADM's link entry (0x9001 -> 0x95E2) gets a pointer to SINTRAN's SINADD array in T and
 copies word 0 to 0x910C. The name SINADD is in neither NPL source set; the only hit in the SINTRAN image

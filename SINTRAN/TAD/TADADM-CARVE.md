@@ -498,6 +498,11 @@ TADADM receives the connect request (its XMSG name `*TADADM`) and calls `INIBDR`
   routine SLV1x; words 5..8 are the ones passed to StartLevel10Routine). That makes word 0 most likely a
   plain value, not an address - a GUESS, NOT VALIDATED. Words 5..8 have no K03 name; finding them in the
   source the SINTRAN K image was built from would name them.
+- **Who calls the link entry 110001, READ 2026-12-09 in Ghidra:** commoncode 015770 (0x1BF8), from the
+  S3COM routine at 115141 (0x9A61) behind TADADM / START-TADADM / STOP-TADADM. With X = 1 it does MON
+  44B RUSER and puts word 9 of the user entry (the password hash) in SINADD word 0 (0x1BEB), then
+  enters segment 36B (S3TAD) and calls 110001 with T = 0x1BEB. So SINADD word 0 = 7PASS = a user's
+  password hash. Which user: OPEN (name buffer 0xB305 empty in the saved image).
 - **Code-5 check 0x99bb, RE-READ 2026-12-09 in Ghidra (corrects the entry below):** helper 0x9006
   (GetField) returns A = the field at the offset in the word after the call, from the datafield in B;
   when bit 11 of word 3 of B is set it reads it from PHYSICAL memory (LDATX) at page (word -4) SHR 6,
