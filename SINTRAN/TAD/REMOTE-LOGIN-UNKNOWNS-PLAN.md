@@ -1,6 +1,6 @@
 # Plan: the open questions about SINTRAN remote logins
 
-**Next:** (U1 DONE 2026-12-09: 7PASS = SYSTEM's password hash, measured); U4 - who reads word 27 (=1, constant from card 0x1b8ca); U5 - who sets the buffer sizes. (U3 solved 2026-12-07: MBFLG bit 2 = 5REMC remote connection, from the symbol tables.)
+**Next:** (U1 DONE 2026-12-09: 7PASS = SYSTEM's password hash, measured); U4 - who reads word 27 (=1, constant from card 0x1b8ca); U5 DONE 2026-12-09 (stored in SEGFIL0, measured). (U3 solved 2026-12-07: MBFLG bit 2 = 5REMC remote connection, from the symbol tables.)
 
 Outstanding work only; delete an item when it is answered and written into RetroIO, the docs and the
 skill file (`xmsg-decode/remote-login-paths.md`). What is already known: [TADADM-CARVE.md](TADADM-CARVE.md)
@@ -215,9 +215,19 @@ Steps:
    - input buffer start at word 40, input max 100 bytes (64);
    - output buffer start at word 100, output max 600 bytes (384).
   This matches the mailbox readings and confirms that the maxima count BYTES. In the saved image the same words are 0,
-  so something fills them at run time. Who writes them is still OPEN: RetroCore's DAP refused a data breakpoint on
-  this machine ("No valid data breakpoints could be set", for both virtual 0x9DB and physical). Next: an instruction
-  breakpoint during a fresh boot, once the writer's code is found, or a restart of the copy with a trace.
+  RetroCore's DAP refused a data breakpoint on this machine ("No valid data breakpoints could be set", for virtual
+  0x9DB and for physical).
+  **ANSWERED 2026-12-09: nothing writes them at run time; they are stored on the disc.** After a restart of the copy
+  the words already held 40/100/100/600 before SINTRAN printed anything. A byte search of the copy's WD0-TCP.IMG
+  for `00 20 00 40 00 40 01 80` found exactly two places, both inside `(SYSTEM)SEGFIL0:DATA` (SINTRAN's saved image):
+   - file byte 0x203B6 (file page 64);
+   - file byte 0x20FBB6 (file page 1055).
+  0x3B6 bytes into a page is word 0x1DB, the same offset as 0x9DB in the page at 0x800, so the first hit is the
+  copy that is loaded there. So the sizes are fixed in the SINTRAN image (set when the system was generated). Each
+  machine has whatever its own SEGFIL0 holds; whether every M build has the same numbers is not checked.
+  The earlier statement "in the saved image they are 0" was read at K's addresses (K carve) and in an M carve that
+  does not contain this area, so it did not apply to this pack. The earlier pattern search of inputs/m-segfil0-be.bin
+  that found nothing is not explained here; that carve may come from a different pack (NOT VALIDATED).
 
 ## Order
 
