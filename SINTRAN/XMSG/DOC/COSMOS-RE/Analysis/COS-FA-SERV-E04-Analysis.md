@@ -623,3 +623,21 @@ follows from the code; only the 07E2 -> 97A4 entry has been seen taken.
   pass over the connect letter, the server sets state 3 (0x97FD) and then state 5 (0x85D4, through 0x5B6A -> 0x84D6). A
   client needs no extra message before sending 07F0s. The 07Dx -> state 4 path (0x98DF) belongs to E04's own outgoing
   connections (reading, not validated).
+- **READ 2026-12-09 (not measured): FUN_85E3 is the state 4 -> 5 step.** It is a PLANC entry with 6 parameters, and P1
+  points to the result word. It refuses in these cases, with the result code shown:
+  - D-word C2D7 is not 0xAAAA: 0x4328;
+  - connection P0 is not found (lookup at 0x8FFE): 0x4329;
+  - the state is 7: 0x4331;
+  - the state is not 4: the code in the word at 0x866C;
+  - record word 0x11 is not 0: the code in the word at 0x866E.
+
+  If the checks pass:
+  - *P2 = 1;
+  - *P3 = the result of 0x93F2;
+  - if record word 0x10 is not 0, the 3 words at that address + 3 are copied to *P4;
+  - then state 5 is set (0x8685).
+
+  State 4 is set only by the 07Dx handler (0x98DF), which runs when a confirm arrives on a connection E04 opened itself.
+  So there are two ways to reach state 5:
+  - a client's connect letter: state 3 -> 5 through 0x84D6, measured above;
+  - E04's own outgoing connection, once confirmed: state 4 -> 5 through 0x85E3, read from the code only.
