@@ -609,3 +609,7 @@ follows from the code; only the 07E2 -> 97A4 entry has been seen taken.
   it is entered from outside, through an entry table or another program. A guess, NOT VALIDATED: this is where the
   FA-FSA file-system administrator (started by the same MODE file) grants the connection. A DAP breakpoint at 0x84DD on a
   private copy would show who calls it and when.
+- **Correction to the bullet above:** the routine's real entry is **0x84D6**: a PLANC entry, with 0x84DD inside it. It is
+  called **inside E04**, through the pointer word 0x5B90, at 0x5B6A, in the code Ghidra lists as FUN_ram_5A39. The 5-word
+  parameter list is built at 0x5B5A-0x5B66. The claim "nothing in E04 calls it" was wrong: I had searched for the pointer
+  0x84DD instead of 0x84D6. What leads to FUN_5A39 is the next thing to read.
