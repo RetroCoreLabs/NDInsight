@@ -24,7 +24,10 @@ pointer, 0, routine, flags) at 0x4D94.. gives TADADM -> 0x9A60 (A = 3, flags 0),
 0x9A5C (A = 1, flags 2), STOP-TADADM -> 0x9A5E (A = 2, flags 2), SET-REMOTE-MODE -> 0x9A83. The
 layout is read from the neighbours (DEFAULT-SUBSYSTEM-ENABLE/-DISABLE -> 0x759D/0x759F, an adjacent
 pair like these); flags 2 = "SYSTEM only" is a GUESS that fits the manual's rule for START-TADADM.
-So **START-TADADM** is the command that reads the user entry and fills 7PASS.
+VALIDATED 2026-12-09: the next entry, SET-REMOTE-MODE -> 0x9A83, is SAA 1 then MON 316B
+SetRemoteAccess (1 = remote access ON, per the MON 316B contract); with the other layout that
+routine would belong to SET-LOCAL-MODE, which contradicts it. So the layout holds and
+**START-TADADM** is the command that reads the user entry and fills 7PASS.
 Still OPEN: WHICH user (the name at 0xB305 is empty in the saved image).
 
 What we know: TADADM's link entry (0x9001 -> 0x95E2) gets a pointer to SINTRAN's SINADD array in T and
