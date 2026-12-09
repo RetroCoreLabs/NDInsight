@@ -263,3 +263,27 @@ So, as far as this read goes, the server sends whatever was left on its stack in
 That fits the captures: the same server sent `9081` in one session and `90BB` in another.
 NOT VALIDATED: an indirect store to `B-0x65` through some other pointer was not ruled out by
 reading every instruction of the routine; a live read of the stack before a reply would settle it.
+
+## 8. Replies that carry left-over bytes, and the 42-byte directory entry (2026-12-09)
+
+Worked with hdlcgw (libxmsg) from its captured vectors (`fa_list_d100_d102.h`, from RetroIO
+capture `FA-READ-WRITE-2026-08-04/capture-list-files.txt`, D100 client listing user SYSTEM on
+the D102 file server).
+
+**Directory entry, index 0 (op 0x00A4), 42 bytes:**
+`D001 0240 0000 0540 0000 | 5041434B2D4F4E4527 00000000000000 | 400048FC 400048FE 00004824 0000347E`
+
+- Bytes 10-41 are the disk's master block in disk order (see
+  `../../../../Filesystem/on-disk-format/directory-label.md` section 3, read off PACK-ONE):
+  name (16, `PACK-ONE'`), object_file_ptr, user_file_ptr, bit_file_ptr - all byte-identical to the
+  disk - then unreserved_pages (capture `347E`, our disk image `2CA4`; not the same disk at the same
+  time, so the difference is expected but NOT VALIDATED).
+- Bytes 0-9 do NOT match the 16-byte extended-info block before the master block. Meaning NOT
+  KNOWN. `0240` also appears as hdlcgw's "device word" in the file-information reply.
+
+**Left-over bytes (VALIDATED from the two hex strings):** the user-name-by-number reply (op
+0x008C) right after it carries a 16-byte string `SYSTEM'` + `40 00 00 50 41 43 4B 2D 4F`. Those
+last nine bytes equal positions 7-15 of the previous reply's 42-byte entry, at the same offsets. The
+server reuses its reply buffer and sends a fixed length; bytes after the apostrophe are what the
+last reply left there. Same family as section 7 (reply word H3 never written) and the byte after
+the apostrophe in an open request (Ghidra 0x0F19). NOT VALIDATED: that the length is always 16.
