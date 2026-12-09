@@ -613,3 +613,13 @@ follows from the code; only the 07E2 -> 97A4 entry has been seen taken.
   called **inside E04**, through the pointer word 0x5B90, at 0x5B6A, in the code Ghidra lists as FUN_ram_5A39. The 5-word
   parameter list is built at 0x5B5A-0x5B66. The claim "nothing in E04 calls it" was wrong: I had searched for the pointer
   0x84DD instead of 0x84D6. What leads to FUN_5A39 is the next thing to read.
+- **MEASURED 2026-12-09: the connect letter itself moves the connection from state 3 to state 5.** This was on a private D100
+  copy, with hdlcgw's client sending only the connect letter. A DAP breakpoint at 0x84D6 hit with:
+  - L = 0x5B6B, so it was called from 0x5B6A;
+  - X = 0x788E, the parameter list;
+  - the FA header buffer at D-space C0E6 = `07 E2 00 00 00 02 64 00`, the letter's own header.
+
+  The hit came before any 07D2 went out; the client saw no confirm only because the breakpoint paused the machine. So, in one
+  pass over the connect letter, the server sets state 3 (0x97FD) and then state 5 (0x85D4, through 0x5B6A -> 0x84D6). A
+  client needs no extra message before sending 07F0s. The 07Dx -> state 4 path (0x98DF) belongs to E04's own outgoing
+  connections (reading, not validated).
