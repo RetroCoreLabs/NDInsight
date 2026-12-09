@@ -511,3 +511,10 @@ follows from the code; only the 07E2 -> 97A4 entry has been seen taken.
 - `conn_record_clear` (0x8F33) zeroes both bytes of word 0x0F when a connection record is set up. The code that later sets
   word 0x0F has NOT been found: there is no other word store to it, so a byte store is the next thing to look for.
 - What the 7-bit number means is NOT VALIDATED. A sequence or conversation number is only a guess.
+- **What happens to word 0x0F when a 07F0 is accepted** (0x9873, from the code; not yet seen running):
+  - the high byte becomes (high byte + 1) MOD 128, using the divisor 0x0080 at 0x98E7, written with SBYT to byte 30;
+  - the low byte drops by 1.
+
+  So the high byte is the number the **next** 07F0 must carry in header bits 14..8, counting 0..127 and wrapping. The low byte
+  is a count that must be non-zero for a request to be accepted, which reads like a credit (window). This meaning is NOT
+  VALIDATED by a run. Where the low byte is filled is still to be found (an SBYT with X = 0x1F).
