@@ -102,11 +102,48 @@ After the list: monitor level on, call `N500S 127011B` (the ND-500 slicer), then
 on RTREF, 1 into `MTOR 004006B`, and end on the `JMP *` at 042332 with the monitor level set to run
 (it ends itself without `MON RTEXT`).
 
-## 5. Open
+## 5. What starts RTSLI (carved 2026-12-09) [V]
 
-- **What starts RTSLI and how often.** LIST-RT-PROGRAMS on lane 2 shows RTSLI PASSIVE with interval 0, so
-  it is not in the time queue with a period. The Tuning Guide says twice a second. Not found in the bytes.
-  `045-S3ISYS` 146126B holds `012351B` followed by `000031B` (25 = 500 ms of 20 ms ticks) in a table that
-  has not been decoded; the code that reads it is not found.
-- Who sets the escape and break bits (section 3 symbols), and what log-out does to the priority and the list.
+`003-S3CP.bin` (load 030000B), also the same bytes in `013-S3SCP.bin`:
+
+```
+106260  044117  LDA 117     ; A := M[106377] = 146101 (PARSL)
+106261  153103  MON 103     ; INTV
+106262  044115  LDA 115     ; A := M[106377] = 146101 (PARSL)
+106263  153100  MON 100     ; RT
+```
+
+`PARSL = 146101B` (SYMBOL-1-LIST) is a parameter list in `045-S3ISYS.bin` (load 144000B): words 146101-146103 hold
+146126, 146127, 146130, which hold `012351` (RTSLI), `000031` (25) and `000001` (unit 1 = basic time units of
+20 ms, ndmonlib `metadata/calls/103B_STARTUPINTERVAL.yaml`). So RTSLI is put in the time queue to run every
+25 basic units = **500 ms** (the Tuning Guide's "twice a second") and started once. The neighbouring list PPBPT
+146107B is BPTMP, 17B (15), unit 2 (seconds), and lane 2 prints BPTMP's INTERV as 15; RTSLI's INTERV prints 0
+(nd-lang `docs/measurements/rtsli-time-slicer-2026-12-09.md`), so LIST-RT-PROGRAMS prints the interval in whole
+seconds - read from those lines, not from LRTPR. Which S3CP routine 106260B belongs to (start-up, or a command) is
+[OPEN]: the code before it is a loop over RT descriptions (step 26B, 106222B-106243B) not read further.
+
+How the scan was done: every `MON 100`-`106` in every carved segment, with a P-relative load in the 12 words before
+it whose pool word points into 146075B-146135B. Hits only in S3CP/S3SCP (106260B, 106313B with PPBPT/PAPRS,
+105545B PARRT, 106633B PARER) and S3SM/S3SSM 113560B (PPBPT). A scan for the word `012351` gave only data hits
+(the RT description itself, S3ISYS 146126B, S3RTFIL, S3RTD) and two instruction words in S3SM5.
+
+## 6. Lane 2 against the carve (2026-12-09)
+
+Nine LIST-RT-PROGRAMS samples of BAK01 (nd-lang `docs/measurements/rtsli-time-slicer-2026-12-09.md`): 45, 36, 36,
+32, 45, 36, ESC, 45, 36, 36 = elements 1, 2, 2, 3, 1, 2, -, 1, 2, 2 of class 0. After 40B the next RETURN (a break
+character) gave 55B; after 44B it did not. This confirms the **break limit `TSLLO` = 40B** of the L07 bytes against
+the Tuning Guide's 44B. BCH01 (batch, class 1) printed 16 (20B, element 10) and 37 (45B, element 7).
+
+## 7. Open
+
+- **Who sets the break and escape bits.** In the NPL source [S]: the ND-500 side sets `5BRKF` on the RT program of a
+  process when it gives the process break priority (`CC-P2-N500.NPL` 023463-023467, `RP-P2-N500.NPL` 130424) and
+  sets `5ESCF` through `S5ESCF` (`MP-P2-N500.NPL` 132303, `5P-P2-MON60.NPL` 032630). Log-in sets `5TSLICED` and
+  `5ESCF` (`MP-P2-1.NPL` OVFILL 051316/051344). The ND-100 terminal routines named in the symbol list (`TSTBA 005177B`,
+  `STBAC 005175B`, `XSTBA 005170B`, `S5ESC 005223B`, `XS5ES 005212B`) are MAC, not in the NPL source, and their bodies
+  were not found in a carved segment (the addresses lie in the resident area; which overlay holds them is not known).
+- **What log-out does.** Not in the NPL read (`MP-P2-1.NPL` only shows log-in: put in `DTSLPRTAB`, or taken out and
+  the table compressed when the class has `5NOSLICE`). Not measured: needs a second terminal.
+- **Where CPUTI is counted in L07 bytes.** Only the NPL [S] (`MP-P2-2.NPL` ENT13 071013-071026: on every level-13
+  tick, if the interrupted level is ALEVB or BLEVB, CPUTI of `CURPROG` + 1).
 - Word 2 of the RT description.

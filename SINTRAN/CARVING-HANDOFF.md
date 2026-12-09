@@ -712,8 +712,9 @@ and `41285655`.
 - `tools/sintran-segment-carver/versions/L-VSX-500/re/RTSLI/README.md`: RTSLI's RT description `012351B`
   and the tables `006635B`-`007153B` in `044-S3IDPIT`, the slicer body `STSLI 042107B`-`042332B` in
   `025-S3IRPIT` (byte-read), the per-program record (`GTSLT`, 5 words) and the list (`DTSLP`). The idle
-  BAKnn priority 100B is the generated RT description's. Open: what starts RTSLI, who sets the break and
-  escape bits.
+  BAKnn priority 100B is the generated RT description's. S3CP 106260B starts RTSLI with MON 103 (INTV) on PARSL 146101B
+  (RTSLI, 25, unit 1 = every 500 ms) and MON 100 (README section 5, byte-read); lane 2 confirms the break limit
+  40B (section 6). Open: the ND-100 break/escape setters' bodies, log-out, CPUTI in the L07 bytes.
 - `.../re/command-processor/LIST-RT/README.md` section 4a: LSSRV's table at `106660B` is S3CP's server
   table (six RT descriptions, matches lane 2), not XMSG's name table; the old "all 0" line was wrong.
 
