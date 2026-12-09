@@ -69,6 +69,6 @@ GPAR (S3IMED inside), resident `013244`, MON 64, resident `021140`, and whatever
 ## 7. Open
 
 - `070374` onwards: opening `<word>:PROG` (which directories, which order, the error texts).
-- `070213` onwards: starting a reentrant subsystem.
+- `070213` onwards: starting a reentrant subsystem (read as far as MON 167 in `REENTRANT-START/`).
 - `042243` (called at the start of RECOVER), and what B-174 = 3 means.
 - Where the reentrant table `044002` lives (which page table, which physical pages).

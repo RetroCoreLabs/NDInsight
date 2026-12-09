@@ -16,6 +16,7 @@ Addresses are proven by bytes, names are not.
 | `ITEM4-MODE.md` | MODE `102555`: the input/output file switch, the MODE stack, end of file, what aborts a mode job |
 | `ITEM5-BATCH.md` | BATCH / APPEND-BATCH: what is proven (B-103 = 1, batch end and abort texts); most of it still open |
 | `ITEM6-PROGRAM-START-RECOVER.md` | an unknown word -> RECOVER `070134` -> reentrant table `044002` -> program file (last step not read) |
+| `REENTRANT-START/` | a found subsystem: S3CP `070213`, resident `021140` and `014164` (MON 167), lane-2 measurements of the registers, the start and restart words and the class check |
 | `S3CP-PARSER/` | the whole path from `@` to a command body for a port: line editor EDIT, GCOM, lookup, the two parameter readers GPAR (S3CP) and CLPAR (S3FS), COLFI, RECOVER, CC, error-text table, test vectors, differences with ndmonlib. Corrects ITEM1 sections 3 and 4 (GCOM's two paths were swapped; SINCO looks the word up from position 0) |
 | `cmdtable-L07.generated.md` | 3COMT, all 256 records (from `gen_s3cp_cmdtable.py`) |
 | `command-calls-L07.generated.md` | per-command MON and resident calls, crude scan (from `scan_s3cp_calls.py`) |
