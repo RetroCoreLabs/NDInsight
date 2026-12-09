@@ -564,3 +564,10 @@ follows from the code; only the 07E2 -> 97A4 entry has been seen taken.
 - **07Dx is the server's own confirmation type** (ConnectionConfirm 0x07D2 in the registry). Why the server's header table
   also handles a received 07Dx, and sets state 4 there, is NOT READ. It could be a second server or a forwarded confirm. Not
   known.
+- **Reported by hdlcgw on 2026-12-09, NOT checked by me** (I have not seen their capture):
+  - in a 255-file listing on a private D100 copy, the session_header low 7 bits of the client's 07F0s ran 00, 01, 02 ...
+    for 260 requests with no gap, wrapping at 7F, and the server answered every one. That fits the request-number rule
+    above;
+  - 9 of 10 listings passed. Neither failure was a request-number fault:
+    - one run broke at the link layer: the machine repeated its last frame four times and then sent SABM;
+    - one run got no answer to the connect letter at all.
