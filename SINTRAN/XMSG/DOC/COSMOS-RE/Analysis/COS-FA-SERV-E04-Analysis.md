@@ -525,3 +525,11 @@ follows from the code; only the 07E2 -> 97A4 entry has been seen taken.
 
   So a client may have only a limited number of 07F0 requests outstanding at once. How many is not known until C2E3 is read
   from a running server.
+- **How C2E3 (the request count) is computed** (0x7E08-0x7E3B, read from the code):
+  - s = record[2] * 1032;
+  - q = (2816 - s - 100) / s;
+  - the count is q clamped to 2..15.
+
+  So a connection is allowed between 2 and 15 outstanding 07F0 requests, depending on record[2]. NOT VALIDATED: which half of
+  the multiply the code uses, the exact clamp edges, and what record[2] means. The live value has not been measured; one DAP
+  read of D-space C2E3 on a running copy would settle it.
