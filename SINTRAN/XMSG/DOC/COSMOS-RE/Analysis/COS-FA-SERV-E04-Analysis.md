@@ -313,3 +313,28 @@ one block.
   same entry. W3 = 2500B for entry 0 fits a per-entry semaphore number (2500B + 2n directory, +1 bit file - manual
   page 614), still NOT VALIDATED for n > 0. The table at 130143B is live memory, not in the carve; reading it on a
   running machine (`@LOOK-AT`) would settle every head word.
+
+## 9. Error numbers and the data-transfer step (2026-12-09)
+
+All addresses are Ghidra word addresses in COS-FA-SERV-E04.PROG; every point has a comment at that address.
+
+**Data step (0x315B..0x323E).** The literal 0x0E74 = 3700 at 0x31A6 is the entry data buffer size (entry+0x11). One step
+moves entry[+0x74C] minus entry[+0x74D], through the coder at 0x29C0. Result status (word 0xD of its block):
+- 0: the whole buffer went; clear bit 15 of entry[+0x751] and zero the offset entry[+0x74D];
+- 8: part of it went; entry[+0x74D] += amount done, so the next step continues from there;
+- 9: return 1 to the caller with the entry;
+- other: 0x321C, which may go on to 0x2E68.
+What starts the next step is NOT READ.
+
+**Error numbers.** Two separate reply paths.
+- 0x1C4D/0x1C4F: slot -0x78,B = 0 or 0x4142 (0x1C81); the only caller of the reply builder 0x369F.
+- 0x4E6F..0x5462: slot -0x57,B, inside the handler for one queued event. The event comes from 0x89DA, which takes the
+  first non-empty of three lists (record +0x14, +0x13, +0x12) and returns the kind = high byte of item word 6.
+  Its own status codes: 0x4328, 0x4329, 0x432F (nothing queued). In that handler, chosen by the entry STATE (top 3
+  bits of entry word 1): state 3 -> 0x4104; state 4 -> jump table 0x53DA; any other -> 0x4102. Other branches give
+  0x4117 (0x5306), 0x410D (0x5426) and 0x410C (0x542B).
+
+VALIDATED: which constant goes with which branch (code read). Capture match only: state 3 = connected without a file,
+because 0x4104 has been seen on the wire for that case. NOT KNOWN: the meaning of 0x4102, 0x4117, 0x410C, 0x410D,
+0x4142 and of the event kinds; and what puts items on the three lists. The numbers belong to server branches, not to
+request operations - do not build a per-request error table from them.
