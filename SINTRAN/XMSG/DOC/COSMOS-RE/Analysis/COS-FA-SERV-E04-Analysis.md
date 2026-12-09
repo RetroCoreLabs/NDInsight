@@ -518,3 +518,10 @@ follows from the code; only the 07E2 -> 97A4 entry has been seen taken.
   So the high byte is the number the **next** 07F0 must carry in header bits 14..8, counting 0..127 and wrapping. The low byte
   is a count that must be non-zero for a request to be accepted, which reads like a credit (window). This meaning is NOT
   VALIDATED by a run. Where the low byte is filled is still to be found (an SBYT with X = 0x1F).
+- **Where the request count (the low byte of word 0x0F) is filled and given back** (read from the code):
+  - 0x839F and 0x8540 set it from a variable through a pointer. The one at 0x839F is D-space C2E3, which is 0 in the program
+    file, so the value is set at run time. Its live value is NOT MEASURED.
+  - 0x9737 adds 1 to it when the top 2 bits of record word 1 equal 1. In which situation that runs is NOT READ.
+
+  So a client may have only a limited number of 07F0 requests outstanding at once. How many is not known until C2E3 is read
+  from a running server.
