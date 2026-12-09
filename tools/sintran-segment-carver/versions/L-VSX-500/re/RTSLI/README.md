@@ -26,7 +26,7 @@ A background program's RT description, BAK01 `023337B` and BAK02 `023365B` alike
 Word 1 (status) is 7 and word 3 (the priority LIST-RT-PROGRAMS prints) is **100B = 64 as generated**. This is
 where the idle BAKnn's 64 on lane 2 comes from: a background program that has never been logged in keeps
 the priority of its generated RT description; the slicer only touches programs in its list (section 3).
-Word 2 is also 100B; what word 2 is used for is [OPEN].
+Word 2 is also 100B: it is the program's own priority, which RTENT copies into word 3 at every start (section 3).
 
 ## 2. The tables [V] (044-S3IDPIT, octal)
 
@@ -126,8 +126,39 @@ set for a TAD server [S: MP-P2-1.NPL OVFILL].
   A pool scan of every carved segment for those five addresses finds them used from `026-S3IMPIT` (TSTBA 12
   times, e.g. 055347B; XSTBA 061635B; S5ESC 033071B, 033342B, 132555B), `025-S3IRPIT` (XSTBA 073341B,
   073402B, 073455B, 073772B; XS5ES 073611B; S5ESC 077653B, 100035B, 100241B, 100323B, 102264B), `003-S3CP`
-  (XSTBA 042746B; S5ESC 103207B, 104777B), `007-S3DMAC` 120341B and the resident 007222B. Which of these
-  callers is the terminal input's break-character test is [OPEN]: the callers were not read.
+  (XSTBA 042746B; S5ESC 103207B, 104777B), `007-S3DMAC` 120341B and the resident 007222B.
+
+  The calls themselves in `026-S3IMPIT` (a scan for `JPL I` whose pool word is one of the five entries) [V]:
+  TSTBA from 055276B, 056611B, 060156B, 060560B, 062130B, 063322B, 065331B, 066450B, 070211B, 076213B, 076241B;
+  S5ESC from 033060B, 033311B, 132504B. (055347B in the list above is the pool word of the call at 055276B.)
+
+- **The break-character test is the terminal input driver, 055244B-055276B in `026-S3IMPIT`** [V, read against
+  `MP-P2-TERM-DRIV.NPL` 055066-055120, which is the same code 156B lower; field values from SYMBOL-1-LIST:
+  `CFREE=20`, `BRECHOFL=177756` (B-22B), `5BREAK=1`, `DFLAG=177766` (B-12B), `5XOFF=10`]:
+
+  ```
+  055244 LDA ,B 20 ; SAT 20 ; SKP IF DA LST ST ; JMP 055253   ; CFREE < 20B (buffer nearly full) ...
+  055250 LDA ,B -22 ; BSKP ONE 10 DA ; JMP 055276             ; ... and no break: straight to BFULL
+  055253 LDA ,B -22 ; BSKP ONE 10 DA ; JMP 055272             ; BRECHOFL bit 1 (5BREAK): the character breaks
+  055256-055271  DFLAG: echo bit 0 off, bit 6 (5ALEC) from FYLLE = HENTE; RSISTE := X; JMP 055276
+  055272 LDA ,B -12 ; BSKP ZRO 100 DA ; JMP 055276 ; JMP 055327 ; not a break: BFULL only if DFLAG bit 8 (5XOFF)
+  055276 JPL I 51   ; BFULL: TSTBA (005177B), then the restart of the waiting program
+  ```
+
+  So a time-sliced program gets status bit 4 (break wanted) when its terminal's input driver takes a character
+  that is a break character by the program's break strategy (BRECHOFL bit 1, set before 055244B by the strategy
+  test, [S] "BREAK ACCORDING TO STRATEGY"), and also when the input buffer has fewer than 20B free places, or
+  when XOFF is set. A character that is not a break character, with room in the buffer and no XOFF, does not set
+  it. TSTBA sets the bit on the RT program of word 1 of the datafield, only when word 4 is not 0 and the program
+  is time-sliced (section 3). The other TSTBA callers are the same BFULL test of the other terminal drivers of
+  the same file ([S] BFULL at 060000, 061752, 065153, 070033 and the "IORESTART" paths) - not read one by one.
+
+- **Word 2 of the RT description is the program's own priority; a start copies it into word 3** [V: `RTENT`
+  011647B, resident code]: when RTENT starts a program that is not already in the execution queue (word 13B
+  = 0) it clears status bit 14, then (status bit 13 clear) `LDA ,X 2 ; AND 377B ; STA ,X 3` (priority := the
+  low byte of word 2), `LDD ,X 11 ; STD ,X 14` (actual segments := the initial ones), and clears words 2-3 of
+  the program's slicer record (`(X - RTSTA) / 26B * TSLSI + GTSLT`, bank `GLTMB`: `STZTX 2 ; STZTX 3`), so
+  CPUTI starts from 0 at every start of the program (011703B-011726B).
 
 ## 4. What one run of RTSLI does [V: 025-S3IRPIT 042107-042332]
 
@@ -175,6 +206,40 @@ it whose pool word points into 146075B-146135B. Hits only in S3CP/S3SCP (106260B
 105545B PARRT, 106633B PARER) and S3SM/S3SSM 113560B (PPBPT). A scan for the word `012351` gave only data hits
 (the RT description itself, S3ISYS 146126B, S3RTFIL, S3RTD) and two instruction words in S3SM5.
 
+## 5a. From the clock tick to RTSLI: the time queue (read 2026-12-09) [V]
+
+- **ENT13 queues the clock on every tick.** The `JPL I` at 071212B (`026-S3IMPIT`) is reached on both paths
+  of the level test (section 3), so every clock interrupt calls `RTACT`/`XRTAC` 013552B, whatever level was
+  interrupted - also when only the idle loop runs.
+- **RTACT** (resident code, 013553B-013566B): `IOF`; if word 5 (MLINK) of the datafield in B is 0, MLINK :=
+  `MQUEU` (004011B) and `MQUEU` := B (the datafield goes on the monitor queue); `SAA 4 ; MST PID` (sets the
+  interrupt request of the level whose PID bit is bit 2); `ION`; `EXIT`. Word 013552B itself (176770B) was not
+  decoded.
+- **The monitor loop** (`026-S3IMPIT` 032000B): while `MQUEU` is not -1 it walks to the last datafield on the
+  queue (word 5 = -1), takes it off (the one before gets -1, its own word 5 := 0) and jumps to its word 6 (MFUNC)
+  - first in, first out.
+- **ICLK** 033073B (`026-S3IMPIT`, SYMBOL-1-LIST) is word 6 of the datafield at 042400B in `044-S3IDPIT` (words
+  042400B-042417B: `0 0 0 0 0 0 033073 0 0 042407 110002 0 0 033477 026237 045266`). ICLK calls KALDR
+  027345B, then with interrupts off 500HI 133024B and CLXMS 007254B, then steps the time queue:
+
+  ```
+  033100 LDX I 26          ; X := BTIMQ (004012B), the first RT description in the time queue
+  033101 SAT -1 ; SKP IF DX UEQ ST ; JMP 033122   ; -1: the queue is empty, back to the monitor loop
+  033104 LDF I -12         ; T A := MTIME (004140B, 004141B)
+  033105 SUB ,X 5 ; LDA ,X 4 ; RADD ADC CM1 SA DT ; T := high word of MTIME - DTIME (words 4-5)
+  033110 BSKP ZRO 170 DT ; JMP 033122             ; negative: not due yet, stop (the queue is in time order)
+  033112 LDA ,X 1 ; BSKP ZRO 140 DA ; JMP 033120  ; status bit 12 set: to RTENT as it is
+  033115 LDA ,X 0 ; STA I 10 ; STZ ,X 0           ; BTIMQ := TLINK, TLINK := 0 (off the time queue)
+  033120 JPL I 7           ; RTENT 011647B
+  033121 JMP 033100
+  ```
+
+  So every program whose time has come is started from the clock's monitor-level routine, whether or not any
+  other program runs. RTSLI (INTV 25 basic units, section 5) is therefore started every 500 ms also on an idle
+  machine; a run then finds nothing to do for programs not in the execution queue (section 4 step 1).
+- **[OPEN]:** that the B register of level 13 holds 042400B (that ENT13's RTACT queues exactly this datafield)
+  is not read: no byte that loads B for level 13 was found. Who counts MTIME up was not read either.
+
 ## 6. Lane 2 against the carve (2026-12-09)
 
 Nine LIST-RT-PROGRAMS samples of BAK01 (nd-lang `docs/measurements/rtsli-time-slicer-2026-12-09.md`): 45, 36, 36,
@@ -182,16 +247,17 @@ Nine LIST-RT-PROGRAMS samples of BAK01 (nd-lang `docs/measurements/rtsli-time-sl
 character) gave 55B; after 44B it did not. This confirms the **break limit `TSLLO` = 40B** of the L07 bytes against
 the Tuning Guide's 44B. BCH01 (batch, class 1) printed 16 (20B, element 10) and 37 (45B, element 7).
 
+With two terminals (nd-lang `docs/measurements/rtsli-time-slicer-2026-12-09.md` section 6): a CPU-bound program
+walked 44B, 30B, 30B, 24B and stayed at 24B (element 5) for 20 s more; a program waiting for input kept its
+priority (24B for 20 s); log-out left BAK01 at 55B, PASSIVE; the next log-in gave 60B; 24 `A` characters and a
+RETURN typed into a busy program's input gave no break priority (24B under the 40B limit stayed in the chain).
+
 ## 7. Open
 
-- **Which caller sets break on a break character.** The setters' bodies are read (section 3); their callers
-  (pool scan, section 3) are not. The NPL source [S] has the ND-500 side setting `5BRKF` when it gives a
-  process break priority (`CC-P2-N500.NPL` 023463-023467, `RP-P2-N500.NPL` 130424) and `5ESCF` through
-  `S5ESCF` (`MP-P2-N500.NPL` 132303, `5P-P2-MON60.NPL` 032630); log-in sets `5TSLICED` and `5ESCF`
-  (`MP-P2-1.NPL` OVFILL 051316/051344).
-- **What log-out does** to the program's list entry, record and priority. Not in the NPL read, not in the bytes
-  read, not measured (the lane-2 tool drives one terminal).
-- **Whether the 500 ms period runs while the machine is idle.** `ENT13` calls 013552B (RTACT/XRTAC) on every
-  tick whatever level it interrupted (section 3), but the code that then steps the time queue and starts
-  RTSLI was not read, and nothing was measured with an idle machine.
-- Word 2 of the RT description.
+- The break-character test is read (section 3, 055244B). Still not read: the strategy test that sets BRECHOFL
+  bit 1, and the S5ESC callers (033060B, 033311B, 132504B) one by one.
+- **What log-out does to the list entry.** Measured (section 6): the priority stays as it was (BAK01 55B, PASSIVE,
+  7 s after LOGOUT), and the next log-in gives 60B. Whether the list entry or the record is changed is not read.
+- **Why a RETURN typed into a busy program's input gave no break priority** (section 6) while one typed at the @
+  prompt did: the break-strategy test that sets BRECHOFL bit 1 was not read.
+- The idle question is answered from the bytes (section 5a) except for which datafield level 13's B holds.
