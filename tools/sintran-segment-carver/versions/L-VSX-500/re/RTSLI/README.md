@@ -71,15 +71,63 @@ set for a TAD server [S: MP-P2-1.NPL OVFILL].
   words 2-3 `CPUTI` = CPU time in clock ticks (double; the slicer reads the low word, word 3);
   word 4 `TSLNT` = the low word of `CPUTI` when the slice started. (Symbols: `TSLSI=5`, `TSLST=0`,
   `TSLCO=1`, `CPUTI=2`, `TSLNT=4`, `TSLCM=17` class mask, `TSLEL=77` element mask.)
-- **CPUTI** is counted by the level-13 clock routine: on every clock tick, if the interrupted level is one of
-  the two user levels, `CPUTI` of the current program goes up by 1 [S: MP-P2-2.NPL ENT13 070775-071026].
-  [OPEN in L07 bytes.]
+- **CPUTI** is counted by the level-13 clock routine `ENT13` (071153B, SYMBOL-2-LIST) in `026-S3IMPIT.bin`
+  (load 032000B) [V]:
+
+  ```
+  071153 044044 LDA 44        ; M[071217] = 062001
+  071154 164013 IOX 13        ; clock control
+  071155 025043 LDD I 43      ; -> 004136, the system clock (double)
+  071156/57     +1 with carry
+  071160 021040 STD I 40      ; back into 004136
+  071161 150004 TRA PVL       ; the interrupted level
+  071162 070037 AND 37        ; AND M[071221] = 170B: the level in bits 3-6
+  071163-070    if it is 10B (ALEVB, level 1) or 40B (BLEVB, level 4) go on, else to 071212
+  071171 045031 LDA I 31      ; CURPR (004010)
+  071172 065031 SUB I 31      ; - RTSTA (004020), the first RT description
+  071173-176    D := A, A := 0, T := 26B, RDIV: the RT description's number
+  071177 120025 MPY 25        ; * 5 (TSLSI)
+  071200 061025 ADD I 25      ; + GTSLT (007246)
+  071201 146157 COPY SA DX
+  071202 051024 LDT I 24      ; GLTMB (007244), the bank
+  071203 143322 LDDTX 2       ; CPUTI
+  071204/05     +1 with carry
+  071206 143326 STDTX 2
+  071207-211    if RTACC (004220) is not 0: JPL NACCO 053547B
+  071212 135017 JPL I 17      ; 013552B (RTACT/XRTAC) - on every tick, whatever level was interrupted
+  071213 135017 JPL I 17      ; 054174B (SHIST)
+  071214 124335 JMP 071151
+  ```
+
+  So on every 20 ms tick that interrupts level 1 or level 4, words 2-3 of the record of the RT description in
+  `CURPR` go up by 1 (a 32-bit count). The record is found from the RT description's own number
+  ((address - RTSTA) / 26B), so every RT description has one, in the list or not. The level in bits 3-6 of
+  `TRA PVL` is as nd100x `cpu_instr.c` reads PVL (`(PVL & 17B) << 3`).
 - **Flags in the RT description's status word (word 1)** [V: bits tested in `STSLI`; numbers from the
   symbol list `5TSLI=2 5ESCF=3 5BRKF=4 5SPRF=5`]: bit 2 time-sliced, bit 3 escape wanted, bit 4 break wanted,
   bit 5 owns a waited-for system resource (the slicer leaves such a program alone). Log-in sets bits 2 and
   3 [S: MP-P2-1 OVFILL], so the first slicer run after log-in gives escape priority.
-  Who sets bit 4 on a break character: `TSTBA 005177B` / `STBAC 005175B` / `XSTBA 005170B`; bit 3 on an
-  escape: `S5ESC 005223B` / `XS5ES 005212B` [symbols; bodies not read here - OPEN].
+  The setters are in the resident code (`resident/SINTRAN-DATA_commoncode.bin`, base 0) [V]; their entry
+  points fall exactly on the symbol values:
+
+  ```
+  005170 XSTBA: LDA ,X 3 ; BSKP ONE 130 DA ; JMP 005174 ; LDX ,X 0 ; JMP 005200
+  005175 STBAC: COPY SB DX ; JMP 005200
+  005177 TSTBA: LDX ,B 0
+  005200        LDA ,X 4 ; JAZ exit ; LDX ,X 1 ; JXZ exit   ; X := word 1 of the datafield (its RT program)
+  005204        LDA ,X 1 ; BSKP ONE 20 DA ; JMP exit         ; only when status bit 2 (time-sliced) is set
+  005207        BSET ONE 40 DA ; STA ,X 1                    ; status bit 4 (break) := 1
+  005211        EXIT
+  005212 XS5ES: ... ; 005217 LDX ,B 0 or COPY SB DX ; 005222 LDX ,X 1
+  005223 S5ESC: JXZ exit ; LDA ,X 1 ; BSKP ONE 20 DA ; JMP exit
+  005227        BSET ONE 30 DA ; STA ,X 1 ; EXIT              ; status bit 3 (escape) := 1, only when time-sliced
+  ```
+
+  A pool scan of every carved segment for those five addresses finds them used from `026-S3IMPIT` (TSTBA 12
+  times, e.g. 055347B; XSTBA 061635B; S5ESC 033071B, 033342B, 132555B), `025-S3IRPIT` (XSTBA 073341B,
+  073402B, 073455B, 073772B; XS5ES 073611B; S5ESC 077653B, 100035B, 100241B, 100323B, 102264B), `003-S3CP`
+  (XSTBA 042746B; S5ESC 103207B, 104777B), `007-S3DMAC` 120341B and the resident 007222B. Which of these
+  callers is the terminal input's break-character test is [OPEN]: the callers were not read.
 
 ## 4. What one run of RTSLI does [V: 025-S3IRPIT 042107-042332]
 
@@ -136,14 +184,14 @@ the Tuning Guide's 44B. BCH01 (batch, class 1) printed 16 (20B, element 10) and 
 
 ## 7. Open
 
-- **Who sets the break and escape bits.** In the NPL source [S]: the ND-500 side sets `5BRKF` on the RT program of a
-  process when it gives the process break priority (`CC-P2-N500.NPL` 023463-023467, `RP-P2-N500.NPL` 130424) and
-  sets `5ESCF` through `S5ESCF` (`MP-P2-N500.NPL` 132303, `5P-P2-MON60.NPL` 032630). Log-in sets `5TSLICED` and
-  `5ESCF` (`MP-P2-1.NPL` OVFILL 051316/051344). The ND-100 terminal routines named in the symbol list (`TSTBA 005177B`,
-  `STBAC 005175B`, `XSTBA 005170B`, `S5ESC 005223B`, `XS5ES 005212B`) are MAC, not in the NPL source, and their bodies
-  were not found in a carved segment (the addresses lie in the resident area; which overlay holds them is not known).
-- **What log-out does.** Not in the NPL read (`MP-P2-1.NPL` only shows log-in: put in `DTSLPRTAB`, or taken out and
-  the table compressed when the class has `5NOSLICE`). Not measured: needs a second terminal.
-- **Where CPUTI is counted in L07 bytes.** Only the NPL [S] (`MP-P2-2.NPL` ENT13 071013-071026: on every level-13
-  tick, if the interrupted level is ALEVB or BLEVB, CPUTI of `CURPROG` + 1).
+- **Which caller sets break on a break character.** The setters' bodies are read (section 3); their callers
+  (pool scan, section 3) are not. The NPL source [S] has the ND-500 side setting `5BRKF` when it gives a
+  process break priority (`CC-P2-N500.NPL` 023463-023467, `RP-P2-N500.NPL` 130424) and `5ESCF` through
+  `S5ESCF` (`MP-P2-N500.NPL` 132303, `5P-P2-MON60.NPL` 032630); log-in sets `5TSLICED` and `5ESCF`
+  (`MP-P2-1.NPL` OVFILL 051316/051344).
+- **What log-out does** to the program's list entry, record and priority. Not in the NPL read, not in the bytes
+  read, not measured (the lane-2 tool drives one terminal).
+- **Whether the 500 ms period runs while the machine is idle.** `ENT13` calls 013552B (RTACT/XRTAC) on every
+  tick whatever level it interrupted (section 3), but the code that then steps the time queue and starts
+  RTSLI was not read, and nothing was measured with an idle machine.
 - Word 2 of the RT description.
