@@ -542,3 +542,13 @@ follows from the code; only the 07E2 -> 97A4 entry has been seen taken.
   - the C2E3 clamp keeps q when it is 3..15, gives 15 when q is 16 or more, and gives 2 when q is 2 or less.
 - **The field being checked** is FA header byte 4 (counting from 0 at the `07` of `07F0`), low 7 bits. Whether that is the
   byte a client puts its own request counter in depends on the client's layout. hdlcgw has been asked to print it on a run.
+- **What moves a connection into the accepting states** (read from the code, not seen running). The state is written with one
+  idiom (`SAA n; SAD SHR 3; LDA 0xa,X; SAD 3; SHA ROT 0xd; STA 0xa,X`). Three of those writes sit in the header handlers:
+  - 0x97F8, in the 07E2 connect-header path, sets **state 3**;
+  - 0x991D, in the N = 13 handler (headers 07Dx), sets **state 4**;
+  - 0x99B1, in the N = 8 handler (headers 078x), sets **state 7**.
+
+  So, as read: the connect letter's 07E2 leaves the connection in state 3, where a 07F0 is refused silently. A 07Dx header
+  from the client moves it to state 4, and only then are 07F0 requests taken. Which client message carries a 07Dx header in
+  a working transfer is still to be matched against a capture. There are many more writes to word 0x0A in the program, so
+  this list is not complete.
