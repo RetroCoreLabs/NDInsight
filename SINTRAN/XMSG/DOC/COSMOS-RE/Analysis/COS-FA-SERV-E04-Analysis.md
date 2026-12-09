@@ -386,3 +386,28 @@ The server reads entries with MON 215B (wrapper `fa_get_object_entry` 0x035E); t
 traced. Why the file pointer differs is NOT KNOWN. That opening the file is the only cause of the other differences is NOT
 VALIDATED (9 minutes and other traffic between the samples) - but it gives live values for the fields object-entry.md
 marks INFERRED (device number, open counts).
+
+## 12. Data-step allowance and the event dispatcher (2026-12-09)
+
+Read from the code (Ghidra comments at each address):
+
+- **Way into the data step.** 0x2E12 tests word 1 ("kind") of its first parameter block: not 8, go to the data step 0x315B;
+  8, go to 0x2E2E. 0x2E12 has three callers; 0x4081 and 0x40F6 only call it when the entry's block word 1 is already 8;
+  0x427B passes a block filled by the event routine 0x7E51.
+- **Kind 8 (0x2E2E).** The entry keeps a 4-word block at entry+0xB. If param1 is non-zero and that block is already kind 8,
+  the request's words 2 and 3 are ADDED to block words 2 and 3; otherwise they are COPIED in. No data moves here.
+- **After a send (0x2F34).** Block word 2 -= amount sent. In one branch (-0x6E = 1) bit 15 of entry word 7 is set and word 3
+  -= 1. While word 2 stays above 0 the server goes to 0x2E68 (tail calling 0x2776, the next step); otherwise it sets the block
+  kind to 1 (used up). Word 2 = an amount still allowed, word 3 = a count still allowed. UNITS and the wire message that
+  supplies kind 8 are NOT VALIDATED. hdlcgw decoded the read capture: 9 client requests of op 8, each with one 4-byte number
+  counting 0..8; no request carries two values. So "client op 8 = server kind 8" is a GUESS, NOT VALIDATED.
+- **Event routine 0x7E51.** Calls 0x8C5D, takes four words, dispatches on the first through a table addressed at 0xC01D with
+  limit at 0xC01C. Those addresses lie past the program image; in this Ghidra program's BANK2 block they read limit 4,
+  table 80B1 8080 7F81 80B1 808F (type 0 and 3 -> 0x80B1, 1 -> 0x8080, 2 -> 0x7F81, 4 -> 0x808F). ASSUMPTION, NOT
+  VALIDATED: that BANK2 is the bank these indirect reads use.
+- **Type 2 (0x7F81)** checks the arrived buffer for the bytes 1B 41. VALIDATED against the read capture: 1B 41 appears once,
+  as the start of the client's first message, the connect letter `1B41 0012 FF0A "*FA-SERVER" ... "D102"`. With 1B 41 it
+  calls 0x9A9F. With first byte 0x24 and a non-zero second byte (0x805D) it takes another path; which message starts with
+  0x24 is NOT FOUND.
+- **Type 1 (0x8080)** calls the same 0x9A9F directly. **Type 4 (0x808F)** calls a different routine (*0x80E7). So 0x9A9F is
+  the common message-intake routine; it is not read yet.
