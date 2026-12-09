@@ -579,3 +579,21 @@ follows from the code; only the 07E2 -> 97A4 entry has been seen taken.
     and the 07Dx is that server's 07D2 confirm.
   - Still NOT FOUND: how an incoming connection goes from 3 to 4 or 5. There are no other `SAA 4/5; LDX -0x7A,B` writes,
     so it uses a different code form. The likely place is where E04 sends its own 07D2; that is a guess.
+- **Every write of the connection state**, found by the store pattern `db 0d 0c 0a` (`SHA ROT 0xd; STA 0xa,X`). There are
+  12 hits; the value is the `SAA n` just before each one.
+
+  | Address | Function | State set |
+  |---|---|---|
+  | 0x8424 | FUN_8309 | 2 (probably E04's own outgoing connect; not validated) |
+  | 0x85D4 | FUN_850D (called from 0x8506, which is called from 0x84E8) | **5** |
+  | 0x8685 | FUN_85E3 (reached through a pointer at 0x32C8) | **5** |
+  | 0x86FB, 0x8779 | FUN_86BB | 6 |
+  | 0x929B, 0x9333 | FUN_9278, FUN_9322 | 1 |
+  | 0x95C8 | FUN_95C0 | 7 |
+  | 0x97FD | 07E2 header path | 3 |
+  | 0x9922 | 07Dx header path | 4 |
+  | 0x99B6 | 078x header path | 7 |
+  | 0x8F48 | conn_record_clear | cleared |
+
+  So an incoming connection reaches an accepting state through one of the two **state 5** writes. Which one, and on what
+  event, is the next thing to read.
