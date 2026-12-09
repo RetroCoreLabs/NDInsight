@@ -287,3 +287,17 @@ last nine bytes equal positions 7-15 of the previous reply's 42-byte entry, at t
 server reuses its reply buffer and sends a fixed length; bytes after the apostrophe are what the
 last reply left there. Same family as section 7 (reply word H3 never written) and the byte after
 the apostrophe in an open request (Ghidra 0x0F19). NOT VALIDATED: that the length is always 16.
+
+**Bytes 0-9 of the directory entry, matched by VALUE (2026-12-09).** Read as words W0..W4 = `D001 0240 0000 0540 0000`:
+
+- W3 = 0x0540 = **2500 octal**. Monitor Calls manual ND-860228.2, "Logical Device Numbers 2500 - 2577" (page 614):
+  2500 = "Directory entry number 0, directory semaphore". The capture asked for directory index 0.
+- W1 = 0x0240 = **1100 octal**. `SINTRAN Structures/logical-device-numbers.json`: 1100 = "ECC disk controller 1, data field".
+- W0 = 0xD001, W2 = 0, W4 = 0: NOT KNOWN. norskdata-ndfs `docs/FSCK-ANALYSIS-AND-PLAN.md` records 0xD001 as an OBJECT
+  entry header on disk; this is a different record, so that is not evidence here.
+
+NOT VALIDATED: that W1 and W3 ARE the disk device and the directory semaphore fields. These are value matches from one
+sample. A second sample (another directory index, expect W3 = 2502 octal = 0x0542 if the rule holds) or the kernel
+GDIEN code (FILSYS 107111B) would settle it. The FA server does not build these bytes itself: none of D001/0240/0540
+appears as a constant in COS-FA-SERV-E04 (byte search, 2026-12-09); earlier carving shows GDIEN moves the 42 bytes as
+one block.
