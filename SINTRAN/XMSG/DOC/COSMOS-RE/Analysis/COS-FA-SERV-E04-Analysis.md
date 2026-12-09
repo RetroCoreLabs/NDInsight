@@ -411,3 +411,48 @@ Read from the code (Ghidra comments at each address):
   0x24 is NOT FOUND.
 - **Type 1 (0x8080)** calls the same 0x9A9F directly. **Type 4 (0x808F)** calls a different routine (*0x80E7). So 0x9A9F is
   the common message-intake routine; it is not read yet.
+
+## 13. Message intake: XFRCV types, the 8-byte read, and the 07F0 case (read 2026-12-09)
+
+Ghidra comments: 0x7F7B, 0x9ABC, 0xA004, 0x97A4, 0x97AA, 0x9519.
+
+**The event types are XMSG message types (VALIDATED).** 0x8C5D calls the XFRCV stub (0xA175, function 13) at 0x8C70. The
+dispatcher at 0x7E51 switches on the type XFRCV returns in T. The COSMOS Programmer Guide (ND-60.164.3, section 3.2.13)
+names these types, and `xmsg-constants.json` gives their values:
+
+| T | Name | Handler |
+|---|---|---|
+| 1 | XMTNO, a normal message | 0x8080, then 0x9A9F |
+| 2 | XMROU, a message last sent by XROUT | 0x7F81: checks the connect letter `1B 41` |
+| 3 | XMTIH, high priority (value NOT in the constants file) | 0x80B1 (default) |
+| 4 | XMTRE, returned as undeliverable | 0x808F |
+
+So the connect letter arrives through XROUT, as type 2.
+
+**XMSG call stubs identified by their function code:**
+
+| Address | Function code | Name |
+|---|---|---|
+| 0xA0E6 | 2 | XFGET |
+| 0xA0FC | 3 | XFREL |
+| 0xA111 | 15 | XFGST |
+| 0xA127 | 6 | XFREA |
+| 0xA143 | 7 | XFWRI |
+| 0xA175 | 13 | XFRCV |
+| 0xA19F | 9 | XFMST |
+| 0xA1BD | 8 | XFSCM |
+| 0xA1D4 | 0 | XFDUM |
+
+**The 8-byte read does not necessarily start at message byte 0.** 0xA004 calls XFREA with X = -1. Section 3.2.8 of the
+manual says that DISP = -1 resumes from the message's current displacement. Section 3.2.15 says XFRRH and XFRHD leave that
+displacement at 6. Which calls run on the message before 0x9A9F is NOT READ, so the start position of the 8 bytes is OPEN.
+
+**Contradiction at 0x97A4, still OPEN.** In the 07F0 case the server reads 8 bytes. If byte 6 of those 8 bytes is not 0x64, it:
+- calls 0x8B7D;
+- calls 0x9519, which builds an 8-byte reply: byte 0 = 7, bits 7..4 of byte 1 = 8, word 1 = the request's word 2, word 2 = 0, byte 6 = 0x82;
+- calls 0x934F on the record.
+
+No server message of type 078x appears in libxmsg's five FA capture files (hdlcgw counted all of them, 2026-12-09). Yet every
+client 07F0 in those captures has 0xD7 or 0x00 at body byte 6. The only message with 0x64 there is the server's 07D2 confirm,
+6400 in 5 of 5. So the 8 bytes the server tests are probably not the body bytes 0-7 that libxmsg decodes. This is NOT
+VALIDATED, and it depends on the start position above.
