@@ -597,15 +597,3 @@ follows from the code; only the 07E2 -> 97A4 entry has been seen taken.
 
   So an incoming connection reaches an accepting state through one of the two **state 5** writes. Which one, and on what
   event, is the next thing to read.
-- **What moves an incoming connection from state 3 to state 5: the routine at 0x84DD** (read from the code). It takes 5
-  parameters, the first being a connection id and the last a pointer to a result word. It looks the connection up (0x8FFE)
-  and refuses with a result code if:
-  - the connection is not found;
-  - its state is 7;
-  - its state is not 3;
-  - its second parameter is non-zero.
-
-  After further checks it sets state 5 (0x85D4). **Nothing in E04 calls it**: no pointer word 0x84DD exists in the file. So
-  it is entered from outside, through an entry table or another program. A guess, NOT VALIDATED: this is where the
-  FA-FSA file-system administrator (started by the same MODE file) grants the connection. A DAP breakpoint at 0x84DD on a
-  private copy would show who calls it and when.
