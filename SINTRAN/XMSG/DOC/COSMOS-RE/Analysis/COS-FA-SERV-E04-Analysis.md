@@ -552,3 +552,15 @@ follows from the code; only the 07E2 -> 97A4 entry has been seen taken.
   from the client moves it to state 4, and only then are 07F0 requests taken. Which client message carries a 07Dx header in
   a working transfer is still to be matched against a capture. There are many more writes to word 0x0A in the program, so
   this list is not complete.
+- **Matching against the protocol registry** (`DOC/protocols/fa-qform.md`, `message_prefix`, measured):
+  - byte 0 is the message type;
+  - byte 2 is the conversation;
+  - byte 4 is `session_header`.
+
+  So the 7-bit field E04 checks on a 07F0 is the low 7 bits of the **`session_header` byte**. The 1032 in the C2E3 formula is
+  the same number as the registry's data message size (1032 bytes). If record[2] is the blocks-per-read count (2), the formula
+  gives q = (2716 - 2064) / 2064 = 0, which is clamped to 2. That would make the count 2. This is arithmetic on a guess of
+  what record[2] is: NOT VALIDATED.
+- **07Dx is the server's own confirmation type** (ConnectionConfirm 0x07D2 in the registry). Why the server's header table
+  also handles a received 07Dx, and sets state 4 there, is NOT READ. It could be a second server or a forwarded confirm. Not
+  known.
