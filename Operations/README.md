@@ -50,6 +50,7 @@ This folder contains operational documentation for running and administering SIN
 | [Cosmos/ND-30.034.01 COSMOS X.25 Option Operator's Guide.md](<Cosmos/ND-30.034.01 COSMOS X.25 Option Operator's Guide.md>) | COSMOS X.25 option operators guide |
 | [Cosmos/ND-30.067.1 EN COSMOS Network Monitor Operators Guide.md](<Cosmos/ND-30.067.1 EN COSMOS Network Monitor Operators Guide.md>) | COSMOS network monitor operators guide |
 | [Cosmos/ND-60.163.4 EN COSMOS User Guide.md](<Cosmos/ND-60.163.4 EN COSMOS User Guide.md>) | COSMOS user guide |
+| [Cosmos/ND-60163-03-EN COSMOS User Guide.md](<Cosmos/ND-60163-03-EN COSMOS User Guide.md>) | COSMOS user guide, earlier edition 03 |
 | [Cosmos/ND-60.227.1 EN COSMOS X.25 Programmer Guide.md](<Cosmos/ND-60.227.1 EN COSMOS X.25 Programmer Guide.md>) | COSMOS X.25 programmer guide |
 | [Cosmos/ND-60164-3-EN  COSMOS Programmer Guide.md](<Cosmos/ND-60164-3-EN  COSMOS Programmer Guide.md>) | COSMOS programmer guide |
 | [Cosmos/ND-860284-1-EN COSMOS TELNET-FTP Client User Guide.md](<Cosmos/ND-860284-1-EN COSMOS TELNET-FTP Client User Guide.md>) | COSMOS TELNET-FTP client user guide |
