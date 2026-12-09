@@ -536,3 +536,9 @@ follows from the code; only the 07E2 -> 97A4 entry has been seen taken.
 - **A refused 07F0 gets no reply** (0x9841, read from the code). The path calls `fa_release_message` (0x8B7D), which only
   does XFREL (XMSG function 3) on the message and returns. So a client that sends the wrong request number, or that has run
   out of its count, sees **silence**, not an error. This is the same symptom as a stall. Not seen running yet.
+- **The skip senses are settled** by reading them against the ND-100 skip table (`UEQ` means *unequal*):
+  - the 07F0 check goes on only in connection states **4 and 5** (record word 0x0A, bits 15..13); every other state is
+    released with no reply;
+  - the C2E3 clamp keeps q when it is 3..15, gives 15 when q is 16 or more, and gives 2 when q is 2 or less.
+- **The field being checked** is FA header byte 4 (counting from 0 at the `07` of `07F0`), low 7 bits. Whether that is the
+  byte a client puts its own request counter in depends on the client's layout. hdlcgw has been asked to print it on a run.
