@@ -1,6 +1,6 @@
 # Plan: the open questions about SINTRAN remote logins
 
-**Next:** U1 leftover - who writes the name SYSTEM at 0xB305 (measured); U4 - who reads word 27 (=1, constant from card 0x1b8ca); U5 - who sets the buffer sizes. (U3 solved 2026-12-07: MBFLG bit 2 = 5REMC remote connection, from the symbol tables.)
+**Next:** (U1 DONE 2026-12-09: 7PASS = SYSTEM's password hash, measured); U4 - who reads word 27 (=1, constant from card 0x1b8ca); U5 - who sets the buffer sizes. (U3 solved 2026-12-07: MBFLG bit 2 = 5REMC remote connection, from the symbol tables.)
 
 Outstanding work only; delete an item when it is answered and written into RetroIO, the docs and the
 skill file (`xmsg-decode/remote-login-paths.md`). What is already known: [TADADM-CARVE.md](TADADM-CARVE.md)
@@ -33,7 +33,12 @@ MEASURED 2026-12-09 (private D100 copy, SYSTEM logged in on terminal 5): a DAP b
 on START-TADADM with A = 0xB24A (the buffer), X = 0xB305, L = 0x9A6F, T = 1. D-space 0xB305 then held `SYSTEM'`
 (the name ends in an apostrophe). So the routine looks up user SYSTEM, and 7PASS = SYSTEM's password hash.
 Still OPEN: is that name always SYSTEM, or is it the name of the user who typed the command? Only SYSTEM can run
-START-TADADM, so this test cannot tell the two apart. Next: read who writes 0xB305.
+START-TADADM, so this test cannot tell the two apart.
+MEASURED 2026-12-09 (fresh private copy, breakpoint at 0x1C02 again): logged in as RONNY (no password),
+START-TADADM answered `PROTECTED COMMAND` and the breakpoint was NOT hit. So the command is SYSTEM-only, which
+also VALIDATES the earlier guess that flag 2 in S3COM's command table means "SYSTEM only". Since only SYSTEM can
+reach the lookup, **7PASS is always SYSTEM's password hash. U1 is DONE.** (Who writes the name at 0xB305 is not
+read, and it does not change this answer.)
 MEASURED 2026-12-09 on a private D100 copy (SINTRAN K), after SYSTEM typed START-TADADM (no reply,
 back to @), DAP read with PIL 3's instruction page table (checked: 0x1C16.. reads B24A B305 0B8B 1BEB
 9001, as in the carve): 0x1BE9 (saved L) = 0x9A6F = the return address after S3COM's JPL at 0x9A6E -
