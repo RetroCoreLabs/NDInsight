@@ -37,6 +37,20 @@ Each item answers YES with the code location and the proving test.
    `_peerBusy`; `TransmitPending` gates on `!_peerBusy`; `OnT1Expiry` polls RR(P=1).
    Test: `LapbLayerTests.Rnr_HoldsSends_ThenRrResumes`, `LapbConformanceVectorsTests.S3`.
 
+   **MEASURED 2026-12-09 - what a real SINTRAN does when T1 runs out, and it is NOT a poll.**
+   `captures/FRMR-ON-INNAK-2026-08-08/frmr-on-innak.pcapng`, port 10364 = D100's HDLC 1
+   (real SINTRAN), port 28910 = our relay. Frame numbers as tshark counts them, no filter:
+   frame 365 (68.06 s) D100 sends I-frame control `0x20` (`09 20 21FE 0017 ...`); frames 381,
+   385, 389, 393 (70.04, 72.01, 74.04, 76.01 s) the SAME frame byte for byte, every ~2 s -
+   one send plus four resends; frame 397 (77.98 s) the next I-frame, control `0x22`; frame 401
+   (79.96 s) SABM (`01 3F`). D100 sends no RR or RNR with P=1 anywhere in this stretch.
+   LIMIT: our side answered every one of those frames with FRMR (frames 367, 383, 387, 391, 395,
+   399), so this is SINTRAN's T1 behaviour against a peer that rejects, not against a silent
+   peer, and it is one capture. Whether RetroIO's `OnT1Expiry` still polls was NOT re-read for
+   this note (retroserver reports RetroIO commits 3c7bb865 and 266724cf changed it - not checked
+   here). Item 5 (answering a received poll) is unchanged: no capture of SINTRAN receiving or
+   ignoring a poll has been checked yet.
+
 5. **P=1 answered with F=1 and current N(R).** `HandleSupervisory` / `HandleInformation` emit
    RR(F=1) when `frame.PollFinal`. Test: `LapbLayerTests.ReceivedPoll_AnsweredWithFinal`,
    `LapbConformanceVectorsTests.S6`.
