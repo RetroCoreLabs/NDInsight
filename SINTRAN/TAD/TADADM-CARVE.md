@@ -498,6 +498,17 @@ TADADM receives the connect request (its XMSG name `*TADADM`) and calls `INIBDR`
   routine SLV1x; words 5..8 are the ones passed to StartLevel10Routine). That makes word 0 most likely a
   plain value, not an address - a GUESS, NOT VALIDATED. Words 5..8 have no K03 name; finding them in the
   source the SINTRAN K image was built from would name them.
+- **Code-5 check 0x99bb, RE-READ 2026-12-09 in Ghidra (corrects the entry below):** helper 0x9006
+  (GetField) returns A = the field at the offset in the word after the call, from the datafield in B;
+  when bit 11 of word 3 of B is set it reads it from PHYSICAL memory (LDATX) at page (word -4) SHR 6,
+  offset (word -3) + field offset. Helper 0x9070 (GetPartnerDatafield) returns B = word **12B** of B
+  (LDX 0xa,B), or with bit 11 set the physical word at offset (word -3)+1; X = the old B. 0x99bb:
+  GetPartnerDatafield, GetField -10B of the PARTNER; 0 -> pass. Else back to the own datafield (COPY
+  SX DB), GetField 5 (bit 11 set) or 50B (clear) of the OWN datafield, AND 377B, pass if >= 3 (SKP IF
+  DA GRE ST with T=3; GRE = signed greater-or-equal, ND-100 manual). Plain return = refuse = code 5.
+  The earlier text ("field 1", "above 3", the 5/50B read on the partner) was wrong. Field names from
+  the M table (12B DFOPP, -10B BRKTAB, 5 OSVTPN = partner's SINTRAN version and TAD protocol number)
+  are NOT VALIDATED for K. Comments set in Ghidra at 0x9006, 0x9070, 0x99bb.
 - **Refusal code 5, READ 2026-12-07 (TADADM K, Ghidra, re-read by me):** the connect code calls
   SendHeaderToTadPeer (0x9a70) at 0x98b3; its middle exit (0x98b5) jumps to 0x98cd, which writes 5 into
   the 0x95D5 refusal block. That exit is taken only when 0x99bb returns without a skip. 0x99bb calls

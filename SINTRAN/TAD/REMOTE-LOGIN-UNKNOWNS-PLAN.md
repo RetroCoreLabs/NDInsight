@@ -70,7 +70,9 @@ Needs: a free terminal on D102 and D100; no debugger. Step 2 may need Ghidra (as
 ## U2 - Refusal code 5: what the fields 0x99bb tests are
 
 The code path is READ (TADADM-CARVE.md): code 5 = 0x99bb refused, on fields -10B and 5 or 50B of the
-datafield that field 1 of the TAD datafield points to. Left: name those fields for version K. Steps:
+datafield that field 1 of the TAD datafield points to. RE-READ 2026-12-09 (TADADM-CARVE.md): partner
+via word 12B, partner's -10B, then OWN field 5 or 50B, pass if low byte >= 3. Left: name those fields
+for version K. Steps:
 1. Read 0x99bb's fields live on D102 for a free TAD and an in-use TAD (`@LOOK-AT RESIDENT`), so the values
    show what they are. Leave terminal 8 on D102 alone (retrocore-term's test).
 2. Or provoke it: a full 7CORQ for a TAD in use, on lane 2 (ask sintranx / nd-lang).
