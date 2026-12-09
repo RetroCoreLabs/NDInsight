@@ -533,3 +533,6 @@ follows from the code; only the 07E2 -> 97A4 entry has been seen taken.
   So a connection is allowed between 2 and 15 outstanding 07F0 requests, depending on record[2]. NOT VALIDATED: which half of
   the multiply the code uses, the exact clamp edges, and what record[2] means. The live value has not been measured; one DAP
   read of D-space C2E3 on a running copy would settle it.
+- **A refused 07F0 gets no reply** (0x9841, read from the code). The path calls `fa_release_message` (0x8B7D), which only
+  does XFREL (XMSG function 3) on the message and returns. So a client that sends the wrong request number, or that has run
+  out of its count, sees **silence**, not an error. This is the same symptom as a stall. Not seen running yet.
