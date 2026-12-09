@@ -20,6 +20,7 @@ This folder contains official Norsk Data documentation for the COSMOS network so
 | [ND-30.067.1 EN COSMOS Network Monitor Operators Guide.md](<ND-30.067.1 EN COSMOS Network Monitor Operators Guide.md>) | COSMOS network monitor operators guide (ND-30.067.1) |
 | [ND-60.163.4 EN COSMOS User Guide.md](<ND-60.163.4 EN COSMOS User Guide.md>) | COSMOS user guide — end user documentation (ND-60.163.4) |
 | [ND-60163-03-EN COSMOS User Guide.md](<ND-60163-03-EN COSMOS User Guide.md>) | COSMOS user guide, earlier edition 03 (ND-60.163.03) — kept beside edition 4 |
+| [COSMOS-USER-COMMANDS-COMPACT.md](COSMOS-USER-COMMANDS-COMPACT.md) | Compact reference of every COSMOS user command (CONNECT-TO and the rest), taken only from the ND-60.163.4 user guide, with page references; item ids (CT1, RF5, ...) match the coverage matrix in the nd-lang repository |
 | [ND-60.227.1 EN COSMOS X.25 Programmer Guide.md](<ND-60.227.1 EN COSMOS X.25 Programmer Guide.md>) | COSMOS X.25 programmer guide — X.25 application development (ND-60.227.1) |
 | [ND-60164-3-EN  COSMOS Programmer Guide.md](<ND-60164-3-EN  COSMOS Programmer Guide.md>) | COSMOS programmer guide — general network programming (ND-60164-3) |
 | [ND-860284-1-EN COSMOS TELNET-FTP Client User Guide.md](<ND-860284-1-EN COSMOS TELNET-FTP Client User Guide.md>) | COSMOS TELNET-FTP client user guide — TCP/IP services (ND-860284-1) |
@@ -38,6 +39,7 @@ This folder contains official Norsk Data documentation for the COSMOS network so
 ### User Documentation
 - **ND-60.163.4** — End user guide for COSMOS network services
 - **ND-60.163.03** — Earlier edition of the same user guide
+- **COSMOS-USER-COMMANDS-COMPACT** — Compact command reference drawn from ND-60.163.4
 
 ### Programmer References
 - **ND-60164-3** — General COSMOS network programming
