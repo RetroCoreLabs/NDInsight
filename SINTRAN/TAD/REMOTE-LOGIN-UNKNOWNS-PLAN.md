@@ -29,6 +29,13 @@ SetRemoteAccess (1 = remote access ON, per the MON 316B contract); with the othe
 routine would belong to SET-LOCAL-MODE, which contradicts it. So the layout holds and
 **START-TADADM** is the command that reads the user entry and fills 7PASS.
 Still OPEN: WHICH user (the name at 0xB305 is empty in the saved image).
+MEASURED 2026-12-09 on a private D100 copy (SINTRAN K), after SYSTEM typed START-TADADM (no reply,
+back to @), DAP read with PIL 3's instruction page table (checked: 0x1C16.. reads B24A B305 0B8B 1BEB
+9001, as in the carve): 0x1BE9 (saved L) = 0x9A6F = the return address after S3COM's JPL at 0x9A6E -
+so START-TADADM DID run this routine; 0x1BEB (SINADD word 0) = 0x0000, the rest of the list as in the
+carve. The RUSER buffer 0xB24A reads FFFF and 0xB305 does not hold a name in that address space, so
+MON 44B's buffer and name live in another page table (the caller's); which user is still OPEN.
+SYSTEM on this pack has no password, which fits 0 but does not prove it is SYSTEM's entry.
 
 What we know: TADADM's link entry (0x9001 -> 0x95E2) gets a pointer to SINTRAN's SINADD array in T and
 copies word 0 to 0x910C. The name SINADD is in neither NPL source set; the only hit in the SINTRAN image
