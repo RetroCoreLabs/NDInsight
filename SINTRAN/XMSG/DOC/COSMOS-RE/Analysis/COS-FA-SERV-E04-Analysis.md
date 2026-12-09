@@ -500,3 +500,14 @@ what the CPU manual says. **This corrects 13.1:** there is no "+1". My earlier t
 
 Both table limits (C032 and C043) are 000F. What is measured is the words themselves. Which message kind takes which entry
 follows from the code; only the 07E2 -> 97A4 entry has been seen taken.
+
+### 13.3 The 07F0 header handler at 0x982A (read from the code, 2026-12-09; not yet seen running)
+
+- It takes a 3-bit connection state from record word 0x0A, bits 15..13. Only some states get past the check at 982E-9833.
+  Which states exactly is NOT VALIDATED; the skip senses still have to be checked.
+- It compares a 7-bit field of the FA header (word 2, bits 14..8) with the high byte of record word 0x0F. It also requires
+  the low byte of word 0x0F to be non-zero. If both hold, the request is accepted at 0x9852. Otherwise it goes to a refusal
+  path at 0x9841; what that path sends is NOT READ.
+- `conn_record_clear` (0x8F33) zeroes both bytes of word 0x0F when a connection record is set up. The code that later sets
+  word 0x0F has NOT been found: there is no other word store to it, so a byte store is the next thing to look for.
+- What the 7-bit number means is NOT VALIDATED. A sequence or conversation number is only a guess.
