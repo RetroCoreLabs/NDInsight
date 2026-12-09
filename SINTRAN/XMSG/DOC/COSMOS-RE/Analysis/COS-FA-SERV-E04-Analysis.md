@@ -227,3 +227,39 @@ fragment but has its own prologue and literal pool, so it is a real function.
 `(entry, cursor-triple, length, 1)`. That is hard to square with the name
 `fa_parse_request_params`. It looks like a bidirectional tagged-field codec taking a direction or
 mode flag, used for both parsing and emitting. Verify before relying on the current name.
+
+## 7. The 8-byte message header and the "token" word (READ 2026-12-09)
+
+Read in Ghidra (project MAC-BPUN, program COS-FA-SERV-E04.PROG; addresses are word addresses).
+
+Every FA message starts with an 8-byte header of four words, H0..H3. The server builds it in a
+local buffer, copies the 8 bytes into the message (`0x8b40`/`0x8bac`) and then sends with
+`fa_send_message` (`0x8be7`) -> send wrapper (`0xa094`: XMSG function 8 XFSCM, then 12 XFSND at
+`0xa15f`). XMSG function numbers are DECIMAL in `XMSG-VALUES-L.SYMB` (the table has 8 and 9).
+
+H0 is always built the same way: byte 0 = 7, a 4-bit type nibble shifted in from A, and a low
+nibble that is either cleared or taken from the entry:
+
+| Builder | Type nibble | H0 | H3 | Matches capture |
+|---|---|---|---|---|
+| `0x891a` reply | F | `07F0` (low nibble cleared) | **not written** | reply `07F0 ...` |
+| `0x8544` | D | `07Dn`, n = low nibble of entry[+0xF] | `6400` (0x64 in high byte) | ConnectConfirm `07D2` |
+| `0x8702` | 8 | `078n`, n = old byte | `8000` | - |
+| `0x9519` | 8 | `0780` (cleared) | caller byte 0x80 / 0x81, low byte 0 | Release shape `0782 .. 8000` (low nibble differs, OPEN) |
+
+The reply builder at `0x891a`:
+
+- H1 = entry[+6], the peer's conversation number.
+- H2 bit 15 = 1 when local `-0x73,B` is non-zero AND the word at `-0x77,B` is 1, else 0;
+  bits 8-14 = the low 7 bits of the HIGH byte of entry[+0xE]; low byte 0. This is the
+  `8000` / `8100` seen on the wire.
+- **H3 (the word captures show as `9081`, `90BB`) is never written.** The header buffer is at
+  `B-0x68`, so H3 is `B-0x65`. No `STA -0x65,B` (`09 9B`), `STZ -0x65,B` (`01 9B`) or
+  `STD -0x66,B` (`21 9A`) exists anywhere between `0x885f` and `0x8970` (byte search over the
+  whole program, every hit listed and checked by address). The writes through the header
+  pointer in `0x892c..0x8954` touch only H1 and H2.
+
+So, as far as this read goes, the server sends whatever was left on its stack in that word.
+That fits the captures: the same server sent `9081` in one session and `90BB` in another.
+NOT VALIDATED: an indirect store to `B-0x65` through some other pointer was not ruled out by
+reading every instruction of the routine; a live read of the stack before a reply would settle it.
