@@ -301,3 +301,15 @@ sample. A second sample (another directory index, expect W3 = 2502 octal = 0x054
 GDIEN code (FILSYS 107111B) would settle it. The FA server does not build these bytes itself: none of D001/0240/0540
 appears as a constant in COS-FA-SERV-E04 (byte search, 2026-12-09); earlier carving shows GDIEN moves the 42 bytes as
 one block.
+
+**Where the 42 bytes come from - READ in the kernel (2026-12-09).** L-VSX-500 carve, segment 006-S3FS:
+
+- GDIRA (030225B): `RADD CLD SA DX` / `RADD CLD ST DA` / `MPY 4` / `ADD 4` / `SWAP SX DA` / `EXIT`, followed by the
+  two constants 030233B = 000030B (24) and 030234B = 130143B. Address of directory entry n = n x 24 + 130143B. So SINTRAN
+  holds an in-memory DIRECTORY TABLE of 24-word entries.
+- GDIEN get-entry path (107213B-107215B): calls GDIRA then `SAT 25`, i.e. 21 words = 42 bytes. MON 244 returns the
+  first 21 of the 24 words.
+- So bytes 0-9 are kernel table words, not disk data; bytes 10-41 are the master-block copy the kernel keeps in the
+  same entry. W3 = 2500B for entry 0 fits a per-entry semaphore number (2500B + 2n directory, +1 bit file - manual
+  page 614), still NOT VALIDATED for n > 0. The table at 130143B is live memory, not in the carve; reading it on a
+  running machine (`@LOOK-AT`) would settle every head word.

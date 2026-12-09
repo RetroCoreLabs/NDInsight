@@ -254,7 +254,9 @@ individually verified are marked so in their phase.
 | 107401B / 107403B | `RESDI` / `RELDI` | Reserve / release directory |
 | **136741B** | **`CRDIR`** | **Create directory** - lays down label + bit/object/user files (Phase 7) |
 
-Directory datafield accessors (offset getters into the directory DF, 43263B-43775B):
+CORRECTED 2026-12-09: the symbols below were listed here as "directory datafield accessors". They are NOT code: the
+words at 43263B decode as ASCII text ("SA" then "DEVICE NAME: '" from 43263B-43272B), so these are message strings
+in the FILSYS segment. The symbol names stay listed because they are real FILSYS symbols:
 `DDEVN DLOGU DFRFL DUSEN DSPAC DNUSE DPASS DACCE DFNAM DPAGE DNFIL DDVNU DOBJI DBLSZ DBYTP DOUTF ...`
 
 ### Object entry
