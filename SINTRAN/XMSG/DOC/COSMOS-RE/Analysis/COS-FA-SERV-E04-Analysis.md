@@ -456,3 +456,23 @@ No server message of type 078x appears in libxmsg's five FA capture files (hdlcg
 client 07F0 in those captures has 0xD7 or 0x00 at body byte 6. The only message with 0x64 there is the server's 07D2 confirm,
 6400 in 5 of 5. So the 8 bytes the server tests are probably not the body bytes 0-7 that libxmsg decodes. This is NOT
 VALIDATED, and it depends on the start position above.
+
+### 13.1 MEASURED 2026-12-09: the 0x64 check is on the connect letter (contradiction resolved)
+
+This was measured on a private copy of D100: its own ports, no Ethernet, the copy's boot log showing "Link started, LUN 1362B"
+and "START COSMOS BASIC MODULE". hdlcgw's FA client sent the connect letter over HDLC-2, and a DAP breakpoint at 0x97A4 hit with:
+- record 0x9081;
+- message handle 0xE395;
+- length 12;
+- the 8-byte header **`07 E2 00 00 00 02 64 00`**.
+
+These are the connect letter's body bytes 22-29, `07E2 | 0000 | 0002 (client word) | 6400`. What this settles:
+
+- **0x97A4 handles the FA header that sits inside the connect letter.** It does not handle a 07F0 request. The letter's `6400`
+  satisfies the 0x64 check. If the value is anything else, the server answers with the 078x / 0x82 message built at 0x9519
+  (read from the code, not measured).
+- **The intake read resumes at letter byte 22.** The XROUT path (message type 2, 0x7F81) had already read the start of the
+  letter, so the XFREA with DISP = -1 continued from there. This is what the manual says that call does.
+- **The jump table at 0x979E is indexed by nibble + 1 from BANK2:C033.** Nibble 14 (`E2`) reached C042 = 0x97A4, so the
+  mapping in section 13 is wrong by one. By the same rule 07F0 (nibble 15) goes to C043 = 0x982A; that is NOT measured.
+- **The `6400` in hdlcgw's connect letter is checked by the real server.** A client must send 0x64 at letter byte 28.
