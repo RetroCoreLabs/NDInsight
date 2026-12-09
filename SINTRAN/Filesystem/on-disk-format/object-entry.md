@@ -363,3 +363,23 @@ The carved `41B-ReadObjectEntry` (`ROBJE`) worker reads an object entry via
 **Provenance:** real bytes `SMD0.IMG`; reader `object_entry.c`/`.h`; cross-reader
 `ndtool --stat`; producer `006-S3FS` `ROBJE`/`COBJE`/`WOBJE`.
 </content>
+
+## Live values from a running SINTRAN (2026-12-09)
+
+COS-FA-SERV-E04 sends a file's object entry in its file-information reply (string `B0 40`, 64 bytes). Two captures of
+the same file, `(..)PATCH-FILE:OUT` on D102, in libxmsg `extras/tests/vectors/fa_list_d100_d102.h` (listing, 02:20:10)
+and `fa_read_d100_d102.h` (during a read, 02:29:13). Only these fields differ:
+
+| Bytes | Field | Listing | During read |
+|---|---|---|---|
+| 0-1 | header | `9000` | `9303` |
+| 30-31 | device number | `0000` | `0240` (1100B) |
+| 36-37 | `current_open_count` | `0000` | `0001` |
+| 38-39 | `total_open_count` | `0001` | `0002` |
+| 44-47 | last read date | `00000000` | `C20812A3` |
+| 60-63 | file pointer | `400078DA` | `40008F82` |
+
+Byte 56-59 is `000045F0` in both (17905 bytes). This gives measured values for the INFERRED device-number and open-count
+rows above; it does NOT prove what each value means. That opening the file causes the differences is NOT VALIDATED (the
+captures are 9 minutes apart). Why the file pointer differs is NOT KNOWN. Source analysis:
+`../../XMSG/DOC/COSMOS-RE/Analysis/COS-FA-SERV-E04-Analysis.md` section 11.
