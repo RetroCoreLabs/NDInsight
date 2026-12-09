@@ -55,6 +55,22 @@ Each item answers YES with the code location and the proving test.
    RR(F=1) when `frame.PollFinal`. Test: `LapbLayerTests.ReceivedPoll_AnsweredWithFinal`,
    `LapbConformanceVectorsTests.S6`.
 
+   **MEASURED 2026-12-09 - a real SINTRAN does NOT answer a poll with F=1.** Port 10364 =
+   D100's HDLC listener (each capture's own SESSION-NOTES.md). Frame numbers as tshark counts
+   them, no filter. Control byte: RR = low bits `01`, P/F = `0x10`.
+   - `captures/FA-OPERATIONS-2026-08-08/fa-ops.pcapng`: frame 75 (38.75 s) we send RR P=1
+     (`09 31`); D100's next frame is 79 at 92.16 s, an I-frame `0x22` (P/F clear). Frame 93
+     (122.31 s) RR P=1 (`09 71`); D100's next frame is 95 at 212.43 s, I-frame `0x66`.
+   - `captures/TRANSIT-PROVEN-2026-08-08/transit-proof.pcapng`: frame 485 (109.16 s) RR P=1
+     (`09 F1`); D100's next is 487 at 117.86 s, I-frame `0x6E`. Frame 507 (147.94 s) RR P=1
+     (`09 71`); D100's next is 509 at 157.66 s, I-frame `0xE6`.
+   In all four, D100 sends nothing with F set; it answers tens of seconds later with ordinary
+   I-frames. Its RR frames in the same captures (frame 91 `0x61`, frame 505 `0xE1`) have F
+   clear and follow our I-frames, not our polls. So the "P=1 MUST be answered with F=1" rule
+   above is the standard, not SINTRAN; whether OUR side must still answer a poll FROM SINTRAN
+   is a separate question - no capture of SINTRAN sending P=1 has been checked.
+   Found by retroserver, each frame decoded again here before writing.
+
 6. **On SABM (sent/received/mid-session) V(S)/V(R)/V(A) reset to 0 and queue cleared; NO
    adopt-peer-sequence path.** `Reset` is called on UA-accepted and on every received SABM;
    sequence adoption was removed. Test: `LapbLayerTests.MidSessionSabm_ResetsButStaysConnected`,
