@@ -364,3 +364,25 @@ run and one byte search were checked.
 The file-information values 0240 and 45F0/45F1 are not constants in the program (section 9 searches). GUESS, NOT
 VALIDATED: they are copied from the object entry that MON 215B GetObjectEntry returns. To check: trace the caller of
 0x7806 into the reply builder.
+
+## 11. The file-information reply carries the 64-byte object entry (2026-12-09)
+
+In libxmsg's captured vectors the reply string `B0 40` (64 bytes) is the file's NDFS object entry, laid out as
+`../../../../Filesystem/on-disk-format/object-entry.md` section 3 (name `PATCH-FILE'`, type `OUT'`, dates, pages, bytes-1 all
+in place). Two samples of the same file (D102 server, 2026-08-04):
+
+| Bytes | Field | Listing 02:20:10 | During read 02:29:13 |
+|---|---|---|---|
+| 0-1 | header word | `9000` | `9303` |
+| 30-31 | device number | `0000` | `0240` (1100B) |
+| 36-37 | current open count | `0000` | `0001` |
+| 38-39 | total open count | `0001` | `0002` |
+| 44-47 | last read date | `00000000` | `C20812A3` |
+| 56-59 | bytes in file - 1 | `000045F0` | `000045F0` |
+| 60-63 | file pointer | `400078DA` | `40008F82` |
+
+All other bytes equal. The `45F1` seen after tag `A4 0000` elsewhere is the real byte count (stored value + 1).
+The server reads entries with MON 215B (wrapper `fa_get_object_entry` 0x035E); that this wrapper feeds THIS reply is NOT
+traced. Why the file pointer differs is NOT KNOWN. That opening the file is the only cause of the other differences is NOT
+VALIDATED (9 minutes and other traffic between the samples) - but it gives live values for the fields object-entry.md
+marks INFERRED (device number, open counts).
