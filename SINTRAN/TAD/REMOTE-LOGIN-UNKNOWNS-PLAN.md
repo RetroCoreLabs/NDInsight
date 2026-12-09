@@ -156,6 +156,13 @@ Steps:
    only cmpi.w on (0x2e,..) is 0x14a24 on (0x2e,A6), a stack frame. So no plain read of word 27 was
    found. Other addressing forms (index, word moved as part of a long) were NOT covered - not proof.
    Word 27 may be written and never read (both SINTRAN and the card) - GUESS, NOT VALIDATED.
+   Tried 2026-12-09: a wider scan of TCP-SER-B0-D02.BIN looked for any 68000 instruction whose source or move
+   destination is (0x2E,An). It found 243 places, nearly all on A6 (stack frames). The control FAILED: the known writer
+   at 0x1C8A4 was not among them, because an immediate operand sits between its opcode and the 0x002E. So a byte scan
+   cannot settle this, and a scan that misses the known writer proves nothing either way. The way to settle it is a
+   READ watch on the mailbox's word 27 in ND memory during a telnet login, since the card reaches it through the bus.
+   That is blocked: on the TCP-M copy RetroCore's DAP answered "No valid data breakpoints could be set" for every
+   address form tried. U4 word 27 stays OPEN until RetroCore's ND machine takes a data breakpoint.
 2. Find in the card's program (as U3 step 2) what it writes there. MBSID suggests "session id" - a GUESS,
    NOT VALIDATED.
 
