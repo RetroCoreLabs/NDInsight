@@ -128,7 +128,7 @@ emulation:
     sends for a remote GetDirEntry (one routine, mon_file_directory_entry, the owner's decision
     2026-12-09): the name PACK-ONE' in bytes 10 to 25, 0 in bytes 0 to 9 and 26 to 37, the free
     pages (a ceiling of 524288 pages of 2048 bytes less the pages of the host files) in bytes 38
-    to 41, high word first. A directory index other than 0 stops by name. The ND-500 entry gives -1.
+    to 41, high word first. A directory index other than 0 stops by name. The ND-500 entry stops by name (no ND-500 form measured; it gave -1 before).
   verified:
     - claim: "Directory 0 on the lane-2 pack: skip, A 1, PACK-ONE' in words 5 to 9 (ndmonlib gives the same name and flag)."
       evidence: "nd-lang tools/image/nd100-probes/MONWE.MAC row e (nd-lang docs/measurements/nd100-calling-forms-batch4-2026-12-09.md); ndmonlib test_mon_handlers test_nd100_batch4"
