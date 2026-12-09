@@ -707,6 +707,16 @@ and `41285655`.
   frame cells B-35, B-36, B-37, B-40, B-75, B-140; lane 2 accepts lower case and a mode-job
   space after `@` differently from what the bytes suggest (to be settled by running the code).
 
+### 4b3. Time slicer RTSLI and the LIST-SERVERS table, 2026-12-09
+
+- `tools/sintran-segment-carver/versions/L-VSX-500/re/RTSLI/README.md`: RTSLI's RT description `012351B`
+  and the tables `006635B`-`007153B` in `044-S3IDPIT`, the slicer body `STSLI 042107B`-`042332B` in
+  `025-S3IRPIT` (byte-read), the per-program record (`GTSLT`, 5 words) and the list (`DTSLP`). The idle
+  BAKnn priority 100B is the generated RT description's. Open: what starts RTSLI, who sets the break and
+  escape bits.
+- `.../re/command-processor/LIST-RT/README.md` section 4a: LSSRV's table at `106660B` is S3CP's server
+  table (six RT descriptions, matches lane 2), not XMSG's name table; the old "all 0" line was wrong.
+
 ### 4c. DEFERRED (explicitly not now)
 
 - The 87 stale-dispatch ND-100 folders; the 34 `WORKER CHANGED` folders; the 94 missing folders.
