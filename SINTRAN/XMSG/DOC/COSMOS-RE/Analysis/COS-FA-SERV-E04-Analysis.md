@@ -571,3 +571,11 @@ follows from the code; only the 07E2 -> 97A4 entry has been seen taken.
   - 9 of 10 listings passed. Neither failure was a request-number fault:
     - one run broke at the link layer: the machine repeated its last frame four times and then sent SABM;
     - one run got no answer to the connect letter at all.
+- **Correction to the state reading above: a received 07Dx moves state 2 -> 4, not 3 -> 4** (0x98DF, read from the raw
+  words). It refuses silently in any state other than 2. The received connect letter sets state 3, so 07Dx cannot be the
+  step that unlocks 07F0s for an incoming connection. This also explains why hdlcgw's clients (which never send 07Dx)
+  are served.
+  - Reading, NOT VALIDATED: state 2 is E04's own outgoing connect, where E04 acts as a client to another file server,
+    and the 07Dx is that server's 07D2 confirm.
+  - Still NOT FOUND: how an incoming connection goes from 3 to 4 or 5. There are no other `SAA 4/5; LDX -0x7A,B` writes,
+    so it uses a different code form. The likely place is where E04 sends its own 07D2; that is a guess.
