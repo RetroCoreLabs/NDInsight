@@ -476,3 +476,27 @@ These are the connect letter's body bytes 22-29, `07E2 | 0000 | 0002 (client wor
 - **The jump table at 0x979E is indexed by nibble + 1 from BANK2:C033.** Nibble 14 (`E2`) reached C042 = 0x97A4, so the
   mapping in section 13 is wrong by one. By the same rule 07F0 (nibble 15) goes to C043 = 0x982A; that is NOT measured.
 - **The `6400` in hdlcgw's connect letter is checked by the real server.** A client must send 0x64 at letter byte 28.
+
+### 13.2 MEASURED 2026-12-09: the two dispatch tables, read live from the running server
+
+The tables were read with DAP straight from the server's data memory, on a private D100 copy, while the server was stopped at
+its receive routine (0x8C5D). N is the top nibble of header byte 1. The indexed jump takes entry = table base + N, which is
+what the CPU manual says. **This corrects 13.1:** there is no "+1". My earlier table labels were shifted by one entry.
+
+| N (header) | Intake table, entry C044+N | Header table, entry C033+N |
+|---|---|---|
+| 0 | 9B14 | 9A92 |
+| 1 | 9AFE | 9A13 |
+| 2 | 9AFE | 9A6B |
+| 3-7 | 9B14 | 9A92 |
+| 8 | 9AE1 | 994F |
+| 9 | 9B14 | 9A92 |
+| 10 | 9AFE | 98B1 |
+| 11 | 9B14 | 9A92 |
+| 12 | 9AFE | 99FF |
+| 13 (07D2) | 9AD4 | 98DF |
+| 14 (07E2) | 9AC8 | 97A4 (the 0x64 check, hit measured in 13.1) |
+| 15 (07F0) | 9AFE | 982A |
+
+Both table limits (C032 and C043) are 000F. What is measured is the words themselves. Which message kind takes which entry
+follows from the code; only the 07E2 -> 97A4 entry has been seen taken.
