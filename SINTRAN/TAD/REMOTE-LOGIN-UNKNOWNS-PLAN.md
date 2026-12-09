@@ -153,10 +153,14 @@ Steps:
    is OPEN - GUESS, NOT VALIDATED: the card, or code in the missing part. Next: read them on a running
    machine with @LOOK-AT on the right space, or set a DAP write breakpoint (needs Ronny's OK).
 
-## Debugger steps (Ronny's answer 2026-12-08: do them only while he watches the RetroCore console)
+## Debugger steps
 
-- U1: DAP instruction breakpoint at 0x9001 on D100 (port 4100), then one CONNECT-TO D100; the stop shows
-  the caller. RetroCore breakpoints cannot be removed and fire in any program at that address.
+- U1 MEASURED 2026-12-09 on a private copy of D100 (SINTRAN K, own ports, Ethernet off; Ronny's OK): DAP
+  breakpoint at 0x9001 (entry 110001), then CONNECT-TO D100 from the copy itself ("REMOTE AND LOCAL
+  SYSTEMS ARE THE SAME", TAD 775): the connection was made and 0x9001 was NOT hit. Control: a breakpoint
+  at 0x98b3 (TADADM's connect code, the SendHeaderToTadPeer call) WAS hit on the next CONNECT-TO, so
+  breakpoints work there. So a local CONNECT-TO does not enter TADADM by 110001. Not tested: a CONNECT-TO
+  from another machine over HDLC/Ethernet, or a START-TADADM command - the caller of 110001 stays OPEN.
 - U5: DAP write watch on the four buffer-size words on the TCP/IP machine, then one telnet session.
 
 ## Order
