@@ -1,6 +1,6 @@
 # Plan: the open questions about SINTRAN remote logins
 
-**Next:** U1 leftover - which user's password (name at 0xB305); U4 - who reads word 27 (=1, constant from card 0x1b8ca); U5 - who sets the buffer sizes. (U3 solved 2026-12-07: MBFLG bit 2 = 5REMC remote connection, from the symbol tables.)
+**Next:** U1 leftover - who writes the name SYSTEM at 0xB305 (measured); U4 - who reads word 27 (=1, constant from card 0x1b8ca); U5 - who sets the buffer sizes. (U3 solved 2026-12-07: MBFLG bit 2 = 5REMC remote connection, from the symbol tables.)
 
 Outstanding work only; delete an item when it is answered and written into RetroIO, the docs and the
 skill file (`xmsg-decode/remote-login-paths.md`). What is already known: [TADADM-CARVE.md](TADADM-CARVE.md)
@@ -29,6 +29,11 @@ SetRemoteAccess (1 = remote access ON, per the MON 316B contract); with the othe
 routine would belong to SET-LOCAL-MODE, which contradicts it. So the layout holds and
 **START-TADADM** is the command that reads the user entry and fills 7PASS.
 Still OPEN: WHICH user (the name at 0xB305 is empty in the saved image).
+MEASURED 2026-12-09 (private D100 copy, SYSTEM logged in on terminal 5): a DAP breakpoint at 0x1C02 (the MON 44B RUSER call) hit
+on START-TADADM with A = 0xB24A (the buffer), X = 0xB305, L = 0x9A6F, T = 1. D-space 0xB305 then held `SYSTEM'`
+(the name ends in an apostrophe). So the routine looks up user SYSTEM, and 7PASS = SYSTEM's password hash.
+Still OPEN: is that name always SYSTEM, or is it the name of the user who typed the command? Only SYSTEM can run
+START-TADADM, so this test cannot tell the two apart. Next: read who writes 0xB305.
 MEASURED 2026-12-09 on a private D100 copy (SINTRAN K), after SYSTEM typed START-TADADM (no reply,
 back to @), DAP read with PIL 3's instruction page table (checked: 0x1C16.. reads B24A B305 0B8B 1BEB
 9001, as in the carve): 0x1BE9 (saved L) = 0x9A6F = the return address after S3COM's JPL at 0x9A6E -
