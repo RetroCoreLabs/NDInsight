@@ -208,7 +208,16 @@ Steps:
   at 0x98b3 (TADADM's connect code, the SendHeaderToTadPeer call) WAS hit on the next CONNECT-TO, so
   breakpoints work there. So a local CONNECT-TO does not enter TADADM by 110001. Not tested: a CONNECT-TO
   from another machine over HDLC/Ethernet, or a START-TADADM command - the caller of 110001 stays OPEN.
-- U5: DAP write watch on the four buffer-size words on the TCP/IP machine, then one telnet session.
+- U5 MEASURED 2026-12-09 on a private copy of the TCP/IP machine (SINTRAN M, ND-Loopback segment, IP set to
+  192.168.199.99 in the copy's own (SYSTEM)AIP-CONFIG/AIP-HOSTS; Ronny's OK). A telnet login to it worked. DAP read of
+  D-space 0x9DB..0x9DE (M06 MTIBS..MTOMA = 4733..4736 octal) while running: **40, 100, 100, 600 octal** (0x20, 0x40,
+  0x40, 0x180). These are:
+   - input buffer start at word 40, input max 100 bytes (64);
+   - output buffer start at word 100, output max 600 bytes (384).
+  This matches the mailbox readings and confirms that the maxima count BYTES. In the saved image the same words are 0,
+  so something fills them at run time. Who writes them is still OPEN: RetroCore's DAP refused a data breakpoint on
+  this machine ("No valid data breakpoints could be set", for both virtual 0x9DB and physical). Next: an instruction
+  breakpoint during a fresh boot, once the writer's code is found, or a restart of the copy with a trace.
 
 ## Order
 
