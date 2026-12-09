@@ -338,3 +338,29 @@ VALIDATED: which constant goes with which branch (code read). Capture match only
 because 0x4104 has been seen on the wire for that case. NOT KNOWN: the meaning of 0x4102, 0x4117, 0x410C, 0x410D,
 0x4142 and of the event kinds; and what puts items on the three lists. The numbers belong to server branches, not to
 request operations - do not build a per-request error table from them.
+
+## 10. The SINTRAN monitor calls the file server makes (2026-12-09)
+
+A run of small call routines at 0x77DB..0x7913 each issue one MON instruction (ND-100 encoding 0xD6nn, nn = call number).
+Read from the bytes; each is labelled `mon_<number>B_<name>` in Ghidra, names from `Developer/MON/calls/`:
+
+| MON | Name | Ghidra | | MON | Name | Ghidra |
+|---|---|---|---|---|---|---|
+| 44B | GetUserEntry | 0x77DB | | 233B | SetTemporaryFile | 0x7873 |
+| 213B | GetDirUserIndexes | 0x77E8 | | 234B | SetPeripheralName | 0x7881 |
+| 214B | GetUserName | 0x77F7 | | 235B | ScratchOpen | 0x7890 |
+| 215B | GetObjectEntry | 0x7806 | | 240B | AppendSpooling | 0x78A3 |
+| 216B | SetObjectEntry | 0x7815 | | 241B | NewUser | 0x78B3 |
+| 217B | GetAllFileIndexes | 0x7822 | | 242B | OldUser | 0x78C1 |
+| 220B | DirectOpen | 0x7833 | | 244B | GetDirEntry | 0x78CF |
+| 221B | CreateFile | 0x7847 | | 250B | GetDefaultDir | 0x78DD |
+| 231B | ExpandFile | 0x7858 | | 252B | BackupClose | 0x78ED |
+| 232B | RenameFile | 0x7866 | | 253B | NewFileVersion | 0x78FF |
+| | | | | 256B | FullFileName | 0x7913 |
+
+There is also a MON 41B (0xD621) at 0xA6D6, not in this run. Not a complete list of every MON in the program: only this
+run and one byte search were checked.
+
+The file-information values 0240 and 45F0/45F1 are not constants in the program (section 9 searches). GUESS, NOT
+VALIDATED: they are copied from the object entry that MON 215B GetObjectEntry returns. To check: trace the caller of
+0x7806 into the reply builder.
