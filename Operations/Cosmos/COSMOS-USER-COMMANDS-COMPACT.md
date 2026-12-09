@@ -156,3 +156,19 @@ read/write or random read/write/append, or a SINTRAN command that does not accep
 - Default file type: `:DATA` in CREATE-FILE (p. 30), `:SYMB` in TRANSFER-FILE (p. 53).
 - Brackets: the examples mix `( )` and `[ ]` (and `{ }` on p. 66); OCR may have changed some of them. Check against
   the scan before relying on square brackets.
+
+## 6. What lane 2 printed where it differs from the manual
+
+Measured 2026-12-09 on SINTRAN III VSX/500 L in the nd100x emulator (no real hardware), program
+`COS-CONN-TO-E02:PROG`; full transcript in nd-lang `docs/measurements/cosmos-user-commands-lane2-2026-12-09.md`.
+The emulated real system decides where it differs from the manual.
+
+- CT1: banner `COSMOS CONNECT-TO PROGRAM VERSION - E02 , September 25, 1987` (manual: version D).
+- CT3: lines indented four spaces; `(REMOTE AND LOCAL SYSTEMS ARE THE SAME)` for a connection to itself;
+  `LOCAL CHARACTER IS : 0 (ascii value)`.
+- CT6: one local character prints nothing; the manual's `-- To disconnect, RETYPE local-character --` is not in E02.
+- CT9: same words, indented, `seconds.After` with no space.
+- RF1-RF19: every file command takes `SYS(USER).NAME`, `SYS.NAME` and `.NAME` as remote, even with no XMSG system
+  defined; on a pack without the file-access segments the answer is `FILE-ACCESS REENTRANT SEGMENTS NOT LOADED`.
+- RF17: prompts `REMOTE SYSTEM NAME:`, `USER NAME:`, `PASSWORD:`, `PROJECT PASSWORD:`; an unknown system is taken
+  without a word. SET-REMOTE-MODE and SET-LOCAL-MODE print nothing.
