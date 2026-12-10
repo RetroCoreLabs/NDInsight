@@ -45,7 +45,11 @@ printer.
 - The error-number -> text index in `014-S3ERRP` (texts of 341B/342B/343B are only adjacent strings).
 - Resident `015772` (JABOR): what it does after ILLEGAL COMMAND / in a job.
 - BATCH and APPEND-BATCH bodies; the code that sets B-103 := 1 (`0617xx`).
-- RECOVER's program-file path `070374` and the reentrant start `070213`.
+- RECOVER: the program-file path is read in S3CP to the resident calls (`S3CP-PARSER/RECOVER-AND-CC.md`
+  section 2a, `070374`-`070466`); the resident routines it calls (`021140`, `015435`, `013641`, `013637`),
+  MON 167/117's part, and who sets B-174 are not read. Reentrant start `070213`: `REENTRANT-START/`.
+- Lane-2 bytes for E1 (MODE jobs, batch jobs, program start), recorded with sintranx `tools/bak_compare.py`:
+  nd-lang `tests/bak-corpus/` (nd-lang 262e9908).
 - Who sets B-35, B-36, B-37, B-40, B-75 and B-140 (all zero in the carve).
 - Lane 2 vs bytes: "space after @ runs nothing" (job path) against SCAB skipping spaces (terminal path);
   lower case accepted on lane 2 against CLASS accepting only `A-Z`.
