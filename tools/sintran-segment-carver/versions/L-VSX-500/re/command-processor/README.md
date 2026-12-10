@@ -45,11 +45,13 @@ printer.
 - The error-number -> text index in `014-S3ERRP` (texts of 341B/342B/343B are only adjacent strings).
 - Resident `015772` (JABOR): what it does after ILLEGAL COMMAND / in a job.
 - BATCH and APPEND-BATCH bodies; the code that sets B-103 := 1 (`0617xx`).
-- RECOVER: the program-file path is read in S3CP to the resident calls (`S3CP-PARSER/RECOVER-AND-CC.md`
-  section 2a, `070374`-`070466`); the resident routines it calls (`021140`, `015435`, `013641`, `013637`),
-  MON 167/117's part, and who sets B-174 are not read. Reentrant start `070213`: `REENTRANT-START/`.
+- RECOVER: program-file path and the resident routines read (`S3CP-PARSER/RECOVER-AND-CC.md` sections 2a,
+  2b; B-174 is set by the entry: 0 `(`, 1 unknown word, 2 PLACE-PROGRAM, 3 the log-in start `070575`).
+  Not read: `004735`, `002063`, `004116`, `014220` (the loader's helpers). Reentrant start: `REENTRANT-START/`.
+- APPEND-BATCH and the queue ring: `MODE-BATCH/APPEND-BATCH-103354.md` (outline, partly read); the batch
+  log-in sits after LOGIN `060616` (B-103 := 1 at `061721`), its entry and who reads the queue: not read.
 - Lane-2 bytes for E1 (MODE jobs, batch jobs, program start), recorded with sintranx `tools/bak_compare.py`:
-  nd-lang `tests/bak-corpus/` (nd-lang 262e9908).
+  nd-lang `tests/bak-corpus/` (nd-lang 262e9908; batch1 recorded twice, nd-lang 4f8109a8).
 - Who sets B-35, B-36, B-37, B-40, B-75 and B-140 (all zero in the carve).
 - Lane 2 vs bytes: "space after @ runs nothing" (job path) against SCAB skipping spaces (terminal path);
   lower case accepted on lane 2 against CLASS accepting only `A-Z`.

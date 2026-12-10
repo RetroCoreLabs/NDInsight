@@ -17,6 +17,7 @@ name from `SINTRAN/NPL-SOURCE/SYMBOLS/L07/SYMBOL-1-LIST.SYMB.TXT` (a hint), **[i
 | `NWBPA-042452.md` | the end of one MODE level: close its files, go back to the saved ones |
 | `ABORT-JABOR-015772.md` | the abort: ILLEGAL COMMAND / MODE STACK OVERFLOW -> JABOR -> `*** BATCH JOB ABORTED ***` -> unwind all |
 | `BATCH-103047.md` | BATCH, the batch table, ABORT-BATCH head, the batch end - PARTIAL |
+| `APPEND-BATCH-103354.md` | APPEND-BATCH, the queue entry as a byte ring (words 14, 15, 20, 21 of the record), where the batch log-in sits - PARTIAL |
 | `TEST-VECTORS.md` | job files with the exact output of lane 2; the 8 COSMOS mode files |
 
 Corrections to the older notes in `..`: `ITEM1` and `ITEM4` read `JAF` the wrong way round in two places.
@@ -107,7 +108,7 @@ the resident and are **not carved**.
 - The resident parts: MON 1 on a job file (echo, LF dropped, end of file -> NWBPA), ESCAPE in a job,
   where the last CR LF of the outermost job is written.
 - AGPAR `035705`: the question in a job (proven in effect on lane 2, not walked).
-- BATCH: APPEND-BATCH `103354` and the queue, LIST-BATCH-PROCESS `104016`, the rest of ABORT-BATCH
+- BATCH: APPEND-BATCH `103354` in outline (`APPEND-BATCH-103354.md`; its S3FS and resident calls not read), LIST-BATCH-PROCESS `104016`, the rest of ABORT-BATCH
   (`041635`), the batch log-in (`@ENTER` first, B-103 := 1 at `061721`), what a batch process reads, the
   batch processes' terminal numbers. `BATCH-103047.md` lists the pieces.
 - INITIAL-COMMAND, NEXT-/LIST-INITIAL-COMMANDS (`074326`, `074327`, `074371`) and the termination
