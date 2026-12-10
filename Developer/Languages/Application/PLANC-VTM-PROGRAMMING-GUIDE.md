@@ -470,7 +470,7 @@ ENDMODULE
 
 ### 7.2 The real one - MEASURED, compiled and run
 
-`SINTRAN/XMSG/TESTUI/TESTUI.PLNC` (removed in commit 3785cbc5; in git history) in this repo. 245 lines, 0 diagnostics, links with nothing
+`SINTRAN/XMSG/TESTUI/TESTUI.PLNC` (removed in commit 09ba5aa9; in git history) in this repo. 245 lines, 0 diagnostics, links with nothing
 undefined, and on D100 it draws:
 
 ```
@@ -540,7 +540,7 @@ intacc(1, 48, 1, choice, 'MUST,PROMPT,AUTO-SKIP')
 @MODE TESTUI:MODE,,
 ```
 
-`SINTRAN/XMSG/TESTUI/TESTUI.MODE` (removed in commit 3785cbc5; in git history) carries the whole recipe including the VTM load list. Then:
+`SINTRAN/XMSG/TESTUI/TESTUI.MODE` (removed in commit 09ba5aa9; in git history) carries the whole recipe including the VTM load list. Then:
 
 1. **Read `LIST-ENTRIES-UNDEFINED`.** Anything printed is a library missing or in the wrong order.
 2. **Check the listing** has no `***` line **and reaches the last source line** - a compile that
@@ -581,5 +581,5 @@ intacc(1, 48, 1, choice, 'MUST,PROMPT,AUTO-SKIP')
 - [PLANC-UI-VTM-GUIDE.md](PLANC-UI-VTM-GUIDE.md) - the PLANC-SCREEN-H call interface in full
 - [../../Workflow/VTM-TERMINAL-INTERFACES.md](../../Workflow/VTM-TERMINAL-INTERFACES.md) - terminal types, `VTM-COMPOUND`
 - [../../Workflow/PLANC-VTM-UI-CATALOG.md](../../Workflow/PLANC-VTM-UI-CATALOG.md) - every screen system on ND hardware
-- `SINTRAN/XMSG/TESTUI/` (removed in commit 3785cbc5; in git history) - the working program, its build file and its deploy scripts
+- `SINTRAN/XMSG/TESTUI/` (removed in commit 09ba5aa9; in git history) - the working program, its build file and its deploy scripts
 - skill `planc` section 10 - the short form

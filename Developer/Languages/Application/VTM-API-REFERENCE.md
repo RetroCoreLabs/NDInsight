@@ -41,7 +41,7 @@ disk images, but its contents are gone.
 | `UNIQ-SCR-VTM-A02:NRF` | FORTRAN **call sites** with argument lists | UNIQUE-II, product ND-10730, archive |
 | `STAR-MAIN:SYMB`, `STAR-SUBR:SYMB` | FORTRAN call sites | STAR-TREK game, archive |
 | `VALLEY-VTM:SYMB` | FORTRAN call sites | VALLEY game, archive image `NMN-VALLEY` |
-| `VTM-ENTRIES.txt` | the BRF entry list **with sizes**, off the machine | `SINTRAN/XMSG/TESTUI/VTM-ENTRIES.txt` (removed in commit 3785cbc5; in git history) |
+| `VTM-ENTRIES.txt` | the BRF entry list **with sizes**, off the machine | `SINTRAN/XMSG/TESTUI/VTM-ENTRIES.txt` (removed in commit 09ba5aa9; in git history) |
 | `COBOL-85-LIB.NRF` | the whole VTM library with per-routine addresses | `SINTRAN/ND500-APPS/_shared/files/` |
 | six `.LINK` maps | 240 VT* symbols, routine/data split | `SINTRAN/File-Formats/samples/ND-disk-002*/` |
 
@@ -657,5 +657,5 @@ rectangle), and you build the rest.
 - [PLANC-VTM-PROGRAMMING-GUIDE.md](PLANC-VTM-PROGRAMMING-GUIDE.md) - what VTM is, prerequisites,
   terminal types, and a program that has been run
 - [PLANC-UI-VTM-GUIDE.md](PLANC-UI-VTM-GUIDE.md) - PLANC-SCREEN-H, the higher-level library
-- `SINTRAN/XMSG/TESTUI/VTM-ENTRIES.txt` (removed in commit 3785cbc5; in git history) - the raw BRF entry list with sizes
+- `SINTRAN/XMSG/TESTUI/VTM-ENTRIES.txt` (removed in commit 09ba5aa9; in git history) - the raw BRF entry list with sizes
 - skill `planc` section 10, skill `sintran-management` for terminal administration

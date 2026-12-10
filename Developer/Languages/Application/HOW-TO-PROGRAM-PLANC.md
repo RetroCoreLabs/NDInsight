@@ -232,7 +232,7 @@ exactly when the log has to survive. Access **5** is append; 0 truncates at CLOS
 SYSTEM cannot delete it. A FOREGROUND run of the same program is a different user and needs its
 own log file to exist, or `logOpen` fails and it logs nothing at all, silently.
 
-**Use `tools/rt-load.ps1` (retired with the old runner, commit 3785cbc5).** Do not type the loader sequence. `CHANGE-RT-DESCRIPTION` has eight
+**Use `tools/rt-load.ps1` (retired with the old runner, commit 09ba5aa9).** Do not type the loader sequence. `CHANGE-RT-DESCRIPTION` has eight
 parameters and **slot 5 is START ADDRESS, not RING** - a ring value there starts the program
 inside its own data and it dies as a phantom `STACK OVERFLOW`.
 
@@ -251,8 +251,8 @@ One iteration is about ten minutes. Do not waste one.
 2. push          runner --push ... --push-overwrite        retry once on XRMFL - it is transient
 3. verify push   FILE-STATISTICS <name> - byte count MATCHES the local file?
 4. compile       @MODE <build>:MODE,,
-5. VERIFY BUILD  tools/planc-build.ps1 [retired with the old runner, commit 3785cbc5] -PullOnly -Listing <name>:LIST
-6. install       tools/rt-load.ps1 [retired with the old runner, commit 3785cbc5] ... -AndStart   or   DUMP-PROGRAM-REENTRANT
+5. VERIFY BUILD  tools/planc-build.ps1 [retired with the old runner, commit 09ba5aa9] -PullOnly -Listing <name>:LIST
+6. install       tools/rt-load.ps1 [retired with the old runner, commit 09ba5aa9] ... -AndStart   or   DUMP-PROGRAM-REENTRANT
 7. test          and read the machine, not the screen
 ```
 

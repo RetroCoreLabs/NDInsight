@@ -20,7 +20,7 @@ Every call, source line and file shown here is byte-verified from the real decod
 - **`frame`'s parameter order**, previously "a working hypothesis", is confirmed by a program that
   draws correctly with it.
 
-Working program, build file and deploy scripts: `SINTRAN/XMSG/TESTUI/` (removed in commit 3785cbc5; in git history).
+Working program, build file and deploy scripts: `SINTRAN/XMSG/TESTUI/` (removed in commit 09ba5aa9; in git history).
 
 ---
 
@@ -321,7 +321,7 @@ exactly. Physical interpretation would have cleared something at the top of the 
 
 ### What this buys you, in real code
 
-`SINTRAN/XMSG/TESTUI/TESTUI.PLNC` (removed in commit 3785cbc5; in git history) drew a right-aligned window like this:
+`SINTRAN/XMSG/TESTUI/TESTUI.PLNC` (removed in commit 09ba5aa9; in git history) drew a right-aligned window like this:
 
 ```planc
         bytdis( 5, 39, 0, 'Lorem ipsum dolor sit amet',  '')   % 26

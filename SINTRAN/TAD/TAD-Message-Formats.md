@@ -50,7 +50,7 @@ specification of a complete TAD-over-XMSG `connect-to` session — login handsha
   - `../NPL-SOURCE/NPL/RP-P2-TAD.NPL` (client / Remote Process)
   - `../NPL-SOURCE/NPL/MP-P2-TAD.NPL` (server / Master Process)
 - FCS-verified packet captures of real XMSG-over-HDLC sessions (§21–§22), decoded in
-  `SINTRAN/XMSG/SRC/pcap-decode-report.txt (removed in commit 3785cbc5, in git history)` (three complete `connect-to` sessions incl. a
+  `SINTRAN/XMSG/SRC/pcap-decode-report.txt (removed in commit 09ba5aa9, in git history)` (three complete `connect-to` sessions incl. a
   failed-password retry).
 
 > Opcode values are stable across SINTRAN versions K03 → L07 → M06 (verified
@@ -1210,7 +1210,7 @@ Areas where the on-the-wire format is still partially inferred:
 ## 21. Login Handshake  [VERIFIED from three captured logins]
 
 Reconstructed from the FCS-verified captures decoded in
-`SINTRAN/XMSG/SRC/pcap-decode-report.txt (removed in commit 3785cbc5, in git history)` (NDInsight repo): a complete login in
+`SINTRAN/XMSG/SRC/pcap-decode-report.txt (removed in commit 09ba5aa9, in git history)` (NDInsight repo): a complete login in
 `conn-to-102-from103-via100.pcapng` and `conn-to-d102-from-100.pcapng`, and a
 **failed-password + retry** in `new-conn-to-102-from-100.pcapng`. The
 already-logged-in error paths come from `test1.pcapng`.
@@ -1300,7 +1300,7 @@ boundary, restart resync) — read those before implementing either role's envel
 stamping.
 
 **Evidence (clean-room):** three fully decoded real sessions in
-`SINTRAN/XMSG/SRC/pcap-decode-report.txt (removed in commit 3785cbc5, in git history)` — `conn-to-d102-from-100.pcapng` (lines 2012–2929),
+`SINTRAN/XMSG/SRC/pcap-decode-report.txt (removed in commit 09ba5aa9, in git history)` — `conn-to-d102-from-100.pcapng` (lines 2012–2929),
 `new-conn-to-102-from-100.pcapng` (8143–9233, includes a failed-password retry),
 `conn-to-102-from103-via100.pcapng` (7–2011, includes the relayed leg). Line refs below
 are into that report. Tags: [VERIFIED] = byte-for-byte in the captures (usually all
@@ -1681,7 +1681,7 @@ cadence just means idle. Neither side originates data on a port it doesn't own.
 
 ### 22.10 Existing implementation vs this spec
 
-The C# responder (`SINTRAN/XMSG/SRC/Xmsg.Node/TadTerminalResponder.cs, removed in commit 3785cbc5; its successor is in RetroIO`) implements the setup
+The C# responder (`SINTRAN/XMSG/SRC/Xmsg.Node/TadTerminalResponder.cs, removed in commit 09ba5aa9; its successor is in RetroIO`) implements the setup
 path, seed-model envelope, secure ACKs, the MOTD burst and a demo command loop. Its
 divergences from this spec (audit 2026-07-04 — its defect list):
 

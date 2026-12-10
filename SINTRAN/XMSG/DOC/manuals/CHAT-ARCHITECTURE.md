@@ -3,7 +3,7 @@
 > **The live copy of this manual is in the ndchat repository** (`src/docs/origin/manuals/`), with the
 > chat sources and build scripts. This copy in NDInsight is kept as it was on 2026-12-10. The scripts
 > it names under `tools/` (rt-load, planc-build and the rest) were removed from NDInsight in commit
-> 3785cbc5 and are in git history.
+> 09ba5aa9 and are in git history.
 
 How the chat is built: the server, the clients, the trunks between machines, the limits that
 are designed in, and what it costs in time and space. Every number here is read from the source
