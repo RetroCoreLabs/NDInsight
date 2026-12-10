@@ -6,7 +6,7 @@ and it exists because every one of these patterns was got WRONG first, on a real
 was got right.
 
 **Everything here was measured on D100 between 2026-08-24 and 2026-08-25.** The worked example is
-`SINTRAN/XMSG/TESTUI/TESTUI.PLNC` - 1379 lines, compiled and running. Where a claim is not
+`SINTRAN/XMSG/TESTUI/TESTUI.PLNC` (removed in commit 3785cbc5; in git history) - 1379 lines, compiled and running. Where a claim is not
 measured, it says so.
 
 **Read first:** [VTM-API-REFERENCE.md](VTM-API-REFERENCE.md) for the calls,
@@ -83,7 +83,7 @@ The poll above reads ordinary characters as bytes. **A function key is an ESC SE
 `VTINBT` is what turns one into a single code.
 
 **[VTM-KEY-CODES.md](VTM-KEY-CODES.md) is the whole table** - what `VTINBT` returns for every key,
-measured on D100 with `SINTRAN/XMSG/SINTRAN-CHAT/KEYPROB.PLNC`. No ND document describes any of it,
+measured on D100 with `ndchat src/planc/KEYPROB.PLNC`. No ND document describes any of it,
 so that page is the only record there is. It also names two traps that make `VTINBT` look as though
 it decodes nothing: type it as three values IN and one OUT, and pass VARIABLES rather than literals.
 
@@ -366,5 +366,5 @@ of it.
 - [PLANC-UI-VTM-GUIDE.md](PLANC-UI-VTM-GUIDE.md) - PLANC-SCREEN-H, the drawing layer
 - [PLANC-VTM-PROGRAMMING-GUIDE.md](PLANC-VTM-PROGRAMMING-GUIDE.md) - prerequisites, terminal types,
   what to do about a printing terminal
-- `SINTRAN/XMSG/TESTUI/TESTUI.PLNC` - the worked example, every pattern here in place
+- `SINTRAN/XMSG/TESTUI/TESTUI.PLNC` (removed in commit 3785cbc5; in git history) - the worked example, every pattern here in place
 - skill `planc` section 10 - the short form

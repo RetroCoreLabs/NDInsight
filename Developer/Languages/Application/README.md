@@ -46,7 +46,7 @@ Its companions, extracted from the manuals as DATA so tools can use them too:
 | [xmp-api.json](xmp-api.json) | 54 XMP routines and 397 constants, from ND's own shipped declarations |
 | [PLANC-XMSG-API-RULES.md](PLANC-XMSG-API-RULES.md) | the XMSG rules, each with a linter recipe |
 
-`SINTRAN/XMSG/tools/planc-lint.py` reads `xmp-api.json` and checks sources against it. Run it
+nd-lang `tools/planc-check/planc-lint.py` reads `xmp-api.json` and checks sources against it. Run it
 before every push - it is free, and it catches on Windows what otherwise costs a ten-minute round
 trip to the machine.
 

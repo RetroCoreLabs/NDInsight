@@ -68,7 +68,7 @@ change to that table.
 | **RM5** | ND-60.117.5 EN PLANC Reference Manual, 5th ed. March 1986 | Compiler version **G**. The authority for the ND-100 compiler this project uses. |
 | **UG6** | ND-860117.6 EN PLANC User Guide and Reference Manual, June 1989 | Compiler versions **H/I/J**. Newer, has features version G does not. |
 | **ADV** | ND-20034.1 EN ND-Specific Programming and Advanced PLANC | Lists exactly which features are NEW, i.e. absent from version G. |
-| **CODE** | `SINTRAN\XMSG\SINTRAN-CHAT\CHAT.PLNC`, `CHATSV.PLNC`, `SINTRAN\XMSG\tools\planc-lint.py` | Behaviour measured on a real ND-100 running PLANC version F. |
+| **CODE** | `ndchat src/planc/CHAT.PLNC`, `CHATSV.PLNC`, nd-lang `tools/planc-check/planc-lint.py` | Behaviour measured on a real ND-100 running PLANC version F. |
 
 **The version question decides several rules.** The ND-100 in this project runs PLANC **F**
 (CODE, build headers). RM5 documents G. UG6 documents H/I/J and describes a LARGER language.
@@ -466,7 +466,7 @@ innocent. The compile errors were on screen throughout and were read as clean, b
 `0 DIAGNOSTICS` that stays visible belongs to the SECOND pass and sits directly under a `COMPILE`
 that had two.
 
-**Now enforced** by `SINTRAN/XMSG/tools/planc-lint.py`, `READ` exempted, with the message saying
+**Now enforced** by nd-lang `tools/planc-check/planc-lint.py`, `READ` exempted, with the message saying
 why it is expensive: the build still links and runs with the name unset.
 
 ## R21 - CONSTANT uses `=`, never `:=`
@@ -2363,7 +2363,7 @@ reason a check costing a second belongs in front of a compile costing minutes.
 
 **Detect:** any module-level `IMPORT` or `EXPORT` whose line number is greater than that of the
 first module-level `INTEGER`/`BYTES`/`BOOLEAN`/`REAL` declaration.
-**Source:** MEASURED on D100 2026-08-27, both halves; `tools/planc-lint.py` checks it, and
+**Source:** MEASURED on D100 2026-08-27, both halves; nd-lang `tools/planc-check/planc-lint.py` checks it, and
 `tools/fixtures/LINT-BADCASE.PLNC` pins it.
 
 ---
@@ -2393,7 +2393,7 @@ It is the same family as the `?` predeclaration rule - predeclaring twice is als
 the compiler will accept exactly one of them.
 
 MEASURED 2026-08-28: `kHist` was imported into `CHATTST` beside six new routine imports, while it
-had already been imported forty lines further down. `tools/planc-lint.py` refused it on Windows in
+had already been imported forty lines further down. nd-lang `tools/planc-check/planc-lint.py` refused it on Windows in
 under a second; the compile it saved is four minutes on the machine.
 
 **Detect:** collect every name in an `IMPORT` at module level and report any that appears twice.
@@ -2475,7 +2475,7 @@ complaint about the parameter list never mentions `MAXINDEX` or why the paramete
 **False positives:** none, provided a helper that legitimately takes a buffer length stays out of
 both lists.
 **Source:** RM5 3.17 p.52, p.153, p.249 (`MAXINDEX`), 0.11 p.208 (macros); CODE `planc-lint.py`,
-`SINTRAN/XMSG/SINTRAN-CHAT/`, MEASURED 2026-08-31.
+`ndchat src/planc/`, MEASURED 2026-08-31.
 
 ---
 
@@ -2577,4 +2577,4 @@ Marked so nobody builds a rule on them.
 ---
 
 **Last updated:** 2026-08-31
-**Written for:** a linter author extending `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\tools\planc-lint.py`
+**Written for:** a linter author extending `tools/planc-check/planc-lint.py` in nd-lang

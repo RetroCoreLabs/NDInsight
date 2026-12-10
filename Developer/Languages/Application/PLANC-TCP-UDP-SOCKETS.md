@@ -203,7 +203,7 @@ and change the name. The library order is in
 undeclared names, which PLANC accepts silently. It has to be able to read ND's included files:
 
 ```
-python SINTRAN/XMSG/tools/planc-lint.py --include-dir Installation/Communication/TCP/x/D02-gateway-and-clients NAME.PLNC
+python <nd-lang>/tools/planc-check/planc-lint.py --include-dir Installation/Communication/TCP/x/D02-gateway-and-clients NAME.PLNC
 ```
 
 A `(TCP-IP)` prefix in an `$INCLUDE` is looked up in `DIR/TCP-IP/`.

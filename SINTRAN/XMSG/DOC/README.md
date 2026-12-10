@@ -16,7 +16,6 @@ official constant files.
 | [FRIEND-SYSTEMS.md](FRIEND-SYSTEMS.md) | **Why a conversation is refused in silence** - what a friend system is, when you need one, `DEFINE-FRIEND-SYSTEM`, and the order trap (`DEF-REMOTE` clears it) |
 | [XMSG-COMMAND-REFERENCE.md](XMSG-COMMAND-REFERENCE.md) | The `XMSG-COMMAND` operator utility (network management, tracing, dumps) |
 | [CHAT-USER-GUIDE.md](CHAT-USER-GUIDE.md) | **The chat system** - terminal commands, the port-to-port API, rooms, seats, and what is not built yet |
-| [PLAN-SINTRAN-NATIVE-CHAT-RT-AND-PROG.md](PLAN-SINTRAN-NATIVE-CHAT-RT-AND-PROG.md) | **Plan** - move the chat onto the ND: a CHATSV RT server and a CHAT PROG client in PLANC |
 
 ## Layer 2 (LAPB)
 

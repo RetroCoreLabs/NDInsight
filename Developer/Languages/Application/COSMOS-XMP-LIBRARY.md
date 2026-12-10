@@ -194,8 +194,8 @@ product from the ND-10609 binding and its UTILITY references above are correct.
 ## 5. Declaring the routines when `XMP:IMPT` is missing
 
 This repo carries a written-from-the-manual replacement:
-**[`SINTRAN/XMSG/watch/XMPIMP.INCL`](../../../SINTRAN/XMSG/watch/XMPIMP.INCL)** (an earlier
-copy: `SINTRAN/XMSG/SINTRAN-CHAT/XMSG-PL-IMPORT.INCL`). To be clear about provenance:
+**`XMPIMP.INCL`** (a working file of the old sync folder, never in git; the copy that survives is
+`src/planc/XMSG-PL-IMPORT.INCL` in the ndchat repository). To be clear about provenance:
 **XMPIMP.INCL is OUR OWN file** - written in this repo, never shipped by ND, not present on
 D100 or any machine. It supplies the DECLARATIONS only; it cannot supply the missing `XMPF*`
 CODE (see sections 4 and 8 for that problem). It is a different file from
@@ -318,7 +318,7 @@ seat** - a name lookup is not free
 
 With the ND-10609 binding installed on SYSTEM (section 4), a PLANC program that `$INCLUDE`s
 `XMP-B02:DEFS` + `XMP-B02:IMPT` compiles to a BRF, and BRF-LINKER-C01 resolves the `XMPF*`
-calls against the installed library. `SINTRAN/XMSG/watch/CHATCC.MODE` is the worked procedure:
+calls against the installed library. `src/planc/CHATCC.MODE` in the ndchat repository is the worked procedure:
 
 ```
 @PLANC-100-F00
@@ -380,11 +380,11 @@ UNVERIFIED here - no ND-500 XMSG program has been built in this repo yet.
 
 | File | What |
 |---|---|
-| [`SINTRAN/XMSG/watch/CHAT.PLNC`](../../../SINTRAN/XMSG/watch/CHAT.PLNC) | chat client: XMPFOPN, XMPBLET+XMPROUT join, dual watch loop (port + keyboard) |
-| [`SINTRAN/XMSG/SINTRAN-CHAT/CHATSV.PLNC`](../../../SINTRAN/XMSG/SINTRAN-CHAT/CHATSV.PLNC) | RT room server: XMPOPCN seats, blocking XMPFRCV, XMPFMST, reply path |
-| [`SINTRAN/XMSG/watch/XMPIMP.INCL`](../../../SINTRAN/XMSG/watch/XMPIMP.INCL) | OUR routine/type declarations, written from the manual (replacement for the missing `XMP:IMPT` - declarations only, not the code) |
-| [`SINTRAN/XMSG/SINTRAN-CHAT/XMSG-PL-VALUES-L.INCL`](../../../SINTRAN/XMSG/SINTRAN-CHAT/XMSG-PL-VALUES-L.INCL) | the constants file, fetched off D100 |
-| [`SINTRAN/XMSG/watch/CHATCC.MODE`](../../../SINTRAN/XMSG/watch/CHATCC.MODE) | the build recipe (section 8) |
+| ndchat `src/planc/CHAT.PLNC` | chat client: XMPFOPN, XMPBLET+XMPROUT join, dual watch loop (port + keyboard) |
+| ndchat `src/planc/CHATSV.PLNC` | RT room server: XMPOPCN seats, blocking XMPFRCV, XMPFMST, reply path |
+| `XMPIMP.INCL` (survives as ndchat `src/planc/XMSG-PL-IMPORT.INCL`) | OUR routine/type declarations, written from the manual (replacement for the missing `XMP:IMPT` - declarations only, not the code) |
+| ndchat `src/planc/XMSG-PL-VALUES-L.INCL` | the constants file, fetched off D100 |
+| ndchat `src/planc/CHATCC.MODE` | the build recipe (section 8) |
 
 **Status, honestly:** the D100 COMPILE behavior in sections 5 and 8 (include names, `$EOF`,
 CRLF, library-load ordering) is proven live, and so is the LINK FAILURE: with no `XMPF*`

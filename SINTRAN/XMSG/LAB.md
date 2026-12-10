@@ -35,9 +35,10 @@ has a terminal port, or what it answers. It is not a RetroCore SINTRAN machine, 
 folder/exe/disk columns above may never apply to it at all. `lab-topology.json` carries it with
 every unknown field as `null` rather than a plausible guess.
 
-What we DID change: the two definition lines are now in the restart script's defaults
-(`tools/restart-xmsg-cosmos.ps1`) and in the documented sequence, so a later XMSG restart puts
-D200 back without anyone having to remember it:
+What we DID change: the two definition lines went into the restart script's defaults
+(`tools/restart-xmsg-cosmos.ps1`, removed from NDInsight on 2026-12-10 with the other scripts; it is in
+git history) and into the documented sequence, so a later XMSG restart puts D200 back without anyone
+having to remember it:
 
 ```
 DEF-REMOTE,,D200 200
@@ -91,25 +92,12 @@ controller 1. Backup `RetroCore.ini.bak-2026-08-08`, originals commented in plac
 dials 10362, which is now controller 2 and has no SINTRAN link — D102 currently has no working
 line.** Restore the commented lines to give it back.
 
-## 2b. COMPILE ON D100 ONLY — D102 and D103 have NO PLANC [2026-09-02]
+## 2b. Building and deploying the chat [moved 2026-12-10]
 
-The chat product is BUILT on D100 and DISTRIBUTED to D102/D103 as BINARIES. The other two
-machines have no usable PLANC compiler — running `@MODE CHATCC:MODE,,` there feeds the compile
-commands into nothing. The deploy is three `COPY-FILE`s from the destination machine, then an
-RT-load:
-
-```
-on D102 / D103 (destination FIRST; quote only a name that does not exist yet):
-  COPY-FILE CHAT:PROG,D100(SYSTEM).CHAT:PROG        the client binary
-  COPY-FILE CHATSV:BRF,D100(SYSTEM).CHATSV:BRF      what rt-load.ps1 loads
-  COPY-FILE CHATLIB:BRF,D100(SYSTEM).CHATLIB:BRF    loaded beside it on the segment
-then  tools\rt-load.ps1 -Port 9102|9003 -Segment <fresh> -AndStart
-on D102 also: DELETE-REENTRANT NDCHAT + DUMP-PROGRAM-REENTRANT NDCHAT,CHAT:PROG
-              (the reentrant is a FROZEN copy — it never sees a new CHAT:PROG on its own)
-```
-
-Verify by byte count on each machine (`FILE-STATISTICS`; the copy prints nothing on success).
-D102 is Ethernet (fast); D103 is HDLC via D100 (~3.4KB/s — a 294KB source took 100s).
+The chat product (sources, build files, floppies, manuals, the lab boot files in `src/lab/`) lives in
+the **ndchat** repository (not on GitHub yet). NDInsight no longer holds it. One machine
+fact from this lab is still true and is recorded there too: only D100 has a working PLANC compiler;
+D102 and D103 get binaries by `COPY-FILE` (destination first).
 `LIST-REENTRANT` on D102 shows a `PLANC-100` row, but that is NOT a working compiler here.
 
 ## 3. Bringing XMSG up — and the rule that unblocked everything
@@ -153,19 +141,16 @@ it.
 `STOP-XMSG`/`START-XMSG` clears the underlying state. **Cause UNKNOWN** — do not assume our traffic
 provokes it.
 
-## 5. Our relay
+## 5. Our relay [retired 2026-12-10]
 
-```
-Xmsg.Live.Runner --config topology-d19999-relay.json \
-                 --relay-listen 10366 --relay-inbound-node 103 127.0.0.1 10364 19999 <seconds>
-```
+The relay was a mode of our old runner (`Xmsg.Live.Runner --relay-listen ... --relay-inbound-node ...`),
+removed from NDInsight with the rest of the old C# code. Whether RetroServer's node can be set up the
+same way has not been checked here. The facts below were measured with the old runner and still
+describe the machines.
 
-Use **`topology-d19999-relay.json`**, not `topology-d19999.json` — the latter describes the older
-Ethernet arrangement and advertises node 103 as "via 100", which makes D100 report
-`*Loop suspected*`.
-
-**Order matters: start the relay's listener BEFORE the machine that dials it.** Stop a relay and the
-dialling machine may hang in a TCP self-connection (see the `Sysid` check above).
+When the relay ran, it used `topology-d19999-relay.json`, not `topology-d19999.json` - the latter
+advertised node 103 as "via 100", which made D100 report `*Loop suspected*`. Order mattered: the
+relay's listener had to start BEFORE the machine that dials it.
 
 Proven working 2026-08-08: `A: *->19999->103`, 10 datagrams relayed both directions, 0 dropped —
 `DOC/captures/TRANSIT-PROVEN-2026-08-08/`.
@@ -191,7 +176,7 @@ code did not.
 
 ## 8. Known-open, stated plainly
 
- - `INNAK` (subtype `0x17`) is never answered; the runner logs `*** NO REPLY BUILT ***`. It is
+ - `INNAK` (subtype `0x17`) was never answered; our old runner logged `*** NO REPLY BUILT ***`. It is
    demonstrably NOT fatal — a full round trip works while ignoring every one — but the correct reply
    has never been captured.
  - D100's XROUT degrades over time (section 4). Cause unknown.

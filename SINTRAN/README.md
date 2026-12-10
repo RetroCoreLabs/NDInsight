@@ -204,8 +204,8 @@ All XMSG material now lives in one hub: **[XMSG/](XMSG/)** — start at
 | Wire-format reference (HDLC / SINTRAN header / sub-protocols) | [XMSG/DOC/XMSG-PROTOCOL.md](XMSG/DOC/XMSG-PROTOCOL.md) |
 | Programming / API reference (MON 200B, XROUT letter, constants) | [XMSG/DOC/XMSG-API.md](XMSG/DOC/XMSG-API.md) |
 | Operator utility (XMSG-COMMAND) | [XMSG/DOC/XMSG-COMMAND-REFERENCE.md](XMSG/DOC/XMSG-COMMAND-REFERENCE.md) |
-| Official ND constants + machine-readable JSON | [XMSG/XMSG-PL-VALUES-M.INCL](XMSG/XMSG-PL-VALUES-M.INCL), [XMSG/xmsg-constants.json](XMSG/xmsg-constants.json) |
-| C# protocol library + tests | [XMSG/SRC/](XMSG/SRC/) (see [XMSG/SRC/README.md](XMSG/SRC/README.md)) |
+| Official ND constants + machine-readable JSON | [XMSG/nd-files/XMSG-PL-VALUES-M.INCL](XMSG/nd-files/XMSG-PL-VALUES-M.INCL), [XMSG/xmsg-constants.json](XMSG/xmsg-constants.json) |
+| C# protocol library + tests | RetroIO repository, `RetroIO.Protocols.Xmsg.*` (the old copy in XMSG/SRC was removed 2026-12-10) |
 | Superseded / historical notes | [XMSG/OLD/](XMSG/OLD/) |
 
 The HDLC hardware/framing layer beneath XMSG is documented separately in

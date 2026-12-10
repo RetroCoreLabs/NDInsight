@@ -14,7 +14,7 @@ marked **UNVERIFIED**.
   parameters, the error-code appendix.
 - `Reference-Manuals/ND-60.117.5 EN PLANC Reference Manual.md` - Appendix E, "Using SINTRAN
   Monitor Calls": which calls the PLANC runtime supplies and their exact signatures.
-- `SINTRAN/XMSG/SINTRAN-CHAT/CHAT.PLNC` and `CHATSV.PLNC` - the programs that hit each of these
+- `ndchat src/planc/CHAT.PLNC` and `CHATSV.PLNC` - the programs that hit each of these
   traps in turn and carry the measurement notes.
 - Longer prose version: [`PLANC-MONITOR-CALLS.md`](PLANC-MONITOR-CALLS.md).
 

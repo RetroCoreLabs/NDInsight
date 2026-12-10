@@ -1,7 +1,7 @@
 # VTM key codes - the lookup table
 
 **What this is.** What `VTINBT` hands back for each key, measured on D100 on 2026-08-25 with
-`SINTRAN/XMSG/SINTRAN-CHAT/KEYPROB.PLNC`. **No ND document describes any of this** - VTM's manual
+`ndchat src/planc/KEYPROB.PLNC`. **No ND document describes any of this** - VTM's manual
 number is literally "Internal" (`ND-20034-1-EN`:1248) - so this page is the only record there is.
 
 **Read `VTM-API-REFERENCE.md` first** for how to call `VTINBT`. Two traps there will make it look
@@ -284,4 +284,4 @@ line every VT100 figure above would have been meaningless.
 
 - [VTM-API-REFERENCE.md](VTM-API-REFERENCE.md) - `VTINBT` and the other 36 routines
 - [PLANC-INTERACTIVE-SCREEN-PATTERNS.md](PLANC-INTERACTIVE-SCREEN-PATTERNS.md) - the polling loop
-- `SINTRAN/XMSG/SINTRAN-CHAT/KEYPROB.PLNC` - the probe, and the way to add to this table
+- `ndchat src/planc/KEYPROB.PLNC` - the probe, and the way to add to this table

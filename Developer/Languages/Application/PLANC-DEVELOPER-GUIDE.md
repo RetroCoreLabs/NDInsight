@@ -133,7 +133,7 @@ and the runtime messages `NO ON ROUTINEERROR HANDLER` and `STACK OVERFLOW AT` - 
   routines, declared in neither and not at module level, gave **`0 DIAGNOSTICS`** -- and the program
   ran with it permanently set. The signature is a flag that will not change: printing it
   immediately after `FALSE =: x` showed `1`. When a variable ignores an assignment, check the
-  DECLARATION before debugging the logic. `SINTRAN/XMSG/tools/planc-lint.py` flags this
+  DECLARATION before debugging the logic. nd-lang `tools/planc-check/planc-lint.py` flags this
 - **Two `EXPORT`s that agree in their first SEVEN characters are ONE name to the linker.** Ten
   characters to the compiler, seven across an `EXPORT`/`IMPORT`. It does NOT report a duplicate --
   it resolves every import to whichever entry it met first, so calls land in the wrong routine and

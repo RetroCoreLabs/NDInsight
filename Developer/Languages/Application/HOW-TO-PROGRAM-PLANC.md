@@ -30,13 +30,13 @@ costs the next person nothing.
 | `PLANC-MONITOR-CALL-RULES.md` | how to call them from PLANC without dying | same |
 | `xmp-api.json` | 54 XMP routines, 397 constants, from ND's own declarations | writing an XMSG program |
 | `PLANC-XMSG-API-RULES.md` | the XMSG rules, each with a detection recipe | same |
-| `../../SINTRAN/XMSG/tools/planc-lint.py` | checks most of the above automatically | before every push |
+| nd-lang `tools/planc-check/planc-lint.py` | checks most of the above automatically | before every push |
 
 ---
 
 ## 0. THE SHORT VERSION
 
-1. **Lint before you push.** `python tools/planc-lint.py <source>` - seconds, on Windows.
+1. **Lint before you push.** `python <nd-lang>/tools/planc-check/planc-lint.py <source>` - seconds, on Windows.
 2. **Read the LISTING after every compile.** A compile you have not read the listing for is not a
    build. This is the single most expensive lesson in the whole project.
 3. **Guard every `MONITOR_CALL`.** Unguarded, a refused call unwinds the entire program.
@@ -232,7 +232,7 @@ exactly when the log has to survive. Access **5** is append; 0 truncates at CLOS
 SYSTEM cannot delete it. A FOREGROUND run of the same program is a different user and needs its
 own log file to exist, or `logOpen` fails and it logs nothing at all, silently.
 
-**Use `tools/rt-load.ps1`.** Do not type the loader sequence. `CHANGE-RT-DESCRIPTION` has eight
+**Use `tools/rt-load.ps1` (retired with the old runner, commit 3785cbc5).** Do not type the loader sequence. `CHANGE-RT-DESCRIPTION` has eight
 parameters and **slot 5 is START ADDRESS, not RING** - a ring value there starts the program
 inside its own data and it dies as a phantom `STACK OVERFLOW`.
 
@@ -247,12 +247,12 @@ because it reloads from its `:PROG` each time.
 One iteration is about ten minutes. Do not waste one.
 
 ```
-1. lint          python tools\planc-lint.py <source>
+1. lint          python <nd-lang>/tools/planc-check/planc-lint.py <source>
 2. push          runner --push ... --push-overwrite        retry once on XRMFL - it is transient
 3. verify push   FILE-STATISTICS <name> - byte count MATCHES the local file?
 4. compile       @MODE <build>:MODE,,
-5. VERIFY BUILD  tools\planc-build.ps1 -PullOnly -Listing <name>:LIST
-6. install       tools\rt-load.ps1 ... -AndStart   or   DUMP-PROGRAM-REENTRANT
+5. VERIFY BUILD  tools/planc-build.ps1 [retired with the old runner, commit 3785cbc5] -PullOnly -Listing <name>:LIST
+6. install       tools/rt-load.ps1 [retired with the old runner, commit 3785cbc5] ... -AndStart   or   DUMP-PROGRAM-REENTRANT
 7. test          and read the machine, not the screen
 ```
 

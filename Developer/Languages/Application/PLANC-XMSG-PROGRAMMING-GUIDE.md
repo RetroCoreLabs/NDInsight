@@ -13,7 +13,7 @@ the traps.
    a guide that hides its wrong turns sends you down them again.
 
 The two working programs this is drawn from are
-`SINTRAN/XMSG/SINTRAN-CHAT/CHAT.PLNC` (a client) and `SINTRAN/XMSG/SINTRAN-CHAT/CHATSV.PLNC`
+`ndchat src/planc/CHAT.PLNC` (a client) and `ndchat src/planc/CHATSV.PLNC`
 (a server). They compile and run; read them when a paragraph here is not enough.
 
 ---
@@ -545,7 +545,7 @@ loop for ever:
 | what is installed and how to list it | `Developer/Languages/Application/PLANC-XMSG-COMMUNICATION.md` |
 | the XMP library call by call | `Developer/Languages/Application/COSMOS-XMP-LIBRARY.md` |
 | monitor calls from PLANC | `Developer/Languages/Application/PLANC-MONITOR-CALLS.md` |
-| a working client | `SINTRAN/XMSG/SINTRAN-CHAT/CHAT.PLNC` |
-| a working server | `SINTRAN/XMSG/SINTRAN-CHAT/CHATSV.PLNC` |
+| a working client | `ndchat src/planc/CHAT.PLNC` |
+| a working server | `ndchat src/planc/CHATSV.PLNC` |
 | the vendor reference | `Operations/Cosmos/ND-60164-3-EN  COSMOS Programmer Guide.md` |
 | bringing the machine up, and its traps | `SINTRAN/XMSG/DOC/BRINGUP-ORDER-AND-TRAPS-2026-08-18.md` |

@@ -1,5 +1,10 @@
 # NDCHAT - Build and Deploy Manual
 
+> **The live copy of this manual is in the ndchat repository** (`src/docs/origin/manuals/`), with the
+> chat sources and build scripts. This copy in NDInsight is kept as it was on 2026-12-10. The scripts
+> it names under `tools/` (rt-load, planc-build and the rest) were removed from NDInsight in commit
+> 3785cbc5 and are in git history.
+
 For a maintainer with this repository, the Windows tool chain in `tools\`, and the three lab
 machines described in [LAB.md](../../LAB.md). It is the loop that turns an edited `.PLNC` into a
 running server and client on all three machines, with a proof at every step - because every step

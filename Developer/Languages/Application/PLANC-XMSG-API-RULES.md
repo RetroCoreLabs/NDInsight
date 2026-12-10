@@ -13,10 +13,10 @@ measurement on real hardware is marked **UNVERIFIED**.
 |---|---|
 | `Installation/Software/ND-10609/files/XMP-B02-IMPT.readable.txt` | routine signatures, parameter types, WRITE / READ WRITE direction |
 | `Installation/Software/ND-10609/files/XMP-B02-DEFS.readable.txt` | the library's own status vocabulary: `XMOK`, `XMXENTM`, all `XMX...` values |
-| `SINTRAN/XMSG/SINTRAN-CHAT/XMSG-PL-VALUES-L.INCL` | the release-L raw MON 200B constants, as installed on D100 |
+| `ndchat src/planc/XMSG-PL-VALUES-L.INCL` | the release-L raw MON 200B constants, as installed on D100 |
 | `Reference-Manuals/ND-60.164.3 EN COSMOS Programmer Guide.md` | the per-routine reference: parameter names, purposes, options, rules |
 | `Reference-Manuals/ND-60.134.2 EN SINTRAN III Communication Guide.md` | section 4.3.2.10, the raw `XFRCV` behaviour |
-| `SINTRAN/XMSG/SINTRAN-CHAT/CHATSV.PLNC`, `CHAT.PLNC` | a server and a client that compiled and ran on D100 |
+| `ndchat src/planc/CHATSV.PLNC`, `CHAT.PLNC` | a server and a client that compiled and ran on D100 |
 
 Counts in the JSON: **54 routines**, **397 constants**.
 

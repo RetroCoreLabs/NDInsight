@@ -157,7 +157,7 @@ What the two files hold, per the guide:
 
 `XMSG-PL-VALUES-L:INCL` is 300 `CONSTANT` lines and **nothing else** - no `ROUTINE` and no `TYPE`
 declarations. A copy fetched off D100 is kept at
-`SINTRAN/XMSG/SINTRAN-CHAT/XMSG-PL-VALUES-L.INCL`. Its sections are the XMSG function values, the
+`ndchat src/planc/XMSG-PL-VALUES-L.INCL`. Its sections are the XMSG function values, the
 XMSG user error symbols, the XROUT service values, the XROUT/network-server errors, and the crash
 codes. Samples:
 
@@ -290,7 +290,7 @@ here:
  - [PLANC-DEVELOPER-GUIDE.md](PLANC-DEVELOPER-GUIDE.md) - the language and the compiler
  - `Reference-Manuals/ND-60.164.3 EN COSMOS Programmer Guide.md` - every routine, appendix D error
    codes, appendix G sample client and server
- - `SINTRAN/XMSG/SINTRAN-CHAT/` - a client and an RT server being built against this, plus the
+ - `ndchat src/planc/` - a client and an RT server being built against this, plus the
    constants file fetched off the machine
 
 ## Status

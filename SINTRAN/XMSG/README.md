@@ -2,8 +2,8 @@
 
 Everything about **XMSG** (eXchange MeSsaGe), the SINTRAN III / COSMOS / NORD-NET
 inter-process and inter-node message system invoked through monitor call **200B**:
-the wire format, the programming API, the official ND constant definitions, a C#
-implementation, and the superseded notes it was distilled from.
+the wire format, the programming API, the official ND constant definitions, and the
+superseded notes it was distilled from. This folder holds documentation only.
 
 > **Working with the live machines? Read [LAB.md](LAB.md) FIRST.** It holds the machine folders,
 > terminal and HDLC ports, the XMSG bring-up sequence, and the traps that have each cost days —
@@ -12,8 +12,9 @@ implementation, and the superseded notes it was distilled from.
 
 > **The C# library has moved to [RetroIO](https://github.com/RetroCoreLabs/RetroIO)**
 > (`RetroIO.Protocols.Xmsg.*`), where it is built, tested and documented
-> (<https://retrocorelabs.github.io/RetroIO/>). The copy in [SRC/](SRC/) is the older one and is no
-> longer developed. The recordings that the notes in [DOC/](DOC/README.md) cite by file name were
+> (<https://retrocorelabs.github.io/RetroIO/>). The node program is RetroServer, and the chat
+> product is in the **ndchat** repository. The old copies kept here (SRC, tools, SINTRAN-CHAT) were
+> removed on 2026-12-10 and are in git history. The recordings that the notes in [DOC/](DOC/README.md) cite by file name were
 > renamed on 2026-10-18 to say what they show (date, medium, what, from and to); the
 > `pcap/MANIFEST.md` in the X25Emulator repository maps every old name to its new one.
 
@@ -23,10 +24,10 @@ implementation, and the superseded notes it was distilled from.
 |------|----------|
 | **[LAB.md](LAB.md)** | The live lab: machines, ports, bring-up, capture recipe, and the known traps. Start here before touching D100/D102/D103 |
 | **[DOC/](DOC/README.md)** | The documentation set - core specs (below) plus the LAPB/TAD work, the COSMOS application RE, and the dated investigation log; see [DOC/README.md](DOC/README.md) for the full index |
-| **[SRC/](SRC/)** | The **working C# implementation** — 1001 tests over 26 projects. Wire formats, the MON 200B kernel model (27 of 48 functions, all 48 accounted for), a COSMOS **FA file server** that reads, writes, creates, deletes and lists files against a real ND-100, a **folder-watch sync daemon** that mirrors a Windows folder onto a SINTRAN user directory unattended, a **chat system**, a TAD terminal server, and the HDLC/LAPB/Ethernet transports. See [SRC/README.md](SRC/README.md) |
+| **nd-files/** | ND files taken from the machines: COSMOS and XMSG programs, mode files, symbol tables, system files. Kept unchanged as evidence |
 | **[OLD/](OLD/)** | Superseded / historical notes, kept for provenance only ([OLD/README.md](OLD/README.md)) |
-| `XMSG-PL-VALUES-M.INCL` | The **official ND include file** (PLANC `CONSTANT`s) — XMSG version M, 1988-08-18. The source of truth for all numeric values. |
-| `XMSG-VALUES-M.SYMB` | The same value set as assembler `SYMBOL`s (flagged `@DEC` = decimal). |
+| `nd-files/XMSG-PL-VALUES-M.INCL` | The **official ND include file** (PLANC `CONSTANT`s) — XMSG version M, 1988-08-18. The source of truth for all numeric values. |
+| `nd-files/XMSG-VALUES-M.SYMB` | The same value set as assembler `SYMBOL`s (flagged `@DEC` = decimal). |
 | `xmsg-constants.json` | Machine-readable constants generated from the `.INCL` (consumed by the docs and the C# enum generator). |
 
 
@@ -79,7 +80,7 @@ prose) recorded in the docs.
 ## Regenerating the constants / enums
 
 `xmsg-constants.json` is generated from the `.INCL`; the C# enums are generated
-from the JSON. See [SRC/README.md](SRC/README.md) for the commands.
+from the JSON in RetroIO.
 
 ## What we do not know
 
@@ -91,5 +92,4 @@ questions - what blocks a task, what we guess at on the wire, and what would set
 
 [`DOC/protocols/README.md`](DOC/protocols/README.md) holds machine-readable definitions of the wire - every field
 and every **bit**, with a status (MEASURED / INFERRED / UNKNOWN / SUPERSEDED) and an evidence
-pointer. `ProtocolRegistryConformanceTests` fails if the C# and the registry disagree, so
-**a protocol change goes in both in the same commit**.
+pointer. The code that implements it is in RetroIO; a protocol change goes into both.
