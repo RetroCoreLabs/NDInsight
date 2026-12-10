@@ -44,6 +44,7 @@ invention.
 | [WHERE-IS-5MPM-LOCATED.md](WHERE-IS-5MPM-LOCATED.md) | 5MPM is separate multiport hardware with BASE translation (canonical statement) |
 | [SINTRAN-DOMAIN-SETUP-DEEP-DIVE.md](SINTRAN-DOMAIN-SETUP-DEEP-DIVE.md) | Domain / process-descriptor / segment-capability walkthrough |
 | [ND500-INITIALIZATION-AND-EXECUTION-GUIDE.md](ND500-INITIALIZATION-AND-EXECUTION-GUIDE.md) | Operator guide: domains, PLACE-DOMAIN, PSEG/DSEG (section 2 rewritten 2026-07-08) |
+| [ND500-1987-INSTRUCTIONS-AND-STRING-RESTART.md](ND500-1987-INSTRUCTIONS-AND-STRING-RESTART.md) | Open CPU questions for the designer: the six 1987 words PLANC-500 G writes (PLCCN, NCPLC, WHOLE, RHOLE, MHOLE, SSMOV) and how a string instruction goes on after a trap (mic registers, Part Done); manual text plus marked readings of the ND-500 and ND-5000 control stores (2026-12-10) |
 
 ## Byte-level RE carve (2026-07-15) - the ND-100 <-> ND-500 interface, end to end
 
