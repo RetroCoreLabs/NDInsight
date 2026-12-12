@@ -1,6 +1,6 @@
 # Audit findings, 2026-08-06 - partial
 
-Two of the planned sweeps in [PLAN-PROTOCOL-AUDIT-2026-08-06.md](PLAN-PROTOCOL-AUDIT-2026-08-06.md)
+Two of the planned sweeps in `PLAN-PROTOCOL-AUDIT-2026-08-06.md` (removed 2026-12-12, in git history)
 completed before a usage limit stopped the rest. Their results are below. **The other two
 sweeps - protocol unknowns across `SRC`+`DOC`, and the source-material inventory - never ran.**
 

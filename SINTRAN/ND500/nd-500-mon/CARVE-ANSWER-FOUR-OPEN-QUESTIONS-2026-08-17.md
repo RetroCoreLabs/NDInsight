@@ -1,6 +1,6 @@
 # Carve answer: the four open questions of 2026-08-17
 
-**Answers:** `CARVE-BRIEF-FOUR-OPEN-QUESTIONS-2026-08-17.md` (same directory)
+**Answers:** `CARVE-BRIEF-FOUR-OPEN-QUESTIONS-2026-08-17.md` (removed 2026-12-12, in git history) (same directory)
 **Date:** 2026-08-17 (Windows session with Ghidra)
 **Binaries:**
 - `nd-500-mon-j04.prog` (MON-DEBUG:PROG, ND-500 Loader/Debug Monitor J04) - Q1, Q2, Q3

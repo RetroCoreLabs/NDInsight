@@ -3,7 +3,7 @@
 **Full path:** `SINTRAN\ND5000\CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md`
 **WSL path:** `SINTRAN/ND5000/CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md`
 **Reads with:** `CARVE-ANSWER-OCTOBUS-ACCP-COMMAND-DISPATCH-AND-RTEST-2026-08-02.md` (the 46 arm
-addresses and the three-way confirmation), `HANDOFF-ACCP-E2-PRIORITY-PLAN-2026-08-04.md` (why this
+addresses and the three-way confirmation), `HANDOFF-ACCP-E2-PRIORITY-PLAN-2026-08-04.md` (removed 2026-12-12, in git history) (why this
 was P1).
 
 ## Method — verified, not assumed

@@ -3,7 +3,7 @@
 **For**: ND-500 BUS-INTERFACE LLM (3022 column) and ND-5000 OCTOBUS LLM (octobus column).
 **From**: architect/analyst. **Date**: 2026-07-19.
 **Companion to**: `ND500-DOMAIN-HANDLING-TEST-COMMAND-SEQUENCE.md` (command + console strings)
-and `DOMAIN-HANDLING-ARCHITECT-BRIEFING-2026-07-19.md` (the two-program model + verified/TC split).
+and `DOMAIN-HANDLING-ARCHITECT-BRIEFING-2026-07-19.md` (removed 2026-12-12, in git history) (the two-program model + verified/TC split).
 
 One command script, two low-level tables. **Console checkpoint is IDENTICAL on both interfaces;
 only the low-level column differs.** Grades: **[V]** byte-verified carve/live-harness, **[?]**

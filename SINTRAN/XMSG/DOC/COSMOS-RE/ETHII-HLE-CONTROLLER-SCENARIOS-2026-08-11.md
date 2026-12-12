@@ -48,7 +48,7 @@ The card does NOTHING between self-test and start-net-server. Zero XMSG calls, z
 ND->card doorbell of the whole boot arrives only when start-net-server runs (~09:38:27, seconds/
 minutes after boot). HLE DEFECT: the HLE registers *XM-ENNS0 at boot (burst-1), which is WRONG - it
 must stay idle here so the ND-100 ENNS0 program opens its own port first. (See defect B in
-HANDOFF-DEF-NETWORK-CONN-2026-08-10.md.)
+HANDOFF-DEF-NETWORK-CONN-2026-08-10.md (removed 2026-12-12, in git history).)
 
 ## SCENARIO 3 - BRING-UP / *XM-ENNS0 REGISTRATION (during start-net, step-per-doorbell)
 

@@ -516,6 +516,6 @@ send anything other than `YES` and every later `STOP-TERMINAL` for that line ans
    programs are built on, with the file-I/O monitor calls written out.
  - [PLANC-DEVELOPER-GUIDE.md](PLANC-DEVELOPER-GUIDE.md) - the language itself.
  - [PLANC-MONITOR-CALLS.md](PLANC-MONITOR-CALLS.md) - `MONn` and what is reachable from PLANC.
- - `SINTRAN/XMSG/DOC/PLAN-CHATSV-AS-RT-PROGRAM.md` - the as-built RT install this is drawn from.
+ - `SINTRAN/XMSG/DOC/PLAN-CHATSV-AS-RT-PROGRAM.md` (now in the ndchat repository, `src/docs/origin/`) - the as-built RT install this is drawn from.
  - `Reference-Manuals/210166F SIBAS II for ND-100.md` - a full RT install worked through, with the
    command-order fault noted in 2.2.

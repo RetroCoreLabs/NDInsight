@@ -6,7 +6,7 @@
 > model is fully carved (DMYAD window-relative, DSTBL = 2KB-page verbatim).
 > Remaining tail (S2 NUCLEUS record auto-discovery, S4 live mount, Compare
 > status) is blocked on the live machine. Full state + how to close the tail:
-> **[SCSI-DIOC-RETROCORE-IMPLEMENTATION-HANDOFF-2026-07-23.md](SCSI-DIOC-RETROCORE-IMPLEMENTATION-HANDOFF-2026-07-23.md)**.
+> **`SCSI-DIOC-RETROCORE-IMPLEMENTATION-HANDOFF-2026-07-23.md` (removed 2026-12-12, in git history)**.
 
 Goal: emulate a DOMINO SCSI controller (SCSI DIOC, module type 21B) as an
 octobus station in RetroCore so that SINTRAN L07 performs REAL BDIO disk

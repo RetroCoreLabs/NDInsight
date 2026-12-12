@@ -2,7 +2,7 @@
 
 **Date:** 2026-07-20
 **Answered by:** the ND-5000 microcode-CPU track (B30 image)
-**Question source:** `SINTRAN/ND500/QUESTIONS-FOR-ND5000-MICROCODE-SWAPPER-START-2026-07-20.md`, sections B1 and B2
+**Question source:** `SINTRAN/ND500/QUESTIONS-FOR-ND5000-MICROCODE-SWAPPER-START-2026-07-20.md` (removed 2026-12-12, in git history), sections B1 and B2
 **Rule followed:** no guessing. Every claim below is either grounded in an exact file+line
 citation, or explicitly marked UNKNOWN / NOT IN MICROCODE.
 

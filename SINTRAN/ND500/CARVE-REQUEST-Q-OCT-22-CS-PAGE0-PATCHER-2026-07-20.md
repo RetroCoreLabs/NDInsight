@@ -80,4 +80,4 @@ uncarved segment (or the resident).
   self-discovery route (register §2.6 candidate (b)) and reopen how the microcode's fixed `0x2000`
   reconciles with runtime allocation.
 - Either way, update `OPEN-QUESTIONS-REGISTER-2026-07-20.md` §2.6 / Q-OCT-22 and
-  `REMEDIATION-PLAN-OCTOBUS-TRACK-2026-07-20.md` T0-1 with the verdict.
+  `REMEDIATION-PLAN-OCTOBUS-TRACK-2026-07-20.md` (removed 2026-12-12, in git history) T0-1 with the verdict.

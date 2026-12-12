@@ -10,7 +10,7 @@ bookkeeping? Find what writes the ND-500-resident PST.
 **Sources and grades:**
 - **[V, prior carves — re-read, not re-derived]** `PSPHS-PHYSICAL-SEGMENT-TABLES-CARVED-2026-08-03.md`
   (§5b/§5c), microcode-track docs `MICROCODE-ANSWER-C1-PCB-PST-BUILDER-2026-07-20.md`,
-  `SWAPPER-START-CPU-MMU-SETUP-CARVE-2026-07-21.md` (via `D4-PLAN-PHASES-AND-TASKS-2026-07-20.md`
+  `SWAPPER-START-CPU-MMU-SETUP-CARVE-2026-07-21.md` (via `D4-PLAN-PHASES-AND-TASKS-2026-07-20.md` (removed 2026-12-12, in git history)
   phase-2 rows), `CARVE-ANSWER-DEFMC-MPM-BASE-051302-2026-08-10.md`.
 - **[MANUAL]** `Reference-Manuals\500\ND-05.017.01 EN ND-5000 HARDWARE MAINTENANCE.md`.
 - **[V]** `SINTRAN\ND500\swapper\swapper-k01-pseg.asm` (grep-level checks only, cited as such).

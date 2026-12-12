@@ -121,7 +121,7 @@ answers, how the file's blocks are actually carried, the acknowledgement rule, a
 `*FA-*` file-access family does - needs a **peer that answers**. This capture failed at routing, so
 nothing came back but the error.
 
-Next step, from [PLAN-FILE-SERVER-CAPTURE-2026-07-28.md](PLAN-FILE-SERVER-CAPTURE-2026-07-28.md):
+Next step, from `PLAN-FILE-SERVER-CAPTURE-2026-07-28.md` (removed 2026-12-12, in git history):
 bring our own C# node up as node 102 on the HDLC link and let it receive. Even a conversation that
 stalls after three frames gives us the answer shape. With the request format now known, we can also
 *send* a plausible letter and watch a real `*XFTRA` respond - the more informative direction.

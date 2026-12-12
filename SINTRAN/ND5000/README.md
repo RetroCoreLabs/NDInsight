@@ -14,11 +14,6 @@ interpretation/inference, [C] = contradiction, [UNCERTAIN] = explicitly open.
    (C=15, B=14, station=13:8, E/K/M/S=7/6/5/4), CM* command codes,
    emergencies, kick numbers 1-6, ident resolution (40B/41B level 13),
    debunks + corrections-to-prior-analyses section.
-2. **[HANDOFF-OCTOBUS-EMULATION.md](HANDOFF-OCTOBUS-EMULATION.md)** -
-   State of the RetroCore emulation and the agreed remaining plan
-   (phase 1 shared-memory mailbox, phase 2 mailbox-to-kick wiring,
-   phase 3 MON 60B bring-up validation, phase 4 ND-5000-originated
-   messages). Includes the lessons/rules that cost real time.
 3. **[OCTOBUS-TEST-PROTOCOL-RE.md](OCTOBUS-TEST-PROTOCOL-RE.md)** -
    The OMD-0 "Octobus Test Protocol" (TPE OCTOBUS B00) fully reverse
    engineered: request + reply wire formats, per-command payload layouts,
@@ -119,12 +114,6 @@ interpretation/inference, [C] = contradiction, [UNCERTAIN] = explicitly open.
    105 interior), NucleusClient/BdioEngine architecture reusing the
    byte-verified BDIO/NUCLEUS carves, and phases S0-S5 to full SINTRAN
    disk I/O against RetroCore SCSIHDD.
-8a. **[SCSI-DIOC-RETROCORE-IMPLEMENTATION-HANDOFF-2026-07-23.md](SCSI-DIOC-RETROCORE-IMPLEMENTATION-HANDOFF-2026-07-23.md)** -
-   State of the RetroCore SCSI DIOC / BDIO code (2026-07-23): the components
-   built + verified (MpmWindow, OctobusScsiDiocStation, BdioRecord/BdioEngine,
-   BdioRecordScanner, NucleusStructures/NucleusClient, AttachScsiDioc), what is
-   [V] vs [OPEN], and how to close the live tail (S2/S4) in one boot. Read
-   before resuming DIOC work.
 9. **[SINTRAN-OCTOBUS-MESSAGE-CATALOG.md](SINTRAN-OCTOBUS-MESSAGE-CATALOG.md)** -
    The OS side: every octobus message SINTRAN sends/expects (kick call
    sites, CMSYSPAR/CMCPURES multibyte builders, 5OMBREAD receive dispatch,

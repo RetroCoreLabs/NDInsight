@@ -25,7 +25,7 @@
 # FA listing record: bytes 26-29 named, and earlier readings corrected (2026-08-05)
 
 Closes the last open field in the 64-byte directory record - the one
-[HANDOFF-FA-FILE-SERVER-2026-08-04.md](HANDOFF-FA-FILE-SERVER-2026-08-04.md) called "the next
+`HANDOFF-FA-FILE-SERVER-2026-08-04.md` (removed 2026-12-12, in git history) called "the next
 lead". It also corrects two fields that were previously written down as MEASURED and were wrong.
 
 **None of this needed the machine.** It came from the manuals and from the capture already in the
@@ -126,7 +126,7 @@ cannot tell "wrong value" from "different kind of thing".
 
 ## 5. CORRECTED - bytes 60-63 are not constant
 
-`NOTES-FOR-RONNY-2026-08-04.md` and the code comment both said `0x000078DA` on **all 49** records.
+`NOTES-FOR-RONNY-2026-08-04.md` (removed 2026-12-12, in git history) and the code comment both said `0x000078DA` on **all 49** records.
 Only bytes 62-63 are constant. Bytes 60-61 are `0x4000` on 38 records and `0x0000` on 11:
 
 ```
@@ -192,7 +192,7 @@ from the format rather than invented.
 
 **This is a compromise and is recorded as one.** It is not the real year. The alternatives were a
 zero the wire contradicts, or a fixed made-up date carrying no information at all. The proper fix
-is the sidecar in `PLAN-CSHARP-FILE-SERVER-AND-FOLDER-SYNC-2026-08-01.md` section 1.
+is the sidecar in `PLAN-CSHARP-FILE-SERVER-AND-FOLDER-SYNC-2026-08-01.md` (removed 2026-12-12, in git history) section 1.
 `LastDateOpenedForRead` is deliberately left at zero - we have nothing to put there, and a third of
 real records leave it zero too.
 

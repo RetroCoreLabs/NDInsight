@@ -673,7 +673,7 @@ swap file, yet the swapper is asked to page it in from there.**
 
 ## This lands on a KNOWN, still-open carve item
 
-`DOMAIN-HANDLING-ARCHITECT-BRIEFING-2026-07-19.md` already flagged exactly this
+`DOMAIN-HANDLING-ARCHITECT-BRIEFING-2026-07-19.md` (removed 2026-12-12, in git history) already flagged exactly this
 area as not-yet-carved, and said so in terms worth repeating:
 
 > Do NOT implement PLACE-DOMAIN / RECOVER-DOMAIN FUNCS subfunctions as fact -

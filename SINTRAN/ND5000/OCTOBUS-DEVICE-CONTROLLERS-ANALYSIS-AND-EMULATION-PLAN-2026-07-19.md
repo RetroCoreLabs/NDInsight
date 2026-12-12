@@ -40,7 +40,7 @@ Sources:
   [SINTRAN-OCTOBUS-MESSAGE-CATALOG.md](SINTRAN-OCTOBUS-MESSAGE-CATALOG.md),
   [OCTOBUS-TEST-PROTOCOL-RE.md](OCTOBUS-TEST-PROTOCOL-RE.md),
   [ND5800-MICROCODE-ACCP-OCTOBUS-CATALOG.md](ND5800-MICROCODE-ACCP-OCTOBUS-CATALOG.md),
-  [ND5000-MULTICPU-DOMINO-EMULATION-PLAN-2026-07-18.md](ND5000-MULTICPU-DOMINO-EMULATION-PLAN-2026-07-18.md),
+  `ND5000-MULTICPU-DOMINO-EMULATION-PLAN-2026-07-18.md` (removed 2026-12-12, in git history),
   the CARVE-ANSWER-* files.
 - Code: RetroCore repo (E: drive, Repos\Ronny\RetroCore), files named in
   section 7. Code paths are given as plain text because the repo is outside
@@ -1000,7 +1000,7 @@ TODO (ordered):
 
 ### Phase E - full 5000 CPU + multi-CPU
 
-Continues [ND5000-MULTICPU-DOMINO-EMULATION-PLAN-2026-07-18.md](ND5000-MULTICPU-DOMINO-EMULATION-PLAN-2026-07-18.md)
+Continues `ND5000-MULTICPU-DOMINO-EMULATION-PLAN-2026-07-18.md`
 (stations 70B-73B, per-CPU mailbox ext blocks at X500DF + n*200B, CMSYSPAR
 per CPU) on top of the phase A/B kernel.
 
@@ -1104,8 +1104,8 @@ Cross-references: this document supersedes nothing; it composes
 [OCTOBUS-ND100-ND5000-REFERENCE.md](OCTOBUS-ND100-ND5000-REFERENCE.md) (protocol truth),
 [SINTRAN-OCTOBUS-MESSAGE-CATALOG.md](SINTRAN-OCTOBUS-MESSAGE-CATALOG.md) (OS traffic),
 [OCTOBUS-TEST-PROTOCOL-RE.md](OCTOBUS-TEST-PROTOCOL-RE.md) (OMD-0),
-[HANDOFF-OCTOBUS-EMULATION.md](HANDOFF-OCTOBUS-EMULATION.md) (emulation state) and
-[ND5000-MULTICPU-DOMINO-EMULATION-PLAN-2026-07-18.md](ND5000-MULTICPU-DOMINO-EMULATION-PLAN-2026-07-18.md)
+`HANDOFF-OCTOBUS-EMULATION.md` (removed 2026-12-12, in git history) (emulation state) and
+`ND5000-MULTICPU-DOMINO-EMULATION-PLAN-2026-07-18.md`
 (multi-CPU phases) into one device-controller view with the reusable-objects
 design and phased plan.
 [OCTOBUS-PLAN-CRITICAL-REVIEW-2026-07-20.md](OCTOBUS-PLAN-CRITICAL-REVIEW-2026-07-20.md)

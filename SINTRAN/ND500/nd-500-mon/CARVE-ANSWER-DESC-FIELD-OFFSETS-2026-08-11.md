@@ -1,6 +1,6 @@
 # Carve answer: DESCRIPTION-FILE:DESC segment-entry field offsets
 
-**Answers:** `CARVE-BRIEF-DESC-FIELD-OFFSETS-2026-08-11.md` (same directory)
+**Answers:** `CARVE-BRIEF-DESC-FIELD-OFFSETS-2026-08-11.md` (removed 2026-12-12, in git history) (same directory)
 **Binary:** `nd-500-mon-j04.prog` (MON-DEBUG:PROG, ND-500/5000 Loader/Debug Monitor J04)
 **Method:** walked the code in the shipped `nd-500-mon-j04.prog.asm`; every load-bearing word
 (instruction words, pool words, string pointers, constants) re-read from the raw bytes through

@@ -307,7 +307,7 @@ runs; wall-clock numbers on real hardware would differ.
 | what the remaining time is | the XMSG round trip itself, roughly 400 ms of the 480 | by subtraction |
 
 The target was 500 ms and it is missed by about 10%. Sleep tuning has done what it can; the
-lever left is to put fewer letters on the wire per message (`CHAT-PLAN.md`, latency section).
+lever left is to put fewer letters on the wire per message (`CHAT-PLAN.md` (now in the ndchat repository, `src/docs/origin/`), latency section).
 
 ### 6.2 Across a trunk
 

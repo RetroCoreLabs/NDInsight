@@ -120,7 +120,7 @@ sequence value, which a fresh node cannot set the way a long-running ND can.
 | Main protocol spec | `SINTRAN/XMSG/DOC/XMSG-PROTOCOL.md` | wire format, envelope model (18.5) |
 | Peer/friend spec (FCS-verified) | `SINTRAN/XMSG/OLD/xmsg-hdlc-protocol.md` | independent decode, XE codes, port<<7 |
 | **Decode report** | `SINTRAN/XMSG/SRC/pcap-decode-report.txt` | every captured frame decoded (line refs below) |
-| The seam plan + live findings | `SINTRAN/XMSG/DOC/XMSG-TRANSPORT-SEAM-PLAN.md` | phase history, "Phase 6 live findings" |
+| The seam plan + live findings | `SINTRAN/XMSG/DOC/XMSG-TRANSPORT-SEAM-PLAN.md` (removed 2026-12-12, in git history) | phase history, "Phase 6 live findings" |
 | pcap files | `pcap/*.pcapng` (in the X25Emulator repo) | raw captures |
 | TAD message formats | `SINTRAN/XMSG/TAD/` and `SubProtocol/TadOpcodes.cs` | TAD opcode table |
 

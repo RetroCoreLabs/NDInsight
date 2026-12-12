@@ -599,7 +599,7 @@ that stalled at 1x passed at 5x with no code change.
 ### `RPHS` / `WPHS` COULD NEVER EXECUTE IN EITHER EMULATOR (2026-08-03) `[V]`
 
 Handoff to the C port:
-[`HANDOFF-RPHS-WPHS-PHYSICAL-SEGMENT-TO-ND500X-LLM-2026-08-03.md`](HANDOFF-RPHS-WPHS-PHYSICAL-SEGMENT-TO-ND500X-LLM-2026-08-03.md).
+`HANDOFF-RPHS-WPHS-PHYSICAL-SEGMENT-TO-ND500X-LLM-2026-08-03.md` (removed 2026-12-12, in git history).
 
 Chasing `PSPHS` into the emulator turned up the other half. **Both handlers demanded THREE
 operands while both decoders correctly emit ONE**, so the guard fired on every execution -
@@ -806,7 +806,7 @@ New documents of record:
 - [`OPEN-QUESTIONS-REGISTER-2026-07-20.md`](OPEN-QUESTIONS-REGISTER-2026-07-20.md) — **everything both
   tracks do not know**, ~90 deduplicated items with answer routes (`CARVE`/`MICROCODE`/`LIVE`/
   `MANUAL`/`UNANSWERABLE`). §1 = 3022/swapper track, §2 = octobus/ACCP track.
-- [`REMEDIATION-PLAN-OCTOBUS-TRACK-2026-07-20.md`](REMEDIATION-PLAN-OCTOBUS-TRACK-2026-07-20.md) —
+- `REMEDIATION-PLAN-OCTOBUS-TRACK-2026-07-20.md` (removed 2026-12-12, in git history) —
   what we are doing about them, in dependency order.
 - [`NDIX-KERNEL-INTERFACE-EVIDENCE-2026-07-20.md`](NDIX-KERNEL-INTERFACE-EVIDENCE-2026-07-20.md) —
   **independent, non-carve evidence** for the interface from the NDIX Release-3 kernel source
@@ -1010,7 +1010,7 @@ another track's *emulator* behaviour as hardware corroboration.
 ## 0f. 3022 bundle ANSWERED — RFLAG/SFLAG don't cross the bus; poll=watchdog; site-A is a buffer not a ring (added 2026-07-19)
 
 Answer doc: [`CARVE-ANSWER-3022-FLAG-POLL-RING-2026-07-19.md`](CARVE-ANSWER-3022-FLAG-POLL-RING-2026-07-19.md).
-Seeds: `CARVE-PROMPT-3022-FLAG-POLL-RING-BUNDLE-2026-07-19.md`,
+Seeds: `CARVE-PROMPT-3022-FLAG-POLL-RING-BUNDLE-2026-07-19.md` (removed 2026-12-12, in git history),
 `ND500-F6-MESSAGE-RING-RAW-CARVE-SEED-2026-07-19.md`, `ND500-BUS-INTERFACE-COMMAND-LADDER-ANALYSIS-2026-07-19.md`.
 
 - **(a) RFLAG(100B)/SFLAG(101B) do NOT cross the 3022.** `FUNCS[100B]=FUNCS[101B]=ERRFP=141574B`
@@ -1430,7 +1430,7 @@ bidirectional ACCP wire trace (2026-07-19):**
 
 ## 0i. HANDOFF — 3022/swapper track, session ending 2026-07-20
 
-[`HANDOFF-3022-SWAPPER-TRACK-2026-07-20.md`](HANDOFF-3022-SWAPPER-TRACK-2026-07-20.md) — where D4
+`HANDOFF-3022-SWAPPER-TRACK-2026-07-20.md` (removed 2026-12-12, in git history) — where D4
 stands (swapper executing, PC `0x04` -> `0x913B`), what is established, the seven emulator bugs fixed,
 the five retracted claims, the ordered next actions, and the working notes (flaky harness, available
 diagnostics, dirty-tree caveats).
@@ -1448,7 +1448,7 @@ MICFU 21B. It also records the four claims this track had to RETRACT, so they ar
 
 Finding doc: [`ND500-D4-RUN-BLOCKER-FINDING-2026-07-19.md`](ND500-D4-RUN-BLOCKER-FINDING-2026-07-19.md)
 sections 12d-12i. Question set for the microcode track:
-[`QUESTIONS-FOR-ND5000-MICROCODE-SWAPPER-START-2026-07-20.md`](QUESTIONS-FOR-ND5000-MICROCODE-SWAPPER-START-2026-07-20.md).
+`QUESTIONS-FOR-ND5000-MICROCODE-SWAPPER-START-2026-07-20.md` (removed 2026-12-12, in git history).
 
 The real ND-500 swapper now RUNS on the functional `CpuND500` under live SINTRAN L. Nothing is faked
 (swapper injection, the `AnnounceSwapperAlive` announce, and the 3MONCO "parked but alive" intercept
@@ -1688,7 +1688,7 @@ INFERRED from context; and `0 = free` has no symbol.
    - ~~RetroCore **`NDBusND500IF.cs`** (shipping code!)~~ **PURGED 2026-07-16**: the fabricated
      enums/tests were deleted from `NDBusND500IF.cs` and the test suite, and replaced with the
      carve-verified TAG-IN/TAG-OUT model (Phase 1 of ND500-BUS-INTERFACE-DESIGN.md, live-validated).
-   Recorded in [`ND500-L-RELEASE-RE-TASK-HANDOFF.md`](ND500-L-RELEASE-RE-TASK-HANDOFF.md).
+   Recorded in `ND500-L-RELEASE-RE-TASK-HANDOFF.md` (removed 2026-12-12, in git history).
    Notably, none of the four real ND-500 MON docs mention TAG codes at all.
    The two Emulator/ docs above are still poisoned - do not cite them.
 2. **`..\Emulator\ND500-MESSAGE-STRUCTURE-VERIFIED.md` is MISNAMED.** Its filename says VERIFIED; its
@@ -2407,12 +2407,12 @@ implement to actually run/connect the ND-500 CPU.
 ### Audit / contradictions — READ BEFORE TRUSTING ANYTHING
 [`ND500-EVIDENCE-AND-CONTRADICTIONS.md`](ND500-EVIDENCE-AND-CONTRADICTIONS.md) ·
 [`ND500-EMULATOR-DISCREPANCY-AUDIT.md`](ND500-EMULATOR-DISCREPANCY-AUDIT.md) ·
-[`ND500-L-RELEASE-RE-TASK-HANDOFF.md`](ND500-L-RELEASE-RE-TASK-HANDOFF.md) (**records the TAG fabrication**) ·
+`ND500-L-RELEASE-RE-TASK-HANDOFF.md` (**records the TAG fabrication**) ·
 [`ND500-L-PACKAGE-CONTENTS.md`](ND500-L-PACKAGE-CONTENTS.md)
 
 ### Session handoffs (historical)
-[`ND500-RE-SESSION-HANDOFF-2026-07-08.md`](ND500-RE-SESSION-HANDOFF-2026-07-08.md) ·
-[`ND500-RE-SESSION-2-HANDOFF.md`](ND500-RE-SESSION-2-HANDOFF.md)
+`ND500-RE-SESSION-HANDOFF-2026-07-08.md` (removed 2026-12-12, in git history) ·
+`ND500-RE-SESSION-2-HANDOFF.md` (removed 2026-12-12, in git history)
 
 ### NPL source docs (grade: NPL — logic only)
 [`MP-P2-N500.md`](MP-P2-N500.md) (driver; GOSW @ :1385, MCHANDEL @ :1251-1406) ·

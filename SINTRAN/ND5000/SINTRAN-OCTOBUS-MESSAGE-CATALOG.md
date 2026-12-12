@@ -11,7 +11,7 @@ Evidence markers: [V] = verified in source/symbols/carve, [I] = interpretation,
 Companion docs:
 - [OCTOBUS-ND100-ND5000-REFERENCE.md](OCTOBUS-ND100-ND5000-REFERENCE.md) - frame format, CM* codes, kicks, idents
 - [OCTOBUS-TEST-PROTOCOL-RE.md](OCTOBUS-TEST-PROTOCOL-RE.md) - the OMD-0 test protocol (TPE, not SINTRAN)
-- [HANDOFF-OCTOBUS-EMULATION.md](HANDOFF-OCTOBUS-EMULATION.md) - emulation plan phases 1-4
+- `HANDOFF-OCTOBUS-EMULATION.md` (removed 2026-12-12, in git history) - emulation plan phases 1-4
 
 Primary sources (all paths repo-relative):
 - `../NPL-SOURCE/NPL/MP-P2-N500.NPL` - kick sender, multibyte builders, receive dispatcher
@@ -307,4 +307,4 @@ Ordered by when SINTRAN will hit it:
 
 *Created: 2026-07-17. Sources: SINTRAN III s3vs-4 NPL + M06 symbols +
 L-VSX-500 carve. Author of record for follow-up: see
-[HANDOFF-OCTOBUS-EMULATION.md](HANDOFF-OCTOBUS-EMULATION.md).*
+`HANDOFF-OCTOBUS-EMULATION.md`.*

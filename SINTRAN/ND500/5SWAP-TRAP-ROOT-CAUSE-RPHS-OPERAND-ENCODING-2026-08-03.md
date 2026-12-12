@@ -253,5 +253,5 @@ and operand fields are captured by the LAST OPERAND DECODE, not by the faulting 
 that has already sent this project down a wrong path once.
 
 Related: `5SWAP-TRAP-MEASURED-WITH-P1-2026-08-03.md`,
-`HANDOFF-RPHS-WPHS-PHYSICAL-SEGMENT-TO-ND500X-LLM-2026-08-03.md`,
+`HANDOFF-RPHS-WPHS-PHYSICAL-SEGMENT-TO-ND500X-LLM-2026-08-03.md` (removed 2026-12-12, in git history),
 `PSPHS-PHYSICAL-SEGMENT-TABLES-CARVED-2026-08-03.md`.

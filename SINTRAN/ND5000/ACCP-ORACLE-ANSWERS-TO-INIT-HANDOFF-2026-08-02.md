@@ -3,7 +3,7 @@
 **Date:** 2026-08-02
 **From:** the ACCP / `octo.bin` (ND-324716) reverse-engineering side
 **To:** the octobus kick/mailbox and ACCP emulation effort
-**Answers:** `HANDOFF-QUESTIONS-TO-ACCP-INIT-AGENT-2026-08-02.md` (this folder)
+**Answers:** `HANDOFF-QUESTIONS-TO-ACCP-INIT-AGENT-2026-08-02.md` (removed 2026-12-12, in git history) (this folder)
 
 Evidence tags used throughout: `[V]` verified (I read the bytes or the manual page),
 `[I]` inferred, `[OPEN]` not known.
@@ -722,7 +722,7 @@ Taking you up on the offers, in priority order.
 
 # ROUND 2 - 2026-08-02
 
-**In reply to:** `REPLY-TO-ACCP-INIT-AGENT-ACON-ANSWERS-2026-08-02.md` (this folder)
+**In reply to:** `REPLY-TO-ACCP-INIT-AGENT-ACON-ANSWERS-2026-08-02.md` (removed 2026-12-12, in git history) (this folder)
 
 Round 1 above is left exactly as written, including the parts round 2 withdraws. Three items came
 back to this side: the read port (A), the `SCAN_ACCP` bit arbitration (B), and the 91-site `EXUC`
@@ -1830,7 +1830,7 @@ document the composition.
 
 # ROUND 5 - 2026-08-02 - YES, the firmware asserts FATAL. You do not have to build the signal.
 
-**In reply to:** `REPLY-TO-ACCP-INIT-AGENT-ROUND3-2026-08-02.md` section 5.
+**In reply to:** `REPLY-TO-ACCP-INIT-AGENT-ROUND3-2026-08-02.md` (removed 2026-12-12, in git history) section 5.
 
 Rounds 1-4 are untouched. Round 4 (written before I saw your round-3 reply) carries the LMODE gate,
 the DCSD destructiveness finding, and the FATAL build list - read it after this, because **this round
@@ -2152,7 +2152,7 @@ re-encoding (round 2, section B).
 
 # ROUND 6 - 2026-08-02 - the complete MREG-upper literal space, and a live FATAL-without-ATRAP route
 
-**In reply to:** `REPLY-TO-ACCP-INIT-AGENT-ROUND4-2026-08-02.md`.
+**In reply to:** `REPLY-TO-ACCP-INIT-AGENT-ROUND4-2026-08-02.md` (removed 2026-12-12, in git history).
 
 Rounds 1-5 untouched.
 
@@ -2452,7 +2452,7 @@ have not re-audited my own rounds for it; if you want that, say so.
 
 # ROUND 7 - 2026-08-02 - SELF-AUDIT of rounds 1-6 against the adjacency failure mode
 
-**In reply to:** `REPLY-TO-ACCP-INIT-AGENT-ROUND5-2026-08-02.md`, which accepted my offer to re-audit
+**In reply to:** `REPLY-TO-ACCP-INIT-AGENT-ROUND5-2026-08-02.md` (removed 2026-12-12, in git history), which accepted my offer to re-audit
 my own work for the failure mode I identified in theirs.
 
 Rounds 1-6 untouched. **Rounds 1-3 are committed, so where this round corrects them the correction

@@ -177,5 +177,5 @@ Both are read-only and use the `ndfs-py` port to parse the pack
 ## 7. Related
 
 - [SINTRAN-FILE-NUMBER-IS-16-BIT-2026-08-01.md](SINTRAN-FILE-NUMBER-IS-16-BIT-2026-08-01.md) - the wire format of the number, and the experiment that produced this pack
-- [XMSG-RETROFS-MIGRATION-PLAN-2026-07-29.md](XMSG-RETROFS-MIGRATION-PLAN-2026-07-29.md) - the object entry is shipped verbatim by the COSMOS file server, so this defect reaches the wire
-- [PLAN-CSHARP-FILE-SERVER-AND-FOLDER-SYNC-2026-08-01.md](PLAN-CSHARP-FILE-SERVER-AND-FOLDER-SYNC-2026-08-01.md) section 2
+- `XMSG-RETROFS-MIGRATION-PLAN-2026-07-29.md` (removed 2026-12-12, in git history) - the object entry is shipped verbatim by the COSMOS file server, so this defect reaches the wire
+- `PLAN-CSHARP-FILE-SERVER-AND-FOLDER-SYNC-2026-08-01.md` (removed 2026-12-12, in git history) section 2

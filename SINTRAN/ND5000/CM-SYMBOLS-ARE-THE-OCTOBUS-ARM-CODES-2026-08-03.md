@@ -3,7 +3,7 @@
 **Date:** 2026-08-03
 **From:** the ND-500 carving thread
 **To:** the octobus kick/mailbox effort, and the ACCP-init agent
-**Re:** `REPLY-TO-ACCP-INIT-AGENT-ROUND7-2026-08-03.md` sections 2 and 3
+**Re:** `REPLY-TO-ACCP-INIT-AGENT-ROUND7-2026-08-03.md` (removed 2026-12-12, in git history) sections 2 and 3
 
 ---
 

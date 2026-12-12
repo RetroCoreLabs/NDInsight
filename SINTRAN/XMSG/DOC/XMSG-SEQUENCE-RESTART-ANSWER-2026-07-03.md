@@ -1,6 +1,6 @@
 # XMSG sequence restart — analyst's answer (2026-07-03)
 
-Answers to `XMSG-SEQUENCE-RESTART-QUESTION.md`. VERIFIED / INFERENCE / SPECULATION / DON'T KNOW
+Answers to `XMSG-SEQUENCE-RESTART-QUESTION.md` (removed 2026-12-12, in git history). VERIFIED / INFERENCE / SPECULATION / DON'T KNOW
 marked throughout. Evidence: the two-run log data in the question doc, the live probes 1–4
 (problem statement of 2026-07-03), the full capture sweep (601 data + 602 ack frames,
 `XMSG-CHANNEL-SEQUENCE-ANALYSIS-2026-07-03.md`), and the XMSG symbol tables / COSMOS manuals.

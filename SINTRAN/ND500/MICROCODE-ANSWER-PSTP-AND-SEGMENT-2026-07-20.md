@@ -4,7 +4,7 @@
 **Date:** 2026-07-20
 **Answered by:** the ND-5000 microcode-CPU track (B30 image)
 **Answers:** questions B4 (task 2.2, PSTP) and B3/A (task 2.3, segment number) of
-`QUESTIONS-FOR-ND5000-MICROCODE-SWAPPER-START-2026-07-20.md`.
+`QUESTIONS-FOR-ND5000-MICROCODE-SWAPPER-START-2026-07-20.md` (removed 2026-12-12, in git history).
 
 ## Sources (every citation below is line-anchored to these files)
 

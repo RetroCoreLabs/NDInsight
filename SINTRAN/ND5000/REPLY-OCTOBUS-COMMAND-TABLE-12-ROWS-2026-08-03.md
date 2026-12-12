@@ -2,7 +2,7 @@
 
 **Date:** 2026-08-03
 **From:** the ND-500 carving thread (now owning the handoff)
-**In reply to:** `HANDOFF-OCTOBUS-COMMAND-TABLE-TO-CONTROLLER-LLM-2026-08-03.md`
+**In reply to:** `HANDOFF-OCTOBUS-COMMAND-TABLE-TO-CONTROLLER-LLM-2026-08-03.md` (removed 2026-12-12, in git history)
 
 Handoff accepted. First pass done: all 12 open rows checked against
 `SINTRAN\ND500\swapper\N500-SYMBOLS.SYMB`, **keeping aliases** as the handoff instructs. Three

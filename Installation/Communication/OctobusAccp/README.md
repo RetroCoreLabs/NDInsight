@@ -7,7 +7,7 @@ http://sintran.com/hardware/nd-5000/nd-324716.html
 
 This folder holds the **physical EPROM dump** of that card's firmware — the octobus
 controller's operating software, previously recorded in the repo as missing (see
-`SINTRAN\ND5000\HANDOFF-OCTOBUS-EMULATION.md` line 123: *"ACCP EPROM dump (68000
+`SINTRAN\ND5000\HANDOFF-OCTOBUS-EMULATION.md` (removed 2026-12-12, in git history) line 123: *"ACCP EPROM dump (68000
 firmware) — would unlock full ACCP library emulation"*, and
 `SINTRAN\ND5000\OCTOBUS-DEVICE-CONTROLLERS-ANALYSIS-AND-EMULATION-PLAN-2026-07-19.md`
 section 4.3).

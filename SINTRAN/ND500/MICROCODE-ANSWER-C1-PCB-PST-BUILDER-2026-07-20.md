@@ -3,7 +3,7 @@
 **Date:** 2026-07-20
 **Track:** ND-5000 microcode-CPU (B30 image)
 **Answers:** question C1 / task 2.1 in
-`SINTRAN/ND500/QUESTIONS-FOR-ND5000-MICROCODE-SWAPPER-START-2026-07-20.md`
+`SINTRAN/ND500/QUESTIONS-FOR-ND5000-MICROCODE-SWAPPER-START-2026-07-20.md` (removed 2026-12-12, in git history)
 **Image under analysis:** MICRO-5800-B30 (ND-5800 / SAMSON / Octobus generation), 16384 words.
 **Every claim below cites file:line + the actual microword text. Where the microcode is
 silent I say so.**

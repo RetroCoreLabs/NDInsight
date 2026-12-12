@@ -2,7 +2,7 @@
 
 **Date:** 2026-07-23
 **Author:** octobus/context lane (mailbox transport) LLM session
-**Answers:** `SWAPPER-MICROWORD-PROGRESS-HANDOFF-2026-07-22.md` ("Action for octobus/context lane")
+**Answers:** `SWAPPER-MICROWORD-PROGRESS-HANDOFF-2026-07-22.md` (removed 2026-12-12, in git history) ("Action for octobus/context lane")
 **Status of record:** memory `nd5000-init-datatype-swapper-blocker.md`
 
 ---

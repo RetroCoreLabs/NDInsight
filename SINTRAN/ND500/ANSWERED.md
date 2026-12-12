@@ -8,7 +8,7 @@ rediscovering a fault/restart contract that a carve answer had recorded weeks
 earlier, because the question was not searchable. **Search this file before
 deriving anything.**
 
-39 answered questions.
+37 answered questions.
 
 | The question it settles | Answer file |
 |---|---|
@@ -38,8 +38,6 @@ deriving anything.**
 | Carved-L07 Answers: Device-0 / Command Buffer / MON 1B (Q1-Q3) | `CARVE-ANSWERS-Q1-Q3-DEVICE0-CMDBUF.md` |
 | Carved-L07 Answers: Q4 (MON 143B RSIO) and Q5 (MON 71B DESCF) | `CARVE-ANSWERS-Q4-Q5-RSIO-DESCF.md` |
 | CARVE: Who posts the MSWIN (reason-5) swapper message with an empty body? | `CARVE-MSWIN-MESSAGE-SENDER-2026-07-21.md` |
-| CARVE PROMPT: 3022 bundle — RFLAG/SFLAG, background poll block, LAST-N500-MSG ring | `CARVE-PROMPT-3022-FLAG-POLL-RING-BUNDLE-2026-07-19.md` |
-| CARVE PROMPT: ND-500 Monitor - Domain Creation, Placement and Loading Path | `CARVE-PROMPT-DOMAIN-CREATION-AND-LOADING.md` |
 | CARVE REQUEST (REFINED) - ND Linker LOAD "52": B004AFBE is the WRONG site | `CARVE-REQUEST-LINKER-LOAD-ERROR52-REFINED.md` |
 | CARVE REQUEST (V3) - LOAD "52" pinned dynamically to 0x9016 @ B0035291 (a RANGE check) | `CARVE-REQUEST-LINKER-LOAD-ERROR52-V3.md` |
 | CARVE REQUEST (V4) - LOAD 0x9016: the 70-vs-64 range check is INPUT-INDEPENDENT | `CARVE-REQUEST-LINKER-LOAD-ERROR52-V4.md` |

@@ -140,7 +140,7 @@ Both terminals went this way within a few minutes of each other while nothing wa
 
 **This is not the same thing as `STOP-TERMINAL`** and it needs no operator action - it happens on
 its own. A background program on that line goes with the session, which is a fourth reason to run
-anything long-lived as an RT program (see `PLAN-CHATSV-AS-RT-PROGRAM.md`).
+anything long-lived as an RT program (see `PLAN-CHATSV-AS-RT-PROGRAM.md` (now in the ndchat repository, `src/docs/origin/`)).
 
 **It is NOT proven to be what kills XMSG.** On the screen above, `CHATSV` reported
 `receive refused st= 16933` - XMSG already gone - BEFORE the logout notice appeared, so here the

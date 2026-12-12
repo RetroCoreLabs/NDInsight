@@ -1,7 +1,7 @@
 # GOD-LLM: the DUMM-consumption theory is DISPROVEN by the wire. What actually DISPLAYS multi-buffer TAD output?
 
 Date: 2026-07-07
-Follow-up to `XMSG-TAD-LONG-TERMINAL-OUTPUT-QUESTION-2026-07-07.md`.
+Follow-up to `XMSG-TAD-LONG-TERMINAL-OUTPUT-QUESTION-2026-07-07.md` (removed 2026-12-12, in git history).
 
 Your last answer: "100 consumes/displays exactly one continuation per 7DUMM (1:1); you sent two
 continuations same-instant so 100 consumed only one and dropped the other. Pace one continuation

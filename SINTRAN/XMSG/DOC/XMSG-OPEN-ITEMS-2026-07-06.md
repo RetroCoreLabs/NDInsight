@@ -27,7 +27,7 @@
 > exactly `*FA-SERVER`, and that server has since been implemented, captured, and driven live
 > for read, write, delete and three listing walks. The XMFIDO status-code table below is
 > still correct as a table; it is simply not the key to file access. See
-> `FA-READ-WRITE-WIRE-PROTOCOL-2026-08-04.md` and `PLAN-FA-FILE-SERVER-2026-08-06.md`.
+> `FA-READ-WRITE-WIRE-PROTOCOL-2026-08-04.md` and `PLAN-FA-FILE-SERVER-2026-08-06.md` (removed 2026-12-12, in git history).
 >
 > Bucket 1 (cosmetic) and Bucket 2 (symbol-table results) are unaffected and still stand.
 

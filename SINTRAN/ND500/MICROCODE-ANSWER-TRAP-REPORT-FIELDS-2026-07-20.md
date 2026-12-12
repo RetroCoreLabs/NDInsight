@@ -163,7 +163,7 @@ access-type/status-word encoding and (ii) placing the LA at a single fixed offse
 the trap-number-specific offset in `link.17..22`.
 
 > Note: an earlier note in
-> `SINTRAN\ND500\QUESTIONS-FOR-ND5000-MICROCODE-SWAPPER-START-2026-07-20.md:37-38`
+> `SINTRAN\ND500\QUESTIONS-FOR-ND5000-MICROCODE-SWAPPER-START-2026-07-20.md:37-38` (removed 2026-12-12, in git history)
 > concluded "our trap diagnosis was right and SINTRAN's console print is wrong." Half true:
 > the fetch-vs-read classification disagreement is real, but SINTRAN's ADDRESS print (seg 1 /
 > 100645B) is exactly correct for `0x080081A5`, so SINTRAN is decoding the LA faithfully. The

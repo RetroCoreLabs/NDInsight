@@ -287,7 +287,7 @@
         "value": "17",
         "meaning": "Client to server: send this text to ONE person, who need not be in the sender's room or in any room. The name field carries the target as typed - a bare alias (RONNY) or one qualified by machine (D102!RONNY). The separator is '!' and NOT '@' deliberately: '@' is the short command prefix, so @RONNY@D100 would need a parser that counts at-signs, whereas machine!alias reads left to right as route-then-person and has precedent in UUCP addressing of the same era. A bare alias matching more than one person in the federation is REFUSED with DirectBad and the candidate list, never guessed at - two machines can each hold a RONNY long before they trunk to each other, so no global uniqueness rule could ever have been applied, and a direct message delivered silently to the wrong person is a privacy failure rather than an inconvenience.",
         "status": "PROVED ON D100, ONE MACHINE",
-        "evidence": "handler in CHAT.PLNC and CHATSV.PLNC; CHAT-PLAN.md records Phase 3 proved on D100 2026-08-25. Cross-trunk delivery is kind 54 and is NOT covered by this."
+        "evidence": "handler in CHAT.PLNC and CHATSV.PLNC; CHAT-PLAN.md (now in the ndchat repository, `src/docs/origin/`) records Phase 3 proved on D100 2026-08-25. Cross-trunk delivery is kind 54 and is NOT covered by this."
       },
       {
         "name": "Directed",

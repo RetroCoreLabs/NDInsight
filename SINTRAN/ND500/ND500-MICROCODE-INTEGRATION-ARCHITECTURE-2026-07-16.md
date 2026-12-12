@@ -2,7 +2,7 @@
 
 **Full path:** `SINTRAN\ND500\ND500-MICROCODE-INTEGRATION-ARCHITECTURE-2026-07-16.md`
 **Date:** 2026-07-16. **From:** the ND-5000 microcode-analysis session (answering the integration
-brief `SINTRAN\ND500\INTEGRATION-BRIEF-FOR-MICROCODE-LLM-2026-07-16.md`).
+brief `SINTRAN\ND500\INTEGRATION-BRIEF-FOR-MICROCODE-LLM-2026-07-16.md` (removed 2026-12-12, in git history)).
 **Deliverable:** architecture proposal + phased plan. Implementation happens in the bus-interface
 session afterwards.
 

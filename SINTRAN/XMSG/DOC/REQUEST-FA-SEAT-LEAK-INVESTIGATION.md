@@ -269,7 +269,7 @@ than inferring; three confident guesses have already cost a working file server 
 ## Reference
 
 - Full carve, all three refutations, and the controls: `DOC/CARVE-FA-SEAT-LEAK-2026-08-18.md`
-- Ordered plan: `DOC/PLAN-2026-08-18.md` (this is Phase 1)
+- Ordered plan: `DOC/PLAN-2026-08-18.md` (removed 2026-12-12, in git history) (this is Phase 1)
 - Our client: `SRC/Xmsg.Servers/Fa/FaWriteDriver.cs`, `FaReadDriver.cs`
 - Our server, which gets the protocol right: `SRC/Xmsg.Servers/Fa/FaServer.cs`
 - Recovery if the file server dies during any live test:

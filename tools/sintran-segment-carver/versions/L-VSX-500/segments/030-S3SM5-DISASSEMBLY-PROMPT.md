@@ -11,7 +11,7 @@ Do **not** load it with the ND-100 Ghidra processor / `nd100-dis`. **Verified:**
   it is noise as ND-100.
 - The ND-500 disassembler produces valid ND-500 mnemonics (`ret`, `clr`, `go`,
   `if > go`, …) from the same bytes.
-- Repo confirms the split: `..\..\..\..\SINTRAN\ND500\ND500-L-RELEASE-RE-TASK-HANDOFF.md`
+- Repo confirms the split: `..\..\..\..\SINTRAN\ND500\ND500-L-RELEASE-RE-TASK-HANDOFF.md` (removed 2026-12-12, in git history)
   — `:PROG` = ND-100 code, `:PSEG/:DSEG` = **ND-500 machine code, byte-addressed**.
   `S3SM5` is ND-500 (32-bit, byte-addressed) code mapped by SINTRAN via 5PIT.
 

@@ -10,7 +10,7 @@ BANK1 ram:0000-ff64, BANK2 0000-edd5)
 session. Everything below is cited to a disassembly address, a file line, or is
 explicitly marked UNVERIFIED.
 
-Task source: [ND500-L-RELEASE-RE-TASK-HANDOFF.md](ND500-L-RELEASE-RE-TASK-HANDOFF.md)
+Task source: `ND500-L-RELEASE-RE-TASK-HANDOFF.md` (removed 2026-12-12, in git history)
 sections 4 (Q2, Q3, Q6) and 6.
 
 > **REVIEW OUTCOME (2026-07-08, second reviewer):**

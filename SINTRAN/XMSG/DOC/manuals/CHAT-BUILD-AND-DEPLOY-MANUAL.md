@@ -15,7 +15,7 @@ the wrong thing.
 **UNVERIFIED** have not been run as written.
 
 Related: [admin manual](CHAT-ADMIN-MANUAL.md) (what the pieces are, RT-load traps, boot files),
-[user manual](CHAT-USER-MANUAL.md), [CHAT-PLAN.md](../CHAT-PLAN.md) (outstanding work only).
+[user manual](CHAT-USER-MANUAL.md), `CHAT-PLAN.md` (now in the ndchat repository, `src/docs/origin/`) (outstanding work only).
 
 ---
 

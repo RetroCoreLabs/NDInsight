@@ -5,8 +5,8 @@
 **Date:** 2026-08-04
 **Scope:** the ACCP (ND-324716, MC68000) to ND-5000 control-store link in RetroCore
 **Companions:** `HANDOFF-ACCP-LINK-SEAM-CONTRACT-2026-08-04.md` (the living contract),
-`ANSWER-CSA-QUESTION-FROM-LINK-AGENT-2026-08-04.md`,
-`HANDOFF-STARTMICROPROGRAM-SEAM-2026-08-04.md`
+`ANSWER-CSA-QUESTION-FROM-LINK-AGENT-2026-08-04.md` (removed 2026-12-12, in git history),
+`HANDOFF-STARTMICROPROGRAM-SEAM-2026-08-04.md` (removed 2026-12-12, in git history)
 
 ---
 

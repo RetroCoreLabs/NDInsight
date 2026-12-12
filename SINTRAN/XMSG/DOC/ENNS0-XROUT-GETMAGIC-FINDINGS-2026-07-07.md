@@ -1,6 +1,6 @@
 # ENNS0 / XROUT getMagic - Disassembly Findings (2026-07-07)
 
-Follow-up to `ENNS0-XROUT-DISASSEMBLY-HANDOFF.md`. This records what the
+Follow-up to `ENNS0-XROUT-DISASSEMBLY-HANDOFF.md` (removed 2026-12-12, in git history). This records what the
 disassembly session **actually established** (VERIFIED), what is **INFERRED**, and
 what is still **UNKNOWN** and needs the correct image. Per repo policy every claim
 is tagged; nothing here is a guess dressed up as fact.

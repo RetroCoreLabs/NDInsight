@@ -3,7 +3,7 @@
 **Full path:** `SINTRAN/ND500/PHASE2-MMU-ANCHORS-SYNTHESIS-2026-07-20.md`
 
 Synthesises five independent agent investigations of the ND-5800 B30 microcode + the swapper's own
-bytes, run 2026-07-20 to answer Phase 2 of `D4-PLAN-PHASES-AND-TASKS-2026-07-20.md`. Source docs:
+bytes, run 2026-07-20 to answer Phase 2 of `D4-PLAN-PHASES-AND-TASKS-2026-07-20.md` (removed 2026-12-12, in git history). Source docs:
 
 - `MICROCODE-ANSWER-C1-PCB-PST-BUILDER-2026-07-20.md` (who builds PCB/PST)
 - `MICROCODE-ANSWER-PSTP-AND-SEGMENT-2026-07-20.md` (PSTP + segment)

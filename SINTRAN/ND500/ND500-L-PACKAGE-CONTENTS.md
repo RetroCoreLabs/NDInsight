@@ -1,9 +1,9 @@
 # ND-211305 (ND-500/5000 System Package for SINTRAN III/VSX, version L) — Package Contents
 
 > Status: VERIFIED. Answers Q1 of
-> [ND500-L-RELEASE-RE-TASK-HANDOFF.md](ND500-L-RELEASE-RE-TASK-HANDOFF.md) section 4
+> `ND500-L-RELEASE-RE-TASK-HANDOFF.md` (removed 2026-12-12, in git history) section 4
 > and closes the open task in
-> [ND500-RE-SESSION-2-HANDOFF.md](ND500-RE-SESSION-2-HANDOFF.md) Item D.
+> `ND500-RE-SESSION-2-HANDOFF.md` (removed 2026-12-12, in git history) Item D.
 
 ## Source
 

@@ -42,7 +42,7 @@ So the disassembly/carve is confirmatory: prove that `Define-Network-Connection`
   - `DOC\XMSG-COMMAND-REFERENCE.md` - operator command family incl. the Define-Network-* list.
   - `DOC\XMSG-API.md` - MON 200B function/service map.
   - `DOC\XMSG-PROTOCOL.md` (132 KB) - envelope/XROUT dispatch.
-  - `DOC\ENNS0-XROUT-DISASSEMBLY-HANDOFF.md` - prior handoff naming the exact RE targets
+  - `DOC\ENNS0-XROUT-DISASSEMBLY-HANDOFF.md` (removed 2026-12-12, in git history) - prior handoff naming the exact RE targets
     (ENCOSE0-DUMP.BPUN, encos-mon-*.prog) and Ghidra state.
   - `DOC\ENNS0-XROUT-GETMAGIC-FINDINGS-2026-07-07.md`.
 - `SRC\` - C# XMSG protocol library + tests (Xmsg.Protocol/Node/Live/Servers/...). This is

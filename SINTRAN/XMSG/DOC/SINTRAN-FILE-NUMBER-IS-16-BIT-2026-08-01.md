@@ -21,7 +21,7 @@
 
 
 Settled by a controlled experiment on live SINTRAN III K machines. It closes experiment 7.1 in
-[PLAN-CSHARP-FILE-SERVER-AND-FOLDER-SYNC-2026-08-01.md](PLAN-CSHARP-FILE-SERVER-AND-FOLDER-SYNC-2026-08-01.md)
+`PLAN-CSHARP-FILE-SERVER-AND-FOLDER-SYNC-2026-08-01.md` (removed 2026-12-12, in git history)
 and it invalidates any 8-bit assumption about file numbers anywhere in the codebase.
 
 ---
@@ -150,6 +150,6 @@ around 550 successful creations in one user area.
 
 ## 7. Related
 
-- [PLAN-CSHARP-FILE-SERVER-AND-FOLDER-SYNC-2026-08-01.md](PLAN-CSHARP-FILE-SERVER-AND-FOLDER-SYNC-2026-08-01.md) sections 2, 2.1, 7.1
+- `PLAN-CSHARP-FILE-SERVER-AND-FOLDER-SYNC-2026-08-01.md` sections 2, 2.1, 7.1
 - [COSMOS-ETHERNET-TRANSPORT-FRAMING-2026-08-01.md](COSMOS-ETHERNET-TRANSPORT-FRAMING-2026-08-01.md) section 3 - the MAC field, the same trap
-- [XMSG-RETROFS-MIGRATION-PLAN-2026-07-29.md](XMSG-RETROFS-MIGRATION-PLAN-2026-07-29.md) - the object entry is shipped verbatim
+- `XMSG-RETROFS-MIGRATION-PLAN-2026-07-29.md` (removed 2026-12-12, in git history) - the object entry is shipped verbatim

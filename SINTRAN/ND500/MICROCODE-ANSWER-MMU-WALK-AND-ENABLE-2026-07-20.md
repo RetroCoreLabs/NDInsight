@@ -9,7 +9,7 @@ pseudocode `nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`.
 This is the ND-5800 microengine, NOT a classic-500 144-bit image.
 
 Questions answered: C5 (task 2.5), C2 and C3 (task 2.6), from
-`SINTRAN\ND500\QUESTIONS-FOR-ND5000-MICROCODE-SWAPPER-START-2026-07-20.md`.
+`SINTRAN\ND500\QUESTIONS-FOR-ND5000-MICROCODE-SWAPPER-START-2026-07-20.md` (removed 2026-12-12, in git history).
 
 ---
 

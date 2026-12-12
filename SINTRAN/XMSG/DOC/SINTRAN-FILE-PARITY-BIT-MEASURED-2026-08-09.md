@@ -104,5 +104,5 @@ begins:
 
 ## Related
 
- - `DOC/PLAN-SYNC-DAEMON-2026-08-09.md` - task #33.
+ - `DOC/PLAN-SYNC-DAEMON-2026-08-09.md` (removed 2026-12-12, in git history) - task #33.
  - `DOC/captures/FA-READ-WRITE-2026-08-04/` - the capture this came from.

@@ -436,7 +436,7 @@ Items marked **§1** duplicate a section-1 entry and are cross-referenced rather
 | Q-CSL-09 | Which of `202B` (NotFatal) vs `203B` (Fatal) does the microcode pick per mismatch? | `…WRONG-MICROPROGRAM…:185-188` | MICROCODE | No |
 | Q-CSL-10 | Is `CPUPAR=001741B` for model 8 exactly what SINTRAN caches? `VERSIONxx`→model map beyond 8? | `…WRONG-MICROPROGRAM…:180-184` | LIVE | No |
 | Q-CSL-11 | Is the supplied `(SYSTEM)CONTROL-STORE:DATA` the CORRECT microcode for the target CPU? | `nd-500-mon/ND500-BRINGUP-BUS-INTERFACE-FEEDBACK.md:174-176` | LIVE (`COMPARE-CONTROL-STORE`) | Yes — a wrong image explains the whole "wrong microprogram" family |
-| Q-CSL-12 | Exact byte layout of the ACCP EPROM (68000 firmware) | `HANDOFF-OCTOBUS-EMULATION.md:124` | **UNANSWERABLE** — never dumped (confirmed by Ronny 2026-07-20) | Would unlock full ACCP emulation |
+| Q-CSL-12 | Exact byte layout of the ACCP EPROM (68000 firmware) | `HANDOFF-OCTOBUS-EMULATION.md:124` (removed 2026-12-12, in git history) | **UNANSWERABLE** — never dumped (confirmed by Ronny 2026-07-20) | Would unlock full ACCP emulation |
 | Q-CSL-13 | Does the ACCP really ignore all but OMD-3 multibyte in test/init mode? | `OCTOBUS-PLAN-CRITICAL-REVIEW-2026-07-20.md:341-344` | LIVE | No |
 | Q-CSL-14 | Byte sub-offsets of regions 25/23/24/26 within the ACCP parameter block; how `X5OCT=0x018000` reconciles | `ACCP-REGION25-ADDRESS-HANDOFF-CARVE…:161,175,178`; `DUCS-READBACK-REGION-OWNERSHIP-CARVE…:133,141,173` | CARVE | Yes — see §2.4 note |
 | Q-CSL-15 | Where is the descriptor table `P = control_block[21]` physically? Who writes slots 23-26? Do the words carry flag/length bits? | `LDDTX-REGION-RESOLUTION-CARVE…:133,150-155` | LIVE | Yes |

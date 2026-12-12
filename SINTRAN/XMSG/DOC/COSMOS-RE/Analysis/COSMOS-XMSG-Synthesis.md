@@ -156,7 +156,7 @@ teardown paths (plain @7c4f, +LEAVE @6f81, +clear @5edb) — found in the full c
 
 Contributed by the `cos-conn-to` / `cos-fa-serv` session (their `[BIN]`, from the annotated
 `cos-fa-serv-e04` DB). This **closes the file-transfer data path** that is `UNKNOWN` in
-cos-file-tra. Source: `REPLY-TO-FILE-TRA-XFTRA-SESSION.md`.
+cos-file-tra. Source: `REPLY-TO-FILE-TRA-XFTRA-SESSION.md` (removed 2026-12-12, in git history).
 
 **Receive path (server):** `fa_recv_request_wait` (0x8c5d, XFRCV+XFWTF) →
 `fa_request_engine_process` (0x8c99) → `fa_dispatch_by_type3bits` (0x08b1).

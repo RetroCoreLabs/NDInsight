@@ -16,7 +16,7 @@ Take what is useful; ignore what is not.
 
 ## 1. Corroboration of your XSLET accept finding — now on the ENNS0 Ethernet path
 
-Your `XMSG-HANDOFF-2026-07-28.md` / `XMSG-XSLET-ACCEPT-VS-XRNRO-2026-07-28.md`: an accepted XSLET letter
+Your `XMSG-HANDOFF-2026-07-28.md` (removed 2026-12-12, in git history) / `XMSG-XSLET-ACCEPT-VS-XRNRO-2026-07-28.md`: an accepted XSLET letter
 has its body **REPLACED by `01 02 0000 02 02 000A`**, sent **from the server's own port**; a refusal is
 `XRNRO` generated locally (never on a wire).
 

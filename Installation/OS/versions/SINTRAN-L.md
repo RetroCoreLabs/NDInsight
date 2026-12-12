@@ -100,7 +100,7 @@ on fault, an Octobus/Samson probe) — and only if that succeeds does it flag
 and refuses to proceed if it was never set. Fix path (UNVERIFIED which applies to your
 setup): either the physical 3022/5015 interface card isn't answering, or — if running
 under an emulator — the ND-500 CPU device isn't configured/attached (the RE task
-handoff, `../../../SINTRAN/ND500/ND500-L-RELEASE-RE-TASK-HANDOFF.md` section 6.2, notes
+handoff, `../../../SINTRAN/ND500/ND500-L-RELEASE-RE-TASK-HANDOFF.md` (removed 2026-12-12, in git history) section 6.2, notes
 RetroCore needs "the 3022 device configured (thumbwheel 0, IOX base 60)" for this
 presence test to pass).
 

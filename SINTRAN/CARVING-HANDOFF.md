@@ -235,7 +235,7 @@ phase-1 items in section 4a (kept below for their evidence-register detail).
 The **"TAG code" protocol** (codes 8/9/16 = MonitorCall / PageFault / OperationComplete) documented in
 `SINTRAN\Emulator\ND500-QUICK-REFERENCE.md`, `DETAILED-TAG-MECHANISM-EXPLANATION.md`, and implemented in
 RetroCore's **`NDBusND500IF.cs`**, is **FABRICATED**. It exists neither in the ND hardware nor in
-SINTRAN. Recorded in `ND500-L-RELEASE-RE-TASK-HANDOFF.md`. It must be removed and replaced with the
+SINTRAN. Recorded in `ND500-L-RELEASE-RE-TASK-HANDOFF.md` (removed 2026-12-12, in git history). It must be removed and replaced with the
 real 5MPM handshake once section 4a lands.
 
 ### 1.4a SCSI ENTER-DIRECTORY mount bug — RESOLVED (2026-07-14, verified live)

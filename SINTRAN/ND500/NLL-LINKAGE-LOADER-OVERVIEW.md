@@ -50,7 +50,7 @@ from SINTRAN with `@ND-500-LINKAGE-LOADER` or from the monitor with `N500: LINKA
    getting them into the user's description file. On our SINTRAN L image the ND-500 compiler
    chain could not be installed until NLL was in place - the NLL install was the gating step
    of the whole ND-5000 bring-up
-   ([NLL-INSTALL-ROOT-CAUSE-PLAN-2026-07-30](../ND5000/NLL-INSTALL-ROOT-CAUSE-PLAN-2026-07-30.md),
+   (`NLL-INSTALL-ROOT-CAUSE-PLAN-2026-07-30.md` (removed 2026-12-12, in git history),
    [NLL-INSTALL-SWAPFILE-UNBLOCKED-5SWAP-PROTECT-VIOLATION-2026-07-31](../ND5000/NLL-INSTALL-SWAPFILE-UNBLOCKED-5SWAP-PROTECT-VIOLATION-2026-07-31.md)).
 
 3. **Debugging.** The `:LINK` file NLL writes is what the symbolic debugger reads to show
@@ -126,7 +126,7 @@ A system **without** NLL is recognizable by its symptoms - documented from a liv
 - **Vendor manual:** [ND-60.136.04A ND-500 Loader Monitor](../../Reference-Manuals/ND-60.136.04A%20ND-500%20Loader%20Monitor.md)
   (J-era, when the loader and monitor were one book; the commands match)
 - **ND-5000 bring-up history (why NLL was the gate):**
-  [NLL-INSTALL-ROOT-CAUSE-PLAN-2026-07-30.md](../ND5000/NLL-INSTALL-ROOT-CAUSE-PLAN-2026-07-30.md)
+  `NLL-INSTALL-ROOT-CAUSE-PLAN-2026-07-30.md`
 
 ## 7. Reverse-engineering assets in this repo
 

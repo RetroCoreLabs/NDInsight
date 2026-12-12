@@ -153,7 +153,7 @@ Neither was chased; both are real and reproducible.
 |---|---|
 | DESC spec + machine-readable schema | `SINTRAN/File-Formats/DESCRIPTION-FILE-FORMAT.md`, `desc-format.json` |
 | Monitor carve evidence (per-field addresses) | `SINTRAN/ND500/nd-500-mon/CARVE-ANSWER-DESC-FIELD-OFFSETS-2026-08-11.md` |
-| The brief that drove it (import parameters, traps) | `SINTRAN/ND500/nd-500-mon/CARVE-BRIEF-DESC-FIELD-OFFSETS-2026-08-11.md` |
+| The brief that drove it (import parameters, traps) | `SINTRAN/ND500/nd-500-mon/CARVE-BRIEF-DESC-FIELD-OFFSETS-2026-08-11.md` (removed 2026-12-12, in git history) |
 | LDN bug record | `SINTRAN/File-Formats/HANDOFF-NRF-LDN-PARSER-BUG-2026-08-11.md` |
 | Viewer | `SINTRAN/File-Formats/viewer/`, launch with `run.bat`, **port 8888** |
 | Monitor binary + banks + disassembly | `SINTRAN/ND500/nd-500-mon/` |

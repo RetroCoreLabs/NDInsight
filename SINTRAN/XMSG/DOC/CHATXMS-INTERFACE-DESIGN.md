@@ -1,6 +1,6 @@
 # CHATXMS - the interface, decided before the sitting starts
 
-**Written 2026-08-28.** Phase 5 of [CHAT-PLAN.md](CHAT-PLAN.md) is 35 call sites across two
+**Written 2026-08-28.** Phase 5 of `CHAT-PLAN.md` (now in the ndchat repository, `src/docs/origin/`) is 35 call sites across two
 sources of about 300KB each, with roughly twenty-minute compiles and three machines running the
 product. The expensive part is not the typing - it is discovering the interface halfway through,
 with `CHATSV` half-rewired. **This file exists so that discovery happens now, on Windows, for free.**

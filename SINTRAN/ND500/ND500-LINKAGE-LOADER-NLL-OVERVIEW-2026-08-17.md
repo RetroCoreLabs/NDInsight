@@ -278,7 +278,7 @@ showed up as an install failure: the machine not made available (`@SET-AVAIL` mi
 CPU attached in interactive sessions, no swap file on the pack, and finally a protect
 violation in shadow process 5SWAP once memory allocation actually ran — a pre-existing
 emulator defect, not an install problem. The methodical chase is in
-`SINTRAN\ND5000\NLL-INSTALL-ROOT-CAUSE-PLAN-2026-07-30.md` and its
+`SINTRAN\ND5000\NLL-INSTALL-ROOT-CAUSE-PLAN-2026-07-30.md` (removed 2026-12-12, in git history) and its
 follow-up
 `SINTRAN\ND5000\NLL-INSTALL-SWAPFILE-UNBLOCKED-5SWAP-PROTECT-VIOLATION-2026-07-31.md`
 (all OBSERVED).

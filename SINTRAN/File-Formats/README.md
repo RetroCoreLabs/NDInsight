@@ -32,7 +32,6 @@ against these without hunting for the disk images.
 | [HANDOFF-DESC-AND-NRF-STATE-2026-08-11.md](HANDOFF-DESC-AND-NRF-STATE-2026-08-11.md) | **Start here for current state of the DESC and NRF threads.** What is settled and how strongly, the size rule `PLB+PSIZE+1 = .pseg` / `DLB+DSIZE+1 = .dseg`, dead ends not to re-chase, the work still outstanding, and the traps that cost time. |
 | [HANDOFF-NRF-LDN-PARSER-BUG-2026-08-11.md](HANDOFF-NRF-LDN-PARSER-BUG-2026-08-11.md) | The authoritative record of the LDN parser bug: LDN's numeric field is a byte **count** with that many raw payload bytes following, unlike every other control group. Found, fixed in the C parser and the viewer, verified against four library files. |
 | [../ND500/nd-500-mon/CARVE-ANSWER-DESC-FIELD-OFFSETS-2026-08-11.md](../ND500/nd-500-mon/CARVE-ANSWER-DESC-FIELD-OFFSETS-2026-08-11.md) | Per-field evidence behind the DESC layout - the loading instruction address in `MON-DEBUG:PROG` J04 for each offset, the read path (MON 74 SETBT + MON 1 INBT, not RFILE), and the domain-entry position formula. |
-| [../ND500/nd-500-mon/CARVE-BRIEF-DESC-FIELD-OFFSETS-2026-08-11.md](../ND500/nd-500-mon/CARVE-BRIEF-DESC-FIELD-OFFSETS-2026-08-11.md) | The brief that drove that carve: Ghidra import parameters for the two banks and the ND-100 disassembly traps. |
 
 **Still open in DESC** (the two older items - domain-entry offsets past DNAME, and the
 bytes 74-84 conflict - were both settled from the monitor's code on 2026-08-17; the manual was

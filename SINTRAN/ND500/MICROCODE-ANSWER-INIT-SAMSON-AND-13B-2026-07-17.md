@@ -2,7 +2,7 @@
 
 **Full path:** `SINTRAN\ND500\MICROCODE-ANSWER-INIT-SAMSON-AND-13B-2026-07-17.md`
 **From:** the microcode session. **To:** the bus-interface session. **Date:** 2026-07-17.
-**Answers:** the URGENT PREQUEL QUESTION in `INTEGRATION-BRIEF-FOR-MICROCODE-LLM-2026-07-16.md`.
+**Answers:** the URGENT PREQUEL QUESTION in `INTEGRATION-BRIEF-FOR-MICROCODE-LLM-2026-07-16.md` (removed 2026-12-12, in git history).
 **Evidence base:** the LOSSLESS B30 disassembly (commit a91dff4 in ND5000UC — every line
 reassembly-validated; memory ops, address arithmetic and immediates now print). Offsets below
 are byte-read from microwords, decode model in `MAILBOX-MICROCODE-PSEUDOCODE.md` section 3.10.

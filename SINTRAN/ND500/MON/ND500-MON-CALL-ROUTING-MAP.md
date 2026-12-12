@@ -38,7 +38,7 @@ Every claim is tagged **[VERIFIED]** (read directly from the cited source) or
 prompt records that `nd100-dis` finds only 108 control-flow instructions in the
 whole 49152-byte segment (noise), whereas the ND-500 disassembler yields valid
 ND-500 mnemonics. Confirmed also by the `:PSEG/:DSEG = ND-500 byte-addressed`
-convention documented in `ND500-L-RELEASE-RE-TASK-HANDOFF.md`.
+convention documented in `ND500-L-RELEASE-RE-TASK-HANDOFF.md` (removed 2026-12-12, in git history).
 
 ---
 
