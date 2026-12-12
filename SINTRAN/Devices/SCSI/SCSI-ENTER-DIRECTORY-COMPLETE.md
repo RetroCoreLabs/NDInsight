@@ -374,6 +374,37 @@ apples-to-oranges:
 
 ---
 
+## 10a. Reference facts kept from the debugging notes
+
+**File system routine addresses, SINTRAN L07** (octal, checked against
+`SINTRAN/NPL-SOURCE/SYMBOLS/L07/FILSYS-SYMBOLS.SYMB.TXT` on 2026-12-12):
+
+| Routine | Octal | Hex | Role |
+|---|---|---|---|
+| ENDIR | 140176 | 0xC07E | enter-directory worker |
+| COLDE | 132072 | 0xB43A | cold-enter directory |
+| XCOLD | 132060 | 0xB430 | cold-enter variant |
+| DCOLD | 132070 | 0xB438 | cold-enter variant |
+| GDIRE | 131732 | 0xB3DA | get directory entry |
+| CHDSI | 037763 | 0x3FF3 | check directory information |
+| WXDIR | 037702 | 0x3FC2 | write directory block 0 |
+| RXDIR | 037643 | 0x3FA3 | read directory block 0 |
+| RCBLO | 035766 | 0x3BF6 | read disc block |
+
+**The last `WCONT=5` of a SCSI operation is not a request for a transfer.** In
+`SINTRAN/NPL-SOURCE/NPL/IP-P2-SCSI-DRIV.NPL` the interrupt handler clears `SCCCW` on entry
+(line 139) and ends with `5\/SCCCW; T:=HDEV+WCONT; *IOXT` followed by `GO SCWTI` (line 187):
+enable interrupt plus active, then wait. With no transfer pending, `SCCCW` is 0 and the value
+written is 5. With an input data phase, `SCCCW` is 140 octal (line 710) and the value is 145 octal
+(0x65). An emulated controller must not raise an interrupt for the bare 5 when the SCSI chip has
+nothing to report.
+
+**REQUEST SENSE after a device reset** (from the debugging notes, recorded there as a real trace;
+the trace itself is not in this repository):
+`70 00 06 00 00 00 00 0A 00 00 00 00 29 00 00 00 00 00` - sense key 6, unit attention, code 29 hex.
+
+---
+
 ## 11. See also / provenance
 
 - Control-record decode + mount math + root cause: [scsi-control-record-and-mount-math.md](scsi-control-record-and-mount-math.md)

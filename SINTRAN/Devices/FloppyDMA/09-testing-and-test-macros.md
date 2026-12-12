@@ -110,6 +110,13 @@ point to it — to specify addresses and byte count:
 **In ND-100 (16-bit each):** parameter field +0 = ND-100 load address, +1 = Z80 address,
 +2 = byte count. POL, POM, POH point to this field.
 
+## 9.5a Known failure with the FLOPPY-STREAM test program
+
+Seen 2026-07-13 in nd100x; not checked again since. The test program FLOPPY-STREAM version C03
+(1988-11-08) stopped at SELECT-DEVICE, unit 0, with
+`***** ERROR : Interrupt expected but not detected after transfer`. The cause was not found.
+The program named the card "3027 Floppy DMA controller, Micro program B".
+
 ## 9.6 Relevance to emulation
 
 The test macros are only needed if you emulate the card faithfully enough to run ND
