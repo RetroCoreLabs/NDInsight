@@ -1,0 +1,98 @@
+# XROUT function 105B (69) XSGNI - get name (param: MC/PORTNO), carved from L07
+
+Source bytes: `tools/sintran-segment-carver/versions/L-VSX-500/segments/077-S3XROU.bin` (segment 077,
+S3XROU, load base 0, big-endian, sha256 `bd4f9c10825765376e4f553612b3c9edd77791a64b621b825049e9d7ca671cbe`).
+Disassembled with `nd100-dis -a -o -b 0` on the byte-swapped image. Function numbers from
+`SINTRAN/XMSG/nd-files/XMSG-VALUES-L.SYMB` (XSNUL=64 ... XSGSG=96=XSMAX).
+
+Tags: [V] read in the bytes (offsets reproduced with `od --endian=big`), [OPEN] not read.
+
+## 1. How a function code reaches its handler [V]
+
+The routine at 002476-002535 reads the request and jumps to the handler:
+
+| Address | Word | What it does |
+|---|---|---|
+| 002504-002506 | `054615 046000 004617` | X := B-163 (the request buffer); A := word 0 of the request; kept in B-161 |
+| 002514 | `070025` | A := A AND 000377 (pool word 002541) - the low byte is the function code |
+| 002515-002522 | `143050 124005 171020 143065 124002 172477` | if 0 < A < 16: A := A + 77B (codes 1-15 become 64-78) |
+| 002523-002525 | `171140 141056 124007` | T := 140B (96, XSMAX); if not 96 >= A: to 002534 (error) |
+| 002526-002527 | `172700 130405` | A := A - 100B (64); negative: to 002534 (error) |
+| 002530-002531 | `146157 047011` | X := A; A := M[M[002542] + X] = M[002414 + X] |
+| 002532 | `131002` | slot zero: to 002534 (error) |
+| 002533 | `146152` | COPY SA DP - jump to the handler |
+| 002534-002535 | `170401 125003` | A := 1; jump through 002540 to 002543 (answer with status A) |
+
+So the function table is **002414-002454, 33 words, slot = function - 64**, and the range check is the
+pair `SAT 140` / `AAA -100`. 002543 is the common "answer with status A" exit (A=0 is success).
+
+Table words, `od` of words 002414-002454:
+
+```
+005107 005212 005520 006026 006053 006123 000000 006265
+000000 005705 011313 011523 012314 016633 017134 017155
+005550 005633 006316 011444 005206 014040 017252 006564
+007057 015530 015261 006367 011774 007505 016042 016310
+010027
+```
+
+Slot checks against known functions:
+
+- Slots 6 and 8 (codes 70 and 72) are **zero**, and 70 and 72 are the two numbers between XSNUL and
+  XSGSG that XMSG-VALUES-L.SYMB does not define. [V]
+- The table has 33 words = 64..96, XSNUL..XSGSG, matching XSMAX=96 and the `SAT 140` bound. [V]
+- Slot 0, XSNUL ("Null command returns 0 status to sender"): handler 005107 is `RADD CLD 0 DA`
+  (A := 0) then `JPL I` to 002543, the answer-with-status exit. Exactly the documented behaviour. [V]
+
+| Code | Name | Handler |
+|---|---|---|
+| 64 | XSNUL | 005107 |
+| 65 | XSLET | 005212 |
+| 66 | XSNAM | 005520 |
+| 67 | XSCNM | 006026 |
+| 68 | XSGNM | 006053 |
+| **69** | **XSGNI** | **006123** |
+| 71 | XSGMG | 006265 |
+| 82 | XSGIN | 006316 |
+| 96 | XSGSG | 010027 |
+
+(The other slots follow the same rule; only the rows above were read beyond the table word.)
+
+## 2. XSGNI handler 006123-006264 [V]
+
+Local words: 006115 current row, 006116 filter flag, 006117-006120 the key asked for (double word),
+006121-006122 the best key so far; B-137 the best row, B-136 the head of the row list.
+
+1. `006123 SAT 1; STT -6` - filter flag 006116 := 1 (always set on entry).
+2. `006125-006126` - X := request, call 110217 (pool 006251) with T=1: read parameter 1.
+   - normal return (006127, to 006134) - **no parameter**: if B-171 is zero, answer status 33B
+     (`SAA 33`, call 002543); otherwise key := 0 (`RADD CLD 0 DD; STD 006117`).
+   - skip return (006130) - parameter given: call 017616, key := its D result (`STD 006117`).
+3. `006142-006207` - walk the list from B-136, next row = word 0 of the row. For each row:
+   - with the filter flag set, a row whose word 1 bit 0 is **0** is passed over
+     (`LDA ,X 1; BSKP ONE 0 DA; JMP next`);
+   - the row's key is words 3-4 (`LDA 006254`=3, `RADD SA DX`, `LDT ,X 0` / `LDT ,X 1`); a row
+     with key below the asked key (unsigned double compare, `MGRE`) is passed over;
+   - of the rest, the row with the **smallest key** is kept (B-137, key in 006121).
+4. `006210-006214` - a row was found: call 020123; normal return jumps through 006256 back to
+   006123 (the whole search runs again); skip return goes on at 006214 (call 017527).
+5. `006215-006243` - answer:
+   - no row: write parameter 1 as 0 (A=0, T=1, call 017561);
+   - a row: parameter 1 = the row's key (D, T=1, call 017563); parameter 2 = from row word 5 and
+     the row address + 31B (T=2, call 017571); parameter 3 = row word 2, only when row word 1 bit 1
+     is set (`BSKP ONE 10 DA`, T=3, call 017561).
+6. `006244-006250` - word 0 of the request := B-161 (the function word read on entry), A := 0,
+   answer through 002545.
+
+Lane-2 answer this matches: `00 00 00 0E 01 04 00 C8 00 01 FE 05 "LANEB" 00`
+(nd-lang `docs/measurements/xsgni-own-name-lane2-2026-12-12.md`): parameter 1 is 4 bytes
+`00C8 0001` = the key, words 3-4 of the row; parameter 2 is the name.
+
+## 3. Open
+
+- [OPEN] What the row list at B-136 is, and what word 1 bit 0 and bit 1 mean. With no parameter
+  the code answers the flagged row with the smallest key; on lane 2 that was the local row LANEB
+  (key 200,1) although LANEA (100) was defined, so the LANEA row was either not flagged or not in
+  this list. Not read.
+- [OPEN] What 110217, 017616, 020123 and 017527 do (parameter read, key conversion, the retry).
+- [OPEN] What B-171 is (no parameter and B-171 zero gives status 33B).
