@@ -88,11 +88,40 @@ Lane-2 answer this matches: `00 00 00 0E 01 04 00 C8 00 01 FE 05 "LANEB" 00`
 (nd-lang `docs/measurements/xsgni-own-name-lane2-2026-12-12.md`): parameter 1 is 4 bytes
 `00C8 0001` = the key, words 3-4 of the row; parameter 2 is the name.
 
-## 3. Open
+## 3. The row list at B-136 and word 1 bit 0
 
-- [OPEN] What the row list at B-136 is, and what word 1 bit 0 and bit 1 mean. With no parameter
-  the code answers the flagged row with the smallest key; on lane 2 that was the local row LANEB
-  (key 200,1) although LANEA (100) was defined, so the LANEA row was either not flagged or not in
-  this list. Not read.
+Same image, same disassembly. Every reference to `,B -136` in the segment (`grep -- -136`):
+005055, 006142 (this handler), 017756, 020000, 020272 (walks: `LDX ,B -136`, next = word 0),
+021161-021163 (`LDT ,B -136` ... `STX ,B -136`: a row put at the head), 005077 (`STT I ,X -136`).
+
+**The rows are made by XSDRN (73, define remote name, slot 9, handler 005705).** [V] The handler:
+
+| Address | What it does |
+|---|---|
+| 005705-005706 | `LDA ,B -171; JAZ` - B-171 zero: status 33B, as XSGNI with no parameter |
+| 005741-005745 | the system half of the key := parameter 1's high word, or B-171 when that is 0 (`JAF 2; LDA ,B -171`); the low half starts at 1 (`RADD AD1 CLD 0 DD`); kept in B-143 |
+| 005746-005756 | call M[006021] = 020271 (walk B-136 for a row with words 3-4 = the key); found: the low half + 1, masked 177B (`SAT 177; RAND SD DT`), again; all 127 taken: status 34B |
+| 005757-005765 | free key: `SAA 1`, call M[006022] = 017775; then X := B-137 and, when A is not 0 on return (`JAF 4`), **word 1 bit 0 := 1** (`LDT ,X 1; BSET ONE 0 DT; STT ,X 1`) |
+| 006000-006007 | the other branch (a row found through M[006024] = 020246): **word 1 bit 0 := 0** (`LDA ,X 1; BSET ZRO 0 DA; STA ,X 1`); the row stays in the list |
+
+So the key (words 3-4) is (system, sequence 1..127): the system is XSDRN's parameter 1 (0 = B-171),
+and each new name on that system takes the lowest free sequence. Bit 0 of word 1 is set when XSDRN
+makes the name and cleared, not unlinked, by XSDRN's other branch. XSGNI's filter (bit 0 = 0 passed
+over) therefore skips names that were taken away. [V for the code; the meaning of "defined / taken
+away" is read from which branch writes it]
+
+This explains the lane-2 answer: on B, `DEFINE-REMOTE-NAME 200,LANEB,200` and then
+`DEFINE-REMOTE-NAME 200,LANEA,100` (nd-lang `tools/image/lane2-drop.sh`) both have parameter 1 = 200,
+so the rows are (200,1) LANEB and (200,2) LANEA, and the smallest flagged key is (200,1) LANEB. That
+the command's first number is XSDRN's parameter 1 is [OPEN]: the command processor was not read.
+
+017756-017771 is a second walk: the row whose word 3 = B-171 and whose bit 0 is set goes to B-137. [V]
+
+## 4. Open
+
+- [OPEN] What A holds on return from 017775 (it decides whether bit 0 is set at 005762), and what
+  020246 looks up (the clearing branch's row).
+- [OPEN] What word 1 bit 1 means (XSGNI answers parameter 3 = word 2 only with it set).
 - [OPEN] What 110217, 017616, 020123 and 017527 do (parameter read, key conversion, the retry).
-- [OPEN] What B-171 is (no parameter and B-171 zero gives status 33B).
+- [OPEN] What B-171 is. Written once, at 001653 (`STD ,B -171` with `STT ,B -167`); the routine
+  before it was not read.
