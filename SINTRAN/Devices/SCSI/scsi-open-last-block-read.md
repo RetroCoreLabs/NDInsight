@@ -1,5 +1,9 @@
 # SCSI Disk Open — the "Last Block" Read, and What SINTRAN Does With It
 
+> **SOLVED 2026-07-14.** The mount failed because the emulator's `RDIV` instruction did not store
+> its result on overflow. See [SCSI-ENTER-DIRECTORY-COMPLETE.md](SCSI-ENTER-DIRECTORY-COMPLETE.md). Causes suggested below that differ from this
+> are kept as a record of the search.
+
 **Full path:** `SINTRAN/Devices/SCSI/scsi-open-last-block-read.md`
 
 **Status:** Live-trace reverse engineering. Every claim below is tagged **[VERIFIED]** (read
@@ -300,8 +304,8 @@ Direct trace checks (not inference):
 enter-directory command dispatch (uncarved 140xxx)** — it takes a **skip arm** and never calls
 `ENDIR`. Because the connect fully succeeds, **no emulator-side disk value can fix this**
 (INQUIRY, READ CAPACITY size, completion interrupt, and block content are all already correct —
-this also retires the older "lost RSTAU interrupt" and "wrong device size" theories in
-`SCSI-MOUNT-FIX-PLAN.md`). The lever is **SINTRAN-side**: a **device-kind / configuration gate**
+this also retires the older "lost RSTAU interrupt" and "wrong device size" theories from
+the early debugging). The lever is **SINTRAN-side**: a **device-kind / configuration gate**
 that does not treat `DISC-SCSI-1` as a mountable directory device. The exact guard PC is in
 uncarved resident code and, being the never-taken arm, leaves **no trace** — so the specific gate
 is not yet proven.
@@ -360,6 +364,6 @@ carve the resident 140xxx dispatch.)
 ---
 
 **Related:**
-`SINTRAN/Devices/SCSI/SCSI-MOUNT-FIX-PLAN.md`,
+`SINTRAN/Devices/SCSI/SCSI-ENTER-DIRECTORY-COMPLETE.md`,
 `SINTRAN/Devices/SCSI/scsi-disk-format.md`,
 `SINTRAN/Filesystem/` (create-directory + on-disk format).

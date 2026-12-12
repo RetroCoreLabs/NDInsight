@@ -410,7 +410,6 @@ the trace itself is not in this repository):
 - Control-record decode + mount math + root cause: [scsi-control-record-and-mount-math.md](scsi-control-record-and-mount-math.md)
 - Last-block physical field spec + parameter block: [scsi-disk-format.md](scsi-disk-format.md)
 - Control-record connect + raw-vs-usable reconcile: [../../Filesystem/code-logic/scsi-mount-geometry.md](../../Filesystem/code-logic/scsi-mount-geometry.md)
-- Debug journey + DAP/trace tooling + L07 address table: [SCSI-MOUNT-DEBUG-HANDOFF.md](SCSI-MOUNT-DEBUG-HANDOFF.md)
 - Carves: `../../../tools/sintran-segment-carver/versions/L-VSX-500/re/kernel-carving/`
 - Geometry routine disassembly: `../../../tools/sintran-segment-carver/versions/L-VSX-500/re/segments-ref/006-S3FS/006-S3FS.asm`
 - Live instruction+register trace: `%LOCALAPPDATA%\trace\file-trace.txt` (lines 297260-297293)

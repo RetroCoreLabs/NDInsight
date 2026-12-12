@@ -4,7 +4,7 @@
 the full mount transaction (SINTRAN `ENTER-DIRECTORY`) can be captured to disk and the
 "SCSI disk won't mount" failure diagnosed.
 
-**Provenance**: [SCSI-MOUNT-FIX-PLAN.md](SCSI-MOUNT-FIX-PLAN.md)
+**See also**: [SCSI-ENTER-DIRECTORY-COMPLETE.md](SCSI-ENTER-DIRECTORY-COMPLETE.md)
 
 ---
 

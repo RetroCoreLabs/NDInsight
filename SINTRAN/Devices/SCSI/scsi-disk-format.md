@@ -382,7 +382,7 @@ block is just part of the filesystem. **VERIFIED.**
 - **Known emulation failure:** when the emulator presents the raw disk but the
   controller drops the completion interrupt for that last-block probe (the
   `RSTAU`/`RITRG` bug), the mount stalls before block 0 - see
-  [`SCSI-MOUNT-FIX-PLAN.md`](SCSI-MOUNT-FIX-PLAN.md) and
+  [`SCSI-ENTER-DIRECTORY-COMPLETE.md`](SCSI-ENTER-DIRECTORY-COMPLETE.md) and
   [`../../Filesystem/code-logic/scsi-mount-geometry.md`](../../Filesystem/code-logic/scsi-mount-geometry.md)
   Section 4-5. The disk *content* is fine; the blocker is interrupt delivery +
   geometry match, not the last-block bytes. **VERIFIED (seam) / INFERRED (cause).**

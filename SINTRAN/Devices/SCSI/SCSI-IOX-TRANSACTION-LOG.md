@@ -25,7 +25,7 @@ reconstructed byte-for-byte from a captured RetroCore trace.
 - **Related repo docs (relative links):** [nd-scsi-3201.md](nd-scsi-3201.md) (register docs),
   [scsi-transfer-status.md](scsi-transfer-status.md) (RSTAU gate),
   [SCSI-TRACE-HOWTO.md](SCSI-TRACE-HOWTO.md) (what a healthy transaction looks like),
-  [SCSI-MOUNT-DEBUG-HANDOFF.md](SCSI-MOUNT-DEBUG-HANDOFF.md) (current bug state, sections 6b/7b),
+  [SCSI-ENTER-DIRECTORY-COMPLETE.md](SCSI-ENTER-DIRECTORY-COMPLETE.md) (the cause, found later),
   [scsi-open-last-block-read.md](scsi-open-last-block-read.md),
   [scsi-mount-geometry.md](scsi-mount-geometry.md).
 
@@ -162,7 +162,7 @@ in this build (VERIFIED: every RSTAU read is `0x0208`/`0x3208`/`0x5208`).
   `completion: active->false rft->true intEnabled=True -> SetInterruptBit`).
 - The ND-100 interrupt handler reads **`RSTAU`** to see why. **A `RSTAU` read deliberately does NOT
   clear the NCR interrupt** (comment in the C#: clearing there drops the completion IRQ and causes
-  a mount timeout loop; see [SCSI-MOUNT-FIX-PLAN.md]-referenced fix #1). The interrupt is instead
+  a mount timeout loop). The interrupt is instead
   acknowledged when the handler reads **`RITRG`** (`RITRG ack: cleared intFromNCR`), which clears
   RSTAU bit 9.
 
@@ -511,8 +511,8 @@ Cross-checking the ledger for the completion contract in section 1.6:
   `cleared intFromNCR`). The fix documented in the C# (RSTAU must not ack) is holding.
 
 **Conclusion (VERIFIED): there is no lost / missing / dropped interrupt in this transaction.** The
-`case 4b` "lost completion IRQ -> timeout hang" hypothesis in
-[SCSI-MOUNT-DEBUG-HANDOFF.md](SCSI-MOUNT-DEBUG-HANDOFF.md) is not supported by this trace - the
+`case 4b` "lost completion IRQ -> timeout hang" hypothesis from
+the early debugging is not supported by this trace - the
 device-side interrupt machinery is fully balanced and the command returns to `@`.
 
 ### 5.2 The one anomalous IOX write - the dangling final arm (VERIFIED event, INFERRED meaning)

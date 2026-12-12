@@ -1,5 +1,9 @@
 # SCSI mount - the control-record connect, and the missing block-0 read
 
+> **SOLVED 2026-07-14.** The mount failed because the emulator's `RDIV` instruction did not store
+> its result on overflow. See [SCSI-ENTER-DIRECTORY-COMPLETE.md](../../Devices/SCSI/SCSI-ENTER-DIRECTORY-COMPLETE.md). Causes suggested below that differ from this
+> are kept as a record of the search.
+
 **THE framing (do not reintroduce the old one).** On `@ENTER-DIRECTORY,,DISC-SCSI-1,0`
 the SCSI activity is: **INQUIRY -> READ CAPACITY -> one READ(6) of the last block
 (lba 129311)**. That last-block read is the SCSI **control record** read, performed by
@@ -222,8 +226,7 @@ internal->user code table is only readable from NPL (a different revision).
 ### 4b. Lost completion interrupt (INFERRED, currently the stronger fit)
 
 "Reads the last block with `SS_GOOD` and then **STOPS**" (no further CDB) matches a
-**hang**, not a clean reject. Per
-[`SCSI-MOUNT-FIX-PLAN.md`](../../Devices/SCSI/SCSI-MOUNT-FIX-PLAN.md) root cause #1,
+**hang**, not a clean reject. In the code at that time,
 `NDBusDiscControllerSCSI.cs:905` clears `InterruptFromNCR5386` on **every RSTAU
 status read**. The size-verify probe is the **first interrupt-driven** SCSI
 transaction of the mount; if its NCR completion interrupt is cleared by a status
@@ -254,8 +257,7 @@ Concrete, testable contract for the `DISC-SCSI-1` unit:
 
 **So the disk image itself is almost certainly fine** (requirements 1-3 pass, and
 the last-block read succeeds with real content). The remaining blocker is
-**requirement 5** - the controller interrupt hand-off. Apply
-[`SCSI-MOUNT-FIX-PLAN.md`](../../Devices/SCSI/SCSI-MOUNT-FIX-PLAN.md) FIX 1
+**requirement 5** - the controller interrupt hand-off. Fix that
 (acknowledge on `RITRG`, do not clear on `RSTAU`) first; then confirm requirement 4
 by checking that the configured `cylinders*heads*sectors` matches the mounted
 image's block count (if the image is not `898*8*18` blocks, the size-verify may
@@ -325,5 +327,5 @@ error table.
 - [`RCBLO/README.md`](../../../tools/sintran-segment-carver/versions/L-VSX-500/re/kernel-carving/RCBLO/README.md)
   - the carved `RCBLO` disk-cache manager, the control-record correction, and the
   closed `RCBLO -> ,X 14 -> SCSDISK -> SCLLD` chain.
-- [`../../Devices/SCSI/SCSI-MOUNT-FIX-PLAN.md`](../../Devices/SCSI/SCSI-MOUNT-FIX-PLAN.md)
-  - ranked controller fixes (FIX 1 = the `RSTAU`/`RITRG` interrupt-ack bug).
+- [`../../Devices/SCSI/SCSI-ENTER-DIRECTORY-COMPLETE.md`](../../Devices/SCSI/SCSI-ENTER-DIRECTORY-COMPLETE.md)
+  - the cause and the fix.

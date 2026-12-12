@@ -1,5 +1,9 @@
 # DEBUG: `ENTER-DIRECTORY ,,DISC-SCSI-1,0` fails with "APPROACHING END OF ACCOUNTING FILE"
 
+> **SOLVED 2026-07-14.** The mount failed because the emulator's `RDIV` instruction did not store
+> its result on overflow. See [SCSI-ENTER-DIRECTORY-COMPLETE.md](../Devices/SCSI/SCSI-ENTER-DIRECTORY-COMPLETE.md). Causes suggested below that differ from this
+> are kept as a record of the search.
+
 **Symptom:** the SCSI disk *boots*, but `@ENTER-DIRECTORY ,,DISC-SCSI-1,0`
 always fails, and the console shows **`APPROACHING END OF ACCOUNTING FILE`**.
 
@@ -17,11 +21,7 @@ first.
 All numbers octal unless marked. Grading: **VERIFIED** = kernel/source/disk bytes
 prove it; **INFERRED** = strong reasoning, not byte-proven; **OPEN** = unsettled.
 
-> **See also - concrete fix plan:**
-> [`SINTRAN/Devices/SCSI/SCSI-MOUNT-FIX-PLAN.md`](../Devices/SCSI/SCSI-MOUNT-FIX-PLAN.md)
-> ranks the root causes against the actual RetroCore C# controller lines and gives
-> ordered, manually-testable fixes plus a `[SCSI-TRACE]` instrumentation plan. It
-> also **re-grounds the SCSI-side claims below in the carved SINTRAN L bytes**:
+> **SCSI-side claims below, checked against the carved SINTRAN L bytes:**
 > `SCDTS` (62107B) and `SCSID` (62217B) are confirmed present in the carved
 > `006-S3FS`, but the exact internal-code -> user-code mapping (232B/141B/252B/224B)
 > is currently only readable from NPL (a *different revision* than L) - treat that

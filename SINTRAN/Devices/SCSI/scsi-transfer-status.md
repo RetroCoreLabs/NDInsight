@@ -26,7 +26,7 @@ Opcodes grounded in
 `../../../tools/sintran-segment-carver/versions/L-VSX-500/re/instruction-semantics/ND100-INSTRUCTION-SEMANTICS.md`.
 
 Cross-links: [scsi-mount-geometry / disk format](scsi-disk-format.md) -
-[SCSI-MOUNT-FIX-PLAN.md](SCSI-MOUNT-FIX-PLAN.md) -
+[SCSI-ENTER-DIRECTORY-COMPLETE.md](SCSI-ENTER-DIRECTORY-COMPLETE.md) -
 [nd-scsi-3201.md](nd-scsi-3201.md) -
 [IP-P2-SCSI-DRIV-ANALYSIS.md](IP-P2-SCSI-DRIV-ANALYSIS.md).
 
@@ -87,8 +87,7 @@ indirect-call jump tables and packed constants (`062303 ROP NOOP`,
 **not cleanly readable** from the current carve. For those numeric mappings the
 firmware doc and NPL are the fallback authority, marked INFERRED. What **is**
 carved-proven: these are the real routines and a page-0 read failure returns
-through them. This matches the finding already recorded in
-[SCSI-MOUNT-FIX-PLAN.md](SCSI-MOUNT-FIX-PLAN.md) sec. 1a.
+through them. This matches an earlier reading of the same segment.
 
 ---
 
@@ -248,7 +247,7 @@ state, at the moment SINTRAN reads RSTAU after the transfer, must be:
 | 2 | **RSTAU bit 11 (BERROR)** | **0** - no ND-100 bus DMA error. A genuine DMA fault belongs here, not on bit 4. | VERIFIED |
 | 3 | **RSTAU bit 3 (Ready for Transfer)** | **1** - controller completed and ready. | VERIFIED |
 | 4 | **RSTAU bit 2 (Busy/Active)** | **0** - no longer processing. | VERIFIED |
-| 5 | **NCR-interrupt bit** set at completion, **cleared only on the RITRG read (IOX 54)**, never on an RSTAU poll | present the completion IRQ (level 11) and let it survive RSTAU status polls; ack on RITRG | VERIFIED contract; **bit position 9 vs 11 is OPEN** - the register table says **bit 9**, the NPL revision tests **bit 11**. Pin with a live trace (sec. 7). Ties to [SCSI-MOUNT-FIX-PLAN.md](SCSI-MOUNT-FIX-PLAN.md) FIX 1 (do not clear the interrupt flag on the RSTAU case). |
+| 5 | **NCR-interrupt bit** set at completion, **cleared only on the RITRG read (IOX 54)**, never on an RSTAU poll | present the completion IRQ (level 11) and let it survive RSTAU status polls; ack on RITRG | VERIFIED contract; **bit position 9 vs 11 is OPEN** - the register table says **bit 9**, the NPL revision tests **bit 11**. Pin with a live trace (sec. 7). The controller must not clear the interrupt flag on an RSTAU read. |
 | 6 | **RSTAU bit 15 (Differential)** | present per emulated board type. An ND-3201 is single-ended, so ideally **bit 15 = 0 and bit 7 (Single-ended) = 1**. Harmless either way (not gated), but setting bit 15 makes the printed status misleading. | INFERRED |
 | 7 | **Transfer counter RTCM/RTC2/RTCL (IOX 70/72/74)** | **read back as 0** - all requested bytes moved. The driver treats a non-zero residual as an incomplete/failed transfer. | INFERRED (firmware doc: NCR transfer-counter mismatch is the controller's own "internal DMA error", POST code 0x1B) |
 | 8 | **NCR interrupt register RITRG (IOX 54)** | present a completion/OK reason code, cleared by the read (the acknowledge) | INFERRED (firmware doc + impl guide) |
@@ -282,8 +281,8 @@ Two items cannot be closed from static carved bytes:
    probe and capture the internal code in T/A and the user-error code it returns.
    That confirms the 232B/141B mapping without trusting the NPL revision.
 
-For the controller side, the RetroCore `[SCSI-TRACE]` plan in
-[SCSI-MOUNT-FIX-PLAN.md](SCSI-MOUNT-FIX-PLAN.md) sec. 4 already logs every IOX
+For the controller side, the RetroCore `[SCSI-TRACE]` trace in
+[SCSI-TRACE-HOWTO.md](SCSI-TRACE-HOWTO.md) already logs every IOX
 read/write with `active`/`intFlag`; add the assembled RSTAU value and the
 transfer-counter readback to that log so the exact bits presented at completion are
 visible next to what SINTRAN reads.
