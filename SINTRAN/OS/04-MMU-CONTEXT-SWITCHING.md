@@ -27,8 +27,8 @@ SINTRAN III uses the ND-100's **Memory Management Unit (MMU)** with **Page Index
 
 ### Key Concepts
 
-- **PCR (Paging Control Register)**: A 6-bit register that specifies which PITs to use and what protection ring
-- **ACTPRI Field**: Word at offset 19 (023₈ octal) in RT-Description that stores the PCR value for that program
+- **PCR (Paging Control Register)**: one per level; in SINTRAN VSX (16-page-table mode) it specifies the normal and alternative page table (0-17 octal), the level and the protection ring (corrected 2026-12-12)
+- **ACTPRI Field**: word at offset 17 octal (15 decimal) in the RT description: the program's level-1 PCR word (corrected 2026-12-12)
 - **TRR PCR**: Machine instruction that loads a new value into the PCR
 - **Context Switch**: The process of saving one program's state and loading another's
 
@@ -38,50 +38,79 @@ SINTRAN III uses the ND-100's **Memory Management Unit (MMU)** with **Page Index
 
 ### 2.1 Location and Size
 
+**Corrected 2026-12-12.** Offsets from the symbol tables (identical in K05, L07 and M06):
+
 ```
-RT-Description Offset 19 (decimal) = 023₈ (octal)
-Field Name: ACTPRI (Actual Priority + PCR)
-Size: 16 bits (1 word)
+RT description offset 17 (octal) = 15 (decimal): ACTPRI, the program's current level-1 PCR word
+RT description offset 16 (octal) = 14 (decimal): INIPRI, its initial value
+Size: 16 bits (1 word) each
 ```
+
+This section earlier said offset 19 decimal (023 octal).
 
 ### 2.2 ACTPRI Word Format
 
-The ACTPRI field is a **packed 16-bit word** containing:
+`ACTPRI` is the whole paging control register (PCR) word; the source loads it straight into the PCR
+(`*TRR PCR`). The PCR has two layouts. The drawings below are from RetroCore's ND-100 CPU code
+(`Emulated.HW/ND/CPU/ND100/Registers.MMS.cs`, the PCR comment).
+
+**MMS-1, 4 page tables** (the original ND-100 memory management):
 
 ```
- 15  14  13  12  11  10   9   8   7   6   5   4   3   2   1   0
-┌───┴───┴───┴───┴───┴───┴───┴───┼───┴───┴───┴───┼───┴───┴───┴───┐
-│     Unused/Reserved (bits 8-15)│   PCR (6-10)  │Priority(0-7)  │
-└───────────────────────────────┴───────────────┴───────────────┘
-
-Bits 0-7:   Priority value (not used for MMU, used for scheduling)
-Bits 8-10:  PCR value (6 bits total, stored in bits 8-13 typically)
-Bits 11-15: Unused or reserved
++-----------+------+-------+---------+---+-------+
+|15   -   11| 10-9 | 8 - 7 | 6  -  3 | 2 | 1 - 0 |
++-----------+------+-------+---------+---+-------+
+| Not avail |  PT  | APT   | Level   | 0 | Ring  |
++-----------+------+-------+---------+---+-------+
 ```
 
-**Note**: The exact bit packing varies by implementation, but the key point is that **ACTPRI contains the PCR value** that should be loaded when this program executes.
+![PCR, MMS-1 layout](../../tools/sintran-segment-carver/images/register-pcr-mms1.svg)
+
+**MMS-2, 16 page tables** (used by SINTRAN VSX; bit 2 = 1 selects this layout):
+
+```
++-----------+------+-------+---------+---+-------+
+|15         | 14-11|10 - 7 | 6  -  3 | 2 | 1 - 0 |
++-----------+------+-------+---------+---+-------+
+| Not avail |  PT  | APT   | Level   | 1 | Ring  |
++-----------+------+-------+---------+---+-------+
+```
+
+![PCR, MMS-2 layout](../../tools/sintran-segment-carver/images/register-pcr-mms2.svg)
+
+- PT = normal page table, used for instruction fetch and P-relative references.
+- APT = alternative page table, used for data when status bit 0 (PTM) is 1; see the status register picture below.
+- Level = which of the 16 PCRs `TRR PCR` writes. Ring 3 is the most privileged.
+- The MMS-2 layout matches the carved `PCCS` tables of K05, L07 and M06 byte for byte.
+
+The other registers this document uses:
+
+![Status register](../../tools/sintran-segment-carver/images/register-sts.svg)
+
+![Page table entry](../../tools/sintran-segment-carver/images/register-page-table-entry.svg)
+
+What each page table and level is: `../../tools/sintran-segment-carver/LEVELS-AND-PAGE-TABLES.md`.
 
 ### 2.3 Building an ACTPRI Value
 
-Common patterns from the source code:
+Patterns from the source code (the NPL constants are added together):
 
 ```npl
-% Standard RT program (using RPIT=1):
+% Resident code (RPIT, page table 10):
 "NRPIT+ADPIT+ALEVB+ERNG2"=:RTREF.ACTPRI
 
-% ND-500 program (using 5PIT):
+% ND-500 monitor (5PIT, page table 5):
 "N5PIT+ADPIT+ALEVB+ERNG2"=:RTREF.ACTPRI
 
-% User segment access (using special PIT):
+% SINTRAN PIT (SPIT, page table 11): command segment, RT loader
 "NSPIT+ADPIT+ALEVB+ERNG2"=:RTREF.ACTPRI
 ```
 
-Where:
-- `NRPIT` = Normal PIT number (e.g., 1 for RPIT)
-- `N5PIT` = PIT number for ND-500 programs
-- `ADPIT` = Alternative PIT (usually DPIT for driver access)
-- `ALEVB` = A-level base (interrupt level 1 for user programs)
-- `ERNG2` = Execute at ring 2
+Where (values from the symbol tables):
+- `NRPIT=040000`, `N5PIT=024000`, `NSPIT=044000` - the normal page table, in bits 14-11
+- `ADPIT=001600` - alternative page table 7, DPIT (the data PIT)
+- `ALEVB=000010` - level 1, in bits 6-3
+- `ERNG2` - ring 2
 
 ---
 
@@ -115,7 +144,7 @@ From `MP-P2-N500.NPL` lines 74-78 (context switch to program in `X`):
 IF X=CURPROG THEN
     "FROMESC"; *IRW ALEVB DP                % Force program to start in FROMESC
     "N5PIT+ADPIT+ALEVB+ERNG2"
-    A=:X.ACTPRI; *TRR PCR                   % Load ACTPRI and transfer to PCR
+    A=:X.ACTPRI; *TRR PCR                   % Store A into ACTPRI, then load A into the PCR
 ELSE
     % Different handling for non-current program
 FI
@@ -125,9 +154,9 @@ FI
 1. Check if `X` points to current program's RT-description
 2. If yes:
    - Set restart address to `FROMESC`
-   - Load the constant `"N5PIT+ADPIT+ALEVB+ERNG2"` (builds PCR value)
-   - Load program's `ACTPRI` field into A register
-   - Execute `*TRR PCR` - **This is the critical instruction that reconfigures the MMU!**
+   - Load the constant `"N5PIT+ADPIT+ALEVB+ERNG2"` into A (normal page table 5PIT, alternative DPIT, level 1, ring 2)
+   - **Store** it into the program's `ACTPRI` (`A=:X` stores A into X; corrected 2026-12-12)
+   - Execute `*TRR PCR`, which loads A into the paging control register
 
 ### 3.3 The TRR PCR Instruction
 
@@ -141,16 +170,22 @@ After:  PCR contains value from A
 ```
 
 **Hardware behavior:**
-- Takes value from A register (bits 0-5 are significant)
-- Loads it into the current interrupt level's PCR
-- Memory management hardware immediately starts using the new PITs
-- No pipeline flush needed (architecture handles this)
+- Takes the 16-bit value from the A register (layout in section 2.2; corrected 2026-12-12, earlier said bits 0-5)
+- Loads it into a paging control register: the source puts the target level in bits 6-3 (`ALEVB` = level 1)
+- Whether a pipeline or cache flush is needed is not documented here (not checked)
 
 ---
 
 ## 4. RT-Description Structure
 
 ### 4.1 Complete RT-Description Layout
+
+> **Not reliable - checked 2026-12-12 against the L07 symbol tables.** The offsets below are decimal and do
+> not match the symbols (which are octal): `DTIM1=4`, `DTIM2=5`, `DTINT=6`, `STADR=10`, `INIPR=16`,
+> `ACTPR=17`, `BRESL=20`, `RSEGM=21`. The saved registers `DPREG`..`DBREG` are offsets 0-7 of the
+> separate **register block** (VSX System Documentation), not of the RT description. Use the symbol
+> tables (`SINTRAN/NPL-SOURCE/SYMBOLS/<version>/`) until this table is rebuilt.
+
 
 ```
 Offset  Field Name      Size    Description
@@ -225,12 +260,9 @@ are in one place: `../../tools/sintran-segment-carver/LEVELS-AND-PAGE-TABLES.md`
 
 ### 5.3 PIT to Address Space Mapping
 
-| PIT# | Name | Primary Use | Typical Contents |
-|------|------|-------------|------------------|
-| **0** | Basic PIT | Resident OS | SINTRAN kernel code/data<br/>System tables<br/>Common buffers |
-| **1** | RPIT | RT Programs | User RT programs<br/>RTCOMMON library<br/>Shared segments |
-| **2** | MPIT | Monitor | Monitor kernel<br/>Device drivers<br/>System services |
-| **3** | IPIT | I/O System | I/O drivers<br/>Datafields<br/>DMA buffers |
+**Corrected 2026-12-12.** This section earlier listed four page tables (0 Basic, 1 RPIT, 2 MPIT, 3 IPIT).
+SINTRAN VSX uses sixteen, and the numbers were wrong. What each page table holds, under ND's own names,
+is in `../../tools/sintran-segment-carver/LEVELS-AND-PAGE-TABLES.md` section 4.
 
 ---
 
@@ -256,13 +288,15 @@ RCTMOD: IF X.PORTNO=0 THEN EXITA FI
         L=:X; GO RETAD
 ```
 
-**Analysis:**
-1. Interrupts off (`*IOF`)
-2. Load PCR value `"NRPIT+ADPIT+ALEVB+ERNG2"` (use RPIT for RT programs)
-3. Get current program's `ACTPRI` and load into PCR
-4. Do work with RT program's page tables active
-5. Restore original PCR value
-6. Interrupts on (`*ION`)
+**What it does** (corrected 2026-12-12; in NPL, `A=:X` **stores** A into X):
+1. `RCTMOD` is called from `TERMODE`, which runs in SPIT (source comment: "ROUTINE CALLED FROM TERMODE (SPIT)").
+2. It builds a level-1 PCR value with normal page table RPIT (`NRPIT`), alternative DPIT (`ADPIT`), ring 2,
+   **stores** it into the calling program's `ACTPRI`, and loads it with `*TRR PCR`.
+3. It calls `CTMOD`, which is in RPIT, on level 1 in the program's context.
+4. It stores and loads the SPIT value (`NSPIT`) the same way, and returns to SPIT.
+
+So `ACTPRI` is the program's level-1 PCR word. System code running on behalf of a program changes it to
+switch page tables (see 6.4).
 
 ### 6.2 Example 2: Temporary PIT Switch for Access
 
@@ -287,12 +321,11 @@ XXVAL:  X=:XAREG; X:=L=:"XLREG"                     % Save registers
         A=:RTREF.ACTPRI; *ION
 ```
 
-**Key operations:**
-1. Modify ACTPRI with special flags (`/\ACLEAR\/AUPIN`)
-2. `*TRR PCR` - Switch to special PIT for segment access
-3. Access data through changed page tables
-4. Restore RPIT page tables
-5. Continue with original memory mapping
+**What it does** (corrected 2026-12-12):
+1. `RTREF.ACTPRI/\ACLEAR\/AUPIN`: clear the alternative-page-table field (`ACLEA=074177`) and set it to
+   page table 1, UPITN (`AUPIN=000200`). That is the user's own normal page table, used for data.
+2. `*TRR PCR`: the next data references go through the user's page table, so the value is read or written in the program's segment.
+3. Load the RPIT value again and store it back into `ACTPRI`.
 
 ### 6.3 Example 3: ND-500 Specific Switch
 
@@ -308,278 +341,82 @@ T:=5MBBANK; X:=D.MESSBUFF                % X=ND-500 message addr
 A:=L; *AAX LRET; STATX                    % Address to return to
 ```
 
-**ND-500 programs use different PIT:**
-- `N5PIT` instead of `NRPIT`
-- Allows access to ND-500 specific memory regions
-- Message buffers mapped into 5PIT address space
+**What it does** (corrected 2026-12-12): sets the level-1 normal page table to 5PIT (`N5PIT=024000`, page table 5),
+where MON 60 and the ND-500 system monitor are mapped, to reach the ND-500 message buffer. It is not a page
+table for "ND-500 programs".
+
+### 6.4 Example 4: the file system (added 2026-12-12)
+
+From `CC-P2-COMMON.NPL` (around address `020576`):
+
+```npl
+OUT:   % GET BACK FILE SYSTEM SEGMENT(S):
+       T:=OLDSG; CALL M1MEXY
+       % CHANGE PAGE TABLE TO FILE SYSTEM PIT:
+       RTREF.ACTPRI/\NCLEAR+NFPIT=:X.ACTPRI; *TRR PCR
+```
+
+The file system has no interrupt level of its own. A file-system monitor call runs on **level 1, in the
+calling program's context**: the normal-page-table field of that program's `ACTPRI` is cleared
+(`NCLEA=003777`) and set to FPIT (`NFPIT=020000`, page table 4), then loaded into the PCR. This is source
+code; it has not been checked in the carved bytes.
+
+Constants (same in K05, L07 and M06 symbols): `NFPIT=020000` (4), `NSPIT=044000` (11), `N5PIT=024000` (5),
+`NRPIT=040000` (10), `NMPIT=050000` (12), `NIPIT=064000` (15, not in K05), `ADPIT=001600` (alt 7),
+`AUPIN=000200` (alt 1), `NCLEA=003777`, `ACLEA=074177`.
 
 ---
 
 ## 7. PIT Selection Logic
 
-### 7.1 Decision Tree for PIT Selection
+**Rewritten 2026-12-12.** The earlier decision tree (RT programs in "RPIT PIT 1", background in "MPIT PIT 2")
+was wrong. What the source and the carved bytes show:
 
-```mermaid
-flowchart TD
-    A[Need to select PIT for program] --> B{Program type?}
-    B -->|RT Program| C[Use RPIT PIT 1]
-    B -->|Background| D[Use MPIT PIT 2]
-    B -->|ND500 Program| E[Use 5PIT Special]
-    B -->|System Driver| F[Use MPIT or IPIT PIT 2 or 3]
-
-    C --> G{Need special access?}
-    D --> G
-    E --> G
-    F --> G
-
-    G -->|No| H[Use normal PIT as NPIT in PCR]
-    G -->|Yes| I[Use special PIT as APIT in PCR]
-
-    H --> J[Build ACTPRI value]
-    I --> J
-
-    J --> K[Store in RT Description ACTPRI field]
-    K --> L[On activation Load ACTPRI to PCR]
-
-    style C fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
-    style D fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
-    style E fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
-    style F fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
-    style L fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
-```
-
-### 7.2 PIT Assignment Rules
-
-1. **RT Programs (Real-Time)**:
-   - Use RPIT (PIT 1)
-   - Each RT program can have segments mapped differently
-   - ACTPRI typically contains `NRPIT+ADPIT+ALEVB+ERNG2`
-
-2. **Background Programs**:
-   - Use MPIT (PIT 2) or special background PIT
-   - Share page tables with monitor
-   - Lower priority, time-sharing
-
-3. **ND-500 Programs**:
-   - Use 5PIT (varies by configuration)
-   - Access to ND-500 message buffers
-   - Communication areas mapped specially
-
-4. **System/Drivers**:
-   - Device drivers use MPIT or IPIT
-   - Need access to hardware registers
-   - Run at elevated privilege (Ring 2)
+1. **Each interrupt level has a fixed job and page table**, set from `PCCS` at start-up:
+   `../../tools/sintran-segment-carver/LEVELS-AND-PAGE-TABLES.md` section 3.
+2. **Programs (RT and background) run on level 1** with their own page tables: UPITN (1) normal, UPITA (2)
+   alternative. Their level-1 PCR word is `ACTPRI` in the RT description.
+3. **System code that runs for a program stays on level 1 and swaps the program's page table** by rewriting
+   `ACTPRI` and loading it with `*TRR PCR`: SPIT for the command segment and RT loader, RPIT for resident code,
+   FPIT for the file system, 5PIT for ND-500 calls (section 6).
+4. **The alternative page table is DPIT (7)** for system code, or the user's own table (UPITN, via `AUPIN`)
+   when system code must reach the user's data.
 
 ---
 
 ## 8. C# Implementation
 
-### 8.1 ACTPRI Field Access
+**Rewritten 2026-12-12.** The earlier code read the PCR from bits 8-13 of `ACTPRI` with 2-bit page-table fields,
+and showed sample output that was never produced by a real run. `ACTPRI` **is** the PCR word: the source
+loads it straight into the PCR (`A:=...ACTPRI; *TRR PCR`). The 16-page-table layout, checked against the
+carved `PCCS` of K05, L07 and M06:
 
 ```csharp
 /// <summary>
-/// ACTPRI field in RT-Description (offset 19).
-/// Size: 16 bits.
-/// Contains: Priority (bits 0-7) + PCR value (bits 8+)
+/// One SINTRAN VSX paging control register word (PCR), as held in PCCS and in an RT description's ACTPRI.
+/// Layout (16-page-table mode): bits 14-11 normal page table, 10-7 alternative page table,
+/// 6-3 program level, bit 2 = 1 for 16-page-table mode, bits 1-0 ring (3 = most privileged).
+/// Source: carved PCCS in K05/L07/M06, VSX System Documentation (INIPRI/ACTPRI format).
 /// </summary>
-public class RtDescription
+public readonly struct PagingControlWord
 {
-    // ... other fields ...
-    
-    /// <summary>
-    /// Actual priority and PCR value (ACTPRI).
-    /// Offset: 19 words (023₈ octal).
-    /// Size: 16 bits.
-    /// Bits 0-7: Priority for scheduling
-    /// Bits 8-13: PCR value for MMU configuration
-    /// </summary>
-    public ushort ActualPriority { get; set; }
-    
-    /// <summary>
-    /// Extract PCR value from ACTPRI field.
-    /// </summary>
-    public byte GetPCR()
-    {
-        // PCR is typically in bits 8-13 (6 bits)
-        return (byte)((ActualPriority >> 8) & 0x3F);
-    }
-    
-    /// <summary>
-    /// Decode PCR into component parts.
-    /// </summary>
-    public (byte npit, byte apit, byte ring) DecodePCR()
-    {
-        byte pcr = GetPCR();
-        byte npit = (byte)((pcr >> 4) & 0x03);  // Bits 5-4
-        byte apit = (byte)((pcr >> 2) & 0x03);  // Bits 3-2
-        byte ring = (byte)(pcr & 0x03);         // Bits 1-0
-        return (npit, apit, ring);
-    }
-    
-    /// <summary>
-    /// Get which PIT this program uses.
-    /// </summary>
-    public string GetPITName()
-    {
-        var (npit, apit, ring) = DecodePCR();
-        return npit switch
-        {
-            0 => "Basic PIT (resident)",
-            1 => "RPIT (RT programs)",
-            2 => "MPIT (monitor)",
-            3 => "IPIT (I/O system)",
-            _ => $"PIT {npit}"
-        };
-    }
+    public readonly ushort Value;
+
+    public PagingControlWord(ushort value) => Value = value;
+
+    public int NormalPageTable => (Value >> 11) & 0xF;      // e.g. 12 octal = MPIT
+    public int AlternativePageTable => (Value >> 7) & 0xF;  // 7 = DPIT for system levels
+    public int Level => (Value >> 3) & 0xF;
+    public bool SixteenPageTableMode => (Value & 0x4) != 0;
+    public int Ring => Value & 0x3;
+
+    /// <summary>The file-system switch from CC-P2-COMMON.NPL: clear the normal field (NCLEA), set FPIT (NFPIT).</summary>
+    public PagingControlWord WithNormalPageTable(int pit) =>
+        new PagingControlWord((ushort)((Value & 0x07FF) | ((pit & 0xF) << 11)));
 }
 ```
 
-### 8.2 Context Switch Simulator
-
-```csharp
-/// <summary>
-/// Simulates MMU context switch behavior.
-/// </summary>
-public class MmuContextSwitcher
-{
-    private readonly IMemoryAccess _memory;
-    private readonly PageTableReader _pitReader;
-    
-    // Current MMU state
-    private byte _currentPCR;
-    private PitEntry[][] _allPits = new PitEntry[4][];
-    
-    public MmuContextSwitcher(IMemoryAccess memory, PageTableReader pitReader)
-    {
-        _memory = memory;
-        _pitReader = pitReader;
-    }
-    
-    /// <summary>
-    /// Simulate context switch from one program to another.
-    /// </summary>
-    public void ContextSwitch(RtDescription fromProgram, RtDescription toProgram)
-    {
-        Console.WriteLine($"Context Switch: Program {fromProgram.ProgramNumber} → {toProgram.ProgramNumber}");
-        
-        // Step 1: Save current program's state (already in RT-description)
-        Console.WriteLine($"  Old PCR: 0x{fromProgram.GetPCR():X2} ({fromProgram.GetPITName()})");
-        
-        // Step 2: Load new program's ACTPRI
-        ushort newACTPRI = toProgram.ActualPriority;
-        Console.WriteLine($"  New ACTPRI: 0x{newACTPRI:X4}");
-        
-        // Step 3: Extract PCR from ACTPRI
-        byte newPCR = toProgram.GetPCR();
-        Console.WriteLine($"  New PCR: 0x{newPCR:X2} ({toProgram.GetPITName()})");
-        
-        // Step 4: Decode PCR
-        var (npit, apit, ring) = toProgram.DecodePCR();
-        Console.WriteLine($"  NPIT={npit}, APIT={apit}, RING={ring}");
-        
-        // Step 5: Load new page tables (simulate *TRR PCR)
-        LoadPCR(newPCR);
-        
-        Console.WriteLine("  MMU reconfigured - now using new program's page tables");
-    }
-    
-    /// <summary>
-    /// Simulate the *TRR PCR instruction.
-    /// </summary>
-    private void LoadPCR(byte newPCR)
-    {
-        _currentPCR = newPCR;
-        
-        // Extract PIT numbers
-        byte npit = (byte)((newPCR >> 4) & 0x03);
-        byte apit = (byte)((newPCR >> 2) & 0x03);
-        
-        Console.WriteLine($"    Hardware action: MMU now using PIT {npit} for normal access");
-        Console.WriteLine($"                     MMU using PIT {apit} for alternative access");
-        
-        // In real hardware, this happens instantaneously
-        // All subsequent memory accesses use the new PITs
-    }
-    
-    /// <summary>
-    /// Display current MMU configuration.
-    /// </summary>
-    public void DisplayMmuState()
-    {
-        byte npit = (byte)((_currentPCR >> 4) & 0x03);
-        byte apit = (byte)((_currentPCR >> 2) & 0x03);
-        byte ring = (byte)(_currentPCR & 0x03);
-        
-        Console.WriteLine("Current MMU State:");
-        Console.WriteLine($"  PCR: 0x{_currentPCR:X2}");
-        Console.WriteLine($"  Normal PIT: {npit}");
-        Console.WriteLine($"  Alternative PIT: {apit}");
-        Console.WriteLine($"  Protection Ring: {ring}");
-    }
-}
-```
-
-### 8.3 Usage Example
-
-```csharp
-/// <summary>
-/// Example: Monitor context switches.
-/// </summary>
-public void MonitorContextSwitches()
-{
-    var memory = new PhysicalMemory(); // Your implementation
-    var pitReader = new PageTableReader(memory);
-    var switcher = new MmuContextSwitcher(memory, pitReader);
-    var queueReader = new SintranQueueReader(memory);
-    
-    // Get execution queue
-    var execQueue = queueReader.ReadExecutionQueue();
-    
-    Console.WriteLine("Execution Queue Programs:");
-    foreach (var prog in execQueue)
-    {
-        var (npit, apit, ring) = prog.DecodePCR();
-        Console.WriteLine($"  RT#{prog.ProgramNumber}: PIT{npit}, Ring{ring}, Priority={prog.Priority}");
-    }
-    
-    // Simulate context switches
-    if (execQueue.Count >= 2)
-    {
-        Console.WriteLine("\nSimulating context switch:\n");
-        switcher.ContextSwitch(execQueue[0], execQueue[1]);
-        
-        Console.WriteLine("\nAfter switch:");
-        switcher.DisplayMmuState();
-    }
-}
-```
-
-### 8.4 Output Example
-
-```
-Execution Queue Programs:
-  RT#0: PIT1, Ring2, Priority=200
-  RT#1: PIT1, Ring2, Priority=150
-  RT#5: PIT2, Ring2, Priority=100
-
-Simulating context switch:
-
-Context Switch: Program 0 → 1
-  Old PCR: 0x12 (RPIT (RT programs))
-  New ACTPRI: 0x1296
-  New PCR: 0x12 (RPIT (RT programs))
-  NPIT=1, APIT=0, RING=2
-    Hardware action: MMU now using PIT 1 for normal access
-                     MMU using PIT 0 for alternative access
-  MMU reconfigured - now using new program's page tables
-
-After switch:
-Current MMU State:
-  PCR: 0x12
-  Normal PIT: 1
-  Alternative PIT: 0
-  Protection Ring: 2
-```
+Example, L07 level 11 (`PCCS[11] = 065736` octal): normal 15 (IPIT), alternative 7 (DPIT), level 11, 16-table mode, ring 2.
 
 ---
 
@@ -587,26 +424,24 @@ Current MMU State:
 
 ### Key Points
 
-1. **ACTPRI field** at offset 19 in RT-Description stores the PCR value for each program
+1. **ACTPRI field** at offset 17 octal in the RT description holds each program's level-1 PCR word
 2. **Context switches** involve:
    - Saving current program's registers to its RT-Description
    - Loading new program's ACTPRI value
    - Executing `*TRR PCR` to reconfigure MMU
    - Restoring new program's registers
 
-3. **PCR determines**:
-   - Which PIT (0-3) provides normal address mapping
+3. **PCR determines** (16-page-table mode in SINTRAN VSX):
+   - Which PIT (0-17 octal) provides normal address mapping
    - Which PIT provides alternative address mapping  
-   - What protection ring (0-3) the program runs in
+   - What protection ring (0-3, 3 = most privileged) the program runs in
 
-4. **PIT selection** is based on:
-   - Program type (RT, background, ND-500, driver)
-   - Special access needs
-   - Protection requirements
+4. **PIT selection**: each level has a fixed page table from `PCCS`; programs run on level 1 with their own tables,
+   and system code working for a program swaps the level-1 normal table (SPIT, RPIT, FPIT, 5PIT) by rewriting `ACTPRI`
 
 5. **MMU switching is fast**:
    - Single instruction (`*TRR PCR`)
-   - No cache/TLB flush needed (hardware handles it)
+   - Whether a cache or TLB flush is needed: not documented here (not checked)
    - Immediate effect on all memory accesses
 
 ### Critical NPL Pattern
@@ -614,9 +449,9 @@ Current MMU State:
 Every context switch follows this pattern:
 
 ```npl
-% Switch to program pointed to by X
-A=:X.ACTPRI    % Load ACTPRI field into A
-*TRR PCR       % Transfer to PCR - MMU NOW RECONFIGURED!
+% Switch the running program's page tables (A=:X STORES A into X)
+A=:X.ACTPRI    % store the new PCR word into the program's ACTPRI
+*TRR PCR       % and load it into the paging control register
 % Continue execution with new page tables active
 ```
 

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="988" height="550" viewBox="0 0 988 550" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="988" height="550" fill="#FFFFFF"/>
+<text x="30" y="36" font-size="22" font-weight="bold" fill="#212121">Page table entry (one of 64 per page table)</text>
+<text x="30" y="60" font-size="13" fill="#424242">Source: RetroCore CpuND100 Registers.MMS.cs GetPageTableEntryDebugInfo and checkPageProtection.</text>
+<text x="30" y="88" font-size="14" font-weight="bold" fill="#424242">Normal mode: one word</text>
+<text x="929.0" y="116" font-size="12" fill="#757575" text-anchor="middle">0</text>
+<text x="871.0" y="116" font-size="12" fill="#757575" text-anchor="middle">1</text>
+<text x="813.0" y="116" font-size="12" fill="#757575" text-anchor="middle">2</text>
+<text x="755.0" y="116" font-size="12" fill="#757575" text-anchor="middle">3</text>
+<text x="697.0" y="116" font-size="12" fill="#757575" text-anchor="middle">4</text>
+<text x="639.0" y="116" font-size="12" fill="#757575" text-anchor="middle">5</text>
+<text x="581.0" y="116" font-size="12" fill="#757575" text-anchor="middle">6</text>
+<text x="523.0" y="116" font-size="12" fill="#757575" text-anchor="middle">7</text>
+<text x="465.0" y="116" font-size="12" fill="#757575" text-anchor="middle">8</text>
+<text x="407.0" y="116" font-size="12" fill="#757575" text-anchor="middle">9</text>
+<text x="349.0" y="116" font-size="12" fill="#757575" text-anchor="middle">10</text>
+<text x="291.0" y="116" font-size="12" fill="#757575" text-anchor="middle">11</text>
+<text x="233.0" y="116" font-size="12" fill="#757575" text-anchor="middle">12</text>
+<text x="175.0" y="116" font-size="12" fill="#757575" text-anchor="middle">13</text>
+<text x="117.0" y="116" font-size="12" fill="#757575" text-anchor="middle">14</text>
+<text x="59.0" y="116" font-size="12" fill="#757575" text-anchor="middle">15</text>
+<rect x="32" y="124" width="54" height="46" rx="6" fill="#F44336" fill-opacity="0.18" stroke="#F44336" stroke-width="2"/>
+<text x="59.0" y="153" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">WPM</text>
+<rect x="90" y="124" width="54" height="46" rx="6" fill="#F44336" fill-opacity="0.18" stroke="#F44336" stroke-width="2"/>
+<text x="117.0" y="153" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">RPM</text>
+<rect x="148" y="124" width="54" height="46" rx="6" fill="#F44336" fill-opacity="0.18" stroke="#F44336" stroke-width="2"/>
+<text x="175.0" y="153" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">FPM</text>
+<rect x="206" y="124" width="54" height="46" rx="6" fill="#4CAF50" fill-opacity="0.18" stroke="#4CAF50" stroke-width="2"/>
+<text x="233.0" y="153" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">WIP</text>
+<rect x="264" y="124" width="54" height="46" rx="6" fill="#4CAF50" fill-opacity="0.18" stroke="#4CAF50" stroke-width="2"/>
+<text x="291.0" y="153" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">PGU</text>
+<rect x="322" y="124" width="112" height="46" rx="6" fill="#9C27B0" fill-opacity="0.18" stroke="#9C27B0" stroke-width="2"/>
+<text x="378.0" y="153" font-size="14" font-weight="bold" fill="#212121" text-anchor="middle">ring</text>
+<rect x="438" y="124" width="518" height="46" rx="6" fill="#2196F3" fill-opacity="0.18" stroke="#2196F3" stroke-width="2"/>
+<text x="697.0" y="153" font-size="14" font-weight="bold" fill="#212121" text-anchor="middle">physical page (9 bits)</text>
+<text x="30" y="198" font-size="14" font-weight="bold" fill="#424242">Extended mode: first word</text>
+<text x="929.0" y="226" font-size="12" fill="#757575" text-anchor="middle">0</text>
+<text x="871.0" y="226" font-size="12" fill="#757575" text-anchor="middle">1</text>
+<text x="813.0" y="226" font-size="12" fill="#757575" text-anchor="middle">2</text>
+<text x="755.0" y="226" font-size="12" fill="#757575" text-anchor="middle">3</text>
+<text x="697.0" y="226" font-size="12" fill="#757575" text-anchor="middle">4</text>
+<text x="639.0" y="226" font-size="12" fill="#757575" text-anchor="middle">5</text>
+<text x="581.0" y="226" font-size="12" fill="#757575" text-anchor="middle">6</text>
+<text x="523.0" y="226" font-size="12" fill="#757575" text-anchor="middle">7</text>
+<text x="465.0" y="226" font-size="12" fill="#757575" text-anchor="middle">8</text>
+<text x="407.0" y="226" font-size="12" fill="#757575" text-anchor="middle">9</text>
+<text x="349.0" y="226" font-size="12" fill="#757575" text-anchor="middle">10</text>
+<text x="291.0" y="226" font-size="12" fill="#757575" text-anchor="middle">11</text>
+<text x="233.0" y="226" font-size="12" fill="#757575" text-anchor="middle">12</text>
+<text x="175.0" y="226" font-size="12" fill="#757575" text-anchor="middle">13</text>
+<text x="117.0" y="226" font-size="12" fill="#757575" text-anchor="middle">14</text>
+<text x="59.0" y="226" font-size="12" fill="#757575" text-anchor="middle">15</text>
+<rect x="32" y="234" width="54" height="46" rx="6" fill="#F44336" fill-opacity="0.18" stroke="#F44336" stroke-width="2"/>
+<text x="59.0" y="263" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">WPM</text>
+<rect x="90" y="234" width="54" height="46" rx="6" fill="#F44336" fill-opacity="0.18" stroke="#F44336" stroke-width="2"/>
+<text x="117.0" y="263" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">RPM</text>
+<rect x="148" y="234" width="54" height="46" rx="6" fill="#F44336" fill-opacity="0.18" stroke="#F44336" stroke-width="2"/>
+<text x="175.0" y="263" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">FPM</text>
+<rect x="206" y="234" width="54" height="46" rx="6" fill="#4CAF50" fill-opacity="0.18" stroke="#4CAF50" stroke-width="2"/>
+<text x="233.0" y="263" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">WIP</text>
+<rect x="264" y="234" width="54" height="46" rx="6" fill="#4CAF50" fill-opacity="0.18" stroke="#4CAF50" stroke-width="2"/>
+<text x="291.0" y="263" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">PGU</text>
+<rect x="322" y="234" width="112" height="46" rx="6" fill="#9C27B0" fill-opacity="0.18" stroke="#9C27B0" stroke-width="2"/>
+<text x="378.0" y="263" font-size="14" font-weight="bold" fill="#212121" text-anchor="middle">ring</text>
+<rect x="438" y="234" width="518" height="46" rx="6" fill="#BDBDBD" fill-opacity="0.25" stroke="#BDBDBD" stroke-width="2"/>
+<text x="697.0" y="263" font-size="14" font-weight="bold" fill="#212121" text-anchor="middle">-</text>
+<text x="30" y="308" font-size="14" font-weight="bold" fill="#424242">Extended mode: second word</text>
+<text x="929.0" y="336" font-size="12" fill="#757575" text-anchor="middle">0</text>
+<text x="871.0" y="336" font-size="12" fill="#757575" text-anchor="middle">1</text>
+<text x="813.0" y="336" font-size="12" fill="#757575" text-anchor="middle">2</text>
+<text x="755.0" y="336" font-size="12" fill="#757575" text-anchor="middle">3</text>
+<text x="697.0" y="336" font-size="12" fill="#757575" text-anchor="middle">4</text>
+<text x="639.0" y="336" font-size="12" fill="#757575" text-anchor="middle">5</text>
+<text x="581.0" y="336" font-size="12" fill="#757575" text-anchor="middle">6</text>
+<text x="523.0" y="336" font-size="12" fill="#757575" text-anchor="middle">7</text>
+<text x="465.0" y="336" font-size="12" fill="#757575" text-anchor="middle">8</text>
+<text x="407.0" y="336" font-size="12" fill="#757575" text-anchor="middle">9</text>
+<text x="349.0" y="336" font-size="12" fill="#757575" text-anchor="middle">10</text>
+<text x="291.0" y="336" font-size="12" fill="#757575" text-anchor="middle">11</text>
+<text x="233.0" y="336" font-size="12" fill="#757575" text-anchor="middle">12</text>
+<text x="175.0" y="336" font-size="12" fill="#757575" text-anchor="middle">13</text>
+<text x="117.0" y="336" font-size="12" fill="#757575" text-anchor="middle">14</text>
+<text x="59.0" y="336" font-size="12" fill="#757575" text-anchor="middle">15</text>
+<rect x="32" y="344" width="112" height="46" rx="6" fill="#BDBDBD" fill-opacity="0.25" stroke="#BDBDBD" stroke-width="2"/>
+<text x="88.0" y="373" font-size="14" font-weight="bold" fill="#212121" text-anchor="middle">-</text>
+<rect x="148" y="344" width="808" height="46" rx="6" fill="#2196F3" fill-opacity="0.18" stroke="#2196F3" stroke-width="2"/>
+<text x="552.0" y="373" font-size="14" font-weight="bold" fill="#212121" text-anchor="middle">physical page (14 bits: 16K pages of 1K words)</text>
+<text x="30" y="430" font-size="13" fill="#212121">WPM / RPM / FPM = write / read / fetch permitted. All three 0 = page not in memory: a page fault on level 14.</text>
+<text x="30" y="452" font-size="13" fill="#212121">WIP = written in page (set by hardware on first write). PGU = page used (set on any access). Both cleared by software.</text>
+<text x="30" y="474" font-size="13" fill="#212121">ring = the page&#x27;s ring; the PCR ring must be equal or higher, or a protection interrupt goes to level 14.</text>
+</svg>

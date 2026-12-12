@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="988" height="330" viewBox="0 0 988 330" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="988" height="330" fill="#FFFFFF"/>
+<text x="30" y="36" font-size="22" font-weight="bold" fill="#212121">Paging control register (PCR) - MMS-1: 4 page tables</text>
+<text x="30" y="60" font-size="13" fill="#424242">One PCR per level. Older memory management (ND-100 MMS-1, NORD-10 compatible). Source: RetroCore CpuND100 Registers.MMS.cs.</text>
+<text x="30" y="88" font-size="14" font-weight="bold" fill="#424242">PCR, 4-page-table layout</text>
+<text x="929.0" y="116" font-size="12" fill="#757575" text-anchor="middle">0</text>
+<text x="871.0" y="116" font-size="12" fill="#757575" text-anchor="middle">1</text>
+<text x="813.0" y="116" font-size="12" fill="#757575" text-anchor="middle">2</text>
+<text x="755.0" y="116" font-size="12" fill="#757575" text-anchor="middle">3</text>
+<text x="697.0" y="116" font-size="12" fill="#757575" text-anchor="middle">4</text>
+<text x="639.0" y="116" font-size="12" fill="#757575" text-anchor="middle">5</text>
+<text x="581.0" y="116" font-size="12" fill="#757575" text-anchor="middle">6</text>
+<text x="523.0" y="116" font-size="12" fill="#757575" text-anchor="middle">7</text>
+<text x="465.0" y="116" font-size="12" fill="#757575" text-anchor="middle">8</text>
+<text x="407.0" y="116" font-size="12" fill="#757575" text-anchor="middle">9</text>
+<text x="349.0" y="116" font-size="12" fill="#757575" text-anchor="middle">10</text>
+<text x="291.0" y="116" font-size="12" fill="#757575" text-anchor="middle">11</text>
+<text x="233.0" y="116" font-size="12" fill="#757575" text-anchor="middle">12</text>
+<text x="175.0" y="116" font-size="12" fill="#757575" text-anchor="middle">13</text>
+<text x="117.0" y="116" font-size="12" fill="#757575" text-anchor="middle">14</text>
+<text x="59.0" y="116" font-size="12" fill="#757575" text-anchor="middle">15</text>
+<rect x="32" y="124" width="286" height="46" rx="6" fill="#BDBDBD" fill-opacity="0.25" stroke="#BDBDBD" stroke-width="2"/>
+<text x="175.0" y="153" font-size="14" font-weight="bold" fill="#212121" text-anchor="middle">not assigned</text>
+<rect x="322" y="124" width="112" height="46" rx="6" fill="#3F51B5" fill-opacity="0.18" stroke="#3F51B5" stroke-width="2"/>
+<text x="378.0" y="153" font-size="14" font-weight="bold" fill="#212121" text-anchor="middle">PT</text>
+<rect x="438" y="124" width="112" height="46" rx="6" fill="#FFA726" fill-opacity="0.18" stroke="#FFA726" stroke-width="2"/>
+<text x="494.0" y="153" font-size="14" font-weight="bold" fill="#212121" text-anchor="middle">APT</text>
+<rect x="554" y="124" width="228" height="46" rx="6" fill="#009688" fill-opacity="0.18" stroke="#009688" stroke-width="2"/>
+<text x="668.0" y="153" font-size="14" font-weight="bold" fill="#212121" text-anchor="middle">level</text>
+<rect x="786" y="124" width="54" height="46" rx="6" fill="#E91E63" fill-opacity="0.18" stroke="#E91E63" stroke-width="2"/>
+<text x="813.0" y="153" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">0</text>
+<rect x="844" y="124" width="112" height="46" rx="6" fill="#9C27B0" fill-opacity="0.18" stroke="#9C27B0" stroke-width="2"/>
+<text x="900.0" y="153" font-size="14" font-weight="bold" fill="#212121" text-anchor="middle">ring</text>
+<text x="30" y="210" font-size="13" fill="#212121">PT  = normal page table (0-3): used for instruction fetch and P-relative references.</text>
+<text x="30" y="232" font-size="13" fill="#212121">APT = alternative page table (0-3): used for data references when status bit 0 (PTM) is 1.</text>
+<text x="30" y="254" font-size="13" fill="#212121">level = which of the 16 PCRs TRR PCR writes. Bit 2 = 0 marks the 4-page-table layout.</text>
+<text x="30" y="276" font-size="13" fill="#212121">ring = 0-3; ring 3 is the most privileged and the only one that may touch the page tables.</text>
+</svg>

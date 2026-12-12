@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="988" height="430" viewBox="0 0 988 430" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="988" height="430" fill="#FFFFFF"/>
+<text x="30" y="36" font-size="22" font-weight="bold" fill="#212121">Paging control register (PCR) - MMS-2: 16 page tables (SINTRAN VSX)</text>
+<text x="30" y="60" font-size="13" fill="#424242">Same word is ACTPRI/INIPRI in an RT description and each entry of PCCS. Source: RetroCore Registers.MMS.cs, checked against carved PCCS.</text>
+<text x="30" y="88" font-size="14" font-weight="bold" fill="#424242">PCR, 16-page-table layout</text>
+<text x="929.0" y="116" font-size="12" fill="#757575" text-anchor="middle">0</text>
+<text x="871.0" y="116" font-size="12" fill="#757575" text-anchor="middle">1</text>
+<text x="813.0" y="116" font-size="12" fill="#757575" text-anchor="middle">2</text>
+<text x="755.0" y="116" font-size="12" fill="#757575" text-anchor="middle">3</text>
+<text x="697.0" y="116" font-size="12" fill="#757575" text-anchor="middle">4</text>
+<text x="639.0" y="116" font-size="12" fill="#757575" text-anchor="middle">5</text>
+<text x="581.0" y="116" font-size="12" fill="#757575" text-anchor="middle">6</text>
+<text x="523.0" y="116" font-size="12" fill="#757575" text-anchor="middle">7</text>
+<text x="465.0" y="116" font-size="12" fill="#757575" text-anchor="middle">8</text>
+<text x="407.0" y="116" font-size="12" fill="#757575" text-anchor="middle">9</text>
+<text x="349.0" y="116" font-size="12" fill="#757575" text-anchor="middle">10</text>
+<text x="291.0" y="116" font-size="12" fill="#757575" text-anchor="middle">11</text>
+<text x="233.0" y="116" font-size="12" fill="#757575" text-anchor="middle">12</text>
+<text x="175.0" y="116" font-size="12" fill="#757575" text-anchor="middle">13</text>
+<text x="117.0" y="116" font-size="12" fill="#757575" text-anchor="middle">14</text>
+<text x="59.0" y="116" font-size="12" fill="#757575" text-anchor="middle">15</text>
+<rect x="32" y="124" width="54" height="46" rx="6" fill="#BDBDBD" fill-opacity="0.25" stroke="#BDBDBD" stroke-width="2"/>
+<text x="59.0" y="153" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">-</text>
+<rect x="90" y="124" width="228" height="46" rx="6" fill="#3F51B5" fill-opacity="0.18" stroke="#3F51B5" stroke-width="2"/>
+<text x="204.0" y="153" font-size="14" font-weight="bold" fill="#212121" text-anchor="middle">PT</text>
+<rect x="322" y="124" width="228" height="46" rx="6" fill="#FFA726" fill-opacity="0.18" stroke="#FFA726" stroke-width="2"/>
+<text x="436.0" y="153" font-size="14" font-weight="bold" fill="#212121" text-anchor="middle">APT</text>
+<rect x="554" y="124" width="228" height="46" rx="6" fill="#009688" fill-opacity="0.18" stroke="#009688" stroke-width="2"/>
+<text x="668.0" y="153" font-size="14" font-weight="bold" fill="#212121" text-anchor="middle">level</text>
+<rect x="786" y="124" width="54" height="46" rx="6" fill="#E91E63" fill-opacity="0.18" stroke="#E91E63" stroke-width="2"/>
+<text x="813.0" y="153" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">1</text>
+<rect x="844" y="124" width="112" height="46" rx="6" fill="#9C27B0" fill-opacity="0.18" stroke="#9C27B0" stroke-width="2"/>
+<text x="900.0" y="153" font-size="14" font-weight="bold" fill="#212121" text-anchor="middle">ring</text>
+<text x="30" y="198" font-size="14" font-weight="bold" fill="#424242">Example: L07 PCCS[11] = 065736 octal (level 11, mass storage)</text>
+<text x="929.0" y="226" font-size="12" fill="#757575" text-anchor="middle">0</text>
+<text x="871.0" y="226" font-size="12" fill="#757575" text-anchor="middle">1</text>
+<text x="813.0" y="226" font-size="12" fill="#757575" text-anchor="middle">2</text>
+<text x="755.0" y="226" font-size="12" fill="#757575" text-anchor="middle">3</text>
+<text x="697.0" y="226" font-size="12" fill="#757575" text-anchor="middle">4</text>
+<text x="639.0" y="226" font-size="12" fill="#757575" text-anchor="middle">5</text>
+<text x="581.0" y="226" font-size="12" fill="#757575" text-anchor="middle">6</text>
+<text x="523.0" y="226" font-size="12" fill="#757575" text-anchor="middle">7</text>
+<text x="465.0" y="226" font-size="12" fill="#757575" text-anchor="middle">8</text>
+<text x="407.0" y="226" font-size="12" fill="#757575" text-anchor="middle">9</text>
+<text x="349.0" y="226" font-size="12" fill="#757575" text-anchor="middle">10</text>
+<text x="291.0" y="226" font-size="12" fill="#757575" text-anchor="middle">11</text>
+<text x="233.0" y="226" font-size="12" fill="#757575" text-anchor="middle">12</text>
+<text x="175.0" y="226" font-size="12" fill="#757575" text-anchor="middle">13</text>
+<text x="117.0" y="226" font-size="12" fill="#757575" text-anchor="middle">14</text>
+<text x="59.0" y="226" font-size="12" fill="#757575" text-anchor="middle">15</text>
+<rect x="32" y="234" width="54" height="46" rx="6" fill="#BDBDBD" fill-opacity="0.25" stroke="#BDBDBD" stroke-width="2"/>
+<text x="59.0" y="263" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">0</text>
+<rect x="90" y="234" width="228" height="46" rx="6" fill="#3F51B5" fill-opacity="0.18" stroke="#3F51B5" stroke-width="2"/>
+<text x="204.0" y="263" font-size="14" font-weight="bold" fill="#212121" text-anchor="middle">15 IPIT</text>
+<rect x="322" y="234" width="228" height="46" rx="6" fill="#FFA726" fill-opacity="0.18" stroke="#FFA726" stroke-width="2"/>
+<text x="436.0" y="263" font-size="14" font-weight="bold" fill="#212121" text-anchor="middle">7 DPIT</text>
+<rect x="554" y="234" width="228" height="46" rx="6" fill="#009688" fill-opacity="0.18" stroke="#009688" stroke-width="2"/>
+<text x="668.0" y="263" font-size="14" font-weight="bold" fill="#212121" text-anchor="middle">11</text>
+<rect x="786" y="234" width="54" height="46" rx="6" fill="#E91E63" fill-opacity="0.18" stroke="#E91E63" stroke-width="2"/>
+<text x="813.0" y="263" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">1</text>
+<rect x="844" y="234" width="112" height="46" rx="6" fill="#9C27B0" fill-opacity="0.18" stroke="#9C27B0" stroke-width="2"/>
+<text x="900.0" y="263" font-size="14" font-weight="bold" fill="#212121" text-anchor="middle">2</text>
+<text x="30" y="320" font-size="13" fill="#212121">PT and APT = page table 0-17 octal. Bit 2 = 1 marks the 16-page-table layout.</text>
+<text x="30" y="342" font-size="13" fill="#212121">SINTRAN builds it from constants: NIPIT (064000) + ADPIT (001600) + LV11B (000130) + ERNG2.</text>
+<text x="30" y="364" font-size="13" fill="#212121">Note: RetroCore&#x27;s MMS-2 text lines say &#x27;bits 10-12&#x27; for PT; its drawing and the carved bytes say 14-11.</text>
+</svg>

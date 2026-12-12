@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="988" height="330" viewBox="0 0 988 330" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="988" height="330" fill="#FFFFFF"/>
+<text x="30" y="36" font-size="22" font-weight="bold" fill="#212121">Status register (STS) - one per level</text>
+<text x="30" y="60" font-size="13" fill="#424242">Source: ND-100 Reference Manual ND-06.014.2A, &#x27;Status Word&#x27; (page 116) and the TRA STS figure.</text>
+<text x="30" y="88" font-size="14" font-weight="bold" fill="#424242">STS</text>
+<text x="929.0" y="116" font-size="12" fill="#757575" text-anchor="middle">0</text>
+<text x="871.0" y="116" font-size="12" fill="#757575" text-anchor="middle">1</text>
+<text x="813.0" y="116" font-size="12" fill="#757575" text-anchor="middle">2</text>
+<text x="755.0" y="116" font-size="12" fill="#757575" text-anchor="middle">3</text>
+<text x="697.0" y="116" font-size="12" fill="#757575" text-anchor="middle">4</text>
+<text x="639.0" y="116" font-size="12" fill="#757575" text-anchor="middle">5</text>
+<text x="581.0" y="116" font-size="12" fill="#757575" text-anchor="middle">6</text>
+<text x="523.0" y="116" font-size="12" fill="#757575" text-anchor="middle">7</text>
+<text x="465.0" y="116" font-size="12" fill="#757575" text-anchor="middle">8</text>
+<text x="407.0" y="116" font-size="12" fill="#757575" text-anchor="middle">9</text>
+<text x="349.0" y="116" font-size="12" fill="#757575" text-anchor="middle">10</text>
+<text x="291.0" y="116" font-size="12" fill="#757575" text-anchor="middle">11</text>
+<text x="233.0" y="116" font-size="12" fill="#757575" text-anchor="middle">12</text>
+<text x="175.0" y="116" font-size="12" fill="#757575" text-anchor="middle">13</text>
+<text x="117.0" y="116" font-size="12" fill="#757575" text-anchor="middle">14</text>
+<text x="59.0" y="116" font-size="12" fill="#757575" text-anchor="middle">15</text>
+<rect x="32" y="124" width="54" height="46" rx="6" fill="#607D8B" fill-opacity="0.18" stroke="#607D8B" stroke-width="2"/>
+<text x="59.0" y="153" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">IONI</text>
+<rect x="90" y="124" width="54" height="46" rx="6" fill="#607D8B" fill-opacity="0.18" stroke="#607D8B" stroke-width="2"/>
+<text x="117.0" y="153" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">PONI</text>
+<rect x="148" y="124" width="54" height="46" rx="6" fill="#607D8B" fill-opacity="0.18" stroke="#607D8B" stroke-width="2"/>
+<text x="175.0" y="153" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">SEXI</text>
+<rect x="206" y="124" width="54" height="46" rx="6" fill="#607D8B" fill-opacity="0.18" stroke="#607D8B" stroke-width="2"/>
+<text x="233.0" y="153" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">N100</text>
+<rect x="264" y="124" width="228" height="46" rx="6" fill="#009688" fill-opacity="0.18" stroke="#009688" stroke-width="2"/>
+<text x="378.0" y="153" font-size="14" font-weight="bold" fill="#212121" text-anchor="middle">PL (program level)</text>
+<rect x="496" y="124" width="54" height="46" rx="6" fill="#BDBDBD" fill-opacity="0.25" stroke="#BDBDBD" stroke-width="2"/>
+<text x="523.0" y="153" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">M</text>
+<rect x="554" y="124" width="54" height="46" rx="6" fill="#BDBDBD" fill-opacity="0.25" stroke="#BDBDBD" stroke-width="2"/>
+<text x="581.0" y="153" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">C</text>
+<rect x="612" y="124" width="54" height="46" rx="6" fill="#BDBDBD" fill-opacity="0.25" stroke="#BDBDBD" stroke-width="2"/>
+<text x="639.0" y="153" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">O</text>
+<rect x="670" y="124" width="54" height="46" rx="6" fill="#BDBDBD" fill-opacity="0.25" stroke="#BDBDBD" stroke-width="2"/>
+<text x="697.0" y="153" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">Q</text>
+<rect x="728" y="124" width="54" height="46" rx="6" fill="#BDBDBD" fill-opacity="0.25" stroke="#BDBDBD" stroke-width="2"/>
+<text x="755.0" y="153" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">Z</text>
+<rect x="786" y="124" width="54" height="46" rx="6" fill="#BDBDBD" fill-opacity="0.25" stroke="#BDBDBD" stroke-width="2"/>
+<text x="813.0" y="153" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">K</text>
+<rect x="844" y="124" width="54" height="46" rx="6" fill="#BDBDBD" fill-opacity="0.25" stroke="#BDBDBD" stroke-width="2"/>
+<text x="871.0" y="153" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">TG</text>
+<rect x="902" y="124" width="54" height="46" rx="6" fill="#FFA726" fill-opacity="0.18" stroke="#FFA726" stroke-width="2"/>
+<text x="929.0" y="153" font-size="12" font-weight="bold" fill="#212121" text-anchor="middle">PTM</text>
+<text x="30" y="210" font-size="13" fill="#212121">PTM (bit 0) = page table mode: 1 = data references use the alternative page table (APT) from the PCR.</text>
+<text x="30" y="232" font-size="13" fill="#212121">PL = current program level, which picks the PCR. PONI = paging on. SEXI = extended (24-bit) addressing.</text>
+<text x="30" y="254" font-size="13" fill="#212121">M, C, O, Q, Z, K, TG = arithmetic and shift flags. IONI = interrupt system on. N100 = ND-100 indicator.</text>
+</svg>
