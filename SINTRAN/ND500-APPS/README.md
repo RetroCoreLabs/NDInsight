@@ -17,7 +17,7 @@ ND500-APPS/
 ```
 
 Full absolute path of this folder:
-`E:\Dev\Ronny\NDInsight\SINTRAN\ND500-APPS\`
+`SINTRAN\ND500-APPS\`
 
 ---
 

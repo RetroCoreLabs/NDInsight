@@ -1,7 +1,7 @@
 # CARVE ANSWER — ACCP command dispatch chain, and where the selftest status really lives
 
 **Date:** 2026-08-02
-**Image:** `E:\Dev\Ronny\NDInsight\Installation\Communication\OctobusAccp\eprom\octo.bin`
+**Image:** `Installation\Communication\OctobusAccp\eprom\octo.bin`
 **Ghidra program:** Raw Binary, `68000:BE:32`, base 0
 **Card:** Samson ACCP, ND-324716 / PCB 5616
 **Produced from:** RetroCore emulation work — every claim below was cross-checked against a
@@ -125,11 +125,11 @@ agreement pins `0xFF` as the nak marker and byte 1 as the Messnak code.
 The emulation-side counterpart of this carve, with the same disassembly reproduced in the test
 `<remarks>` so it is readable at the point of use:
 
-- `E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.Machines.Accp\tests\AccpSelftestStatusTests.cs`
+- `RetroCore:Nuget\HackerCorpLabs.Emulation.Machines.Accp\tests\AccpSelftestStatusTests.cs`
   — section 1 above; three tests including "RTEST sent first agrees with the console print".
-- `E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.Machines.Accp\tests\AccpCommandChannelTests.cs`
+- `RetroCore:Nuget\HackerCorpLabs.Emulation.Machines.Accp\tests\AccpCommandChannelTests.cs`
   — sections 2 and 3; drives the real SINTRAN command codes at the card.
-- `E:\Dev\Repos\Ronny\RetroCore\Nuget\_shared\docs\ACCP-FORWARD-PLAN-2026-08-01.md`
+- `RetroCore:Nuget\_shared\docs\ACCP-FORWARD-PLAN-2026-08-01.md`
   — the plan this work closed out, including what was left open and why.
 
 Related NDInsight docs: `ACCP-COMPLETE-REFERENCE.md` (another agent's live file — read, do not edit),

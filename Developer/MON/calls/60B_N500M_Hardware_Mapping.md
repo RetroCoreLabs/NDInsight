@@ -14,7 +14,7 @@
 > (status word `N5STA`, stop reason `STOPR`), and the ND-500→ND-100 "doorbell" is the
 > STATUS-register "finished" bit raising the level-12 interrupt.
 > Authoritative reference:
-> `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-BUS-INTERFACE-REFERENCE.md`
+> `SINTRAN\ND500\ND500-BUS-INTERFACE-REFERENCE.md`
 > (sections 4, 5, 7 and 10, incl. 10.3 "The fabricated protocol, for the record").
 > The sections below have been rewritten accordingly.
 
@@ -106,7 +106,7 @@ programs (TMP) touch them from the ND-100 side.
 | ND-500 → ND-100 ("done"/"stopped") | Microcode writes answer status into the message (`N5STA`), sets STATUS "finished" (bit 3) + stop reason (STATUS bits 10-14); the 3022 raises **level-12 interrupt** (ident 16₈ for thumbwheel 0) if CONTROL bit 0 is set |
 | Request/response payload | Entirely in the **5MPM message block** (N5STA, MICFU, STOPR, MCNO, parameters) |
 
-See `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-BUS-INTERFACE-REFERENCE.md`
+See `SINTRAN\ND500\ND500-BUS-INTERFACE-REFERENCE.md`
 sections 4, 5, 7 and 10 for the register bit tables and driver flows.
 
 ---

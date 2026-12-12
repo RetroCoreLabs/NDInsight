@@ -4,7 +4,7 @@
 
 **Sources**:
 - NRF format: ND-60.136.04A chapter 12 (sections 12.1-12.3) - VERIFIED against the manual text.
-- CALL instruction encoding + segment-31 MON convention: RetroCore emulator sources (`E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\ND500\Instructions\CALL\Call.cs` opcode 0xC3, `CpuND500.IndirectSegments.cs` segment = bits 31:27, MON n = offset n on segment 31, i.e. address 0xF8000000+n; `Sintran\MON_0_LEAVE.cs` MON 0 = program exit).
+- CALL instruction encoding + segment-31 MON convention: RetroCore emulator sources (`RetroCore:Emulated.HW\ND\CPU\ND500\Instructions\CALL\Call.cs` opcode 0xC3, `CpuND500.IndirectSegments.cs` segment = bits 31:27, MON n = offset n on segment 31, i.e. address 0xF8000000+n; `Sintran\MON_0_LEAVE.cs` MON 0 = program exit).
 - Open items are marked DERIVED or TO-VALIDATE below. Nothing here has run against real NLL yet.
 
 ---
@@ -20,7 +20,7 @@ symbol field  = 1 length byte + 1-255 ASCII chars (only for some controls)
 ```
 
 **CONFIRMED (bit packing)**: `control_byte = (ctrl << 3) | NL` - VERIFIED 2026-08-10 against
-a real compiler-produced NRF file, `E:\Dev\Ronny\ND500\Microcode\nd-500-apf-lib-e.nrf` (an
+a real compiler-produced NRF file, `ND500\Microcode\nd-500-apf-lib-e.nrf` (a local folder, not in this repository) (an
 APF vector-math library). Three independent exact matches (MSG group's 17-char message,
 LIB group's 7-char symbol `VADDXXX`, DEF group's 10-char hidden symbol `#(+PROG0+)`), each
 confirmed by the following byte matching its expected symbol-length exactly - see
@@ -54,7 +54,7 @@ C3 F8 00 00 00 00
 CALL opcode
 ```
 
-**VALIDATED against the emulator decoder (2026-07-19)**: the arg-count byte 0x00 is an operand ADDRESS CODE that decodes as CONSTANT_SHORT with value 0 (address codes 0x00-0x3F = constant short, value in bits 5:0) - so the byte VALUE 0x00 is correct, and its interpretation is a specifier-encoded constant, not a bare byte. Unit test `E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests.ND500\TestND500_NrfMinimalFixture.cs` (4 tests, all green) proves via `CpuND500.FetchInstruction`/`Disassemble`: opcode 0x00C3 CALL, TotalLength 6, OperandCount 2, operand 0 = big-endian direct 0xF8000000 (segment 31, offset 0 = MON 0), operand 1 = constant 0, and the disassembly text renders CALL. The test also pins `BuildMinimalNrf()` to the documented 14-byte stream.
+**VALIDATED against the emulator decoder (2026-07-19)**: the arg-count byte 0x00 is an operand ADDRESS CODE that decodes as CONSTANT_SHORT with value 0 (address codes 0x00-0x3F = constant short, value in bits 5:0) - so the byte VALUE 0x00 is correct, and its interpretation is a specifier-encoded constant, not a bare byte. Unit test `RetroCore:Emulated.Tests.ND500\TestND500_NrfMinimalFixture.cs` (4 tests, all green) proves via `CpuND500.FetchInstruction`/`Disassemble`: opcode 0x00C3 CALL, TotalLength 6, OperandCount 2, operand 0 = big-endian direct 0xF8000000 (segment 31, offset 0 = MON 0), operand 1 = constant 0, and the disassembly text renders CALL. The test also pins `BuildMinimalNrf()` to the documented 14-byte stream.
 
 Note: segment-31 calls skip entry-point validation (handled before the ENTS/ENTM check in Callg/Call), so no entry instruction is needed at the target - and MON 0 never returns, so nothing is needed after the CALL either.
 
@@ -126,6 +126,6 @@ Write the bytes to a SINTRAN file named e.g. `TEST-CODE:NRF` on the test disk im
 ## 6. Validation checklist before trusting the fixture
 
 1. [ ] Bit packing: first byte of a real compiler :NRF decodes as BEG under `(ctrl<<3)|NL`.
-2. [x] Payload: RetroCore decoder/disassembler renders the 6 payload bytes as CALL 0xF8000000 with 0 args, length 6. DONE 2026-07-19 - unit test `TestND500_NrfMinimalFixture` in `E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests.ND500`, 4/4 passing (decode structure, segment/MON derivation, disassembly text, byte-stream pin).
+2. [x] Payload: RetroCore decoder/disassembler renders the 6 payload bytes as CALL 0xF8000000 with 0 args, length 6. DONE 2026-07-19 - unit test `TestND500_NrfMinimalFixture` in `RetroCore:Emulated.Tests.ND500`, 4/4 passing (decode structure, segment/MON derivation, disassembly text, byte-stream pin).
 3. [ ] BEG numeric bytes (priority/language/ADL) match a real compiler NRF's BEG group.
 4. [ ] Live NLL (once available): LOAD-SEGMENT accepts the file with no error and WRITE-SEGMENT-STATUS shows a 6-byte program segment with start address 0.

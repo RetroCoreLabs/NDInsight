@@ -180,7 +180,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: partial
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_144B_DeviceFunction.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_144B_DeviceFunction.c
   last_updated: '2026-07-17'
 
   function_codes:
@@ -396,7 +396,7 @@ emulation:
         in an UNCARVED overlay, so that range check is not authoritative for the
         ND-500 path.
       evidence: >-
-        /mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/144B-DeviceFunction/144B-DeviceFunction.pseudo.c
+        tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/144B-DeviceFunction/144B-DeviceFunction.pseudo.c
     - was: 'Manual parameter DeviceParam2: io I (input), "Second device dependent parameter".'
       is: 'For function 0 on a disk file DeviceParam2 is an OUTPUT: it gets DeviceParam1 (also on the error
         returns 126B, 3B and 22B, not on 1005B).'
@@ -407,7 +407,7 @@ emulation:
       page: 232
       table: '9.1'
       note: 'The function-code table. Concluded on page 233 (codes 20-24).'
-    - doc: /home/ronny/repos/nd500x/docs/HANDOFF_CSHARP_STRING_WRITE_MMU.md
+    - doc: nd500x/docs/HANDOFF_CSHARP_STRING_WRITE_MMU.md
       note: 'Section 7 item 3 - full port notes for the C# side.'
 # Every change to this file since 2026-11-30: the field, the old and the new text, and why.
 changes:

@@ -1,6 +1,6 @@
 # BUG REPORT - nd500x: growable PS_ADI DATA loader regressed NC codegen (jumpg -> PC=0)
 
-**File:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\BUGREPORT-nd500x-growable-DATA-regressed-NC-codegen-2026-07-26.md`
+**File:** `SINTRAN\ND500\BUGREPORT-nd500x-growable-DATA-regressed-NC-codegen-2026-07-26.md`
 **Date:** 2026-07-26
 **Repo:** `~/repos/nd500x` (WSL)  **Branch:** `fix/deabf-i1-success-and-load-investigation`
 **Severity:** HIGH - the real Norsk Data NC C compiler crashes during code generation; no `:NRF` is produced.
@@ -20,7 +20,7 @@ correct). It is specifically the growable DATA **work-region (grown/demand pages
 ## Repro
 
 ```
-cd /home/ronny/ND500USERS
+cd ~/ND500USERS
 printf 'LOGIN GUEST\nCREATE-FILE B:LIST\nCREATE-FILE BOUT:NRF\nNC-A06\nCHECK B,B,B\nGENERATE-CODE B,BOUT\nEXIT\n' \
   | ~/repos/nd500x/build/bin/nd500x --monitor --config ~/ND500USERS/nd500x.ini
 ```

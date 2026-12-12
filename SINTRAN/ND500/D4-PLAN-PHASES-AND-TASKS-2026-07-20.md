@@ -49,7 +49,7 @@ Two developments post-date the 2026-07-20 plan below and change the critical pat
   CS-load verify stall the #1 fix (Phase 5.1 -> promoted). Phases 1-4 still apply once CS-load clears.
 - **Track B (parallel, new Phase 7):** run the GENUINE 128-bit CS swapper on `CpuND5000`. Resolves the
   un-executable-swapper root cause; CS-load becomes real, not faked. Jointly owned with the microcode
-  session (skill `nd5000-microcode`); coordinate via `E:\Dev\Ronny\ND5000UC\CARVER-REQUEST-*` docs.
+  session (skill `nd5000-microcode`); coordinate via `nd5000uc:CARVER-REQUEST-*` docs.
 - **Cross-check:** the mailbox differential oracle (`MailboxOracleRunner`, microcode vs servicer, now
   141/141 byte-parity) adjudicates any Track-A-servicer vs Track-B-microcode disagreement. The servicer's
   answer/ring side is already byte-verified against the real microcode (finding #3), so an octobus mailbox
@@ -238,7 +238,7 @@ The functional `CpuND500` cannot execute the 5800's 128-bit control-store swappe
 substitutes the classic SWAPPER-K01 macrocode and fakes the CS-load. The real microcode CPU `CpuND5000`
 (microcode session, skill `nd5000-microcode`) CAN execute it, so Track B runs the swapper the image
 actually ships - making CS-load real and removing the stand-in's protocol-mismatch risk. Jointly owned;
-coordinate via `E:\Dev\Ronny\ND5000UC\CARVER-REQUEST-*` docs. The mailbox differential oracle is the
+coordinate via `nd5000uc:CARVER-REQUEST-*` docs. The mailbox differential oracle is the
 cross-check between the two engines.
 
 | # | Task | Route | Closes | Acceptance |

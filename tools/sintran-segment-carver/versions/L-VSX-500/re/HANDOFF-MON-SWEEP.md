@@ -49,10 +49,10 @@ Also stripped disassembler-plumbing (byte-swap) wording from 8 `.ASM` headers.
 `re/instruction-semantics/`:
 - `ND100-INSTRUCTION-SEMANTICS.md` - authoritative, synthesised from the nd100x **emulator**
   (`~/repos/nd100x/src/cpu`, executable ground truth) + **Ghidra SLEIGH**
-  (`/mnt/e/Dev/Ronny/ghidra-nd100/ND-100/data/languages/nd100*.sinc`). Agree = VERIFIED;
+  (`ghidra-nd100:ND-100/data/languages/nd100*.sinc`). Agree = VERIFIED;
   emulator wins on conflict. Source docs: `ND100-SEMANTICS-FROM-EMULATOR.md`, `-FROM-GHIDRA.md`.
 - `ND500-INSTRUCTION-SEMANTICS.md` - from `~/repos/nd500x/src/cpu/instructions/`.
-- ND-100 CPU manual: `/mnt/e/Dev/Ronny/nd100-markdown/docs`.
+- ND-100 CPU manual: `nd100-markdown:docs`.
 
 **Verified opcode facts that guessing gets WRONG (the whole point of the re-audit):**
 - `RADD CLD SD DA` = `A = D` (CLD zeroes the dest operand, source=reg[D]). `COPY`=`RADD CLD`;
@@ -80,7 +80,7 @@ address in A"); 512B/513B computed jump `RADD SA DP`=`P=P+A` was mislabeled.
    (`re/segments-ref/*/**.symbols.txt`). File-system workers are in 006-S3FS (load 26000B=11264dec,
    FILSYS-SYMBOLS); resident workers in commoncode (load 0, SYMBOL-1-LIST); terminal/UE too.
 3. Disassemble worker (and stub) to CONTROL-FLOW CLOSURE: byte-swap the bin->LE, then
-   `/home/ronny/repos/nd100-tools/nd100-dis/nd100-dis -a -o -b <loaddec> <le> | awk '$1>="lo"&&$1<="hi"'`;
+   `nd100-tools:nd100-dis/nd100-dis -a -o -b <loaddec> <le> | awk '$1>="lo"&&$1<="hi"'`;
    bound by the next symbol. (ND-500 S3SM5: nd500-dis on the big-endian bin, no swap.)
 4. **CODE-vs-DATA / zero check (mandatory honesty):** if the worker region is all-zero it is NOT
    byte-recoverable (uncarved resident range) - flag NOT CARVED, do not call it code or data

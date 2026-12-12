@@ -12,7 +12,7 @@ boundary (burn past it? use a different F1? something else?). This capture fills
 ## MUST be a real d102
 
 Capture the SAME real/retrocore both-ends setup that produced the existing corpus in
-E:\Dev\Ronny\X25Emulator\pcap - NOT our C# runner (the runner is the thing that is wrong). We need
+X25Emulator:pcap - NOT our C# runner (the runner is the thing that is wrong). We need
 the correct responder's behaviour.
 
 ## Wireshark
@@ -33,7 +33,7 @@ the correct responder's behaviour.
 
 ## Save + decode
 
-- Save As reconnect-climbed-no-restart.pcapng in E:\Dev\Ronny\X25Emulator\pcap
+- Save As reconnect-climbed-no-restart.pcapng in X25Emulator:pcap
 - Run gen_md_per_pcap.py to produce the .md
 - Hand the .md (or .pcapng) back.
 

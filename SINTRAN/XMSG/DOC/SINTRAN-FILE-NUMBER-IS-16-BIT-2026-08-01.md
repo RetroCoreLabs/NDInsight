@@ -70,7 +70,7 @@ LIST-FILES d100(bigman()).F0500:TXT,,     ->  FILE 307 : D100.(PACK-ONE:BIGMAN)F
 
 Both names are the same length, so the two frames differ only in the name, the envelope, and
 whatever encodes the number. Capture:
-`E:\Dev\Ronny\X25Emulator\pcap\filenum-8-vs-307-102-to-100-2026-08-01.pcapng`
+`X25Emulator:pcap\filenum-8-vs-307-102-to-100-2026-08-01.pcapng`
 
 ---
 
@@ -136,7 +136,7 @@ around 550 successful creations in one user area.
 ## 6. Consequences
 
 - **Any 8-bit file number in our code or in NDFS tooling is a bug** for user areas above 256 files.
-  An audit of `E:\Dev\Ronny\norskdata-ndfs` and `RetroFS.NDFS` is running separately.
+  An audit of `norskdata-ndfs` and `RetroFS.NDFS` is running separately.
 - The C# file server does **not** need number resolution on the request path (section 3), but it
   **must** emit a correct 16-bit number in listings.
 - A sidecar-based design (serving a plain Windows folder) must model the block structure, not a flat

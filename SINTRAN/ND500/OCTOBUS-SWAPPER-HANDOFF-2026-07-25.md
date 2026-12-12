@@ -1,6 +1,6 @@
 # OCTOBUS ND-5000 Swapper Bring-up - Handoff (2026-07-25)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\OCTOBUS-SWAPPER-HANDOFF-2026-07-25.md`
+**Full path:** `SINTRAN\ND500\OCTOBUS-SWAPPER-HANDOFF-2026-07-25.md`
 
 Self-contained handoff for continuing the ND-100 <-> ND-5000 (SAMSON) OCTOBUS swapper
 bring-up in the RetroCore emulator. Read this top to bottom; everything needed to resume is
@@ -170,7 +170,7 @@ previously-magic 3022 write-back values coherent:
   halfwords** (16 bytes). Measured, not chosen.
 
 **Stub landed:** `RealSwapper_ServiceMon377BAnnounce_HowFarThen` in
-`E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.CPU.ND5000\tests\SwapperStartDiagnosticTests.cs`
+`RetroCore:Nuget\HackerCorpLabs.Emulation.CPU.ND5000\tests\SwapperStartDiagnosticTests.cs`
 (class `SwapperAnnounceSink : IMonitorCallSink`). Full ND5000 suite 296 passed / 1 skipped / 0
 failed. It writes the two contract words and logs every MON call. Note the isolated diagnostic has
 ONE flat identity-mapped memory, so RIOM's `RD,POF` read of "ND-100 physical 0x00210718" is just an
@@ -245,11 +245,11 @@ signal** - true whenever the machine is not stalled. Implemented in `Conditions.
 `case 38: return true`.
 
 **The value is genuinely undocumented - established by exhausting the sources, 2026-07-25:**
-- `E:\Dev\Ronny\ND5000UC\manual\mnemonics.md` IS the valued TESTOBJ table (and what
+- `nd5000uc:manual\mnemonics.md` IS the valued TESTOBJ table (and what
   `microcode-5000-def.json` was generated from). It enumerates with deliberate holes - 4-7, 12-15,
   22-23, 29-31, 33, **38-39**, 45-47, 50-55, 58 - running `37 COND,MFS` straight to `40 COND,MFO`.
 - `ND-05.022.1` Appendix A has the same hole: `459 COND,MFS` -> `460 COND,MFO`.
-- The rendered listing `E:\Dev\Ronny\ND5000UC\microcode\MICRO-5800-B30.md:7141` prints the word at
+- The rendered listing `nd5000uc:microcode\MICRO-5800-B30.md:7141` prints the word at
   0o15720 as `TESTOBJ=46` (octal 46 = 38 decimal) - a bare number, while naming every other
   condition it renders. Its symbol table has the hole too.
 
@@ -771,21 +771,21 @@ Sweep baselines now `match=12797 / diverge=4972`. Suite 301 passed / 0 failed.
 ## 6. Key files
 
 - **Diagnostic test** (drives the microword swapper-start, has the SPIN DUMP):
-  `E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.CPU.ND5000\tests\SwapperStartDiagnosticTests.cs`
+  `RetroCore:Nuget\HackerCorpLabs.Emulation.CPU.ND5000\tests\SwapperStartDiagnosticTests.cs`
   Loads real `SWAPPER-K01.PSEG/DSEG` at 0x08000000, posts MICFU-23, sets CPU_AVAIL srf[0x40E]=0,
   PCB @ 0xA00 with P=0x08000004. One microword/Tick(), 16-deep Mpc ring, dumps opcode+P +
   Regs.InstrDt/OcaKind + Mpc ring (decimal AND octal - CpuND5000 prints CS in octal, so always
   print both to avoid the base-notation trap).
-- Swapper disassembly: `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\swapper\swapper-k01-pseg.asm`
+- Swapper disassembly: `SINTRAN\ND500\swapper\swapper-k01-pseg.asm`
   (base 0x08000000) + `swapper-k01-deep-analysis.md`, `swapper-k01-handlers.md`.
-- Octobus station: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\OctobusND5000Station.cs`
+- Octobus station: `RetroCore:Emulated.HW\ND\CPU\NDBUS\OctobusND5000Station.cs`
 - Boot harness: `Nd100SintranNd5000OctobusBootHarnessTests` (see memory `sintran-boot-harness`).
 - Shared MMU (built, 12/12 green, NOT yet converged onto both CPUs):
-  `E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.CPU.ND500.Common\`
+  `RetroCore:Nuget\HackerCorpLabs.Emulation.CPU.ND500.Common\`
   (`Nd500Mmu : IAddressTranslator`, 3-level capability->PST->PTE walk). Design:
-  `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\SHARED-ND500-MMU-DESIGN-2026-07-21.md`.
+  `SINTRAN\ND500\SHARED-ND500-MMU-DESIGN-2026-07-21.md`.
 - NUCLEUS decode (for when the swapper hits the 4 microcoded nk* calls):
-  `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\NUCLEUS-CALL-DECODE-REFERENCE.md`. Microcoded on ND-5000
+  `SINTRAN\ND500\NUCLEUS-CALL-DECODE-REFERENCE.md`. Microcoded on ND-5000
   = exactly `nkMove`, `nkSend`, `nkReceive`, `nkGetInfo`. Port descriptor KICK DEST = octobus
   station number.
 
@@ -2020,7 +2020,7 @@ media, hard host crash) - that crash is why the ndtool workaround was invented. 
 reproduce.** With the 210319 floppy attached on FD0 (`NDBusFloppyDMA`, created as "FX"):
 
 ```
-NLL floppy attach FD0 = True (1,310,720 bytes) C:\Users\ronny\Downloads\ND-disk-00042.img
+NLL floppy attach FD0 = True (1,310,720 bytes) %USERPROFILE%\Downloads\ND-disk-00042.img
 BOOT SURVIVED with the NLL floppy attached
 DIR INDEX  0 : DISC-75MB-1   UNIT 0 : PACK-ONE
 DIR INDEX 40 : FLOPPY-DISC-1 UNIT 0 : 210319H02-XX-01D

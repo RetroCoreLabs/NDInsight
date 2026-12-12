@@ -1,6 +1,6 @@
 # Integration brief: ND-500 (3022) + ND-5000 (Octobus) CPU wiring - question for the microcode LLM
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\INTEGRATION-BRIEF-FOR-MICROCODE-LLM-2026-07-16.md`
+**Full path:** `SINTRAN\ND500\INTEGRATION-BRIEF-FOR-MICROCODE-LLM-2026-07-16.md`
 **From:** the bus-interface session (RetroCore NDBusND500IF work). **To:** the ND-5000 microcode
 analysis session. **Date:** 2026-07-16.
 
@@ -49,24 +49,24 @@ Live status: CS load+verify+restart+watchdog+13B all pass; awaiting next live `s
 
 ## DOCUMENTS (all findings of both sessions)
 
-- `E:\Dev\Ronny\ND5000UC\microcode\MAILBOX-MICROCODE-PSEUDOCODE.md` - YOUR pseudo-C (idle/activate,
+- `nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md` - YOUR pseudo-C (idle/activate,
   64-entry MICFU dispatch, MSG_END/GIVEINT, MON-call exit 3.8, traps 3.9, emulator mapping)
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-MAILBOX-MESSAGE-CATALOG.md` - the message spec
+- `SINTRAN\ND500\ND500-MAILBOX-MESSAGE-CATALOG.md` - the message spec
   (fields/overlays, MICFU/STOPR, ISR dispatch, MONICO write-back, swapper family, sec 7/7b cross-checks)
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-WHO-ANSWERS-THE-MAILBOX.md` - the servicer model + diagrams
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-CS-LOAD-TRACE-FINDINGS-2026-07-16.md` - live-trace record
+- `SINTRAN\ND500\ND500-WHO-ANSWERS-THE-MAILBOX.md` - the servicer model + diagrams
+- `SINTRAN\ND500\ND500-CS-LOAD-TRACE-FINDINGS-2026-07-16.md` - live-trace record
   (load/verify protocol, strobes-on-read, MAR word addressing, STATUS timelines)
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-BUS-INTERFACE-REFERENCE.md` - the carve reference (3022)
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-STATUS-AND-INDEX.md` - status of record + full doc index
+- `SINTRAN\ND500\ND500-BUS-INTERFACE-REFERENCE.md` - the carve reference (3022)
+- `SINTRAN\ND500\ND500-STATUS-AND-INDEX.md` - status of record + full doc index
   (GOSW table, symbol values, CONTROL STORE provenance)
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\OCTOBUS-TEST-PROTOCOL-RE.md` - Octobus protocol RE (sec 4b aligned)
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\nd-500-mon\` - ND-500-MON command RE (101 mon60-callers,
-  SUBFUNCTION-TABLE.md) + `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\ND500-MON-COMMAND-TEST-PLAN.md`
-- `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\ND500-BUS-INTERFACE-DESIGN.md` - the emulation
+- `SINTRAN\ND5000\OCTOBUS-TEST-PROTOCOL-RE.md` - Octobus protocol RE (sec 4b aligned)
+- `SINTRAN\ND500\nd-500-mon\` - ND-500-MON command RE (101 mon60-callers,
+  SUBFUNCTION-TABLE.md) + `RetroCore:Emulated.HW\ND\CPU\NDBUS\ND500-MON-COMMAND-TEST-PLAN.md`
+- `RetroCore:Emulated.HW\ND\CPU\NDBUS\ND500-BUS-INTERFACE-DESIGN.md` - the emulation
   design + phased plan + section 9a status handoff
-- Skill (condensed all-of-the-above): `C:\Users\ronny\.claude\skills\nd-500-bus-interface\SKILL.md`
+- Skill (condensed all-of-the-above): `%USERPROFILE%\.claude\skills\nd-500-bus-interface\SKILL.md`
 
-## SOURCE CODE (RetroCore repo: E:\Dev\Repos\Ronny\RetroCore)
+## SOURCE CODE (RetroCore repository)
 
 **ND-500 CPU (macro-instruction emulator):** `Emulated.HW\ND\CPU\ND500\`
 - `CpuND500.cs` (core; NOTE: constructor IGNORES the passed Registers - live regs = cpu.CpuRegisters)

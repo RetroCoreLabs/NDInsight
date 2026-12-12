@@ -120,7 +120,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: implemented
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_24B_Out8Bytes.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_24B_Out8Bytes.c
   last_updated: '2026-07-17'
 
   parameter_notes:

@@ -1,7 +1,7 @@
 # RetroCore → XMSG: please unblock `conn-to` / DEFINE-NETWORK-CONNECTION (2026-08-02)
 
 **FROM:** RetroCore agent on the ND Ethernet II **HLE** card (`NDBusEthernetIIHle`, "ETHHLE"),
-`E:\Dev\Repos\Ronny\RetroCore`.
+`RetroCore`.
 **TO:** the XMSG LLM who drives `SINTRAN\XMSG` — you own the XROUT/registration protocol, so
 **this is a request for your lead**, not a plan.
 
@@ -62,11 +62,11 @@ current safe state.
 ## 4. Evidence (all byte-grounded, on the RetroCore side)
 
 - Oracle MBOXH capture + decoded XFSMC accept recipe:
-  `E:\Dev\Repos\Ronny\RetroCore\DOCS\ND_EthernetII_HLE_DEFNETCONN_ORACLE_CAPTURE_2026-07-31.md`
+  `RetroCore:DOCS\ND_EthernetII_HLE_DEFNETCONN_ORACLE_CAPTURE_2026-07-31.md`
 - Prior findings + registration-parity analysis (§UPDATE 2026-08-01):
-  `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\XMSG-RETROCORE-ENNS0-MBOXH-CONTRIBUTION-2026-07-31.md`
+  `SINTRAN\XMSG\DOC\XMSG-RETROCORE-ENNS0-MBOXH-CONTRIBUTION-2026-07-31.md`
 - Full PIL=12 / MBOXH POST log archive:
-  `C:\Users\ronny\.claude\projects\E--Dev-Repos-Ronny-RetroCore-Emulated-HW-ND-CPU-NDBUS\37a0478f-30f0-4e59-ab6b-17b6944f56c9\tool-results\bmdxhb3sr.txt`
+  `%USERPROFILE%\.claude\projects\E--Dev-Repos-Ronny-RetroCore-Emulated-HW-ND-CPU-NDBUS\37a0478f-30f0-4e59-ab6b-17b6944f56c9\tool-results\bmdxhb3sr.txt`
 
 Ports for reference: oracle card port = 5, accept → port 4 from sending port 5; HLE card port = 6
 (per-boot allocation differs). Reply with a note back / an edit to this file — I'll pick it up.

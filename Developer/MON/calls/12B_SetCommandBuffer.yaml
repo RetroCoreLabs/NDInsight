@@ -93,7 +93,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: verified
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_12B_SetCommandBuffer.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_12B_SetCommandBuffer.c
   last_updated: '2026-07-17'
 
   note: >-
@@ -184,7 +184,7 @@ emulation:
     - >-
       The 32-CHARACTER CAP the manual documents is NOT enforced by nd500x - the
       handler takes up to 256 bytes. Recorded as a pending correction for BOTH
-      emulators in /home/ronny/repos/nd500x/docs/MON_CSHARP_SYNC_HANDOFF.md PART
+      emulators in nd500x/docs/MON_CSHARP_SYNC_HANDOFF.md PART
       C: "12B SETCM: cap the stored command buffer at 32 chars (documented
       capacity)."
     - >-
@@ -197,7 +197,7 @@ emulation:
       zero-filled in this L image.
     - >-
       Not yet audited against the carve - listed under "NOT yet audited vs carve"
-      in /home/ronny/repos/nd500x/docs/HANDOFF_MON_COMPLETENESS.md.
+      in nd500x/docs/HANDOFF_MON_COMPLETENESS.md.
 
   discrepancies:
     - was: >-
@@ -213,9 +213,9 @@ emulation:
         dd if=044-S3IDPIT.bin bs=1 skip=1844 count=2 -> 51 b6.
 
   sources:
-    - doc: '/mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/12B-SetCommandBuffer/README.md'
+    - doc: 'tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/12B-SetCommandBuffer/README.md'
       note: 'MCTAB[12B] = SETOL. Note the README body contradicts its own correction header.'
-    - doc: /home/ronny/repos/nd500x/docs/CAT500_UECOM_CSHARP_HANDOFF.md
+    - doc: nd500x/docs/CAT500_UECOM_CSHARP_HANDOFF.md
       note: 'The [len][ptr] descriptor layout shared with 317B UECOM (the CAT-500 route).'
 calling:
   nd100:

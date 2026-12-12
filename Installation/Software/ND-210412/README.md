@@ -22,7 +22,7 @@ ND-500-APF-LIB-E:NRF       the Array Processing Function library (see ND-805013 
 
 **`CONT-STORE-10611:DATA` matches the exact filename this repo's ND-500 microcode preservation
 work already treats as "the only surviving real ND-500 (144-bit microword) control store"** — see
-the `nd500-microcode` skill and `E:\Dev\Ronny\ND500UC`. This floppy is very likely a — or *the* —
+the `nd500-microcode` skill and `ND500UC`. This floppy is very likely a — or *the* —
 original source for that file, found independently via a different route (NDwiki, not the
 `floppies.json` reference library). **Not cross-checked byte-for-byte against the copy already in
 use by that project** — if the two differ at all, that would be significant and worth flagging to

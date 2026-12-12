@@ -1,6 +1,6 @@
 # Plan - the folder-watch sync daemon (task #33)
 
-Full path: `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\PLAN-SYNC-DAEMON-2026-08-09.md`
+Full path: `SINTRAN\XMSG\DOC\PLAN-SYNC-DAEMON-2026-08-09.md`
 
 **Goal.** Edit ASM / PLANC / NPL in VS Code on Windows. The file lands on a SINTRAN machine,
 is compiled there, and the listing appears back in the local folder as fast as possible.

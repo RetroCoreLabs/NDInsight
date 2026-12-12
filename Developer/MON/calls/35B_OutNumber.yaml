@@ -98,7 +98,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: implemented
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_35B_OutNumber.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_35B_OutNumber.c
   last_updated: '2026-12-12'
 
   format_codes:

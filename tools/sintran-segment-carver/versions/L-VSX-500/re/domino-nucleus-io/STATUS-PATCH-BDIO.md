@@ -5,7 +5,7 @@ separate patch file to avoid concurrent-edit collisions; apply manually.
 
 ---
 
-## Block A - for `E:\Dev\Ronny\NDInsight\SINTRAN\CARVING-HANDOFF.md`
+## Block A - for `SINTRAN\CARVING-HANDOFF.md`
 (add under the segment-coverage / kernel-carving section)
 
 ```
@@ -44,7 +44,7 @@ message -> completion), analysis + annotated asm + pseudo-C at
 
 ---
 
-## Block B - for `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-STATUS-AND-INDEX.md`
+## Block B - for `SINTRAN\ND500\ND500-STATUS-AND-INDEX.md`
 (add to the document index + evidence register; this touches the level-12
 path and the DOMINO/N500D datafield, so it is cross-relevant)
 

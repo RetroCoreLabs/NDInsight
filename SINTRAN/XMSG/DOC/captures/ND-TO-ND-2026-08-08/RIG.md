@@ -20,7 +20,7 @@ dials our relay on 10366, so the C# node has no inbound peer and sits idle. That
 **The capture.**
 
 ```powershell
-& "C:\Program Files\Wireshark\tshark.exe" -i "\Device\NPF_Loopback" -f "tcp port 10370" -w nd-to-nd.pcapng
+& "%ProgramFiles%\Wireshark\tshark.exe" -i "\Device\NPF_Loopback" -f "tcp port 10370" -w nd-to-nd.pcapng
 ```
 
 ## Bring-up, in order, and the two things that bit

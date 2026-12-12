@@ -15,9 +15,9 @@
 > - Monitor calls travel in the 5MPM **message** (N5STA / STOPR / MCNO fields).
 >
 > **Do not implement anything from this file.** Authoritative replacement:
-> `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-BUS-INTERFACE-REFERENCE.md`
+> `SINTRAN\ND500\ND500-BUS-INTERFACE-REFERENCE.md`
 > (esp. §10.3, and §14 for what a correct emulation must model). Gap list against
-> the C# code: `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-EMULATOR-DISCREPANCY-AUDIT.md`.
+> the C# code: `SINTRAN\ND500\ND500-EMULATOR-DISCREPANCY-AUDIT.md`.
 > Kept only as a record of the poisoned prior.
 
 ## Overview

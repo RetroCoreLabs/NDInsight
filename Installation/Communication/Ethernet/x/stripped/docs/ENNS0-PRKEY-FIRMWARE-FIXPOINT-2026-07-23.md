@@ -5,7 +5,7 @@ Date: 2026-07-23. Builds on `ENNS0-POLL-FINDINGS.md` and
 Legend: **[V]=VERIFIED** (decoded bytes / read source) - **[I]=INFERRED**.
 
 Firmware image analysed:
-`E:\Dev\Ronny\NDInsight\Installation\Communication\Ethernet\x\stripped\encos-ser-all-banks-68k.bin`
+`Installation\Communication\Ethernet\x\stripped\encos-ser-all-banks-68k.bin`
 (MC68000, big-endian, base 0x0, 512 KB, all banks loaded).
 
 ---
@@ -163,9 +163,9 @@ documented, and the request word is kernel-supplied by PISTA (MPIOC=5), gated on
 4. Regression guard: TPE ETHERNET-TWO tests 1-11 must still pass (esp. test 11).
 
 ## Source paths
-- Firmware: `E:\Dev\Ronny\NDInsight\Installation\Communication\Ethernet\x\stripped\encos-ser-all-banks-68k.bin`
-- Installer image: `E:\Dev\Ronny\NDInsight\Installation\Communication\Ethernet\x\encos-in-b01.prog` (=XCOM)
-- Kernel driver (PISTA): `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\RP-P2-PIOC.NPL`
+- Firmware: `Installation\Communication\Ethernet\x\stripped\encos-ser-all-banks-68k.bin`
+- Installer image: `Installation\Communication\Ethernet\x\encos-in-b01.prog` (=XCOM)
+- Kernel driver (PISTA): `SINTRAN\NPL-SOURCE\NPL\RP-P2-PIOC.NPL`
 - Tooling (scratchpad): `m68kdis.py` (minimal MC68000 disassembler, this session),
   `nd100dis.py`, `brf_link.py`
 - Prior findings (scratchpad): `ENNS0-POLL-FINDINGS.md`,

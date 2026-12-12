@@ -1,7 +1,7 @@
 # Carve answer: ACCP control-store-load → microprogram-start protocol over the octobus (2026-07-18)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\CARVE-ANSWER-OCTOBUS-CSLOAD-MICROSTART-2026-07-18.md`
-**Answers:** `E:\Dev\Ronny\ND5000UC\CARVER-REQUEST-OCTOBUS-CSLOAD-PARAMPTR-MICROSTART-2026-07-18.md`
+**Full path:** `SINTRAN\ND5000\CARVE-ANSWER-OCTOBUS-CSLOAD-MICROSTART-2026-07-18.md`
+**Answers:** `nd5000uc:CARVER-REQUEST-OCTOBUS-CSLOAD-PARAMPTR-MICROSTART-2026-07-18.md`
 **Builds on (do not re-derive):**
 - `CARVE-ANSWER-OCTOBUS-CPU-PRESENCE-2026-07-18.md` (5ALIVE / CMSYSPAR ack)
 - `CARVE-ANSWER-OCTOBUS-ACCP-SELFTEST-CSLOAD-2026-07-18.md` (RTEST poll, terminate, CS-load family)

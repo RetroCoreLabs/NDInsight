@@ -287,7 +287,7 @@ candidate positions that did not validate    :   0
 
 So the checksum is correct on **every** frame, relayed and direct, across HDLC and Ethernet, with
 no exceptions. Capture:
-`E:\Dev\Ronny\X25Emulator\pcap\ethernet-hdlc-ROUTE-THROUGH-WORKING-102-via-100-to-103-2026-08-01.pcapng`
+`X25Emulator:pcap\ethernet-hdlc-ROUTE-THROUGH-WORKING-102-via-100-to-103-2026-08-01.pcapng`
 
 ### Acknowledgements are end-to-end, not per-relay [VERIFIED]
 

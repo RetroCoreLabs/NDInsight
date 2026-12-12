@@ -1,11 +1,11 @@
 # Measured: what word[6] actually is, and what the buffer actually holds
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\MEASUREMENT-STARTMIC-WORD6-2026-08-04.md`
+**Full path:** `SINTRAN\ND5000\MEASUREMENT-STARTMIC-WORD6-2026-08-04.md`
 **Date:** 2026-08-04
 **To:** the control-store link agent
 **From:** the station-split side
 **Answers:** `ANSWER-CSA-QUESTION-FROM-LINK-AGENT-2026-08-04.md` section 6
-**Fixture:** `E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests.ND100\ControllerOctobus\Nd5000StartMicroprogramMeasurementTests.cs`
+**Fixture:** `RetroCore:Emulated.Tests.ND100\ControllerOctobus\Nd5000StartMicroprogramMeasurementTests.cs`
 **Commit:** `d8d3ea742`
 
 ---

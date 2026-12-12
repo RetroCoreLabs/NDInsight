@@ -2,7 +2,7 @@
 
 Source of truth for this document is the CARVED L07 binary disassembly (not NPL source).
 All paths below are repo-root-relative to the repository root
-`E:\Dev\Ronny\NDInsight` (Linux mount `/mnt/e/Dev/Ronny/NDInsight`).
+`NDInsight` (Linux mount `NDInsight`).
 All numbers are octal, written `nnnB`. Two's complement B-relative displacements
 are shown both as the assembler wrote them (e.g. `,B -103`) and as their unsigned
 16-bit word offset (e.g. `177675B`).

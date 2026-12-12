@@ -2,8 +2,8 @@
 
 How a client that knows only the name `*TADADM` reaches a SINTRAN terminal server
 and gets a logged-in session. Source capture:
-`E:\Dev\Ronny\X25Emulator\pcap\conn-to-d102-from-100.pcapng` - 98 frames, node 100
-to node 102, decoded in `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\pcap-decode-report.txt`.
+`X25Emulator:pcap\conn-to-d102-from-100.pcapng` - 98 frames, node 100
+to node 102, decoded in `SINTRAN\XMSG\SRC\pcap-decode-report.txt`.
 
 Every field below was parsed from the captured bytes, and the frames are in TRUE
 chronological order - both directions merged by timestamp, 22.4 seconds end to end.

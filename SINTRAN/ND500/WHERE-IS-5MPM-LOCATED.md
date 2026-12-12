@@ -348,4 +348,4 @@ When SINTRAN "allocates 5MPM", it's NOT allocating ND-100 RAM. Instead:
 ## Reference
 
 - **ND-10.004.01**: MPM 5 Technical Description (June 1984)
-- See: `/home/user/NDInsight/SINTRAN/OS/MPM5-KEY-FINDINGS.md` for detailed hardware documentation
+- See: `SINTRAN/OS/MPM5-KEY-FINDINGS.md` for detailed hardware documentation

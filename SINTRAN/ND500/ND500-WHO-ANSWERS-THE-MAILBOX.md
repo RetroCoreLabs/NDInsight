@@ -1,6 +1,6 @@
 # Who answers the 5MPM mailbox on the ND-500 side?
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-WHO-ANSWERS-THE-MAILBOX.md`
+**Full path:** `SINTRAN\ND500\ND500-WHO-ANSWERS-THE-MAILBOX.md`
 **Answer: THE MICROCODE.** Not the 5015 controller, not the swapper. That is why the command
 field is named `MICFU` = MICro FUnction, and why NOTHING works until the control store is loaded.
 

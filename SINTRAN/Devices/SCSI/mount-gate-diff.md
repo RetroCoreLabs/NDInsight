@@ -5,8 +5,8 @@ SMD disk (`DISC-75-1`) but reject a SCSI disk (`DISC-SCSI-1`), by diffing two li
 traces of SINTRAN III K.
 
 **Traces**
-- FAIL (SCSI): `/mnt/c/Users/ronny/AppData/Local/trace/file-trace-3.txt` (mount ends `@` ~line 326768)
-- OK (SMD): `/mnt/c/Users/ronny/AppData/Local/trace/file-trace-smd-OK.txt` (mount returns `@` at line 1241832)
+- FAIL (SCSI): `%LOCALAPPDATA%/trace/file-trace-3.txt` (mount ends `@` ~line 326768)
+- OK (SMD): `%LOCALAPPDATA%/trace/file-trace-smd-OK.txt` (mount returns `@` at line 1241832)
 
 ---
 

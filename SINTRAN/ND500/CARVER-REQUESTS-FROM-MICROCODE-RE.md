@@ -1,6 +1,6 @@
 # Carver requests — byte-evidence needed to close the microcode RE open items
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\CARVER-REQUESTS-FROM-MICROCODE-RE.md`
+**Full path:** `SINTRAN\ND500\CARVER-REQUESTS-FROM-MICROCODE-RE.md`
 **From:** the ND-5800 microcode reverse engineering (2026-07-16).
 **Deliverable:** append findings to `ND500-MAILBOX-MESSAGE-CATALOG.md` with the usual
 evidence grades (BYTES / SYMBOL / NPL / MANUAL / INFERRED) and byte addresses. If a request
@@ -8,7 +8,7 @@ cannot be proven, say so explicitly — do not fill gaps with plausible values.
 
 ## Context (read first, 5 min)
 
-`E:\Dev\Ronny\ND5000UC\microcode\MAILBOX-MICROCODE-PSEUDOCODE.md` — the B30 microcode
+`nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md` — the B30 microcode
 mailbox servicer is fully decoded: fetch/dispatch (sec 3), MON-call exit (sec 3.8), trap
 stops (sec 3.9). The microcode side proves ORDER and VALUES of reads/writes but NOT absolute
 message offsets (the disassembly doesn't render address stepping). The SINTRAN side is the

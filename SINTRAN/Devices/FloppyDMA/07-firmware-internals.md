@@ -1,7 +1,7 @@
 # 7. Firmware Internals (Z80 ROM `34300G.bin`)
 
 This documents the **on-card Z80 firmware** as reverse-engineered in the Ghidra project
-`E:\Dev\Repos\Ronny\RetroGhidra\N100-FLOPPY-3112\ND-FLOPPY-3112.gpr`. You only need this if you
+`RetroGhidra:N100-FLOPPY-3112\ND-FLOPPY-3112.gpr`. You only need this if you
 emulate the card faithfully enough to run the real ROM, or want to validate a functional model
 against ground truth. Addresses are Ghidra `ram:` offsets; every claim is verified in code
 unless marked **[INFERENCE]**.

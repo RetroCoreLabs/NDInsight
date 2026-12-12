@@ -1,6 +1,6 @@
 # Machine documents to OCR
 
-Compiled 2026-08-27 from the local mirror at `E:\Dev\Ronny\mirror-sintran-com`
+Compiled 2026-08-27 from the local mirror at `sintran.com mirror`
 (5,323 files, **4,014 PDFs**, with a parsed index of 5,376 documents in
 `docs/library/library.md`), checked against what is already in NDInsight.
 

@@ -2,7 +2,7 @@
 
 **For:** the sintran/linker byte-carver.
 **From:** nd500x linker bring-up (2026-07-18).
-**This request:** `/mnt/e/Dev/Ronny/NDInsight/SINTRAN/ND500/CARVE-REQUEST-LINKER-LOAD-ERROR52-REFINED.md`
+**This request:** `SINTRAN/ND500/CARVE-REQUEST-LINKER-LOAD-ERROR52-REFINED.md`
 **Supersedes/extends:** `CARVE-ANSWER-LINKER-LOAD-ERROR52.md`
 **Disassembly:** `/mnt/d/ND/500/nd-linker/linker-b01.dom.asm` (105,189 lines).
 
@@ -79,7 +79,7 @@ The error text is rendered by this chain (verified by MON trace + disasm):
 
 ## nd500x references
 
-- LOAD driver: `/home/ronny/repos/nd500x/test/diag_linkdrive.c` (now has
+- LOAD driver: `nd500x:test/diag_linkdrive.c` (now has
   ND500X_WATCH_VA, ND500X_KWATCH, ND500X_BREAK_PC/BREAK_DUMP), run pinned from
-  `/home/ronny/repos/nd500x/build/link_sandbox/`.
-- MAGTP handler: `/home/ronny/repos/nd500x/src/libmon/handlers/mon_144B_DeviceFunction.c`
+  `nd500x:build/link_sandbox/`.
+- MAGTP handler: `nd500x:src/libmon/handlers/mon_144B_DeviceFunction.c`

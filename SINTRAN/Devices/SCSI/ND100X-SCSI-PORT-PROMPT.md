@@ -40,7 +40,7 @@ path, same DMA helpers, same interrupt mechanism), while decoding SCSI CDBs inte
 
 ## 2. Source inventory (RetroCore C#)
 
-Repo root: `E:\Dev\Repos\Ronny\RetroCore`. Study path: `Emulated.HW\Common\SCSI\` plus the ND
+Repo root: `RetroCore`. Study path: `Emulated.HW\Common\SCSI\` plus the ND
 adapter under `Emulated.HW\ND\CPU\NDBUS\`. (Ignore any `.claude\worktrees` copies.)
 
 Architecture: the ND adapter is a **dumb NCR-5386 register + DMA bridge**. It does NOT decode
@@ -62,7 +62,7 @@ path). Use it only as a cross-reference; the byte-source of truth is `SCSIHDD` +
 `SCSIHDDMicropolis`.
 
 ### 2.1 ND adapter - `NDBusDiscControllerSCSI`
-File: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusDiscControllerSCSI.cs`
+File: `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusDiscControllerSCSI.cs`
 Class: `NDBusDiscControllerSCSI : NDBusDeviceBase`. Emulates the ND-3201/3204 card. Creates the
 `SCSIBus`, the `NCR5386SCSI` chip, and one `SCSIHDDMicropolis` per unit. Own SCSI ID = 7.
 Interrupt level = **11** (disk output-channel). `NDBusAddressLength = 63`.
@@ -256,7 +256,7 @@ UNIT ATTENTION (ASC 0x29).
 
 ## 3. Target-style analysis (nd100x C) - DO THIS FIRST
 
-Repo root (WSL): `~/repos/nd100x` = `/home/ronny/repos/nd100x`. Read with
+Repo root (WSL): `~/repos/nd100x` = `~/repos/nd100x`. Read with
 `wsl.exe bash -lc '...'` (cat/sed/grep). **Before writing any SCSI code, read and internalize
 the SMD driver and the device framework.** Confirm every path and signature below against the
 actual files - they were captured from the current tree but verify before relying on them.
@@ -544,6 +544,6 @@ Every item here MUST match RetroCore exactly, or SINTRAN's mount / directory lis
 ### Quick reference - the two key files to read first
 - Target style: `~/repos/nd100x/src/devices/smd/deviceSMD.c` (+ `deviceSMD.h`,
   `~/repos/nd100x/src/devices/device.c`, `~/repos/nd100x/src/machine/machine.c`).
-- Byte source of truth: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\Common\SCSI\SCSIHDD.cs`
+- Byte source of truth: `RetroCore:Emulated.HW\Common\SCSI\SCSIHDD.cs`
   (+ `SCSIHDDMicropolis.cs`, and the ND adapter
-  `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusDiscControllerSCSI.cs`).
+  `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusDiscControllerSCSI.cs`).

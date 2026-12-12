@@ -50,7 +50,7 @@ The Ethernet III (324232) sheets beyond 1–2 have not been reviewed yet.
 
 - [../../Ethernet/README.md](../README.md) — COSMOS Ethernet II Option (210580),
   ENCOS firmware and its reverse engineering
-- `E:\Dev\Ronny\NDInsight\Reference-Manuals\Devices\ND-12.055.1 EN Ethernet II Controller.md`
+- `Reference-Manuals\Devices\ND-12.055.1 EN Ethernet II Controller.md`
   — OCR'd technical manual for the Ethernet II controller (ND number 110063), the
   prose companion to the 324534 schematics
 - Library mirror also holds `ND-899127-1-EN.pdf` (Ethernet III, Installation

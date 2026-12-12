@@ -63,7 +63,7 @@ the disk image. Big-endian, correct. `totalWritten` reaching exactly 1024 proves
 reset before the data phase. **Byte-order bugs are RULED OUT.**
 
 ### 1.5 The disk is GOOD (verified by reading the image directly)
-Image: `E:\Dev\Ronny\RetroFS\demo\test-images\ndfs\tor-disk.img` (132,415,488 bytes = 129312 x 1024).
+Image: `RetroFS:demo\test-images\ndfs\tor-disk.img` (132,415,488 bytes = 129312 x 1024).
 LBA 129311 first 32 bytes: `08 00 54 D9 80 00 00 00 00 00 00 00 00 01 DC D8 C0 00 00 00 00 01 F9 1F ...`
 - `word0 = 0x0800` -> **NPART = 8**
 - XOR of all 512 words = **0**
@@ -217,7 +217,7 @@ Content required:
 | SCSI driver NPL (SCLLD/SCINT/SELEC) | `SINTRAN/NPL-SOURCE/NPL/IP-P2-SCSI-DRIV.NPL` |
 | Board reference (corrected) | `SINTRAN/Devices/SCSI/nd-scsi-3201.md` |
 | Investigation handoff | `SINTRAN/Devices/SCSI/SCSI-CONTROLLER-PWSH-HANDOFF.md` |
-| Device trace | `C:\Users\ronny\AppData\Local\trace\file-trace.txt` |
-| Disk image under test | `E:\Dev\Ronny\RetroFS\demo\test-images\ndfs\tor-disk.img` |
+| Device trace | `%LOCALAPPDATA%\trace\file-trace.txt` |
+| Disk image under test | `RetroFS:demo\test-images\ndfs\tor-disk.img` |
 | L07 symbols | `SINTRAN/NPL-SOURCE/SYMBOLS/L07/FILSYS-SYMBOLS.SYMB.TXT` |
 | Corrected mount doc (last-block = control-record connect; bug = block 0 not read) | `SINTRAN/Filesystem/code-logic/scsi-mount-geometry.md` |

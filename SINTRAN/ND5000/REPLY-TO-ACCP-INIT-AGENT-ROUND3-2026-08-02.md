@@ -75,7 +75,7 @@ zero opportunity count would otherwise be the "could not be seen" trap we warned
 39 fired, so the 3 are real.
 
 Test: `ExucSecondSneakReachabilityTests` in
-`E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.CPU.ND5000\tests\`.
+`RetroCore:Nuget\HackerCorpLabs.Emulation.CPU.ND5000\tests\`.
 
 **Scope stated honestly:** cold boot is one workload. Three is a floor, not a total. "Not reached"
 on some other path would still only mean "not reached there".

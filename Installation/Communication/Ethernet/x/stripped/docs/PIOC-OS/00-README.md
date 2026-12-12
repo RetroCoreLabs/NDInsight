@@ -26,9 +26,9 @@ shared DRAM comm block and two doorbells.
 Related, outside this folder:
 
 - `..\ENCOS-FIRMWARE-SYMBOL-TABLE-2026-07-26.md` - ND's own 241 linker symbols
-- `E:\Dev\Repos\Ronny\RetroCore\DOCS\ND_EthernetII_MASTER_REFERENCE_2026-07-23.md` - the host-side
+- `RetroCore:DOCS\ND_EthernetII_MASTER_REFERENCE_2026-07-23.md` - the host-side
   view: comm block, registers, boot/download flow
-- `E:\Dev\Repos\Ronny\RetroCore\DOCS\ND_EthernetII_HLE_SEAM_CONTRACT_2026-07-26.md` - what an HLE
+- `RetroCore:DOCS\ND_EthernetII_HLE_SEAM_CONTRACT_2026-07-26.md` - what an HLE
   must reproduce
 - The `ghidra-planc` skill - PLANC-MC conventions, without which this firmware is easy to mis-read
 

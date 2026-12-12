@@ -1,7 +1,7 @@
 # Defect in swapper-k01-pseg.asm: LOOPI instruction length is wrong
 
 **Status:** CONFIRMED, three independent ways.
-**Affects:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\swapper\swapper-k01-pseg.asm`
+**Affects:** `SINTRAN\ND500\swapper\swapper-k01-pseg.asm`
 **Impact:** instruction boundaries after any `loopi` are wrong, so every instruction the
 listing shows after one is unreliable.
 

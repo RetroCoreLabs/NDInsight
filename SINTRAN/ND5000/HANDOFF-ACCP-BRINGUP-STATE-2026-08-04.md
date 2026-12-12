@@ -1,6 +1,6 @@
 # Handoff: where the ACCP bring-up actually stands
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\HANDOFF-ACCP-BRINGUP-STATE-2026-08-04.md`
+**Full path:** `SINTRAN\ND5000\HANDOFF-ACCP-BRINGUP-STATE-2026-08-04.md`
 **Date:** 2026-08-04
 **From:** the station-split side
 **To:** the control-store link agent, and the ND-5000 microcode agent

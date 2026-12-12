@@ -36,7 +36,7 @@ the entry can't complete and block 0 is never read.
   (cold-enter). Next step = read that datafield live (see §7).
 
 ## 2. ENVIRONMENT / SETUP
-- Emulator: **RetroCore** on Windows. Source repo: `/mnt/e/Dev/Repos/Ronny/RetroCore/` (SEPARATE
+- Emulator: **RetroCore** on Windows. Source repo: `RetroCore` (SEPARATE
   repo, do NOT commit there without asking).
 - DAP debugger: reachable from WSL at **`172.23.176.1:4712`** (the Windows host IP; `127.0.0.1`
   does NOT work from WSL2). Port may change - find host IP via `ip route show default`.
@@ -44,7 +44,7 @@ the entry can't complete and block 0 is never read.
   the DAP `program` field says `BIGDISK0-M.IMG` but that name is MISLEADING - it is L).
 - Correct symbol set = **L07** (aligned to the L-VSX-500 binary; verified `ENDIR=140176` etc. land
   on `021xxx STD I` entries). K→K03, M→M06. See
-  `/home/ronny/.claude/projects/-mnt-e-Dev-Ronny-NDInsight/memory/reference_sintran_version_symbol_alignment.md`.
+  `~/.claude/projects/-mnt-e-Dev-Ronny-NDInsight/memory/reference_sintran_version_symbol_alignment.md`.
 - Disk under test: `DISC-SCSI-1` = the SCSI image, directory **PACK-ONE**, 129312 blocks
   (LBA 0..129311). Block 0 = valid PACK-ONE master (capacity 61036 pages). Last block 129311 =
   SINTRAN disk area/layout table (w0=2048 page-bytes, w1=`0x54D9` magic, area descriptors
@@ -111,13 +111,13 @@ Disassembly: `/mnt/d/ND/t/re/segments-ref/006-S3FS/006-S3FS.asm` (L07, matches r
 - ❌ Disk-content corruption - FALSE. Disk=memory byte-identical, last-block checksum XOR=0.
 - ❌ The old READ-CAPACITY-as-usable hack (report `122071`) - reverted; it made SINTRAN reject via
   the `ECAPD` capacity-consistency check. Report **raw `129311`** (already reverted in
-  `/mnt/e/Dev/Repos/Ronny/RetroCore/Emulated.HW/Common/SCSI/SCSIHDD.cs`).
+  `RetroCore:Emulated.HW/Common/SCSI/SCSIHDD.cs`).
 - ✅ Controller fixes still in place & working: #1 interrupt-ack moved RSTAU→RITRG; #2 Own-ID
   register (`IDRegister`) - in `NDBusDiscControllerSCSI.cs`.
 
 ## 6b. LIVE EVIDENCE 2026-07-13 (current build) - supersedes 4b, re-ranks causes
 
-Read from the live trace `/mnt/c/Users/ronny/AppData/Local/trace/file-trace.txt` (mount at
+Read from the live trace `%LOCALAPPDATA%/trace/file-trace.txt` (mount at
 20:33:47) plus the current C# in `NDBusDiscControllerSCSI.cs`:
 
 1. **The mount is NOT a hang.** Console reconstruction of the run:
@@ -174,7 +174,7 @@ The step-5 datafield read is right but was never carried through to the abort br
 in order, in ONE mount run:
 
 - **Get a fresh full opcode+SCSI trace first (cheapest, no console-ownership fight).** Delete
-  `/mnt/c/Users/ronny/AppData/Local/trace/file-trace.txt`, ensure `Logger.EnableLogger(Device,File)`
+  `%LOCALAPPDATA%/trace/file-trace.txt`, ensure `Logger.EnableLogger(Device,File)`
   + `SCSIDevice.ScsiTrace=true` (already default true), run the mount, `@stop-system`. This trace
   ALONE likely pins the abort branch without any breakpoint.
 - **In that trace, find the L resident-SCSI-driver span that copies lastLBA and builds the
@@ -203,16 +203,16 @@ readable over DAP, but a fresh mount requires a RetroCore restart and the operat
 - This handoff: `SINTRAN/Devices/SCSI/SCSI-MOUNT-DEBUG-HANDOFF.md`
 - SCSI docs: `SINTRAN/Devices/SCSI/mount-gate-diff.md`,
   `SINTRAN/Devices/SCSI/scsi-open-last-block-read.md`
-- Emulator SCSI: `/mnt/e/Dev/Repos/Ronny/RetroCore/Emulated.HW/Common/SCSI/SCSIHDD.cs`,
-  `/mnt/e/Dev/Repos/Ronny/RetroCore/Emulated.HW/ND/CPU/NDBUS/NDBusDiscControllerSCSI.cs`
+- Emulator SCSI: `RetroCore:Emulated.HW/Common/SCSI/SCSIHDD.cs`,
+  `RetroCore:Emulated.HW/ND/CPU/NDBUS/NDBusDiscControllerSCSI.cs`
 - L07 disasm+symbols: `/mnt/d/ND/t/re/segments-ref/006-S3FS/006-S3FS.asm`,
   `/mnt/d/ND/t/re/segments-ref/006-S3FS/006-S3FS.symbols.txt`
 - L07 symbol tables: `SINTRAN/NPL-SOURCE/SYMBOLS/L07/`
 - L carve bins: `tools/sintran-segment-carver/versions/L-VSX-500/`
 - Accounting NPL (243 proof): `SINTRAN/NPL-SOURCE/NPL/RP-P2-ACCRT.NPL` (~line 172)
-- SCSI trace output: `/mnt/c/Users/ronny/AppData/Local/trace/file-trace.txt`
-  (Windows `C:\Users\ronny\AppData\Local\trace\file-trace.txt`)
-- DAP MCP server: `/home/ronny/repos/libdap/mcp-dap-server/`
+- SCSI trace output: `%LOCALAPPDATA%/trace/file-trace.txt`
+  (Windows `%LOCALAPPDATA%\trace\file-trace.txt`)
+- DAP MCP server: `libdap:mcp-dap-server/`
 
 ---
 

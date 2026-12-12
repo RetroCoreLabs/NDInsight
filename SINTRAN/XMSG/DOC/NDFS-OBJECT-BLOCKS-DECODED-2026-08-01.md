@@ -139,8 +139,8 @@ and no pack in the project had one until today.**
 
 ## 5. What each implementation must change
 
-Applies to `E:\Dev\Ronny\norskdata-ndfs` (C, Python, TypeScript) and
-`E:\Dev\Ronny\RetroFS\src\RetroFS.NDFS` (C#).
+Applies to `norskdata-ndfs` (C, Python, TypeScript) and
+`RetroFS:src\RetroFS.NDFS` (C#).
 
 1. **Parse byte 47** into `MaxObjectBlocks = (b47 >> 4) + 1` and
    `AllocatedObjectBlocks = (b47 & 0x0F) + 1`, and write it back the same way. Today the byte
@@ -155,9 +155,9 @@ Applies to `E:\Dev\Ronny\norskdata-ndfs` (C, Python, TypeScript) and
 5. **Allocating a new block** raises `ACOBL`; refusing past `MXOBL` (max 16) is the correct
    behaviour, matching SINTRAN's own limit of 4096 files.
 6. **Fix the documentation that asserts the wrong invariant**:
-   `E:\Dev\Ronny\norskdata-ndfs\docs\NDFS-FORMAT.md` lines 226-228 and 344-356,
-   `E:\Dev\Ronny\norskdata-ndfs\CLAUDE.md` line 55, and
-   `E:\Dev\Ronny\norskdata-ndfs\docs\NDFS-VALIDATION-PLAN.md` line 51 (which plans a test for "what
+   `norskdata-ndfs:docs\NDFS-FORMAT.md` lines 226-228 and 344-356,
+   `norskdata-ndfs:CLAUDE.md` line 55, and
+   `norskdata-ndfs:docs\NDFS-VALIDATION-PLAN.md` line 51 (which plans a test for "what
    happens at the 256th file per user" - the answer is now known).
 
 ---
@@ -170,7 +170,7 @@ python probe_blocks.py    # page ranges per user, showing the 512-page stride
 ```
 
 Both are read-only and use the `ndfs-py` port to parse the pack
-(`E:\Dev\Ronny\norskdata-ndfs\ndfs-py\src`).
+(`norskdata-ndfs:ndfs-py\src`).
 
 ---
 

@@ -1,10 +1,10 @@
 # SCSI VENDOR / PRODUCT identification strings in Norsk Data software
 
-Full path: `E:\Dev\Ronny\NDInsight\tools\boot-floppy\SCSI-DEVICE-STRINGS.md`
+Full path: `tools\boot-floppy\SCSI-DEVICE-STRINGS.md`
 
 Companion tool written for this analysis (handles 7-bit / parity-set / byte-swapped
 encodings, re-runnable on new media):
-`E:\Dev\Ronny\NDInsight\tools\boot-floppy\tools\find_nd_strings.py`
+`tools\boot-floppy\tools\find_nd_strings.py`
 
 Every statement below is tagged **[VERIFIED]** (exact file, byte offset, quoted
 bytes) or **[INFERRED]** (reasoning shown). Where nothing was found the document
@@ -485,7 +485,7 @@ pairs, and byte-swapped at odd phase — case-insensitively, for the needles
 ### 5.1 SINTRAN III (K / L / M) — **NOT FOUND** **[VERIFIED]**
 
 Scanned: every `*.bin` under
-`E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\` —
+`tools\sintran-segment-carver\versions\` —
 `K-VSX-500`, `L-VSX-500`, `M-VSX-500`, all carved segments plus
 `resident\SINTRAN-DATA_commoncode.bin` (228 `.bin` files, 200 MB).
 
@@ -507,7 +507,7 @@ exhaustive strings extraction]**
 
 ### 5.2 SINTRAN NPL source and symbol lists — **NOT FOUND** **[VERIFIED]**
 
-`E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\` (92 MB, including `SYMBOLS\L07`,
+`SINTRAN\NPL-SOURCE\` (92 MB, including `SYMBOLS\L07`,
 `K03`, `M06`, the `IP-P2-SCSI-*.NPL` drivers and `s3vs-4.symb`) contains no
 SCSI vendor/product string. The only `TANDBERG` matches are comments about the
 **Tandberg mag-tape controller** and a Tandberg **terminal**
@@ -687,7 +687,7 @@ known.
 
 ```powershell
 # vendor/product string hunt, all encodings
-python E:\Dev\Ronny\NDInsight\tools\boot-floppy\tools\find_nd_strings.py `
+python tools\boot-floppy\tools\find_nd_strings.py `
     -n NDMICROP -n NDCDC -n NDSTK -n EXABYTE -n "LD 1200 SCSI" -n "TDC 3600" `
     -n "VIPER 150" -n 97201 <file-or-directory>
 

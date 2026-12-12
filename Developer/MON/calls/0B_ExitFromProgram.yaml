@@ -55,7 +55,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: verified
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_0B_ExitFromProgram.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_0B_ExitFromProgram.c
   last_updated: '2026-07-17'
 
   note: >-
@@ -114,7 +114,7 @@ emulation:
       emulator (there is no batch processor).
 
   sources:
-    - doc: '/mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/0B-ExitFromProgram/README.md'
+    - doc: 'tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/0B-ExitFromProgram/README.md'
       note: 'CORRECTED 2026-07-15 header carries the byte-verified MCTAB[0B] = PRTEX = 032673B.'
 calling:
   nd100:

@@ -102,7 +102,7 @@ extraction:
   method: NPL source reverse-engineering (verified handler body)
 emulation:
   status: verified
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_511B_DVIO.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_511B_DVIO.c
   last_updated: '2026-07-17'
 
   summary: >-
@@ -267,7 +267,7 @@ emulation:
       evidence: >-
         Call sites in /mnt/d/ND/500/nd-linker/linker-b01.dom.asm (B004ACB9/B004ACBF,
         caller B00474A1); handler header
-        /home/ronny/repos/nd500x/src/libmon/handlers/mon_511B_DVIO.c; commits 5b6bdfd
+        nd500x/src/libmon/handlers/mon_511B_DVIO.c; commits 5b6bdfd
         and 2d9b00f.
     - was: >-
         Recorded for a long time: "the linker's command loop polls an in-memory
@@ -290,7 +290,7 @@ emulation:
       pair shipped in commit 2d9b00f.
     - >-
       DO NOT REGISTER THIS HANDLER MON_STATUS_NOT_IMPLEMENTED. The dispatcher
-      (/home/ronny/repos/nd500x/src/libmon/mon_dispatch.c:173) SHORT-CIRCUITS that
+      (nd500x/src/libmon/mon_dispatch.c:173) SHORT-CIRCUITS that
       status and NEVER CALLS THE HANDLER AT ALL - the handler will look broken while
       being perfectly correct.
     - >-
@@ -300,9 +300,9 @@ emulation:
       511B DVIO makes the linker TALK, but it does not by itself make the linker LINK.
 
   sources:
-    - doc: /home/ronny/repos/nd500x/src/libmon/handlers/mon_511B_DVIO.c
+    - doc: nd500x/src/libmon/handlers/mon_511B_DVIO.c
       note: 'The full derivation of the argument map, with the side-by-side caller frames.'
-    - doc: /mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/511B-DVIO/
+    - doc: tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/511B-DVIO/
       note: >-
         Carve folder. NB it documents 511B at the level-12 driver / ND-500
         message-buffer level, NOT the CALLG arg-list model - see the discrepancy above.

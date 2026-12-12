@@ -29,7 +29,7 @@ with a disassembler pass where marked "(confirmed)".
   and `Save of…`/`Image of…` checkpoint copies.
 - **`nd500-code`** — ND-500 32-bit, **byte-addressed** machine code. Only `S3SM5`
   (+ its save `S3SSM5`) here. Use `nd500-dis`
-  (`/home/ronny/repos/ragge/pcc-nd500/bin/nd500-dis`), **not** the ND-100 tools.
+  (`ragge:pcc-nd500/bin/nd500-dis`), **not** the ND-100 tools.
   See the special-case section below and `030-S3SM5-DISASSEMBLY-PROMPT.md`.
 - **`nd500-data`** — ND-500 domain images, name tables, and the 5PIT tables SINTRAN
   keeps to manage the ND-500 (data the ND-100 moves, not ND-100 code).

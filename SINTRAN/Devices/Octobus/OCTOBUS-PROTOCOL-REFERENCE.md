@@ -4,7 +4,7 @@
 **Files Analyzed**: PH-P2-OPPSTART.NPL, MP-P2-N500.NPL, CC-P2-N500.NPL, N500-SYMBOLS.SYMB.TXT
 
 > **CORRECTIONS 2026-07-15** (byte-level carve of the L-VSX-500 resident image; see
-> `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\OCTOBUS-ND100-ND5000-REFERENCE.md` for the
+> `SINTRAN\ND5000\OCTOBUS-ND100-ND5000-REFERENCE.md` for the
 > full consolidated reference and the carve evidence):
 >
 > 1. **Section 2 (Frame Bit Structure) is INCOMPLETE/WRONG**: bits 14-8 are NOT

@@ -4,7 +4,7 @@ The ND-500 swapper domain (SWAPPER-K01): its program and data segment binaries, 
 resident ND-500 monitor symbol table, the current disassembly, and the RE write-ups.
 
 > **Path convention.** Every file reference in this folder and its documents is written
-> as a path from the repository root `E:\Dev\Ronny\NDInsight`
+> as a path from the repository root `NDInsight`
 > (for example `SINTRAN/ND500/swapper/swapper-k01.pseg.md`). No bare filenames, no
 > absolute host paths, no `../` links.
 

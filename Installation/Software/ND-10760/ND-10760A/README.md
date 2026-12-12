@@ -145,7 +145,7 @@ subsystem. No `@DUMP-REENTRANT` step is present in either script.
 ## Provenance & open items
 - Source: both floppy images downloaded from the ND floppy library (`https://ndlib.hackercorp.no/images/<md5>.img`,
   hashes `f5b0746106fe7355fba5634d35b0cb4a` for `10760A00-1` and `4bf30edb5e1ed89038fc1e23e2b9e57b`
-  for `10760A00-2`) and read with `ndtool` (`E:\Dev\Ronny\norskdata-ndfs\ndfs-c\build_win\ndtool.exe`).
+  for `10760A00-2`) and read with `ndtool` (`norskdata-ndfs:ndfs-c\build_win\ndtool.exe`).
   `INSTALL-1:MODE`, `INSTALL-2:MODE`, `CSESSION:MODE` decoded by masking the high bit off every
   byte (`byte & 0x7F`) — this is SINTRAN's standard packed-text encoding for command files on this
   media, not a guess: the result is clean, grammatical SINTRAN command syntax with no artifacts.

@@ -11,7 +11,7 @@ and the segment `.bin` files under
 `.bin` = `(addr - loadbase) * 2` decimal, loadbase taken from each segment's first address.
 Every conclusion is tagged VERIFIED (read directly from the carved bytes) / INFERRED /
 UNKNOWN. "Unknown" is used wherever the deciding bytes are not present or not
-distinguishable in this carve. All paths are repo-root-relative from `E:\Dev\Ronny\NDInsight`.
+distinguishable in this carve. All paths are repo-root-relative from `NDInsight`.
 
 **One critical structural fact that governs all three answers (VERIFIED)**: the MON 1B
 level-14 handler `M1` is a two-word activation stub that fires **program level 4** with the

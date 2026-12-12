@@ -1,6 +1,6 @@
 # ND-5000 Hardware Maintenance Manual — Emulation-Relevant Analysis
 
-**Source:** `E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-05.017.01 EN ND-5000 HARDWARE MAINTENANCE.md`
+**Source:** `Reference-Manuals\500\ND-05.017.01 EN ND-5000 HARDWARE MAINTENANCE.md`
 (ND-05.017.01, OCR'd 2026-07-18; ~12250 lines). Grade **[DOC-manual]** unless noted; where
 it CONFIRMS our independent carve I mark **[V-confirms]**.
 

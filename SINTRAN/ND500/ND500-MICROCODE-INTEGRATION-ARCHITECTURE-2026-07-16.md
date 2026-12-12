@@ -1,8 +1,8 @@
 # ND-500 / ND-5000 Microcode-Servicer Integration Architecture
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-MICROCODE-INTEGRATION-ARCHITECTURE-2026-07-16.md`
+**Full path:** `SINTRAN\ND500\ND500-MICROCODE-INTEGRATION-ARCHITECTURE-2026-07-16.md`
 **Date:** 2026-07-16. **From:** the ND-5000 microcode-analysis session (answering the integration
-brief `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\INTEGRATION-BRIEF-FOR-MICROCODE-LLM-2026-07-16.md`).
+brief `SINTRAN\ND500\INTEGRATION-BRIEF-FOR-MICROCODE-LLM-2026-07-16.md`).
 **Deliverable:** architecture proposal + phased plan. Implementation happens in the bus-interface
 session afterwards.
 
@@ -10,7 +10,7 @@ session afterwards.
 
 | Tag | Meaning |
 |---|---|
-| **[V]** | Verified in the B30 microcode listing (`E:\Dev\Ronny\ND5000UC\microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`) |
+| **[V]** | Verified in the B30 microcode listing (`nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`) |
 | **[X]** | Matches the independently byte-verified SINTRAN-side carve (catalog / bus-reference docs) |
 | **[CODE]** | Verified in the RetroCore source 2026-07-16 (line numbers current as of that date; gathered via read-only exploration this session) |
 | **[LIVE]** | Live-trace-proven on the real machine (CS-load findings doc) |
@@ -37,7 +37,7 @@ Two corrections to the brief, found in the source [CODE]:
    (`Registers.cs`), and the existing MON emulation layer already delivers error codes into
    `regs.I1` and success/error into `regs.ST.K`. The microcode listing's `D,X1` destination
    (MSG_CONMC @015721 [V]) maps to **emulator `I1`** — **RESOLVED [V] 2026-07-16**:
-   `E:\Dev\Ronny\ND5000UC\manual\MICROCODE-FIELDS.md` (ND-05.022.1 SAMSON MICROCODE
+   `nd5000uc:manual\MICROCODE-FIELDS.md` (ND-05.022.1 SAMSON MICROCODE
    DEFINITION) line 1304 lists the macro register file "Index registers | X1-X4 | WRF", and
    line 1236 glosses `AB,X1ORS` as "DESC(X)(**I1**), I1 SCALED ACCORDING TO INSTRUCTION" —
    the manual itself equates microcode name X1 with programmer name I1. So FUNCV→X1 [V]
@@ -431,7 +431,7 @@ events so the existing tests stay binding to `nd500IF.*` (zero public-surface ch
 ### 7.2 ND-5000 / Octobus (new — nothing exists [CODE]; model VERIFIED 2026-07-16)
 
 **Governing principle [V]** (ND-05.020.01 ch. 5.3, via
-`E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\OCTOBUS-ND100-ND5000-REFERENCE.md`): *the octobus
+`SINTRAN\ND5000\OCTOBUS-ND100-ND5000-REFERENCE.md`): *the octobus
 normally carries no data* — it is a control/wake-up path ("look in the mailbox"). ALL data,
 including the mailbox itself, lives in **MFbus / MPM-5 shared memory**. PCB 3109 is literally
 the "ND-100 Octobus & **MPM** Line Driver" — one card carries both the octobus controller and
@@ -439,7 +439,7 @@ the multiport-memory port [V]. So the servicer's memory model is IDENTICAL on bo
 generations; only the doorbell differs.
 
 - **Activation contract — CLOSED 2026-07-17 (carve answer
-  `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\CARVE-ANSWER-ND5000-ACTIVATION-WORKFLAG.md` [NPL-V]
+  `SINTRAN\ND5000\CARVE-ANSWER-ND5000-ACTIVATION-WORKFLAG.md` [NPL-V]
   + microcode ORCON cross-check, pseudocode §3.1a pass 3 [V]).** On ND-5000 there is NO MAR
   write (XACT500 = `GO XACTRDY`, NNJ14). SINTRAN's activation is THREE writes into 5MBBANK
   shared memory + optionally a kick:
@@ -747,13 +747,13 @@ Octobus out-of-band trap frames (O3) and LOCSD/LOCSM/STARTMIC load path (O4).
 
 ## 11. Sources
 
-- `E:\Dev\Ronny\ND5000UC\microcode\MAILBOX-MICROCODE-PSEUDOCODE.md` (all [V] claims)
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-MAILBOX-MESSAGE-CATALOG.md` (offsets, MONICO, DECOMESS [X])
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-WHO-ANSWERS-THE-MAILBOX.md`, `ND500-BUS-INTERFACE-REFERENCE.md` (§6.5 X500DF FIFO/semaphore, §7.5 XN500 drain), `ND500-CS-LOAD-TRACE-FINDINGS-2026-07-16.md` ([X]/[LIVE])
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\OCTOBUS-ND100-ND5000-REFERENCE.md` (octobus-carries-no-data principle, kick/XKICK500/XN500 mapping table [V/X])
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\CARVE-ANSWER-ND5000-ACTIVATION-WORKFLAG.md` (2026-07-17 [NPL-V]: X5ACT work flag, ex-queue/ITO500XQ, kick=preempt-only, X500DF header + per-CPU extension-block layouts, CMSYSPAR/N100IDENT/FN5DEST/SYSPAR constants)
-- `E:\Dev\Ronny\ND5000UC\manual\MICROCODE-FIELDS.md` (ND-05.022.1 — X1–X4 = index register file, X1≡I1 [V])
-- `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\ND500-BUS-INTERFACE-DESIGN.md` (locked decisions, phase numbering context)
+- `nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md` (all [V] claims)
+- `SINTRAN\ND500\ND500-MAILBOX-MESSAGE-CATALOG.md` (offsets, MONICO, DECOMESS [X])
+- `SINTRAN\ND500\ND500-WHO-ANSWERS-THE-MAILBOX.md`, `ND500-BUS-INTERFACE-REFERENCE.md` (§6.5 X500DF FIFO/semaphore, §7.5 XN500 drain), `ND500-CS-LOAD-TRACE-FINDINGS-2026-07-16.md` ([X]/[LIVE])
+- `SINTRAN\ND5000\OCTOBUS-ND100-ND5000-REFERENCE.md` (octobus-carries-no-data principle, kick/XKICK500/XN500 mapping table [V/X])
+- `SINTRAN\ND5000\CARVE-ANSWER-ND5000-ACTIVATION-WORKFLAG.md` (2026-07-17 [NPL-V]: X5ACT work flag, ex-queue/ITO500XQ, kick=preempt-only, X500DF header + per-CPU extension-block layouts, CMSYSPAR/N100IDENT/FN5DEST/SYSPAR constants)
+- `nd5000uc:manual\MICROCODE-FIELDS.md` (ND-05.022.1 — X1–X4 = index register file, X1≡I1 [V])
+- `RetroCore:Emulated.HW\ND\CPU\NDBUS\ND500-BUS-INTERFACE-DESIGN.md` (locked decisions, phase numbering context)
 - RetroCore source exploration 2026-07-16 ([CODE]): `NDBusND500IF.cs`, `NDBusDeviceBase.cs`,
   `NDBusOctobus.cs`, `OctobusFabric.cs`, `OctobusND5000Station.cs`, `CpuND500.cs`,
   `CpuND500.Trap.cs`, `CpuND500.Domain.cs`, `CpuND500.MMU.cs`, `CpuND500.Memory.cs`,

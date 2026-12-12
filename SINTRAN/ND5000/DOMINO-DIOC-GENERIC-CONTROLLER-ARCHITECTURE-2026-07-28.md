@@ -12,7 +12,7 @@ octobus protocol; partially for SCSI; **almost not at all for Ethernet III**.
 
 ## 1. The generic/device-dependent seam is drawn by the manual itself
 
-`E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-14001-1-EN DOMINO Standard Hardware Description.md`,
+`Reference-Manuals\500\ND-14001-1-EN DOMINO Standard Hardware Description.md`,
 **Figure 22 "A typical DOMINO design environment"** - markdown `## Page 94`, printed page 78.
 Original scan: `F:\NDDOC\ND\14\ND-14001-1-EN Domino Standard Hardware Description.pdf`, PDF page 94.
 
@@ -36,7 +36,7 @@ already did, and documented the boundary.
 
 ## 2. The software layering has the same shape
 
-`E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-820026-1c-EN DOMINO and NUCLEUS Software Guide.md`,
+`Reference-Manuals\500\ND-820026-1c-EN DOMINO and NUCLEUS Software Guide.md`,
 Figure 5 "SERVER path to DOMINO controller":
 
 ```
@@ -144,8 +144,8 @@ octal, plus `10` octal = `340010` octal.
 | Controller | Module no. | What exists |
 |---|---|---|
 | **MFbus controller** | - | **Good.** ND-14001 chapter 3, both directions (3.5 controller-side, 3.6 DOMINO-processor-side) |
-| **SCSI** | - | `E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-814009-1-EN DOMINO SCSI Operator Guide.md` is an **operator** guide, not a register spec. The real work is the RetroCore DOMINO SCSI DIOC/BDIO already built and verified |
-| **Ethernet III** | **22B** | **Almost nothing.** Three passing mentions across the whole repository: the module-number table, one slot listing, and a note that TCP/IP, COSMOS and SIBAS-communication all run on it. No hardware description, no register map, no firmware. The Ethernet **II** manual (`E:\Dev\Ronny\NDInsight\Reference-Manuals\Devices\ND-12.055.1 EN Ethernet II Controller.md`) is a different card |
+| **SCSI** | - | `Reference-Manuals\500\ND-814009-1-EN DOMINO SCSI Operator Guide.md` is an **operator** guide, not a register spec. The real work is the RetroCore DOMINO SCSI DIOC/BDIO already built and verified |
+| **Ethernet III** | **22B** | **Almost nothing.** Three passing mentions across the whole repository: the module-number table, one slot listing, and a note that TCP/IP, COSMOS and SIBAS-communication all run on it. No hardware description, no register map, no firmware. The Ethernet **II** manual (`Reference-Manuals\Devices\ND-12.055.1 EN Ethernet II Controller.md`) is a different card |
 
 A real configuration listing from ND-820026 showing how they appear:
 
@@ -179,7 +179,7 @@ generic DIOC from the ACCP machine, or subclassing one from the other.
 ## 8. What is missing
 
 The **information byte encoding** was the big gap and is now closed - see section 1a of
-`E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\OCTOBUS-OBCON-PROTOCOL-AND-ACCP-DRIVER-2026-07-27.md`,
+`SINTRAN\ND5000\OCTOBUS-OBCON-PROTOCOL-AND-ACCP-DRIVER-2026-07-27.md`,
 decoded from ND-05.017.01 section 3.3.1.
 
 Still unlocated:
@@ -195,9 +195,9 @@ Still unlocated:
 
 ## Cross-references
 
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\OCTOBUS-OBCON-PROTOCOL-AND-ACCP-DRIVER-2026-07-27.md` - the octobus protocol and the ACCP driver, including the decoded information byte
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\ACCP-COMPLETE-REFERENCE.md` - the ACCP firmware reverse engineering and the ACCP hardware register map (parts 1 and 2)
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\ACCP-EMULATION-STATUS-AND-HANDOFF.md` - the RetroCore ACCP machine (part 2) and the defects found in it (part 3)
+- `SINTRAN\ND5000\OCTOBUS-OBCON-PROTOCOL-AND-ACCP-DRIVER-2026-07-27.md` - the octobus protocol and the ACCP driver, including the decoded information byte
+- `SINTRAN\ND5000\ACCP-COMPLETE-REFERENCE.md` - the ACCP firmware reverse engineering and the ACCP hardware register map (parts 1 and 2)
+- `SINTRAN\ND5000\ACCP-EMULATION-STATUS-AND-HANDOFF.md` - the RetroCore ACCP machine (part 2) and the defects found in it (part 3)
 
 ## Provenance
 

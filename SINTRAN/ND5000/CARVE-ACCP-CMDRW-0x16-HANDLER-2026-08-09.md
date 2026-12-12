@@ -1,6 +1,6 @@
 # Carve — ACCP command 0x16 = CMDRW (026B) handler (2026-08-09)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\CARVE-ACCP-CMDRW-0x16-HANDLER-2026-08-09.md`
+**Full path:** `SINTRAN\ND5000\CARVE-ACCP-CMDRW-0x16-HANDLER-2026-08-09.md`
 **Scope:** E2-P2. Does NOT touch `ACCP-COMPLETE-REFERENCE.md`.
 **Reads with:** `CARVE-ACCP-CMDWW-0x14-HANDLER-2026-08-09.md` (the write twin),
 `CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md`.

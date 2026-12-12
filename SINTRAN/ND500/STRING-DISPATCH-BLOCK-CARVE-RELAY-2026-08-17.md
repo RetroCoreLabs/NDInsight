@@ -1,9 +1,9 @@
 # STRING dispatch block carve (entries 660-730) — relayed 2026-08-17
 
 Provenance: compiled by a carve sub-agent during ND500UC milestone 14 from
-`E:\Dev\Repos\Ronny\ND110Compile\ND110Compile\uCode\CONT-STORE-10611.LISTING.TXT`
+`ND110Compile:ND110Compile\uCode\CONT-STORE-10611.LISTING.TXT`
 cross-anchored with the functional CPU's opcode table
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\ND500\Instructionset.Init.cs`.
+`RetroCore:Emulated.HW\ND\CPU\ND500\Instructionset.Init.cs`.
 Grades (PROVEN/INFERRED/UNKNOWN) are the compiler's own. Not yet
 execution-verified; milestone 14+ adjudicates.
 

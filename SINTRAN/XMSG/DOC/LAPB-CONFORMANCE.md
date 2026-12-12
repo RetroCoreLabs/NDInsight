@@ -1,7 +1,7 @@
 # LAPB conformance — C# `LapbLayer` vs the authoritative ND LAPB spec
 
 This document records how the C# LAPB implementation satisfies the authoritative ND LAPB
-Layer-2 spec (canonical copy at WSL `/home/ronny/repos/os/x25emu/docs/lapb-nd-spec.md`). It
+Layer-2 spec (canonical copy at WSL `os:x25emu/docs/lapb-nd-spec.md`). It
 walks the spec section 8.1 validator checklist (12 items) and maps each to the code and the
 unit test that proves it.
 

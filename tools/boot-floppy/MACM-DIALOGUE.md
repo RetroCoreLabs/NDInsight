@@ -18,7 +18,7 @@ always exactly `2 × word address`, which is how data addresses below were deriv
 Marking convention used throughout: **[VERIFIED]** = quoted bytes or disassembly at a
 named address. **[INFERRED]** = reasoning shown. **COULD NOT DETERMINE** = stated plainly.
 
-Companion tool: `E:\Dev\Ronny\NDInsight\tools\boot-floppy\tools\nd_sixbit_decode.py`
+Companion tool: `tools\boot-floppy\tools\nd_sixbit_decode.py`
 (decodes the ND 30-bit packed 6-bit symbol names; validated against 12 anchors).
 
 ---

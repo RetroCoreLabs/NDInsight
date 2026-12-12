@@ -174,7 +174,7 @@ ND-100 `RDIV` (141600) instruction, then tests the quotient with
   error indicator Z is set to one" and lists "Affected: (A),(D)" - it does NOT
   say the result registers are left untouched.
 - **The RetroCore bug:** `RDIV()` in
-  `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\ND100\Instructions.RegisterOperations.cs`
+  `RetroCore:Emulated.HW\ND\CPU\ND100\Instructions.RegisterOperations.cs`
   did `if (Math.Abs(result) >= 32768) { STS.Z = true; return; }` - it
   early-returned WITHOUT writing A/D, leaving `A = 0` (stale). SINTRAN then read
   a **zero quotient** at `SKP IF DD EQL 0` and aborted the mount with error
@@ -312,7 +312,7 @@ exoneration per the mount-debug session.
 ## See also
 - **Root-cause fix (RetroCore ND-100 CPU):** `RDIV` (141600) overflow now always
   writes A/D before setting Z, in
-  `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\ND100\Instructions.RegisterOperations.cs`.
+  `RetroCore:Emulated.HW\ND\CPU\ND100\Instructions.RegisterOperations.cs`.
   This is the actual fix that closed the SCSI ENTER-DIRECTORY mount failure (Section 4).
 - [`../../../../../../SINTRAN/Filesystem/code-logic/enter-directory.md`](../../../../../../../SINTRAN/Filesystem/code-logic/enter-directory.md) - the mount trace this folder extends (Section 4.2 boundary now closed/narrowed).
 - [`../../../../../../SINTRAN/Filesystem/code-logic/scsi-mount-geometry.md`](../../../../../../../SINTRAN/Filesystem/code-logic/scsi-mount-geometry.md) - the last-block = control-record framing (corrected).

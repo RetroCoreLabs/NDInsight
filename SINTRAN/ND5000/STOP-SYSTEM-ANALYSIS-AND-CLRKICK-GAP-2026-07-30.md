@@ -208,11 +208,11 @@ private int RunUntilStopped(int timeoutMs)   // 0 = stopped, -1 = timeout
 
 Applied in both harnesses:
 
-- `E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests\ND100\Nd100SintranNd5000OctobusBootHarnessTests.cs`
+- `RetroCore:Emulated.Tests\ND100\Nd100SintranNd5000OctobusBootHarnessTests.cs`
   (octobus) - plus a new `DumpStopSystemMailbox(tag)` that prints `runState` and
   `X5CPU/X5ACT/X5PRO/X5CLR/X5CCL` before and after the command, so a stop that does not complete
   names its own reason instead of needing a fresh investigation.
-- `E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests\ND100\Nd100SintranNd500BootHarnessTests.cs`
+- `RetroCore:Emulated.Tests\ND100\Nd100SintranNd500BootHarnessTests.cs`
   (3022) - same defect, and there it sits behind a hard
   `Assert.That(stopped, Is.GreaterThanOrEqualTo(0), ...)`. That whole fixture is `[Explicit]`,
   which is the only reason a permanently-false assert stayed hidden.
@@ -340,9 +340,9 @@ The station already exposes `ExtBlockBase` publicly, so no new plumbing is neede
 
 | File | Change |
 |---|---|
-| `E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests\ND100\Nd100SintranNd5000OctobusBootHarnessTests.cs` | `RunUntilStopped` + `DumpStopSystemMailbox`; stop-system now uses the run-state observable |
-| `E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests\ND100\Nd100SintranNd500BootHarnessTests.cs` | same `RunUntilStopped` fix (this fixture is `[Explicit]`) |
-| `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\STOP-SYSTEM-ANALYSIS-AND-CLRKICK-GAP-2026-07-30.md` | this document |
+| `RetroCore:Emulated.Tests\ND100\Nd100SintranNd5000OctobusBootHarnessTests.cs` | `RunUntilStopped` + `DumpStopSystemMailbox`; stop-system now uses the run-state observable |
+| `RetroCore:Emulated.Tests\ND100\Nd100SintranNd500BootHarnessTests.cs` | same `RunUntilStopped` fix (this fixture is `[Explicit]`) |
+| `SINTRAN\ND5000\STOP-SYSTEM-ANALYSIS-AND-CLRKICK-GAP-2026-07-30.md` | this document |
 
 ## 7. Sources
 

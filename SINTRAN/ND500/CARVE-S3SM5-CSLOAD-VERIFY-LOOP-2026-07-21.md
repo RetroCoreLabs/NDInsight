@@ -6,11 +6,11 @@ reading of a cited file:line, [I] inference, [OPEN] needs a live trace / further
 carve. ASCII only. Date: 2026-07-21.
 
 Primary inputs read:
-- `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\030-S3SM5.dis`
-- `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\L07\SYMBOL-1-LIST.SYMB.TXT`
-- `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\L07\N500-SYMBOLS.SYMB.TXT`
-- `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\MP-P2-N500.NPL`
-- `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusND500IF.cs`
+- `tools\sintran-segment-carver\versions\L-VSX-500\re\030-S3SM5.dis`
+- `SINTRAN\NPL-SOURCE\SYMBOLS\L07\SYMBOL-1-LIST.SYMB.TXT`
+- `SINTRAN\NPL-SOURCE\SYMBOLS\L07\N500-SYMBOLS.SYMB.TXT`
+- `SINTRAN\NPL-SOURCE\NPL\MP-P2-N500.NPL`
+- `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusND500IF.cs`
 
 Address math [V] (030-S3SM5.dis header, lines 10-12): base word 040000B = 0x4000;
 the displayed octal address IS the runtime ND-100 word address. So the trace band

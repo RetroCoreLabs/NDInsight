@@ -8,8 +8,8 @@ logical address, how is the segment encoded, and how does that map onto SINTRAN'
 `... segment ... access / Logical address N <octal>B`?
 
 **Image identity (stated explicitly):** all microcode citations are from the **ND-5800 B30**
-(octobus generation) image - decoder `E:\Dev\Ronny\ND5000UC\microcode\MICRO-5800-B30.md`,
-raw `E:\Dev\Ronny\ND5000UC\docs\MC\MICRO-5800-B30.DATA` / `.LABE`. This is NOT the classic
+(octobus generation) image - decoder `nd5000uc:microcode\MICRO-5800-B30.md`,
+raw `nd5000uc:docs\MC\MICRO-5800-B30.DATA` / `.LABE`. This is NOT the classic
 144-bit ND-500; on this image the classic 21B/22B mailbox path is disabled and traps flow
 through the octobus/OCB path.
 
@@ -35,7 +35,7 @@ The microcode does not emit a single "access = fetch/read/write, data/program" w
 type is reconstructed by SINTRAN from two things the microcode DOES place:
 
 1. **The trap number** - `link.16` = `TRAPN` (SINTRAN symbol `TRAPN=000016`, see
-   `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\swapper\N500-SYMBOLS.SYMB:744`).
+   `SINTRAN\ND500\swapper\N500-SYMBOLS.SYMB:744`).
    Written by the microcode at `TRAP_GEN4C` (`013574`):
    - `MICRO-5800-B30.md:6026` -> `| 013574 | TRAP_GEN4C | ALU,A TYP,HW A,SC14 B,X1 T,JMP ... WR,POF ADDR=013575 |`
    - Pseudocode `MAILBOX-MICROCODE-PSEUDOCODE.md:870`: `mem_hw[msg + TRAPN] = trapn; // 013574 (TRAP_GEN4C): [V value, X offset 16]`, and `:867` `uint16 trapn = 0o46; // 013563: page-fault trap number [V]`.
@@ -53,7 +53,7 @@ type is reconstructed by SINTRAN from two things the microcode DOES place:
 **Read-vs-write** = the `WR` bit inside the collected status word (the "WR" in the
 `{... CAP, WR}` list above). The ND-500 Reference Manual confirms the three-way access
 distinction exists in hardware:
-- `E:\Dev\Ronny\ND500-DOCS\ND-05.009.4 EN ND-500 Reference Manual.md:2147`:
+- `ND500-DOCS folder:ND-05.009.4 EN ND-500 Reference Manual.md:2147`:
   "These two registers are compared to the logical program and data address for each memory
   reference ... (Memory reference type may be fetch, read, or write access.)"
 
@@ -90,7 +90,7 @@ of `TRAP_GEN3`.]
 
 **Verdict: CONFIRMED - the segment is NOT a separate field; it is the top 5 bits of the LA.**
 
-ND-500 Reference Manual `E:\Dev\Ronny\ND500-DOCS\ND-05.009.4 EN ND-500 Reference Manual.md:1313`:
+ND-500 Reference Manual `ND500-DOCS folder:ND-05.009.4 EN ND-500 Reference Manual.md:1313`:
 > "A logical address domain is divided into 32 segments. The 5 upper bits of an address are
 > the segment number and the 27 lower bits are the address within the segment."
 
@@ -163,7 +163,7 @@ access-type/status-word encoding and (ii) placing the LA at a single fixed offse
 the trap-number-specific offset in `link.17..22`.
 
 > Note: an earlier note in
-> `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\QUESTIONS-FOR-ND5000-MICROCODE-SWAPPER-START-2026-07-20.md:37-38`
+> `SINTRAN\ND500\QUESTIONS-FOR-ND5000-MICROCODE-SWAPPER-START-2026-07-20.md:37-38`
 > concluded "our trap diagnosis was right and SINTRAN's console print is wrong." Half true:
 > the fetch-vs-read classification disagreement is real, but SINTRAN's ADDRESS print (seg 1 /
 > 100645B) is exactly correct for `0x080081A5`, so SINTRAN is decoding the LA faithfully. The
@@ -257,15 +257,15 @@ Segment is NOT separate: it is the top 5 bits of the LA word.
 
 ## Sources
 
-- `E:\Dev\Ronny\ND5000UC\microcode\MICRO-5800-B30.md` (B30 decoder) - `MMS_SIX0` `:5682-5686`,
+- `nd5000uc:microcode\MICRO-5800-B30.md` (B30 decoder) - `MMS_SIX0` `:5682-5686`,
   `PF_NORM` `:5687-5691`, `TRAP_GEN1..4` `:5967-6035`, `TRAP_SAM`/`TRAP_FIND` `:5515-5752`.
-- `E:\Dev\Ronny\ND5000UC\microcode\MAILBOX-MICROCODE-PSEUDOCODE.md` - trap section 3.9
+- `nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md` - trap section 3.9
   `:763-919` (record `:788`, `:792-794`; STOPR/TRAPN `:855`,`:867-870`; offset caveat `:768`).
-- `E:\Dev\Ronny\ND500UC\manuals\ND-05.012.01 ND-500 Micro Program Guide.md` - message block
+- `ND500UC:manuals\ND-05.012.01 ND-500 Micro Program Guide.md` - message block
   section 13.1 `:1100-1111`, TRAP section 13.16 `:1371-1388`.
-- `E:\Dev\Ronny\ND500-DOCS\ND-05.009.4 EN ND-500 Reference Manual.md` - VA split `:1313`,
+- `ND500-DOCS folder:ND-05.009.4 EN ND-500 Reference Manual.md` - VA split `:1313`,
   `:1289`; access types `:2147`; page-fault-on-PST-0 `:1616`.
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\swapper\N500-SYMBOLS.SYMB` - `TRAPN=000016` `:744`,
+- `SINTRAN\ND500\swapper\N500-SYMBOLS.SYMB` - `TRAPN=000016` `:744`,
   `TRAPI=000012` `:655`.
 - Context: `...\OPEN-QUESTIONS-REGISTER-2026-07-20.md:127-133,384`;
   `...\QUESTIONS-FOR-ND5000-MICROCODE-SWAPPER-START-2026-07-20.md:226-234`.

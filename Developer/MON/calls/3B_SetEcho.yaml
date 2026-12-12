@@ -116,7 +116,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: implemented
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_3B_SetEcho.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_3B_SetEcho.c
   last_updated: '2026-12-07'
 
   echo_strategies:
@@ -168,7 +168,7 @@ emulation:
         bit = 1 means break.) This is a real trap - the two 128-bit tables look
         identical and are not.
       evidence: >-
-        /home/ronny/repos/nd500x/src/libmon/handlers/mon_503B_InputString.c
+        nd500x/src/libmon/handlers/mon_503B_InputString.c
         should_echo_char_ex(): "INVERTED: bit=0 means echo, bit=1 means don't echo"
         -> return !bit_table_test_bit(user_table, ch); versus is_break_char_ex()
         -> return bit_table_test_bit(user_table, ch).

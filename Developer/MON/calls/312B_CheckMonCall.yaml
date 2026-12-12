@@ -93,7 +93,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: partial
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_312B_CheckMonCall.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_312B_CheckMonCall.c
   last_updated: '2026-07-17'
 
   note: >-
@@ -239,11 +239,11 @@ emulation:
       evidence: 'Commit 9b0c904: "old expectation of 0/-1 was wrong".'
 
   sources:
-    - doc: '/mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/312B-CheckMonCall/312B-CheckMonCall.pseudo.c'
+    - doc: 'tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/312B-CheckMonCall/312B-CheckMonCall.pseudo.c'
       note: 'Fully byte-proven model of the real worker - the best available spec for this call.'
-    - doc: '/mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/312B-CheckMonCall/README.md'
+    - doc: 'tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/312B-CheckMonCall/README.md'
       note: 'MCTAB[312B] = MOINF = 032600B; MOINF lives in 026-S3IMPIT, not 003-S3CP.'
-    - doc: /home/ronny/repos/nd500x/docs/MON_CSHARP_SYNC_HANDOFF.md
+    - doc: nd500x/docs/MON_CSHARP_SYNC_HANDOFF.md
       note: 'Line 63: "For 321B UEADM, return MCTAB[321B] = octal 065453 (carve-verified)."'
 calling:
   nd100:

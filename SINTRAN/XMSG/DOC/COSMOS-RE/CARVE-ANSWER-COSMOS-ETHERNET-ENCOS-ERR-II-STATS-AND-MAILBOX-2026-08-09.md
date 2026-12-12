@@ -11,7 +11,7 @@ interface (a MON 255B wrapper family), a command/request-block builder with its 
 — live, on D100 — that `(UTILITY)ENCOS-MON-II-B01:PROG` reads the card's drop counters from a
 running machine. Plus one avoided trap recorded so the next session does not re-fall into it.
 
-Binary: `E:\Dev\Ronny\NDInsight\Installation\Communication\Ethernet\x\encos-err-ii-b01.brf`
+Binary: `Installation\Communication\Ethernet\x\encos-err-ii-b01.brf`
 (61,005 bytes, COSMOS Ethernet II Option distribution 210580 rev B01), loaded in Ghidra as
 `encos-err-ii-b01.brf` (ND-100 BRF loader, addresses are WORD addresses from module base 0).
 Per `..\..\..\..\Installation\Communication\Ethernet\x\README.md` the ERR BRFs are the
@@ -381,7 +381,7 @@ chain head, not necessarily the exact call site — localize callers by disassem
 
 - Firmware side (card): `..\COSMOS-ETHERNET-LINK-CONTROL-FRAMES-2026-08-03.md` (§2g handlers,
   §6b starvation; another agent's doc — read, do not edit).
-- RetroCore measurement instrumentation: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\
+- RetroCore measurement instrumentation: `RetroCore:Emulated.HW\ND\CPU\NDBUS\
   NDBusEthernetII.cs` PC watches 0x67DA / 0x6CEE / 0x5ECA (commit 7b703df37), and the kernel-side
   MBOXH exactly-once findings in `Emulated.HW\ND\CPU\NDBUS\Xmsg\MboxhTransport.cs` (commit
   bba258697, validated against `..\..\..\NPL-SOURCE\NPL\MP-P2-PIOC-DRIV.NPL`).

@@ -1,7 +1,7 @@
 # Handoff: EXUC/EXCYC2, the AFLAG model, and the ACCP interface after the five-round exchange
 
 **Date:** 2026-08-02
-**Repos:** `E:\Dev\Ronny\NDInsight` (docs), `E:\Dev\Repos\Ronny\RetroCore` (code)
+**Repos:** `NDInsight` (docs), `RetroCore` (code)
 **Commits:** NDInsight `692ebcf`; RetroCore `be795d123` (WIP checkpoint) then `b1f7cb3e2`
 
 Claim tags: **[V]** measured or byte-verified - **[DERIVED]** reasoned, not proven - **[OPEN]** unknown.
@@ -117,7 +117,7 @@ octal prompt asserts ATRAP and fakes a clean "FATAL behaves exactly like ATRAP".
 
 ## 6. Tests worth knowing about
 
-All in `E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.CPU.ND5000\tests\`:
+All in `RetroCore:Nuget\HackerCorpLabs.Emulation.CPU.ND5000\tests\`:
 
 - `ExucSneakRuleSweepTests` - static census of every EXUC word in both images against the three
   documented rules.

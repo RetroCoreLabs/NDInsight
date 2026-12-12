@@ -133,7 +133,7 @@ same file serves both modes - there is no separate `*Headless.java` copy to keep
 
 ```
 analyzeHeadless.bat <projectDir> <projectName> -process <program> ^
-  -scriptPath C:\Users\ronny\ghidra_scripts ^
+  -scriptPath %USERPROFILE%\ghidra_scripts ^
   -postScript PlancFixFlow.java apply -noanalysis
 ```
 
@@ -149,7 +149,7 @@ needs clearing.
 ## Installing and running the script
 
 1. In Ghidra: **Window > Script Manager**, then the "Manage Script Directories" button (top right).
-2. Add this folder: `E:\Dev\Ronny\NDInsight\tools\ghidra-planc`
+2. Add this folder: `tools\ghidra-planc`
 3. Refresh the script list. The scripts appear under category **ND.PLANC**.
 4. Open the program, then run **PlancFixFlow.java**.
 

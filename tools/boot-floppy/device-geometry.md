@@ -20,7 +20,7 @@ All values are OCTAL.
 ### COSMOS-1  (SINTRAN-I.DATA)
 
 - source image: `D:\ND\Frode\Standard Satellite-9 83.01.06 ver H\COSMOS Version Diskette 1.img`
-- extracted file: `C:\Users\ronny\AppData\Local\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\COSMOS-1\SINTRAN-I.DATA`
+- extracted file: `%LOCALAPPDATA%\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\COSMOS-1\SINTRAN-I.DATA`
 - banner: SINTRAN-III  VERSION H   LOAD:     SINTRAN-DISKETTE-I
 - guards seen: BD288, W8INC, BDFIX, REMOV, FIXED
 
@@ -35,7 +35,7 @@ All values are OCTAL.
 ### COSMOS-2  (SINTRAN-II.DATA)
 
 - source image: `D:\ND\Frode\Standard Satellite-9 83.01.06 ver H\COSMOS Version Diskette 2.img`
-- extracted file: `C:\Users\ronny\AppData\Local\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\COSMOS-2\SINTRAN-II.DATA`
+- extracted file: `%LOCALAPPDATA%\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\COSMOS-2\SINTRAN-II.DATA`
 - banner: SINTRAN-III  VERSION H   LOAD:     SINTRAN-DISKETTE-II
 - guards seen: 
 
@@ -46,7 +46,7 @@ All values are OCTAL.
 ### DISK3  (SINTRAN-I.DATA)
 
 - source image: `D:\ND\S\DISK3.img                       (N-10-102-I)`
-- extracted file: `C:\Users\ronny\AppData\Local\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\DISK3\SINTRAN-I.DATA`
+- extracted file: `%LOCALAPPDATA%\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\DISK3\SINTRAN-I.DATA`
 - banner: SINTRAN-III  VERSION H   LOAD:     SINTRAN-DISKETTE-I
 - guards seen: BD288, W8INC, BDFIX, REMOV, FIXED
 
@@ -61,7 +61,7 @@ All values are OCTAL.
 ### DISK4  (SINTRAN-II.DATA)
 
 - source image: `D:\ND\S\DISK4.img                       (N-10-102-II)`
-- extracted file: `C:\Users\ronny\AppData\Local\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\DISK4\SINTRAN-II.DATA`
+- extracted file: `%LOCALAPPDATA%\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\DISK4\SINTRAN-II.DATA`
 - banner: SINTRAN-III  VERSION H   LOAD:     SINTRAN-DISKETTE-II
 - guards seen: 
 
@@ -72,7 +72,7 @@ All values are OCTAL.
 ### H-10-203-I  (SINTRAN-I.DATA)
 
 - source image: `D:\ND\Frode\Sintran III Version H 85-04-17\SINTRAN III H, N-10-203-I, 85.04.17.img`
-- extracted file: `C:\Users\ronny\AppData\Local\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\H-10-203-I\SINTRAN-I.DATA`
+- extracted file: `%LOCALAPPDATA%\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\H-10-203-I\SINTRAN-I.DATA`
 - banner: SINTRAN-III  VERSION H   LOAD:     SINTRAN-DISKETTE-I
 - guards seen: BD288, W8INC, BDFIX, REMOV, FIXED
 
@@ -87,7 +87,7 @@ All values are OCTAL.
 ### J-900-188-II  (SINTRAN-II.DATA)
 
 - source image: `D:\ND\Frode\Sintran III Version J 86-12-09\N-900-188-II.img`
-- extracted file: `C:\Users\ronny\AppData\Local\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\J-900-188-II\SINTRAN-II.DATA`
+- extracted file: `%LOCALAPPDATA%\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\J-900-188-II\SINTRAN-II.DATA`
 - banner: SINTRAN-III/VSE  VERSION J   LOAD:     SINTRAN-DISKETTE-II
 - guards seen: 
 
@@ -98,7 +98,7 @@ All values are OCTAL.
 ### J-900-188-I  (SINTRAN-I.DATA)
 
 - source image: `D:\ND\Frode\Sintran III Version J 86-12-09\N-900-188-I.img`
-- extracted file: `C:\Users\ronny\AppData\Local\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\J-900-188-I\SINTRAN-I.DATA`
+- extracted file: `%LOCALAPPDATA%\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\J-900-188-I\SINTRAN-I.DATA`
 - banner: SINTRAN-III/VSE  VERSION J   LOAD:     SINTRAN-DISKETTE-I
 - guards seen: BD288, W8INC, BDFIX, REMOV, FIXED
 
@@ -113,7 +113,7 @@ All values are OCTAL.
 ### K05-01D  (SINTRAN.DATA)
 
 - source image: `D:\ND\S\N-250306K05--01D.img`
-- extracted file: `C:\Users\ronny\AppData\Local\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\K05-01D\SINTRAN.DATA`
+- extracted file: `%LOCALAPPDATA%\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\K05-01D\SINTRAN.DATA`
 - banner: SINTRAN-III/VSX  VERSION K   LOAD  SINTRAN-DISKETTE-I
 - guards seen: BD288, BDFIX, W8INC, REMOV, FIXED, SCASI, DEBUG
 
@@ -129,7 +129,7 @@ All values are OCTAL.
 ### M06-01D  (SINTRAN-M-1.DATA)
 
 - source image: `D:\ND\S\250306M06-XX-01D.image`
-- extracted file: `C:\Users\ronny\AppData\Local\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\M06-01D\SINTRAN-M-1.DATA`
+- extracted file: `%LOCALAPPDATA%\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\M06-01D\SINTRAN-M-1.DATA`
 - banner: SINTRAN-III/VSX  VERSION M   LOAD  SINTRAN-DISKETTE 1
 - guards seen: BD288, BDFIX, W8INC, REMOV, FIXED, SCASI, DEBUG, DEBUG;10,1$;"
 
@@ -145,7 +145,7 @@ All values are OCTAL.
 ### M06-02D  (SINTRAN-M-2.DATA)
 
 - source image: `D:\ND\S\250306M06-XX-02D.image`
-- extracted file: `C:\Users\ronny\AppData\Local\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\M06-02D\SINTRAN-M-2.DATA`
+- extracted file: `%LOCALAPPDATA%\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\M06-02D\SINTRAN-M-2.DATA`
 - banner: SINTRAN-III/VSX  VERSION M   LOAD  SINTRAN-DISKETTE 2
 - guards seen: BD288, BDFIX, W8INC, REMOV, FIXED, SCASI, DEBUG
 
@@ -161,7 +161,7 @@ All values are OCTAL.
 ### N-102-292-I  (SINTRAN.DATA)
 
 - source image: `D:\ND\S\N-102-292-I.img`
-- extracted file: `C:\Users\ronny\AppData\Local\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\N-102-292-I\SINTRAN.DATA`
+- extracted file: `%LOCALAPPDATA%\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\N-102-292-I\SINTRAN.DATA`
 - banner: SINTRAN-III/VSE  VERSION J   LOAD.
 - guards seen: BD288, W8INC, BDFIX, REMOV, FIXED
 
@@ -176,7 +176,7 @@ All values are OCTAL.
 ### VSXK1  (SINTRAN.DATA)
 
 - source image: `D:\ND\S\VSXK1.img                       (N-220046K03--01D)`
-- extracted file: `C:\Users\ronny\AppData\Local\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\VSXK1\SINTRAN.DATA`
+- extracted file: `%LOCALAPPDATA%\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\VSXK1\SINTRAN.DATA`
 - banner: SINTRAN-III/VSX  VERSION K   LOAD  SINTRAN-DISKETTE-I
 - guards seen: BD288, BDFIX, W8INC, REMOV, FIXED, SCASI, DEBUG
 
@@ -192,7 +192,7 @@ All values are OCTAL.
 ### VSXL1  (SINTRAN-L-1.DATA)
 
 - source image: `D:\ND\S\VSXL1.IMG                       (250305L07-01D)`
-- extracted file: `C:\Users\ronny\AppData\Local\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\VSXL1\SINTRAN-L-1.DATA`
+- extracted file: `%LOCALAPPDATA%\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\VSXL1\SINTRAN-L-1.DATA`
 - banner: SINTRAN-III/VSX  VERSION L   LOAD  SINTRAN-DISKETTE 1
 - guards seen: BD288, BDFIX, W8INC, REMOV, FIXED, SCASI, DEBUG, DEBUG;10,1$;"
 
@@ -208,7 +208,7 @@ All values are OCTAL.
 ### VSXL2  (SINTRAN-L-2.DATA)
 
 - source image: `D:\ND\S\VSXL2.IMG                       (250305L07-02D)`
-- extracted file: `C:\Users\ronny\AppData\Local\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\VSXL2\SINTRAN-L-2.DATA`
+- extracted file: `%LOCALAPPDATA%\Temp\claude\E--Dev-Ronny-TSS\99a76ebf-5679-4047-ab73-913fc5c72446\scratchpad\ext\VSXL2\SINTRAN-L-2.DATA`
 - banner: SINTRAN-III/VSX  VERSION L   LOAD  SINTRAN-DISKETTE 2
 - guards seen: BD288, BDFIX, W8INC, REMOV, FIXED, SCASI, DEBUG
 

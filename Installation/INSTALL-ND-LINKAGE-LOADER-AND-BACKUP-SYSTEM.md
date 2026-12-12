@@ -320,7 +320,7 @@ directory**, so plain COPY-FILE is sufficient and COPY-DOMAIN is not required.
 > using - the floppy it was placed from - not the pack being repaired. It printed identical
 > before/after lists across two runs; the exported pack read with ndfs is what settled it.
 >
-> Detail: `E:\Dev\Ronny\ND500UC\docs\ND500-LINKAGE-LOADER-WORKING-2026-08-31.md`.
+> Detail: `ND500UC:docs\ND500-LINKAGE-LOADER-WORKING-2026-08-31.md`.
 
 
 Starting the loader needs a defined ND-500 swap file (without one:
@@ -339,7 +339,7 @@ Step by step, logged in as the user who should OWN the loader (SYSTEM recommende
 
 ```
 1. Mount the floppy (RetroCore: Ctrl-E, then)
-     attach fd0 "C:\Users\ronny\Downloads\ND-disk-00042.img"
+     attach fd0 "%USERPROFILE%\Downloads\ND-disk-00042.img"
      cont
 
 2. Enter the floppy directory (skip if already entered - check with the DIR listing):

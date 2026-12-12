@@ -5,7 +5,7 @@
 XMSG command program issues it.
 
 **Method.** New probe test `Boot_Login_StartXmsg_ProbeNameLookupServices` in
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests\ND100\Nd100SintranEthernetIIBootHarnessTests.cs`,
+`RetroCore:Emulated.Tests\ND100\Nd100SintranEthernetIIBootHarnessTests.cs`,
 reading the `MON 200` Device trace as before. It drives the XMSG command program's
 name/system lookups and lets the trace say which XROUT service each one emits.
 
@@ -303,7 +303,7 @@ buffer rather than off the wire.
 ## Decoder fixes made for this capture
 
 Both in
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\ND100\Sintran\MON_200_XMSG.cs`:
+`RetroCore:Emulated.HW\ND\CPU\ND100\Sintran\MON_200_XMSG.cs`:
 
 - The `XFWRI` dump printed `NBYTES / 2` words, silently dropping the final byte of an
   ODD-length buffer - which is why `*TADADM` read as `*TADAD` in the 07-26 capture. It now
@@ -316,6 +316,6 @@ Both in
 ## Files
 
 - Console transcript:
-  `C:\Users\ronny\AppData\Local\Temp\claude\E--Dev-Repos-Ronny-RetroCore-Emulated-HW-ND-CPU-NDBUS\37a0478f-30f0-4e59-ab6b-17b6944f56c9\scratchpad\xrout-name-lookup-console.txt`
+  `%LOCALAPPDATA%\Temp\claude\E--Dev-Repos-Ronny-RetroCore-Emulated-HW-ND-CPU-NDBUS\37a0478f-30f0-4e59-ab6b-17b6944f56c9\scratchpad\xrout-name-lookup-console.txt`
 - Device log: `...\scratchpad\ethii-controller-log.txt`
 - The XSCRS run's log, kept: `...\scratchpad\ethii-controller-log.XSCRS-2026-07-27.txt`

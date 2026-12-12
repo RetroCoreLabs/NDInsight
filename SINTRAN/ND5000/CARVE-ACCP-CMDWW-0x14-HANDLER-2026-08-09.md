@@ -1,6 +1,6 @@
 # Carve — ACCP command 0x14 = CMDWW (024B) handler (2026-08-09)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\CARVE-ACCP-CMDWW-0x14-HANDLER-2026-08-09.md`
+**Full path:** `SINTRAN\ND5000\CARVE-ACCP-CMDWW-0x14-HANDLER-2026-08-09.md`
 **Scope:** E2-P2, first of the 31 unnamed dispatcher arms. Does NOT touch `ACCP-COMPLETE-REFERENCE.md`.
 **Reads with:** `CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md` (the arm map),
 `CM-SYMBOLS-ARE-THE-OCTOBUS-ARM-CODES-2026-08-03.md` (CM*-symbol = arm-code binding).

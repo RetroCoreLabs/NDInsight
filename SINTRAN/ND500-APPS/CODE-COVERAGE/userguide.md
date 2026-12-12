@@ -101,7 +101,7 @@ UNVERIFIED: the precise order of the questions, and which are conditional.
   disassembly contains exactly one input call, `MON 1B INBT` at `0x08003DA4`
   (paired with `MON 2B OUTBT` for output at `0x08003DBD`) - there is NO
   occurrence of `503B`/`DVINST` anywhere in the 2623-line file (checked with a
-  full-file search). The live run agrees: run308 (`E:\Dev\Ronny\ND5000UC\BUGS.md`
+  full-file search). The live run agrees: run308 (`nd5000uc:BUGS.md`
   line 408) records "one `MON 1B`" for this program's only captured input
   attempt, not a 503B call. An earlier draft of this section claimed 503B by
   inference from the prompt list alone, without reading the disassembly's own
@@ -116,7 +116,7 @@ UNVERIFIED: the precise order of the questions, and which are conditional.
   with why an EXIT typed BEFORE the banner in corpus701 was swallowed by the
   FIRST prompt (`Program language:`) rather than being queued for a later one
   - each prompt only consumes the answer given at the moment it is asked.
-  [measured, `E:\Dev\Ronny\ND5000UC\BUGS.md` line 46: "EXIT typed BEFORE the
+  [measured, `nd5000uc:BUGS.md` line 46: "EXIT typed BEFORE the
   banner (`Unknown language`), then parked on the next read"]
 - **Input FILES it needs to do useful work** (not command-line args - file
   NAMES you type at the `Compiler List file:` and `DUMP-LOG file:` prompts):
@@ -176,7 +176,7 @@ UNVERIFIED: the precise order of the questions, and which are conditional.
   "Commands and options" as a best guess, not a script.
 - `Program language:` is the FIRST prompt shown after the banner in the one
   live run captured so far (corpus701, run308). [measured,
-  `E:\Dev\Ronny\ND5000UC\BUGS.md` line 46]
+  `nd5000uc:BUGS.md` line 46]
 
 ### FAQ
 
@@ -211,9 +211,9 @@ UNVERIFIED: the precise order of the questions, and which are conditional.
 - Runnable domain: [files/CODE-COVERAGE.DOM](files/CODE-COVERAGE.DOM)
 - MON 1B InByte (terminal reads - the call CODE-COVERAGE actually uses, per
   its own disassembly's monitor-call table):
-  `E:\Dev\Ronny\NDInsight\Developer\MON\calls\1B_InByte.yaml`
+  `Developer\MON\calls\1B_InByte.yaml`
 - MON 50B OpenFile / MON 221B CreateFile (output-file convention):
-  `E:\Dev\Ronny\NDInsight\Developer\MON\calls\50B_OpenFile.yaml`,
-  `E:\Dev\Ronny\NDInsight\Developer\MON\calls\221B_CreateFile.yaml`
-- Measured run behaviour: `E:\Dev\Ronny\ND5000UC\BUGS.md` (lines 29-51 table,
+  `Developer\MON\calls\50B_OpenFile.yaml`,
+  `Developer\MON\calls\221B_CreateFile.yaml`
+- Measured run behaviour: `nd5000uc:BUGS.md` (lines 29-51 table,
   B8 at line 406)

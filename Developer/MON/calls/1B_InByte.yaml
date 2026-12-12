@@ -115,7 +115,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: verified
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_1B_InByte.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_1B_InByte.c
   last_updated: '2026-07-17'
 
   device_model:
@@ -131,7 +131,7 @@ emulation:
         meaning: 'SINTRAN command buffer (the invocation command line)'
         backing: >-
           nd500x: g_command_buffer / mon_read_command_buffer_char()
-          (/home/ronny/repos/nd500x/src/libmon/mon_file_table.c:1045)
+          (nd500x/src/libmon/mon_file_table.c:1045)
       - device: 1
         meaning: "the program's own terminal"
         backing: 'nd500x: the ConsoleIO handler (mon_file_table_get_console())'
@@ -202,7 +202,7 @@ emulation:
         050773: SAA 15 -> SBYT. (Command-buffer machinery is CPNT byte pointer
         + CSTRIN = 144035B, NOT CBUF = 170207B, which is a boot-time scratch
         pointer.) Carve:
-        /mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/1B-InByte/DEVICE0-CR-TERMINATION.md
+        tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/1B-InByte/DEVICE0-CR-TERMINATION.md
     - claim: 'A program launched with NO arguments still reads a lone CR.'
       evidence: >-
         Follows from the same 050773 CR substitution (the terminator is written
@@ -223,7 +223,7 @@ emulation:
         MEASURED: 20,088 consecutive 1B INBT retries at PC=0xB004E759 within 600k
         instructions, with no other MON activity - the ND linker busy-spins. Fixed
         in mon_read_command_buffer_char()
-        (/home/ronny/repos/nd500x/src/libmon/mon_file_table.c:1052-1071): return the
+        (nd500x/src/libmon/mon_file_table.c:1052-1071): return the
         stored bytes, then exactly ONE synthetic CR if the line did not already end
         in one, then end-of-line. A line that already ends in CR is not given a
         second one. Commits 19f7354, 2d9b00f (re-tested and re-confirmed).
@@ -302,7 +302,7 @@ emulation:
       sends it down an unreachable path and produces a CONVINCING FALSE BLOCKER.
       A driver harness must feed BOTH, or route each feed by the device that is
       actually waiting (STOP_WAIT_INPUT's stop_data). See
-      /home/ronny/repos/nd500x/test/diag_linkdrive.c and commit 0b64731.
+      nd500x/test/diag_linkdrive.c and commit 0b64731.
     - >-
       An earlier note in this tree blamed NC's reader for the EOF spin. That was
       WRONG and is corrected: NC reads device 1 and never touches device 0. The
@@ -320,19 +320,19 @@ emulation:
         Appendix A values; and the EOF return itself was then replaced entirely by
         the STOP_WAIT_INPUT suspend model.
       evidence: >-
-        Commits 6b57202 (real error codes; /home/ronny/repos/nd500x/src/libmon/mon_errors.h)
+        Commits 6b57202 (real error codes; nd500x/src/libmon/mon_errors.h)
         and 26f665d (suspend replaces EOF).
 
   sources:
     - doc: 'SINTRAN III Monitor Calls (ND-860228.2 EN)'
       note: 'The manual body of this YAML.'
-    - doc: /mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/1B-InByte/DEVICE0-CR-TERMINATION.md
+    - doc: tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/1B-InByte/DEVICE0-CR-TERMINATION.md
       note: 'The write-side CR proof and the three-sentinel table (47B vs 015B vs -1). Do not conflate them.'
-    - doc: /mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/1B-InByte/README.md
+    - doc: tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/1B-InByte/README.md
       note: 'Dispatch carve (GOTAB[1B]=M1, MCTAB[1B]=YFGET).'
-    - doc: /home/ronny/repos/nd500x/docs/HANDOFF_CSHARP_FILE_TABLE_SINTRAN_SEMANTICS.md
+    - doc: nd500x/docs/HANDOFF_CSHARP_FILE_TABLE_SINTRAN_SEMANTICS.md
       note: 'ITEM 2 - device-0 CR termination, with the exact behaviours the C# side must match.'
-    - doc: /home/ronny/repos/nd500x/docs/CSHARP_HANDOFF_BLOCKING_READ_SESSION.md
+    - doc: nd500x/docs/CSHARP_HANDOFF_BLOCKING_READ_SESSION.md
       note: 'The blocking-read model (STOP_WAIT_INPUT) and device-0 vs terminal.'
 calling:
   nd100:

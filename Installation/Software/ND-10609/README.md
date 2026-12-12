@@ -21,7 +21,7 @@
 
 Floppy `10609B02-XX-01D` (image + NDFS listing in the
 [Norsk Data Software Archive](https://github.com/HackerCorpLabs/norskdata-software-archive)
-product `ND-10609`, local `/home/ronny/repos/norskdata-software-archive`; imaged by Torfinn
+product `ND-10609`, local `~/repos/norskdata-software-archive`; imaged by Torfinn
 "Tingo" Ingolfsen; wiki [ndwiki.org/wiki/ND-10609B](https://www.ndwiki.org/wiki/ND-10609B))
 mounts cleanly. It carries a real installer plus five call-library modules, each shipped for both
 languages the PI sheet names ("Use of XMSG from PLANC/FORTRAN", "Use of TLIB from PLANC/FORTRAN"):
@@ -135,7 +135,7 @@ include is authoritative for what, and the build steps:
 ## Provenance
 Real floppy image from the
 [Norsk Data Software Archive](https://github.com/HackerCorpLabs/norskdata-software-archive)
-(product `ND-10609`; local `/home/ronny/repos/norskdata-software-archive`), decoded with
+(product `ND-10609`; local `~/repos/norskdata-software-archive`), decoded with
 `ndfs -t`/`ndtool -x`. There is no `:MODE`/`:BATC` install script on the floppy — only the
 compiled installer `COS-LIB-IN-B02:PROG` — so the install procedure was recovered by decoding
 that PROG (see "Installing on a machine" above), not transcribed from a script.

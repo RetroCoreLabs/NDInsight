@@ -26,18 +26,18 @@ the one being worked on. The fixes below are all small, and they are all mechani
 
 ## 1. The always-loaded instructions describe the wrong project
 
-`E:\Dev\Ronny\NDInsight\CLAUDE.md` is the file that loads automatically every session. It
+`CLAUDE.md` is the file that loads automatically every session. It
 describes a **documentation repository**: markdown conventions, OCR cleanup scripts, Mermaid
 colours, memory-size notation.
 
 It contains **zero mentions** of PLANC, the build loop, the sync daemon, `rt-load`, the lab, or
 the chat product - which is what the last month of work has actually been.
 
-And the working directory where that work happens, `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG`, has
+And the working directory where that work happens, `SINTRAN\XMSG`, has
 **no `CLAUDE.md` of its own**. So every session starts by describing the wrong thing, and the
 real workflow has to be rediscovered from skills and memory each time.
 
-**Fix: `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\CLAUDE.md`, about 40 lines.** The build loop in
+**Fix: `SINTRAN\XMSG\CLAUDE.md`, about 40 lines.** The build loop in
 order, the three tools that matter, the pointer to the plan, the pointer to `LAB.md`, and the two
 or three rules that cost the most when broken. It costs one file and it loads itself.
 
@@ -50,13 +50,13 @@ output that was truncated**, believed as a measurement:
 | What was concluded | What was actually true |
 |---|---|
 | "the lab is down" | the process filter said `RetroCore.Machine.Cli.exe`; the real name is `RetroCore` |
-| "RetroCore's source is not on this machine" | searched `E:\Dev\Ronny`; it lives in `E:\Dev\Repos\Ronny` |
+| "RetroCore's source is not on this machine" | searched the wrong parent folder; it lives in a different one |
 | "no RIOM tests exist" | grepped `Emulated.Tests`; they are in `Emulated.Tests.ND500` |
 | "it has never been run" | looked in `~\.ghidra`; Ghidra 12 keeps the log in `AppData` |
 | "the friend entry is fine" | the screen was truncated - the next line said `no access to system 19999` |
 | "W cases never occur" | only the first 12 samples were read |
 
-`RULE #0b` in `C:\Users\ronny\.claude\CLAUDE.md` already forbids exactly this, in capital
+`RULE #0b` in `%USERPROFILE%\.claude\CLAUDE.md` already forbids exactly this, in capital
 letters, with a worked example. **It did not stop any of them.** Another rule will not either.
 
 **Fix: make the answer a command instead of a judgement.** `tools/lab-status.ps1` already exists
@@ -153,7 +153,7 @@ see this?" The ones that can are cheap and permanent.
 instructions being repeated *"verbatim ~11 times"*, *"~14 times"*, *"~20+ times"* - which is what
 it looks like from your side when a session forgets.
 
-A contributor: `C:\Users\ronny\.claude\skills\planc\SKILL.md` is **26,253 words**. It is
+A contributor: `%USERPROFILE%\.claude\skills\planc\SKILL.md` is **26,253 words**. It is
 excellent and it is loaded whole.
 
 **Fix: split the PLANC skill.** A short `SKILL.md` with the traps that bite daily, and the deep

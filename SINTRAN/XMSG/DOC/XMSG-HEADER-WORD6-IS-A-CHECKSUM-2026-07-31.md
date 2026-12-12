@@ -60,7 +60,7 @@ computed over the finished set.
 ## 3. Verification
 
 Computed `~ones_sum(w0..w5, 0)` for every FCS-valid frame with Marker1 `0x21` in
-`E:\Dev\Ronny\X25Emulator\pcap\`:
+`X25Emulator:pcap\`:
 
 | Subtype | Frames | Match |
 |---|---:|---:|

@@ -23,7 +23,7 @@ Every claim is tagged **VERIFIED** (observed live against machine 100, or in a c
   is a TCP client to `127.0.0.1:10362` (the bridge). Lossless, ordered byte stream.
 - **Decoded captures:** `SINTRAN/XMSG/SRC/pcap-decode-report.txt` — 13 real captures
   fully decoded (SINTRAN header, XMSG sub-header, TAD/XROUT/ROUTING chains, raw hex).
-  The raw `.pcapng` files are at `E:\Dev\Ronny\X25Emulator\pcap` (outside this repo).
+  The raw `.pcapng` files are at `X25Emulator:pcap` (outside this repo).
 - **Our code:** `SINTRAN/XMSG/SRC/`
   - `Xmsg.Protocol/Packet/XmsgEnvelope.cs` — the seed/epoch/channel model.
   - `Xmsg.Live/Tad/TadTerminalResponder.cs` — builds every reply frame (`BuildResponderFrame`).

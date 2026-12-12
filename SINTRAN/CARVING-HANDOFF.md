@@ -21,7 +21,7 @@ RetroCore emulator goal of recreating the 5MPM handshake.
 > ND-100 dispatch, segment coverage, and the overall MON-call counts.
 
 > ## OUTPUT LOCATION RULE
-> **Everything goes under `E:\Dev\Ronny\NDInsight\`. The D: drive is NOT a destination.**
+> **Everything goes under `NDInsight`. The D: drive is NOT a destination.**
 > `D:\ND\t\re\` is a **one-off delivery snapshot** from an earlier session, kept only as a historical
 > reference. Never write to it. Where D: is mentioned below, it is a read-only relic — and its prose
 > is known stale (section 1a).
@@ -785,7 +785,7 @@ nd100-dis -a -o -b Ld /tmp/x.le | awk '$1>=lo && $1<=hi'
 ```
 
 Instruction-semantics ground truth: the nd100x emulator (`~/repos/nd100x`), nd500x (`~/repos/nd500x`),
-and Ghidra SLEIGH (`E:\Dev\Ronny\ghidra-nd100`).
+and Ghidra SLEIGH (`ghidra-nd100`).
 
 ---
 

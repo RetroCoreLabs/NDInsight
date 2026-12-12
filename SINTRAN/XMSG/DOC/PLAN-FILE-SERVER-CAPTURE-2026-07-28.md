@@ -195,7 +195,7 @@ VERIFIED / INFERRED / UNKNOWN with capture references. Then extend the dissector
 
 ## 3a. Blocker to clear first thing
 
-`E:\Dev\Repos\Ronny\RetroCore` did not compile when this was written - `NDBusEthernetIIHle.cs`
+`RetroCore` did not compile when this was written - `NDBusEthernetIIHle.cs`
 references `OP_POST_RX_BUFFER`, `OP_ENABLE_RX_POOL`, `CMPL_POOL_OK`, `OP_SET_STATION_ADDR`,
 `OP_SET_MODE` and `OP_READ_STATS`, none of which exist yet. That is in-flight Ethernet HLE work, not
 XMSG, and it was left alone. The probe test cannot run until it builds.

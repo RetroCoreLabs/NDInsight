@@ -16,7 +16,7 @@ guessed from the sibling firmware alone.
 **VERIFIED.** The embedded ND linker symbol table was located and fully parsed.
 
 Full extraction written to:
-`C:\Users\ronny\AppData\Local\Temp\claude\E--Dev-Ronny-NDInsight\cf73cf04-f140-484f-b39f-f67a220d3faa\scratchpad\tcp-symbols-full.txt`
+`%LOCALAPPDATA%\Temp\claude\E--Dev-Ronny-NDInsight\cf73cf04-f140-484f-b39f-f67a220d3faa\scratchpad\tcp-symbols-full.txt`
 
 ### Record layout - confirmed exactly as briefed
 

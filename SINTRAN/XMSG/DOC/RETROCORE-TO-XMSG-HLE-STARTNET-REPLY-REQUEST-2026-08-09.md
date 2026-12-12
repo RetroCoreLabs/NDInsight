@@ -16,7 +16,7 @@ because (a) I don't have the exact reply CONTENT the card sends for that message
 server-loop `XFMST` on the received handle returns garbage. Both are below.
 
 Full context + byte-exact capture: `SINTRAN\XMSG\DOC\...` — the oracle capture and decode live in
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\EthernetII\ETHII-HLE-PROTOCOL-SPEC.md`
+`RetroCore:Emulated.HW\ND\CPU\NDBUS\EthernetII\ETHII-HLE-PROTOCOL-SPEC.md`
 and the raw log `ETHII-ORACLE-STARTNET-CAPTURE-2026-08-09.log` (single-node oracle, LAN path
 `start-net-server,,,N`, which REACHED "started").
 
@@ -78,7 +78,7 @@ intact). Reply with a note back or an edit to this file - I'll pick it up.
 
 ## Evidence
 
-- HLE attempt device log: `C:\Users\ronny\AppData\Local\Temp\retrocore-hle-dram\run-72528\hle-startnet-device.txt`
+- HLE attempt device log: `%LOCALAPPDATA%\Temp\retrocore-hle-dram\run-72528\hle-startnet-device.txt`
 - Oracle capture + decode: the two files under `RetroCore\...\EthernetII\` named above.
 - The HLE change + pull-back: `NDBusEthernetIIHle.cs` (uniform server loop armed after burst 1,
   XFRTN removed; accept gate at 0x20..0x40 pending ASK 1).

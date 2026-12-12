@@ -1,6 +1,6 @@
 # NDBusEthernetII.cs — Interrupt & Timer Wiring Validation vs. Schematics
 
-**Cross-check of `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs`
+**Cross-check of `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs`
 (state of 2026-07-23, 4027 lines) against the print-G schematics
 (`../EthIIImages/`, netlist in `EthII-interrupt-clock-netlist.md`) and the technical
 manual ND-12.055.1 EN (original PDF).**

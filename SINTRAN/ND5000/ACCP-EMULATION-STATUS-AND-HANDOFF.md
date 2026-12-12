@@ -28,7 +28,7 @@ The card's OWN `BUS test` and `MIR test` selftests now pass - the firmware write
 back and judges itself, which is the strongest oracle available here.
 
 Code (full paths):
-`E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.Machines.Accp\src\Devices\Nd5000ControlStoreLink.cs`,
+`RetroCore:Nuget\HackerCorpLabs.Emulation.Machines.Accp\src\Devices\Nd5000ControlStoreLink.cs`,
 `...\src\Devices\Nd5000LinkWindow.cs`, `...\src\Devices\IAccpStatusBitSource.cs`, attached via
 `AccpMachineConfig.ControlStoreSink`. The `IControlStoreSink` seam keeps the ACCP package free of any
 dependency on the CPU package.
@@ -126,7 +126,7 @@ means section 5 **of the part you are reading** - and "section 5" is easily misr
 ## Plan: fully disassemble and annotate the ACCP firmware (`octo.bin`)
 
 **Date**: 2026-07-27
-**Target**: `E:\Dev\Ronny\NDInsight\Installation\Communication\OctobusAccp\eprom\octo.bin`
+**Target**: `Installation\Communication\OctobusAccp\eprom\octo.bin`
 (131,072 bytes, MC68000:BE:32, image base 0, SHA256
 `0EA81716AD81984B64675E9A8CCEB6C1909AB299BE0048857C58F85C3479C5F1`)
 **Ghidra program**: `octo.bin`, currently open from the working copy `C:\Temp\octo\octo.bin`
@@ -158,7 +158,7 @@ found**: files present, correctly tagged `//@category ND.PLANC`, compiling clean
 GUI was bypassed with **headless**:
 
 ```
-analyzeHeadless.bat E:\Dev\Repos\Ronny\RetroGhidra\ETH_II ND_ETH_II ^
+analyzeHeadless.bat RetroGhidra:ETH_II ND_ETH_II ^
   -process octo.bin -noanalysis -scriptPath <dir> -postScript <Script>.java
 ```
 
@@ -290,7 +290,7 @@ driven over MCP; they need to be run in the Ghidra GUI, in this order:
 4. `PlancApplyConvention` - sets `__planc` on every PLANC routine
 5. `PlancFrameTypes` - retypes frame pointers to `PlancFrame*`
 
-Launch with `C:\Utils\ghidraRun.bat` - only that install has the `__planc` prototype patched
+Launch with the patched install's `ghidraRun.bat` - only that install has the `__planc` prototype patched
 into `68000.cspec`. Each script runs in one transaction, so Ctrl+Z reverts a whole run.
 
 **Before running them, adjust for THIS image.** The ACCP is not ENCOS:
@@ -400,7 +400,7 @@ For each: record every access (read/write, width, bit tested), then derive the r
 role from what the code does with it.
 
 **Read the document BEFORE naming anything** - a documented map beats a carved one.
-`E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-14001-1-EN DOMINO Standard Hardware
+`Reference-Manuals\500\ND-14001-1-EN DOMINO Standard Hardware
 Description.md` is present and its **chapter 4, "THE OCTOBUS ADAPTER (OBA)"** is
 substantive, not a stub: 4.1 protocol, 4.2 nodes and the MASTER, 4.3 allocation algorithm,
 4.4 frame format (including the frame as seen from the output driver and from the input
@@ -490,11 +490,11 @@ part 1 of `ACCP-COMPLETE-REFERENCE.md`
 Every hardware fact below is derived there, with the evidence. This file is only the build plan.
 
 **Firmware image (of record)**:
-`E:\Dev\Ronny\NDInsight\Installation\Communication\OctobusAccp\eprom\octo.bin`
+`Installation\Communication\OctobusAccp\eprom\octo.bin`
 131072 bytes. SHA256 `0EA81716AD81984B64675E9A8CCEB6C1909AB299BE0048857C58F85C3479C5F1`.
 Load it from this path; do not copy it into the RetroCore tree.
 
-**Repo**: `E:\Dev\Repos\Ronny\RetroCore`
+**Repo**: `RetroCore`
 
 ---
 
@@ -581,7 +581,7 @@ Motorola package so it can share the DUART core with the MC68681; the split is r
 | Package scaffold | `Nuget\_template\` (src, tests, benchmarks, Directory.Build.props, global.json, nuget.config, .sln, .github\workflows\docs.yml) |
 | Serial-chip pattern | `Chips.Motorola\src\ACIA\MC6850\MC6850ACIA.cs` - `class MC6850ACIA : ChipBase, IMemoryDevice` |
 | Bus builder | `Nuget\HackerCorpLabs.Emulation.SystemBus\src\MemoryBuilder.cs` |
-| MAME source | `E:\Dev\Emulators\mame\src\devices\machine\mc68681.cpp` (47 KB) + `.h`; `scn2681_device` at `mc68681.h:199` |
+| MAME source | MAME `src\devices\machine\mc68681.cpp` (47 KB) + `.h`; `scn2681_device` at `mc68681.h:199` |
 
 ~~`MemoryBuilder` public surface is exactly: `Ram(start,end,name,useFastPath)`,
 `Ram(start,end,byte[],name)`, `AlwaysVisibleIo(device,start,end)`, `Device(IMemoryDevice,name)`,
@@ -681,7 +681,7 @@ So the ACCP ROM declaration is simply:
 // silent zero-fill - which the 68000 would take as SSP/PC = 0.
 builder.Memory
     .ROM(0x000000, 0x01FFFF, "ACCP EPROM")
-    .LoadFile(@"E:\Dev\Ronny\NDInsight\Installation\Communication\OctobusAccp\eprom\octo.bin")
+    .LoadFile(@"Installation\Communication\OctobusAccp\eprom\octo.bin")
     .Ram(0x110000, 0x117FFF, "ACCP SRAM");
 ```
 
@@ -1152,7 +1152,7 @@ image (including `0x5D00-0x6882`, where the trace-flag writes live) show as unde
 bytes are fine; Ghidra stops disassembling at every PLANC error slot (`4E D5` = `jmp (A5)`) because
 it reads as a flow terminator, and PLANC puts one after *every* call. `PlancAnnotate` has been run
 on `octo.bin` but `PlancFixFlow` has not. Run the ND.PLANC script set in the patched Ghidra install
-(`C:\Utils\ghidraRun.bat`) before spending time here - it will likely surface more code, and
+(the patched install's `ghidraRun.bat`) before spending time here - it will likely surface more code, and
 possibly more chip selects, than any amount of manual work. See companion doc §2.4f.
 
 Also useful: the AOB busy-wait timeout counter is loaded from `0x001131DC`, so the timeout is a
@@ -1362,7 +1362,7 @@ above `0x14000`, which are in the string and descriptor region.
 
 #### Reuse what exists - do not reimplement the protocol
 
-`E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.Chips.NorskData\src\OBCON\ObconMessage.cs`
+`RetroCore:Nuget\HackerCorpLabs.Emulation.Chips.NorskData\src\OBCON\ObconMessage.cs`
 already has `ObconFrame` (compose/decode), `ObconMultibyte` (`Encode` / `TryDecode`),
 `ObconInformationBits`, `ObconMessageType` and `ObconReceiveBuffer` (buffer offsets,
 registration stride, the CMD constants). On the ND-100 side there is also
@@ -1410,7 +1410,7 @@ registration stride, the CMD constants). On the ND-100 side there is also
 
 #### Harness to build against
 
-`E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.Machines.Accp\tests\AccpMfBusControllerPeer.cs`
+`RetroCore:Nuget\HackerCorpLabs.Emulation.Machines.Accp\tests\AccpMfBusControllerPeer.cs`
 and `...\tests\AccpMfBusDiscoveryTests.cs`. Six tests pass; the three model-digit cases are
 `[Ignore]`d with defect 1 as the stated reason. `Diag_CpuModelCrossCheckState` dumps the
 signature table, `0x1131F6`/`F8`/`FA`, the registration entry and the buffer - use it rather
@@ -1418,7 +1418,7 @@ than reasoning from console output, which cannot distinguish "wrong digit" from 
 established".
 
 Full carve: section 1c of
-`E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\OCTOBUS-OBCON-PROTOCOL-AND-ACCP-DRIVER-2026-07-27.md`.
+`SINTRAN\ND5000\OCTOBUS-OBCON-PROTOCOL-AND-ACCP-DRIVER-2026-07-27.md`.
 
 ---
 
@@ -1884,7 +1884,7 @@ reply our station sent back, with the full payload bytes. `IN` = ND-100 to stati
 
 Produced by `Nd100SintranNd5000OctobusBootHarnessTests.FullFlow_Octobus_Login_Nd500_Status_StartSwapper_Capture`
 (`DumpAccpExchange("full-run")`). Machine-readable original:
-`C:\Users\ronny\AppData\Local\Temp\retrocore-nd5000-octobus\sintran-octobus-accp-exchange-full-run.txt`
+`%LOCALAPPDATA%\Temp\retrocore-nd5000-octobus\sintran-octobus-accp-exchange-full-run.txt`
 
 ---
 
@@ -2111,7 +2111,7 @@ the CONSEQUENCE of the stuck flag; the 244B itself is visible in either run.
 **Read this capture as "what the pre-fix system did", not as current behaviour.**
 
 Capture file:
-`C:\Users\ronny\AppData\Local\Temp\retrocore-nd5000-octobus\sintran-octobus-accp-exchange-prefix-g10-defect-full-run.txt`
+`%LOCALAPPDATA%\Temp\retrocore-nd5000-octobus\sintran-octobus-accp-exchange-prefix-g10-defect-full-run.txt`
 
 ### The snapshot
 

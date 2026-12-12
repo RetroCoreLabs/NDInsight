@@ -3,7 +3,7 @@
 **For:** the sintran-segment-carver, to byte-verify the exact SINTRAN III OPEN
 behaviour so the nd500x/RetroCore emulators implement it correctly.
 **From:** nd500x linker bring-up (2026-07-17).
-**This request:** `/mnt/e/Dev/Ronny/NDInsight/SINTRAN/ND500/CARVE-REQUEST-OPEN-QUOTED-FILENAME.md`
+**This request:** `SINTRAN/ND500/CARVE-REQUEST-OPEN-QUOTED-FILENAME.md`
 
 ## What we already know (from the printed manuals - want byte confirmation)
 
@@ -63,6 +63,6 @@ lets us finish this correctly.
 
 ## Where nd500x implements it (for reference)
 
-`/home/ronny/repos/nd500x/src/libmon/mon_file_table.c` - `mon_file_open_ex()`:
+`nd500x:src/libmon/mon_file_table.c` - `mon_file_open_ex()`:
 the quote-strip is near the top; the create fallback is `if (!fp && allows_write)
 fopen(host_path, "w+b")`.

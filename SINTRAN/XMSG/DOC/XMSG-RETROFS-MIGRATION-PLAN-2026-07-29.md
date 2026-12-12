@@ -38,7 +38,7 @@ What was urgent was the **duplication**, not the migration. That is fixed - see 
 
 The 64-byte record the COSMOS file server returns for each directory entry **is the SINTRAN on-disk
 object entry, shipped verbatim**. Verified field by field against
-`E:\Dev\Ronny\RetroFS\src\RetroFS.NDFS\Elements\ObjectEntry.cs`: every offset agrees, including the
+`RetroFS:src\RetroFS.NDFS\Elements\ObjectEntry.cs`: every offset agrees, including the
 ones this project had not decoded.
 
 The clinching evidence is the dates. The three packed words at +40/+44/+48 were run through
@@ -509,7 +509,7 @@ reserved page count and no contents.
 
 > **HANDED OFF 2026-07-30 to the NDFS team, and it is NOT as small as the next sentence claimed.**
 > Written up in full at
-> `E:\Dev\Ronny\RetroFS\ai-docs\NDFS-CREATE-FILE-PAGE-COUNT-HANDOFF-2026-07-30.md`.
+> `RetroFS:ai-docs\NDFS-CREATE-FILE-PAGE-COUNT-HANDOFF-2026-07-30.md`.
 >
 > Two findings changed the size of it. First, a page count in SINTRAN means an ALLOCATED /
 > CONTIGUOUS file, not an indexed one, and while NDFS can already READ contiguous files
@@ -747,12 +747,12 @@ evidence in that output. Losing it turns them into bare pass/fail.
 **17 test files depend on the pcap corpus**, and 14 of them contain 33 sites that log "skipping" and
 **pass** when the corpus is absent.
 
-The corpus lives at `E:\Dev\Ronny\X25Emulator\pcap` - **outside both repositories**, checked into
+The corpus lives at `X25Emulator:pcap` - **outside both repositories**, checked into
 neither. Discovery walks up from `AppContext.BaseDirectory` looking for `X25Emulator\pcap`, with an
 `XMSG_PCAP_DIR` override.
 
 Good news on the mechanics: **the discovery still works after the move.** `NDInsight`, `RetroFS` and
-`X25Emulator` are all siblings under `E:\Dev\Ronny`, so the walk-up reaches the same parent from either
+`X25Emulator` are all siblings in one parent folder, so the walk-up reaches the same parent from either
 tree, and the env-var override covers anything else. No path changes needed.
 
 The problem is the silent pass. These tests are, in this document's own words, "the only thing keeping

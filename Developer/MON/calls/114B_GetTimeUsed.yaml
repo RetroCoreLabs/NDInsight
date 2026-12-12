@@ -98,7 +98,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: implemented
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_114B_GetTimeUsed.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_114B_GetTimeUsed.c
   last_updated: '2026-12-03'
 
   note: >-
@@ -131,7 +131,7 @@ emulation:
         RSIO, 422B GSWSP, 41B ROBJE, 76B SETBS, 62B RMAX, 73B SMAX, 504B DVOUTS,
         503B DVINST) before its banner and "Cat-500:" prompt. It does not appear
         to act on the value; a pinned 0 does not stop it.
-      note: 'Source: /home/ronny/repos/nd500x/docs/CAT500_UECOM_CSHARP_HANDOFF.md Part C.'
+      note: 'Source: nd500x/docs/CAT500_UECOM_CSHARP_HANDOFF.md Part C.'
 
   return_contract:
     success: 'K flag cleared; TimeUsed in W1 (I1): the CPU time of the calling program''s machine. 0 when nothing ran.'
@@ -151,7 +151,7 @@ emulation:
       is a config figure, so ND-500 times are only as right as that figure.
     - >-
       An audited but NOT-APPLIED correction is recorded in
-      /home/ronny/repos/nd500x/docs/MON_CSHARP_SYNC_HANDOFF.md PART C: "114B
+      nd500x/docs/MON_CSHARP_SYNC_HANDOFF.md PART C: "114B
       TUSED: optional byte-proven entry arg-check that returns error selector 147
       on mismatch." nd500x performs no argument check at all. The selector 147
       has not been cross-checked against the Appendix A error table here.
@@ -159,10 +159,10 @@ emulation:
       The TUSED worker body is carved but was not decoded for this note.
     - >-
       Not yet audited against the carve - listed under "NOT yet audited vs carve"
-      in /home/ronny/repos/nd500x/docs/HANDOFF_MON_COMPLETENESS.md.
+      in nd500x/docs/HANDOFF_MON_COMPLETENESS.md.
 
   sources:
-    - doc: '/mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/114B-GetTimeUsed/README.md'
+    - doc: 'tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/114B-GetTimeUsed/README.md'
       note: 'MCTAB[114B] = TUSED = 041303B, worker carved in 003-S3CP.'
     - doc: ndmonlib/src/support/mon_session.c
       note: 'mon_cpu_executed, mon_cpu_rate_set, mon_cpu_time_units.'

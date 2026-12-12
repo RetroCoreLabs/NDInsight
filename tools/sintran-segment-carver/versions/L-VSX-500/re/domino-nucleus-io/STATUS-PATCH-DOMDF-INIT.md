@@ -7,7 +7,7 @@ blindly - integrate.
 ## New facts (all [V] unless tagged)
 
 - **S0-2 ANSWERED.** DOMDF initializer located and byte-verified:
-  `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\domino-nucleus-io\DOMDF-INITIALIZER-CARVE.md`
+  `tools\sintran-segment-carver\versions\L-VSX-500\re\domino-nucleus-io\DOMDF-INITIALIZER-CARVE.md`
   + annotated listing `a-domdf-init-006-s3fs.txt`.
 - The initializer is the FILSYS DOMINO pool/port module in **006-S3FS
   (= 012-S3SFS, identical), VA 133203-137000, base 026000B** - 35 L07

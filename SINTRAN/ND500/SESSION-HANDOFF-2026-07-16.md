@@ -3,7 +3,7 @@
 Handoff for continuing the ND-500 monitor/swapper reverse-engineering and the SINTRAN
 MON-call ground-truth work that feeds the nd500x emulator. All paths absolute.
 
-Repo root: `/mnt/e/Dev/Ronny/NDInsight` (Windows `E:\Dev\Ronny\NDInsight`).
+Repo root: `NDInsight` (Windows `NDInsight`).
 Original binary package (external, DO NOT WRITE): `/mnt/d/ND/500/ND-500(0) System Package for SINTRAN IIIVSX L/`.
 
 ---
@@ -11,7 +11,7 @@ Original binary package (external, DO NOT WRITE): `/mnt/d/ND/500/ND-500(0) Syste
 ## 1. What was delivered this session (all on disk)
 
 ### ND-500/5000 MONITOR J04 (the ND-100-side operator front end)
-- `/mnt/e/Dev/Ronny/NDInsight/SINTRAN/ND500/nd-500-mon/` (315 files) - disassembly, full analysis
+- `SINTRAN/ND500/nd-500-mon/` (315 files) - disassembly, full analysis
   (`nd-500-mon-j04.prog.md`, now 1530 lines with the bank-2 command table), big-endian bank images
   for Ghidra, recovered symbol residue, control-store/DMA debug handoff, bring-up feedback, and
   `mon60-callers/` = INDEX + SUBFUNCTION-TABLE + **101 per-subfunction folders** (each .asm + .pseudo.c + README).
@@ -19,28 +19,28 @@ Original binary package (external, DO NOT WRITE): `/mnt/d/ND/500/ND-500(0) Syste
   `MON 60` at `146256B`. Front door = `MON 60`/N500M -> FPT2ENTRY ("ENTER ND-500 SYSTEM MONITOR") -> 5MPM.
 
 ### ND-500 swapper domain (SWAPPER-K01)
-- `/mnt/e/Dev/Ronny/NDInsight/SINTRAN/ND500/swapper/` - `swapper-k01-deep-analysis.md` (role + gates),
+- `SINTRAN/ND500/swapper/` - `swapper-k01-deep-analysis.md` (role + gates),
   `swapper-k01-handlers.md` (the 29-entry function-code table decoded), pseg/dseg analyses, binaries.
 - Role (byte-proven): ND-500-side paging/swap worker DOMAIN, a CLIENT of SINTRAN (RIOM DMA intake,
   29-way private dispatch on a function code, MON 377B = segment-31 monitor call 255 = N5SWAP trapped OUTWARD).
 - Routing: the function code (DSEG `0x240B8`, index `0..0o34` = 0..28) is carried by SWMSG field **SWPST**
-  (`SWPFU` refuted). ND-100 side in `/mnt/e/Dev/Ronny/NDInsight/SINTRAN/ND500/ND500-SWAPPER-ANALYSIS.md` section 12.
+  (`SWPFU` refuted). ND-100 side in `SINTRAN/ND500/ND500-SWAPPER-ANALYSIS.md` section 12.
 
 ### Bus-interface validation (for the RetroCore CPU-connect goal)
-- `/mnt/e/Dev/Ronny/NDInsight/SINTRAN/ND500/ND500-BUS-INTERFACE-VALIDATION.md` - 3 contradictions in the
+- `SINTRAN/ND500/ND500-BUS-INTERFACE-VALIDATION.md` - 3 contradictions in the
   reference doc, gap list, and a 7-row emulator bring-up checklist. Crash fix stated as a PROVEN identity:
   the emulator's TAG-OUT DMA must route through the SAME physical-address logic it already uses for
   `LDATX`/`LDDTX`/`STATX` (both reach the same 5MPM mailbox word) - not a separate `bank*0x10000` calc.
   See also the control-store/DMA crash handoff under `nd-500-mon/`.
 
 ### SINTRAN MON-call ground truth for nd500x (the "5 questions" + device-0)
-- `/mnt/e/Dev/Ronny/NDInsight/SINTRAN/ND500/CARVE-ANSWERS-Q1-Q3-DEVICE0-CMDBUF.md` and `-Q4-Q5-RSIO-DESCF.md`.
+- `SINTRAN/ND500/CARVE-ANSWERS-Q1-Q3-DEVICE0-CMDBUF.md` and `-Q4-Q5-RSIO-DESCF.md`.
 - The prior "NOT FOUND in NPL" answers were a search-scope error: the NPL tree is the `s3vs-4` build,
   missing the workers; the L07 CARVE has them. Segment-layer map (INBT/M1/CPNT/RSIO/DESCF -> segments-ref .asm).
 
 ### Repo hygiene
 - All absolute repo paths converted to repo-relative (54 files); superseded swapper docs moved to
-  `/mnt/e/Dev/Ronny/NDInsight/SINTRAN/ND500/old/`; hub `ND500-STATUS-AND-INDEX.md` and READMEs updated.
+  `SINTRAN/ND500/old/`; hub `ND500-STATUS-AND-INDEX.md` and READMEs updated.
 - Everything is UNCOMMITTED on branch `xmsg-protocol-docs-and-library` (checkpoint commit `d834435` swept an
   earlier batch; the rest is working-tree). "Clean up commits later" per the user.
 
@@ -71,13 +71,13 @@ ND-500 linker's post-CR reads at `1B INBT @ B004E759` (no ND-100 guest needed). 
 with "args + single CR at line end", that is a write-side-vs-read-side divergence to reconcile against the carve.
 
 All of the above (Q4 byte-proof, the two-sentinel split, CR-termination) is recorded in the `nd500-mon` skill
-(`/home/ronny/.claude/skills/nd500-mon/SKILL.md`).
+(`~/.claude/skills/nd500-mon/SKILL.md`).
 
 ---
 
 ## 3. Collaboration with the nd500x CPU/emulator team
 
-- nd500x (`/home/ronny/repos/nd500x`) emulates the ND-500 side and services SINTRAN MON calls in `libmon`.
+- nd500x (`~/repos/nd500x`) emulates the ND-500 side and services SINTRAN MON calls in `libmon`.
   This session I acted as the CARVER (L07 byte-truth) feeding their handler work.
 - **Skill co-ownership split (agreed):** on `nd500-mon/SKILL.md`, the carver owns the carve / SINTRAN-truth
   sections (device 0 / INBT / command buffer / sentinels / MON contracts); the nd500x team owns the

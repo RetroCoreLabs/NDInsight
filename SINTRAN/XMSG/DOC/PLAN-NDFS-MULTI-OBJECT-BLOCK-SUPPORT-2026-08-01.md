@@ -4,8 +4,8 @@ Scope requested: read more than 1000 files in a user area, create more than 1000
 adding (and possibly removing) object blocks, unit tests that exercise all of it, and per-user
 block metadata surfaced in the RetroCommander UI.
 
-Applies to all four implementations: `E:\Dev\Ronny\norskdata-ndfs` (C, Python, TypeScript) and
-`E:\Dev\Ronny\RetroFS\src\RetroFS.NDFS` (C#), plus the RetroCommander UI.
+Applies to all four implementations: `norskdata-ndfs` (C, Python, TypeScript) and
+`RetroFS:src\RetroFS.NDFS` (C#), plus the RetroCommander UI.
 
 Ground truth: [NDFS-OBJECT-BLOCKS-DECODED-2026-08-01.md](NDFS-OBJECT-BLOCKS-DECODED-2026-08-01.md).
 Already landed: byte 47 is parsed, written and documented in all four ports; the three

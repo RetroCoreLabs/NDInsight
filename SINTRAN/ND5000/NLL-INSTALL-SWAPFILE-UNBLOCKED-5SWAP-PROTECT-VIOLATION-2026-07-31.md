@@ -1,12 +1,12 @@
 # LINKAGE-LOADER install: swap file unblocks the load, then 5SWAP takes a protect violation
 
 Date: 2026-07-31. All results below are from live runs of
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests\ND100\Nd100SintranNd5000OctobusBootHarnessTests.cs`
+`RetroCore:Emulated.Tests\ND100\Nd100SintranNd5000OctobusBootHarnessTests.cs`
 (test `Nd500SwapFile_CreateAndDefine_Capture`), with
 `RETROCORE_NLL_FLOPPY=1` and `RETROCORE_ND5000_RUNTHREAD=1`.
 
 Transcript of record:
-`C:\Users\ronny\AppData\Local\Temp\retrocore-nd5000-octobus\sintran-octobus-capture-nd500-swapfile.txt`
+`%LOCALAPPDATA%\Temp\retrocore-nd5000-octobus\sintran-octobus-capture-nd500-swapfile.txt`
 
 ---
 
@@ -292,7 +292,7 @@ consistent with the trap report being all zeros and with `trapsPosted=0`.
 
 ### The 7-argument call, identified in the swapper's own code
 
-`E:\Dev\Ronny\NDInsight\SINTRAN\ND500\swapper\swapper-k01-pseg.asm:3325`:
+`SINTRAN\ND500\swapper\swapper-k01-pseg.asm:3325`:
 
 ```
 1000023503: r:=          @b.100
@@ -535,7 +535,7 @@ data never arrived where the swapper reads it?
 ### Trap for the unwary: the pack is mounted IN MEMORY
 
 After a full run the working pack
-`C:\Users\ronny\AppData\Local\Temp\retrocore-nd5000-octobus\BIGDISK0-L.IMG` is
+`%LOCALAPPDATA%\Temp\retrocore-nd5000-octobus\BIGDISK0-L.IMG` is
 **byte-identical to the pristine source** - `cmp` reports no differences at all,
 even though `CREATE-FILE SWAP-FILE-0:SWAP` demonstrably succeeded and
 `LIST-FILES` showed the file.
@@ -706,10 +706,10 @@ dispatch table** (open question 9) so the RECOVER-DOMAIN handler can be located 
 all. The binary and symbol tables:
 
 ```
-E:\Dev\Ronny\NDInsight\SINTRAN\ND500\nd-500-mon\nd-500-mon-j04-bank1.bin
-E:\Dev\Ronny\NDInsight\SINTRAN\ND500\nd-500-mon\nd-500-mon-j04-bank2.bin
-E:\Dev\Ronny\NDInsight\SINTRAN\ND500\nd-500-mon\nd-500-mon-j04-symtab1.sym
-E:\Dev\Ronny\NDInsight\SINTRAN\ND500\nd-500-mon\nd-500-mon-j04.prog.asm
+SINTRAN\ND500\nd-500-mon\nd-500-mon-j04-bank1.bin
+SINTRAN\ND500\nd-500-mon\nd-500-mon-j04-bank2.bin
+SINTRAN\ND500\nd-500-mon\nd-500-mon-j04-symtab1.sym
+SINTRAN\ND500\nd-500-mon\nd-500-mon-j04.prog.asm
 ```
 
 ### Oracle status (checked 2026-07-31)

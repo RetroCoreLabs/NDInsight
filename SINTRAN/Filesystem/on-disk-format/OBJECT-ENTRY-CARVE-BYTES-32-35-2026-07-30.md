@@ -30,29 +30,29 @@ per-file reserving user, (4) is the OWN access tier 3 bits or 5 bits.
 
 ## 2. What was searched
 
-- `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\` - the 45 NPL files and the 3 symbol
+- `SINTRAN\NPL-SOURCE\` - the 45 NPL files and the 3 symbol
   sets. Searched for `OBJENT`, `OBJE`, `OBJIN`, `OBIND`, `USIND`, `FILNO`, file index.
   **Result: no object-entry field layout.** The FILSYS symbol tables list the
   routines (`CROBJ=063726`, `DLOBJ=064146`, `WOBJE=055750`, `COBJE=061502`,
   `ROBJE=055566`) but carry no field-offset symbols. The NPL tree is monitor part 2
   and does not contain the file-system module source.
-  See `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\L07\FILSYS-SYMBOLS.SYMB.TXT`
+  See `SINTRAN\NPL-SOURCE\SYMBOLS\L07\FILSYS-SYMBOLS.SYMB.TXT`
   lines 391, 413-416, 957, 1175, 1876, 2461, 2614.
-- `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\segments-ref\006-S3FS\006-S3FS.asm`
+- `tools\sintran-segment-carver\versions\L-VSX-500\re\segments-ref\006-S3FS\006-S3FS.asm`
   - read the `CROBJ` body at line 15653 (address `063726B`) and the `DLOBJ` body at
   line 15774 (address `064146B`). Both are PLANC output using B-relative local frames
   and indirect calls through a tail pointer table, so the field stores are not
   directly legible without resolving the pool words. **I did not extract field
   offsets from the disassembly** and I am not going to claim any. See section 5.
-- `E:\Dev\Ronny\NDInsight\SINTRAN\Filesystem\code-logic\s3fs-code-map.md` and
-  `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\mon-analysis\41B-ReadObjectEntry\README.md`
+- `SINTRAN\Filesystem\code-logic\s3fs-code-map.md` and
+  `tools\sintran-segment-carver\versions\L-VSX-500\re\mon-analysis\41B-ReadObjectEntry\README.md`
   - routine map and the MON 41 carve. Neither documents the field layout.
-- `E:\Dev\Ronny\NDInsight\Developer\MON\calls\215B_GetObjectEntry.yaml` and
+- `Developer\MON\calls\215B_GetObjectEntry.yaml` and
   `216B_SetObjectEntry.yaml` - both say "See appendix C". **That pointer is what
   broke the problem open.**
-- `E:\Dev\Ronny\NDInsight\Reference-Manuals\ND-860228-2-EN SINTRAN III Monitor Calls.md`
+- `Reference-Manuals\ND-860228-2-EN SINTRAN III Monitor Calls.md`
   APPENDIX C: FILE SYSTEM ENTRIES.
-- `E:\Dev\Ronny\NDInsight\Operations\SINTRAN\ND-30.003.007 EN SINTRAN III System Supervisor.md`
+- `Operations\SINTRAN\ND-30.003.007 EN SINTRAN III System Supervisor.md`
   appendix F.6 Object Entry, and the worked `@DUMP-OBJECT-ENTRY` example in the
   Preventive Maintenance chapter.
 
@@ -62,7 +62,7 @@ per-file reserving user, (4) is the OWN access tier 3 bits or 5 bits.
 
 ### 3.1 Appendix C of the Monitor Calls manual - a byte-indexed layout table
 
-`E:\Dev\Ronny\NDInsight\Reference-Manuals\ND-860228-2-EN SINTRAN III Monitor Calls.md`
+`Reference-Manuals\ND-860228-2-EN SINTRAN III Monitor Calls.md`
 line 28839 opens `# APPENDIX C: FILE SYSTEM ENTRIES`. The object-entry table starts at
 line 28896. This table is indexed in **BYTES**, not words - it says so in its column
 header (`| BYTE | OBJECT INFORMATION |`) and its rows run 0:1 through 60:63, i.e. 64
@@ -95,7 +95,7 @@ There is **no file-type code byte anywhere in the entry.**
 
 ### 3.2 The System Supervisor manual, appendix F.6 - the same entry, word-indexed
 
-`E:\Dev\Ronny\NDInsight\Operations\SINTRAN\ND-30.003.007 EN SINTRAN III System Supervisor.md`
+`Operations\SINTRAN\ND-30.003.007 EN SINTRAN III System Supervisor.md`
 line 16149 `# F.6 Object Entry`. Its word table (line 16157 onward) is **OCR-damaged**:
 the word-number column mixes octal and decimal, and the values `22B` and `24B` each
 appear twice. Do not use that column. Two things in F.6 are clean and decisive:
@@ -193,7 +193,7 @@ dump label at line 13707 is the two-part `MAIN DIR INDEX / USER INDEX OF RESERVI
 USER`). Which half holds which is **INFERRED but strongly supported**: the same
 Monitor Calls manual packs a directory/user index pair the same way for MON 215B and
 216B - `LDT INDEX %Left byte: Dir index. Right byte: User index.`
-(`E:\Dev\Ronny\NDInsight\Developer\MON\calls\215B_GetObjectEntry.yaml`, the `mac`
+(`Developer\MON\calls\215B_GetObjectEntry.yaml`, the `mac`
 example). Left byte is the high byte. So byte 32 = directory index, byte 33 = user
 index.
 
@@ -308,10 +308,10 @@ Yes. All four share one wrong field, and the C# has a second one.
 
 | file | line | code |
 |------|------|------|
-| `E:\Dev\Ronny\norskdata-ndfs\ndfs-c\src\object_entry.c` | 65 | `out->file_type = data[offset + 32];` |
-| `E:\Dev\Ronny\norskdata-ndfs\ndfs-py\src\ndfs\object_entry.py` | 180 | `entry.file_type = data[offset + 32]` |
-| `E:\Dev\Ronny\norskdata-ndfs\ndfs-ts\src\object-entry.ts` | 146 | `entry.fileType = data[offset + 32];` |
-| `E:\Dev\Ronny\RetroFS\src\RetroFS.NDFS\Elements\ObjectEntry.cs` | 271 | `entry.FileType = data[offset + 32];` |
+| `norskdata-ndfs:ndfs-c\src\object_entry.c` | 65 | `out->file_type = data[offset + 32];` |
+| `norskdata-ndfs:ndfs-py\src\ndfs\object_entry.py` | 180 | `entry.file_type = data[offset + 32]` |
+| `norskdata-ndfs:ndfs-ts\src\object-entry.ts` | 146 | `entry.fileType = data[offset + 32];` |
+| `RetroFS:src\RetroFS.NDFS\Elements\ObjectEntry.cs` | 271 | `entry.FileType = data[offset + 32];` |
 
 Byte 32 is the main directory index of the reserving user. The 0=DATA / 1=PROG /
 2=SYMB / 3=TEXT mapping (`ObjectEntry.cs` lines 167-176, and the equivalents) is not
@@ -328,7 +328,7 @@ preserved raw bytes, which limits the damage to entries built from scratch.
 
 ### 6.2 `UserIndexOfReservingUser` reading byte 34 - WRONG in the C#
 
-`E:\Dev\Ronny\RetroFS\src\RetroFS.NDFS\Elements\ObjectEntry.cs` line 299:
+`RetroFS:src\RetroFS.NDFS\Elements\ObjectEntry.cs` line 299:
 
 ```csharp
 entry.UserIndexOfReservingUser = data[offset + 34];
@@ -379,11 +379,11 @@ be upgraded to VERIFIED, with the object-block qualification in 3.4 Q1 added.
 
 | what | full path | locator |
 |------|-----------|---------|
-| Appendix C, object entry byte table | `E:\Dev\Ronny\NDInsight\Reference-Manuals\ND-860228-2-EN SINTRAN III Monitor Calls.md` | appendix at line 28839, object table at line 28896, user entry at line 28866 |
-| Appendix F.6, object entry | `E:\Dev\Ronny\NDInsight\Operations\SINTRAN\ND-30.003.007 EN SINTRAN III System Supervisor.md` | line 16149; version-pointer split line 16247; reserving-user line 16241 |
+| Appendix C, object entry byte table | `Reference-Manuals\ND-860228-2-EN SINTRAN III Monitor Calls.md` | appendix at line 28839, object table at line 28896, user entry at line 28866 |
+| Appendix F.6, object entry | `Operations\SINTRAN\ND-30.003.007 EN SINTRAN III System Supervisor.md` | line 16149; version-pointer split line 16247; reserving-user line 16241 |
 | Real annotated `@DUMP-OBJECT-ENTRY` | same file | lines 13697-13725 (second example), 13667-13671 (first example) |
-| MON 215B/216B, "see appendix C", INDEX byte packing | `E:\Dev\Ronny\NDInsight\Developer\MON\calls\215B_GetObjectEntry.yaml`, `216B_SetObjectEntry.yaml` | `mac` example |
-| FILSYS symbols | `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\L07\FILSYS-SYMBOLS.SYMB.TXT` | lines 391, 413-416, 957, 1175, 1876, 2461, 2614 |
-| S3FS disassembly (opened, no field data extracted) | `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\segments-ref\006-S3FS\006-S3FS.asm` | `CROBJ` line 15653, `DLOBJ` line 15774 |
-| Existing format notes | `E:\Dev\Ronny\NDInsight\SINTRAN\Filesystem\on-disk-format\object-entry.md` | sections 2, 4.1-4.5 |
-| Implementations | `E:\Dev\Ronny\norskdata-ndfs\ndfs-c\src\object_entry.c` (65), `E:\Dev\Ronny\norskdata-ndfs\ndfs-py\src\ndfs\object_entry.py` (180), `E:\Dev\Ronny\norskdata-ndfs\ndfs-ts\src\object-entry.ts` (146), `E:\Dev\Ronny\RetroFS\src\RetroFS.NDFS\Elements\ObjectEntry.cs` (271, 299, 412) | as noted |
+| MON 215B/216B, "see appendix C", INDEX byte packing | `Developer\MON\calls\215B_GetObjectEntry.yaml`, `216B_SetObjectEntry.yaml` | `mac` example |
+| FILSYS symbols | `SINTRAN\NPL-SOURCE\SYMBOLS\L07\FILSYS-SYMBOLS.SYMB.TXT` | lines 391, 413-416, 957, 1175, 1876, 2461, 2614 |
+| S3FS disassembly (opened, no field data extracted) | `tools\sintran-segment-carver\versions\L-VSX-500\re\segments-ref\006-S3FS\006-S3FS.asm` | `CROBJ` line 15653, `DLOBJ` line 15774 |
+| Existing format notes | `SINTRAN\Filesystem\on-disk-format\object-entry.md` | sections 2, 4.1-4.5 |
+| Implementations | `norskdata-ndfs:ndfs-c\src\object_entry.c` (65), `norskdata-ndfs:ndfs-py\src\ndfs\object_entry.py` (180), `norskdata-ndfs:ndfs-ts\src\object-entry.ts` (146), `RetroFS:src\RetroFS.NDFS\Elements\ObjectEntry.cs` (271, 299, 412) | as noted |

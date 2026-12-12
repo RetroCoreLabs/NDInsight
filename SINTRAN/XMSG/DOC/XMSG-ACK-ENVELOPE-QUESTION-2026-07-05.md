@@ -103,7 +103,7 @@ continuous S_ack envelope model above.
 
 ## Available captures
 
-All decoded .md alongside each .pcapng in E:\Dev\Ronny\X25Emulator\pcap. The decisive one here is
+All decoded .md alongside each .pcapng in X25Emulator:pcap. The decisive one here is
 multiple-connect-100-to102-and-then-reboot-and-connect-again.pcapng (379 FCS-valid frames, 2
 back-to-back sessions then a reboot). Our C# decoder round-trips all of them byte-identical, and
 EnvelopeConformanceTests proves ComputeCounter/DeriveChannel reproduce every DATA frame's

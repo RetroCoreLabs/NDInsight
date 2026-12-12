@@ -23,7 +23,7 @@ here, because guessing them is how this project has lost time before.
 **VERIFIED** ([XMSG-RETROFS-MIGRATION-PLAN-2026-07-29.md](XMSG-RETROFS-MIGRATION-PLAN-2026-07-29.md)
 section 2): the 64-byte record the COSMOS file server returns for each directory entry **is the
 SINTRAN on-disk object entry, shipped verbatim** - checked field by field against
-`E:\Dev\Ronny\RetroFS\src\RetroFS.NDFS\Elements\ObjectEntry.cs`, every offset agreeing.
+`RetroFS:src\RetroFS.NDFS\Elements\ObjectEntry.cs`, every offset agreeing.
 
 That single fact answers the "do we need a metadata file per folder?" question, and it answers it
 harder than expected: **a plain Windows folder does not contain enough information to answer a

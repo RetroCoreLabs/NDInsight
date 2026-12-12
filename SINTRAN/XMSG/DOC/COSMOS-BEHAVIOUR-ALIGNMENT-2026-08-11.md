@@ -1,6 +1,6 @@
 # Aligning our FA code with what COSMOS actually does - running notes
 
-Full path: `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\COSMOS-BEHAVIOUR-ALIGNMENT-2026-08-11.md`
+Full path: `SINTRAN\XMSG\DOC\COSMOS-BEHAVIOUR-ALIGNMENT-2026-08-11.md`
 
 Started 2026-08-11. This is a running note, not a finished analysis. It records what has been
 MEASURED against real captures, what is only a hypothesis, and what could not be checked yet.
@@ -162,7 +162,7 @@ DEMAND OK
 
 **Inputs.** D100 mounts `BIGDISK0-K-100.IMG` on `bd0` - read from `F:\RC\RonnyTest\HDLC1\RetroCore.ini`,
 not assumed; several other images sit in that folder and are commented out. `ndtool.exe` is at
-`E:\Dev\Ronny\norskdata-ndfs\ndfs-c\build_win\ndtool.exe` (underscore in `build_win`).
+`norskdata-ndfs:ndfs-c\build_win\ndtool.exe` (underscore in `build_win`).
 
 **CAUTION.** D100 is running and writing to that image (its timestamp moves). COPY the image
 before extracting, or extract while the machine is stopped - do not read a pack underneath a live

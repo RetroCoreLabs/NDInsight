@@ -25,7 +25,7 @@ fullest set** and the folder to read from / extend for L07 work - see
 - `sintran-segment-carver/EXTRACTING-RESIDENT-CODE.md` - the memory-resident code/data the segment
   carver cannot produce (raw NDFS block extraction; PIT-overlay resolution; live-DAP capture).
 
-**Everything stays under `E:\Dev\Ronny\NDInsight\`.** The status-of-record docs the carving updates
+**Everything stays under `NDInsight`.** The status-of-record docs the carving updates
 are `../SINTRAN/CARVING-HANDOFF.md` (ND-100) and `../SINTRAN/ND500/ND500-STATUS-AND-INDEX.md` (ND-500).
 
 ## The two are complementary — read them together

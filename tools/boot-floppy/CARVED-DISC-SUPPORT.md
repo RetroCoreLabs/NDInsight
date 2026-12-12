@@ -1,6 +1,6 @@
 # Disc support in SINTRAN III — answered from CARVED SYSTEM DATA
 
-Full path: `E:\Dev\Ronny\NDInsight\tools\boot-floppy\CARVED-DISC-SUPPORT.md`
+Full path: `tools\boot-floppy\CARVED-DISC-SUPPORT.md`
 
 **Scope rule for this document:** every statement is derived from *carved system
 data* — carved segment binaries, the resident common-code image, the SINTRAN
@@ -14,7 +14,7 @@ words quoted) or **[INFERRED]** (reasoning shown). Where nothing was found the
 document says **NOT FOUND**.
 
 Companion tool written for this analysis:
-`E:\Dev\Ronny\NDInsight\tools\boot-floppy\tools\find_disc_layout_table.py`
+`tools\boot-floppy\tools\find_disc_layout_table.py`
 
 ---
 
@@ -36,7 +36,7 @@ Companion tool written for this analysis:
 ### 1.1 Record layout
 
 The layout is documented in the recovered source listing
-`E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\s3vs-4.symb`, listing address
+`SINTRAN\NPL-SOURCE\s3vs-4.symb`, listing address
 `040752` (lines 19568-19582), quoted literally:
 
 ```
@@ -398,7 +398,7 @@ Two distinct mechanisms exist, and they must not be conflated.
 ### 3.1 Off-line: the `)9BYTT` MACM generation stream
 
 Already verified in this project and documented in
-`E:\Dev\Ronny\NDInsight\tools\boot-floppy\device-geometry.md`. Not repeated here.
+`tools\boot-floppy\device-geometry.md`. Not repeated here.
 
 ### 3.2 On-line: what the *carved kernel itself* does — `SINTR` cold start
 
@@ -993,17 +993,17 @@ No source image was modified; every read in this analysis was read-only.
 
 ## 9. Provenance
 
-* Carved binaries: `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\{K,L,M}-VSX-500\segments\*.bin`, `…\resident\*.bin`
+* Carved binaries: `tools\sintran-segment-carver\versions\{K,L,M}-VSX-500\segments\*.bin`, `…\resident\*.bin`
 * Disassemblies: `…\versions\L-VSX-500\re\segments-ref\065-S3SIPIT\065-S3SIPIT.asm`, `…\006-S3FS\006-S3FS.asm`
 * Prior byte-verified carves relied on: `…\versions\L-VSX-500\re\kernel-carving\SCSI-DISKLAYER-COMPLETE\README.md`, `…\SCSI-DRIVER-COMPLETE\`, `…\SMD-DRIVER-BASELINE\README.md`
-* Symbol tables: `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\{K03,L07,M06}\*.SYMB.TXT`
-* Recovered source listings (naming/comments only, always cross-checked): `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\s3vs-4.symb`, `…\NPL\PH-P2-OPPSTART.NPL`, `…\NPL\IP-P2-DISK-START.NPL`, `…\NPL\IP-P2-SCSI-DISK.NPL`
+* Symbol tables: `SINTRAN\NPL-SOURCE\SYMBOLS\{K03,L07,M06}\*.SYMB.TXT`
+* Recovered source listings (naming/comments only, always cross-checked): `SINTRAN\NPL-SOURCE\s3vs-4.symb`, `…\NPL\PH-P2-OPPSTART.NPL`, `…\NPL\IP-P2-DISK-START.NPL`, `…\NPL\IP-P2-SCSI-DISK.NPL`
 * Device-name table: `…\versions\L-VSX-500\segments\101-S3DNAM.bin` (+ `100-S3SDNAM.bin`), `…\M-VSX-500\segments\101-S3DNAM.bin`, `…\K-VSX-500\segments\006-S3FS.bin`
 * Command tables / strings: `…\segments\003-S3CP.bin` (K: `003-S3COM.bin`), `005-S3ERRS.bin`, `006-S3FS.bin`, `014-S3ERRP.bin`, `070-S3SSM.bin` / `071-S3SM.bin`, `037-S3RTD.bin`
-* Generation switches: `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\{K03,L07,M06}\LIBRARY-MARKS.SYMB.TXT`
+* Generation switches: `SINTRAN\NPL-SOURCE\SYMBOLS\{K03,L07,M06}\LIBRARY-MARKS.SYMB.TXT`
 * Live listings: `…\versions\{K,L}-VSX-500\inputs\list-segment.txt`, `list-rt-programs.txt`
-* Tool: `E:\Dev\Ronny\NDInsight\tools\boot-floppy\tools\find_disc_layout_table.py`
+* Tool: `tools\boot-floppy\tools\find_disc_layout_table.py`
 
 No file under `D:\ND\`, no `.img`/`.image`, and no carved binary was modified.
-Nothing was written outside `E:\Dev\Ronny\NDInsight\tools\boot-floppy\` and the
+Nothing was written outside `tools\boot-floppy\` and the
 session scratchpad. `INSTALL-PROCEDURE.md` was not touched.

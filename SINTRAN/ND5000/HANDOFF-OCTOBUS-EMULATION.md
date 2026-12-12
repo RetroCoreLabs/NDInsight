@@ -14,7 +14,7 @@ frame/card/ACCP layer is DONE and verified; the shared-memory mailbox layer is N
 
 ## 2. Current state (all verified working 2026-07-16)
 
-### Code — `E:\Dev\Repos\Ronny\RetroCore` (branch `ethernet-ii-controller-fixes`, UNCOMMITTED)
+### Code — `RetroCore` (branch `ethernet-ii-controller-fixes`, UNCOMMITTED)
 
 | File | Status |
 |---|---|
@@ -46,7 +46,7 @@ Implement the X500DF per-CPU extension. Spec: `..\ND500\ND500-BUS-INTERFACE-REFE
 X5SEMA (offset 0, test-and-set semaphore, TSET=140123/TSETP=140516 semantics, owner word X5RES=47, -1 = ND-100), X5HEN=3 / X5FYL=4 / X5MXF=5 (FIFO head/fill/max), X5FIF=6 (element array). Backed by the same MPM RAM the ND-500 reaches via bit-31 addresses (`IND500Cpu.SetMpmMemory`). Model on the existing `NDSharedMemory` / `NDBusND500IF` patterns — load the **nd-500-bus-interface skill** for the 3022-generation equivalents.
 
 **UPDATE 2026-07-17 (from the microcode session's lossless B30 verification —
-`E:\Dev\Ronny\ND5000UC\microcode\MAILBOX-MICROCODE-PSEUDOCODE.md` §3.10 and
+`nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md` §3.10 and
 `..\ND500\MICROCODE-ANSWER-INIT-SAMSON-AND-13B-2026-07-17.md`):**
 - [V] The 5800 microcode's message base is START_MESS = 0o20000 (+ per-CPU offset,
   patch constants SAMSON_CPU/OFFSET); during INIT_SAMSON, SYS_DATAF (025630) READS
@@ -67,7 +67,7 @@ X5SEMA (offset 0, test-and-set semaphore, TSET=140123/TSETP=140516 semantics, ow
 
 **RE-CORRECTED 2026-07-17 per the architect session (GIVEINT decoded). Where this brief
 disagrees with `..\ND500\ND500-MICROCODE-INTEGRATION-ARCHITECTURE-2026-07-16.md` §7.2 or
-`E:\Dev\Ronny\ND5000UC\microcode\MAILBOX-MICROCODE-PSEUDOCODE.md` §3.1b, THOSE WIN.**
+`nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md` §3.1b, THOSE WIN.**
 
 Activation (ND-100 -> ND-5000): SINTRAN links the message into the ex-queue at X5BEX
 (per-CPU extension block word 0), clears X5ACT (0 = work); kick frame is the PREEMPT path
@@ -128,15 +128,15 @@ Generate TRAP_OCBM-format reports from the station: CPU-available 202B (makes SI
 
 | What | Where |
 |---|---|
-| Master protocol reference | `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\OCTOBUS-ND100-ND5000-REFERENCE.md` |
-| Microcode catalog | `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\ND5800-MICROCODE-ACCP-OCTOBUS-CATALOG.md` |
-| Mailbox/FIFO spec | `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-BUS-INTERFACE-REFERENCE.md` §6.5, §7.5 |
-| MON 60 table + driver | `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-BUS-OCTOBUS-HW-INTERFACE.md` |
-| Carved driver bodies | `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\segments-ref\026-S3IMPIT\026-S3IMPIT.asm` |
-| NPL sources | `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\` (PH-P2-OPPSTART, MP-P2-N500, 5P-P2-MON60) |
-| Hardware manual | `E:\Dev\Ronny\ND5000UC\manual\ND-05.020.01 EN ND-5000 Hardware Description.md` (ch. 5 + App. 2) |
-| Microcode disassemblies | `E:\Dev\Ronny\ND5000UC\microcode\MICRO-5800-B30.md` / `-A30.md` (lossless since ND5000UC commit a91dff4) |
-| Mailbox servicer pseudo-C (microcode session) | `E:\Dev\Ronny\ND5000UC\microcode\MAILBOX-MICROCODE-PSEUDOCODE.md` — N5STA protocol, MICFU dispatch, 13B/14B field layout, §3.10 verified offsets |
-| INIT_SAMSON / 13B answer memo | `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\MICROCODE-ANSWER-INIT-SAMSON-AND-13B-2026-07-17.md` |
-| Emulator + tests | `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\` + `Emulated.Tests.ND100\ControllerOctobus\` |
+| Master protocol reference | `SINTRAN\ND5000\OCTOBUS-ND100-ND5000-REFERENCE.md` |
+| Microcode catalog | `SINTRAN\ND5000\ND5800-MICROCODE-ACCP-OCTOBUS-CATALOG.md` |
+| Mailbox/FIFO spec | `SINTRAN\ND500\ND500-BUS-INTERFACE-REFERENCE.md` §6.5, §7.5 |
+| MON 60 table + driver | `SINTRAN\ND500\ND500-BUS-OCTOBUS-HW-INTERFACE.md` |
+| Carved driver bodies | `tools\sintran-segment-carver\versions\L-VSX-500\re\segments-ref\026-S3IMPIT\026-S3IMPIT.asm` |
+| NPL sources | `SINTRAN\NPL-SOURCE\NPL\` (PH-P2-OPPSTART, MP-P2-N500, 5P-P2-MON60) |
+| Hardware manual | `nd5000uc:manual\ND-05.020.01 EN ND-5000 Hardware Description.md` (ch. 5 + App. 2) |
+| Microcode disassemblies | `nd5000uc:microcode\MICRO-5800-B30.md` / `-A30.md` (lossless since ND5000UC commit a91dff4) |
+| Mailbox servicer pseudo-C (microcode session) | `nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md` — N5STA protocol, MICFU dispatch, 13B/14B field layout, §3.10 verified offsets |
+| INIT_SAMSON / 13B answer memo | `SINTRAN\ND500\MICROCODE-ANSWER-INIT-SAMSON-AND-13B-2026-07-17.md` |
+| Emulator + tests | `RetroCore:Emulated.HW\ND\CPU\NDBUS\` + `Emulated.Tests.ND100\ControllerOctobus\` |
 | Related skill | `nd-500-bus-interface` (3022/5015 generation patterns, MON 60B test shapes) |

@@ -1,17 +1,17 @@
 # ACCP DUCS / CMRWC / CMWWC / LPARP / VPARP — manual parameter layout (verbatim)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ACCP-DUCS-COMMAND-MANUAL-SPEC-2026-07-19.md`
+**Full path:** `SINTRAN\ND500\ACCP-DUCS-COMMAND-MANUAL-SPEC-2026-07-19.md`
 **Date:** 2026-07-19
 
 ## Primary source (the ONE manual that documents the ACCP command interface)
 
-`E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-05.020.01 EN ND-5000 Hardware Description.md`
+`Reference-Manuals\500\ND-05.020.01 EN ND-5000 Hardware Description.md`
 — Norsk Data **ND-05.020.1 EN**, *ND-5000 Hardware Description*, **Chapter 5 "THE ACCESS MODULE"**,
 sections **5.3.10 – 5.3.20** (manual pages 123–131). This is the only manual in the trees searched that
 specifies the ACCP↔ND-120 command bodies. Grade **[V]** = verbatim manual quote; **[I]** = inferred.
 
 Command-code cross-reference (the numeric ACCP command bytes are NOT in the manual — they come from the
-SINTRAN NPL symbol file `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\M06\N5000-SYMBOLS.SYMB.TXT`
+SINTRAN NPL symbol file `SINTRAN\NPL-SOURCE\SYMBOLS\M06\N5000-SYMBOLS.SYMB.TXT`
 lines 4467-4468: `CMRWC=000025`, `CMWWC=000023`, and the ACCP-library carve in
 `030-S3SM5.asm` — see `DUCS-READBACK-REGION-OWNERSHIP-CARVE-2026-07-19.md`):
 
@@ -219,9 +219,9 @@ this; the precise sub-offset of the read-back block is a SINTRAN-carve detail, n
 
 | File | Result |
 |---|---|
-| `E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-05.020.01 EN ND-5000 Hardware Description.md` | **HIT** — Ch.5 §5.3.10-5.3.20 fully documents LPARP/VPARP/LOCSM/DUCS parameter layouts (quoted above). |
-| `E:\Dev\Ronny\ND5000UC\manual\ND-05.020.01 EN ND-5000 Hardware Description.md` | Same manual (duplicate copy in ND5000UC tree). |
-| `E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-05.017.01 EN ND-5000 HARDWARE MAINTENANCE.md` | Mentions control store / octobus but does NOT specify the ACCP command bodies. |
-| `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\OCTOBUS-ND100-ND5000-REFERENCE.md` | Cross-refs the manual; confirms LPARP/VPARP/LOCSD/LOCSM naming, no independent param layout. |
+| `Reference-Manuals\500\ND-05.020.01 EN ND-5000 Hardware Description.md` | **HIT** — Ch.5 §5.3.10-5.3.20 fully documents LPARP/VPARP/LOCSM/DUCS parameter layouts (quoted above). |
+| `nd5000uc:manual\ND-05.020.01 EN ND-5000 Hardware Description.md` | Same manual (duplicate copy in ND5000UC tree). |
+| `Reference-Manuals\500\ND-05.017.01 EN ND-5000 HARDWARE MAINTENANCE.md` | Mentions control store / octobus but does NOT specify the ACCP command bodies. |
+| `SINTRAN\ND5000\OCTOBUS-ND100-ND5000-REFERENCE.md` | Cross-refs the manual; confirms LPARP/VPARP/LOCSD/LOCSM naming, no independent param layout. |
 | SINTRAN NPL symbols `...\SYMBOLS\M06\N5000-SYMBOLS.SYMB.TXT` | Source of the numeric codes `CMRWC=000025`, `CMWWC=000023`. |
-| Carve `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\DUCS-READBACK-REGION-OWNERSHIP-CARVE-2026-07-19.md` | SINTRAN-side region-25/26/23/24 ownership + LPARP=0x18000 wire evidence (corroborates §6). |
+| Carve `SINTRAN\ND500\DUCS-READBACK-REGION-OWNERSHIP-CARVE-2026-07-19.md` | SINTRAN-side region-25/26/23/24 ownership + LPARP=0x18000 wire evidence (corroborates §6). |

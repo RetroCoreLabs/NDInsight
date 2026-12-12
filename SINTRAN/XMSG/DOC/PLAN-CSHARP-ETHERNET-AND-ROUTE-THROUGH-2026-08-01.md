@@ -241,7 +241,7 @@ Do not bundle these into the above; they are listed so the ordering decision is 
 
 ## 5. Testing - use the captures as golden vectors
 
-Three captures now exist in `E:\Dev\Ronny\X25Emulator\pcap\`:
+Three captures now exist in `X25Emulator:pcap\`:
 
 | file | what it proves |
 |---|---|

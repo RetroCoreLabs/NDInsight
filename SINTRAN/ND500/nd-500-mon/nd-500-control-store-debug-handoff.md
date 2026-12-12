@@ -1,7 +1,7 @@
 # ND-500 Control-Store / DMA Crash - Debug Handoff
 
 Repo home: `SINTRAN/ND500/nd-500-mon/` (all repo paths below are relative to the repo root
-`E:\Dev\Ronny\NDInsight`).
+`NDInsight`).
 External source package (outside the repo - the original disk image + `.prog` original):
 `/mnt/d/ND/500/ND-500(0) System Package for SINTRAN IIIVSX L/`
 Emulator: RetroCore (C#), namespace `Emulated.HW.ND.*`.

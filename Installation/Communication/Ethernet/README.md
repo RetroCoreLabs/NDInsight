@@ -21,7 +21,7 @@ controller (PCB 3094), loaded and supervised from the ND-100 side.
 
 ## Related
 
-- `E:\Dev\Repos\Ronny\RetroCore` `NDBusEthernetII.cs` - the RetroCore emulator of the ND-110063 controller that this material feeds (see the correctness analysis and fix plan under [x/stripped/docs/](x/stripped/docs/README.md))
+- `RetroCore` `NDBusEthernetII.cs` - the RetroCore emulator of the ND-110063 controller that this material feeds (see the correctness analysis and fix plan under [x/stripped/docs/](x/stripped/docs/README.md))
 
 ---
 

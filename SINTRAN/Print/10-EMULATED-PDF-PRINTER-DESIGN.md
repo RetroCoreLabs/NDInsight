@@ -62,7 +62,7 @@ it).
 
 ### 1.1 The real ND printer catalogue (from the ND library mirror) [VERIFIED]
 
-Product numbers and models from `E:\Dev\Ronny\mirror-sintran-com\mirror\library`
+Product numbers and models from `sintran.com mirror:mirror\library`
 (ND product-description sheets), grounding the models above in ND part numbers:
 
 | ND no. | Model | Class |
@@ -193,7 +193,7 @@ conclusion for **highest quality** is:
 
 ### 5.0 ND primary-source confirmation (from the ND library mirror)
 
-The Norsk Data library mirror (`E:\Dev\Ronny\mirror-sintran-com`) settles the key
+The Norsk Data library mirror (`sintran.com mirror`) settles the key
 questions from ND's own product sheets:
 
 - **The ND letter-quality printer is the Diablo 1650, shipped as ND-232**

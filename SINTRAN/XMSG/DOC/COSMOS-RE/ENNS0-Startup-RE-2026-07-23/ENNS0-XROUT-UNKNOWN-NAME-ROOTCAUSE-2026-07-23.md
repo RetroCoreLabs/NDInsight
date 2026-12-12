@@ -6,7 +6,7 @@ INFERRED (reasoned, not proven). Per repo policy nothing is guessed on the wire.
 Inputs used:
 - Console: `...RRETROCORE...NDBUS...37a0478f...\scratchpad\ethii-console.txt`
 - Device log (13474 lines): `...\scratchpad\ethii-controller-log.txt`
-- Emulator: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\ND100\...`
+- Emulator: `RetroCore:Emulated.HW\ND\CPU\ND100\...`
 
 ---
 
@@ -34,7 +34,7 @@ not execute (see "Remaining ambiguity").
 
 ### 1a. MON 200B is handled by REAL SINTRAN, not the C# layer  -- DECISIVE
 
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\ND100\Instructions.SystemControlInstructions.cs`
+`RetroCore:Emulated.HW\ND\CPU\ND100\Instructions.SystemControlInstructions.cs`
 lines 77-96, method `MON()`:
 
 ```csharp
@@ -137,7 +137,7 @@ in-guest ENNS0 local registration failing here. Do not "fix" it for this bug.
 Not applicable to this failure. Per `enns0-getmagic-trace-vs-builder` (VERIFIED
 2026-07-07): the ENNS0<->XROUT name-registration/`XSNET` handshake is **local on the
 ND-100, in memory, via MON 200B** - it dies *before* any Ethernet or HDLC frame, so it
-cannot appear in any wire capture. The pcaps at `E:\Dev\Ronny\X25Emulator\pcap` cover
+cannot appear in any wire capture. The pcaps at `X25Emulator:pcap` cover
 the inter-node HDLC case (the magic-stub scenario), which is a different code path.
 The correct oracle here is the in-emulator MON 200B trace (already captured above),
 not a pcap.
@@ -194,4 +194,4 @@ an unregistered name. Recommended, in priority order:
 - No emulator MON-call change is warranted; the issue is COSMOS network config /
   ENNS0 registration, to be pinned by the DAP service-byte trace in step 4.3.
 
-Findings file: `C:\Users\ronny\AppData\Local\Temp\claude\E--Dev-Ronny-NDInsight\b17a7474-33c0-4d7f-b9cb-f921c3ad419b\scratchpad\ENNS0-XROUT-UNKNOWN-NAME-ROOTCAUSE-2026-07-23.md`
+Findings file: `%LOCALAPPDATA%\Temp\claude\E--Dev-Ronny-NDInsight\b17a7474-33c0-4d7f-b9cb-f921c3ad419b\scratchpad\ENNS0-XROUT-UNKNOWN-NAME-ROOTCAUSE-2026-07-23.md`

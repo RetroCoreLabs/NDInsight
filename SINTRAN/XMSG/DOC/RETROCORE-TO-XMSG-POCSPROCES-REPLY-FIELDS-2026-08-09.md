@@ -9,7 +9,7 @@ This is a request for specific RE facts, not a plan.
 ## What I now KNOW (decoded from the oracle capture, no help needed here)
 
 Full byte-level decode is in
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\EthernetII\ETHII-HLE-PROTOCOL-SPEC.md`
+`RetroCore:Emulated.HW\ND\CPU\NDBUS\EthernetII\ETHII-HLE-PROTOCOL-SPEC.md`
 ("CORRECTION 2026-08-09b"). Summary:
 
 - `start-net-server` is a **multi-round two-port TLV directory-registration conversation**, not one

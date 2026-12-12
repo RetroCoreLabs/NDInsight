@@ -4,8 +4,8 @@
 **Segment:** `026-S3IMPIT` (= `017-S3SMPIT`, byte-identical), load base 032000B
 (`nd100-dis -a -o -b 13312` on the byte-swapped image; byte offset in file =
 (addr - 032000B) * 2, big-endian).
-**Binary:** `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\segments\026-S3IMPIT.bin`
-**Symbols:** `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\L07\SYMBOL-1-LIST.SYMB.TXT`
+**Binary:** `tools\sintran-segment-carver\versions\L-VSX-500\segments\026-S3IMPIT.bin`
+**Symbols:** `SINTRAN\NPL-SOURCE\SYMBOLS\L07\SYMBOL-1-LIST.SYMB.TXT`
 (`CONKI=040765`, `OLINK=000000`, `DLEVE=000001`, `DFADD=000002`; kallsyms cross-check
 `0x41F5 T CONKI`).
 **NPL logic reference (DIFFERENT revision, never authoritative bytes):**

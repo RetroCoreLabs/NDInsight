@@ -839,7 +839,7 @@ read-back-via-ABSLD structure already implies the former; the manual line closes
 
 ## 2.8 NDIX cross-check (2026-07-20) — and a generation warning
 
-The NDIX (Norsk Data Unix for the ND-500) kernel source at `E:\Dev\Ronny\NDIX-C` was reviewed
+The NDIX (Norsk Data Unix for the ND-500) kernel source at `ndix-c` was reviewed
 against our model.
 
 > ### ⚠ NDIX IS CLASSIC ND-500, NOT ND-5000

@@ -2,11 +2,11 @@
 
 Ready-to-paste text for the status-of-record docs. DO NOT apply blindly - merge into the
 existing sections. Source doc:
-`E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\domino-nucleus-io\OCTOBUS-DRIVER-ROUTINES-CARVE.md`
+`tools\sintran-segment-carver\versions\L-VSX-500\re\domino-nucleus-io\OCTOBUS-DRIVER-ROUTINES-CARVE.md`
 
 ---
 
-## Block for `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-STATUS-AND-INDEX.md`
+## Block for `SINTRAN\ND500\ND500-STATUS-AND-INDEX.md`
 (add under the octobus / ND-5000 evidence register; also add the doc to the master index)
 
 ```
@@ -56,7 +56,7 @@ Open: OMBREAD entry[-10..-12] status semantics; helper 036765 level-dispatch det
 MBSEND code 101426 site.
 ```
 
-## One-liner for `E:\Dev\Ronny\NDInsight\SINTRAN\CARVING-HANDOFF.md`
+## One-liner for `SINTRAN\CARVING-HANDOFF.md`
 
 ```
 - 2026-07-19: Octobus driver send/receive routine set byte-carved (SKICK/MBSEND/OMBREAD +

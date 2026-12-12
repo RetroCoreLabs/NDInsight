@@ -55,7 +55,7 @@ Two facts derived separately that agree.
 
 The reverse-engineering pass currently lives at:
 
-**`E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\ACCP-COMPLETE-REFERENCE.md`**
+**`SINTRAN\ND5000\ACCP-COMPLETE-REFERENCE.md`**
 
 Its **part 1** covers the identifying console strings
 (`S A M S O N   A C C E S S   P R O C E S S O R`,
@@ -63,7 +63,7 @@ Its **part 1** covers the identifying console strings
 the SCN2681 DUART debug console, and the exception vector table. Parts 2-6 add the hardware
 address map, the console command set, the ACCP <-> ND-5000 interface seam, the CPU model
 class derivation, and the PIOC-OS comparison. Its companion
-`E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\ACCP-EMULATION-STATUS-AND-HANDOFF.md` holds the plan,
+`SINTRAN\ND5000\ACCP-EMULATION-STATUS-AND-HANDOFF.md` holds the plan,
 status, defects and captures. The two files absorbed twelve earlier ACCP documents on
 2026-07-31.
 

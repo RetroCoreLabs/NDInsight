@@ -33,7 +33,7 @@ message format XROUT `getMagic` expects.
 ## 2. Current state / what is already fixed (do NOT re-investigate the card)
 
 The MC68000 Ethernet-II CONTROLLER emulation is now correct end-to-end. Session
-fixes (all in `E:\Dev\Repos\Ronny\RetroCore`):
+fixes (all in `RetroCore`):
 - Ethernet-II status register mapping (read offset 0/2 = status, not a data reg).
 - SCIP doorbell latch (68K->ND-100 interrupt survives until interrupts enabled).
 - Removed a bogus MFP-init-on-every-reset workaround.

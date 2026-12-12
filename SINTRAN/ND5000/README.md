@@ -148,9 +148,9 @@ interpretation/inference, [C] = contradiction, [UNCERTAIN] = explicitly open.
 | NPL sources (PH-P2-OPPSTART, MP-P2-N500, 5P-P2-MON60) | [..\NPL-SOURCE\NPL\](../NPL-SOURCE/README.md) |
 
 External (outside this repo):
-- Hardware manual: E:\Dev\Ronny\ND5000UC\manual\ND-05.020.01 EN ND-5000 Hardware Description.md (ch. 5 The Access Module + Appendix 2 Octobus Protocol v5)
-- Microcode disassemblies: E:\Dev\Ronny\ND5000UC\microcode\MICRO-5800-B30.md / -A30.md + MAILBOX-MICROCODE-PSEUDOCODE.md
-- Emulator + tests: E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\ (NDBusOctobus.cs, OctobusFabric.cs, OctobusND5000Station.cs) + Emulated.Tests.ND100\ControllerOctobus\
+- Hardware manual: nd5000uc:manual\ND-05.020.01 EN ND-5000 Hardware Description.md (ch. 5 The Access Module + Appendix 2 Octobus Protocol v5)
+- Microcode disassemblies: nd5000uc:microcode\MICRO-5800-B30.md / -A30.md + MAILBOX-MICROCODE-PSEUDOCODE.md
+- Emulator + tests: RetroCore:Emulated.HW\ND\CPU\NDBUS\ (NDBusOctobus.cs, OctobusFabric.cs, OctobusND5000Station.cs) + Emulated.Tests.ND100\ControllerOctobus\
 
 ## Status snapshot (2026-07-16)
 

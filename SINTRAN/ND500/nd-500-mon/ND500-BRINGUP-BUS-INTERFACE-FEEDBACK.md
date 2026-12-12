@@ -9,7 +9,7 @@ Everything below is marked PROVEN (read from bytes/source this session), or INFE
 OPEN (needs the bus-interface doc, the microcode, or a live trace to settle).
 
 Repo home: `SINTRAN/ND500/nd-500-mon/` (all repo paths below are relative to the repo root
-`E:\Dev\Ronny\NDInsight`). The ORIGINAL source package (disk image + the `.prog` original)
+`NDInsight`). The ORIGINAL source package (disk image + the `.prog` original)
 remains outside the repo at the external path
 `/mnt/d/ND/500/ND-500(0) System Package for SINTRAN IIIVSX L/`.
 

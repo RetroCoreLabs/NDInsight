@@ -110,6 +110,6 @@ exist on K. **Pick sources from a live `LIST-FILES` on the pack under test.**
 
 Image `D:\BIGDISK0-K.IMG` (SINTRAN III VSX/500 K, XMSG L03, COSMOS Basic E04, File Transfer E02).
 Test `Boot_ProbeFileTransfer_OnK` in
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests\ND100\Nd100SintranEthernetIIBootHarnessTests.cs`.
+`RetroCore:Emulated.Tests\ND100\Nd100SintranEthernetIIBootHarnessTests.cs`.
 Console transcript `cosmos-file-transfer-k-console.txt` and Device log
 `ethii-controller-log.XFTRA-K-2026-07-28.txt` under the RetroCore scratch directory.

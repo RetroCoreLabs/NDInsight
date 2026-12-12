@@ -13,7 +13,7 @@
 This file is the ND-500-specific view; the parent owns ND-100 dispatch and segment status.
 
 **Maintenance rule:** see section 8. Update this file whenever an ND-500 MON call, segment, symbol,
-or NPL routine is analysed. **All output goes under `E:\Dev\Ronny\NDInsight\` — never the D: drive.**
+or NPL routine is analysed. **All output goes under `NDInsight` — never the D: drive.**
 
 ---
 
@@ -810,7 +810,7 @@ New documents of record:
   what we are doing about them, in dependency order.
 - [`NDIX-KERNEL-INTERFACE-EVIDENCE-2026-07-20.md`](NDIX-KERNEL-INTERFACE-EVIDENCE-2026-07-20.md) —
   **independent, non-carve evidence** for the interface from the NDIX Release-3 kernel source
-  (`E:\Dev\Ronny\NDIX-C\kernel\`), ND-05.012.01 §13 (vendor message protocol, primary text for
+  (`ndix-c:kernel\`), ND-05.012.01 §13 (vendor message protocol, primary text for
   the N5STA lifecycle and MICFU-era function table), and NEC-01 (the 5015's registers are
   **microcode unit-select codes** — the CPU has no I/O path to the 5015, it is an internal
   module). Key new facts: NDIX's only outbound primitive is `callg 0xF8000180` through a
@@ -907,7 +907,7 @@ New documents of record:
   `CpuND500` (no body changes) + a `CpuND5000Adapter` in `Emulated.HW`; retype the attach path to the
   interface; add `AttachMicrocodeCpu` that skips the functional bridge. **`CpuND5000.cs` needs NO
   changes** (adapter uses public `Cs`/`Regs`/`State`/`Memory`/`Tick()`/`Run()`/`RaiseTrap()`); 2
-  OPTIONAL conveniences in `E:\Dev\Ronny\ND5000UC\CARVER-REQUEST-SHARED-CPU-INTERFACE-2026-07-21.md`.
+  OPTIONAL conveniences in `nd5000uc:CARVER-REQUEST-SHARED-CPU-INTERFACE-2026-07-21.md`.
   `[OPEN]` boot-from-CS: CpuND5000 boots from the loaded 128-bit CS and OWNS the mailbox, so the
   station CS-load must land in `CpuND5000.Cs` (DUCS checksum preserved) and the C# servicer/bridge is
   DISABLED for the microcode CPU.
@@ -2330,7 +2330,7 @@ implement to actually run/connect the ND-500 CPU.
 | A claim **disproven** | Delete it, record it in 2.4 as a poisoned prior. Do not leave it hedged |
 | A **Phase-1 item lands** | Tick in section 6, update 2.2 |
 
-- **All paths E: only.** `E:\Dev\Ronny\NDInsight\`. The D: drive was a one-off delivery mirror and is
+- **All paths E: only.** `NDInsight`. The D: drive was a one-off delivery mirror and is
   NOT a destination — never write there.
 - **Never upgrade a grade without reading the bytes yourself.**
 - Do not let a "VERIFIED" in a filename or a prose blanket-claim substitute for a per-row status.

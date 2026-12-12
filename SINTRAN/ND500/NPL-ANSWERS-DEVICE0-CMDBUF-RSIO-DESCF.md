@@ -2,7 +2,7 @@
 
 **Scope**: Answers to five questions about SINTRAN III VSX/500 (L07) internals, from the
 NPL source tree at `../NPL-SOURCE/NPL/` (Windows path
-`E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\`), cross-checked against the L07 symbol
+`SINTRAN\NPL-SOURCE\NPL\`), cross-checked against the L07 symbol
 lists at `../NPL-SOURCE/SYMBOLS/L07/`.
 
 **Date**: 2026-07-16
@@ -42,7 +42,7 @@ What is VERIFIED about the path and the structures involved:
    `M1` is two words: it loads the address of external routine `INBT` and activates
    level 4 (BLEV) with it:
 
-   `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\MP-P2-2.NPL` lines 228-245:
+   `SINTRAN\NPL-SOURCE\NPL\MP-P2-2.NPL` lines 228-245:
    ```
    % ACTIVATE LEVEL 4 FOR MONITOR CALLS THAT WILL BE HANDLED
    % ON LEVEL 4.
@@ -67,7 +67,7 @@ What is VERIFIED about the path and the structures involved:
    is apostrophe 47B (0x27).** VERIFIED from two independent resident routines that
    handle command-processor strings:
 
-   `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\RP-P2-MONCALLS.NPL` lines 2246-2252
+   `SINTRAN\NPL-SOURCE\NPL\RP-P2-MONCALLS.NPL` lines 2246-2252
    (PLREE, writing a command string):
    ```
    FOR X := 0 TO 20 DO            % COPY NAMESTRING
@@ -84,7 +84,7 @@ What is VERIFIED about the path and the structures involved:
        *LBYT
    ```
    Per the NPL language definition (character constants, section 2.4.2 of
-   `E:\Dev\Ronny\NDInsight\Developer\Languages\System\NPL-DEVELOPER-GUIDE.md`,
+   `Developer\Languages\System\NPL-DEVELOPER-GUIDE.md`,
    lines 224-229: `A:=##A % Character 'A' (ASCII code)`), `##'` is the ASCII code
    of `'` = 47B = 0x27. Command-processor strings in these routines are
    terminated/scanned by 0x27, and I found **no byte-count field** for the command
@@ -98,8 +98,8 @@ What is VERIFIED about the path and the structures involved:
    the missing S3FS source. UNKNOWN. Do not implement past-terminator behaviour from
    this document.
 
-**Files searched for Q1** (all of `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\`,
-plus the 3.9MB combined listing `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\s3vs-4.symb`)
+**Files searched for Q1** (all of `SINTRAN\NPL-SOURCE\NPL\`,
+plus the 3.9MB combined listing `SINTRAN\NPL-SOURCE\s3vs-4.symb`)
 for: `INBT`, `YFGET`, `M8INB`, `B8INB`, `5INB`, `FINBT`, `MINBT`, "COMMAND BUFFER",
 "DEVICE 0", byte-input comment phrases. The only INBT-family bodies present are the
 stand-alone boot console routine `7INBT` (`PH-P2-MEMTOF.NPL` lines 368-375, raw
@@ -117,7 +117,7 @@ CLAUDE.md documents.
 `CBUF` at 170207B is NOT a command-buffer data area. It is a single INTEGER holding
 the address of the current I/O buffer during system startup:
 
-`E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\PH-P2-START-BASE.NPL` lines 24-25
+`SINTRAN\NPL-SOURCE\NPL\PH-P2-START-BASE.NPL` lines 24-25
 (listing address column = 170207/170210):
 ```
 INTEGER CBUF                 % ADDRESS OF CURRENT I/O BUFFER
@@ -131,7 +131,7 @@ It is written all over `PH-P2-OPPSTART.NPL` while carving up the I/O buffer area
 **Part 2 - the real command-buffer machinery. VERIFIED symbols, structure partly UNKNOWN.**
 The command-processor state lives in the per-background-process area on the system
 segment (base `BGSYS=144000` in L07). From
-`E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\L07\SYMBOL-1-LIST.SYMB.TXT`
+`SINTRAN\NPL-SOURCE\SYMBOLS\L07\SYMBOL-1-LIST.SYMB.TXT`
 (all octal, one word each, consecutive):
 
 | Addr (L07) | Symbol | Meaning (source of meaning) |
@@ -160,7 +160,7 @@ appears to be positional: CPNT vs the 0x27 terminator; INFERRED).
 
 Note for the ND-500 side: the resident exports the ADDRESS of CPNT to the ND-500
 command processor in the N500 datafield routine table -
-`E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\s3vs-4.symb` line 5765 (listing address
+`SINTRAN\NPL-SOURCE\s3vs-4.symb` line 5765 (listing address
 054402): `RSGMO;1INSE;CPNT;TS3CO;CLADB;5DFRE;5DLRE;CT500` (table begins at 054335
 with `5GNSE;RESNA;...` and also contains `ESCON;ESCOF` at 054352). So ND-500-side
 code reads CPNT directly rather than via MON60 dispatch.
@@ -243,7 +243,7 @@ The chased offsets 26B/12B/23B are terminal-datafield displacements
 | 23B | `ROFIL=000023` (line 2770) | command OUTPUT file number |
 
 VERIFIED code walking this exact chain -
-`E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\RP-P2-MONCALLS.NPL` lines 2606-2620
+`SINTRAN\NPL-SOURCE\NPL\RP-P2-MONCALLS.NPL` lines 2606-2620
 (GDEVTY):
 ```
 INTEGER POINTER PTTNO:=TTNO,PBCHFLAG:=BCHFLAG, PTTIF:=TTIFIELD
@@ -296,7 +296,7 @@ INPUT datafield. `DFLAG=177766` (displacement -12B from the datafield pointer;
 `SYMBOLS/L07/SYMBOL-1-LIST.SYMB.TXT` lines 454 and 725). Evidence:
 
 - Disable (kernel brackets a segment-load; note it saves and sets the bit) -
-  `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\RP-P2-SEGADM.NPL` line 876:
+  `SINTRAN\NPL-SOURCE\NPL\RP-P2-SEGADM.NPL` line 876:
   ```
   X.TTIFIELD.DFLAG=:SVDFLAG BONE 5IESC =:X.DFLAG     % DISABLE ESCAPE AND REMEMBER ESCAPE STATE.
   ```
@@ -308,7 +308,7 @@ INPUT datafield. `DFLAG=177766` (displacement -12B from the datafield pointer;
               T:="DFLAG"; CALL XSTDFADDR ...
   ```
 - The consumer - escape processing tests it,
-  `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\MP-P2-TAD.NPL` lines 602-620:
+  `SINTRAN\NPL-SOURCE\NPL\MP-P2-TAD.NPL` lines 602-620:
   ```
   ESCDIS: IF X=BDESC OR X=RLOCA THEN                  % ESCAPE OR REMOTE-LOCAL MESSAGE
             IF DFLAG NBIT 5IESC THEN                  % ESCAPE ENABLED
@@ -316,7 +316,7 @@ INPUT datafield. `DFLAG=177766` (displacement -12B from the datafield pointer;
             ELSE                                   % ESCAPE DISABLED
   ```
   and line 700 (forced logout path): `DFLAG BZERO 5IESC=:DFLAG  % ENABLE ESCAPE`.
-- Logout clears it - `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\RP-P2-1.NPL`
+- Logout clears it - `SINTRAN\NPL-SOURCE\NPL\RP-P2-1.NPL`
   line 120:
   ```
   T:="DFLAG"; CALL XGTDFADDR; A BZERO 5IESC; T:="DFLAG"; CALL XSTDFADDR

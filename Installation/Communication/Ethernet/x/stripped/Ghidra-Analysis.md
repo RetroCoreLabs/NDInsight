@@ -14,7 +14,7 @@ checked against the bytes) or ASSUMPTION.
   (see [README.md](README.md) for extraction and verification).
 - **Per-bank binaries** (this folder): `encos-ser-b0-68k.bin` .. `b3`.
 - **Emulator source (authoritative for I/O behavior)**:
-  `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs`
+  `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs`
   (contains the full 68000 memory map, I/O decode, mailbox layout, MFP/LANCE
   wiring, and interrupt architecture as C# with extensive comments).
 - **Hardware manual**: `..\..\..\..\Reference-Manuals\Devices\ND-12.055.1 EN Ethernet II Controller.md`

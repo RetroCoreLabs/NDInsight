@@ -15,7 +15,7 @@ This one does, and nothing else. If you have read the other two documents you ca
 section 3 here.
 
 The forward plan
-`E:\Dev\Repos\Ronny\RetroCore\Nuget\_shared\docs\ACCP-FORWARD-PLAN-2026-08-01.md`
+`RetroCore:Nuget\_shared\docs\ACCP-FORWARD-PLAN-2026-08-01.md`
 ran phases A through F. **A, B, C, D, E1, E3 and F are all closed.** One item is open: **E2**.
 
 ## 2. Phase outcomes, in one table

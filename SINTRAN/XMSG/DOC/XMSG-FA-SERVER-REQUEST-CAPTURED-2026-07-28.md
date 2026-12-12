@@ -103,4 +103,4 @@ live client is how they get named.
 Image `D:\BIGDISK0-K.IMG` (SINTRAN III VSX/500 K, XMSG L03, COSMOS Basic E04). Console transcript
 and Device log under the RetroCore scratch directory; test
 `Boot_ProbeRemoteFileAccess_OnK` in
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests\ND100\Nd100SintranEthernetIIBootHarnessTests.cs`.
+`RetroCore:Emulated.Tests\ND100\Nd100SintranEthernetIIBootHarnessTests.cs`.

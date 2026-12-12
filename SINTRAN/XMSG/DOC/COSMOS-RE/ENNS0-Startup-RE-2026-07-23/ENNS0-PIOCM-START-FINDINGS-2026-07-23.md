@@ -15,7 +15,7 @@ The firmware never wrote PRKEY, so the kernel timed out before ever writing REQU
 
 ## Task 4 FIRST (it explains everything): the kernel MON 255B driver WAS in the repo
 
-**Found: `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\RP-P2-PIOC.NPL`** (589 lines) -
+**Found: `SINTRAN\NPL-SOURCE\NPL\RP-P2-PIOC.NPL`** (589 lines) -
 the SINTRAN III `PIOCM` monitor-call (MON 255B) driver. This is the code that ACTUALLY
 does the IOXT to the Ethernet controller; ENNS0 only calls it.
 
@@ -191,8 +191,8 @@ correspondence as inferred, not byte-verified.
   PRKEY@word1002B. That is the actual fix point for the hang.
 
 ## Source paths
-- Kernel driver: `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\RP-P2-PIOC.NPL`
-- Symbols: `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\L07\SYMBOL-1-LIST.SYMB.TXT`
+- Kernel driver: `SINTRAN\NPL-SOURCE\NPL\RP-P2-PIOC.NPL`
+- Symbols: `SINTRAN\NPL-SOURCE\SYMBOLS\L07\SYMBOL-1-LIST.SYMB.TXT`
   (+ N500/RTLO/FILSYS lists; K03/M06 identical for these constants)
-- ENNS0 wrappers: `E:\Dev\Ronny\NDInsight\Installation\Communication\Ethernet\x\encos-err-i-b01.brf` @032703-033147
+- ENNS0 wrappers: `Installation\Communication\Ethernet\x\encos-err-i-b01.brf` @032703-033147
 - Tooling: scratchpad `brf_link.py`, `nd100dis.py`, `find_callers.py`

@@ -1,6 +1,6 @@
 # CARVE ANSWER — trap-record fault-parameter offsets (link.17..) per trap class, and the MMS status word bit numbers
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\CARVE-ANSWER-TRAP-RECORD-OFFSETS-AND-MMS-BITS-2026-08-11.md`
+**Full path:** `SINTRAN\ND500\CARVE-ANSWER-TRAP-RECORD-OFFSETS-AND-MMS-BITS-2026-08-11.md`
 **Date:** 2026-08-11.
 **Question (D4 plan task 3.2 residue, blocking RetroCore `AnswerTrapStop`):** inside the trap
 record the microcode writes into the process's activation message (`STOPR@11B := 2`,
@@ -12,12 +12,12 @@ numbers of the MMS status word in HARDWARE bit order.
 its link.NN header layout is confirmed unchanged).
 
 **Sources and grades:**
-- **[V-MC]** `E:\Dev\Ronny\ND5000UC\microcode\MICRO-5800-B30.md` — the ND-5800 B30 microword
+- **[V-MC]** `nd5000uc:microcode\MICRO-5800-B30.md` — the ND-5800 B30 microword
   listing (octobus generation). Every offset below was read from the microwords this session.
-- **[MANUAL]** `E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-05.017.01 EN ND-5000 HARDWARE
+- **[MANUAL]** `Reference-Manuals\500\ND-05.017.01 EN ND-5000 HARDWARE
   MAINTENANCE.md` — appendix A.12 (the MMS status register, bit by bit) and the chapter-6
   worked examples (a decoded message dump for trap 51B, and the page-fault report).
-- **[NPL]** `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\MP-P2-N500.NPL` — address-stamped
+- **[NPL]** `SINTRAN\NPL-SOURCE\NPL\MP-P2-N500.NPL` — address-stamped
   compiler listing (its `DECOMESS` address `135161` matches the address the L07 carve cites,
   but NPL remains a different revision: logic evidence, not bytes).
 - **[V]** `tools\sintran-segment-carver\versions\L-VSX-500\segments\030-S3SM5.bin`
@@ -248,7 +248,7 @@ in bit 11, trap code in bits 3-0 — never a C#-struct-ordered word.
 
 - **Classic ND-500 (CONT-STORE-10611) byte verification.** The offsets above are from the
   ND-5800 B30 image. The classic image's trap writer lives in the `TRAPINF` decode region
-  (`E:\Dev\Ronny\ND500UC\docs\MC\CONT-STORE-10611.md` `011014-011232`) and was NOT decoded
+  (`ND500UC:docs\MC\CONT-STORE-10611.md` `011014-011232`) and was NOT decoded
   this session. The message contract is generation-shared (ND-05.012.01 — the CLASSIC micro
   program guide — documents the same link table; SINTRAN L07 is a single consumer for both),
   so the layout is expected identical, but that expectation is **[INFERRED]** until the

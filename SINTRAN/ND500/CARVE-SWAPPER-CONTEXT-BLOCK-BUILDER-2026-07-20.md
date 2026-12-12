@@ -1,6 +1,6 @@
 # CARVE: Does SINTRAN build the swapper's context block + PST + PCB? (2026-07-20)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\CARVE-SWAPPER-CONTEXT-BLOCK-BUILDER-2026-07-20.md`
+**Full path:** `SINTRAN\ND500\CARVE-SWAPPER-CONTEXT-BLOCK-BUILDER-2026-07-20.md`
 **Track:** SINTRAN carving (Phase 2 remaining open question; feeds Phase 1 D4 stop + Phase 4).
 **Method:** direct read of SINTRAN-L NPL (`MP-P2-N500.NPL`, `RP-P2-N500.NPL`, `5P-P2-MON60.NPL`,
 `CC-P2-N500.NPL`) + L07 symbol tables, cross-checked against the B30 microcode answers

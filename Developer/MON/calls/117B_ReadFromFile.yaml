@@ -178,7 +178,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: verified
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_117B_ReadFromFile.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_117B_ReadFromFile.c
   last_updated: '2026-07-17'
 
   parameter_notes:
@@ -319,7 +319,7 @@ emulation:
     - doc: 'SINTRAN III Monitor Calls (ND-860228.2 EN) - 73B SetMaxBytes page'
       note: '"Error code 3 means end of file" - the authoritative EOF-code cite.'
     - carve: 'L-VSX-500 segment 006-S3FS, RFILE worker 102130B (bounds 102364-102402, SAA 3 @102403, success path 102433-102470)'
-    - doc: /home/ronny/repos/nd500x/docs/MON_CSHARP_SYNC_HANDOFF.md
+    - doc: nd500x/docs/MON_CSHARP_SYNC_HANDOFF.md
       note: 'Part B, "117B RFILE".'
     - commit: '01c286e (nd500x) - EOF is code 3, not 55'
     - commit: '2618145 (nd500x) - range-check EOF + count write-back'

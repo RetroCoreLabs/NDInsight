@@ -653,7 +653,7 @@ under the name of the successor company. See
 [sources/norsk-data-com-nd-names.md](sources/norsk-data-com-nd-names.md) for that
 chain of names.
 
-Ronny keeps a working NORD TSS effort at `E:\Dev\Ronny\TSS`, with a `tss-boot`
+Ronny keeps a working NORD TSS effort in the TSS repository, with a `tss-boot`
 skill for booting it on the nd100x emulator - so the pre-SINTRAN half of this
 story is not only documented here, it runs.
 

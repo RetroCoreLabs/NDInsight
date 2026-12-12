@@ -110,7 +110,7 @@ SEGMENT. The FUNCTIONAL SWAPPER (section 5) is the backstop, and the ND-5800 mic
 
 ## 2. Verified fixes IMPLEMENTED this session (for the architect)
 
-All in the canonical tree `E:\Dev\Repos\Ronny\RetroCore\`. NOT committed.
+All in the canonical tree `RetroCore`. NOT committed.
 
 ### 2a. Mailbox function 17B = 3DEPR DEPOSIT REGISTER
 - Carve: N5XXC dispatch slot 17 = `DEPRG` (`MP-P2-N500.NPL:397`), symbol `3DEPR=000017`; queue-only,
@@ -141,7 +141,7 @@ All in the canonical tree `E:\Dev\Repos\Ronny\RetroCore\`. NOT committed.
   real logical entry) = the mapping is CORRECT and the CPU now fetches the placed image.
 
 ### 2c. Diagnostics added to the boot harness (remove/guard before commit)
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests\ND100\Nd100SintranNd500BootHarnessTests.cs`:
+`RetroCore:Emulated.Tests\ND100\Nd100SintranNd500BootHarnessTests.cs`:
 `_traceNd500Swapper` (streams the ND-500 CPU trace to file at attach), `DumpSwapperMapping()` (dumps
 the 21B image + CpuND500 regs + the 14B RESIWR dest layout + a non-zero byte scan of every placed
 page). Plus `Nd500MicrocodeServicer.ResiwrLog` (records every 14B dest for the mapping derivation).

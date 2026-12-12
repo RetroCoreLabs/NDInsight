@@ -75,7 +75,7 @@ For EVERY captured connect-to session (list below), please tabulate, from the ra
    tell us EXACTLY what to capture (e.g. "connect, log in, disconnect, then WITHOUT restarting 100
    connect again, and grab the accept").
 
-## Available captures (decoded .md alongside each .pcapng in E:\Dev\Ronny\X25Emulator\pcap)
+## Available captures (decoded .md alongside each .pcapng in X25Emulator:pcap)
 
 conn-to-102-from103-via100, conn-to-d102-from-100, device-online-100-102-103, li-rout-102-tree,
 li-rout-103-tree, li-route-d103-tree, li-route-d103-tree-x, li-routing-100-proxy-102,

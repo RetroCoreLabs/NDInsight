@@ -12,7 +12,7 @@ XROUT record/tag format is already pinned in `XROUT-DIRECTORY-RECORD-TAGS-DECODE
 | ORACLE | real 68K firmware | D2XX=17848 + A10x, `,,,N` | **Ok** - routes built (`17848 L: *->WAN?->17848`) |
 | HLE | native C# `NDBusEthernetIIHle` | real names D100..D19999, `,,,N` | **"Unknown name (of server or system)"** |
 
-- Oracle console: `C:\Users\ronny\AppData\Local\Temp\retrocore-ethii\oracle-dram-console.txt` L74-102
+- Oracle console: `%LOCALAPPDATA%\Temp\retrocore-ethii\oracle-dram-console.txt` L74-102
 - Oracle device log: same dir `oracle-startnet-device.txt` (2026-08-09), the exchange at 12:00:40
 - HLE console: `...\retrocore-hle-dram\run-130792\hle-dram-console.txt`
 - HLE device log: same dir `hle-startnet-device.txt`, the exchange ~18:42:50

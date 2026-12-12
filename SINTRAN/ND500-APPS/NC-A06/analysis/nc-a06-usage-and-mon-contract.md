@@ -189,7 +189,7 @@ no rewrite
 
 Extracted from `nc-a06.dom` by disassembly. `args` is the argument count encoded
 in the `CALL` instruction. Names are from the authoritative registry
-(`/home/ronny/repos/nd500x/src/libmon/mon_registry.c`) and the 233 YAML specs,
+(`nd500x:src/libmon/mon_registry.c`) and the 233 YAML specs,
 **not** from `nd500-dis`'s built-in table, which is wrong for several numbers.
 
 | MON | dec | Name | args | sites | wrapper(s) |

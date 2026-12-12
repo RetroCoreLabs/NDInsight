@@ -1,6 +1,6 @@
 # S0 servicer extraction review - from the bus-interface session
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\S0-SERVICER-REVIEW-FROM-BUS-SESSION-2026-07-17.md`
+**Full path:** `SINTRAN\ND500\S0-SERVICER-REVIEW-FROM-BUS-SESSION-2026-07-17.md`
 **Reviewing:** RetroCore commit `82e83a148` (frozen contract + S0 extraction).
 **Reviewer basis:** the live traces (3 runs), the 030-S3SM5/nd-500-mon carves, the B30
 microcode pseudocode, and the swapper startup analysis (catalog sections 7c/7d).

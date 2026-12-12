@@ -7,8 +7,8 @@ SINTRAN **initial-command buffer** (`@LIST-INITIAL-COMMANDS` / `@INITIAL-COMMAND
 `@NEXT-INITIAL-COMMAND`) inside an NDFS disk image — **offline, without booting the system**.
 
 Written for implementers extending:
-- `/mnt/e/Dev/Ronny/norskdata-ndfs` — `ndfs-c`, `ndfs-ts`, `ndfs-py`
-- `/mnt/e/Dev/Ronny/RetroFS/src/RetroFS.NDFS` — C#
+- `norskdata-ndfs` — `ndfs-c`, `ndfs-ts`, `ndfs-py`
+- `RetroFS:src/RetroFS.NDFS` — C#
 
 Cross-references:
 - [24-INITIAL-COMMANDS-AND-STARTUP.md](24-INITIAL-COMMANDS-AND-STARTUP.md) — what initial commands
@@ -447,9 +447,9 @@ precedent, and link this document.
 A complete, tested JavaScript implementation of §3 + §4 (locator, decoder, version table) lives in
 the nd100x glass frontend and can be ported directly:
 
-- `/home/ronny/repos/nd100x/template-glass/js/sintran-initial-commands.js`
+- `nd100x:template-glass/js/sintran-initial-commands.js`
   (`findSegmentTablePage`, `parseBuffer`, `readInitialCommands`)
-- Tests: `/home/ronny/repos/nd100x/template-glass/js/tests/test_initial_commands.js`
+- Tests: `nd100x:template-glass/js/tests/test_initial_commands.js`
   (19 checks, run: `cd template-glass && node js/tests/test_initial_commands.js`)
 
 ---

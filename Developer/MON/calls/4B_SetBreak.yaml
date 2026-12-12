@@ -114,7 +114,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: implemented
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_4B_SetBreak.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_4B_SetBreak.c
   last_updated: '2026-12-07'
 
   break_strategies:
@@ -206,7 +206,7 @@ emulation:
   sources:
     - doc: 'SINTRAN III Monitor Calls (ND-860228.2 EN)'
       note: 'The manual body of this YAML.'
-    - doc: /home/ronny/repos/nd500x/src/libmon/handlers/mon_503B_InputString.c
+    - doc: nd500x/src/libmon/handlers/mon_503B_InputString.c
       note: 'is_break_char_ex() - the strategy table as actually implemented, shared by 503B and 511B.'
   observed_calls:
     - caller: PLANC-500 probe MC26 (nd-lang), SINTRAN III VSX/500 L on nd100x with its emulated ND-5000 (lane

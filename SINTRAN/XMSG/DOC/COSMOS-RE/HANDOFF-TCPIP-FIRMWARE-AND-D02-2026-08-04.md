@@ -25,7 +25,7 @@ unproven. "The media is intact" is true of the BPUNs only.
 
 ### DONE - the 512 KB Ghidra image
 
-`E:\Dev\Ronny\NDInsight\Installation\Communication\Ethernet\x\stripped\tcp-ser-all-banks-b05-68k.bin`
+`Installation\Communication\Ethernet\x\stripped\tcp-ser-all-banks-b05-68k.bin`
 sha256 `6d2a76f061859612f0134fda7fead17d1472c646a5c5f5438ab7667667fd04a4`, 524288 bytes.
 Built as `bpun[0x44 : 0x44+0x20000]` per bank, concatenated bank 0 -> 1 -> 2 -> 3.
 Load in Ghidra as **68000, big endian, base 0x00000000, length 0x80000**.
@@ -154,19 +154,19 @@ The real base is **`0x7C3A0`**, pinned unambiguously by the +0 pointer field inc
 0x20 across records. 463 slots, of which 27 are `kind=0xFF` undefined/marker records (`NIL`,
 `NONE_x`) and are correctly skipped - so "463 symbols" in this doc means 436 placeable ones.
 The script default and its header comment are fixed
-(`C:\Users\ronny\ghidra_scripts\PlancApplyNdSymbols.java`).
+(`%USERPROFILE%\ghidra_scripts\PlancApplyNdSymbols.java`).
 
-Ghidra project: `E:\Dev\Repos\Ronny\RetroGhidra\ETH_II\ND_ETH_II.gpr`, program
+Ghidra project: `RetroGhidra:ETH_II\ND_ETH_II.gpr`, program
 `tcp-ser-all-banks-b05-68k.bin`.
 
 ```
-C:\Utils\Ghidra\ghidra_12.0.4_PUBLIC\support\analyzeHeadless.bat <project> <name> ^
+<Ghidra 12.0.4 install>\support\analyzeHeadless.bat <project> <name> ^
   -process <prog> -noanalysis -postScript PlancApplyNdSymbols.java
 ```
 Append `apply` after the script name for the real run.
 
 Optional one-time GUI fix: Script Manager -> Manage Script Directories -> add
-`C:\Users\ronny\ghidra_scripts`, so all 7 PLANC scripts appear again. They vanished because a
+`%USERPROFILE%\ghidra_scripts`, so all 7 PLANC scripts appear again. They vanished because a
 previous session deleted the `osgi` folder, which de-registers every script directory.
 **Never delete the `osgi` folder** - delete only `osgi\felixcache` and `osgi\compiled-bundles`.
 

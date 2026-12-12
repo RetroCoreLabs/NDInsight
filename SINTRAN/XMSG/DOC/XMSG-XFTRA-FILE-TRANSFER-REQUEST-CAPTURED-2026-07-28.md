@@ -60,7 +60,7 @@ break on real traffic.
   UPDATE 2026-08-05: an independent client confirms the type is ALWAYS sent. The NDIX `cps`
   source defaults it to `"symb"` when the user gives none, and its own comment says the type
   *"must be specified (protocol doc. is WRONG)"* -
-  `E:\Dev\Ronny\NDIX-C\baseline\bin\cps\xmsg.c:502-507, 517, 531, 541`. [VERIFIED]
+  `ndix-c:baseline\bin\cps\xmsg.c:502-507, 517, 531, 541`. [VERIFIED]
 
 - **CORRECTED 2026-08-05 - parameters 10, 11 and 13 are NOT the transfer conditions.** The
   paragraph below was the reading before an independent source turned up, and two of its three
@@ -73,7 +73,7 @@ break on real traffic.
   > defaults. [INFERRED - to confirm, capture on a version that accepts the command and change them]
 
   What they really are, read out of a second, completely independent `*XFTRA` client - the NDIX
-  ND-500 userland `cps`, in `E:\Dev\Ronny\NDIX-C\baseline\bin\cps\xmsg.c:493-547`:
+  ND-500 userland `cps`, in `ndix-c:baseline\bin\cps\xmsg.c:493-547`:
 
   - **Parameter 10 = the transfer BLOCK size in bytes.** `FSIZ` = 1024 (`:544`). The guess was
     right. It is the size of one data fragment, which is why every `*XFTRA` data message carries
@@ -89,7 +89,7 @@ break on real traffic.
 
 - **One NDIX quirk that is NOT a protocol rule.** `cps` emits parameter 9 BEFORE parameter 8 for a
   quoted new file, rewriting the closing quote over the colon so the name reads `"XMSG-COPY"` with
-  the type sent separately (`E:\Dev\Ronny\NDIX-C\baseline\bin\cps\xmsg.c:520-536`). This capture -
+  the type sent separately (`ndix-c:baseline\bin\cps\xmsg.c:520-536`). This capture -
   real SINTRAN, not NDIX - does the opposite: parameter 8 first, and the quotes wrap name and type
   together as `"XMSG-COPY:BATC"`. So that reordering is a workaround inside the NDIX client, and
   THIS capture is what our builder should follow. [VERIFIED - the two clients genuinely differ]

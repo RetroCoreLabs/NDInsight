@@ -1,6 +1,6 @@
 # BUG REPORT - nd500x: PTE-format refactor regressed DOM loading (loader not realigned)
 
-**File:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\BUGREPORT-nd500x-PTE-refactor-regressed-DOM-loading-2026-07-25.md`
+**File:** `SINTRAN\ND500\BUGREPORT-nd500x-PTE-refactor-regressed-DOM-loading-2026-07-25.md`
 **Date:** 2026-07-25
 **Repo:** `~/repos/nd500x` (WSL)  **Branch:** `fix/deabf-i1-success-and-load-investigation`
 **Severity:** HIGH - all `.dom` program loading is broken; `dom_nc*` ctests fail.
@@ -36,9 +36,9 @@ cd ~/repos/nd500x/build && ctest -R dom_nc
 Running any DOM directly, e.g. the NC C compiler, dies after ~8 instructions:
 
 ```
-cd /home/ronny/ND500USERS
+cd ~/ND500USERS
 printf 'LOGIN GUEST\nNC-A06\nEXIT\n' | \
-  ./../repos/nd500x/build/bin/nd500x --monitor --config /home/ronny/ND500USERS/nd500x.ini
+  ./../repos/nd500x/build/bin/nd500x --monitor --config ~/ND500USERS/nd500x.ini
 ...
 -- NC-A06 placed (domain 1, start 0x08000004) --
 [TRAP] CALL at PC=0x08000019: Target 0x080030CD opcode=0x28 is not an entry point (PROGRAM SPACE)

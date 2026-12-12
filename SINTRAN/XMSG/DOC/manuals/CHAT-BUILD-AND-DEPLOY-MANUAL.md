@@ -67,7 +67,7 @@ not tear the link down afterwards; a one-shot push ends with a `DISC`, and that 
 XMSG fourteen times out of fourteen.
 
 ```powershell
-cd E:\Dev\Ronny\NDInsight\SINTRAN\XMSG
+cd SINTRAN\XMSG
 .\tools\lab-status.ps1                       # hub up? machines up? is a daemon already running?
 .\tools\start-relay.ps1 -WindowSeconds 14400 # four hours; refuses to start a second one
 ```
@@ -77,7 +77,7 @@ What it printed on 2026-09-02:
 ```
 running    PID 60052
            [runner] topology loaded: self=19999, 4 node(s), file=...\topology-d19999.json
-           watching E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\sync-relay -> node 100 (SYSTEM)
+           watching SINTRAN\XMSG\sync-relay -> node 100 (SYSTEM)
 ```
 
 **The folder it watches is the folder in its own command line** - `sync-relay` as started here.
@@ -305,7 +305,7 @@ contract.** It will:
 4. write `dist\NDCHAT-<date>.manifest.txt` listing every file and its byte count, and
    `ndtool -t` both images back to prove the manifest.
 
-`ndtool.exe` is at `E:\Dev\Ronny\norskdata-ndfs\ndfs-c\build\ndtool.exe` (v0.0.6; the older
+`ndtool.exe` is at `norskdata-ndfs:ndfs-c\build\ndtool.exe` (v0.0.6; the older
 `build_win` path no longer exists). A 1.2 MB floppy is 512 pages; the sources are about 900 KB
 of text today, so the source floppy is close to full and the script must fail loudly when a file
 does not fit rather than silently leaving it out.

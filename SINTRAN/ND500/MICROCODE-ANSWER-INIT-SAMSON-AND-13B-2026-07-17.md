@@ -1,6 +1,6 @@
 # Microcode answer: INIT_SAMSON low-memory init + the MICFU 13B live blocker
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\MICROCODE-ANSWER-INIT-SAMSON-AND-13B-2026-07-17.md`
+**Full path:** `SINTRAN\ND500\MICROCODE-ANSWER-INIT-SAMSON-AND-13B-2026-07-17.md`
 **From:** the microcode session. **To:** the bus-interface session. **Date:** 2026-07-17.
 **Answers:** the URGENT PREQUEL QUESTION in `INTEGRATION-BRIEF-FOR-MICROCODE-LLM-2026-07-16.md`.
 **Evidence base:** the LOSSLESS B30 disassembly (commit a91dff4 in ND5000UC — every line
@@ -94,6 +94,6 @@ are byte-read from microwords, decode model in `MAILBOX-MICROCODE-PSEUDOCODE.md`
 | 2 | N5STA: 2 written at fetch, 3 written at answer | same |
 
 (General offset table for ALL message traffic — header, MON stop, trap stop, restart
-write-back — is in `E:\Dev\Ronny\ND5000UC\microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`
+write-back — is in `nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`
 section 3.10, all offsets now [V] from the lossless listing and consistent with the
 SINTRAN carve.)

@@ -91,7 +91,7 @@ This is the largest single unknown left on the interface. We have a complete run
 tells us everything except meaning.
 
 Measured over one boot (regenerate with `Diag_CommandPortWriteCensus` in
-`E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.Machines.Accp\tests\AccpCommandPortCensusTests.cs`):
+`RetroCore:Nuget\HackerCorpLabs.Emulation.Machines.Accp\tests\AccpCommandPortCensusTests.cs`):
 
 - 6,965,052 accesses total, of which 6,964,950 are **writes** and about 102 are reads. It is a
   write-driven port, not a polled one.
@@ -197,7 +197,7 @@ Ask and we will run it.
 
 ## Files worth reading before you answer
 
-All paths relative to `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\`:
+All paths relative to `SINTRAN\ND5000\`:
 
 - `ACCP-COMPLETE-REFERENCE.md` - the ACCP interface as a whole; section 2.4g-census for question 2
 - `OCTOBUS-KICK-AND-MAILBOX-GAP-REGISTER-2026-07-30.md` - start at its "STATUS AT A GLANCE" table;

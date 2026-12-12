@@ -1,6 +1,6 @@
 # CARVE: Operator RUN -> swapper gets real work -> domain runs (the road to NLL:) (2026-07-20)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\CARVE-RUN-TO-WORK-POSTING-CHAIN-2026-07-20.md`
+**Full path:** `SINTRAN\ND500\CARVE-RUN-TO-WORK-POSTING-CHAIN-2026-07-20.md`
 **Track:** SINTRAN carving (Phase 4 - the road to the `NLL:` prompt).
 **Method:** direct read of SINTRAN-L NPL (`MP-P2-N500.NPL`, `RP-P2-N500.NPL`) for LOGIC, cross-checked
 against L07 symbol tables for the field/message-code VALUES (`SYMBOLS\L07\*.TXT`), and against the D4

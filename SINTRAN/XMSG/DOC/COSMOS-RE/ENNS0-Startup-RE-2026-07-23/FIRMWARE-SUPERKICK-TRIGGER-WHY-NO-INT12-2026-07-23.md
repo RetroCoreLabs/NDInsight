@@ -4,10 +4,10 @@ Date: 2026-07-23.
 Legend: **[V]=VERIFIED** (decoded firmware bytes / read NPL source) - **[I]=INFERRED** - **[OPEN]=not statically decidable**.
 
 Inputs analysed:
-- 68K firmware: `E:\Dev\Ronny\NDInsight\Installation\Communication\Ethernet\x\stripped\encos-ser-all-banks-68k.bin` (MC68000, big-endian, base 0x0, 512 KB, all banks).
-- SINTRAN driver: `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\MP-P2-PIOC-DRIV.NPL` (PDRIV / PISUPER / PIWKF), `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\RP-P2-PIOC.NPL` (PIOCM / PISTA / PIKIC).
-- Emulator: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs`.
-- Tooling: `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\COSMOS-RE\ENNS0-Startup-RE-2026-07-23\tools\m68kdis.py`.
+- 68K firmware: `Installation\Communication\Ethernet\x\stripped\encos-ser-all-banks-68k.bin` (MC68000, big-endian, base 0x0, 512 KB, all banks).
+- SINTRAN driver: `SINTRAN\NPL-SOURCE\NPL\MP-P2-PIOC-DRIV.NPL` (PDRIV / PISUPER / PIWKF), `SINTRAN\NPL-SOURCE\NPL\RP-P2-PIOC.NPL` (PIOCM / PISTA / PIKIC).
+- Emulator: `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs`.
+- Tooling: `SINTRAN\XMSG\DOC\COSMOS-RE\ENNS0-Startup-RE-2026-07-23\tools\m68kdis.py`.
 
 ---
 

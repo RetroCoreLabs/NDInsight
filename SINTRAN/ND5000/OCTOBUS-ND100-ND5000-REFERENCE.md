@@ -6,13 +6,13 @@
 **Primary sources**
 | Source | Path |
 |---|---|
-| ND-5000 Hardware Description (ch. 5 Access Module, App. 2 Octobus Protocol v5) | `E:\Dev\Ronny\ND5000UC\manual\ND-05.020.01 EN ND-5000 Hardware Description.md` (also `E:\Dev\Ronny\NDInsight\Reference-Manuals\500\`) |
-| SINTRAN NPL boot/driver source | `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\PH-P2-OPPSTART.NPL`, `MP-P2-N500.NPL` |
-| Symbol tables | `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\M06\N5000-SYMBOLS.SYMB.TXT`, `s3vs-4.symb` |
-| Octobus protocol carve docs | `E:\Dev\Ronny\NDInsight\SINTRAN\Devices\Octobus\OCTOBUS-PROTOCOL-REFERENCE.md`, `octobus_protocol_frame_format_and_introduction.md` |
-| ND-500/5000 interface carves | `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-BUS-OCTOBUS-HW-INTERFACE.md`, `ND500-BUS-INTERFACE-REFERENCE.md`, `ND5000-SAMSON-ARCHITECTURE.md` |
-| ND-5800 microcode disassemblies | `E:\Dev\Ronny\ND5000UC\microcode\MICRO-5800-B30.md` (WM500), `MICRO-5800-A30.md` (WM406) |
-| C# emulator | `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusOctobus.cs`, `OctobusFabric.cs`, `OctobusND5000Station.cs` |
+| ND-5000 Hardware Description (ch. 5 Access Module, App. 2 Octobus Protocol v5) | `nd5000uc:manual\ND-05.020.01 EN ND-5000 Hardware Description.md` (also `Reference-Manuals\500\`) |
+| SINTRAN NPL boot/driver source | `SINTRAN\NPL-SOURCE\NPL\PH-P2-OPPSTART.NPL`, `MP-P2-N500.NPL` |
+| Symbol tables | `SINTRAN\NPL-SOURCE\SYMBOLS\M06\N5000-SYMBOLS.SYMB.TXT`, `s3vs-4.symb` |
+| Octobus protocol carve docs | `SINTRAN\Devices\Octobus\OCTOBUS-PROTOCOL-REFERENCE.md`, `octobus_protocol_frame_format_and_introduction.md` |
+| ND-500/5000 interface carves | `SINTRAN\ND500\ND500-BUS-OCTOBUS-HW-INTERFACE.md`, `ND500-BUS-INTERFACE-REFERENCE.md`, `ND5000-SAMSON-ARCHITECTURE.md` |
+| ND-5800 microcode disassemblies | `nd5000uc:microcode\MICRO-5800-B30.md` (WM500), `MICRO-5800-A30.md` (WM406) |
+| C# emulator | `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusOctobus.cs`, `OctobusFabric.cs`, `OctobusND5000Station.cs` |
 
 ---
 
@@ -239,7 +239,7 @@ The earlier "37B/40B" reading of the ITB13 byte evidence (`ITB13 = 154075`; `MEM
 ### 6.4 Carved driver bodies [V — carved 2026-07-15]
 
 The routine bodies missing from the loose NPL files were located in the **MPIT overlay**:
-`E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\segments-ref\026-S3IMPIT\026-S3IMPIT.asm` (load base 32000B; byte-identical twin in `017-S3SMPIT` over 035400-041100). Earlier claims that the driver "is not present in any carved segment" (`324B-OctobusFunction/README.md`) and the bogus symbol overlay in `006-S3FS.annotated.dis` are both **wrong** — the symbols resolve against the PIT-mapped image, not commoncode. Ten sibling symbols land on coherent cross-referencing code: SOCTO=035546, IOCTO=035551, OCTOI=035553, OCTOT=035456, KICKS=036047, OMDRE=036054, SOCTW=036342, SKICK=037254, MBSEN(D)=037425, OMBRE(AD)=037660, CONOM(D)=040062, ECONI(D)=040467. (Killer cross-check: SOCTO's kick dispatch pointer `[035647]=036047` = KICKS.)
+`tools\sintran-segment-carver\versions\L-VSX-500\re\segments-ref\026-S3IMPIT\026-S3IMPIT.asm` (load base 32000B; byte-identical twin in `017-S3SMPIT` over 035400-041100). Earlier claims that the driver "is not present in any carved segment" (`324B-OctobusFunction/README.md`) and the bogus symbol overlay in `006-S3FS.annotated.dis` are both **wrong** — the symbols resolve against the PIT-mapped image, not commoncode. Ten sibling symbols land on coherent cross-referencing code: SOCTO=035546, IOCTO=035551, OCTOI=035553, OCTOT=035456, KICKS=036047, OMDRE=036054, SOCTW=036342, SKICK=037254, MBSEN(D)=037425, OMBRE(AD)=037660, CONOM(D)=040062, ECONI(D)=040467. (Killer cross-check: SOCTO's kick dispatch pointer `[035647]=036047` = KICKS.)
 
 What the bodies prove:
 
@@ -299,7 +299,7 @@ Full catalog in section 9. The primitives (B30 addresses, octal):
 
 ## 8. C# emulator mapping (RetroCore)
 
-Implemented 2026-07-15 in `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\`:
+Implemented 2026-07-15 in `RetroCore:Emulated.HW\ND\CPU\NDBUS\`:
 
 | File | Role |
 |---|---|
@@ -307,7 +307,7 @@ Implemented 2026-07-15 in `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS
 | `OctobusFabric.cs` | The bus: 64-slot station registry, unicast routing with dest->source rewrite, broadcast (simplified: all stations, type codes unknown), Ack-timeout as null. |
 | `OctobusND5000Station.cs` | The Access Module: AIB/AOB with AIBF/AOBF/ATRAP/OMESS semantics, emergency 241B/242B/244B, kick delivery + KickReceived event, multibyte OMD routing (0/3 to ACCP, >3 to AOB), micro-commands 1-3, inferred AFLAG word, ENKICK/DISKICK. `AttachCpu(IND500Cpu)` follows the NDBusND500IF pattern (TagWritten event = microcode AIB write, emulator convention). |
 
-Tests: `E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests.ND100\ControllerOctobus\` (`OctobusControllerTests.cs` legacy TPE tests + `OctobusND5000Tests.cs` fabric/station/end-to-end; 50 passing).
+Tests: `RetroCore:Emulated.Tests.ND100\ControllerOctobus\` (`OctobusControllerTests.cs` legacy TPE tests + `OctobusND5000Tests.cs` fabric/station/end-to-end; 50 passing).
 
 **Not yet implemented**: shared-memory mailbox + X5FIF/X5SEMA protocol, multibyte MBSEND state machine on the ND-100 side, microcode-accurate AOBASR boot reads, ACCP command library beyond micro-commands 1-3, broadcast type codes, ident-entry process activation.
 

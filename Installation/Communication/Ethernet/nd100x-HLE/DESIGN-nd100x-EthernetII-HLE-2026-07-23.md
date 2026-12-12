@@ -13,12 +13,12 @@ Convention (inherited from the RE docs):
   bytes in parens. ND-100 is 16-bit word-addressed.
 
 Primary sources (all read for this design):
-- `E:\Dev\Repos\Ronny\RetroCore\DOCS\ND_EthernetII_MASTER_REFERENCE_2026-07-23.md` (18-section master ref)
-- `E:\Dev\Repos\Ronny\RetroCore\DOCS\ND_EthernetII_TCP_Network_Bridge_PLAN_2026-07-23.md` (backend seam)
-- `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs` (chip-level reference impl)
-- `E:\Dev\Ronny\NDInsight\Installation\Communication\Ethernet\Schema\Analysis\EthII-interrupt-clock-netlist.md` (gate-level SCIP/INT12)
-- `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\COSMOS-RE\ENNS0-Startup-RE-2026-07-23\` (ENNS0 + PISTA + superkick RE)
-- `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\RP-P2-PIOC.NPL` (kernel PIOCM / PISTA driver, the ND-100 side that actually does the IOX)
+- `RetroCore:DOCS\ND_EthernetII_MASTER_REFERENCE_2026-07-23.md` (18-section master ref)
+- `RetroCore:DOCS\ND_EthernetII_TCP_Network_Bridge_PLAN_2026-07-23.md` (backend seam)
+- `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs` (chip-level reference impl)
+- `Installation\Communication\Ethernet\Schema\Analysis\EthII-interrupt-clock-netlist.md` (gate-level SCIP/INT12)
+- `SINTRAN\XMSG\DOC\COSMOS-RE\ENNS0-Startup-RE-2026-07-23\` (ENNS0 + PISTA + superkick RE)
+- `SINTRAN\NPL-SOURCE\NPL\RP-P2-PIOC.NPL` (kernel PIOCM / PISTA driver, the ND-100 side that actually does the IOX)
 - nd100x device model: `~/repos/nd100x/src/devices/` (device.c, devicemanager.c, hdlc/*)
 
 ---
@@ -345,7 +345,7 @@ Ranked by how much each threatens a FAITHFUL HLE.
   802.3; the acceptance path is RCVCOMPLETE(0x5C42) -> XMRECEIVER(0xBED8) -> XMSG layer.
 - Unknown: the exact EtherType / LLC / XMSG sub-header on the wire, and the mailbox/postbox
   byte layout the frame maps to.
-- **How to close:** decode a real capture. Pcaps exist (`E:\Dev\Ronny\X25Emulator\pcap`,
+- **How to close:** decode a real capture. Pcaps exist (`X25Emulator:pcap`,
   and the RetroCore pcap bridge emits `[ETH-TX]` frames). Cross-reference the XMSG wire
   protocol docs (`SINTRAN\XMSG\DOC\`, `xmsg-decode` skill) and the RetroCore
   `NDBusEthernetIIDecode.cs`. Deliverable: a byte-exact COSMOS-Ethernet frame spec.

@@ -3,13 +3,13 @@
 **Date:** 2026-07-20
 **Answered by:** the ND-5000 microcode-CPU track
 **Image under analysis:** ND-5800 **B30** writeable-control-store microprogram (work mode 500).
-Decoder: `E:\Dev\Ronny\ND5000UC\microcode\MICRO-5800-B30.md`; labels
-`E:\Dev\Ronny\ND5000UC\docs\MC\MICRO-5800-B30.LABE`; raw `5800-30.TEXT`;
-pseudocode `E:\Dev\Ronny\ND5000UC\microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`.
+Decoder: `nd5000uc:microcode\MICRO-5800-B30.md`; labels
+`nd5000uc:docs\MC\MICRO-5800-B30.LABE`; raw `5800-30.TEXT`;
+pseudocode `nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`.
 This is the ND-5800 microengine, NOT a classic-500 144-bit image.
 
 Questions answered: C5 (task 2.5), C2 and C3 (task 2.6), from
-`E:\Dev\Ronny\NDInsight\SINTRAN\ND500\QUESTIONS-FOR-ND5000-MICROCODE-SWAPPER-START-2026-07-20.md`.
+`SINTRAN\ND500\QUESTIONS-FOR-ND5000-MICROCODE-SWAPPER-START-2026-07-20.md`.
 
 ---
 

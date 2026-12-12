@@ -49,9 +49,9 @@ weak; mark the citation.
   agent under pressure to produce findings will invent them. Twenty solid findings beat a
   hundred plausible ones.
 - **Believe ND documentation.** `Reference-Manuals/`, `Operations/SINTRAN/`, and the manual
-  mirror at `E:\Dev\Ronny\mirror-sintran-com`. Where the manuals are silent, **carve the
+  mirror at `sintran.com mirror`. Where the manuals are silent, **carve the
   SINTRAN code** (`tools/sintran-segment-carver/versions/*/re/segments-ref/`). Real ND
-  microcode listings are at `E:\Dev\Repos\Ronny\ND120CPUEMU\ND120CPU\ROM\`.
+  microcode listings are at `ND120CPUEMU:ND120CPU\ROM\`.
 - **Never cite our own re-implementation as proof of ND behaviour.** That includes `ndfs-c`,
   `ndfs-py`, `ndfs-ts`, `RetroFS`, RetroCore's emulator, and `ndtool`.
 - **When you add a regression test for a decoding bug, prove it works by reverting the fix and

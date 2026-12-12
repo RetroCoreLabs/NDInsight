@@ -96,7 +96,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: verified
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_422B_GetScratchSegment.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_422B_GetScratchSegment.c
   last_updated: '2026-07-17'
 
   note: >-
@@ -224,13 +224,13 @@ emulation:
       The handler does not check arg_count before reading arguments 0 and 1.
 
   sources:
-    - doc: '/mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/422B-GetScratchSegment/README.md'
+    - doc: 'tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/422B-GetScratchSegment/README.md'
       note: >-
         Documents the ABSENCE: S3SM5 vector slot 0x0284 = 0x0000 (byte-proven),
         servicing point NOT LOCATED, no worker body anywhere.
-    - doc: /home/ronny/repos/nd500x/docs/CAT500_UECOM_CSHARP_HANDOFF.md
+    - doc: nd500x/docs/CAT500_UECOM_CSHARP_HANDOFF.md
       note: 'Part C - GSWSP is clean; the CAT-500 blocker is 412B FSCNT, not this call.'
-    - doc: /home/ronny/repos/nd500x/docs/HANDOFF_MON_COMPLETENESS.md
+    - doc: nd500x/docs/HANDOFF_MON_COMPLETENESS.md
       note: 'Audit line: "422B GSWSP: segment mapping clean".'
 changes:
   - date: '2026-11-30'

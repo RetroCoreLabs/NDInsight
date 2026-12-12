@@ -90,13 +90,13 @@ answers "what is the operation status?" — different questions.
 ---
 
 Cross-refs:
-- Bus session write-up: `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\R2-VALIDATION-FROM-BUS-SESSION-2026-07-17.md` **Addendum 2** (the R2-8 reversal + R2-9 request).
-- Product code: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusND500IF.cs`
+- Bus session write-up: `SINTRAN\ND500\R2-VALIDATION-FROM-BUS-SESSION-2026-07-17.md` **Addendum 2** (the R2-8 reversal + R2-9 request).
+- Product code: `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusND500IF.cs`
   (`CheckTriggerInterrupt` @~1251, `SetOperationComplete` @~1506, `LoadControlRegister`
   case @~1840, `MasterClear`/`Terminate` cases, `Reset` @~1776).
-- Base interrupt plumbing: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusDeviceBase.cs`
+- Base interrupt plumbing: `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusDeviceBase.cs`
   (`SetInterruptBit` @~190, `IDENT` @~223 — the line bit is `InterruptBits`, IDENT clears it).
-- Tests affected: `E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests.ND500\nd500if\Nd500R2ReviewTestPackage.cs`
+- Tests affected: `RetroCore:Emulated.Tests.ND500\nd500if\Nd500R2ReviewTestPackage.cs`
   (both `ClassicCanary_*` tests + `ClassicCanary_IntEnableOff_AsyncFinishedSets_ButNoLevel12`).
 
 ---

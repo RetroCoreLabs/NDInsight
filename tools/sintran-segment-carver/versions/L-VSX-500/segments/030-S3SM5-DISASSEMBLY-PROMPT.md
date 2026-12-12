@@ -18,7 +18,7 @@ Do **not** load it with the ND-100 Ghidra processor / `nd100-dis`. **Verified:**
 So: use an **ND-500 processor**, not ND-100.
 
 ## Tool: nd500-dis (WSL)
-`/home/ronny/repos/ragge/pcc-nd500/bin/nd500-dis` — ND-500/ND-5000 disassembler.
+`ragge:pcc-nd500/bin/nd500-dis` — ND-500/ND-5000 disassembler.
 Reads the raw `.bin` **as-is** (PSEG raw format, no byte-swap — unlike the ND-100
 `nd100-dis` path). Key options:
 - `-a` show addresses + bytes; `-o` octal (matches the symbol tables); `-x` hex.
@@ -29,7 +29,7 @@ Reads the raw `.bin` **as-is** (PSEG raw format, no byte-swap — unlike the ND-
 
 Quick start:
 ```bash
-D=/home/ronny/repos/ragge/pcc-nd500/bin/nd500-dis
+D=ragge:pcc-nd500/bin/nd500-dis
 S=".../versions/L-VSX-500/segments/030-S3SM5.bin"
 "$D" -a -o -b 0x08000000 "$S" | less        # octal, addresses, kernel base
 "$D" -j "$S" > 030-S3SM5.nd500.json          # machine-readable for tooling

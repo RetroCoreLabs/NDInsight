@@ -2,14 +2,14 @@
 
 Validates `SINTRAN/ND500/ND500-BUS-INTERFACE-REFERENCE.md` (the "REFERENCE" below) against the
 newly-carved system-monitor evidence produced this cycle, focused on what the RetroCore emulator
-(`NDBusND500IF` in `E:\Dev\Repos\Ronny\RetroCore`) must implement to CONNECT and bootstrap the
+(`NDBusND500IF` in `RetroCore`) must implement to CONNECT and bootstrap the
 ND-500 CPU.
 
 **Date:** 2026-07-15
 **Scope:** consistency check of the REFERENCE section-by-section; gap/extension list; an
 emulator-actionable bring-up checklist.
 **This document does NOT edit the REFERENCE.** All paths are repo-root-relative
-(root `E:\Dev\Ronny\NDInsight`). All numbers OCTAL unless prefixed `0x` (hex) or marked decimal.
+(root `NDInsight`). All numbers OCTAL unless prefixed `0x` (hex) or marked decimal.
 
 Evidence tags: **PROVEN** (read from carved bytes or NPL source), **INFERRED** (reasoned, not
 directly read), **OPEN** (unknown; experiment named).

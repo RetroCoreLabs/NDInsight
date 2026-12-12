@@ -67,7 +67,7 @@ ND-5000: recover-domain (210319H02-XX-01D:FLOPPY-USER)LINKAGE-LOAD-H02
 
 Nothing after `> Loading Swapper`. `COPY-DOMAIN`, `LIST-DOMAIN`, the local-copy run and the
 verifying `LIST-FILES` never executed. Transcript is 33 lines total:
-`C:\Users\ronny\AppData\Local\Temp\retrocore-nd5000-octobus\sintran-octobus-capture-nll-install.txt`
+`%LOCALAPPDATA%\Temp\retrocore-nd5000-octobus\sintran-octobus-capture-nll-install.txt`
 (outside the repo, so an absolute path is unavoidable here).
 
 **What is confirmed working** and must not be re-investigated:

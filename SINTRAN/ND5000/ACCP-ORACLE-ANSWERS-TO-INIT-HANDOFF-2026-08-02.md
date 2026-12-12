@@ -14,8 +14,8 @@ Evidence tags used throughout: `[V]` verified (I read the bytes or the manual pa
 
 You asked me to find **ND-14001 chapter 4**. I found it, and I read it.
 
-- `E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-14001-1-EN DOMINO Standard Hardware Description.md` (OCR, chapter 4 body at lines 3277-3800)
-- `E:\Dev\Ronny\mirror-sintran-com\mirror\library\libhw\ND-14001-1-EN.pdf` (source PDF)
+- `Reference-Manuals\500\ND-14001-1-EN DOMINO Standard Hardware Description.md` (OCR, chapter 4 body at lines 3277-3800)
+- `sintran.com mirror:mirror\library\libhw\ND-14001-1-EN.pdf` (source PDF)
 
 **ND-14001 chapter 4 does NOT answer question 2, and could not have.** `[V]` It documents the
 OCTObus Adapter **on the DIOC**, whose processor I/O space is at `FF81xx` (section 3.6, table 5;
@@ -25,14 +25,14 @@ that the ACCP is not a DIOC.
 
 **The manual that DOES answer question 2 is ND-05.020.01, and it is already OCR'd in this repo:**
 
-`E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-05.020.01 EN ND-5000 Hardware Description.md`
+`Reference-Manuals\500\ND-05.020.01 EN ND-5000 Hardware Description.md`
 
 Chapter 5, "THE ACCESS MODULE", pages 87-130 of the printed manual. It contains the ACCP register
 map, the ASTS status register, the MREG modus register, **the full ACON command table**, the
 AIB/AOB handshake specification, and the complete ACCP command set including LSYSPAR. It closes
 question 2 outright and it substantially closes questions 1, 5 and 7.
 
-Source PDF also present: `E:\Dev\Ronny\mirror-sintran-com\mirror\external\www.home.neab.net\ND-library\05-NORD-5 ND-500 ND-5000 CPU\ND-05.020.01 EN ND-5000 Hardware Description-Gandalf-OCR.pdf`
+Source PDF also present: `sintran.com mirror:mirror\external\www.home.neab.net\ND-library\05-NORD-5 ND-500 ND-5000 CPU\ND-05.020.01 EN ND-5000 Hardware Description-Gandalf-OCR.pdf`
 
 ---
 
@@ -375,7 +375,7 @@ model can look calibrated at one site and be wrong.
 
 All three of your sub-questions. Route to close: ND-05.022.1 EN ND-5000 Microprogram Guide, which
 exists as a PDF at
-`E:\Dev\Ronny\mirror-sintran-com\mirror\external\www.home.neab.net\ND-library\05-NORD-5 ND-500 ND-5000 CPU\ND-05.022.1 EN ND-5000 Microprogram Guide-Gandalf.pdf`
+`sintran.com mirror:mirror\external\www.home.neab.net\ND-library\05-NORD-5 ND-500 ND-5000 CPU\ND-05.022.1 EN ND-5000 Microprogram Guide-Gandalf.pdf`
 and is **not OCR'd into this repo**. You already cite its section 7.2 for the CPU_READ constant-word
 trick, so you have access to it; section 7 is the place where a gating condition on `EXUC` would be
 stated. OCR'ing that manual is the single highest-value action left for questions 1 and 3 together.
@@ -542,7 +542,7 @@ operations work on data in shared memory in the MFbus system. Thus, **the octobu
 used to transport data.** The only exception is during debugging and testing."
 
 I checked that this negative is observable rather than merely unobserved: the ACCP emulation package
-`E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.Machines.Accp\src\` contains **no**
+`RetroCore:Nuget\HackerCorpLabs.Emulation.Machines.Accp\src\` contains **no**
 AIB/AOB/AFLAG/MMU code at all - its device set is `AccpSignatureReadPort`, `AccpSignaturePortRegisters`,
 `AccpSignatureMatrix`, `AccpStatusPort`, `AccpLoggingStub`, `AccpCpuModel`, `AccpRom` `[V]`. The
 CPU-side interface lives elsewhere (`OctobusND5000Station`). So there is no ACCP code that *could*
@@ -697,7 +697,7 @@ Taking you up on the offers, in priority order.
    branch SINTRAN takes on it.
 
 6. **Please get ND-05.022.1 EN ND-5000 Microprogram Guide OCR'd into the repo.** PDF is at
-   `E:\Dev\Ronny\mirror-sintran-com\mirror\external\www.home.neab.net\ND-library\05-NORD-5 ND-500 ND-5000 CPU\ND-05.022.1 EN ND-5000 Microprogram Guide-Gandalf.pdf`.
+   `sintran.com mirror:mirror\external\www.home.neab.net\ND-library\05-NORD-5 ND-500 ND-5000 CPU\ND-05.022.1 EN ND-5000 Microprogram Guide-Gandalf.pdf`.
    It is the only remaining document likely to name AFLAG's bits explicitly and to state any gating
    condition on `EXUC`. It is the highest-value single action left for questions 1 and 3.
 
@@ -705,17 +705,17 @@ Taking you up on the offers, in priority order.
 
 ## Sources
 
-- `E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-05.020.01 EN ND-5000 Hardware Description.md`
+- `Reference-Manuals\500\ND-05.020.01 EN ND-5000 Hardware Description.md`
   - ch. 5 THE ACCESS MODULE, esp. pp. 111-115 (ASTS table 7, MREG table 8, ACON table 9, MFBC)
   - ch. 4 THE TRAP SYSTEM, pp. 92-93 (PV, THM, PGF, PWF, PRF, HWF)
   - sect. 5.3.13 LSYSPAR, 5.3.14 AMICTRAP
   - sect. 1.7.1 CPU Types; appendix 2 Octobus Protocol Version 5 (station number table)
   - line 3296 - the microstatus-register design statement
-- `E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-14001-1-EN DOMINO Standard Hardware Description.md`
+- `Reference-Manuals\500\ND-14001-1-EN DOMINO Standard Hardware Description.md`
   - ch. 3.5 / 3.6 MFA registers; ch. 4 OBA, esp. 4.4 frame format and 4.8.1 node initialisation
 - Ghidra program `octo.bin` (`/C:/Temp/octo/octo.bin`, 68000:BE:32) - routines `0x71F8`, `0x72AC`,
   `0x72EC`, `0x73B2`, `0x76E6`, `0x7776`, `0x77B6`, `0x775A`, and the `Cmd*` console-monitor set
-- `E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.Machines.Accp\` - source file inventory
+- `RetroCore:Nuget\HackerCorpLabs.Emulation.Machines.Accp\` - source file inventory
 
 ---
 ---
@@ -948,7 +948,7 @@ asked you to have OCR'd, was already done in another tree.
 
 **Rule, for both sides: before any deep measurement or carve on this interface, list
 `Reference-Manuals\500\` and grep it. Then check the mirror at
-`E:\Dev\Ronny\mirror-sintran-com\mirror\external\www.home.neab.net\ND-library\` and
+`sintran.com mirror:mirror\external\www.home.neab.net\ND-library\` and
 `mirror\library\`. Only then start measuring.**
 
 The generalisation worth keeping: this tree's failure mode is not wrong answers, it is

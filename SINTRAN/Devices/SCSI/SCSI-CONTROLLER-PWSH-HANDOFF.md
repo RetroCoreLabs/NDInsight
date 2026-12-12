@@ -102,7 +102,7 @@ statically from the driver NPL (`SINTRAN/NPL-SOURCE/NPL/IP-P2-SCSI-DRIV.NPL`):
 The full IOX/CDB/DMA/IRQ transaction is documented in
 `SINTRAN/Devices/SCSI/SCSI-IOX-TRANSACTION-LOG.md` (686 lines: register map,
 WCONT/RSTAU bit maps, full chronological ledger, interrupt analysis, Mermaid diagrams). Source
-trace: `C:\Users\ronny\AppData\Local\trace\file-trace.txt` (device-side only; NO CPU `Opcodes;`
+trace: `%LOCALAPPDATA%\trace\file-trace.txt` (device-side only; NO CPU `Opcodes;`
 lines in the current capture).
 
 Key verified facts:
@@ -172,7 +172,7 @@ value is `0x0005` (Active + Enable-Interrupt only; **no DMA-enable bit 5, no Wri
 unlike a real data transfer which used `0x0065`). So the controller is armed with nothing to do.
 
 ### 2.1 Why the emulator produces no IRQ for it (VERIFIED in the C#)
-File: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusDiscControllerSCSI.cs`
+File: `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusDiscControllerSCSI.cs`
 - WCONT write handler (~line 1095-1176): setting Active (bit 2) calls `ExecuteGo()`.
 - `ExecuteGo()` (~line 1372): **is a stub** - it logs the banner and `return;`s at ~line 1394; all
   the real command logic below is dead code (`#if _GO_`, unreachable).
@@ -204,7 +204,7 @@ correct; **the blocker is CPU-side.** Section 2.1's mechanism description is acc
 ### 3.1 The verified architecture: two independent halves
 
 The ND-3201 board (Norsk Data "PCB 3201 - N-100 SCSI/Floppy Ctrl", PN 350001) chipset, read directly
-from `E:\Dev\Repos\Ronny\RetroGhidra\ND3201SCSI\CHIP doc\Controller-info.pdf`:
+from `RetroGhidra:ND3201SCSI\CHIP doc\Controller-info.pdf`:
 - **Z80 CPU** + **2x Z80 CTC** + **NCR5386 (SCSI protocol controller)** + **AM9517 DMA controller** +
   **FD1797 (floppy)** + **8 KB SRAM (TMM2063)**. LEDs include "Z80 DMA". Connectors: (A) floppy,
   (B) SCSI bus, (C) ND-100 system bus.
@@ -264,7 +264,7 @@ execution pumps run concurrently under DISJOINT locks. One thread executes
 `machine.CpuExecutionGate`; `machine.DapOwnsCpu` signals DAP ownership.
 
 **The racing pump was the console `BOOT` command**, `BootDevice` at
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.Debugger\DebugCommands.Devices.cs:78`. It ran
+`RetroCore:Emulated.Debugger\DebugCommands.Devices.cs:78`. It ran
 `machine.Run((ushort)startAddress, -1)` (run-until-stop) holding **no lock** and never checking
 `DapOwnsCpu`. The console hosts the DAP TCP server
 (`Emulated.Debugger\DebugCommands.DebugStepper.cs:115`); a DAP `continue` spawns the gated
@@ -274,13 +274,13 @@ prompt live, so a `BOOT` at that prompt started a second, un-gated `Run()` -> tw
 
 **Applied edits (verify with `git diff` in the RetroCore repo; build-clean, 0 errors; owner has NOT
 committed - do not commit without asking):**
-1. `E:\Dev\Repos\Ronny\RetroCore\Emulated.Debugger\DebugCommands.Devices.cs` (~78): `BootDevice` now
+1. `RetroCore:Emulated.Debugger\DebugCommands.Devices.cs` (~78): `BootDevice` now
    refuses when `machine.DapOwnsCpu || !Monitor.TryEnter(machine.CpuExecutionGate)` (same message as
    `doRun`), else runs inside `try/finally { Monitor.Exit(gate) }`. This is the fix that matters for
    the console host.
-2. `E:\Dev\Repos\Ronny\RetroCore\Emulated.UI.Avalon\Services\EmulationService.cs` (~1567): frame pump
+2. `RetroCore:Emulated.UI.Avalon\Services\EmulationService.cs` (~1567): frame pump
    now skips when `DapOwnsCpu`/gate held, else runs under the gate (was `_dapLock` only).
-3. `E:\Dev\Repos\Ronny\RetroCore\Emulated.UI.SDL2\RetroEmulation.cs` (~483): frame pump now takes the
+3. `RetroCore:Emulated.UI.SDL2\RetroEmulation.cs` (~483): frame pump now takes the
    gate / respects `DapOwnsCpu` (was lockless).
 All three use non-blocking `Monitor.TryEnter` and SKIP/refuse when the gate is held, so hosts yield
 to the DAP session without blocking (no deadlock; matches lock order `_dapLock -> _cpuExecutionGate`).
@@ -343,8 +343,8 @@ firmware for its own sake - it will NOT fix this bug.
 Do the real Ghidra work (the owner explicitly does NOT want the stale PDF export
 `Z80ASM_SCSI.pdf` - work the live program). Ghidra is open with the ROM.
 
-**Ghidra project:** `E:\Dev\Repos\Ronny\RetroGhidra\ND3201SCSI\ND3201SCSIController.gpr`
-**ROM binary:** `E:\Dev\Repos\Ronny\RetroGhidra\ND3201SCSI\45900E.bin` (8 KB Z80, `ram:0000-1fff`).
+**Ghidra project:** `RetroGhidra:ND3201SCSI\ND3201SCSIController.gpr`
+**ROM binary:** `RetroGhidra:ND3201SCSI\45900E.bin` (8 KB Z80, `ram:0000-1fff`).
 **Ghidra MCP tools available in the Windows session** (from that project's
 `.claude\settings.local.json`): `mcp__ghidra__get_program_info`, `list_functions`,
 `get_disassembly`, `get_code`, `get_function_info`, `xrefs`, `get_call_graph`, `list_strings`,
@@ -356,7 +356,7 @@ Do the real Ghidra work (the owner explicitly does NOT want the stale PDF export
    `OUT (0x70),A; OUT (0x54),A; OUT (0x55),A; OUT (0x56),A` at init, and the main loop reads a
    memory-mapped region at `0x2000`. Identify which ports are the NCR5386, which are the AM9517 DMA
    controller, which are the Z80 CTC, and which are the ND-100 interface (the WCONT/RSTAU side / the
-   shared SRAM mailbox). Use the chip docs: `E:\Dev\Repos\Ronny\RetroGhidra\ND3201SCSI\CHIP
+   shared SRAM mailbox). Use the chip docs: `RetroGhidra:ND3201SCSI\CHIP
    doc\NCR5386_protocol_controller.pdf`, `...\Z80-CTC.pdf`, and the AM9517 datasheet; the SCSI
    protocol references are in `...\ND3201SCSI\Books\`.
 2. **Rename `FUN_ram_*`, `LAB_ram_*`, and I/O accesses** to describe their role (e.g.
@@ -371,8 +371,8 @@ Do the real Ghidra work (the owner explicitly does NOT want the stale PDF export
 4. Write the findings (renamed map + the WCONT/GO/interrupt state machine) to a doc, e.g.
    `SINTRAN/Devices/SCSI/ND3201-FIRMWARE-ANALYSIS.md`.
 
-**Then map into the C#** (`E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusDiscControllerSCSI.cs`
-and the NCR model in `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\NCR\SCSI\NCR5386\`):
+**Then map into the C#** (`RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusDiscControllerSCSI.cs`
+and the NCR model in `RetroCore:Emulated.HW\NCR\SCSI\NCR5386\`):
 - If the firmware shows a GO must produce a completion/interrupt in the observed state, implement
   that in `ExecuteGo()`/`StepGoState()` (currently `ExecuteGo` is an empty stub - Section 2.1).
 - Decide with the owner whether it is a tiny targeted fix (make the specific bare-GO-after-disconnect
@@ -382,22 +382,22 @@ and the NCR model in `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\NCR\SCSI\NCR5386\
 ---
 
 ## 5. C# CONTROLLER CODE MAP (RetroCore, Windows paths)
-- Controller: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusDiscControllerSCSI.cs`
+- Controller: `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusDiscControllerSCSI.cs`
   - IOX read switch incl. `RSTAU` bit assembler (~874-946), `RITRG` ack (~996-1000).
   - IOX write switch incl. `WCONT` handler (~1064-1176), `WNCOM`/`WTC*`/`WHMAR`/`WDESI` (~1189-1219).
   - `Ncr5386_OnInterrupt` (~763), `Clock` -> `StepGoState` (~828-837), `StepGoState` (~1242),
     `ExecuteGo` stub (~1372-1394, dead code below).
-- NCR 5386 chip: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\NCR\SCSI\NCR5386\NCR5386SCSI.cs`
+- NCR 5386 chip: `RetroCore:Emulated.HW\NCR\SCSI\NCR5386\NCR5386SCSI.cs`
   (+ `.CommandHandling.cs`, `.StateHandling.cs`, `Enums.cs`). Interrupt-register bits (`Enums.cs`
   ~847-873): `FunctionComplete=0x01`, `BusService=0x02`, `Disconnected=0x04`.
-- Disk target: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\Common\SCSI\SCSIHDD.cs`,
+- Disk target: `RetroCore:Emulated.HW\Common\SCSI\SCSIHDD.cs`,
   `...\SCSIHDDMicropolis.cs` (READ CAPACITY reply, READ_6). READ CAPACITY reports raw `129311`; do
   NOT blind-guess capacity numbers - `122071` was already rejected by SINTRAN's `ECAPD` check and
   raw `129311` also does not mount. The gate is CPU-side / firmware, not a magic capacity value.
-- CPU (for the DAP race): `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\ND100\CpuND100.cs`
+- CPU (for the DAP race): `RetroCore:Emulated.HW\ND\CPU\ND100\CpuND100.cs`
   (`TickCpuUnsafe` 276, `fetchedInstructionRef` null at 298, `ExecuteDecodedInstruction` guard 315),
   `Instructions.RegisterOperations.cs` (`doROP` 302, deref at 304), `Registers.cs:252` (`fetched`
-  property). DAP host: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\Common\Machine\MachineBaseDAP.cs`
+  property). DAP host: `RetroCore:Emulated.HW\Common\Machine\MachineBaseDAP.cs`
   (`_cpuExecutionGate` 191, `DapRunLoop` 262). Console host: `RetroCore\Program.cs`,
   `RetroCore\FrontendCommands.cs`, `RetroCore\Menu.cs`, `Emulated.Debugger\DebugCommands.Machines.cs`.
 
@@ -415,7 +415,7 @@ and the NCR model in `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\NCR\SCSI\NCR5386\
   retractions inside them; the CORRECTED/6b sections supersede earlier claims).
 - SINTRAN SCSI driver NPL: `SINTRAN/NPL-SOURCE/NPL/IP-P2-SCSI-DRIV.NPL`
   (+ `IP-P2-SCSI-DISK.NPL`, `IP-P2-SCSI-OPDI.NPL`).
-- Trace: `C:\Users\ronny\AppData\Local\trace\file-trace.txt` (regenerate per
+- Trace: `%LOCALAPPDATA%\trace\file-trace.txt` (regenerate per
   `SINTRAN/Devices/SCSI/SCSI-TRACE-HOWTO.md`; `SCSIDevice.ScsiTrace` default
   true; `Logger.EnableLogger(Device, File)`).
 

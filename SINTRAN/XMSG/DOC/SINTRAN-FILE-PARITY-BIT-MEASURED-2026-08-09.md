@@ -1,6 +1,6 @@
 # The parity bit in SINTRAN text files - measured
 
-Full path: `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\SINTRAN-FILE-PARITY-BIT-MEASURED-2026-08-09.md`
+Full path: `SINTRAN\XMSG\DOC\SINTRAN-FILE-PARITY-BIT-MEASURED-2026-08-09.md`
 
 **Date:** 2026-08-09
 **Source:** `DOC/captures/FA-READ-WRITE-2026-08-04/capture-read.txt` - a real file read off a

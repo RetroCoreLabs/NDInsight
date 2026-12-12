@@ -12,16 +12,16 @@ Grades on every claim:
 - **[OPEN]** not established; needs a further carve or a live trace
 
 Files read / produced (full absolute paths):
-- IN  `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\segments\030-S3SM5.bin`
-- IN  `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\segments\030-S3SM5.meta.json`
-- IN  `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\030-S3SM5-routine-map.md`
-- IN  `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\030-S3SM5.ghidra-symbols.txt`
-- IN  `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\006-S3FS.dis` (sibling recipe reference)
-- IN  `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\L07\N500-SYMBOLS.SYMB.TXT`
-- IN  `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\s3vs-4.symb`
-- IN  `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\swapper\swapper-k01-handlers.md`
-- IN  `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\CARVE-MSWIN-MESSAGE-SENDER-2026-07-21.md` (prior art - PARTLY CORRECTED here)
-- OUT `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\030-S3SM5.dis` (full reliable decode, 49152 words)
+- IN  `tools\sintran-segment-carver\versions\L-VSX-500\segments\030-S3SM5.bin`
+- IN  `tools\sintran-segment-carver\versions\L-VSX-500\segments\030-S3SM5.meta.json`
+- IN  `tools\sintran-segment-carver\versions\L-VSX-500\re\030-S3SM5-routine-map.md`
+- IN  `tools\sintran-segment-carver\versions\L-VSX-500\re\030-S3SM5.ghidra-symbols.txt`
+- IN  `tools\sintran-segment-carver\versions\L-VSX-500\re\006-S3FS.dis` (sibling recipe reference)
+- IN  `SINTRAN\NPL-SOURCE\SYMBOLS\L07\N500-SYMBOLS.SYMB.TXT`
+- IN  `SINTRAN\NPL-SOURCE\s3vs-4.symb`
+- IN  `SINTRAN\ND500\swapper\swapper-k01-handlers.md`
+- IN  `SINTRAN\ND500\CARVE-MSWIN-MESSAGE-SENDER-2026-07-21.md` (prior art - PARTLY CORRECTED here)
+- OUT `tools\sintran-segment-carver\versions\L-VSX-500\re\030-S3SM5.dis` (full reliable decode, 49152 words)
 
 ---
 

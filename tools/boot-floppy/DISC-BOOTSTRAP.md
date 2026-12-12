@@ -192,7 +192,7 @@ BPUN record #2 (`)9READ` at file offset 29151, load address `026000B`,
 ```
 
 Saved as
-**`E:\Dev\Ronny\NDInsight\tools\boot-floppy\boot-sectors\loadprogram-VSX-L-RELOA.bin`**
+**`tools\boot-floppy\boot-sectors\loadprogram-VSX-L-RELOA.bin`**
 (+ `.md`).
 
 ### 4.1 The clinching cross-check
@@ -361,7 +361,7 @@ individually. (The LOAD PROGRAM lives in record #1.)
 Result: **18 distinct bootable page-0 images**, plus several zero / space-filled
 (non-bootable) and one non-standard. All 18 are saved with a provenance `.md` in
 
-**`E:\Dev\Ronny\NDInsight\tools\boot-floppy\boot-sectors\`**
+**`tools\boot-floppy\boot-sectors\`**
 
 | file | YSWTY | source images (examples) |
 |---|---|---|
@@ -391,7 +391,7 @@ Non-bootable (page 0 all zero): `BIGDISK1.IMG`, `BIGDISK0-EMPTY.IMG`,
 ### Cross-validation against `RetroFS.NDFS.Creation.NdfsBootBlobs`
 
 **[VERIFIED]** the three hard-disc base64 blobs in
-`E:\Dev\Ronny\RetroFS\src\RetroFS.NDFS\Creation\NdfsBootBlobs.cs` decode to 2000
+`RetroFS:src\RetroFS.NDFS\Creation\NdfsBootBlobs.cs` decode to 2000
 bytes each and are **byte-identical** to real page-0 regions found here:
 
 | blob | sha8 | identical to |
@@ -420,7 +420,7 @@ Two corrections to `SINTRAN/Filesystem/boot-creation.md`:
 
 ## 8. Tools written (all read-only w.r.t. images)
 
-All under **`E:\Dev\Ronny\NDInsight\tools\boot-floppy\tools\`**:
+All under **`tools\boot-floppy\tools\`**:
 
 | file | purpose |
 |---|---|
@@ -459,18 +459,18 @@ All under **`E:\Dev\Ronny\NDInsight\tools\boot-floppy\tools\`**:
 
 ## References
 
-* `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\PH-P2-OPPSTART.NPL` — MDISCS table
+* `SINTRAN\NPL-SOURCE\NPL\PH-P2-OPPSTART.NPL` — MDISCS table
   (l. 29–31), PL011 boot-page write (l. 845–876), LOAD PROGRAM source (l. 3720–3790).
-* `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\L07\SYMBOL-2-LIST.SYMB.TXT`
+* `SINTRAN\NPL-SOURCE\SYMBOLS\L07\SYMBOL-2-LIST.SYMB.TXT`
   (`RELOA=062417`, `LDEND=062717`), `SYMBOL-1-LIST.SYMB.TXT` (`SWDSI=001350`).
-* `E:\Dev\Ronny\NDInsight\Reference-Manuals\ND-06.015.02 ND-100 Functional Description.md`
+* `Reference-Manuals\ND-06.015.02 ND-100 Functional Description.md`
   §7.2.1, §7.2.5.1–3 (MOPC, binary load, mass-storage load, ALD).
-* `E:\Dev\Ronny\NDInsight\Reference-Manuals\ND-820023-1-EN SINTRAN III-VSX System Documentation.md`
+* `Reference-Manuals\ND-820023-1-EN SINTRAN III-VSX System Documentation.md`
   §13 Start Routines (p. 185–192), PL010/PL011.
-* `E:\Dev\Ronny\NDInsight\SINTRAN\Filesystem\boot-creation.md` — the floppy half and
+* `SINTRAN\Filesystem\boot-creation.md` — the floppy half and
   the page-0 map (this document supersedes its §5, §6 and §7.2 "OPEN" items).
-* `E:\Dev\Ronny\NDInsight\tools\boot-floppy\device-geometry.md` — the `)9BYTT`
+* `tools\boot-floppy\device-geometry.md` — the `)9BYTT`
   parameter set and the `"BD288`/`"W8INC`/`"SCASI` conditionals.
-* `E:\Dev\Ronny\RetroFS\src\RetroFS.NDFS\Creation\NdfsBootBlobs.cs` — the four
+* `RetroFS:src\RetroFS.NDFS\Creation\NdfsBootBlobs.cs` — the four
   embedded blobs, all cross-validated here.
 * Distribution floppy: `D:\ND\S\VSXL1.IMG` → `SINTRAN-L-1:DATA` (opened read-only).

@@ -4,7 +4,7 @@ Do NOT apply automatically; paste into the two status docs on integration.
 
 ---
 
-## Block A - for E:\Dev\Ronny\NDInsight\SINTRAN\CARVING-HANDOFF.md
+## Block A - for SINTRAN\CARVING-HANDOFF.md
 
 ### NUCLEUS kernel (DOMINO message passing) - CARVED (2026-07-19)
 
@@ -47,7 +47,7 @@ The SINTRAN NUCLEUS primitives and kernel data structures are byte-carved:
 
 ---
 
-## Block B - for E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-STATUS-AND-INDEX.md
+## Block B - for SINTRAN\ND500\ND500-STATUS-AND-INDEX.md
 
 ### NUCLEUS <-> ND-500 bridge (MON 347) - carved 2026-07-19
 

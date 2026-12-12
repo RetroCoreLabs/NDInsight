@@ -4,7 +4,7 @@
 validated by both peer sessions, all gates green.
 **Code:** RetroCore branch `ethernet-ii-controller-fixes` (not pushed — shared branch).
 **Design authority:** `ND500-MICROCODE-INTEGRATION-ARCHITECTURE-2026-07-16.md` (same folder).
-**Microcode ground truth:** `E:\Dev\Ronny\ND5000UC\microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`
+**Microcode ground truth:** `nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`
 (§3.1a/§3.1b activation+GIVEINT, §3.8 MON exit, §3.9 traps, §3.10 verified offset table).
 
 Evidence legend (same as the architecture doc): **[V]** microcode/byte-verified ·
@@ -51,7 +51,7 @@ One servicer engine serves both generations:
 
 ## 3. Component map
 
-All paths under `E:\Dev\Repos\Ronny\RetroCore\`.
+All paths under `RetroCore`.
 
 **The engine** — `Emulated.HW\ND\CPU\ND500\Servicer\`
 - `Nd500MicrocodeServicer.cs` — ProcessChain (MSG_NEXTL walk, LINK@0, −1 sentinel [V],

@@ -14,7 +14,7 @@ Sources read THIS pass:
 - `SINTRAN\NPL-SOURCE\NPL\MP-P2-PIOC-DRIV.NPL` (PDRIV / PISUPER / PIWKF / DOIT / SPARK - the
   level-12 driver + superkick consumer + XMSG-box producer).
 - `SINTRAN\NPL-SOURCE\SYMBOLS\{K03,L07,M06}\*.SYMB.TXT` (address neighborhood of 0146547B).
-- Emulator `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs`
+- Emulator `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs`
   (control-word bit map + GPIP-I6 / OPCOM edge handling).
 - Prior docs in this folder (their LIVE traces are taken as VERIFIED evidence, not re-derived):
   `ROOT-CAUSE-ENNS0-HANGS-INPUT-WAIT-LU2240B-2026-07-23.md`,

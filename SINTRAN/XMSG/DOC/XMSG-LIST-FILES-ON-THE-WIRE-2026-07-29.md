@@ -1,7 +1,7 @@
 # LIST-FILES on the wire, and two corrections to the QFORM framing
 
 **Date**: 2026-07-29
-**Capture**: `E:\Dev\Ronny\X25Emulator\pcap\fa-access-secret-102-to-100-2026-07-29.pcapng`
+**Capture**: `X25Emulator:pcap\fa-access-secret-102-to-100-2026-07-29.pcapng`
 **Direction**: node 102 (TCP 45164) to node 100 (TCP 10362), HDLC LAPB over TCP
 **Status**: two framing facts corrected and VERIFIED; the directory-entry record is PARTIALLY decoded
 
@@ -79,8 +79,8 @@ Same capture, same 34 qualifying data frames, one variable changed at a time:
 | offset 38, `0x80` as escape marker       | **32 / 34** |
 
 Both changes are now in
-`E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\Xmsg.Protocol\Qform\QformReader.cs`, with
-tests in `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\Xmsg.Protocol.Tests\QformReaderTests.cs`.
+`SINTRAN\XMSG\SRC\Xmsg.Protocol\Qform\QformReader.cs`, with
+tests in `SINTRAN\XMSG\SRC\Xmsg.Protocol.Tests\QformReaderTests.cs`.
 
 Two frames still fail and the cause is not established. Do not tune anything further
 against them until it is.
@@ -242,7 +242,7 @@ All three were asked about together. They are distinct, and the captures show it
 
 ### LIST-SYSTEMS - probes `*TADADM` on each system
 
-From `E:\Dev\Ronny\X25Emulator\pcap\li-syst-tad-103.pcapng`, frames 529 and 541, decoded:
+From `X25Emulator:pcap\li-syst-tad-103.pcapng`, frames 529 and 541, decoded:
 
 ```
 41 00 14                      service 0x41 = XSLET, length 20
@@ -431,7 +431,7 @@ XMSG error code, which is consistent with reading it as the SINTRAN file-system 
 
 ## 6c. A COMPLETE file transfer, captured
 
-**Capture**: `E:\Dev\Ronny\X25Emulator\pcap\claude-transfer-file-COMPLETE-102-to-100-2026-07-29.pcapng`
+**Capture**: `X25Emulator:pcap\claude-transfer-file-COMPLETE-102-to-100-2026-07-29.pcapng`
 
 This is the first capture anywhere of COSMOS file **content** crossing the wire. Every earlier
 attempt caught only the opening letter.
@@ -565,7 +565,7 @@ all zeros, so nothing proved the data region was a plain byte copy. A second cap
 
 ### A content-bearing PULL
 
-**Capture**: `E:\Dev\Ronny\X25Emulator\pcap\claude-transfer-PULL-content-100-to-102-2026-07-29.pcapng`
+**Capture**: `X25Emulator:pcap\claude-transfer-PULL-content-100-to-102-2026-07-29.pcapng`
 
 ```
 TRANSFER-FILE "ftpull:symb",d100(system).filsys-symbols:symb
@@ -668,7 +668,7 @@ split has **not** been verified against `XmsgOption`.
 
 ## 6d. FILE-STATISTICS on the wire, and the `8000 0001` opener SOLVED
 
-**Capture**: `E:\Dev\Ronny\X25Emulator\pcap\claude-file-stat-102-to-100-2026-07-29.pcapng`
+**Capture**: `X25Emulator:pcap\claude-file-stat-102-to-100-2026-07-29.pcapng`
 (`FILE-STAT d100(system).sintran:data` from node 102).
 
 The session opens with the documented FA-SERVER letter, byte for byte as previously recorded:
@@ -712,7 +712,7 @@ password capture.
 
 ## 6e. DELETE-FILE, and the message-type / conversation fields
 
-**Capture**: `E:\Dev\Ronny\X25Emulator\pcap\claude-delete-file-102-to-100-2026-07-29.pcapng`
+**Capture**: `X25Emulator:pcap\claude-delete-file-102-to-100-2026-07-29.pcapng`
 (`DELETE-FILE d100(system).xfertest:data` from node 102 - the file created by the earlier transfer).
 
 It completes with no confirmation prompt and takes three QFORM exchanges:
@@ -915,9 +915,9 @@ Points worth recording:
   (`0000 0000 0000`) in the final word only. Whether that word is a status or a count is
   **UNKNOWN** - one capture cannot distinguish them.
 
-The codec is `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\Xmsg.Protocol\Fa\FaTransferCodec.cs`, held to
+The codec is `SINTRAN\XMSG\SRC\Xmsg.Protocol\Fa\FaTransferCodec.cs`, held to
 these bytes by
-`E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\Xmsg.Protocol.Tests\FaTransferCodecTests.cs`: every message
+`SINTRAN\XMSG\SRC\Xmsg.Protocol.Tests\FaTransferCodecTests.cs`: every message
 it builds is byte-identical to the captured one, and the split point it computes matches the
 segmentation the machine used.
 
@@ -925,10 +925,10 @@ segmentation the machine used.
 has ever been captured. Whether 594 is fixed by the protocol or falls out of this link's frame size
 is UNKNOWN. A transfer of a differently sized file would settle it.
 
-Tests: `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\Xmsg.Protocol.Tests\TransferFragmentationTests.cs`
+Tests: `SINTRAN\XMSG\SRC\Xmsg.Protocol.Tests\TransferFragmentationTests.cs`
 (6 tests). Library support added in
-`E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\Xmsg.Hdlc\HdlcPcap.cs` and
-`E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\Xmsg.Hdlc\HdlcDeframer.cs`.
+`SINTRAN\XMSG\SRC\Xmsg.Hdlc\HdlcPcap.cs` and
+`SINTRAN\XMSG\SRC\Xmsg.Hdlc\HdlcDeframer.cs`.
 
 ---
 
@@ -987,10 +987,10 @@ now sourced from `FaExchangeCodec`. This is the second time in this work that "c
 captured frame" has meant "only one case was captured"; the first was the 594-byte fragment split,
 which is still flagged UNKNOWN for the same reason.
 
-New code: `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\Xmsg.Protocol\Fa\FaExchangeCodec.cs`, tested by
-`E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\Xmsg.Protocol.Tests\FaExchangeCodecTests.cs`. The body dump
+New code: `SINTRAN\XMSG\SRC\Xmsg.Protocol\Fa\FaExchangeCodec.cs`, tested by
+`SINTRAN\XMSG\SRC\Xmsg.Protocol.Tests\FaExchangeCodecTests.cs`. The body dump
 used to derive it is
-`E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\Xmsg.Protocol.Tests\FaOperationDumpTests.cs`.
+`SINTRAN\XMSG\SRC\Xmsg.Protocol.Tests\FaOperationDumpTests.cs`.
 
 ---
 
@@ -1029,11 +1029,11 @@ document has been found stating that `*FA-SERVER` is an RR-LIB server.** The map
 from shape alone and is recorded as a lead worth chasing, not as established fact.
 
 Code:
-`E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\Xmsg.Protocol\Fa\FaClientConversation.cs`,
-`E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\Xmsg.Protocol\Fa\FaServerConversation.cs`.
+`SINTRAN\XMSG\SRC\Xmsg.Protocol\Fa\FaClientConversation.cs`,
+`SINTRAN\XMSG\SRC\Xmsg.Protocol\Fa\FaServerConversation.cs`.
 Tests:
-`E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\Xmsg.Protocol.Tests\FaClientConversationTests.cs`,
-`E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\Xmsg.Protocol.Tests\FaServerConversationTests.cs`.
+`SINTRAN\XMSG\SRC\Xmsg.Protocol.Tests\FaClientConversationTests.cs`,
+`SINTRAN\XMSG\SRC\Xmsg.Protocol.Tests\FaServerConversationTests.cs`.
 
 ---
 
@@ -1270,7 +1270,7 @@ CREATE-FILE name-length experiment was done. That has not been attempted.
 Every operation code is now named. Not inferred from behaviour - read out of `*FA-SERVER` itself.
 
 The server program `COS-FA-SERV-E04:PROG` is loaded in Ghidra as
-`E:\Dev\Ronny\NDInsight\Installation\Communication\COSMOS Basic\x\cos-fa-serv-e04.prog`, using an
+`Installation\Communication\COSMOS Basic\x\cos-fa-serv-e04.prog`, using an
 ND-100 `:PROG` loader. At `BANK2::8731` it holds a word-aligned packed list of thirteen command
 names, immediately followed by a table of handler addresses:
 

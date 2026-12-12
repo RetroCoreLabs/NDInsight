@@ -32,8 +32,8 @@ and operations, the QFORM classes, the TAD opcodes and the chat message kinds ar
 **generated** into `hdlc_tcp.lua` from `../../../XMSG/DOC/protocols/*.json`:
 
 ```powershell
-python E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\protocols\generate_lua.py
-python E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\protocols\generate_lua.py --check
+python SINTRAN\XMSG\DOC\protocols\generate_lua.py
+python SINTRAN\XMSG\DOC\protocols\generate_lua.py --check
 ```
 
 The generator rewrites only the region between
@@ -65,9 +65,9 @@ read off the wire.
 
 1. Find your Wireshark Lua plugin directory:
    **Help → About Wireshark → Folders**, then use either:
-   - **"Personal Lua Plugins"** — e.g. `C:\Users\<you>\AppData\Roaming\Wireshark\plugins`
+   - **"Personal Lua Plugins"** — e.g. `%APPDATA%\Wireshark\plugins`
      (per-user, no admin needed — RECOMMENDED), or
-   - **"Global Lua Plugins"** — e.g. `C:\Program Files\Wireshark\plugins`
+   - **"Global Lua Plugins"** — e.g. `%ProgramFiles%\Wireshark\plugins`
      (all users; needs Administrator to write here).
 
    > Use **only one** of these. If a copy exists in BOTH, Wireshark loads both and
@@ -188,7 +188,7 @@ auto-decoded, force it: `tshark -r cap.pcapng -d tcp.port==<port>,hdlc_lapb`.
 All the lab machines join one hub, so a single loopback capture sees every node:
 
 ```powershell
-& "C:\Program Files\Wireshark\tshark.exe" -i "\Device\NPF_Loopback" -f "tcp port 5010" -a duration:120 -w out.pcapng
+& "%ProgramFiles%\Wireshark\tshark.exe" -i "\Device\NPF_Loopback" -f "tcp port 5010" -a duration:120 -w out.pcapng
 ```
 
 Then filter on `ndlink`. Wireshark's own table claims 5010 as IPSICTL, so without
@@ -216,8 +216,8 @@ length prefix. Just open it; the binding on `llc.dsap == 0xA8` claims the frames
 own and nothing has to be forced with "Decode As".
 
 ```powershell
-& "C:\Program Files\Wireshark\tshark.exe" `
-    -X lua_script:"E:\Dev\Ronny\NDInsight\SINTRAN\Devices\HDLC\WireShark\hdlc_tcp.lua" `
+& "%ProgramFiles%\Wireshark\tshark.exe" `
+    -X lua_script:"SINTRAN\Devices\HDLC\WireShark\hdlc_tcp.lua" `
     -r segment.pcap -V
 ```
 

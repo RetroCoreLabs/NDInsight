@@ -19,9 +19,9 @@ annotated disassembly `.../L-VSX-500/re/006-S3FS.annotated.dis`. Opcodes grounde
 in `tools/sintran-segment-carver/versions/L-VSX-500/re/instruction-semantics/ND100-INSTRUCTION-SEMANTICS.md`.
 
 **C# provenance (RetroCore, outside this repo):**
-- Controller: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusDiscControllerSCSI.cs`
-- NCR chip: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\NCR\SCSI\NCR5386\NCR5386SCSI.cs` (+ `.CommandHandling.cs`, `.StateHandling.cs`)
-- Disk target: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\Common\SCSI\SCSIHDDMicropolis.cs`, `...\SCSIHDD.cs`
+- Controller: `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusDiscControllerSCSI.cs`
+- NCR chip: `RetroCore:Emulated.HW\NCR\SCSI\NCR5386\NCR5386SCSI.cs` (+ `.CommandHandling.cs`, `.StateHandling.cs`)
+- Disk target: `RetroCore:Emulated.HW\Common\SCSI\SCSIHDDMicropolis.cs`, `...\SCSIHDD.cs`
 
 ---
 
@@ -365,7 +365,7 @@ adjusted for where the resident FS segment is mapped in your run):
 - ND-3201 firmware analysis, IOX map, NCR 5386, error codes:
   [nd-scsi-3201.md](nd-scsi-3201.md)
 - Prioritised controller bug list (source of bugs #1-#7): the RetroCore TODO
-  `E:\Dev\Ronny\TODO\Norsk-Data\nd-scsi-3201-controller-fixes.md`
+  `nd-scsi-3201-controller-fixes.md` (a private TODO note, not in this repository)
 - Error-code table: `Reference-Manuals/ND-60.128.5 EN SINTRAN III Reference Manual.md`
 - Filesystem on-disk format: `SINTRAN/Filesystem/on-disk-format/extended-info-block.md`,
   `.../directory-label.md`; `SINTRAN/Filesystem/NDFS-VALIDATION.md`

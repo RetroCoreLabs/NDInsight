@@ -1,7 +1,7 @@
 # ENNS0 annotated disassembly: WHY it never registers *XM-ENNS0 (2026-07-23)
 
 Read-only static disassembly of the ND-100-side ENNS0 supervisor
-`E:\Dev\Ronny\NDInsight\Installation\Communication\Ethernet\x\encos-err-i-b01.brf`
+`Installation\Communication\Ethernet\x\encos-err-i-b01.brf`
 (PLANC/BRF, MAIN = ENNS0 @ octal 031655), cross-checked against the known-good
 live controller trace supplied with the task.
 
@@ -260,13 +260,13 @@ opcode-exact census (2), and both are XFDUM/XFDCT.
 ---
 
 ## Source / evidence paths
-- Target: `E:\Dev\Ronny\NDInsight\Installation\Communication\Ethernet\x\encos-err-i-b01.brf`
+- Target: `Installation\Communication\Ethernet\x\encos-err-i-b01.brf`
   (MAIN=ENNS0 @031655; POSU 030200-030710; PIOCM wrappers 032703-033147; START_P @033124).
-- XMSG convention: `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\XMSG-API.md` sec 6.1 (T=function
+- XMSG convention: `SINTRAN\XMSG\DOC\XMSG-API.md` sec 6.1 (T=function
   code; 0=XFDUM,1=XFDCT,2=XFGET,7=XFWRI,10=XFOPN,12=XFSND) + sec 6.4 (XSNAM=66,XSCRS=80).
-- Kernel PIOCM driver (PISTA/SUBFUNCTION path): `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\RP-P2-PIOC.NPL`.
+- Kernel PIOCM driver (PISTA/SUBFUNCTION path): `SINTRAN\NPL-SOURCE\NPL\RP-P2-PIOC.NPL`.
 - Prior findings (scratchpad): ENNS0-XROUT-UNKNOWN-NAME-ROOTCAUSE-2026-07-23.md,
   ENNS0-POSU-XROUT-ERROR-GATE-2026-07-23.md, ENNS0-PIOCM-START-FINDINGS-2026-07-23.md,
   ENNS0-PRKEY-FIRMWARE-FIXPOINT-2026-07-23.md, XMSG-XROUT-CARVE-LOCATE-AND-RECIPE-2026-07-23.md.
 - Tooling (scratchpad): brf_link.py, nd100dis.py, mon200.py, census2.py, symdump.py.
-- This file: `C:\Users\ronny\AppData\Local\Temp\claude\E--Dev-Ronny-NDInsight\b17a7474-33c0-4d7f-b9cb-f921c3ad419b\scratchpad\ENNS0-ANNOTATED-DISASM-WHY-NO-NAME-REG-2026-07-23.md`
+- This file: `%LOCALAPPDATA%\Temp\claude\E--Dev-Ronny-NDInsight\b17a7474-33c0-4d7f-b9cb-f921c3ad419b\scratchpad\ENNS0-ANNOTATED-DISASM-WHY-NO-NAME-REG-2026-07-23.md`

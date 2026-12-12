@@ -1,6 +1,6 @@
 # What the datagram sequence does between two real ND machines
 
-Full path: `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\captures\TRIO-SEQUENCE-2026-08-11\FINDINGS.md`
+Full path: `SINTRAN\XMSG\DOC\captures\TRIO-SEQUENCE-2026-08-11\FINDINGS.md`
 
 Measured 2026-08-11. Three real SINTRAN machines were brought up (D100, D102, D103) and
 several file listings were run back to back with **nothing restarted between them** - which is

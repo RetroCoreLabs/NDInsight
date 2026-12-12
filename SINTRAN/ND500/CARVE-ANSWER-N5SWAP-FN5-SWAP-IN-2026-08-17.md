@@ -12,7 +12,7 @@ stated) executed on the microword engine. **INFERRED** = deduced, not
 fact. **OPEN** = unresolved.
 
 Sources:
-- Microcode listing: `E:\Dev\Repos\Ronny\ND110Compile\ND110Compile\uCode\CONT-STORE-10611.LISTING.TXT`
+- Microcode listing: `ND110Compile:ND110Compile\uCode\CONT-STORE-10611.LISTING.TXT`
 - Swapper disassembly: `SINTRAN/ND500/swapper/swapper-k01-pseg.asm` (+ raw `.PSEG`/`.DSEG`;
   NOTE: the disassembler DESYNCS after every `loopi` - it swallows the
   displacement byte into a long literal; the boundaries in this doc were

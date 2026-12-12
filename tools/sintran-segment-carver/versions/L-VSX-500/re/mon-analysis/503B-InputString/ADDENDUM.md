@@ -85,7 +85,7 @@ the arg->message-buffer transfer is done by the (uncarved) level-12 GOSW path.
 ## 4. LIVE CONSUMER TRACE - the ND LINKER passes an arg-1 that is NOT a byte count
 
 Consumer: `/mnt/d/ND/500/nd-linker/linker-b01.dom` (ND LINKER B01), run under the nd500x emulator
-(`/home/ronny/repos/nd500x`). The linker's 503B call site (disassembly of
+(`~/repos/nd500x`). The linker's 503B call site (disassembly of
 `/mnt/d/ND/500/nd-linker/linker-b01.dom.asm` around `0xB004AC90`):
 
 ```
@@ -148,7 +148,7 @@ Two hypotheses, UNRESOLVED:
 - (H1) The linker's 503B truly expects the returned count (`NOCHRET`) to be written to a
   MESSAGE-BUFFER field that the parser later reads as `[R+48]` - and the nd500x handler writes the
   count to the wrong place. nd500x currently writes `NoOfBytesRet` to the arg-2 slot address
-  (`/home/ronny/repos/nd500x/src/libmon/handlers/mon_503B_InputString.c`, the
+  (`nd500x:src/libmon/handlers/mon_503B_InputString.c`, the
   `mon_write_param_word(ctx, 2, bytes_read)` call), i.e. the documented arg[2], NOT into a
   message-buffer field. Per this carve, real SINTRAN writes `NOCHRET` into the message buffer, so
   the nd500x count may simply be landing where the linker does not look.
@@ -172,7 +172,7 @@ displacements; cross-referencing it to this carve's `111/30/-11` accesses would 
 - nd500x currently ships two PRAGMATIC 503B workarounds (not fixes) so the linker can read whole
   command lines: clamp an out-of-range `MaxNo` to 2048, and, when a user break table (strat 7/8)
   does not break on CR, fall back to MAC-style CR/LF/ESC break. These mask the arg-layout mismatch;
-  they are documented in `/home/ronny/repos/nd500x/docs/MON_TO_BINARY_PLAN.md`.
+  they are documented in `nd500x:docs/MON_TO_BINARY_PLAN.md`.
 
 ## 7. Source index (all full paths)
 
@@ -183,8 +183,8 @@ displacements; cross-referencing it to this carve's `111/30/-11` accesses would 
 - Documented arg order: `Developer/MON/calls/503B_InputString.yaml`
 - Consumer binary + disassembly: `/mnt/d/ND/500/nd-linker/linker-b01.dom`,
   `/mnt/d/ND/500/nd-linker/linker-b01.dom.asm`
-- nd500x emulator handler: `/home/ronny/repos/nd500x/src/libmon/handlers/mon_503B_InputString.c`
-- nd500x plan / running notes: `/home/ronny/repos/nd500x/docs/MON_TO_BINARY_PLAN.md`
+- nd500x emulator handler: `nd500x:src/libmon/handlers/mon_503B_InputString.c`
+- nd500x plan / running notes: `nd500x:docs/MON_TO_BINARY_PLAN.md`
 - NPL source to mine for the message-buffer displacements (5MB fields): `RP-P2-N500.NPL`,
   `MP-P2-N500.NPL` (referenced by the oracle doc above).
 
@@ -210,7 +210,7 @@ overturned the 503B-arg-convention hypothesis in sections 4-6 above. The real ch
   address the linker keeps in a local; its presence in the 503B args was a red herring, not a
   MaxNo. The 503B standard layout in section 3 is correct and our handler matches it.
 
-FIX (nd500x): `/home/ronny/repos/nd500x/src/libmon/handlers/mon_313B_InBufferState.c` now also
+FIX (nd500x): `nd500x:src/libmon/handlers/mon_313B_InBufferState.c` now also
 returns the count in W1 (`ctx->set_error_code(ctx->cpu, remaining)`). RESULT: the command-parser
 PV at `0xB00391B6` is GONE; the linker reads `LIST-STATUS`, processes it, and enters its normal
 interactive command loop (now polling MON 1B INBT for the next command - a separate, expected

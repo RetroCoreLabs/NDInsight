@@ -1,7 +1,7 @@
 # LAPB requirements — ND point-to-point link (compact validation spec)
 
 > **Authoritative source.** The single normative LAPB Layer-2 spec now lives at WSL
-> `/home/ronny/repos/os/x25emu/docs/lapb-nd-spec.md` (the X25Emulator repo); where this compact
+> `os:x25emu/docs/lapb-nd-spec.md` (the X25Emulator repo); where this compact
 > note and that spec disagree, the spec wins. The C# `LapbLayer`
 > (`SINTRAN/XMSG/SRC/Xmsg.Live/LapbLayer.cs`) has been rebuilt to conform to it — see
 > `LAPB-CONFORMANCE.md` in this folder for the section 8.1 checklist mapped to code and tests, and

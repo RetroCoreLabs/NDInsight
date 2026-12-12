@@ -1,15 +1,15 @@
 # XMSINIT buffer geometry — numeric carve (2026-07-19)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\XMSINIT-BUFFER-GEOMETRY-CARVE-2026-07-19.md`
+**Full path:** `SINTRAN\ND500\XMSINIT-BUFFER-GEOMETRY-CARVE-2026-07-19.md`
 
 Every value is cited to `file:line` and given in octal AND hex. Grades:
 **[V]** = byte/symbol-cited here · **[I]** = inferred from cited code · **[UNVERIFIED]** = not found in material.
 
 Primary sources:
-- `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\RP-P2-N500.NPL` (XMSINIT, 730-772).
-- `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\5P-P2-MON60.NPL` (INZ500 allocator 616-644; CHMEMDEF/ADRZERO 587).
-- `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\DP-P2-VARIABLES.NPL` (pool variable decls 111-115).
-- `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\M06\{N5000-SYMBOLS,N500-SYMBOLS,SYMBOL-1-LIST,SYMBOL-2-LIST}.SYMB.TXT`.
+- `SINTRAN\NPL-SOURCE\NPL\RP-P2-N500.NPL` (XMSINIT, 730-772).
+- `SINTRAN\NPL-SOURCE\NPL\5P-P2-MON60.NPL` (INZ500 allocator 616-644; CHMEMDEF/ADRZERO 587).
+- `SINTRAN\NPL-SOURCE\NPL\DP-P2-VARIABLES.NPL` (pool variable decls 111-115).
+- `SINTRAN\NPL-SOURCE\SYMBOLS\M06\{N5000-SYMBOLS,N500-SYMBOLS,SYMBOL-1-LIST,SYMBOL-2-LIST}.SYMB.TXT`.
 - ASM: `...\re\segments-ref\030-S3SM5\030-S3SM5.asm` (ABS* primitives 044505-044716; JRWCS/JWWCS 045603-046064).
 
 ---

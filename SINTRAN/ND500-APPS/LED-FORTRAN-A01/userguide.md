@@ -105,12 +105,12 @@ compile is invoked from inside the editor versus as a batch compile.
 ## Input & output files, FAQ, common errors (added 2026-09-11)
 
 **Correction to the Overview above: LED-FORTRAN-A01 is not a debugger.**
-[doc, `E:\Dev\Ronny\NDInsight\Installation\Software\ND-211159\README.md`] Its
+[doc, `Installation\Software\ND-211159\README.md`] Its
 ND article number is ND-211159 ("Product name: LED-FORTRAN (language-aware
 LED editor mode for FORTRAN)"); the SEPARATE product ND-211157 is
 LED-DEBUGGER. In corpus701 it waited for a key (`ansMON=1B`) and its EXIT is
 a function key (`Func #`), not a typed line. [measured,
-`E:\Dev\Ronny\ND5000UC\BUGS.md` line 50, the only row for this program:
+`nd5000uc:BUGS.md` line 50, the only row for this program:
 "LED-FORTRAN-A01 | nothing | no | a screen editor waiting for a key
 (ansMON=1B); its EXIT is the function key `Func #`"] Nothing in the
 pre-existing Overview above ever called it a debugger, so this correction
@@ -125,7 +125,7 @@ a MON 412B FSCNT file-as-segment connect recipe (`OPEN-FILE ...:DATA,100,WX`
 then `CREATE-FILE ...:DATA,20`), and a `NO SUCH PAGE` (022B) failure tied to
 zero-page files. **None of this is supported by any source in this repo:**
 
-- `E:\Dev\Ronny\ND5000UC\BUGS.md` has ZERO occurrences of `DDBTABLES`,
+- `nd5000uc:BUGS.md` has ZERO occurrences of `DDBTABLES`,
   `Terminal type`, `SET-TERMINAL`, `FSCNT`, `412B`, `NO SUCH PAGE`, or `022B`
   (checked with a full-file search). The three line numbers the removed text
   cited (50, 1189-1191, 1533-1534) say something else entirely: line 50 is
@@ -270,12 +270,12 @@ honest scope:
 - Disassembly: [analysis/led-fortran-a01.asm](analysis/led-fortran-a01.asm)
 - Runnable domain: [files/LED-FORTRAN-A01.DOM](files/LED-FORTRAN-A01.DOM)
 - ND article number / product identity:
-  `E:\Dev\Ronny\NDInsight\Installation\Software\ND-211159\README.md`
+  `Installation\Software\ND-211159\README.md`
 - Measured run behaviour (the ONLY row for this program):
-  `E:\Dev\Ronny\ND5000UC\BUGS.md` line 50
+  `nd5000uc:BUGS.md` line 50
 - MON 503B InputString (present in the disassembly, role in startup not
-  traced): `E:\Dev\Ronny\NDInsight\Developer\MON\calls\503B_InputString.yaml`
+  traced): `Developer\MON\calls\503B_InputString.yaml`
 - MON 412B FileAsSegment (kept for reference ONLY - NOT called anywhere in
   this program's disassembly; do not reuse the CODE-COVERAGE finding that
   412B/413B are present there for this program, they are not):
-  `E:\Dev\Ronny\NDInsight\Developer\MON\calls\412B_FileAsSegment.yaml`
+  `Developer\MON\calls\412B_FileAsSegment.yaml`

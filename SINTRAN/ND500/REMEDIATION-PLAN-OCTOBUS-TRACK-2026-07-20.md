@@ -1,6 +1,6 @@
 # Remediation plan — octobus / ACCP track (2026-07-20, refactored into phases)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\REMEDIATION-PLAN-OCTOBUS-TRACK-2026-07-20.md`
+**Full path:** `SINTRAN\ND500\REMEDIATION-PLAN-OCTOBUS-TRACK-2026-07-20.md`
 
 > ## STATUS 2026-08-02 - READ THIS FIRST; the blocker/phase tables below are HISTORICAL 
 > Every blocker in this doc (B0-B3) and the whole timeout chain is **RESOLVED**. The octobus swapper

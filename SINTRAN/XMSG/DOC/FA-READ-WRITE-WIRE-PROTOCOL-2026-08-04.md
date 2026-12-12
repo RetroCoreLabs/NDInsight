@@ -8,7 +8,7 @@ Until now `FaOperation.ReadFile` (`0x0008`) and `FaOperation.WriteFile` (`0x0009
 "Never recorded. Request and reply layouts are UNKNOWN". Both are now recorded.
 
 Raw captures and the decoding scripts are preserved next to this document in
-`E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\captures\FA-READ-WRITE-2026-08-04`:
+`SINTRAN\XMSG\DOC\captures\FA-READ-WRITE-2026-08-04`:
 
 | File | What it holds |
 | --- | --- |

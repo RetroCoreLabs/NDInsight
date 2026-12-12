@@ -1,7 +1,7 @@
 # Where AI-assisted work keeps getting stuck - review of 46 sessions
 
 **Written**: 2026-08-08
-**Source**: all Claude session transcripts under `C:\Users\ronny\.claude\projects\*NDInsight*`
+**Source**: all Claude session transcripts under `%USERPROFILE%\.claude\projects\*NDInsight*`
 (46 sessions, about 700 MB of JSONL)
 
 ---

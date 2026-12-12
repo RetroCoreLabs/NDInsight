@@ -1,6 +1,6 @@
 # GATE-1 swapper cold-start trace analysis (2026-07-21)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\GATE1-SWAPPER-COLDSTART-TRACE-ANALYSIS-2026-07-21.md`
+**Full path:** `SINTRAN\ND500\GATE1-SWAPPER-COLDSTART-TRACE-ANALYSIS-2026-07-21.md`
 
 Advances `D4-PLAN-PHASES-AND-TASKS-2026-07-20.md` **Phase 1 / GATE 1** and closes its open action
 "needs a LIVE SINGLE-STEP of the swapper around 0x0800913B with SWPINFO=0 to find WHERE the idle

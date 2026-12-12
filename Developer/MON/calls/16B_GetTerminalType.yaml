@@ -124,7 +124,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: stub
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_16B_GetTerminalType.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_16B_GetTerminalType.c
   last_updated: '2026-07-17'
 
   stub_behaviour: >-

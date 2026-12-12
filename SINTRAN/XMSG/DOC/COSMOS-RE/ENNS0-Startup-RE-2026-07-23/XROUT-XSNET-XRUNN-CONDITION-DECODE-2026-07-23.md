@@ -302,4 +302,4 @@ configuration/procedure step:
   NAME=octal) and disassembles a range via `nd100dis`, annotating indirect-call
   targets with symbol names. Both binaries left UNMODIFIED (read-only).
 
-**Findings file:** `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\COSMOS-RE\ENNS0-Startup-RE-2026-07-23\XROUT-XSNET-XRUNN-CONDITION-DECODE-2026-07-23.md`
+**Findings file:** `SINTRAN\XMSG\DOC\COSMOS-RE\ENNS0-Startup-RE-2026-07-23\XROUT-XSNET-XRUNN-CONDITION-DECODE-2026-07-23.md`

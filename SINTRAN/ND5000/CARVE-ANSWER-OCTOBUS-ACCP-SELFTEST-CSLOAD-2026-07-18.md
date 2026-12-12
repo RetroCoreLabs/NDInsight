@@ -1,7 +1,7 @@
 # Carve answer: ACCP selftest + Control-Store load + terminate over the octobus (2026-07-18)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\CARVE-ANSWER-OCTOBUS-ACCP-SELFTEST-CSLOAD-2026-07-18.md`
-**Answers:** `E:\Dev\Ronny\ND5000UC\CARVER-REQUEST-OCTOBUS-ACCP-SELFTEST-CSLOAD-2026-07-18.md`
+**Full path:** `SINTRAN\ND5000\CARVE-ANSWER-OCTOBUS-ACCP-SELFTEST-CSLOAD-2026-07-18.md`
+**Answers:** `nd5000uc:CARVER-REQUEST-OCTOBUS-ACCP-SELFTEST-CSLOAD-2026-07-18.md`
 **Evidence grade:** **[V]** verified from bytes/manual/symbols, **[I]** inferred, **[OPEN]** not carved.
 
 ---
@@ -25,7 +25,7 @@
 > command `0x2018` at address 0; only the typed `LOAD-CONTROL-STORE` reaches `0x0018`.
 >
 > See `ACCP-EMULATION-STATUS-AND-HANDOFF.md` (headline section) and
-> `E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.Machines.Accp\src\Devices\Nd5000ControlStoreLink.cs`.
+> `RetroCore:Nuget\HackerCorpLabs.Emulation.Machines.Accp\src\Devices\Nd5000ControlStoreLink.cs`.
 
 ## VERDICT
 
@@ -45,16 +45,16 @@ The selftest IS a genuine ACCP EPROM self-test, so a **canned "selftest OK" answ
 
 **What it is [V/I].**
 - The wire byte `0x30 = 060B` matches exactly one SINTRAN octobus command symbol: **`CMRSE = 000060`**
-  (octal 060) — `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\M06\N500-SYMBOLS.SYMB.TXT:4651`
+  (octal 060) — `SINTRAN\NPL-SOURCE\SYMBOLS\M06\N500-SYMBOLS.SYMB.TXT:4651`
   (`CMRSE=000060`). [V that the byte = CMRSE]
 - By the ACCP command library it is the **Read Self-test Status (RTEST)** command, ND-05.020.01
-  **§5.3.54** (`E:\Dev\Ronny\ND5000UC\manual\ND-05.020.01 EN ND-5000 Hardware Description.md:5066-5076`):
+  **§5.3.54** (`nd5000uc:manual\ND-05.020.01 EN ND-5000 Hardware Description.md:5066-5076`):
   *"Get the ACCP self-test status. After the ND-5000 receives a Master Clear, or after power-up, a
   self-test program is loaded from ACCP PROMs and executed under full ACCP control ... the ND-120 must
   issue this command every 5 seconds after a master clear or power failure in order to find out when it
   can start booting the ND-5000. ... Messack parameters: Self-test status (2 bytes) zero if OK."* [V]
 - **Correction:** the gloss "Reset special" for `CMRSE` in
-  `E:\Dev\Ronny\NDInsight\SINTRAN\Devices\Octobus\OCTOBUS-PROTOCOL-REFERENCE.md:175` is an unverified
+  `SINTRAN\Devices\Octobus\OCTOBUS-PROTOCOL-REFERENCE.md:175` is an unverified
   guess. The polled-until-complete behaviour + "self-test 2-byte status" identifies it as **RTEST**
   (`CMRSE` = "read self-test"), not a reset. [I]
 
@@ -133,7 +133,7 @@ in the un-dumped J04 pool — **[OPEN]** for a byte address, but it maps to `EIL
 ## Q3 — ACCP terminate (`244B` emergency)
 
 **What `244B` is [V].** Octobus emergency frame `0x81A4`: `EBIT(200B) | CMATE(044B)`. `CMATE = 000044`
-(`E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\M06\N500-SYMBOLS.SYMB.TXT:4653`). The
+(`SINTRAN\NPL-SOURCE\SYMBOLS\M06\N500-SYMBOLS.SYMB.TXT:4653`). The
 `OCTOBUS-ND100-ND5000-REFERENCE.md:147` emergency table already pins **244B (0xA4) = 044B = "Terminate
 ACCP → level-7 interrupt → firmware idle loop"** (its "Autotest enable" gloss for CMATE in
 `OCTOBUS-PROTOCOL-REFERENCE.md:176` is a wrong guess — the manual says TERMINATE). [V]

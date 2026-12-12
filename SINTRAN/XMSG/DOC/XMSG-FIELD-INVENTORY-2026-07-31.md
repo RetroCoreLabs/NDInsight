@@ -448,7 +448,7 @@ rather than trusted on sight.
    a selector. Renaming is a broad breaking change - flagged, not done.
 7. **Delete the superseded `XmsgEnvelope` members** (`LearnSeed`, `BaseLow`, `BaseLowSigned`,
    `ComputeCounter`, `ComputeEpoch`, `DeriveChannel`, `ChannelAnchor`) once callers migrate.
-8. **Install the fixed `hdlc_tcp.lua`** into `C:\Program Files\Wireshark\plugins` (needs admin).
+8. **Install the fixed `hdlc_tcp.lua`** into `%ProgramFiles%\Wireshark\plugins` (needs admin).
 
 ### OPEN - application layer, barely started
 
@@ -487,7 +487,7 @@ Target: what writes SINTRAN header offset 12. Findings so far:
 
 ### Use `nd100-dis`, not the Python script
 
-**Tool of record: `/home/ronny/repos/nd100-tools/nd100-dis` (WSL).** A real C disassembler
+**Tool of record: `nd100-tools:nd100-dis` (WSL).** A real C disassembler
 with full instruction decode plus IO-device and MON-call tables. `tools/nd100dis.py` in this
 repo is a ~140-line ad-hoc script whose own header says it is "minimal, focused on control
 flow / MON / IOX / status polls" - it should not be used for carving.

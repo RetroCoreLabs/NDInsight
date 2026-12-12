@@ -4,7 +4,7 @@
   [year-by-year timeline](norsk-data-com-timeline.md) links to it as "en firma
   navn/aars oversikt".
 - **Copy used here**: taken from the local mirror at
-  `E:\Dev\Ronny\mirror-sintran-com\mirror\history\ND-names.html`, 2026-08-27.
+  `sintran.com mirror:mirror\history\ND-names.html`, 2026-08-27.
   The page says it was last updated 29 March 2026. Copyright Sintran Data.
 - Norwegian, transliterated to ASCII. Table rows flattened to `ROW| ... |`.
 

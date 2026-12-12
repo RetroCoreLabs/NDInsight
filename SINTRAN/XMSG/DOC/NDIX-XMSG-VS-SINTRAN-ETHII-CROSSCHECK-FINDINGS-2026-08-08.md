@@ -1,8 +1,8 @@
 # NDIX's XMSG use vs what SINTRAN does to our Ethernet II card — cross-check findings (2026-08-08)
 
-Sources read: `E:\Dev\Ronny\NDIX-C\kernel\MASTER\if\if_et.c`, `if_access.h`, `xmsg.h` (Release C,
+Sources read: `ndix-c:kernel\MASTER\if\if_et.c`, `if_access.h`, `xmsg.h` (Release C,
 1988), against our carve corpus — chiefly
-`E:\Dev\Ronny\NDInsight\Installation\Communication\Ethernet\RE\PIOCOS\LOC-XMSG-CLIENT.md`,
+`Installation\Communication\Ethernet\RE\PIOCOS\LOC-XMSG-CLIENT.md`,
 `MP-P2-PIOC-DRIV.NPL`, `XMSG-VALUES-M.SYMB`, and the RetroCore decoder
 `Emulated.HW\ND\CPU\ND100\Sintran\MON_200_XMSG.cs`. Tags: [V] verified, [I] inferred, [U] unknown.
 

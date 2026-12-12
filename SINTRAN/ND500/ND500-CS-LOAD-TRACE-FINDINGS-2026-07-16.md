@@ -1,6 +1,6 @@
 # ND-500 control-store load: live-trace findings (2026-07-16)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-CS-LOAD-TRACE-FINDINGS-2026-07-16.md`
+**Full path:** `SINTRAN\ND500\ND500-CS-LOAD-TRACE-FINDINGS-2026-07-16.md`
 **Evidence grade: OBSERVED** (RetroCore emulator traces of real SINTRAN + nd-500-mon J04 executing
 `@nd-500` / `status`), cross-checked against the byte-verified carve (FUNCS bodies, IOX driver).
 Supplements `ND500-BUS-INTERFACE-REFERENCE.md` sections 5/8/9; where this doc and the reference
@@ -82,7 +82,7 @@ int-enabled + 5ILOCK). The mailbox engine must convert: message byte base = `(MA
 Implementation + regression tests: RetroCore `NDBusND500IF.cs` + `Emulated.Tests.ND500\nd500if\`
 (`LoadControlStore_FullCycle_StopLoadRestart_GateClearsAgain`,
 `LoadControlStore_VerifyReadback_ReturnsWrittenParts`). Companion plan:
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\ND500-MON-COMMAND-TEST-PLAN.md`.
+`RetroCore:Emulated.HW\ND\CPU\NDBUS\ND500-MON-COMMAND-TEST-PLAN.md`.
 
 ## 6. Post-restart window analysis (file-trace-500.txt, added 2026-07-17)
 

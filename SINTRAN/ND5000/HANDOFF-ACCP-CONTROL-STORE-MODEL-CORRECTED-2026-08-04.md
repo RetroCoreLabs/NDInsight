@@ -1,7 +1,7 @@
 # Handoff: the ACCP control-store model, corrected end to end (2026-08-04)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\HANDOFF-ACCP-CONTROL-STORE-MODEL-CORRECTED-2026-08-04.md`
-**WSL path:** `/mnt/e/Dev/Ronny/NDInsight/SINTRAN/ND5000/HANDOFF-ACCP-CONTROL-STORE-MODEL-CORRECTED-2026-08-04.md`
+**Full path:** `SINTRAN\ND5000\HANDOFF-ACCP-CONTROL-STORE-MODEL-CORRECTED-2026-08-04.md`
+**WSL path:** `SINTRAN/ND5000/HANDOFF-ACCP-CONTROL-STORE-MODEL-CORRECTED-2026-08-04.md`
 **Date:** 2026-08-04
 **Scope:** the ACCP (ND-324716, MC68000) to ND-5000 control-store link in RetroCore
 **Companions:** `HANDOFF-ACCP-LINK-SEAM-CONTRACT-2026-08-04.md` (the living contract),
@@ -126,7 +126,7 @@ instruments in `AccpMachine`, both off by default, settled it in ~20 seconds of 
   instruction retires - for values living in a stack frame, which have no address to watch until A6
   is known.
 
-Fixture: `E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.Machines.Accp\tests\Nd5000CsaFailureTraceTests.cs`
+Fixture: `RetroCore:Nuget\HackerCorpLabs.Emulation.Machines.Accp\tests\Nd5000CsaFailureTraceTests.cs`
 
 **Rules earned the hard way today:**
 

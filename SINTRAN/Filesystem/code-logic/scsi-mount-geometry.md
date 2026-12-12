@@ -13,7 +13,7 @@ is never mounted. The whole investigation is about *why block 0 is not read* - n
 the last-block read, which is legitimate.
 
 > Verified end to end from the live instruction+register trace
-> `C:\Users\ronny\AppData\Local\trace\file-trace.txt`: the mount issues exactly one data
+> `%LOCALAPPDATA%\trace\file-trace.txt`: the mount issues exactly one data
 > read, of lba 129311, and no read of block 0. TYPER/device-type is ruled out (the gate
 > passes with device type = 0). The SCSI disk layer and driver would read block 0
 > correctly if asked (`fn 0 -> CACOB -> EXCOM -> SCLLD`); the fault is upstream, in the

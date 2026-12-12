@@ -372,7 +372,7 @@ loop" and let that imply it was trapped. **It is not.** The healthy machine sits
 same loop.
 
 Measured with `DebugTrace 2 5` on D102 - **destination 5 is NATS**, which is how you trace more
-than one machine at once. Traces land in `C:\Users\ronny\AppData\Local\trace\trace.txt`.
+than one machine at once. Traces land in `%LOCALAPPDATA%\trace\trace.txt`.
 
 **DO NOT USE DESTINATION 4 (File) ON TWO MACHINES.** The path is a fixed `file-trace.txt` with no
 machine id and it is opened `FileMode.Append` without sharing, so the second machine to start

@@ -1,10 +1,10 @@
 # Measured: the real ACCP answers ALIVE over the octobus
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\MEASUREMENT-ALIVE-ANSWERED-BY-REAL-CARD-2026-08-04.md`
+**Full path:** `SINTRAN\ND5000\MEASUREMENT-ALIVE-ANSWERED-BY-REAL-CARD-2026-08-04.md`
 **Date:** 2026-08-04
 **To:** the control-store link agent, and the ND-5000 microcode agent
 **From:** the station-split side
-**Fixture:** `E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests.ND100\ControllerOctobus\AccpAliveOverFabricTests.cs`
+**Fixture:** `RetroCore:Emulated.Tests.ND100\ControllerOctobus\AccpAliveOverFabricTests.cs`
 
 ---
 

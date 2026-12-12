@@ -1,6 +1,6 @@
 # EMULATOR: why is SWMSG.SWPINFO zero when the swapper reads it? (2026-07-20)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\EMULATOR-SWPINFO-GAP-ANALYSIS-2026-07-20.md`
+**Full path:** `SINTRAN\ND500\EMULATOR-SWPINFO-GAP-ANALYSIS-2026-07-20.md`
 **Track:** RetroCore ND-500 emulator (read-only static analysis; no code changed).
 **Question:** the D4 swapper runs to `PC=0x0800913B` then null-derefs (`w4 laddr r2.(10)`, r2=0)
 because its work-message pointer `SWMSG.SWPINFO` (field `HSWPI=0o104`) reads zero. Which of the four
@@ -170,7 +170,7 @@ by the synthetic announce. `[V]`
 
 ### 4.1 Step 0 - the decisive instrumentation (do first, zero risk) [CERTAIN action]
 
-**File:** `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\ND500\Servicer\Nd500MicrocodeServicer.cs`
+**File:** `RetroCore:Emulated.HW\ND\CPU\ND500\Servicer\Nd500MicrocodeServicer.cs`
 **Method:** the `StartProcess`/`TrapContinue` case at line 515-544, right before it calls
 `ProcessHost.OnStartProcess(msgBase, micfu)` (line 542).
 
@@ -251,4 +251,4 @@ This is a pure read (no behaviour change) and produces the one fact needed to lo
 
 ---
 
-**File written:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\EMULATOR-SWPINFO-GAP-ANALYSIS-2026-07-20.md`
+**File written:** `SINTRAN\ND500\EMULATOR-SWPINFO-GAP-ANALYSIS-2026-07-20.md`

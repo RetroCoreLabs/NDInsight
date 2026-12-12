@@ -66,7 +66,7 @@ line would produce. NOT investigated.
 `[V(A), V(S)]`)" - spec table at `lapb-nd-spec.md:204`, and our own `LapbFrmrReason` enum agrees.
 
 The normative spec is
-WSL `/home/ronny/repos/os/x25emu/docs/lapb-nd-spec.md`. Two rules decide this, and **we obey both**:
+WSL `os:x25emu/docs/lapb-nd-spec.md`. Two rules decide this, and **we obey both**:
 
  - **3.2** - on EVERY SABM received, including mid-session while CONNECTED, hard-zero
    `V(S) = V(A) = V(R) = 0` and clear the retransmit queue. No sequence adoption. MUST.

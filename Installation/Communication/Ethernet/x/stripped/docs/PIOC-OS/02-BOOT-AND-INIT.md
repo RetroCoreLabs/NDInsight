@@ -151,7 +151,7 @@ last - PRKEY therefore means "the table is published AND I am alive", deliberate
 **And it works.** A full 68K PC trace under the C# emulator (2026-07-27, 44,731 lines, reaching
 List-Routing-Info) shows `(0x04BA) == 0` at reset, the cold path taken in full, and PRKEY, STARTED
 and reply 3 all written. Result:
-`E:\Dev\Repos\Ronny\RetroCore\DOCS\PRKEY_INVESTIGATION_RESULT_2026-07-27.md`
+`RetroCore:DOCS\PRKEY_INVESTIGATION_RESULT_2026-07-27.md`
 
 **So finding F10 - "the firmware never posts PRKEY" - does NOT hold for this image under emulation.**
 Whatever was observed on the real card was either a different condition or a host-side fault. The

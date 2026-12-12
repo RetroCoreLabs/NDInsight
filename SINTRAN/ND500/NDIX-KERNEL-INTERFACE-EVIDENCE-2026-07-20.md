@@ -1,18 +1,18 @@
 # NDIX kernel + vendor-manual evidence for the ND-100 <-> ND-500 interface (2026-07-20)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\NDIX-KERNEL-INTERFACE-EVIDENCE-2026-07-20.md`
+**Full path:** `SINTRAN\ND500\NDIX-KERNEL-INTERFACE-EVIDENCE-2026-07-20.md`
 
 **What this is:** a session's findings from three sources that are INDEPENDENT of the SINTRAN
 carves and the B30 microcode image:
 
 1. **NDIX (Norsk Data Unix) Release 3 kernel source**, 1987-88 — a second, non-SINTRAN guest OS
    that runs on the 500-side CPU and talks to a SINTRAN ND-100 front end. Located at
-   `E:\Dev\Ronny\NDIX-C\kernel\MASTER\` (C + ND-500 assembly, with SCCS history).
+   `ndix-c:kernel\MASTER\` (C + ND-500 assembly, with SCCS history).
 2. **ND-05.012.01 ND-500 Micro Program Guide** (vendor), OCR at
-   `E:\Dev\Ronny\ND500UC\manuals\ND-05.012.01 ND-500 Micro Program Guide.md` — section 13
+   `ND500UC:manuals\ND-05.012.01 ND-500 Micro Program Guide.md` — section 13
    is the vendor statement of the message protocol.
 3. **NEC-01 ND-500 course** (vendor training), OCR at
-   `E:\Dev\Ronny\ND500UC\manuals\NEC-01 - ND-500 course.md` — documents the 5015 (CONTROL II)
+   `ND500UC:manuals\NEC-01 - ND-500 course.md` — documents the 5015 (CONTROL II)
    as an internal CPU module and lists its registers as microcode unit-select codes.
 
 **Grades:** `[SRC]` = read directly from NDIX source text; `[MANUAL]` = read directly from a
@@ -26,7 +26,7 @@ contradicts it; sections 3-5 corroborate its §5.4/§6/§7 from the other side o
 
 ## 1. What NDIX is, and why it matters as evidence
 
-- `E:\Dev\Ronny\NDIX-C\kernel\MASTER\machine\if.h:10`: "definitions for the interface on
+- `ndix-c:kernel\MASTER\machine\if.h:10`: "definitions for the interface on
   **ND-5000**" `[SRC]`. Machine-level headers consistently say ND-500 for the CPU architecture
   (`cxb.h` "ND-500 context block", `pte.h`, `param.h`), while the interface layer and memory
   comments say ND-5000 (`machdep.c:196-198` "the 100 has loaded the kernel into the start of
@@ -39,16 +39,16 @@ contradicts it; sections 3-5 corroborate its §5.4/§6/§7 from the other side o
   a second compatibility contract, independent of what SINTRAN's own 500-monitor uses.
 
 Related analysis docs (earlier sessions, same tree):
-`E:\Dev\Ronny\NDIX-C\FECALL-INTERFACE.md` (1900-line protocol write-up),
-`E:\Dev\Ronny\NDIX-C\NDIX_KERNEL_SEGMENT31_INDIRECT_CALL.md`,
-`E:\Dev\Ronny\NDIX-C\ND500_PC_OMC_OTHER_MACHINE_MECHANISM.md`,
-`E:\Dev\Ronny\NDIX-C\NDIX_0xF8_SYMBOLIC_ADDRESSES.md`.
+`ndix-c:FECALL-INTERFACE.md` (1900-line protocol write-up),
+`ndix-c:NDIX_KERNEL_SEGMENT31_INDIRECT_CALL.md`,
+`ndix-c:ND500_PC_OMC_OTHER_MACHINE_MECHANISM.md`,
+`ndix-c:NDIX_0xF8_SYMBOLIC_ADDRESSES.md`.
 
 ---
 
 ## 2. Outbound: `fecall` = one `callg` through a PC_OMC segment-31 capability
 
-`E:\Dev\Ronny\NDIX-C\kernel\MASTER\GENERIC\locore.s:610-630` (same text in
+`ndix-c:kernel\MASTER\GENERIC\locore.s:610-630` (same text in
 `machine\locore.c:219-239`) `[SRC]`:
 
 ```
@@ -179,7 +179,7 @@ side that implements MON 600B with at least FE_INIT semantics and this response 
 
 ## 5. Vendor anchor: ND-05.012.01 §13 (Micro Program Guide) `[MANUAL]`
 
-`E:\Dev\Ronny\ND500UC\manuals\ND-05.012.01 ND-500 Micro Program Guide.md:1090-1400`:
+`ND500UC:manuals\ND-05.012.01 ND-500 Micro Program Guide.md:1090-1400`:
 
 - Line 1094: init sequence ends in the IDLE loop; "**Nothing but an activate or a terminate
   from the ND-100 can cause the micro program to leave the IDLE loop.**" (Already quoted in
@@ -216,7 +216,7 @@ side that implements MON 600B with at least FE_INIT semantics and this response 
   unit 0; `CSAR` control store address reg). **The microcode addresses the 5015's registers as
   ordinary internal-bus source/destination units — there is no I/O instruction and no special
   channel.**
-- ND-30.013.02 §3.13 (`E:\Dev\Ronny\ND500UC\manuals\ND-30.013.02 Test Micro Program
+- ND-30.013.02 §3.13 (`ND500UC:manuals\ND-30.013.02 Test Micro Program
   Descriptions for ND-500.md:923-940`): the MOST bit "determines which part of the register to
   use **when micro-programmed**" — direct vendor confirmation that microcode manipulates
   DATA-IN/DATA-OUT/TAG-OUT itself.
@@ -226,7 +226,7 @@ side that implements MON 600B with at least FE_INIT semantics and this response 
      hallucinated dangling See-Also in the generated riom.md (now removed). RIOM has no write
      companion. Text below corrected to RIOM. -->
 - Consequence for the ISA level: `RIOM` (Reference Manual section 16.23; per-instruction doc
-  `E:\Dev\Ronny\ND500-DOCS\instructions\asm\riom.md` — supervisor-only halfword DMA against
+  `ND500-DOCS folder:instructions\asm\riom.md` — supervisor-only halfword DMA against
   ND-100 private memory "through the ND-500 interface", "does not interrupt ND-100 program
   execution") are implemented by the microcode driving **TAG-OUT codes 6/7 with the 3022 MAR**
   `[D]` — consistent with master reference §10.2. This is a MANUAL-route partial answer to
@@ -253,14 +253,14 @@ The fabricated "high-level TAG protocol" (TAG-IN 8 = MonitorCallRequest, TAG-OUT
 OperationComplete, process number in TAG bits) survived in four documents outside this folder.
 All four are now corrected or deprecation-bannered:
 
-- `E:\Dev\Ronny\NDInsight\Developer\MON\calls\60B_N500M_Hardware_Mapping.md` — corrected in
+- `Developer\MON\calls\60B_N500M_Hardware_Mapping.md` — corrected in
   place (banner + rewritten sections 2, 4, 5.3, 6, 7.1, 8, 9.2, glossary)
-- `E:\Dev\Ronny\NDInsight\Operations\SINTRAN\ND500-MONITOR-CALL-ARCHITECTURE.md` — body fixed
+- `Operations\SINTRAN\ND500-MONITOR-CALL-ARCHITECTURE.md` — body fixed
   (sequence diagrams, invented handler disassembly, invented message layout, TAG-value + IOX
   tables, C# pseudo-code); banner was already present
-- `E:\Dev\Ronny\NDInsight\SINTRAN\Emulator\DETAILED-TAG-MECHANISM-EXPLANATION.md` — deprecated
+- `SINTRAN\Emulator\DETAILED-TAG-MECHANISM-EXPLANATION.md` — deprecated
   wholesale (banner; kept as poisoned-prior record)
-- `E:\Dev\Ronny\NDInsight\SINTRAN\Emulator\ND500-QUICK-REFERENCE.md` — deprecated (banner)
+- `SINTRAN\Emulator\ND500-QUICK-REFERENCE.md` — deprecated (banner)
 
 Authority for all corrections: [`ND500-BUS-INTERFACE-REFERENCE.md`](ND500-BUS-INTERFACE-REFERENCE.md)
 §3.2/§4/§5/§7/§10, ND-30.013.02 §3.12-3.15, ND-05.012.01 §13.

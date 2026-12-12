@@ -5,7 +5,7 @@
 **To:** ND-500 bus-interface session
 **Goal:** finally DECIDE the 3022 level-12 interrupt model (R2-8 reversal / R2-9) with
 evidence, then FIX the bus logic with regression cover — no guessing.
-**Companion analysis:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-INTERRUPT-HOLD-CHALLENGE-2026-07-17.md`
+**Companion analysis:** `SINTRAN\ND500\ND500-INTERRUPT-HOLD-CHALLENGE-2026-07-17.md`
 (read its section 0 first — the plain-language model + why it is the STANDARD model, not an
 ND-500 invention).
 
@@ -264,7 +264,7 @@ regression. Nothing is committed to product until the contract verdict is in.
 
 ## 7b. Cross-input: the octobus TPE interrupt bug (2026-07-18) — READ THIS
 
-Source: `E:\Dev\Ronny\ND5000UC\OCTOBUS-NOANSWER-STATION10-BUGREPORT-2026-07-18.md` (octobus
+Source: `nd5000uc:OCTOBUS-NOANSWER-STATION10-BUGREPORT-2026-07-18.md` (octobus
 session, base `c2a319fe7`, fix implemented + verified). It is the SAME class of bug as
 R2-9, caught on real diagnostic software, and it changes how much weight Phase 2 carries.
 

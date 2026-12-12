@@ -1,6 +1,6 @@
 # CARVE ANSWER - Octobus own-station number: read from INPUT STATUS (+2) bits 13:8, statically
 
-Answers `E:\Dev\Ronny\ND5000UC\CARVER-REQUEST-OCTOBUS-STATION-NUMBER-2026-07-18.md`
+Answers `nd5000uc:CARVER-REQUEST-OCTOBUS-STATION-NUMBER-2026-07-18.md`
 (how does SINTRAN/TPE read and validate the ND-100 octobus own station number).
 
 Sources of truth:

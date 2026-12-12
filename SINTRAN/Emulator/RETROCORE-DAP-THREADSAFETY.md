@@ -1,6 +1,6 @@
 # RetroCore ND-100 RADD NullReferenceException — DAP Thread-Safety Analysis
 
-**Target repo (READ-ONLY, separate from NDInsight):** `/mnt/e/Dev/Repos/Ronny/RetroCore/`
+**Target repo (READ-ONLY, separate from NDInsight):** `RetroCore`
 **Crash:** `System.NullReferenceException` in `Emulated.HW.ND.CPU.ND100.Instructions.RADD()` → `doROP()`
 **Method:** static source reading only. Each claim tagged **VERIFIED** (read from the cited file:line) or **INFERRED**.
 
@@ -17,7 +17,7 @@ It is correct that this is NOT an RADD bug and IS a thread-safety defect centred
 
 ## 2. The crash mechanism at the instruction level (single-thread = safe)
 
-**VERIFIED** — `/mnt/e/Dev/Repos/Ronny/RetroCore/Emulated.HW/ND/CPU/ND100/Instructions.RegisterOperations.cs:302-304`
+**VERIFIED** — `RetroCore:Emulated.HW/ND/CPU/ND100/Instructions.RegisterOperations.cs:302-304`
 ```csharp
 private void doROP()
 {
@@ -117,7 +117,7 @@ Thread A  reads regs.fetched -> getter Registers.cs:252 returns null
           -> NullReferenceException at RADD/doROP  (CpuND100.cs:304)
 ```
 
-The symmetric case (DAP-Run is the crashing thread, Avalon is the nuller) is identical. Either pump can be “Thread A”. **Racing writer = the CPU tick `= null` at `/mnt/e/Dev/Repos/Ronny/RetroCore/Emulated.HW/ND/CPU/ND100/CpuND100.cs:298`, executed by whichever pump the hypothesis did not name.** The racing reader = `/mnt/e/Dev/Repos/Ronny/RetroCore/Emulated.HW/ND/CPU/ND100/Instructions.RegisterOperations.cs:304`.
+The symmetric case (DAP-Run is the crashing thread, Avalon is the nuller) is identical. Either pump can be “Thread A”. **Racing writer = the CPU tick `= null` at `RetroCore:Emulated.HW/ND/CPU/ND100/CpuND100.cs:298`, executed by whichever pump the hypothesis did not name.** The racing reader = `RetroCore:Emulated.HW/ND/CPU/ND100/Instructions.RegisterOperations.cs:304`.
 
 **Single most important race window:**
 `EmulationService.cs:1572` (`machine.Run`, under `_dapLock`) executing `doROP` **vs** `CpuND100.cs:298` (`fetchedInstructionRef = null`, under `_cpuExecutionGate` on `DAP-Run`). The two locks are disjoint (`MachineBaseDAP.cs:191` vs `:29`/`:35`), so nothing serialises them.

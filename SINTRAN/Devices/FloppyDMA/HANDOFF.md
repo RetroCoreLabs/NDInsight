@@ -28,7 +28,7 @@ table `@1e8d`, error-image construction `@1f2f-1f6f`, images `@1a92` (LOAD-ERROR
   code); CB+6 → `CalculateStatusWord1` (code bits 9-14, bit-15 clear).
 - Tests `Emulated.Tests.ND100\ControllerFloppyDMA\TestNDBusFloppyDMA.cs` (26; full ND100 251/0).
 
-**nd100x C `/home/ronny/repos/nd100x/src/devices/floppy/deviceFloppyDMA.{c,h}`:**
+**nd100x C `nd100x:src/devices/floppy/deviceFloppyDMA.{c,h}`:**
 - Error-image DMA on autoload failure (`DmaAutoloadErrorImage`, byte-exact) — but C still lacks
   a real BPUN autoload, so its autoload always shows LOAD-ERROR 50 (TODO in code).
 - FIX 1: error code `.h` bitfield moved to bits 9-14. FIX 2: IOX +4 → hardware word.

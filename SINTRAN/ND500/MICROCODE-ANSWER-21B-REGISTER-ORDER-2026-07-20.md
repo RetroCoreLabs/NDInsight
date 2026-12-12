@@ -30,7 +30,7 @@ This is fully consistent with the standing carve note "This 5800 image DISABLES 
 The 64-entry jump table is at `015224` (`MSG_00`), indexed by MICFU in OCTAL, reached by `JMPREL`
 from `MSG_LINK9` (`015222-23`).
 
-Raw microcode `E:\Dev\Ronny\ND5000UC\microcode\MICRO-5800-B30.md`:
+Raw microcode `nd5000uc:microcode\MICRO-5800-B30.md`:
 
 ```
 line 6815  015221  MSG_ILLEG:  ALU,A A,BM02 B,X1 D,SC10 T,JMP ... [ADDR=MSG_END]   (the reject stub)
@@ -41,7 +41,7 @@ line 6834  015244  MSG_20:  ... T,JMP ... [ADDR=MSG_ILLEG]     <- register READ 
 line 6835  015245  MSG_21:  ... T,JMP ... [ADDR=MSG_ILLEG]     <- register WRITE block (fn 21 = 3WREG)
 ```
 
-Cross-check in the reviewed pseudocode `E:\Dev\Ronny\ND5000UC\microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`:
+Cross-check in the reviewed pseudocode `nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`:
 - line 163: `| 15-17 | MSG_ILLEG |`
 - line 164: `| 20,21 | MSG_ILLEG |`
 
@@ -50,7 +50,7 @@ and the raw decode agree.
 
 ### What the vendor message spec says the (classic) function is
 
-`E:\Dev\Ronny\ND500UC\manuals\ND-05.012.01 ND-500 Micro Program Guide.md`:
+`ND500UC:manuals\ND-05.012.01 ND-500 Micro Program Guide.md`:
 - lines 1302-1310 (13.12 REGISTER READ, `link.06 = 20`): `link.07` = first register number,
   `link.10` = number of registers, `link.11` = **physical ND-100 address** where the registers are
   returned.
@@ -74,7 +74,7 @@ register functions because it has no handler for them.
 
 **Cross-reference (NOT from microcode - from the ND-500 Reference Manual), with caveats:**
 
-`E:\Dev\Ronny\ND500-DOCS\ND-05.009.4 EN ND-500 Reference Manual.md`:
+`ND500-DOCS folder:ND-05.009.4 EN ND-500 Reference Manual.md`:
 - line 11135: *"Register block layout used in store and load register block is the same as used in
   store and load context, as shown in chapter 2. Register number*4 gives displacement relative to
   the start of the save area (**Program counter is register number = 0**)."*
@@ -158,18 +158,18 @@ on this image.
    a classic-500 (144-bit) microcode listing that implements function 21 - neither of which exists
    in `ND5000UC` (all images there are ND-5200/5500/5700/5800, none classic).
 4. **Whether a classic-500 microcode image would pack hi-first.** Cannot be answered without that
-   image. No classic-500 microcode binary is present in `E:\Dev\Ronny\ND5000UC\docs\MC\`.
+   image. No classic-500 microcode binary is present in `nd5000uc:docs\MC\`.
 
 ---
 
 ## Sources cited
 
-- `E:\Dev\Ronny\ND5000UC\microcode\MICRO-5800-B30.md` lines 6815, 6831-6835 (dispatch entries ->
+- `nd5000uc:microcode\MICRO-5800-B30.md` lines 6815, 6831-6835 (dispatch entries ->
   MSG_ILLEG).
-- `E:\Dev\Ronny\ND5000UC\microcode\MAILBOX-MICROCODE-PSEUDOCODE.md` lines 163-164 (table), 148 ([V]
+- `nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md` lines 163-164 (table), 148 ([V]
   tag), 587-593 (MSG_STARTP0 / MSG_START).
-- `E:\Dev\Ronny\ND500UC\manuals\ND-05.012.01 ND-500 Micro Program Guide.md` lines 1302-1326
+- `ND500UC:manuals\ND-05.012.01 ND-500 Micro Program Guide.md` lines 1302-1326
   (functions 20/21 message layout; values DMA'd via link.11).
-- `E:\Dev\Ronny\ND500-DOCS\ND-05.009.4 EN ND-500 Reference Manual.md` lines 987-1022 (Figure 2
+- `ND500-DOCS folder:ND-05.009.4 EN ND-500 Reference Manual.md` lines 987-1022 (Figure 2
   register block), 11135 (P = register 0, regnum*4), 11156 (domain-table register list).
-- `E:\Dev\Ronny\ND500-DOCS\instructions\asm\lregbl.md` (LREGBL: addr + regnum*4, 4 bytes/register).
+- `ND500-DOCS folder:instructions\asm\lregbl.md` (LREGBL: addr + regnum*4, 4 bytes/register).

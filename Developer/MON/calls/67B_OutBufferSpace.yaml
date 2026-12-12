@@ -103,7 +103,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: stub
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_67B_OutBufferSpace.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_67B_OutBufferSpace.c
   last_updated: '2026-07-17'
 
   stub_behaviour: >-
@@ -144,7 +144,7 @@ emulation:
       size is not in the scanned pages.
     - >-
       THE CARVE WAS NOT MINED FOR THIS ENTRY. A carve folder exists at
-      /mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/067B-OutBufferSpace/
+      tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/067B-OutBufferSpace/
       and has NOT been read into this block. It may well carry the real buffer
       accounting.
     - >-

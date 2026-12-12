@@ -1,6 +1,6 @@
 # ND-500 C: compile + link path in nd500x (working notes, 2026-07-25)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\NC-C-COMPILE-AND-LINK-PATH-2026-07-25.md`
+**Full path:** `SINTRAN\ND500\NC-C-COMPILE-AND-LINK-PATH-2026-07-25.md`
 
 How to compile a C program to `:NRF` with the real Norsk Data **NC** compiler and link it to
 `:PSEG/:DSEG/:DOM` with the real **ND Linker**, running inside the `nd500x` WSL emulator - plus the
@@ -10,7 +10,7 @@ two emulator bugs on that path (one fixed, one under active investigation). Stat
 ## Environment (VERIFIED)
 
 - Launcher: `~/run_500.sh` -> `~/repos/nd500x/build/bin/nd500x --monitor --config ~/ND500USERS/nd500x.ini`.
-- SINTRAN root: `/home/ronny/ND500USERS`. Default user `GUEST`. Program name `NAME` resolves to
+- SINTRAN root: `~/ND500USERS`. Default user `GUEST`. Program name `NAME` resolves to
   `{root}/{USER}/{NAME}.DOM` then `{root}/SYSTEM/{NAME}.DOM`.
 - Tools in `SYSTEM/`: `NC-A06.DOM` (C compiler front-end, "Norsk Data C - Version: A06 - 1989-01-10"),
   `CAT-CAT5-B06.DOM` (referenced), `LINKER-B01.DOM` (ND Linker B01), plus libraries

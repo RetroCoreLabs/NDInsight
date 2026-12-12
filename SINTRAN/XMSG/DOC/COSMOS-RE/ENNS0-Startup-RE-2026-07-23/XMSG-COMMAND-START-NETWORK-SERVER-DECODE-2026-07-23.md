@@ -271,7 +271,7 @@ MON-call change is warranted - the guest XROUT is behaving correctly.
 The full command is **START-NETWORK-SERVER** (`start-net-server` is the
 abbreviation). It takes **four** parameters, documented in the COSMOS Ethernet
 Option installation description **ND-210580B p.4**
-(`E:\Dev\Ronny\NDInsight\Installation\Installation-Description\ND-210580-02-EN.md`):
+(`Installation\Installation-Description\ND-210580-02-EN.md`):
 
 ```
 X-C:START-NETWORK-SERVER
@@ -324,4 +324,4 @@ correct classification for the LAN Ethernet option.
 
 ---
 
-**Findings file:** `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\COSMOS-RE\ENNS0-Startup-RE-2026-07-23\XMSG-COMMAND-START-NETWORK-SERVER-DECODE-2026-07-23.md`
+**Findings file:** `SINTRAN\XMSG\DOC\COSMOS-RE\ENNS0-Startup-RE-2026-07-23\XMSG-COMMAND-START-NETWORK-SERVER-DECODE-2026-07-23.md`

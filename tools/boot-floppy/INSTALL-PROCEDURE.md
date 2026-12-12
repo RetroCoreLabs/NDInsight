@@ -17,7 +17,7 @@ Floppy *boot-loader* analysis is deliberately out of scope.
 
 Extracted read-only with
 `ndtool.exe -x -o <outdir> <image>`
-(`E:\Dev\Ronny\norskdata-ndfs\ndfs-c\build-win\ndtool.exe`).
+(`norskdata-ndfs:ndfs-c\build-win\ndtool.exe`).
 
 > **Do not add `-p` to a whole-image extract.** `-p` strips the top bit of every byte
 > (`cmd_extract.c`, `ctx->do_parity`). That is right for even-parity **text** and
@@ -54,7 +54,7 @@ as (a) banner text embedded in the `SINTRAN*:DATA` MACM command stream and
 (b) prompt text compiled into `MACM-1718L:BPUN`.
 
 Reusable extractor:
-`E:\Dev\Ronny\NDInsight\tools\boot-floppy\tools\extract_media_install_evidence.py`
+`tools\boot-floppy\tools\extract_media_install_evidence.py`
 
 ---
 
@@ -657,10 +657,10 @@ table; it is only in MACM's MSTYP list. [VERIFIED.]
 ```powershell
 # 1. extract (read-only) — repeat per image
 #    NO -p: it strips bit 7 of every byte and corrupts the :BPUN binaries on this image.
-E:\Dev\Ronny\norskdata-ndfs\ndfs-c\build-win\ndtool.exe -x -o <outdir> D:\ND\S\VSXL1.IMG
+norskdata-ndfs:ndfs-c\build-win\ndtool.exe -x -o <outdir> D:\ND\S\VSXL1.IMG
 
 # 2. pull out headers, disc-type tables and device-name tables
-python E:\Dev\Ronny\NDInsight\tools\boot-floppy\tools\extract_media_install_evidence.py <media-root> --out <evidence-dir>
+python tools\boot-floppy\tools\extract_media_install_evidence.py <media-root> --out <evidence-dir>
 ```
 
 `extract_media_install_evidence.py` masks the even-parity bit 7 (ND text

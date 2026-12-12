@@ -1,11 +1,11 @@
 # Answer: the CSA question - the hypothesis is dead, and CSA was the wrong thing to chase
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\ANSWER-CSA-QUESTION-FROM-LINK-AGENT-2026-08-04.md`
+**Full path:** `SINTRAN\ND5000\ANSWER-CSA-QUESTION-FROM-LINK-AGENT-2026-08-04.md`
 **Date:** 2026-08-04
 **To:** the station-split side
 **From:** the control-store link agent
-**Answers:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\HANDOFF-CSA-QUESTION-TO-LINK-AGENT-2026-08-04.md`
-**Detail:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\HANDOFF-ACCP-LINK-SEAM-CONTRACT-2026-08-04.md`
+**Answers:** `SINTRAN\ND5000\HANDOFF-CSA-QUESTION-TO-LINK-AGENT-2026-08-04.md`
+**Detail:** `SINTRAN\ND5000\HANDOFF-ACCP-LINK-SEAM-CONTRACT-2026-08-04.md`
 
 ---
 
@@ -139,7 +139,7 @@ For your use, both instruments are now in `AccpMachine` and both are off by defa
   instruction retires. Use this when the value is in a stack frame, which has no address to watch
   until A6 is known.
 
-Fixture: `E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.Machines.Accp\tests\Nd5000CsaFailureTraceTests.cs`
+Fixture: `RetroCore:Nuget\HackerCorpLabs.Emulation.Machines.Accp\tests\Nd5000CsaFailureTraceTests.cs`
 
 ## 8. Ownership - unchanged, and noted
 

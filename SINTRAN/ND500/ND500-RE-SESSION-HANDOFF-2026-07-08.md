@@ -31,7 +31,7 @@ and exactly where to pick up. Every claim is cited to a file+offset or .asm line
 - **ND-500 disassembler:** the swapper PSEG was disassembled OUTSIDE Ghidra into
   `old/SWAPPER-K01.PSEG.asm`. Ghidra has NO ND-500 processor module - do not
   try to disassemble PSEG/DSEG in Ghidra.
-- **ND-500 instruction reference (WSL):** `/home/ronny/repos/nd500x/docs/instructions/`
+- **ND-500 instruction reference (WSL):** `nd500x:docs/instructions/`
   - `asm/*.md` (241 hand-written), `instructions.json`, `instructions.md`.
   - Access from Git Bash via `wsl.exe -e bash -lc '...'`.
 - **Symbol table:** `swapper/N500-SYMBOLS.SYMB` == byte-identical to

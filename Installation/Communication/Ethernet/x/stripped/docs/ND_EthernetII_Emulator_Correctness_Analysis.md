@@ -1,8 +1,8 @@
 # ND Ethernet II - Emulator Correctness Analysis (NDBusEthernetII.cs)
 
 **Date:** 2026-07-08
-**Reviewer target:** `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs`
-and the MFP model `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\Motorola\MFP\MC68901\MC68901MFP.cs`
+**Reviewer target:** `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs`
+and the MFP model `RetroCore:Emulated.HW\Motorola\MFP\MC68901\MC68901MFP.cs`
 
 **Cross-referenced against:**
 - Ghidra RE of the production ENCOS firmware `encos-ser-all-banks-68k.bin`
@@ -201,8 +201,8 @@ MFP vector map (VR=0x40): GPIP6/ND-100 = 0x4E; GPIP7/write-viol = 0x4F; GPIP5/LA
 
 | File | Change |
 |------|--------|
-| `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs` | BUG A fix (SCIP INT12 on any 0x80/0x81 write); NOTE D comment fix |
-| `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\Motorola\MFP\MC68901\MC68901MFP.cs` | TRAP C warning comment on MapMFPVectorToSystem |
+| `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs` | BUG A fix (SCIP INT12 on any 0x80/0x81 write); NOTE D comment fix |
+| `RetroCore:Emulated.HW\Motorola\MFP\MC68901\MC68901MFP.cs` | TRAP C warning comment on MapMFPVectorToSystem |
 
 Build: `Emulated.HW.csproj` compiles, 0 errors (pre-existing unused-field warnings only).
 

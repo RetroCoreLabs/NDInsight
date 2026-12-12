@@ -13,7 +13,7 @@ acting.**
 
 ## 1. The best finding: LAPB build and parse keep separate copies of the same constants
 
-`E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\Xmsg.Live\LapbLayer.cs:98-110` names every LAPB
+`SINTRAN\XMSG\SRC\Xmsg.Live\LapbLayer.cs:98-110` names every LAPB
 control-field constant:
 
 ```csharp
@@ -23,7 +23,7 @@ private const byte RrNibble = 0x01;   RnrNibble = 0x05;  RejNibble = 0x09;
 private const byte PollFinalBit = 0x10;
 ```
 
-`E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\Xmsg.Hdlc\LapbFrame.cs` - the **parse** side - re-types
+`SINTRAN\XMSG\SRC\Xmsg.Hdlc\LapbFrame.cs` - the **parse** side - re-types
 the identical values as bare literals: `0x2F`/`0x43`/`0x63`/`0x0F`/`0x87` at lines 307-315,
 `0x1`/`0x5`/`0x9` at 281-285, `0x10` at 181 and 305, `& 0x0F` at 279, and the N(S)/N(R) shifts
 and `& 0x07` masks at 153-167.
@@ -63,7 +63,7 @@ measurement.
 
 ## 3. FRMR reason bits should be a `[Flags]` enum
 
-`E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\Xmsg.Live\LapbLayer.cs:112-115` - VERIFIED by direct
+`SINTRAN\XMSG\SRC\Xmsg.Live\LapbLayer.cs:112-115` - VERIFIED by direct
 read:
 
 ```csharp
@@ -181,11 +181,11 @@ verified myself and the one claim I had to correct.
 | Item | Size | Why it matters |
 | --- | --- | --- |
 | `F:\ND\SINTRAN-L-XMSG\FLOPPY\210373L_X-Message.pdf` | 3,325,116 B, 44 pages | **ND's own X-Message manual**, product 210373 - the exact product on our wire. A pure scan with no text layer, so it needs the OCR pipeline before it can be grepped |
-| `E:\Dev\Ronny\NDIX-C\baseline\bin\cps\xmsgerrors.h` | 2,956 B | see below - already paid off |
-| `E:\Dev\Ronny\NDIX-C\baseline\bin\cps\xrouterrors.h` | 2,924 B | the same for XROUT |
-| `E:\Dev\Ronny\NDIX-C\baseline\bin\cps\systemerrors.h` | 20,124 B | SINTRAN file-system error codes, which FA replies carry |
-| `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\COS-FSART-E02.BPUN` | 66,074 B | FSART, implicated in the known d102 hang |
-| `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\COS-FAU-VSX-E03.BPUN` | 90,486 B | the file-access unit behind the FA operations we still infer |
+| `ndix-c:baseline\bin\cps\xmsgerrors.h` | 2,956 B | see below - already paid off |
+| `ndix-c:baseline\bin\cps\xrouterrors.h` | 2,924 B | the same for XROUT |
+| `ndix-c:baseline\bin\cps\systemerrors.h` | 20,124 B | SINTRAN file-system error codes, which FA replies carry |
+| `SINTRAN\XMSG\COS-FSART-E02.BPUN` | 66,074 B | FSART, implicated in the known d102 hang |
+| `SINTRAN\XMSG\COS-FAU-VSX-E03.BPUN` | 90,486 B | the file-access unit behind the FA operations we still infer |
 
 **CORRECTED:** the sweep flagged `XMSG-PL-VALUES-M.INCL` / `XMSG-VALUES-M.SYMB` as under-used and
 warned "the constants we quote may be a revision behind the machine we test against". **We are

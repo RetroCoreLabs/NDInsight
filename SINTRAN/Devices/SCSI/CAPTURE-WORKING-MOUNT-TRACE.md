@@ -14,7 +14,7 @@ that calls `ENDIR` IS taken). See `scsi-open-last-block-read.md` §5d.
 - **Same SINTRAN version: K** (the running system). L addresses will not line up.
 - **Same trace format:** `Level = Opcodes`, destination File — the format that prints
   `X B A D T L` registers on every opcode line.
-- Log target: `C:\Users\ronny\AppData\Local\trace\file-trace.txt` (append mode — rename between runs).
+- Log target: `%LOCALAPPDATA%\trace\file-trace.txt` (append mode — rename between runs).
 
 ## Steps
 0. **Preserve the failing run:** rename `file-trace.txt` → `file-trace-scsi-FAIL.txt`.

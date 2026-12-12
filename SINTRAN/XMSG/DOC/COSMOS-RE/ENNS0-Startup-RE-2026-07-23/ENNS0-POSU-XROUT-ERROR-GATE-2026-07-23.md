@@ -238,4 +238,4 @@ error store (`POSUERR` @ 001756). Specifically: does `START_P`/PISTA return OK
 certainty - the static PLANC indirect staging cannot.
 
 Findings file:
-`C:\Users\ronny\AppData\Local\Temp\claude\E--Dev-Ronny-NDInsight\b17a7474-33c0-4d7f-b9cb-f921c3ad419b\scratchpad\ENNS0-POSU-XROUT-ERROR-GATE-2026-07-23.md`
+`%LOCALAPPDATA%\Temp\claude\E--Dev-Ronny-NDInsight\b17a7474-33c0-4d7f-b9cb-f921c3ad419b\scratchpad\ENNS0-POSU-XROUT-ERROR-GATE-2026-07-23.md`

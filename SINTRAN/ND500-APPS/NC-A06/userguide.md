@@ -269,7 +269,7 @@ against an NC manual - treat individual flag semantics as [UNVERIFIED].
   SINTRAN delivers each line NC reads via `503B` using **`MON 11B DMEMWR`**
   to NC's ND-500 LOGICAL buffer address. On the octobus lane this was
   measured writing to the wrong (physical, not logical) address until fixed
-  — **`B24` in `E:\Dev\Ronny\ND5000UC\BUGS.md`, fixed in corpus709**
+  — **`B24` in `nd5000uc:BUGS.md`, fixed in corpus709**
   [measured, BUGS.md B24: "NC read ':' forever and never printed `NC:`" was
   the exact symptom before the fix]. If a run looks like NC is stuck reading
   forever with no echo, this class of bug (input never actually delivered)

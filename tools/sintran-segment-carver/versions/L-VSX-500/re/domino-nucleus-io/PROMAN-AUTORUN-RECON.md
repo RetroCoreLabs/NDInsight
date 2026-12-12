@@ -217,11 +217,11 @@ Residual [OPEN] items (do not block the harness):
 
 ## 5. Sources
 
-- Segments + meta: `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\segments\` (120/121/124/125, 003/013, 010, 037)
-- Resident RT-loader area: `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\resident\MACM-AREA-DATA_rtloader.bin`
-- Live listing: `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\inputs\list-rt-programs.txt`
-- NPL: `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\s3vs-4.symb`, `NPL\PH-P2-OPPSTART.NPL`, `NPL\RP-P2-MONCALLS.NPL`
-- Symbols: `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\L07\SYMBOL-2-LIST.SYMB.TXT`, `l07-kallsyms.txt`
-- Manuals: `E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-820026.1 EN DOMINO and NUCLEUS Software Guide.md` (sections 2.6.1/2.6.2, PROMAN pages), `ND-820026-1c-EN DOMINO and NUCLEUS Software Guide.md` (line 5474 server start claim)
-- Pack: `F:\ND\SINTRAN-L - 2026\HDD\BIGDISK0-L.IMG` via `E:\Dev\Ronny\norskdata-ndfs\ndfs-c\build-win\ndtool.exe -t`
-- Prior carve (not contradicted): `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\SINTRAN-OCTOBUS-MESSAGE-CATALOG.md` sections 6.1-6.3
+- Segments + meta: `tools\sintran-segment-carver\versions\L-VSX-500\segments\` (120/121/124/125, 003/013, 010, 037)
+- Resident RT-loader area: `tools\sintran-segment-carver\versions\L-VSX-500\resident\MACM-AREA-DATA_rtloader.bin`
+- Live listing: `tools\sintran-segment-carver\versions\L-VSX-500\inputs\list-rt-programs.txt`
+- NPL: `SINTRAN\NPL-SOURCE\s3vs-4.symb`, `NPL\PH-P2-OPPSTART.NPL`, `NPL\RP-P2-MONCALLS.NPL`
+- Symbols: `SINTRAN\NPL-SOURCE\SYMBOLS\L07\SYMBOL-2-LIST.SYMB.TXT`, `l07-kallsyms.txt`
+- Manuals: `Reference-Manuals\500\ND-820026.1 EN DOMINO and NUCLEUS Software Guide.md` (sections 2.6.1/2.6.2, PROMAN pages), `ND-820026-1c-EN DOMINO and NUCLEUS Software Guide.md` (line 5474 server start claim)
+- Pack: `F:\ND\SINTRAN-L - 2026\HDD\BIGDISK0-L.IMG` via `norskdata-ndfs:ndfs-c\build-win\ndtool.exe -t`
+- Prior carve (not contradicted): `SINTRAN\ND5000\SINTRAN-OCTOBUS-MESSAGE-CATALOG.md` sections 6.1-6.3

@@ -76,7 +76,7 @@ exactly the shape of every mismatch observed (`0xDA` predicted where the wire sa
 
 ### Validation over the whole corpus
 
-Every `.pcapng` in `E:\Dev\Ronny\X25Emulator\pcap\`, every link, seed learned per frame from
+Every `.pcapng` in `X25Emulator:pcap\`, every link, seed learned per frame from
 the frame itself (so the 100-103 and 102-103 links and the relayed +1 lanes are all included
 rather than silently dropped):
 
@@ -151,7 +151,7 @@ site, with the reasoning recorded inline, and the file-header summary corrected 
 753/753 to 1449/1449.
 
 **The installed copy has NOT been updated.** The dissector Wireshark actually loads lives at
-`C:\Program Files\Wireshark\plugins\hdlc_tcp.lua`, which needs administrator rights to
+`%ProgramFiles%\Wireshark\plugins\hdlc_tcp.lua`, which needs administrator rights to
 replace. Copy the repo file over it and then Analyze -> Reload Lua Plugins (Ctrl+Shift+L).
 
 I verified the edited file **compiles** (tshark loads it and reaches the `Proto` call) and I

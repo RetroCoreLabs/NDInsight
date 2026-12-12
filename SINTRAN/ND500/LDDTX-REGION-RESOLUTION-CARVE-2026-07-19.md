@@ -1,6 +1,6 @@
 # LDDTX region-address resolution carve (2026-07-19)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\LDDTX-REGION-RESOLUTION-CARVE-2026-07-19.md`
+**Full path:** `SINTRAN\ND500\LDDTX-REGION-RESOLUTION-CARVE-2026-07-19.md`
 
 Question: how do ABSWR/ABSST/ABSRE/ABSLD in segment `030-S3SM5` resolve a "region"
 address (region-25 observed = MPM word-address `0x0045D800`), and can an emulator's ACCP
@@ -10,10 +10,10 @@ Grade: **[V]** = byte-cited in the disassembly / C# source · **[I]** = inferred
 logic · **[UNVERIFIED]** = could not confirm from the material in hand.
 
 Primary sources:
-- ASM: `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\segments-ref\030-S3SM5\030-S3SM5.asm`
+- ASM: `tools\sintran-segment-carver\versions\L-VSX-500\re\segments-ref\030-S3SM5\030-S3SM5.asm`
   (ABSWR@044505, ABSST@044551, ABSRE@044613, ABSLD@044656).
 - LDDTX/LDATX/STATX implementation (ground truth for the instruction):
-  `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\ND100\Instructions.MemoryReference.cs`
+  `RetroCore:Emulated.HW\ND\CPU\ND100\Instructions.MemoryReference.cs`
   (calcEL @284, LDATX @317, LDDTX @353, STATX @396).
 
 ---

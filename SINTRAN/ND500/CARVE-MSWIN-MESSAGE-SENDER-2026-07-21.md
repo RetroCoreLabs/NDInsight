@@ -32,15 +32,15 @@ segment map. Every claim graded:
 - **[OPEN]** not established by the bytes; needs a further carve or live trace
 
 Files read (full absolute paths):
-- `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\MP-P2-N500.NPL`
-- `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\RP-P2-N500.NPL`
-- `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\CC-P2-N500.NPL`
-- `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\XC-P2-N500.NPL`
-- `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\s3vs-4.symb` (full Pass-2 build listing)
-- `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\L07\N500-SYMBOLS.SYMB.TXT`
-- `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\L07\SYMBOL-1-LIST.SYMB.TXT`
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\swapper\swapper-k01-handlers.md`
-- `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\030-S3SM5-routine-map.md`
+- `SINTRAN\NPL-SOURCE\NPL\MP-P2-N500.NPL`
+- `SINTRAN\NPL-SOURCE\NPL\RP-P2-N500.NPL`
+- `SINTRAN\NPL-SOURCE\NPL\CC-P2-N500.NPL`
+- `SINTRAN\NPL-SOURCE\NPL\XC-P2-N500.NPL`
+- `SINTRAN\NPL-SOURCE\s3vs-4.symb` (full Pass-2 build listing)
+- `SINTRAN\NPL-SOURCE\SYMBOLS\L07\N500-SYMBOLS.SYMB.TXT`
+- `SINTRAN\NPL-SOURCE\SYMBOLS\L07\SYMBOL-1-LIST.SYMB.TXT`
+- `SINTRAN\ND500\swapper\swapper-k01-handlers.md`
+- `tools\sintran-segment-carver\versions\L-VSX-500\re\030-S3SM5-routine-map.md`
 
 ---
 

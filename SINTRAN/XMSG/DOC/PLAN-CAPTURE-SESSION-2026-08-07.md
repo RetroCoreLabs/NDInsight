@@ -57,7 +57,7 @@ Ordered so that a failure early does not waste the rest, and so the risky item c
 
 ### 3.1 Before touching anything
 
- - **Start the capture FIRST.** `"C:\Program Files\Wireshark\tshark.exe"` is present and verified
+ - **Start the capture FIRST.** `"%ProgramFiles%\Wireshark\tshark.exe"` is present and verified
    working this session. Capture the HDLC TCP port, and the Ethernet segment port if that path is
    in use.
  - **Stop the runner before restarting XMSG on D100**, never the other way round.

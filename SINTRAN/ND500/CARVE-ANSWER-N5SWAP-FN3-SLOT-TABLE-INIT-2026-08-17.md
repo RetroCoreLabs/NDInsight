@@ -10,7 +10,7 @@ stated) executed on the microword engine with the real CONT-STORE-10611
 microcode. **INFERRED** = deduced, not fact.
 
 Sources:
-- Microcode listing: `E:\Dev\Repos\Ronny\ND110Compile\ND110Compile\uCode\CONT-STORE-10611.LISTING.TXT`
+- Microcode listing: `ND110Compile:ND110Compile\uCode\CONT-STORE-10611.LISTING.TXT`
 - Swapper disassembly: `SINTRAN/ND500/swapper/swapper-k01-pseg.asm` (+ raw `.PSEG`/`.DSEG`)
 - Manuals: ND-05.009.4 §16.16-16.22 (the RPGU/RWIP/ZPGU/ZWIP/CPGU/CWIP pages),
   ND-30.013.02 §3.17.8 (IMSTS/DMSTS bits, the WIP/PGU broadside, IMCNTR bit 9,

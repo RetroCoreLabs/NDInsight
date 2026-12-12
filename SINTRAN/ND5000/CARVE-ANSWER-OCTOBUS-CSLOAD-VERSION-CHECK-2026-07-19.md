@@ -1,6 +1,6 @@
 # Carve answer: the CS-load "VPARP(0x800)" check and "Wrong microprogram" (2026-07-19)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\CARVE-ANSWER-OCTOBUS-CSLOAD-VERSION-CHECK-2026-07-19.md`
+**Full path:** `SINTRAN\ND5000\CARVE-ANSWER-OCTOBUS-CSLOAD-VERSION-CHECK-2026-07-19.md`
 **Answers the octobus CS-load blocker:** `> Loading Control Store / Error when loading Control Store. / Microprogram error: Wrong microprogram`, with the decoded loop `STOPMIC(034B) -> LPARP(021B,ptr=0x00000800) -> VPARP(022B) -> CPURES(071B) -> repeat`.
 **Builds on (do not re-derive):**
 - `CARVE-ANSWER-OCTOBUS-WRONG-MICROPROGRAM-2026-07-19.md` (OCB fault 202/203 = the string source)

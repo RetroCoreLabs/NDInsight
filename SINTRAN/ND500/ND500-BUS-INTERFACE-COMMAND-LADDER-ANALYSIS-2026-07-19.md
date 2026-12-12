@@ -6,7 +6,7 @@ ND-500 monitor command produces in the live boot harness, and grading it against
 3022 expectation column (`DOMAIN-HANDLING-TWO-INTERFACE-EXPECTATION-TABLES-2026-07-19.md`).
 
 **Method**: RetroCore harness test `Nd500_BusInterface_CommandLadder_Capture`
-(`E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests\ND100\Nd100SintranNd500BootHarnessTests.cs`).
+(`RetroCore:Emulated.Tests\ND100\Nd100SintranNd500BootHarnessTests.cs`).
 Boots SINTRAN III L from the BIGDISK0-L SMD image, logs in as SYSTEM, enters the ND-500 monitor,
 and runs the architect's REACHABLE ladder (A1 -> B -> F7 -> F5; phase-D+ is [TC] and excluded).
 `NDBusND500IF.RegisterTrace` is captured into a ring; `BusDelta()` flushes each command's OWN new

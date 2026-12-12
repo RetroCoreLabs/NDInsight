@@ -16,7 +16,7 @@ firmware present on disk but not yet analysed, or a firmware we do not have at a
 
 - `grep -a` / `grep -aoE` over every raw firmware image (`.bin`, `.bpun`, `.brf`,
   `.prog`, `.dseg`) under the Ethernet install tree.
-- Read of the NDIX C source in `E:\Dev\Ronny\NDIX-C\kernel\MASTER\if\`.
+- Read of the NDIX C source in `ndix-c:kernel\MASTER\if\`.
 - No Ghidra, no emulator, no live machine. Static inspection only.
 
 ---
@@ -28,7 +28,7 @@ Command used per file:
 
 | Firmware image (full path) | `*ENUM0` | `*XM-ENNS0` | `*TCP` | Notes |
 |---|---|---|---|---|
-| `E:\Dev\Ronny\NDInsight\Installation\Communication\Ethernet\x\stripped\encos-ser-all-banks-68k.bin` | NO | **YES (1)** | no | ENCOS 512KB image (4 DRAM banks) |
+| `Installation\Communication\Ethernet\x\stripped\encos-ser-all-banks-68k.bin` | NO | **YES (1)** | no | ENCOS 512KB image (4 DRAM banks) |
 | `...\x\stripped\encos-ser-b0-68k.bin` | NO | no | no | |
 | `...\x\stripped\encos-ser-b1-68k.bin` | NO | **YES (1)** | no | the name lives in bank 1 |
 | `...\x\stripped\encos-ser-b2-68k.bin` | NO | no | no | |
@@ -49,7 +49,7 @@ The only server names present in any ND Ethernet controller image we hold are
 
 ### VERIFIED evidence for the ENCOS binary (the anchor fact)
 
-File: `E:\Dev\Ronny\NDInsight\Installation\Communication\Ethernet\x\stripped\encos-ser-all-banks-68k.bin`
+File: `Installation\Communication\Ethernet\x\stripped\encos-ser-all-banks-68k.bin`
 (524288 bytes = 512KB, confirmed by `ls -l`).
 
 `grep -aoE "\*(ENUM|ENNS|XM-ENNS)[A-Z0-9-]*"` returns exactly one line: `*XM-ENNS0`.
@@ -60,11 +60,11 @@ No `ENUM` substring exists anywhere in the image. VERIFIED.
 
 ## NDIX attach evidence — what name NDIX actually asks for
 
-Source dir: `E:\Dev\Ronny\NDIX-C\kernel\MASTER\if\`
+Source dir: `ndix-c:kernel\MASTER\if\`
 
 ### The name is built, not stored literally — `*ENUMi` with `i` = unit number
 
-`E:\Dev\Ronny\NDIX-C\kernel\MASTER\if\if_etregs.h`, lines 55-56 (VERIFIED):
+`ndix-c:kernel\MASTER\if\if_etregs.h`, lines 55-56 (VERIFIED):
 
 ```
 #define ET_NAM  "*ENUMi"
@@ -73,7 +73,7 @@ Source dir: `E:\Dev\Ronny\NDIX-C\kernel\MASTER\if\`
 
 So `ET_NAM` is the 6-character template `*ENUMi` and `SZ_NAM` = 6.
 
-`E:\Dev\Ronny\NDIX-C\kernel\MASTER\if\if_et.c`, in `etinit()` (VERIFIED, lines 375-376):
+`ndix-c:kernel\MASTER\if\if_et.c`, in `etinit()` (VERIFIED, lines 375-376):
 
 ```
 bcopy(ET_NAM, port, SZ_NAM);
@@ -107,11 +107,11 @@ In `etinit()` (VERIFIED from `if_et.c`):
 So NDIX reaches the controller's media server purely as an **XMSG/XROUT named-server
 lookup** ("attach to the server called `*ENUM0`"). It does not use raw shared memory for
 this seam. The request-block shape (`EXMTYattach` / `EXMTYdetach` / `EXMTYstatus`,
-`EXMHDaddress`) is defined in `E:\Dev\Ronny\NDIX-C\kernel\MASTER\if\if_access.h`.
+`EXMHDaddress`) is defined in `ndix-c:kernel\MASTER\if\if_access.h`.
 
 ### Framing: NDIX expects DIX / Ethernet-II, not 802.3
 
-VERIFIED from `if_et.c` and `E:\Dev\Ronny\NDIX-C\kernel\MASTER\netinet\if_ether.h`:
+VERIFIED from `if_et.c` and `ndix-c:kernel\MASTER\netinet\if_ether.h`:
 
 - It switches on the 16-bit `ether_type` field: `ETHERTYPE_IP` (0x0800),
   `ETHERTYPE_ARP` (0x0806), and trailer types `ETHERTYPE_TRAIL` (0x1000)
@@ -129,7 +129,7 @@ VERIFIED from `if_et.c` and `E:\Dev\Ronny\NDIX-C\kernel\MASTER\netinet\if_ether.
 
 ### XFWAK bit — a KNOWN, already-settled vintage difference (not re-litigated)
 
-`E:\Dev\Ronny\NDIX-C\kernel\MASTER\if\xmsg.h` line 112:
+`ndix-c:kernel\MASTER\if\xmsg.h` line 112:
 `#define XFWAK 0x8000` (used in `if_et.c` lines 486, 758 as `XFRREN|XFWAK|XFRMR`).
 NDIX therefore uses bit 15 (0x8000) for XFWAK, whereas official ND / ENCOS uses bit 14
 (0x4000). This is the previously-settled difference — noted here only as a signal that
@@ -178,6 +178,6 @@ third, distinct media firmware that registered the XMSG server `*ENUM0`.
 
 **What would settle it:** obtain the on-card firmware image that came with the ND-500 /
 NDIX Unix distribution (the media server that registers `*ENUM0`). Search the NDIX
-distribution media / root images (`E:\Dev\Ronny\NDIX-C\rootfs_dev*.img` and any ND-500
+distribution media / root images (`ndix-c:rootfs_dev*.img` and any ND-500
 Unix floppy/HDD dumps) for a downloadable controller image and grep it for `ENUM`. That
 image is the missing firmware; none of the COSMOS Ethernet install files are it.

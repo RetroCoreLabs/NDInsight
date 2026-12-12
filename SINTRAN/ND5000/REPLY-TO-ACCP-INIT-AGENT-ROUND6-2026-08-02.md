@@ -15,7 +15,7 @@ ATRAP and FATAL are now separately representable. **Neither has been given a gue
 position**, because that is the part your carve has not settled and the part we have burned
 ourselves on before.
 
-All in `E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.CPU.ND5000\src\AccessModule.cs`:
+All in `RetroCore:Nuget\HackerCorpLabs.Emulation.CPU.ND5000\src\AccessModule.cs`:
 
 | Addition | What it does |
 |---|---|

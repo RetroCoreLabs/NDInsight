@@ -32,11 +32,11 @@ distinction lives in the **sign of the high byte**, not in the low byte.
 
 | What | Full path | Evidence |
 |---|---|---|
-| XROUT message format (appendix B) | `E:\Dev\Ronny\NDInsight\Reference-Manuals\ND-60.164.3 EN COSMOS Programmer Guide.md` | lines 10833-10861 |
+| XROUT message format (appendix B) | `Reference-Manuals\ND-60.164.3 EN COSMOS Programmer Guide.md` | lines 10833-10861 |
 | XROUT service parameter tables | same file | XSDRN 11033-11044, XSDLO 11046-11071, XSDSY 11073-11089, XSGSY 11099-11137, XSLKI 11139-11168, XSNET 11170-11187, XSNSI 11469-11485 |
-| Service + error numbers (PLANC include, version M) | `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\XMSG-PL-VALUES-M.INCL` | lines 168-206 (services), 245-301 (XR errors) |
-| Same, version L | `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\XMSG-PL-VALUES-L.INCL` | identical content |
-| Service SYMBOLs (version M/L) | `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\XMSG-VALUES-M.SYMB` / `XMSG-VALUES-L.SYMB` | XSDSY=74 (183), XSGSY=75 (185), XSGIN=82 (193), XSDLO=83 (194), XFMRT=44 (60) |
+| Service + error numbers (PLANC include, version M) | `SINTRAN\XMSG\XMSG-PL-VALUES-M.INCL` | lines 168-206 (services), 245-301 (XR errors) |
+| Same, version L | `SINTRAN\XMSG\XMSG-PL-VALUES-L.INCL` | identical content |
+| Service SYMBOLs (version M/L) | `SINTRAN\XMSG\XMSG-VALUES-M.SYMB` / `XMSG-VALUES-L.SYMB` | XSDSY=74 (183), XSGSY=75 (185), XSGIN=82 (193), XSDLO=83 (194), XFMRT=44 (60) |
 
 ---
 
@@ -159,7 +159,7 @@ Same idea applies one level up: the record's word0 low byte is a **service/statu
 ## 4. Where the SINTRAN XMSG symbols live (K / L / M)
 
 **No K-version XMSG symbol or values file exists in the repo.** The K03 symbol set
-(`E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\K03\`) contains only the six general
+(`SINTRAN\NPL-SOURCE\SYMBOLS\K03\`) contains only the six general
 SINTRAN symbol files (`SYMBOL-1-LIST`, `SYMBOL-2-LIST`, `FILSYS-SYMBOLS`, `N500-SYMBOLS`,
 `RTLO-SYMBOLS`, `LIBRARY-MARKS`) - there is **no `XMSG-SYMBOL-LIST` and no `XMSG-VALUES` for
 K.** Searched: `find ... -iname "*xmsg*"` across the whole NPL-SOURCE tree and the XMSG tree;
@@ -169,8 +169,8 @@ The XMSG symbols that DO exist:
 
 | Version | Service/error VALUES (SYMBOL/CONSTANT + `%` meaning) | Kernel SYMBOL address list |
 |---|---|---|
-| **L** | `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\XMSG-VALUES-L.SYMB` and `XMSG-PL-VALUES-L.INCL` | `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\L07\XMSG-SYMBOL-LIST.SYMB.TXT` (and the L03 set under `SINTRAN\XMSG\XMSG-SYMBOL-L03.SYMB`, `XMSG-SYS-DEF-L.SYMB`, `XMSG-SYSTABS-L03.SYMB`, `XMSG-POFTABS-L03.SYMB`) |
-| **M** | `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\XMSG-VALUES-M.SYMB` and `XMSG-PL-VALUES-M.INCL` | `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\M06\XMSG-SYMBOL-LIST.SYMB.TXT` |
+| **L** | `SINTRAN\XMSG\XMSG-VALUES-L.SYMB` and `XMSG-PL-VALUES-L.INCL` | `SINTRAN\NPL-SOURCE\SYMBOLS\L07\XMSG-SYMBOL-LIST.SYMB.TXT` (and the L03 set under `SINTRAN\XMSG\XMSG-SYMBOL-L03.SYMB`, `XMSG-SYS-DEF-L.SYMB`, `XMSG-SYSTABS-L03.SYMB`, `XMSG-POFTABS-L03.SYMB`) |
+| **M** | `SINTRAN\XMSG\XMSG-VALUES-M.SYMB` and `XMSG-PL-VALUES-M.INCL` | `SINTRAN\NPL-SOURCE\SYMBOLS\M06\XMSG-SYMBOL-LIST.SYMB.TXT` |
 
 **Important:** the `.SYMB`/`.INCL` files name **functions (XF...), services (XS...), errors
 (XR.../XX...)** and their numeric values. They do **NOT** name the per-parameter tag/field

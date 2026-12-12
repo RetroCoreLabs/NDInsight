@@ -9,10 +9,10 @@ UNVERIFIED.
 
 C# (RetroCore, authoritative, recently debugged against live SINTRAN):
 
-- `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusDiscControllerSCSI.cs` (2654 lines)
-- `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\NCR\SCSI\NCR5386\NCR5386SCSI.cs` (+ `.CommandHandling.cs`, `.StateHandling.cs`, `Registers.cs`, `Enums.cs`)
-- `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\Common\SCSI\SCSIHDD.cs`, `SCSIHDDMicropolis.cs`, `SCSIFullDevice.cs`, `SCSIBus.cs`, `SCSIEnums.cs`
-- `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusDeviceBase.cs` (DMA + IDENT base)
+- `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusDiscControllerSCSI.cs` (2654 lines)
+- `RetroCore:Emulated.HW\NCR\SCSI\NCR5386\NCR5386SCSI.cs` (+ `.CommandHandling.cs`, `.StateHandling.cs`, `Registers.cs`, `Enums.cs`)
+- `RetroCore:Emulated.HW\Common\SCSI\SCSIHDD.cs`, `SCSIHDDMicropolis.cs`, `SCSIFullDevice.cs`, `SCSIBus.cs`, `SCSIEnums.cs`
+- `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusDeviceBase.cs` (DMA + IDENT base)
 
 C (nd100x, WSL `~/repos/nd100x`):
 

@@ -58,16 +58,16 @@ uncarved segment (or the resident).
 >    Report where you looked and what you found or ruled out.
 >
 > SOURCES:
-> - Disassembly: `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\
+> - Disassembly: `tools\sintran-segment-carver\versions\L-VSX-500\re\
 >   segments-ref\030-S3SM5\030-S3SM5.asm` (+ `.symbols.txt`); resident `.dis` under
 >   `...\L-VSX-500\resident\`.
-> - Symbols: `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\L07\*.SYMB.TXT` (L07, NOT M06).
+> - Symbols: `SINTRAN\NPL-SOURCE\SYMBOLS\L07\*.SYMB.TXT` (L07, NOT M06).
 > - NPL (DIFFERENT REVISION — logic only, never authority):
->   `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\*.NPL` (esp. `5P-P2-MON60.NPL`, `RP-P2-N500.NPL`).
-> - Prior carves: `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\OPEN-QUESTIONS-REGISTER-2026-07-20.md` §2.6,
+>   `SINTRAN\NPL-SOURCE\NPL\*.NPL` (esp. `5P-P2-MON60.NPL`, `RP-P2-N500.NPL`).
+> - Prior carves: `SINTRAN\ND500\OPEN-QUESTIONS-REGISTER-2026-07-20.md` §2.6,
 >   `XMSINIT-BUFFER-GEOMETRY-CARVE-2026-07-19.md`, `WHERE-IS-5MPM-LOCATED.md`.
-> - Manual: `E:\Dev\Ronny\ND5000UC\manual\` and
->   `E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-05.017.01*`.
+> - Manual: `nd5000uc:manual\` and
+>   `Reference-Manuals\500\ND-05.017.01*`.
 >
 > Return a structured report separating READ from INFER. If you cannot find the patcher, report the
 > negative result and where it must live, rather than inferring its behaviour.

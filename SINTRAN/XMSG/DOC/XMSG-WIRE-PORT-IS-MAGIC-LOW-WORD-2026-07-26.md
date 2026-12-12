@@ -17,11 +17,11 @@ land verbatim in the wire fields  [VERIFIED]
 
 The TAD `0x07` (7CORS) port-assign trailer is documented as
 `07 05 00 00 <node16> <port16>`
-(`E:\Dev\Ronny\NDInsight\SINTRAN\TAD\TAD-Message-Formats.md` line 158, line 1389).
+(`SINTRAN\TAD\TAD-Message-Formats.md` line 158, line 1389).
 
 That is byte-for-byte the carved MAGNO layout: high word = system number,
 low word = the port word. Eight port-assign frames exist in the corpus
-(`E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\pcap-decode-report.txt`, raw lines
+(`SINTRAN\XMSG\SRC\pcap-decode-report.txt`, raw lines
 1018, 1532, 2493, 9054, 9440, 9811, 10856, 11741).
 
 Worked example (report line 2493):
@@ -169,8 +169,8 @@ per port block remains open, but `ZRAND` (kernel 131152) is now the named produc
 
 ## Files cited
 
-- `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\XMSG-MAGIC-NUMBER-LAYOUT-CARVED-2026-07-26.md` (lines 12-30, 60-100, 103-140, 174-181)
-- `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\XMSG-PROTOCOL.md` (lines 788-912, 1580-1610, 1331-1340, 1387)
-- `E:\Dev\Ronny\NDInsight\SINTRAN\TAD\TAD-Message-Formats.md` (lines 157-158, 1382-1395)
-- `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\pcap-decode-report.txt` (raw lines 1018, 1532, 2069-2178, 2493, 9054, 9440, 9811, 10856, 11741)
-- `E:\Dev\Ronny\X25Emulator\pcap\*.pcapng` (source captures)
+- `SINTRAN\XMSG\DOC\XMSG-MAGIC-NUMBER-LAYOUT-CARVED-2026-07-26.md` (lines 12-30, 60-100, 103-140, 174-181)
+- `SINTRAN\XMSG\DOC\XMSG-PROTOCOL.md` (lines 788-912, 1580-1610, 1331-1340, 1387)
+- `SINTRAN\TAD\TAD-Message-Formats.md` (lines 157-158, 1382-1395)
+- `SINTRAN\XMSG\SRC\pcap-decode-report.txt` (raw lines 1018, 1532, 2069-2178, 2493, 9054, 9440, 9811, 10856, 11741)
+- `X25Emulator:pcap\*.pcapng` (source captures)

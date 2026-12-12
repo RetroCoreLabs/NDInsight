@@ -9,7 +9,7 @@ carrying about how the "Free SPs" count gets its value.
 products - `RT XFTRAD`, `RTON COSPO`, `COS-FA-SERV-E04:MODE` and the FSA
 `START-SERVER 1` - puts every registration inside the capture window. Reproduce with
 `Boot_Login_StartXmsg_StartCosmos_ListServers` in
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests\ND100\Nd100SintranEthernetIIBootHarnessTests.cs`.
+`RetroCore:Emulated.Tests\ND100\Nd100SintranEthernetIIBootHarnessTests.cs`.
 
 The harness needed NO change - the earlier note that "the trace window did not cover their
 startup" was wrong. The 07-26 run simply did not reach the products.
@@ -157,7 +157,7 @@ Note also that the logger truncates odd-length buffers: it prints `NBYTES / 2` w
 the final `M` of the name is missing from the raw dump. Same for the `XFWRI` displacement,
 which the decoder folds into the address for the trace text but not for the read - both are
 cosmetic issues in
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\ND100\Sintran\MON_200_XMSG.cs`, harmless
+`RetroCore:Emulated.HW\ND\CPU\ND100\Sintran\MON_200_XMSG.cs`, harmless
 here because every buffer of interest had displacement 0.
 
 ---
@@ -174,6 +174,6 @@ here because every buffer of interest had displacement 0.
 ## Files
 
 - Console transcript:
-  `C:\Users\ronny\AppData\Local\Temp\claude\E--Dev-Repos-Ronny-RetroCore-Emulated-HW-ND-CPU-NDBUS\37a0478f-30f0-4e59-ab6b-17b6944f56c9\scratchpad\xrout-registry-console.txt`
+  `%LOCALAPPDATA%\Temp\claude\E--Dev-Repos-Ronny-RetroCore-Emulated-HW-ND-CPU-NDBUS\37a0478f-30f0-4e59-ab6b-17b6944f56c9\scratchpad\xrout-registry-console.txt`
 - Device log with the MON 200 trace:
   `...\scratchpad\ethii-controller-log.txt`

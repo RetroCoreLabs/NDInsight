@@ -1,6 +1,6 @@
 # CARVE ANSWER — the ND-500 hardware PST vs SINTRAN's PSPHS tables: parallel bookkeeping; the PST is swapper-maintained, its BASE is a SINTRAN software allocation
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\CARVE-ANSWER-PST-WRITER-VS-PSPHS-2026-08-11.md`
+**Full path:** `SINTRAN\ND500\CARVE-ANSWER-PST-WRITER-VS-PSPHS-2026-08-11.md`
 **Date:** 2026-08-11.
 **Question (marked UNPROVEN in `PSPHS-PHYSICAL-SEGMENT-TABLES-CARVED-2026-08-03.md` §0):**
 does SINTRAN build the ND-500's MMU-walked Physical Segment Table (the PSTP-based one) from

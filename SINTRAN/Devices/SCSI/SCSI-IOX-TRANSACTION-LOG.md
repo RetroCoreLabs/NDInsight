@@ -7,20 +7,20 @@ reconstructed byte-for-byte from a captured RetroCore trace.
 ## Provenance and scope
 
 - **Trace (ground truth, device-side only):**
-  `/mnt/c/Users/ronny/AppData/Local/trace/file-trace.txt`, mount transaction at wall-clock
+  `%LOCALAPPDATA%/trace/file-trace.txt`, mount transaction at wall-clock
   `20:33:47` (trace lines 157-1907). This file has **no `Opcodes;` CPU lines** (verified) - it is
   device-side only. Every IOX/DMA/interrupt fact below is read directly from those trace bytes and
   tagged **VERIFIED**. CPU-side *intent* is tagged **INFERRED** and attributed to the C# controller
   behavior or the reverse-engineering docs.
 - **Controller register + control/status decode (C#):**
-  `/mnt/e/Dev/Repos/Ronny/RetroCore/Emulated.HW/ND/CPU/NDBUS/NDBusDiscControllerSCSI.cs`
+  `RetroCore:Emulated.HW/ND/CPU/NDBUS/NDBusDiscControllerSCSI.cs`
   (the `Register` enum, the `case Register.RSTAU:` status assembler at lines ~874-946, and the
   `case Register.WCONT:` control-word handler at lines ~1064-1176).
 - **NCR 5386 command / interrupt / auxiliary-status decode (C#):**
-  `/mnt/e/Dev/Repos/Ronny/RetroCore/Emulated.HW/NCR/SCSI/NCR5386/Enums.cs`,
+  `RetroCore:Emulated.HW/NCR/SCSI/NCR5386/Enums.cs`,
   `NCR5386SCSI.CommandHandling.cs`, `NCR5386SCSI.StateHandling.cs`.
 - **Disk target CDB handling (C#):**
-  `/mnt/e/Dev/Repos/Ronny/RetroCore/Emulated.HW/Common/SCSI/SCSIHDD.cs`,
+  `RetroCore:Emulated.HW/Common/SCSI/SCSIHDD.cs`,
   `SCSIHDDMicropolis.cs`.
 - **Related repo docs (relative links):** [nd-scsi-3201.md](nd-scsi-3201.md) (register docs),
   [scsi-transfer-status.md](scsi-transfer-status.md) (RSTAU gate),
@@ -680,7 +680,7 @@ Grounded, honest next steps:
 ---
 
 *Every hex/octal value, byte stream, MAR, count, phase, and interrupt in this document was read
-directly from `/mnt/c/Users/ronny/AppData/Local/trace/file-trace.txt` (mount at 20:33:47) and
+directly from `%LOCALAPPDATA%/trace/file-trace.txt` (mount at 20:33:47) and
 decoded against the RetroCore C# sources listed in the provenance section. Facts read from those
 bytes are VERIFIED; CPU-side intent, which this device-only trace cannot show, is labelled
 INFERRED.*

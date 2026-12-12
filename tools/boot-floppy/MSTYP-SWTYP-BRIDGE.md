@@ -1,6 +1,6 @@
 # The MSTYP ↔ SWTYP bridge — how MACM's disc-type choice reaches the SINTRAN kernel
 
-Full path: `E:\Dev\Ronny\NDInsight\tools\boot-floppy\MSTYP-SWTYP-BRIDGE.md`
+Full path: `tools\boot-floppy\MSTYP-SWTYP-BRIDGE.md`
 
 **Question answered:** MACM (system-generation program) numbers disc types with
 `MSTYP`; the running SINTRAN kernel numbers them with `SWTYP`. The two schemes
@@ -9,13 +9,13 @@ were each decoded separately. This document is the *bridge* between them.
 **Scope / method.** Everything here is derived from binaries and carved system
 data: the MACM binary `D:\ND\BPUN\MACM-1718L.BPUN` (in Ghidra), the carved
 kernel segments and resident data under
-`E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\{K,L,M}-VSX-500\`,
+`tools\sintran-segment-carver\versions\{K,L,M}-VSX-500\`,
 the recovered NPL source and symbol tables under
-`E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\`, and the distribution generation
+`SINTRAN\NPL-SOURCE\`, and the distribution generation
 stream `…\versions\L-VSX-500-07\inputs\distribution-layout-params.txt`. It
 builds on two prior byte-verified analyses:
-`E:\Dev\Ronny\NDInsight\tools\boot-floppy\MACM-DIALOGUE.md` (MACM side) and
-`E:\Dev\Ronny\NDInsight\tools\boot-floppy\CARVED-DISC-SUPPORT.md` (kernel side).
+`tools\boot-floppy\MACM-DIALOGUE.md` (MACM side) and
+`tools\boot-floppy\CARVED-DISC-SUPPORT.md` (kernel side).
 
 Marking convention: **[VERIFIED]** = quoted bytes / disassembly / source line at
 a named address. **[DERIVED]** = arithmetic/join shown over two verified facts.
@@ -81,7 +81,7 @@ The last pair `0013 001e` = **word0 = 0x13 = 23B (MSTYP for SCSI)**,
 `SWTYP` is a datafield word (`SWTYP=000072` in L07/M06, `=004655` in K03 —
 `SYMBOLS\{L07,M06,K03}\SYMBOL-1-LIST.SYMB.TXT`). At cold start it selects **both**
 the driver and the geometry (`PH-P2-OPPSTART.NPL`, quoted from
-`E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\PH-P2-OPPSTART.NPL`):
+`SINTRAN\NPL-SOURCE\NPL\PH-P2-OPPSTART.NPL`):
 
 ```
 :722 044525   IF SWTYP<<7 OR>>36 THEN CALL ERRFATAL FI   % legal type = 7..36B
@@ -253,7 +253,7 @@ per-word bit-15 that MACM sets on the geometry words for a FIXED answer
 **Important negative — the MACM marks are NOT the kernel's conditional-assembly
 marks.** Grep of the entire recovered NPL and all K03/L07/M06 symbol tables for
 `BD288`, `BDFIX`, `W8INC`, `SCASI` returns **no matches**
-(`E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\`). The kernel's own driver-inclusion
+(`SINTRAN\NPL-SOURCE\`). The kernel's own driver-inclusion
 switches are differently named — `8BDIS`/`8ZBDI` (SMD), `8WDIS`/`8ZWDI`
 (Winchester), `8SCSI`/`8SCS1`/`8ZSCS` (SCSI) —
 (`SYMBOLS\{K03,L07,M06}\LIBRARY-MARKS.SYMB.TXT`, `CARVED-DISC-SUPPORT.md` §6.6).
@@ -427,11 +427,11 @@ generation. **[VERIFIED negative + INFERRED provenance.]**
   `D:\ND\BPUN\MACM-1718L.BPUN` — table `ram:9483` (hexdump), remap `ram:9524-9528`,
   FIXED bits `ram:951c-9523` (all quoted above, read-only; nothing modified).
 * MACM side, prior byte-verified analysis:
-  `E:\Dev\Ronny\NDInsight\tools\boot-floppy\MACM-DIALOGUE.md` §2.2, §6.
+  `tools\boot-floppy\MACM-DIALOGUE.md` §2.2, §6.
 * Kernel side, prior byte-verified carve:
-  `E:\Dev\Ronny\NDInsight\tools\boot-floppy\CARVED-DISC-SUPPORT.md` §1, §2, §6, §7.
+  `tools\boot-floppy\CARVED-DISC-SUPPORT.md` §1, §2, §6, §7.
 * Kernel source (naming/logic, cross-checked to carved bytes):
-  `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\PH-P2-OPPSTART.NPL`
+  `SINTRAN\NPL-SOURCE\NPL\PH-P2-OPPSTART.NPL`
   (`:722` SWTYP range, `:724` 7→20B, `:728/743/748` MDISCS/DISPE, `:3757` YSWTY,
   `:845-865` YSWTY derivation).
 * Symbol tables: `…\SINTRAN\NPL-SOURCE\SYMBOLS\{K03,L07,M06}\SYMBOL-1-LIST.SYMB.TXT`
@@ -442,7 +442,7 @@ generation. **[VERIFIED negative + INFERRED provenance.]**
 * "Drum/NCR/CDC/Large" claim sources: `…\tools\boot-floppy\device-geometry.md`,
   `device-geometry.json`, `README.md`.
 * Join/derivation tool written for this analysis:
-  `E:\Dev\Ronny\NDInsight\tools\boot-floppy\tools\mstyp_swtyp_join.py`.
+  `tools\boot-floppy\tools\mstyp_swtyp_join.py`.
 
 Nothing under `D:\ND\` or any carved binary was modified. In Ghidra only reads
 were performed this session. This document was the only file written.

@@ -5,7 +5,7 @@ Analysis of `nd-500-mon-j04.prog`, the ND-100 program "ND-500/5000 MONITOR Versi
 operator's front end to the ND-500 (`@nd-500` -> `N500:` prompt) - the program that loads
 code into the ND-500 and drives it across the bus interface.
 
-All repo paths below are relative to the repo root `E:\Dev\Ronny\NDInsight`. The ORIGINAL
+All repo paths below are relative to the repo root `NDInsight`. The ORIGINAL
 source package (disk image + the `.prog` original) remains outside the repo at
 `/mnt/d/ND/500/ND-500(0) System Package for SINTRAN IIIVSX L/`.
 

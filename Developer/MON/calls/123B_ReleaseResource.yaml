@@ -118,7 +118,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: implemented
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_123B_ReleaseResource.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_123B_ReleaseResource.c
   last_updated: '2026-12-02'
 
   note: >-
@@ -187,7 +187,7 @@ emulation:
       termination of an RT program releases all resources" are not modelled.
     - >-
       Not yet audited against the carve - listed under "NOT yet audited vs carve"
-      in /home/ronny/repos/nd500x/docs/HANDOFF_MON_COMPLETENESS.md.
+      in nd500x/docs/HANDOFF_MON_COMPLETENESS.md.
 
   discrepancies:
     - was: >-
@@ -199,13 +199,13 @@ emulation:
         operations that REQUIRE a reservation, never by RELES.
       evidence: >-
         Carved L07 RELES worker, cited in
-        /home/ronny/repos/nd500x/src/libmon/handlers/mon_123B_ReleaseResource.c
+        nd500x/src/libmon/handlers/mon_123B_ReleaseResource.c
         lines 48-56.
 
   sources:
-    - doc: '/mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/123B-ReleaseResource/README.md'
+    - doc: 'tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/123B-ReleaseResource/README.md'
       note: 'MCTAB[123B] = RELES = 037156B, worker carved in 003-S3CP.'
-    - doc: /home/ronny/repos/nd500x/docs/MON_CSHARP_SYNC_HANDOFF.md
+    - doc: nd500x/docs/MON_CSHARP_SYNC_HANDOFF.md
       note: 'Cross-emulator sync notes.'
 # Every change to this file since 2026-11-30: the field, the old and the new text, and why.
 changes:

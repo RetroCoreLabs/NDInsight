@@ -26,7 +26,7 @@
 >
 > Authoritative replacements: `SINTRAN\ND500\ND500-BUS-INTERFACE-REFERENCE.md`,
 > `SINTRAN\ND500\ND500-MONITOR-CALL-MECHANISM.md`, and
-> `E:\Dev\Ronny\ND5000UC\microcode\MAILBOX-MICROCODE-PSEUDOCODE.md` §3.8 for the decoded
+> `nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md` §3.8 for the decoded
 > `CALL_MON` path.
 
 **How ND-500 Programs Invoke ND-100 Monitor Calls via Segment 31**

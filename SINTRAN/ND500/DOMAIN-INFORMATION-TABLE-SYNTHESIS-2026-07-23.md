@@ -57,7 +57,7 @@ Path: `CNTXTLOAD` → `TRAPSET` (0o15057) → **`CED_TO_DIT`** (0o12035) → TRA
 
 ## 3b. NDIX cross-check — DIT == PCB, and everything agrees  [CODE, authoritative]
 
-NDIX (real ND-500 Unix) defines the DIT as `struct pcb` — `E:\Dev\Ronny\NDIX-C\kernel\MASTER\
+NDIX (real ND-500 Unix) defines the DIT as `struct pcb` — `ndix-c:kernel\MASTER\
 machine\pcb.h` (3.7, 88/11/29): *"pcb.h - Process Control Block (DIT) for ND-500"*. 256 bytes,
 byte-packed, up to 256 per process (the process segment), indexed by the logical segment / domain.
 `pcbtab[]` @ KVA 0xe0000000. **This is the authoritative real-world layout** and it matches the
@@ -93,7 +93,7 @@ domain 0** (so a privileged cold-start domain 0 is exactly right).
 
 ## 3c. NDIX resolves "who sets PIA", + the Context Block (CXB) layout  [CODE, authoritative]
 
-From `E:\Dev\Ronny\NDIX-C\verified-docs\VERIFIED_SOURCE_CODE_REFERENCE.md` (quotes real kernel C):
+From `ndix-c:verified-docs\VERIFIED_SOURCE_CODE_REFERENCE.md` (quotes real kernel C):
 
 **Who sets PIA — RESOLVED (was OPEN in §5).** `kpcbinit()` (vm_machdep.c:120-168) initialises the
 kernel PCB and does `pcp->pcb_pia = 1;`, sets `pcb_call` (call_ce=1 domain 1, call_p=4, call_b=
@@ -173,6 +173,6 @@ the TRAPSET3 `RD,PHYS` rows (AA=2=DPA, AB=1=MARG):
    literal `MACRO_STARTL`, or code outside the carved NPL) so the emulated DIT matches reality.
 
 ## Source files
-- Manuals: `E:\Dev\Ronny\ND5000UC\manual\ND-05.020.01 EN ...`, `E:\Dev\Ronny\NDInsight\Reference-Manuals\ND-05.009.4 EN ND-500 Reference Manual.md` (Table 6).
-- Microcode: `E:\Dev\Ronny\ND5000UC\microcode\MICRO-5800-B30.md` (:6717, :6728-6737, :5163-5169), `manual\MICROCODE-FIELDS.md`.
-- Carve: `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\CNTXT-BLOCK-DECODE-2026-07-17.md`, `CARVE-SWAPPER-CONTEXT-BLOCK-BUILDER-2026-07-20.md`.
+- Manuals: `nd5000uc:manual\ND-05.020.01 EN ...`, `Reference-Manuals\ND-05.009.4 EN ND-500 Reference Manual.md` (Table 6).
+- Microcode: `nd5000uc:microcode\MICRO-5800-B30.md` (:6717, :6728-6737, :5163-5169), `manual\MICROCODE-FIELDS.md`.
+- Carve: `SINTRAN\ND500\CNTXT-BLOCK-DECODE-2026-07-17.md`, `CARVE-SWAPPER-CONTEXT-BLOCK-BUILDER-2026-07-20.md`.

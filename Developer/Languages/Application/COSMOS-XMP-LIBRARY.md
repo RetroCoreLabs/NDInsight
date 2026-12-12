@@ -84,7 +84,7 @@ MON 200B for assembly - all driving the same XMSG kernel functions (`XFOPN`, `XF
 
 **The product media (EXTRACTED 2026-08-18 - real floppy `10609B02-XX-01D`, image from the
 [Norsk Data Software Archive](https://github.com/HackerCorpLabs/norskdata-software-archive)
-product `ND-10609` (local: `/home/ronny/repos/norskdata-software-archive`; wiki:
+product `ND-10609` (local: `~/repos/norskdata-software-archive`; wiki:
 [ndwiki.org/wiki/ND-10609B](https://www.ndwiki.org/wiki/ND-10609B)); all 24 files now kept at
 [Installation/Software/ND-10609/files/](../../../Installation/Software/ND-10609/files/),
 text files also as parity-stripped `.readable.txt` copies):**

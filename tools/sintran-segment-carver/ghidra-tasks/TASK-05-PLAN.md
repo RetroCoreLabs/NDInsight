@@ -102,7 +102,7 @@ nd500x` with tracing to capture live entry points.
 
 ### Tooling fix (DONE 2026-07-10)
 `nd500-dis`'s over-eager DOM/SEG detection is fixed in
-`/home/ronny/repos/ragge/pcc-nd500/src/lib/dom/dom_utils.c` `dom_detect_file_type()`:
+`ragge:pcc-nd500/src/lib/dom/dom_utils.c` `dom_detect_file_type()`:
 it now sanity-checks the SEG program descriptor (LB @0x14, SZ @0x18, big-endian) and
 rejects a SEG match when `LB > size`, `SZ > size`, or `LB + SZ > size`, falling
 through to RAW. This unblocks every SINTRAN-carved ND-500 segment (S3SM5, S3SSM5, the

@@ -118,7 +118,7 @@ CARVE-ONLY. Offline Ghidra work on binaries already in the repository.
 
 Ordered by value, all offline.
 
-1. **Import ND's error dispositions.** `E:\Dev\Ronny\NDIX-C\baseline\bin\cps\xmsgerrors.h` and
+1. **Import ND's error dispositions.** `ndix-c:baseline\bin\cps\xmsgerrors.h` and
    `xrouterrors.h` carry a plain-English description AND a recovery disposition for all 99 codes -
    57 `GIVE_UP`, 35 `RETRY`, 2 each `UNKNOWN`/`SUSPEND`/`OK`, 1 `SLEEP`. Our enums have neither.
    Also `systemerrors.h` (20 KB) for the SINTRAN file-system codes FA replies carry.

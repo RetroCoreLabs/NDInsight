@@ -2,7 +2,7 @@
 
 **For:** the sintran/linker byte-carver.
 **From:** nd500x linker bring-up (2026-07-17).
-**This request:** `/mnt/e/Dev/Ronny/NDInsight/SINTRAN/ND500/CARVE-REQUEST-LINKER-LOAD-ERROR52.md`
+**This request:** `SINTRAN/ND500/CARVE-REQUEST-LINKER-LOAD-ERROR52.md`
 **Linker binary + full disassembly:** `/mnt/d/ND/500/nd-linker/linker-b01.dom`
 and `/mnt/d/ND/500/nd-linker/linker-b01.dom.asm` (105,189 lines).
 
@@ -81,7 +81,7 @@ command in our driving script.
 
 ## Where nd500x implements the relevant handlers (for reference)
 
-- Name resolve: `/home/ronny/repos/nd500x/src/libmon/handlers/mon_256B_FullFileName.c`
-- OPEN: `/home/ronny/repos/nd500x/src/libmon/mon_file_table.c` (`mon_file_open_ex`)
-- The driving harness: `/home/ronny/repos/nd500x/test/diag_linkdrive.c`, run
-  pinned from `/home/ronny/repos/nd500x/build/link_sandbox/`.
+- Name resolve: `nd500x:src/libmon/handlers/mon_256B_FullFileName.c`
+- OPEN: `nd500x:src/libmon/mon_file_table.c` (`mon_file_open_ex`)
+- The driving harness: `nd500x:test/diag_linkdrive.c`, run
+  pinned from `nd500x:build/link_sandbox/`.

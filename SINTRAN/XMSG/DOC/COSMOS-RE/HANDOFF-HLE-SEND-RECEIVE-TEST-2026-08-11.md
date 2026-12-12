@@ -6,7 +6,7 @@ proven at the CARD BOUNDARY. Full node-to-node conn-to NOT yet proven over real 
 Live-test boot config PREPARED but NOT booted (a test was running on D100; user said hold).
 
 Full path of this file:
-`E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\COSMOS-RE\HANDOFF-HLE-SEND-RECEIVE-TEST-2026-08-11.md`
+`SINTRAN\XMSG\DOC\COSMOS-RE\HANDOFF-HLE-SEND-RECEIVE-TEST-2026-08-11.md`
 
 ---
 
@@ -19,7 +19,7 @@ Ethernet II card). Committed to RetroCore as `e8df4f132`. Validated on a real SI
 8/8 descriptor unit tests pass.
 
 The two defects that were fixed (file
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\EthernetII\NDBusEthernetIIHle.cs`):
+`RetroCore:Emulated.HW\ND\CPU\NDBUS\EthernetII\NDBusEthernetIIHle.cs`):
 
 1. **Idle re-poll.** An XROUT-routed letter arrives with NO doorbell, so the Recv listen gate
    that only fired on the doorbell never consumed it. Added a fallback poll
@@ -52,11 +52,11 @@ NO HDLC line, and conn-to the REAL D102 that is already on that hub.
 
 ### CONFIG PREPARED (uncommitted, in RetroCore working copy)
 
-- `E:\Dev\Repos\Ronny\RetroCore\RetroCore\scripts\ND100\ND100-configs.ini`
+- `RetroCore:RetroCore\scripts\ND100\ND100-configs.ini`
   new config `ND100-ETHHLE-HUB`: `cpu=ND100CX`, `device add ETHHLE 0 --net=tcp:127.0.0.1:5010`,
   FX/SMD/TERM 5/TERM 6, and **NO `device add HDLC`** (that is the "kill off hdlc1" test
   condition - proves ENNS0 + conn-to work over Ethernet ALONE).
-- `E:\Dev\Repos\Ronny\RetroCore\RetroCore\INI\ND100Script.ini`
+- `RetroCore:RetroCore\INI\ND100Script.ini`
   new boot label `ND-BOOT-ETHHLE-HUB` (attaches `%BD0_L%` = `D:\BIGDISK0-L.IMG`, boots BD0),
   and **menu choice 9**: "SINTRAN HLE Ethernet on hub (no HDLC)".
 
@@ -101,5 +101,5 @@ before booting. THIS IS THE OPEN ITEM.
 - Do NOT kill D100 (9010) - a test was running on it.
 - Do NOT boot the emulator until the user says the running test is clear.
 - The three live processes (hub 5010, D100 9010, D102 9102) must be left untouched.
-- Leftover testhosts on this box are from `E:\Dev\Repos\Ronny\RetroCore-spin\` (a DIFFERENT
+- Leftover testhosts on this box are from a second RetroCore checkout (`RetroCore-spin`) (a DIFFERENT
   working copy) - NOT ours, leave them alone.

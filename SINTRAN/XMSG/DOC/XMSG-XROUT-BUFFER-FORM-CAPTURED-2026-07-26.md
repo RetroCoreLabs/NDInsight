@@ -150,6 +150,6 @@ equal to this" is turned into a walk.
 ## Reproducing
 
 Run `Boot_Login_StartXmsg_StartCosmos_ListServers` in
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests\ND100\Nd100SintranEthernetIIBootHarnessTests.cs`
+`RetroCore:Emulated.Tests\ND100\Nd100SintranEthernetIIBootHarnessTests.cs`
 and read the Device-level log it captures. Search it for `XFWRI` to see buffers and
 `XFSND` for the sends that follow them.

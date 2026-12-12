@@ -20,12 +20,12 @@ today only the floppy part is emulated.
    This is the primary written authority; every register/status/command table here is
    quoted from it with section references (§3.x, §4.x, §5, §6, §7).
 2. **The on-card firmware** — `34300G.bin`, the Z80 EPROM, reverse-engineered in the Ghidra
-   project `E:\Dev\Repos\Ronny\RetroGhidra\N100-FLOPPY-3112\ND-FLOPPY-3112.gpr`. Where the
+   project `RetroGhidra:N100-FLOPPY-3112\ND-FLOPPY-3112.gpr`. Where the
    firmware's *actual behaviour* differs from, or is more specific than, the manual, that is
    called out explicitly. **When the firmware and a secondary source disagree, the firmware
    wins** (it is what the real hardware does).
 3. **Cross-checks** — the RetroCore C# model
-   (`E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusFloppyDMA.cs`), the nd100x C
+   (`RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusFloppyDMA.cs`), the nd100x C
    model (`~/repos/nd100x/src/devices/floppy/deviceFloppyDMA.c`), and the Verilog core
    (`nd-120/Verilog/ND-BUS-DEVICES/FLOPPY-DMA/`). These are implementations, not authorities;
    they are cited only to flag where an existing emulator is right or wrong.

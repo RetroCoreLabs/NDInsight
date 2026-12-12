@@ -1,6 +1,6 @@
 # Workflow: identifying and replaying SINTRAN III patches
 
-Full path: `E:\Dev\Ronny\NDInsight\tools\boot-floppy\patches\WORKFLOW.md`
+Full path: `tools\boot-floppy\patches\WORKFLOW.md`
 
 This is a **proposal**, not a validated procedure. Read `README.md` first —
 it establishes the format facts this workflow rests on. Every step below is

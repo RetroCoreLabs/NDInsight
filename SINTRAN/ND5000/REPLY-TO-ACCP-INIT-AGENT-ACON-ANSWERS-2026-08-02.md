@@ -90,7 +90,7 @@ Every bucket is identical across the two builds except the unconditional two-cyc
 20-word difference between A30 and B30 lives there.
 
 Reproduce with `ExucSneakRuleSweepTests` in
-`E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.CPU.ND5000\tests\`.
+`RetroCore:Nuget\HackerCorpLabs.Emulation.CPU.ND5000\tests\`.
 
 ### 3a. One real unimplemented case
 

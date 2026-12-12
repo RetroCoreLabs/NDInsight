@@ -249,7 +249,7 @@ From the startup bytes:
 
 ## 7. File written
 
-`E:\Dev\Ronny\NDInsight\SINTRAN\ND500\CARVE-SWAPPER-ENTRY-STARTUP-2026-07-20.md` (this document).
-Primary evidence: `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\swapper\swapper-k01-pseg.asm`; opcode
-semantics: `E:\Dev\Ronny\NDInsight\Reference-Manuals\ND-05.009.4 EN ND-500 Reference Manual.md`
+`SINTRAN\ND500\CARVE-SWAPPER-ENTRY-STARTUP-2026-07-20.md` (this document).
+Primary evidence: `SINTRAN\ND500\swapper\swapper-k01-pseg.asm`; opcode
+semantics: `Reference-Manuals\ND-05.009.4 EN ND-500 Reference Manual.md`
 chapter 16.

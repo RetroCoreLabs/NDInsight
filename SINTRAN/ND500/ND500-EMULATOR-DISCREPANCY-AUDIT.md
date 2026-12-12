@@ -1,6 +1,6 @@
 # ND-500 Emulator Discrepancy Audit - NDBusND500IF.cs vs the verified spec
 
-**Target:** `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusND500IF.cs`
+**Target:** `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusND500IF.cs`
 (1851 lines as of 2026-07-08) plus `SimulatedND500.cs`, `NDSharedMemory.cs`,
 `IND500Cpu.cs` in the same repo.
 **Spec:** [ND500-BUS-INTERFACE-REFERENCE.md](ND500-BUS-INTERFACE-REFERENCE.md)

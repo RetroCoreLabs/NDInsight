@@ -37,7 +37,7 @@ So the disassembly/carve is confirmatory: prove that `Define-Network-Connection`
 
 ## 1. Inventory of XMSG/XROUT sources + binaries (Task 1) - VERIFIED (paths opened)
 
-### 1a. Repo: `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\`
+### 1a. Repo: `SINTRAN\XMSG\`
 - `DOC\` - large doc set (wire protocol, MON 200B API, operator cmds). Directly relevant:
   - `DOC\XMSG-COMMAND-REFERENCE.md` - operator command family incl. the Define-Network-* list.
   - `DOC\XMSG-API.md` - MON 200B function/service map.
@@ -138,7 +138,7 @@ first resolves the name (`XSGMG`/lookup) and returns `XRUNN`(2) because no `XSCR
 - Symbols to anchor from: `xmsg-symb-cx-l03.symb` / `xmsg-poftabs-l03.symb`.
 
 ### 3c. Running SINTRAN image carve - POSSIBLE but not needed first - VERIFIED tooling exists
-- `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\` (carve.py, EXTRACTING-SEGMENTS.md,
+- `tools\sintran-segment-carver\` (carve.py, EXTRACTING-SEGMENTS.md,
   EXTRACTING-RESIDENT-CODE.md, per-version `versions\*\inputs\list-segment.txt`) + the
   `sintran-carving` skill can extract loaded segments from a `LIST-SEGMENT`/dump.
 - XROUT is a LOADED SEGMENT (33x), NOT resident SINTRAN (VERIFIED from the load MODE). So
@@ -147,7 +147,7 @@ first resolves the name (`XSGMG`/lookup) and returns `XRUNN`(2) because no `XSCR
   is what matters, carve the running image only if L03-vs-M divergence is suspected.
 
 ### 3d. Existing scratchpad tooling (Task 2)
-`C:\Users\ronny\AppData\Local\Temp\claude\...\scratchpad\`:
+`%LOCALAPPDATA%\Temp\claude\...\scratchpad\`:
 - `brf_link.py` - BRF linker (for `xmsg-library-l03.brf` -> symbols/addresses).
 - `nd100dis.py` - ND-100 disassembler (feed it the .prog/.bpun word image).
 - `m68kdis.py` - 68K (controller side, not needed here).
@@ -219,13 +219,13 @@ Step 4 (live trace) proves it at runtime.
 ---
 
 ## Full paths referenced
-- Repo XMSG: `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\` (DOC\, SRC\, XMSG-VALUES-M.SYMB, xmsg-constants.json)
-- Symbol lists: `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\{L07,M06}\XMSG-SYMBOL-LIST.SYMB.TXT`
+- Repo XMSG: `SINTRAN\XMSG\` (DOC\, SRC\, XMSG-VALUES-M.SYMB, xmsg-constants.json)
+- Symbol lists: `SINTRAN\NPL-SOURCE\SYMBOLS\{L07,M06}\XMSG-SYMBOL-LIST.SYMB.TXT`
 - XMSG L03 kit: `F:\ND\SINTRAN-K05-XMSG-2026\FLOPPY\xmsg\` (xmsg-command-l03.prog,
   xmsg-xrou-cx/nx-l03.bpun, xmsg-kern-cx/nx-l03.bpun, xmsg-fido-l03.prog, xmsg-library-l03.brf,
   xmsg-values-l.symb, xmsg-symb-cx/nx-l03.symb, xmsg-poftabs/systabs, xmsg-load-nx-l03.mode)
 - Symbols dir: `F:\ND\SINTRAN-K05-XMSG-2026\XMSG-Symb\XMSG-VALUES-L.SYMB`
-- Carver: `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\` (carve.py, EXTRACTING-SEGMENTS.md)
-- Scratchpad tooling: `C:\Users\ronny\AppData\Local\Temp\claude\E--Dev-Ronny-NDInsight\b17a7474-33c0-4d7f-b9cb-f921c3ad419b\scratchpad\` (brf_link.py, nd100dis.py, scanprog.py, m68kdis.py)
+- Carver: `tools\sintran-segment-carver\` (carve.py, EXTRACTING-SEGMENTS.md)
+- Scratchpad tooling: `%LOCALAPPDATA%\Temp\claude\E--Dev-Ronny-NDInsight\b17a7474-33c0-4d7f-b9cb-f921c3ad419b\scratchpad\` (brf_link.py, nd100dis.py, scanprog.py, m68kdis.py)
 - Prior root cause: `...\scratchpad\ENNS0-XROUT-UNKNOWN-NAME-ROOTCAUSE-2026-07-23.md`
-- Disassembly handoff: `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\ENNS0-XROUT-DISASSEMBLY-HANDOFF.md`
+- Disassembly handoff: `SINTRAN\XMSG\DOC\ENNS0-XROUT-DISASSEMBLY-HANDOFF.md`

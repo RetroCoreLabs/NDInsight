@@ -4,7 +4,7 @@ Captured live from two real ND-100 machines (D100 and D102) sharing one emulated
 through `Xmsg.Hub`, with a third node observing every frame. Every byte below is from that capture.
 
 The observer is `Xmsg.Live.Runner` as node 19999; the hub is
-`E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\Xmsg.Hub`. The hub reported **zero dropped frames** for the
+`SINTRAN\XMSG\SRC\Xmsg.Hub`. The hub reported **zero dropped frames** for the
 whole session, so nothing here is a capture artefact.
 
 ---
@@ -720,7 +720,7 @@ The same failure appeared on **two independent transports**:
 **CORRECTION 2026-08-03: "the transport is not the cause" was wrong.** The reasoning above only
 shows that no frame was lost *once it was on the wire*. It says nothing about frames never handed to
 the wire in the first place. Four real defects were then found and fixed in
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\Common\Network\UdpEthernetBackend.cs` (commit
+`RetroCore:Emulated.HW\Common\Network\UdpEthernetBackend.cs` (commit
 `dc224296e`): delivery ran on the receive thread so one slow consumer stalled the whole segment; no
 explicit multicast interface; no frame counters; no socket teardown/restart. `TcpEthernetBackend.cs`
 got the same delivery fix. After those fixes, a machine restart, and COSMOS started on D102,
@@ -749,7 +749,7 @@ that is merely full.
    packet) case does `break`, NOT `return`, and falls through to `m_csr[0] |= CSR0_RINT | CSR0_INTR`.
    Real MAME sets RINT on a miss too. Our original code already matched the oracle, so the change was
    reverted (`git checkout --` on
-   `E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.Chips.Amd\src\Am7990Lance.cs`).
+   `RetroCore:Nuget\HackerCorpLabs.Emulation.Chips.Amd\src\Am7990Lance.cs`).
    The reasoning died with it: MAME derives `INTR == BABL || MISS || MERR || RINT || TINT || IDON`,
    so MISS alone raises INTR anyway - the driver was interrupted either way, and the
    "woken to look at an unchanged ring" argument would apply to MAME just as much, and MAME works.

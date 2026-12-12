@@ -188,7 +188,7 @@ Full detail: `norskdata-ndfs/docs/NDFS-OBJECT-BLOCKS-SPEC.md` §6, and `norskdat
   `0x0141` being the first BODY word. Both parses give the same answer on every captured frame,
   so the corpus cannot decide it — this needs a frame where they differ.
 - **User action, still outstanding:** install the fixed `hdlc_tcp.lua` into
-  `C:\Program Files\Wireshark\plugins`.
+  `%ProgramFiles%\Wireshark\plugins`.
 - `XMSG-PROTOCOL.md` §4.3 / §9.1.1 / §18.2 still carry the superseded channel model (see §1.1).
 
 ---
@@ -204,7 +204,7 @@ Full detail: `norskdata-ndfs/docs/NDFS-OBJECT-BLOCKS-SPEC.md` §6, and `norskdat
 | Named servers, XROUT as a letterbox | `SINTRAN/XMSG/DOC/XMSG-SERVER-NAMES-AND-LETTERS.md` |
 | Ethernet transport | `SINTRAN/XMSG/DOC/COSMOS-ETHERNET-TRANSPORT-FRAMING-2026-08-01.md` |
 | What is still open | `SINTRAN/XMSG/DOC/XMSG-OPEN-ITEMS-2026-07-06.md` |
-| Captures | `E:\Dev\Ronny\X25Emulator\pcap\*.pcapng`, master decode `SRC/pcap-decode-report.txt` |
+| Captures | `X25Emulator:pcap\*.pcapng`, master decode `SRC/pcap-decode-report.txt` |
 
 Use the **decode report**, not the per-capture `.md` summaries — those truncate every payload to
 the first 16 bytes.

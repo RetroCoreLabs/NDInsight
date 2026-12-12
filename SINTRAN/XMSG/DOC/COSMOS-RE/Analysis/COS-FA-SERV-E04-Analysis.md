@@ -5,7 +5,7 @@
 **RT program:** launched by `cos-fa-serv-e04.mode` (`START-TADADM`, `FS-ADMINISTRATOR → SELECT-FSA, START-SERVER 1`).
 **Status tags:** `[BIN]` decoded from binary in Ghidra · `[SYM]` ND symbol files · `[DOC]` XMSG/TAD specs · `[INF]` inferred.
 
-> Instruction semantics checked against `E:\Dev\Ronny\nd100-markdown\docs\cpu_documentation.md`.
+> Instruction semantics checked against `nd100-markdown:docs\cpu_documentation.md`.
 > ~179 functions named + commented in the Ghidra DB (all protocol-significant logic).
 
 ---

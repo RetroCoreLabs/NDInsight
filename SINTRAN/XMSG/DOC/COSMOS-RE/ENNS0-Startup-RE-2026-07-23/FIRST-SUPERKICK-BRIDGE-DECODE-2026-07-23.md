@@ -4,10 +4,10 @@ Date: 2026-07-23.
 Legend: **[V]=VERIFIED** (decoded firmware bytes / read vector table) - **[I]=INFERRED** - **[OPEN]=not statically decidable, needs DAP**.
 
 Inputs analysed:
-- 68K firmware: `E:\Dev\Ronny\NDInsight\Installation\Communication\Ethernet\x\stripped\encos-ser-all-banks-68k.bin` (MC68000, big-endian, base 0x0, 512 KB).
-- Tooling: `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\COSMOS-RE\ENNS0-Startup-RE-2026-07-23\tools\m68kdis.py`.
+- 68K firmware: `Installation\Communication\Ethernet\x\stripped\encos-ser-all-banks-68k.bin` (MC68000, big-endian, base 0x0, 512 KB).
+- Tooling: `SINTRAN\XMSG\DOC\COSMOS-RE\ENNS0-Startup-RE-2026-07-23\tools\m68kdis.py`.
 - Companion decodes (this folder + `...\stripped\docs\`): `FIRMWARE-SUPERKICK-TRIGGER-WHY-NO-INT12-2026-07-23.md`, `FIRMWARE-SUBFUNCTION-5-DECODE-2026-07-23.md`.
-- Emulator target: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs`.
+- Emulator target: `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs`.
 
 ---
 

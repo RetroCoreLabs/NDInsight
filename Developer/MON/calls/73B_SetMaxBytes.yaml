@@ -113,7 +113,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: verified
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_73B_SetMaxBytes.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_73B_SetMaxBytes.c
   last_updated: '2026-07-17'
 
   parameter_notes:
@@ -194,7 +194,7 @@ emulation:
         The manual page this YAML was extracted from. Its "Error code 3 means
         end of file" line is the authoritative EOF-code cite for the whole file
         group.
-    - doc: /home/ronny/repos/nd500x/docs/MON_CSHARP_SYNC_HANDOFF.md
+    - doc: nd500x/docs/MON_CSHARP_SYNC_HANDOFF.md
       note: 'Section "73B SMAX + 43B CLOSE - truncation deferral".'
     - commit: '2618145 (nd500x) - SMAX records, CLOSE applies'
     - commit: '01c286e (nd500x) - EOF code 3 established from this call''s manual text'

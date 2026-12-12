@@ -2,7 +2,7 @@
 
 **For:** the sintran/linker byte-carver.
 **From:** nd500x linker bring-up (2026-07-18).
-**This request:** `/mnt/e/Dev/Ronny/NDInsight/SINTRAN/ND500/CARVE-REQUEST-LINKER-LOAD-ERROR52-V3.md`
+**This request:** `SINTRAN/ND500/CARVE-REQUEST-LINKER-LOAD-ERROR52-V3.md`
 **Builds on:** CARVE-ANSWER-LINKER-LOAD-ERROR52-REFINED.md (segment-used-bit answer).
 **Disassembly:** `/mnt/d/ND/500/nd-linker/linker-b01.dom.asm`.
 
@@ -62,6 +62,6 @@ at B0035291, not 0x46D at B001735E.
 - The "52" raise is 0x9016 @B0035291, a range check 72>65 (proven above).
 
 ## nd500x refs
-- LOAD driver `/home/ronny/repos/nd500x/test/diag_linkdrive.c` (ND500X_WATCH_VA,
+- LOAD driver `nd500x:test/diag_linkdrive.c` (ND500X_WATCH_VA,
   KWATCH, BREAK_PC/BREAK_DUMP). Run pinned from
-  `/home/ronny/repos/nd500x/build/link_sandbox/`.
+  `nd500x:build/link_sandbox/`.

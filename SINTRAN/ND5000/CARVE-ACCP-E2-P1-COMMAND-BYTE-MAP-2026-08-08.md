@@ -1,14 +1,14 @@
 # Carve — ACCP E2-P1: all 46 dispatcher arms mapped to command bytes (2026-08-08)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md`
-**WSL path:** `/mnt/e/Dev/Ronny/NDInsight/SINTRAN/ND5000/CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md`
+**Full path:** `SINTRAN\ND5000\CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md`
+**WSL path:** `SINTRAN/ND5000/CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md`
 **Reads with:** `CARVE-ANSWER-OCTOBUS-ACCP-COMMAND-DISPATCH-AND-RTEST-2026-08-02.md` (the 46 arm
 addresses and the three-way confirmation), `HANDOFF-ACCP-E2-PRIORITY-PLAN-2026-08-04.md` (why this
 was P1).
 
 ## Method — verified, not assumed
 
-Direct byte read of `E:\Dev\Ronny\NDInsight\Installation\Communication\OctobusAccp\eprom\octo.bin`
+Direct byte read of `Installation\Communication\OctobusAccp\eprom\octo.bin`
 (131072 bytes) at each of the 46 arm addresses from the 2026-08-02 carve. Every single site reads
 `0C 00 00 <imm>` = `cmpi.b #imm,D0` — zero misses, so file offset == ROM address holds for this
 range (independently confirmed: the 2026-08-02 doc's own RTEST disassembly at `0x6616` shows

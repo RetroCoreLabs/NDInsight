@@ -139,8 +139,8 @@ answering our responder.
 
 ## Provenance
 
-`E:\Dev\Ronny\X25Emulator\pcap\conn-to-d102-from-100.pcapng` and the rest of the corpus, decoded
-into `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\pcap-decode-report.txt` by `PcapDecodeTests`.
+`X25Emulator:pcap\conn-to-d102-from-100.pcapng` and the rest of the corpus, decoded
+into `SINTRAN\XMSG\SRC\pcap-decode-report.txt` by `PcapDecodeTests`.
 
 Caution for anyone re-deriving this: the per-capture markdown summaries in the pcap folder truncate
 frame payloads to the first 16 bytes, and the `analyze_lapb.py` trace embedded in them is truncated

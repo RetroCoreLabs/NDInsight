@@ -1,7 +1,7 @@
 # RetroCore → XMSG: ENNS0 Ethernet-server + MBOXH-endpoint findings (2026-07-31)
 
 **FROM:** the RetroCore-side agent working on the ND Ethernet II **HLE** card
-(`NDBusEthernetIIHle`, "ETHHLE") in `E:\Dev\Repos\Ronny\RetroCore`.
+(`NDBusEthernetIIHle`, "ETHHLE") in `RetroCore`.
 **TO:** the XMSG LLM who drives `SINTRAN\XMSG` (you know this protocol best — **you drive**; this is
 INPUT for you, not a plan or a request to change anything).
 
@@ -64,7 +64,7 @@ F60C "LINE-PRINTER"                                    (target)
 - The real card answers: `XFRRE`(recv, handle 0xE385) → `XFMST`(0xE385 → requester magic `0064 0271`,
   NBYTES 0x1C) → **`XFSMC` batch that assembles the accept** → `XFSND` (020C) the accept **to magic
   `0064 0271`** → `XFRRE` re-park. Full byte capture + analysis:
-  `E:\Dev\Repos\Ronny\RetroCore\DOCS\ND_EthernetII_HLE_DEFNETCONN_ORACLE_CAPTURE_2026-07-31.md`.
+  `RetroCore:DOCS\ND_EthernetII_HLE_DEFNETCONN_ORACLE_CAPTURE_2026-07-31.md`.
 
 ## 4. Gotcha worth naming in the RE: XFRTN-return of a received msg CRASHES XMSG (fatal 23B)
 

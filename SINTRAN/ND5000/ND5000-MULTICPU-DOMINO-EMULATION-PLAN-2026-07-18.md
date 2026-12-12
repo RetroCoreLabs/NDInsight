@@ -3,7 +3,7 @@
 **Date:** 2026-07-18
 **Author:** octobus session
 **Status:** PLAN / analysis. Scope decided 2026-07-18 (see §0.1). No code written yet.
-**Repo:** `E:\Dev\Repos\Ronny\RetroCore`
+**Repo:** `RetroCore`
 
 ## 0.1 Scope decision (Ronny, 2026-07-18)
 - **Document everything** (through Phase 4/DOMINO) — this doc.
@@ -51,7 +51,7 @@ So this plan is **not** "build the macrocode equivalent." It is:
 
 ## 2. What the new reference docs establish (2026-07-18)
 
-Sources: `ND-14001-1-EN DOMINO Standard Hardware Description.md` [DOMINO-HW], `ND-820026.1 EN DOMINO and NUCLEUS Software Guide.md` [SW-Guide], `ND-814009-1-EN DOMINO SCSI Operator Guide.md` [SCSI-OG], `ND-830102.1B EN ND-5000 ES Model C Hardware Maint. Manual-Sintran.md` [Sintran-MM] — all under `E:\Dev\Ronny\NDInsight\Reference-Manuals\500\`.
+Sources: `ND-14001-1-EN DOMINO Standard Hardware Description.md` [DOMINO-HW], `ND-820026.1 EN DOMINO and NUCLEUS Software Guide.md` [SW-Guide], `ND-814009-1-EN DOMINO SCSI Operator Guide.md` [SCSI-OG], `ND-830102.1B EN ND-5000 ES Model C Hardware Maint. Manual-Sintran.md` [Sintran-MM] — all under `Reference-Manuals\500\`.
 
 ### 2.1 Station numbering — a real tension to resolve [V]
 - Hardware rule: **global** octobus nodes = 0–17B (thumbwheel-set); **local** nodes (DIOCs, ND-5000s in an MFbus crate) = **77B↓ to 20B, assigned dynamically by the MFB controller** via the "Identify yourself to 77B" probe loop [DOMINO-HW 3671–3721].

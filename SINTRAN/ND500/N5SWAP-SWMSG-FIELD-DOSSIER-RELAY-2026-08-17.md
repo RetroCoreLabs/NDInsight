@@ -6,7 +6,7 @@ tables, and existing carve docs, and relayed to the ND500UC milestone loop on
 INFERRED / OPEN) are the compiler's own; two reconciliation notes from the
 main session are at the end.
 
-Short forms used below: L07 = E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\L07\N500-SYMBOLS.SYMB.TXT (octal values, 5-char truncated names). MP = ...\NPL-SOURCE\NPL\MP-P2-N500.NPL. RP = ...\NPL\RP-P2-N500.NPL. S3SM5 = ...\SINTRAN\ND500\CARVE-S3SM5-MSWIN-STAMP-AND-FILL-2026-07-21.md. CAT = ...\ND500\ND500-MAILBOX-MESSAGE-CATALOG.md. DEEP = ...\ND500\swapper\swapper-k01-deep-analysis.md. DSEG = ...\swapper\swapper-k01.dseg.md. GATE1 = ...\ND500\GATE1-SWAPPER-COLDSTART-TRACE-ANALYSIS-2026-07-21.md. ANL12 = ...\ND500\ND500-SWAPPER-ANALYSIS.md sec 12 (lines 518-663).
+Short forms used below: L07 = SINTRAN\NPL-SOURCE\SYMBOLS\L07\N500-SYMBOLS.SYMB.TXT (octal values, 5-char truncated names). MP = ...\NPL-SOURCE\NPL\MP-P2-N500.NPL. RP = ...\NPL\RP-P2-N500.NPL. S3SM5 = ...\SINTRAN\ND500\CARVE-S3SM5-MSWIN-STAMP-AND-FILL-2026-07-21.md. CAT = ...\ND500\ND500-MAILBOX-MESSAGE-CATALOG.md. DEEP = ...\ND500\swapper\swapper-k01-deep-analysis.md. DSEG = ...\swapper\swapper-k01.dseg.md. GATE1 = ...\ND500\GATE1-SWAPPER-COLDSTART-TRACE-ANALYSIS-2026-07-21.md. ANL12 = ...\ND500\ND500-SWAPPER-ANALYSIS.md sec 12 (lines 518-663).
 
 ## 0. Structural correction (lead with this)
 
@@ -228,7 +228,7 @@ note A.)
 
 ### 4e. 0x223 / 0o1043 / decimal 547
 
-**OPEN, NOT FOUND ANYWHERE.** Searched E:\Dev\Ronny\NDInsight for `0x223`,
+**OPEN, NOT FOUND ANYWHERE.** Searched this repository for `0x223`,
 `0o1043`, `1043B`, `001043`, `547`-as-symbol-value across all .md, the whole
 NPL tree, and K03/L07/M06/s3vs-4.symb. Ruled out: not an MSW code (max 0o34),
 not SWPFA(0o2047), not in the swapper error band 0o2040-0o2051, not a MICFU
@@ -316,7 +316,7 @@ NOMAS=2046, SWPFA=2047, MEMNA=2050, MICFA=2051.
 | 801+ | sec 0a, 2026-07-20 — four retractions; OPEN-QUESTIONS-REGISTER-2026-07-20.md (~90 items, sec1 = swapper track) |
 | 823 | CARVE-SWAPPER-CONTEXT-BLOCK-BUILDER-2026-07-20.md — SINTRAN builds NEITHER context/register block NOR PST NOR PCB, only the mailbox MESSAGE |
 | 835 | CARVE-RUN-TO-WORK-POSTING-CHAIN-2026-07-20.md — RUN posts NO swapper work directly; trap 0o46 -> 5ACTSWAPPER -> 5SWRT (MON 131 ABSTR) |
-| 642 | `076 TOSWP` is "MESSAGE TO SWAPPER", not "copy segment to swap" (`ITOSWP: % FUNCTION=076: MESSAGE TO SWAPPER`). NOT YET READ — E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\mon-analysis\60B-N500M\60B-076B-ITOSWP\60B-076B-ITOSWP.pseudo.c. MOST LIKELY source of the missing per-code body semantics. Sibling: ...\re\mon-analysis\510B-CallSwapper\510B-CallSwapper.pseudo.c |
+| 642 | `076 TOSWP` is "MESSAGE TO SWAPPER", not "copy segment to swap" (`ITOSWP: % FUNCTION=076: MESSAGE TO SWAPPER`). NOT YET READ — tools\sintran-segment-carver\versions\L-VSX-500\re\mon-analysis\60B-N500M\60B-076B-ITOSWP\60B-076B-ITOSWP.pseudo.c. MOST LIKELY source of the missing per-code body semantics. Sibling: ...\re\mon-analysis\510B-CallSwapper\510B-CallSwapper.pseudo.c |
 | 507 | 2026-08-11 — the PST is SWAPPER-maintained, not SINTRAN-maintained (elimination + ND-05.017.01 x3) |
 | CAT:452-454 | POISONED PRIOR: ND500-SWAPPER-LOADING-MECHANISM.md's "the swapper is NOT loaded into ND-500 memory" is DISPROVEN. Do not cite. |
 

@@ -47,7 +47,7 @@ Corrected in place with a banner in `MAILBOX-MICROCODE-PSEUDOCODE.md`; the wrong
 through, not deleted.
 
 Test: `ScanAccpBitDispatchTests` in
-`E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.CPU.ND5000\tests\`. It carries an
+`RetroCore:Nuget\HackerCorpLabs.Emulation.CPU.ND5000\tests\`. It carries an
 **anti-vacuous control**: it fails if both bits reach the same destination, because that would mean
 the routine never discriminated and the run proved nothing about either bit.
 

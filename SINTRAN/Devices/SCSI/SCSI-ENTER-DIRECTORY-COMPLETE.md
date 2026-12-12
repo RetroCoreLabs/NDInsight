@@ -240,7 +240,7 @@ to the 243B error, and the mount aborted before block 0.
 On overflow: set Z (and trigger the IID interrupt) but ALWAYS fall through and
 write `A = (ushort)quotient` and `D = (ushort)remainder`.
 
-- RetroCore (C#): `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\ND100\Instructions.RegisterOperations.cs`, `RDIV()` - builds clean, VERIFIED LIVE.
+- RetroCore (C#): `RetroCore:Emulated.HW\ND\CPU\ND100\Instructions.RegisterOperations.cs`, `RDIV()` - builds clean, VERIFIED LIVE.
 - nd100x (C, WSL): `~/repos/nd100x/src/cpu/cpu_instr.c`, `rdiv()` - same change, syntax-checks clean.
 
 ### 5.4 The divide-by-zero branch is CORRECT - do NOT change it
@@ -335,7 +335,7 @@ apples-to-oranges:
 - The DNZ candidate came from comparing RetroCore's **32-bit FP (FPP32) branch**
   against the **ND-120 microcode emulator**, which is a **32-bit FP** CPU
   (ROM ND-120-DELILAH-L). Reference:
-  `E:\Dev\Repos\Ronny\ND120CPUEMU\ND120CPU\docs\DNZ_152375_TRACE.md`. That trace
+  `ND120CPUEMU:ND120CPU\docs\DNZ_152375_TRACE.md`. That trace
   (opcode 152375, A=040370 octal, D=001064 octal, STS=0) ends at
   **A=000403, D=172016, Z=1** (the microcode does 6 mantissa right-shifts, then
   packs A and D). The trace doc explicitly notes "no FPP32 mode flag exists in this
@@ -382,8 +382,8 @@ apples-to-oranges:
 - Debug journey + DAP/trace tooling + L07 address table: [SCSI-MOUNT-DEBUG-HANDOFF.md](SCSI-MOUNT-DEBUG-HANDOFF.md)
 - Carves: `../../../tools/sintran-segment-carver/versions/L-VSX-500/re/kernel-carving/`
 - Geometry routine disassembly: `../../../tools/sintran-segment-carver/versions/L-VSX-500/re/segments-ref/006-S3FS/006-S3FS.asm`
-- Live instruction+register trace: `C:\Users\ronny\AppData\Local\trace\file-trace.txt` (lines 297260-297293)
-- Disk image: `E:\Dev\Ronny\RetroFS\demo\test-images\ndfs\tor-disk.img`
+- Live instruction+register trace: `%LOCALAPPDATA%\trace\file-trace.txt` (lines 297260-297293)
+- Disk image: `RetroFS:demo\test-images\ndfs\tor-disk.img`
 - ND-100 RDIV manual reference: `Reference-Manuals\ND-06.014.2A EN ND-100 Reference Manual.md` (RDIV section)
 - Emulator fixes: RetroCore `Emulated.HW\ND\CPU\ND100\Instructions.RegisterOperations.cs` (RDIV); nd100x `~/repos/nd100x/src/cpu/cpu_instr.c` (rdiv)
 

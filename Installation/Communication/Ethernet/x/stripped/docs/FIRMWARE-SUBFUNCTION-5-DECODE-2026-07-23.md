@@ -1,7 +1,7 @@
 # ND Ethernet II 68K: OPCOM SUBFUNCTION=5 exchange - SUCCESS or ERROR?
 
 Date: 2026-07-23. Image (MC68000, BE, base 0x0, 512 KB):
-`E:\Dev\Ronny\NDInsight\Installation\Communication\Ethernet\x\stripped\encos-ser-all-banks-68k.bin`
+`Installation\Communication\Ethernet\x\stripped\encos-ser-all-banks-68k.bin`
 Tooling: scratchpad `m68kdis.py`.
 Legend: **[V]=VERIFIED** (decoded bytes) - **[I]=INFERRED**.
 

@@ -179,7 +179,7 @@ in [ND500-MON-CALL-ROUTING-MAP.md](ND500-MON-CALL-ROUTING-MAP.md).
 3. If **ND-100 NORMMC (<500 standard)**: it runs the normal ND-100 MON handler —
    see the ND-100 dispatch below.
 4. If **ND-500-local**: disassemble `030-S3SM5.bin` with `nd500-dis`
-   (`/home/ronny/repos/ragge/pcc-nd500/bin/nd500-dis`) and align `N500-SYMBOLS`
+   (`ragge:pcc-nd500/bin/nd500-dis`) and align `N500-SYMBOLS`
    (handler names: `FIXSEG`, `UNFIX`, `WSEG`, `STAPROC`, …). See
    [../../tools/sintran-segment-carver/versions/L-VSX-500/segments/030-S3SM5-DISASSEMBLY-PROMPT.md](../../../tools/sintran-segment-carver/versions/L-VSX-500/segments/030-S3SM5-DISASSEMBLY-PROMPT.md).
 

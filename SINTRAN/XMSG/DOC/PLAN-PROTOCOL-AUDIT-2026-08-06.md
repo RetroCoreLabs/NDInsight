@@ -70,13 +70,13 @@ not a fix.
 Before carving another byte off a live machine, know which document already holds the answer.
 
 Survey, verifying each path exists first:
- - `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG` - any `*.INCL` / `*.SYMB` / `*.MODE` / `*.PROG` /
+ - `SINTRAN\XMSG` - any `*.INCL` / `*.SYMB` / `*.MODE` / `*.PROG` /
    `*.BPUN` / `*.NRF`. The official constants are in
    `DOC\COSMOS-RE\ENNS0-Startup-RE-2026-07-23\xmsg-L-binaries\`; check what else sits beside them.
- - `E:\Dev\Ronny\NDInsight\Reference-Manuals` - which cover XMSG, COSMOS, TAD, file access, XROUT?
- - `E:\Dev\Ronny\NDIX-C` - `kernel\MASTER\if\xmsg.h`, `baseline\bin\cps\`, other headers.
- - `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE`
- - `E:\Dev\Ronny\mirror-sintran-com` - folder level only, do not crawl 7.3 GB.
+ - `Reference-Manuals` - which cover XMSG, COSMOS, TAD, file access, XROUT?
+ - `ndix-c` - `kernel\MASTER\if\xmsg.h`, `baseline\bin\cps\`, other headers.
+ - `SINTRAN\NPL-SOURCE`
+ - `sintran.com mirror` - folder level only, do not crawl 7.3 GB.
  - `F:\ND` if reachable.
 
 For each: what kind of question it can answer, whether the repo already cites it (grep `DOC\`

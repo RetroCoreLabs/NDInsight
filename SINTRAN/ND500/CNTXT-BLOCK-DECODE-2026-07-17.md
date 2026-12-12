@@ -1,11 +1,11 @@
 # ND-5800 (SAMSON) CONTEXT BLOCK — what NEWCNTXT / CNTXTLOAD0 / GET_CNTXT actually read
 
-Decode date: 2026-07-17. Sources: `E:\Dev\Ronny\ND5000UC\microcode\MICRO-5800-B30.md`
-(lossless listing, commit a91dff4, primary), `E:\Dev\Ronny\ND5000UC\microcode\MICRO-5800-A30.md`
-(cross-check), decode model per `E:\Dev\Ronny\ND5000UC\microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`
+Decode date: 2026-07-17. Sources: `nd5000uc:microcode\MICRO-5800-B30.md`
+(lossless listing, commit a91dff4, primary), `nd5000uc:microcode\MICRO-5800-A30.md`
+(cross-check), decode model per `nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`
 §3.10 (memory op on word N uses the ADACT address of word N−1; EA = AA-base + sign-extended
 MARG in BYTES; on AB=1 words the printed `IX*n`/`ORCON=` tokens ARE the MARG bits:
-IX*2=0x40, IX*8=0xC0), field mnemonics per `E:\Dev\Ronny\ND5000UC\manual\MICROCODE-FIELDS.md`.
+IX*2=0x40, IX*8=0xC0), field mnemonics per `nd5000uc:manual\MICROCODE-FIELDS.md`.
 
 Evidence grades: **[V]** = read directly from the decoded fields; **[D]** = derived/inferred
 (reason given); **[?]** = undecoded, raw words shown. All μ-addresses are octal; all context

@@ -30,7 +30,7 @@ There is no "port 4 vs port 5" rule to find, because **there is no port 4 vs por
 are comparing two different boots.
 
 From your own oracle capture, all four values in the same 12:32:49 block
-(`E:\Dev\Repos\Ronny\RetroCore\DOCS\ND_EthernetII_HLE_DEFNETCONN_ORACLE_CAPTURE_2026-07-31.md`,
+(`RetroCore:DOCS\ND_EthernetII_HLE_DEFNETCONN_ORACLE_CAPTURE_2026-07-31.md`,
 lines 41 to 55 and the XFSMC decode at lines 84 to 87):
 
 ```
@@ -60,7 +60,7 @@ Manual backing, so this does not rest on one capture:
 
 - `XFMST` is defined as "allows a task to extract the **sender's** magic number"
   (`ND-60.164.3 EN COSMOS Programmer Guide`, section 3.2.17, at line 10438 of
-  `E:\Dev\Ronny\NDInsight\Reference-Manuals\ND-60.164.3 EN COSMOS Programmer Guide.md`).
+  `Reference-Manuals\ND-60.164.3 EN COSMOS Programmer Guide.md`).
 - The whole letter mechanism exists precisely so the server learns the caller from `XFMST`:
   "The first task can then use the XFMST function ... to extract the MAGNO of the second task. Hence
   a direct dialogue can begin" (same manual, line 10194), and XROUT forwards with the sender
@@ -87,7 +87,7 @@ property of the buffer, not of the requester, and it is the same class of implic
 
 Your request asks why the real card reaches "ENNS0 started" with a pure receive-drain and no reply.
 Your own oracle capture says it does not. From
-`E:\Dev\Repos\Ronny\RetroCore\DOCS\ND_EthernetII_HLE_DEFNETCONN_ORACLE_CAPTURE_2026-07-31.md`,
+`RetroCore:DOCS\ND_EthernetII_HLE_DEFNETCONN_ORACLE_CAPTURE_2026-07-31.md`,
 lines 34 to 38:
 
 > "Two XSLET-accept exchanges appear in the log; **both** are `XFRRE -> XFMST(0xE385) -> func 0x0024

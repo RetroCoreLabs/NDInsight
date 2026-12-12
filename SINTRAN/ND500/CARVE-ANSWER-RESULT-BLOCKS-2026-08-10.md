@@ -1,6 +1,6 @@
 # CARVE ANSWER — the MON 60B "answer result block" (offsets 40B-47B) decoded, per-command layouts
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\CARVE-ANSWER-RESULT-BLOCKS-2026-08-10.md`
+**Full path:** `SINTRAN\ND500\CARVE-ANSWER-RESULT-BLOCKS-2026-08-10.md`
 **Date:** 2026-08-10. **Question (P4 of the ND-500 plan):** carve the per-MICFU answer RESULT
 BLOCK layouts ("mailbox message word offsets 40B-47B and any others") for the MON 60B commands
 that return data, so they can be modeled in the Classic `Nd500MicrocodeServicer`.
@@ -10,7 +10,7 @@ that return data, so they can be modeled in the Classic `Nd500MicrocodeServicer`
   big-endian) + `re\030-S3SM5.dis` (regenerated 2026-07-31) — the ND-500 System Monitor.
 - `SINTRAN\NPL-SOURCE\NPL\5P-P2-MON60.NPL` (grade NPL — logic only, different revision).
 - `SINTRAN\NPL-SOURCE\SYMBOLS\L07\N500-SYMBOLS.SYMB.TXT` (grade SYMBOL).
-- `E:\Dev\Ronny\ND500UC\docs\MC\CONT-STORE-10611.md` — the REAL classic ND-500 microcode
+- `ND500UC:docs\MC\CONT-STORE-10611.md` — the REAL classic ND-500 microcode
   disassembly (round-trip verified 2026-08-10), for the microcode-side cross-check.
 - `SINTRAN\ND500\nd-500-mon\mon60-callers\STATUS\` (caller side, prior carve).
 
@@ -306,5 +306,5 @@ M[142345]=165777` (all octal).
 
 Cross-references: `re\ND500-SYSTEM-MONITOR\FUNCS-dispatch-table.md` (table addresses),
 `mon60-callers\STATUS\README.md` (caller side), `ND500-MAILBOX-MESSAGE-CATALOG.md` §§7c/8,
-`E:\Dev\Ronny\ND500UC\docs\MC\CONT-STORE-10611.md` + `docs\DISASSEMBLER-VALIDATION-2026-08-10.md`
+`ND500UC:docs\MC\CONT-STORE-10611.md` + `docs\DISASSEMBLER-VALIDATION-2026-08-10.md`
 (image identifier 24563B=10611, parity proof).

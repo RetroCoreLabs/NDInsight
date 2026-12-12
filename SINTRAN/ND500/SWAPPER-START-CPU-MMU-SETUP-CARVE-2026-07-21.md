@@ -1,14 +1,14 @@
 # ND-5000 B30 Microcode: Process-Start CPU / MMU / Address Setup Carve
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\SWAPPER-START-CPU-MMU-SETUP-CARVE-2026-07-21.md`
+**Full path:** `SINTRAN\ND500\SWAPPER-START-CPU-MMU-SETUP-CARVE-2026-07-21.md`
 
 **Question answered:** when a process (the swapper = process 0, or any process) is started via the
 octobus mailbox (MICFU 23B/25B 3START, or 22B start-process-0), how does the microcode set up
 the CPU registers, the MMU, and the code/data addresses?
 
-**Ground truth:** `E:\Dev\Ronny\ND5000UC\microcode\MICRO-5800-B30.md` (lossless disassembly,
+**Ground truth:** `nd5000uc:microcode\MICRO-5800-B30.md` (lossless disassembly,
 one 128-bit microword per row, B-series ND-5800/SAMSON image). Companion carve:
-`E:\Dev\Ronny\ND5000UC\microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`. Where the two disagree, the
+`nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`. Where the two disagree, the
 microword listing wins.
 
 ## Evidence tags (strict)

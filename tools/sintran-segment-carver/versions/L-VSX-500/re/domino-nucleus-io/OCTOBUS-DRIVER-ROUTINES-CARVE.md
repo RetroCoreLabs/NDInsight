@@ -2,14 +2,14 @@
 
 **Date:** 2026-07-19
 **Segment:** `026-S3IMPIT` (load base 32000B; byte-identical twin over the same range in `017-S3SMPIT`)
-**Binary:** `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\segments\026-S3IMPIT.bin`
+**Binary:** `tools\sintran-segment-carver\versions\L-VSX-500\segments\026-S3IMPIT.bin`
 (sha256 `0806cd3e...9ab3c4`, big-endian, byte offset of octal address A = (A - 32000B) * 2)
-**Committed disassembly used:** `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\segments-ref\026-S3IMPIT\026-S3IMPIT.asm`
+**Committed disassembly used:** `tools\sintran-segment-carver\versions\L-VSX-500\re\segments-ref\026-S3IMPIT\026-S3IMPIT.asm`
 **NPL logic reference (DIFFERENT revision, never authoritative bytes):**
-`E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\MP-P2-N500.NPL` (5MTRANS ~L2439, XKICK500 ~L3278,
+`SINTRAN\NPL-SOURCE\NPL\MP-P2-N500.NPL` (5MTRANS ~L2439, XKICK500 ~L3278,
 XRS5CPU ~L3328, 5OMBREAD ~L3453, MFPREPARE ~L3586, CON5IDENT ~L3614, 5MRDTRANS ~L2759),
 `RP-P2-N500.NPL` (XX5CONOMD ~L944).
-**Symbol tables:** `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\L07\SYMBOL-1-LIST.SYMB.TXT`
+**Symbol tables:** `SINTRAN\NPL-SOURCE\SYMBOLS\L07\SYMBOL-1-LIST.SYMB.TXT`
 and `SYMBOL-2-LIST.SYMB.TXT` (+ `l07-kallsyms.txt` hex cross-check).
 
 Tags: **[V]** = byte-verified in the carve (dd-reproduced or asm word cross-checked against .bin),
@@ -1513,11 +1513,11 @@ Driver-level completion routine; entry B = finished disk access queue element.
 
 ## 14. Cross-references
 
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\OCTOBUS-ND100-ND5000-REFERENCE.md` (frame model,
+- `SINTRAN\ND5000\OCTOBUS-ND100-ND5000-REFERENCE.md` (frame model,
   section 6.4 carve summary - this doc supersedes its routine-body level of detail)
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\SINTRAN-OCTOBUS-MESSAGE-CATALOG.md` (message
+- `SINTRAN\ND5000\SINTRAN-OCTOBUS-MESSAGE-CATALOG.md` (message
   catalog; see divergence notes 1-3 above)
-- `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\ND500-HANDLERS-OVERLAY.md`
+- `tools\sintran-segment-carver\versions\L-VSX-500\re\ND500-HANDLERS-OVERLAY.md`
   (the 14xxxx overlay proof for the level-12 handler family)
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\CARVE-ANSWER-OCTOBUS-CPU-PRESENCE-2026-07-18.md`
+- `SINTRAN\ND5000\CARVE-ANSWER-OCTOBUS-CPU-PRESENCE-2026-07-18.md`
   (the 5ALIVE handshake this doc's section 9 byte-proves)

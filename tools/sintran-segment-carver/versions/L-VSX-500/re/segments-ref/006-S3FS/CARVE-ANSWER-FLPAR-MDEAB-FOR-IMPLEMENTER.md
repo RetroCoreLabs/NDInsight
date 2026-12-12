@@ -5,7 +5,7 @@
 **Status: carve COMPLETE and byte-verified. This is the answer to your FLPAR + MDEAB request.**
 
 Full byte-cited carve (same folder): [`FLPAR-MDEAB-FILENAME-RESOLVER-CARVE.md`](FLPAR-MDEAB-FILENAME-RESOLVER-CARVE.md)
-WSL path: `/mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/segments-ref/006-S3FS/FLPAR-MDEAB-FILENAME-RESOLVER-CARVE.md`
+WSL path: `tools/sintran-segment-carver/versions/L-VSX-500/re/segments-ref/006-S3FS/FLPAR-MDEAB-FILENAME-RESOLVER-CARVE.md`
 Disassembly source of truth: `006-S3FS.asm` (this folder), symbols `006-S3FS.symbols.txt`. All addresses octal, L-VSX-500 (L07).
 
 ---

@@ -280,9 +280,9 @@ down afterwards.
 ## 6. The B30 microcode, disassembled
 
 Everything in this section is **[V]** — read by me out of
-`E:\Dev\Ronny\ND5000UC\docs\MC\MICRO-5800-B30.DATA`, its symbol table
+`nd5000uc:docs\MC\MICRO-5800-B30.DATA`, its symbol table
 `MICRO-5800-B30.LABE`, and the rendered disassembly
-`E:\Dev\Ronny\ND5000UC\microcode\MICRO-5800-B30.md` — except where marked otherwise.
+`nd5000uc:microcode\MICRO-5800-B30.md` — except where marked otherwise.
 
 The image is 16384 control-store words of 128 bits. `.LABE` header: *"ND-5800 microprogram cross
 reference table version 11930 (WM-500)"*.
@@ -639,7 +639,7 @@ and the BOPCOM server *inside the ND-100*. A DIOC never sees XMSG. [M]
 | `ND-814009-1` **DOMINO SCSI Operator Guide** | Operator-level only — **not** a register spec. |
 | `ND-60.136.04A` **ND-500 Loader/Monitor** | The monitor-call path NUCLEUS bypasses; process model. |
 
-All are in `E:\Dev\Ronny\NDInsight\Reference-Manuals\`.
+All are in `Reference-Manuals\`.
 
 ### 9.2 The NUCLEUS products [M, ND product structure sheets]
 
@@ -670,7 +670,7 @@ mirror but were never downloaded** — a cheap re-crawl target.
 
 ### 9.4 Microcode media held [V]
 
-`E:\Dev\Ronny\ND5000UC\docs\MC\img\` — identified 2026-08-24 by reading ND filenames out of each
+`nd5000uc:docs\MC\img\` — identified 2026-08-24 by reading ND filenames out of each
 image:
 
 | Image | Product | Model |
@@ -745,13 +745,13 @@ hand and disassembles. The ND-100 library and the DIOC library are both gone.
 
 ## Cross-references
 
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\ND5000-FAMILY-MODELS-REFERENCE.md` — CPU models, work
+- `SINTRAN\ND5000\ND5000-FAMILY-MODELS-REFERENCE.md` — CPU models, work
   modes, microprogram versions, the A/B split.
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\DOMINO-DIOC-GENERIC-CONTROLLER-ARCHITECTURE-2026-07-28.md`
+- `SINTRAN\ND5000\DOMINO-DIOC-GENERIC-CONTROLLER-ARCHITECTURE-2026-07-28.md`
   — the DIOC standard/device-dependent seam.
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\OCTOBUS-DEVICE-CONTROLLERS-ANALYSIS-AND-EMULATION-PLAN-2026-07-19.md`
+- `SINTRAN\ND5000\OCTOBUS-DEVICE-CONTROLLERS-ANALYSIS-AND-EMULATION-PLAN-2026-07-19.md`
   — station map, module types, emulation plan.
-- `E:\Dev\Ronny\ND5000UC\docs\ND5000-MICROCODE-COMPLETE-REFERENCE-2026-08-24.md` — the microword
+- `nd5000uc:docs\ND5000-MICROCODE-COMPLETE-REFERENCE-2026-08-24.md` — the microword
   format, the control-store map, the dispatch reconstruction.
-- `E:\Dev\Ronny\ND5000UC\docs\ND5000-ND100-MESSAGE-PROCESSING-REFERENCE-2026-08-23.md` — the
+- `nd5000uc:docs\ND5000-ND100-MESSAGE-PROCESSING-REFERENCE-2026-08-23.md` — the
   ACCP, octobus frames and the mailbox transport.

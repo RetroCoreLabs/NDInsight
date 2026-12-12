@@ -1,6 +1,6 @@
 # CARVE ANSWER — classic (CONT-STORE-10611) trap-stop writer, the mid-run S2 dispatch, and CONTROL bits 6/8 in the terminate handler
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\CARVE-ANSWER-CLASSIC-TRAPWRITER-S2-CONTROL-2026-08-11.md`
+**Full path:** `SINTRAN\ND500\CARVE-ANSWER-CLASSIC-TRAPWRITER-S2-CONTROL-2026-08-11.md`
 **Date:** 2026-08-11.
 **Questions answered (three):**
 1. Find and read the CLASSIC image's trap-stop writer and verify/correct the per-trap
@@ -14,17 +14,17 @@
    CONTROL bits 6/8.
 
 **Sources and grades:**
-- **[V-MC]** `E:\Dev\Repos\Ronny\ND110Compile\ND110Compile\uCode\CONT-STORE-10611.uc` —
+- **[V-MC]** `ND110Compile:ND110Compile\uCode\CONT-STORE-10611.uc` —
   the lossless round-trip disassembly of the REAL classic control store (byte-exact
   reassembly proven; see the `nd500-microcode` skill). Every microword below was read from
   this file this session. Octal addresses.
-- **[V-carve prior]** `E:\Dev\Ronny\ND500UC\docs\ND500-5015-MICROCODE-INTEGRATION.md`
+- **[V-carve prior]** `ND500UC:docs\ND500-5015-MICROCODE-INTEGRATION.md`
   (sections 2-7: interface vocabulary, TAG codes, IDLE dispatch, answer block) and the
   2026-08-11 STATUS-bit carve in the `nd500-microcode` skill — used as anchors, not
   re-derived.
 - **[V-MC-B30]** `CARVE-ANSWER-TRAP-RECORD-OFFSETS-AND-MMS-BITS-2026-08-11.md` — the B30
   layout this doc compares against.
-- **[V-NPL]** `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\PH-P2-RESTART.NPL`,
+- **[V-NPL]** `SINTRAN\NPL-SOURCE\NPL\PH-P2-RESTART.NPL`,
   `MP-P2-N500.NPL`, `CC-P2-N500.NPL` (address-stamped listings; logic evidence, different
   revision than the L07 bytes) — for the CONTROL-bit writers.
 - SINTRAN symbols (`N500-SYMBOLS.SYMB`): `N5STA=2`, `X5CPU=4`, `MICFU=6`, `STOPR=11`,
@@ -455,8 +455,8 @@ before power dies. This is the ONLY `400B` written to LCON5 anywhere in the NPL 
 
 ## 6. Cross-references
 
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\CARVE-ANSWER-TRAP-RECORD-OFFSETS-AND-MMS-BITS-2026-08-11.md` (the B30 side; its §6 OPEN item on the classic writer is closed by this doc)
-- `E:\Dev\Ronny\ND500UC\docs\ND500-5015-MICROCODE-INTEGRATION.md` (interface vocabulary, IDLE, answer block)
-- `E:\Dev\Ronny\ND500UC\docs\ND500-CPU-DEEP-DIVE-2026-08-10.md` (dispatch/startup pins)
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-BUS-INTERFACE-REFERENCE.md` §9.2/§9.4 (XTER500, 5PF)
+- `SINTRAN\ND500\CARVE-ANSWER-TRAP-RECORD-OFFSETS-AND-MMS-BITS-2026-08-11.md` (the B30 side; its §6 OPEN item on the classic writer is closed by this doc)
+- `ND500UC:docs\ND500-5015-MICROCODE-INTEGRATION.md` (interface vocabulary, IDLE, answer block)
+- `ND500UC:docs\ND500-CPU-DEEP-DIVE-2026-08-10.md` (dispatch/startup pins)
+- `SINTRAN\ND500\ND500-BUS-INTERFACE-REFERENCE.md` §9.2/§9.4 (XTER500, 5PF)
 - Consumer side: `CARVE-ANSWER-PRSTART-STOPINFO-SOURCE-2026-08-11.md` (message hw 12B..41B → user stop block)

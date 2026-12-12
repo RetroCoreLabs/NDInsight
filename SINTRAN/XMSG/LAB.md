@@ -162,14 +162,14 @@ tshark -i \Device\NPF_Loopback -f "tcp port 10362 or tcp port 10364 or tcp port 
 tshark -r out.pcapng -Y hdlc_lapb                      # project dissector, already installed
 ```
 
-`tshark` is at `C:\Program Files\Wireshark\tshark.exe`; the dissector source is
+`tshark` is at `%ProgramFiles%\Wireshark\tshark.exe`; the dissector source is
 `SINTRAN/Devices/HDLC/WireShark/hdlc_tcp.lua`. **Start the capture before touching anything.** A
 capture overturned two confident wrong theories in a single run on 2026-08-08; reasoning about the
 code did not.
 
 ## 7. Specs and references that are NOT in this repo
 
- - **ND LAPB spec (normative):** WSL `/home/ronny/repos/os/x25emu/docs/lapb-nd-spec.md`. It
+ - **ND LAPB spec (normative):** WSL `os:x25emu/docs/lapb-nd-spec.md`. It
    supersedes `DOC/LAPB-REQUIREMENTS.md` here.
  - **COSMOS Operator Guide ND-30.025.02** IS in this repo, under `Operations/Cosmos/` — section 2.5
    is the XMSG start-up chapter. It answered in one read what two binary carves could not.

@@ -110,7 +110,7 @@ the precise semantics of each `<On/Off>` toggle.
 ## Input & output files, FAQ, common errors (added 2026-09-11)
 
 General MON-call background for every ND-500 DOM program: see the central reference
-`E:\Dev\Ronny\ND500UC\docs\DOM-PROGRAM-IO-REFERENCE.md`. This section applies that reference to
+`ND500UC:docs\DOM-PROGRAM-IO-REFERENCE.md`. This section applies that reference to
 AUTOMAKE-500-C00 specifically.
 
 **Ships incomplete here.** Our local install is only the single `:DOM` file. The DOM's own
@@ -147,7 +147,7 @@ claiming to be the command set can be checked against the manual — only agains
   in the harness's input queue, so the process parked on the next read instead of leaving
   cleanly and never reached `MON 0B`. This is the SAME failure shape as CONVERT-DOM-A03's
   entry, and the same fix applies: answer each prompt in order and put `EXIT` after the last
-  one, not folded in. [measured, `E:\Dev\Ronny\ND5000UC\BUGS.md` line 48]
+  one, not folded in. [measured, `nd5000uc:BUGS.md` line 48]
 - The 2026-09-04 raw run (BUGS.md "kept for the record" table, run311) shows the console output
   as `April 27, 1987` only — a fragment of the version banner — while the trail recorded 14
   `MON 2B OutByte` and 2 `MON 162B OutString` calls, meaning more text was PUSHED than what

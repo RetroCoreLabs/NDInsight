@@ -131,7 +131,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: implemented
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_74B_SetStartByte.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_74B_SetStartByte.c
   last_updated: '2026-07-17'
 
   parameter_notes:
@@ -176,7 +176,7 @@ emulation:
     - claim: 'BytePointer is a 32-bit INTEGER4.'
       evidence: >-
         Recorded as carve-verified in
-        /home/ronny/repos/nd500x/docs/MON_COMPLETENESS_MATRIX.md row 74B
+        nd500x/docs/MON_COMPLETENESS_MATRIX.md row 74B
         ("byte ptr read as 32-bit INTEGER4 (carve-verified)"). NOTE: that row
         does not record the octal address of the carved worker, so the specific
         byte cite is not reproducible from our notes - treat the width as
@@ -201,6 +201,6 @@ emulation:
   sources:
     - doc: 'SINTRAN III Monitor Calls (ND-860228.2 EN)'
       note: 'The manual page this YAML was extracted from.'
-    - doc: /home/ronny/repos/nd500x/docs/MON_COMPLETENESS_MATRIX.md
+    - doc: nd500x/docs/MON_COMPLETENESS_MATRIX.md
       note: 'Row 74B SETBT - PASS, carve-verified width.'
     - commit: '940ba39 (nd500x) - real SETBT implementation (was a stub returning -1)'

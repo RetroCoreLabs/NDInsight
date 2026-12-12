@@ -1,6 +1,6 @@
 # Microcode answer: where PSTP and the program SEGMENT come from at swapper start
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\MICROCODE-ANSWER-PSTP-AND-SEGMENT-2026-07-20.md`
+**Full path:** `SINTRAN\ND500\MICROCODE-ANSWER-PSTP-AND-SEGMENT-2026-07-20.md`
 **Date:** 2026-07-20
 **Answered by:** the ND-5000 microcode-CPU track (B30 image)
 **Answers:** questions B4 (task 2.2, PSTP) and B3/A (task 2.3, segment number) of
@@ -8,9 +8,9 @@
 
 ## Sources (every citation below is line-anchored to these files)
 
-- B30 decoder table: `E:\Dev\Ronny\ND5000UC\microcode\MICRO-5800-B30.md`
+- B30 decoder table: `nd5000uc:microcode\MICRO-5800-B30.md`
   (16384 microwords; addresses are OCTAL as printed in the listing).
-- Mailbox pseudo-C: `E:\Dev\Ronny\ND5000UC\microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`.
+- Mailbox pseudo-C: `nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`.
 
 All microword text below is quoted verbatim from the decoder table. "@NNNNNN" is the
 octal microword address as it appears in column 1 of that table.

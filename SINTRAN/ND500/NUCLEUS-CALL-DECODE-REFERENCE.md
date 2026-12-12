@@ -83,4 +83,4 @@ Byte WIDTHS/offsets are NOT given by the figures - only field order + meaning. D
 - On ND-5000 these four are microcoded; the exact octobus/mailbox message shape they emit vs. the
   ND-100 monitor-call path for the slow calls.
 
-Source manual: `E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-820026.1 EN DOMINO and NUCLEUS Software Guide.md`
+Source manual: `Reference-Manuals\500\ND-820026.1 EN DOMINO and NUCLEUS Software Guide.md`

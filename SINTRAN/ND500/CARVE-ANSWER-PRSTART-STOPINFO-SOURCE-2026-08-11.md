@@ -1,6 +1,6 @@
 # CARVE ANSWER — FPRSTART's 200B "stop (trap) info" block: the source is message halfwords 12B..41B, copied by the System Monitor's trap-stop builder
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\CARVE-ANSWER-PRSTART-STOPINFO-SOURCE-2026-08-11.md`
+**Full path:** `SINTRAN\ND500\CARVE-ANSWER-PRSTART-STOPINFO-SOURCE-2026-08-11.md`
 **Date:** 2026-08-11.
 **Question:** `CARVE-ANSWER-RESULT-BLOCKS-2026-08-10.md` §2 pinned RUNN's (MON 60B fn 012)
 answer as `5DD1 -> [5P1]` (stop reason) plus `TOUSMOVE(dest=5P2, len=200B)` described as

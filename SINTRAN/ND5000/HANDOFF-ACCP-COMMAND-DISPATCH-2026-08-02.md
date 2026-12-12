@@ -54,9 +54,9 @@ to a pointer rather than leave two accounts of the same word.
 
 ## 4. Emulator-side counterparts
 
-- `E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.Machines.Accp\tests\AccpSelftestStatusTests.cs`
-- `E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.Machines.Accp\tests\AccpCommandChannelTests.cs`
-- `E:\Dev\Repos\Ronny\RetroCore\Nuget\_shared\docs\ACCP-FORWARD-PLAN-2026-08-01.md`
+- `RetroCore:Nuget\HackerCorpLabs.Emulation.Machines.Accp\tests\AccpSelftestStatusTests.cs`
+- `RetroCore:Nuget\HackerCorpLabs.Emulation.Machines.Accp\tests\AccpCommandChannelTests.cs`
+- `RetroCore:Nuget\_shared\docs\ACCP-FORWARD-PLAN-2026-08-01.md`
 
 Suite state at handoff: **101/101 passing**, four consecutive clean single-invocation runs.
 

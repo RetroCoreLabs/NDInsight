@@ -9,9 +9,9 @@
 silent I say so.**
 
 Sources:
-- Disassembly: `E:\Dev\Ronny\ND5000UC\microcode\MICRO-5800-B30.md`
-- Field semantics: `E:\Dev\Ronny\ND5000UC\manual\MICROCODE-FIELDS.md`
-- Vendor: `E:\Dev\Ronny\ND500UC\manuals\ND-05.012.01 ND-500 Micro Program Guide.md`
+- Disassembly: `nd5000uc:microcode\MICRO-5800-B30.md`
+- Field semantics: `nd5000uc:manual\MICROCODE-FIELDS.md`
+- Vendor: `ND500UC:manuals\ND-05.012.01 ND-500 Micro Program Guide.md`
 
 ---
 

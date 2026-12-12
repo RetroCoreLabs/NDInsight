@@ -22,7 +22,7 @@ addresses/values are **octal**.
 > point at THESE routines has not been byte-followed yet (the pointer cells are
 > runtime-initialized), so the dashed hop below remains unproven — but the driver
 > itself is now carved. See
-> `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\OCTOBUS-ND100-ND5000-REFERENCE.md` §6.4.
+> `SINTRAN\ND5000\OCTOBUS-ND100-ND5000-REFERENCE.md` §6.4.
 
 - **Full disassembly:** [`324B-OctobusFunction.ASM`](324B-OctobusFunction.ASM) - the DSI8 handler + the DSI-group pointer/data words it dispatches through.
 - **Bytes live once in** the canonical segment layer: [`../../segments-ref/`](../../segments-ref/).

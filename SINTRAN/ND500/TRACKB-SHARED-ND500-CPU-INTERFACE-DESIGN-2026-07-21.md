@@ -44,7 +44,7 @@ concrete-typed `AttachRealCpu`), and the process bridge (through the concrete `C
 Plus the machine attach helper and its attachment handle.
 
 ### 1a. Station - `OctobusND5000Station.cs`
-File: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\OctobusND5000Station.cs`
+File: `RetroCore:Emulated.HW\ND\CPU\NDBUS\OctobusND5000Station.cs`
 
 Members reached through the `IND500Cpu _cpu` field (interface-typed - already abstract):
 
@@ -66,7 +66,7 @@ Members reached through the CONCRETE `CpuND500 cpu` parameter of `AttachRealCpu`
 | `StartRunThread(string)` | method | line 548 |
 
 ### 1b. Process bridge - `Nd500CpuProcessBridge.cs`
-File: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\ND500\Servicer\Nd500CpuProcessBridge.cs`
+File: `RetroCore:Emulated.HW\ND\CPU\ND500\Servicer\Nd500CpuProcessBridge.cs`
 Constructor param is concrete `CpuND500 cpu` (line 40, 54). Every call is on the concrete class:
 
 | Member | Kind | Site |
@@ -96,7 +96,7 @@ Bridge also uses the servicer (not the CPU): `servicer.ProcessZeroRegisterImage`
 are servicer-side and out of the CPU contract.
 
 ### 1c. Machine attach + handle - `ND100Machine.ND5000.cs`
-File: `E:\Dev\Repos\Ronny\RetroCore\Emulated.Machines\ND\ND100\ND100Machine.ND5000.cs`
+File: `RetroCore:Emulated.Machines\ND\ND100\ND100Machine.ND5000.cs`
 
 | Member | Kind | Site |
 | --- | --- | --- |
@@ -114,7 +114,7 @@ File: `E:\Dev\Repos\Ronny\RetroCore\Emulated.Machines\ND\ND100\ND100Machine.ND50
 ## 2. Task 2 - Capability matrix (CpuND500 vs CpuND5000)
 
 `CpuND5000` public surface (from
-`E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.CPU.ND5000\src\CpuND5000.cs`
+`RetroCore:Nuget\HackerCorpLabs.Emulation.CPU.ND5000\src\CpuND5000.cs`
 and siblings): fields `Cs` (`ControlStore`), `Cache`, `Regs` (ND5000 `Registers`: `Wrf[24]`,
 `Srf[4096]`, `P`, `Q`, `Data`, micro-status...), `State` (`CpuState`: `Mpc`, `Stack1..4`,
 `Stopped`), `Memory` (`IMicroMemory?`); methods `Tick()`, `Run(int)`,
@@ -206,13 +206,13 @@ bridge is used. The microcode adapter never exposes them because the microcode d
 work itself (section 5). This keeps `INd500ProcessCpu` small and honest.
 
 ### Where the attach path changes (signatures)
-File `E:\Dev\Repos\Ronny\RetroCore\Emulated.Machines\ND\ND100\ND100Machine.ND5000.cs`:
+File `RetroCore:Emulated.Machines\ND\ND100\ND100Machine.ND5000.cs`:
 - `AttachNd5000Cpu(..., CpuND500? cpu = null)` -> `INd500ProcessCpu? cpu = null` (line 108)
 - default build `new CpuND500(...)` stays (line 134); a new overload/param lets the caller
   pass a `CpuND5000Adapter` instead.
 - `Nd5000CpuAttachment.Cpu` -> `INd500ProcessCpu` (line 237); `.Stop()` unchanged.
 
-File `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\OctobusND5000Station.cs`:
+File `RetroCore:Emulated.HW\ND\CPU\NDBUS\OctobusND5000Station.cs`:
 - `AttachRealCpu(CpuND500 cpu, bool)` -> `AttachRealCpu(INd500ProcessCpu cpu, bool)`
   (line 529). Body already only uses `WakeRunThread`, `OnRunThreadPark`, `StartRunThread`,
   and the `regs.stopMode` poke (route through `ParkOnIdle()`).
@@ -220,7 +220,7 @@ File `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\OctobusND5000Station
   microcode adapter this bridge must be OMITTED or replaced (section 5). Recommend a separate
   `AttachMicrocodeCpu(...)` entry that skips the bridge/servicer-as-answerer wiring.
 
-File `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\ND500\Servicer\Nd500CpuProcessBridge.cs`:
+File `RetroCore:Emulated.HW\ND\CPU\ND500\Servicer\Nd500CpuProcessBridge.cs`:
 - ctor `CpuND500 cpu` -> `INd500ProcessCpu` ONLY IF the microcode path reuses the bridge.
   Recommendation is that it does NOT, so the bridge can stay concrete `CpuND500`.
 

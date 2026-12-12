@@ -1,6 +1,6 @@
 # ND Ethernet II emulator - validated fix plan & TODO
 
-**Date:** 2026-07-08. **Target:** `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs`
+**Date:** 2026-07-08. **Target:** `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs`
 (+ MC68901MFP.cs, Am2990Lance.cs, Cpu68K.Interrupts.cs).
 **Goal:** ENNS0 `START-NETWORK-SERVER` completes and registers with XROUT; TPE ETHERNET-TWO
 stays a faithful mirror of the real card (which means test 12 is EXPECTED to fail).

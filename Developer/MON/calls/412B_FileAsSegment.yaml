@@ -126,8 +126,8 @@ extraction:
   ocr_corrected: false
 emulation:
   status: verified
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_412B_FileAsSegment.c
-  supporting_code: /home/ronny/repos/nd500x/src/cpu/nd500_segment_alloc.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_412B_FileAsSegment.c
+  supporting_code: nd500x/src/cpu/nd500_segment_alloc.c
   last_updated: '2026-07-17'
 
   parameter_notes:
@@ -222,7 +222,7 @@ emulation:
         else read-write).
     - claim: 'The mapping is real: the file''s bytes are readable through the MMU.'
       evidence: >-
-        /home/ronny/repos/nd500x/test/diag_fscnt.c maps
+        nd500x/test/diag_fscnt.c maps
         /mnt/d/ND/500/FraTor/test-real/test-real.nrf with AccessType 0, enables
         the data MMU, and reads back the mapped logical segment via
         nd500_mmu_peek - the first 32 bytes MATCH the file (0A 00 01 70 44 00 ...).
@@ -286,11 +286,11 @@ emulation:
     - doc: 'SINTRAN III Monitor Calls (ND-860228.2 EN)'
       page: 193
       note: 'The manual page this YAML was extracted from.'
-    - carve: /mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/412B-FileAsSegment/
+    - carve: tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/412B-FileAsSegment/
       note: >-
         Routing byte-proven; BODY semantics/args/errors explicitly UNVERIFIED by
         the carve itself (entry shared with MON 127B, disassembly misaligned).
-    - doc: /home/ronny/repos/nd500x/docs/HANDOFF_412B_FSCNT_FileAsSegment.md
+    - doc: nd500x/docs/HANDOFF_412B_FSCNT_FileAsSegment.md
       note: 'Full implementation handoff, incl. the ND-500 memory-management/isolation model.'
     - doc: 'ND-05.009.4 EN ND-500 Reference Manual'
       note: >-

@@ -124,6 +124,6 @@ TAD terminal traffic.
 ## Tooling
 Decode captures with the Wireshark dissector `…\SINTRAN\Devices\HDLC\WireShark\hdlc_tcp.lua`
 (`tshark -r cap.pcapng -Y hdlc_lapb -V`) — it already validates the LAPB/envelope/ACK invariants and
-flags mismatches. Save new captures in `E:\Dev\Ronny\X25Emulator\pcap\`. Every claim confirmed here
+flags mismatches. Save new captures in `X25Emulator:pcap\`. Every claim confirmed here
 should have its tag upgraded to `[VERIFIED]` (with the capture line ref) in the relevant analysis doc
 and in `COSMOS-XMSG-Synthesis.md`.

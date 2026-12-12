@@ -73,7 +73,7 @@ both implemented and both leave the symptom unchanged: 100 renders only the fina
 are (per the log) structurally identical to your verified 22.16 bursts. This strongly supports your
 own conclusion: the display decision is in the ASKER'S receiver, not reproducible by shaping our send.
 
-We found the ND-100 Ghidra project on disk here: `E:\Dev\Ronny\ghidra-nd100` (Ghidra 12.0.4 ND-100
+We found the ND-100 Ghidra project on disk here: `ghidra-nd100` (Ghidra 12.0.4 ND-100
 build, dated 2026-07-07). The connect-to binary is
 `Installation/Communication/COSMOS Basic/x/cos-conn-to-e02.prog`.
 

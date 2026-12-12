@@ -8,7 +8,7 @@ and the `ENTER ` prompt. The user types a username (`ds` + CR). Our responder an
 section-21/22.15 login ladder. That answer is where it breaks.
 
 Everything below is from our runner log (both directions logged) plus the decoded capture
-`E:\Dev\Ronny\X25Emulator\pcap\conn-to-d102-from-100.md`. No guesses - byte evidence only.
+`X25Emulator:pcap\conn-to-d102-from-100.md`. No guesses - byte evidence only.
 
 ## The failing exchange (our runner log)
 

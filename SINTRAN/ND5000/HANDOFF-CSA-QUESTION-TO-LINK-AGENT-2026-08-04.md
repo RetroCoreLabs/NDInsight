@@ -1,6 +1,6 @@
 # Handoff: the CSA question, plus a test bed you can now use
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\HANDOFF-CSA-QUESTION-TO-LINK-AGENT-2026-08-04.md`
+**Full path:** `SINTRAN\ND5000\HANDOFF-CSA-QUESTION-TO-LINK-AGENT-2026-08-04.md`
 **Date:** 2026-08-04
 **To:** the control-store link agent (CSA is yours)
 **From:** the station-split side

@@ -1,6 +1,6 @@
 # PLANC Language Rules - a checkable reference for a linter author
 
-**Full path:** `E:\Dev\Ronny\NDInsight\Developer\Languages\Application\PLANC-LANGUAGE-RULES.md`
+**Full path:** `Developer\Languages\Application\PLANC-LANGUAGE-RULES.md`
 
 **What this is.** A rule-by-rule reference for anyone writing or extending a PLANC linter. Each
 rule says what is WRONG, what is RIGHT, how a machine can spot it, and where in the manuals it

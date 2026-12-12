@@ -131,7 +131,7 @@ The ND-5000 CPU runs the same instruction set as the ND-500 CPU PLUS **25 new in
 
 ## 1.6 HOW the CPU type/model is encoded and read — [V] microcode-image evidence (2026-07-18)
 
-Source corpus: `E:\Dev\Ronny\ND5000UC\docs\MC\` (per-model microcode images + `.LABE`
+Source corpus: `nd5000uc:docs\MC\` (per-model microcode images + `.LABE`
 symbol files + PROGRAM DESCRIPTION `.TEXT` files — the FULL set; the `microcode\*.md`
 markdown are only exports of the 5800 image). manifest: 4 models (5200/5500/5700/5800) x
 work modes (A=WM406, B=WM500, M) x revisions (27/29/30).
@@ -241,24 +241,24 @@ documents fields we had flagged as unmodeled in the context-block work:
 # PART 2 - MANUAL-VERIFIED MODEL DIFFERENCES (added 2026-08-24)
 
 Everything above was graded **[DOC-wiki]** because it came from a community wiki summary.
-This part reads the actual ND manuals in `E:\Dev\Ronny\NDInsight\Reference-Manuals\500` and
-`E:\Dev\Ronny\NDInsight\Reference-Manuals` and says what they confirm, what they add, and
+This part reads the actual ND manuals in `Reference-Manuals\500` and
+`Reference-Manuals` and says what they confirm, what they add, and
 where **ND's own manuals contradict each other**. Grade here is **[DOC-manual]** - printed in
 an ND manual in this repo, with the file cited - which outranks [DOC-wiki] but is still not
 byte-verified against hardware.
 
 Sources for this part:
-- `E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-05.017.01 EN ND-5000 HARDWARE MAINTENANCE.md`
+- `Reference-Manuals\500\ND-05.017.01 EN ND-5000 HARDWARE MAINTENANCE.md`
   (section 1.4 CPU Types with Figures 9/10/11 and part lists; Table 1 Compact config;
   Table 2 Large config; Table 8 model differences; the microprogram version tables)
-- `E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-05.020.01 EN ND-5000 Hardware Description.md`
+- `Reference-Manuals\500\ND-05.020.01 EN ND-5000 Hardware Description.md`
   (Table 4 model differences; section 5.3.57 READ CPU MODEL)
-- `E:\Dev\Ronny\NDInsight\Reference-Manuals\ND-05.009.4 EN ND-500 Reference Manual.md`
+- `Reference-Manuals\ND-05.009.4 EN ND-500 Reference Manual.md`
   (Appendix D, the 1987 extension instruction list)
-- `E:\Dev\Ronny\NDInsight\Installation\Installation-Description\ND-895560-2-EN.md` (ES model list)
-- `E:\Dev\Ronny\NDInsight\Installation\Installation-Description\ND-896058-2-EN.md` and
+- `Installation\Installation-Description\ND-895560-2-EN.md` (ES model list)
+- `Installation\Installation-Description\ND-896058-2-EN.md` and
   `ND-896058-4-EN.md` (Rallar microprogram release notes)
-- `E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-830102.1B EN ND-5000 ES Model C Hardware Maint. Manual-Sintran.md`
+- `Reference-Manuals\500\ND-830102.1B EN ND-5000 ES Model C Hardware Maint. Manual-Sintran.md`
 
 ---
 
@@ -301,7 +301,7 @@ the mother board and the cache and IDA baby module are unique to this CPU type."
 
 **Note for the ACCP work in this folder:** all three CPU types list the ACCP as part
 **324702**. The card we have dumped
-(`E:\Dev\Ronny\NDInsight\Installation\Communication\OctobusAccp\`) is **ND-324716**, which
+(`Installation\Communication\OctobusAccp\`) is **ND-324716**, which
 supersedes 324702 - so a real type-1/2/3 board may carry either part. Do not assume the
 dumped firmware is what a type-1 5200 shipped with. [?]
 
@@ -437,7 +437,7 @@ release information:
 
 ### 9.4 Rallar was still unfinished when the PLANC manual was written  [DOC-manual]
 
-`E:\Dev\Ronny\NDInsight\Reference-Manuals\ND-20034-1-EN ND-Specific Programming & Advanced PLANC.md`
+`Reference-Manuals\ND-20034-1-EN ND-Specific Programming & Advanced PLANC.md`
 line 874, on the ZOOM sort: "A bottleneck in today's ZOOM is the ND-5000's slow access of raw
 memory when there are no cache hits. ... Here, a multi-CPU version is possible ... **or wait
 for Rallar to be finished.**"
@@ -451,7 +451,7 @@ cover Rallar. Rallar has its own microcode series (120xx) and its own memory mod
 
 Section 1.5 above flagged "[?] which 25 - needs the ND-05.009.3 / ND-05.020.1 opcode
 appendix". **Found.** They are Appendix D of
-`E:\Dev\Ronny\NDInsight\Reference-Manuals\ND-05.009.4 EN ND-500 Reference Manual.md`
+`Reference-Manuals\ND-05.009.4 EN ND-500 Reference Manual.md`
 ("New instructions - 1987 extension"). The list has exactly **25** entries, which confirms
 the wiki's count.
 
@@ -613,7 +613,7 @@ four CPUs) depending on the model."
 
 ## 13. A manual the wiki's reference list is missing  [DOC-manual]
 
-`E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-830102.1B EN ND-5000 ES Model C Hardware Maint. Manual-Sintran.md`
+`Reference-Manuals\500\ND-830102.1B EN ND-5000 ES Model C Hardware Maint. Manual-Sintran.md`
 (ND-830102) documents the **ND-5000 ES Model C**, and names a sibling **ND-830103** for the
 **ES Model S**. Verbatim: "The new ND-5000 ES Model C replaces the current ND-5000 Compacts",
 and "The new ND-5000 ES Model C is available with all ND-5000 CPU versions, including
@@ -640,11 +640,11 @@ which replaced the Compacts and is where the Rallar machines appear.
 
 ## Cross-references for Part 2
 
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\DOMINO-DIOC-GENERIC-CONTROLLER-ARCHITECTURE-2026-07-28.md`
+- `SINTRAN\ND5000\DOMINO-DIOC-GENERIC-CONTROLLER-ARCHITECTURE-2026-07-28.md`
   - the DOMINO/DIOC controller architecture the NUCLEUS hole instructions feed
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\ACCP-COMPLETE-REFERENCE.md` - the ACCP firmware and
+- `SINTRAN\ND5000\ACCP-COMPLETE-REFERENCE.md` - the ACCP firmware and
   register map (the card listed as part 324702 in section 5.1)
-- `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\OCTOBUS-DEVICE-CONTROLLERS-ANALYSIS-AND-EMULATION-PLAN-2026-07-19.md`
+- `SINTRAN\ND5000\OCTOBUS-DEVICE-CONTROLLERS-ANALYSIS-AND-EMULATION-PLAN-2026-07-19.md`
   - octobus station map, including the 70B-73B ND-5000 CPU range confirmed in section 1.2 above
 
 ---
@@ -734,7 +734,7 @@ are background, and this table is the only place they should appear.
 
 ## 18. Relative performance ladders - two ND sheets, one of them damaged  [DOC-manual]
 
-`E:\Dev\Ronny\NDInsight\Installation\Product-Info\ND-5230-A1-EN.md` ("ND-5000 ES Model L",
+`Installation\Product-Info\ND-5230-A1-EN.md` ("ND-5000 ES Model L",
 Configuration Overview) gives a clean ladder normalised to the ND-5200:
 
 | ND-5200 | ND-5400 | ND-5500 | ND-5700 | ND-5800 | 5900 L2 | 5900 L3 | 5900 L4 |
@@ -745,7 +745,7 @@ The three ND-5900 values are exactly 2x, 3x and 4x the ND-5800 - ND claimed **li
 with CPU count**. Same sheet: memory 6-544 MB, disk 35.2 GB, multifunction bus capacity
 **18 MB/sec**, up to 512 MB main memory, front-end local memory up to 32 MB.
 
-`E:\Dev\Ronny\NDInsight\Installation\Product-Info\ND-5700-B1-EN.md` gives, for the same
+`Installation\Product-Info\ND-5700-B1-EN.md` gives, for the same
 machines, relative CPU performance **1 / 2 / 3 / 4 / 4** (ND-5700, ND-5800, 5900 M2, M3, M4).
 **M3 and M4 cannot both be 4** under linear scaling, so that row is damaged in the scan.
 Prefer the ND-5230 ladder. [D]
@@ -798,7 +798,7 @@ Related dates already in hand: `ND-05.017.01` internal transcripts carry
 microword-level fact in this folder, and every `// real B30 microcode does X` comment in
 RetroCore's `Emulated.HW/ND/CPU/ND500/`, is a statement about **Samson**.
 
-**There is no Rallar microcode in the corpus at all.** `E:\Dev\Ronny\ND5000UC\docs\MC\`
+**There is no Rallar microcode in the corpus at all.** `nd5000uc:docs\MC\`
 holds images for models 5200, 5500, 5700 and 5800 only. Rallar images would be named
 `MICRO-5830-12010:DATA` / `MICRO-5850-12010:DATA` (product 211847, the 120xx series - see
 PART 2 section 9.1). We do not have them, and nothing in this repo describes Rallar's
@@ -892,7 +892,7 @@ Parts 2 and 4 kept saying "work mode A=WM406 / B=WM500" without ever defining th
 part defines it from primary sources, and in doing so produces a **third independent
 confirmation** of the microprogram version scheme.
 
-**Primary source:** `E:\Dev\Ronny\NDInsight\SINTRAN\Release-Documentation\ND-60230-5-EN SINTRAN III - Release Information - K-version.md`
+**Primary source:** `SINTRAN\Release-Documentation\ND-60230-5-EN SINTRAN III - Release Information - K-version.md`
 (version 5, May 1988) - cited below as **[K5]**.
 
 ## 25. Work mode = GENERATION of a SINTRAN III version  [DOC-manual]
@@ -1018,7 +1018,7 @@ Part 5 defined work mode from the K-version release information alone. This part
 questions: does the concept survive past K, and what is the real difference between the
 A (406) and B (500) microprograms.
 
-Sources, all in `E:\Dev\Ronny\NDInsight\SINTRAN\Release-Documentation\`:
+Sources, all in `SINTRAN\Release-Documentation\`:
 
 | Version | File | Date |
 |---|---|---|
@@ -1135,7 +1135,7 @@ machines. Note these are **frozen** between M and N while the ND-5000 ones advan
 
 This is the substantive answer, and it comes from our own comparison of the two revision-30
 images, recorded in
-`E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\OCTOBUS-ND100-ND5000-REFERENCE.md` section 7, verbatim:
+`SINTRAN\ND5000\OCTOBUS-ND100-ND5000-REFERENCE.md` section 7, verbatim:
 
 > **A30 vs B30 [V]**: identical ACCP primitive layer; B30 (work mode 500) adds the whole NK
 > multiprocessor nucleus (SEND/RECVE/GETINF/MHOLE macro-instructions, LOCK_DH spin-locks,
@@ -1205,7 +1205,7 @@ and would legitimately fail against an A image. Do not treat an A/B difference a
 
 # PART 7 - RALLAR IS "CPU TYPE IV", AND ND'S OWN PCB INDEX NAMES EVERY MODULE (added 2026-08-24)
 
-**Source:** `E:\Dev\Ronny\mirror-sintran-com\mirror\hardware\hardware.js` lines **1060-1091**,
+**Source:** `sintran.com mirror:mirror\hardware\hardware.js` lines **1060-1091**,
 the PCB database index of norsk-data.com (Jonny Oddene / Sintran Data). Read directly and
 quoted verbatim below - **not** taken on a subagent's word.
 
@@ -1377,7 +1377,7 @@ all, so only 320027 of the five Rallar assemblies is documented.
 
 ## 39. `ND-820060.1 RALLAR Design Information` EXISTS AND IS NOT AVAILABLE  [DOC-index]
 
-`E:\Dev\Ronny\mirror-sintran-com\data\libhw.js` line **380**, verbatim:
+`sintran.com mirror:data\libhw.js` line **380**, verbatim:
 
 ```
 libHW.push(['I', '820060.1', 'EN', '1990', 0, 0, 'No', 'HW', '@ND-820060-1-EN.pdf', 'RALLAR Design Information']);
@@ -1412,7 +1412,7 @@ rendered PDF page - not accepted on a subagent's report.
 
 ## 41. KUSK, GAMP AND A THIRD CHIP - CONFIRMED  [DOC-index]
 
-**Source:** `E:\Dev\Ronny\mirror-sintran-com\mirror\history\giveaway\giveaway.js`, lines
+**Source:** `sintran.com mirror:mirror\history\giveaway\giveaway.js`, lines
 **460-472**. This is the collectibles catalogue of the sintran.com archive maintainer
 (Jonny Oddene, ex-ND), describing physical chips he holds. Verbatim:
 
@@ -1462,7 +1462,7 @@ giveaway.push(['N', ['ng0072.jpg'], '1995', 'JOO', '42 x 42 mm', 4, 'ND chip',
 
 ### 41.1 Samson's gate arrays, for symmetry  [DOC-index]
 
-`E:\Dev\Ronny\mirror-sintran-com\mirror\hardware\hw-utility\hw-components\components.js`
+`sintran.com mirror:mirror\hardware\hw-utility\hw-components\components.js`
 lines 56-59 - an ND component stock list. Verbatim descriptions:
 
 ```
@@ -1488,7 +1488,7 @@ into the ndwiki article.**
 (ND-5900 model 4 with four CPUs)". Part 3 read those as *native instruction rates*. **They are
 not.**
 
-`E:\Dev\Ronny\mirror-sintran-com\mirror\library\libsales\ND-SID001-A1-EN.pdf`
+`sintran.com mirror:mirror\library\libsales\ND-SID001-A1-EN.pdf`
 ("ND-5000 series", Sales Information Document, COMPANY CONFIDENTIAL, Corporate Marketing,
 December 1986), **printed page 12, section 3.3 "Whetstone ratings"** - I read the rendered
 page myself. Header text verbatim: *"These are the expected Whetstone ratings without
@@ -1508,7 +1508,7 @@ Hardware Description is quoting the Whetstone figures with the "W" dropped. ND's
 rate.
 
 This is corroborated by ND's own methodology document,
-`E:\Dev\Ronny\mirror-sintran-com\mirror\library\libsw\ND-HW-02-EN.pdf` - "ND COMPETITION
+`sintran.com mirror:mirror\library\libsw\ND-HW-02-EN.pdf` - "ND COMPETITION
 NEWSLETTER / CPU SPEED COMPARISONS-MINI AND UPWARDS / DECEMBER 1983 / CORPORATE MARKETING",
 which defines MIPS, Whetstone MIPS, KOPS and FLOPS separately and states that *"globally
 optimized Whetstone-figures have not been used, as they tell more about the FORTRAN-compiler
@@ -1653,7 +1653,7 @@ Data"** - which is **not in the archive**, and is now the single most wanted ND-
 **All of this was read by me directly from the rendered PDF pages.** The file has no text
 layer, so a keyword search will never find any of it.
 
-**File:** `E:\Dev\Ronny\mirror-sintran-com\mirror\library\libsw\ND-SAMSON-1-EN.pdf`
+**File:** `sintran.com mirror:mirror\library\libsw\ND-SAMSON-1-EN.pdf`
 (3,174,340 bytes, 95 pages). Catalogue no. `SAMSON.1`, **June 1983**, flagged `Incomplete` in
 the index. **It is already on disk.**
 
@@ -1778,11 +1778,11 @@ top of open questions in this folder.
 
 ## 51. THE TEST MICROPROGRAMS PRODUCT - we already hold it  [V]
 
-`E:\Dev\Ronny\mirror-sintran-com\mirror\library\libswpdpi\ND-211124-2-EN.pdf` is the PROGRAM
+`sintran.com mirror:mirror\library\libswpdpi\ND-211124-2-EN.pdf` is the PROGRAM
 DESCRIPTION for **"ND-5000 Test Microprograms", Reg. no. 211124B, dated 88.04.12**. Its file
 manifest lists fifteen microtests as `TEST` / `LABE` / `DATA` triplets.
 
-**Every one of them is already on disk in `E:\Dev\Ronny\ND5000UC\` at revision B00** - I
+**Every one of them is already on disk in `nd5000uc` at revision B00** - I
 checked: `ALU-VERIFY`, `MIC-REGISTER`, `MIC-SEQUENCE`, `ALU-CARD`, `CACHE-TEST`, `IAC-TEST`,
 `DAC-TEST`, `BOOSTER-TEST`, `IDU-REGISTER`, `IDA-VERIFY`, `DMM-REGISTER`, `IMM-REGISTER`,
 `MM-VERIFY`, `AAP1-2-TEST`, `AAP2-VERIFY`, all `.DATA`.
@@ -1812,7 +1812,7 @@ Other facts from that sheet, verbatim where quoted:
 
 ## 52. Media that exists at DDHF and is NOT in the mirror  [DOC-index]
 
-`E:\Dev\Ronny\mirror-sintran-com\mirror\software\software.js` lines ~700-737 hold a
+`sintran.com mirror:mirror\software\software.js` lines ~700-737 hold a
 **commented-out** block of Datamuseum "Bits" IDs, invisible to the mirror's inventory builder:
 
 ```

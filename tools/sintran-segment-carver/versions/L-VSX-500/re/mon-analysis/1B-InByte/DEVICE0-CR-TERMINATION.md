@@ -42,7 +42,7 @@ So `47B` is an internal SOURCE marker; what lands in the command buffer for a MO
 ends in **CR**. (Trace captured while watching `CPNT = 144033B`; the command buffer machinery
 is `CPNT` byte pointer + `CSTRIN = 144035B` string - NOT `CBUF = 170207B`, which is a
 boot-time scratch pointer, `INTEGER CBUF % ADDRESS OF CURRENT I/O BUFFER`,
-`/mnt/e/Dev/Ronny/NDInsight/SINTRAN/NPL-SOURCE/NPL/PH-P2-START-BASE.NPL:24`.)
+`SINTRAN/NPL-SOURCE/NPL/PH-P2-START-BASE.NPL:24`.)
 
 ## READ side - VERIFIED (runtime, on the ND-500 emulator)
 
@@ -60,7 +60,7 @@ So a device-0 read yields **args + CR**, and a reader consumes that and stops.
 Returning raw EOF at end-of-line instead of the CR makes that same linker **busy-spin**:
 **20,088 consecutive MON 1B INBT** at `PC = 0xB004E759` within 600k instructions, no other
 activity. Delivering the CR lets it complete its line and proceed. Fixed in `nd500x` at
-`/home/ronny/repos/nd500x/src/libmon/mon_file_table.c` (`mon_read_command_buffer_char`):
+`nd500x:src/libmon/mon_file_table.c` (`mon_read_command_buffer_char`):
 return the stored bytes, then exactly one CR if the line did not already end in one, then
 end-of-line.
 
@@ -82,9 +82,9 @@ proven.
 
 - Dispatch + worker carve: [`README.md`](README.md)
 - Manual contract (device 0 = command buffer, "parameters following the program name", break
-  and echo both 1): `/mnt/e/Dev/Ronny/NDInsight/Developer/MON/calls/1B_InByte.yaml`
+  and echo both 1): `Developer/MON/calls/1B_InByte.yaml`
 - MON 12B SETCM ("the command buffer contains the last command input from the terminal"):
-  `/mnt/e/Dev/Ronny/NDInsight/Developer/MON/calls/12B_SetCommandBuffer.yaml`
+  `Developer/MON/calls/12B_SetCommandBuffer.yaml`
 - NPL answers (device-0 / command buffer / RSIO / DESCF):
-  `/mnt/e/Dev/Ronny/NDInsight/SINTRAN/ND500/NPL-ANSWERS-DEVICE0-CMDBUF-RSIO-DESCF.md`
-- Emulator fix + read-side trace: `/home/ronny/repos/nd500x` commit `19f7354`
+  `SINTRAN/ND500/NPL-ANSWERS-DEVICE0-CMDBUF-RSIO-DESCF.md`
+- Emulator fix + read-side trace: `~/repos/nd500x` commit `19f7354`

@@ -1,12 +1,12 @@
 # SINTRAN III PATCH media — inventory
 
-Full path: `E:\Dev\Ronny\NDInsight\tools\boot-floppy\patches\inventory.md`
+Full path: `tools\boot-floppy\patches\inventory.md`
 
 Every patch floppy image found on this machine, extracted with
 
 ```
-E:\Dev\Ronny\norskdata-ndfs\ndfs-c\build-win\ndtool.exe -t <image>
-E:\Dev\Ronny\norskdata-ndfs\ndfs-c\build-win\ndtool.exe -x -p -o <dir> <image>
+norskdata-ndfs:ndfs-c\build-win\ndtool.exe -t <image>
+norskdata-ndfs:ndfs-c\build-win\ndtool.exe -x -p -o <dir> <image>
 ```
 
 > **`-p` is correct HERE and nowhere else in this tree.** Patch floppies hold `.PATC` text
@@ -178,7 +178,7 @@ remove nothing.
 
 ## Carved installed systems in this repo
 
-`E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\`
+`tools\sintran-segment-carver\versions\`
 
 | System | `REVLE` (word oct 4057 of S3?DPIT) | `SYSNO` | matching patch media held? |
 |---|---|---|---|

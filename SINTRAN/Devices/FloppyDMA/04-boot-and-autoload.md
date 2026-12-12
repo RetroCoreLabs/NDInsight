@@ -155,13 +155,13 @@ it to the host first page, where the ND-100 runs it from word 0:
 The captured ND-100 memory images for these two failure paths are preserved as front-panel
 `DEPOSIT` scripts in the Ghidra project folder — they are the ground truth for the operator-
 visible messages:
-- `E:\Dev\Repos\Ronny\RetroGhidra\N100-FLOPPY-3112\ND Code\Load_error.txt` — the
+- `RetroGhidra:N100-FLOPPY-3112\ND Code\Load_error.txt` — the
   "`** LOAD-ERROR: nn **`" image (oct 50 path).
-- `E:\Dev\Repos\Ronny\RetroGhidra\N100-FLOPPY-3112\ND Code\wrong_bootstrap.txt` — the
+- `RetroGhidra:N100-FLOPPY-3112\ND Code\wrong_bootstrap.txt` — the
   "`** WRONG BOOTSTRAP ! **`" image (oct 51 path).
-- `E:\Dev\Repos\Ronny\RetroGhidra\N100-FLOPPY-3112\ND Code\DEPOSIT 0 77400.txt` — a working
+- `RetroGhidra:N100-FLOPPY-3112\ND Code\DEPOSIT 0 77400.txt` — a working
   bootstrap memory image (octal words at octal addresses 0–310).
-- `E:\Dev\Repos\Ronny\RetroGhidra\N100-FLOPPY-3112\ND Code\convert.cs` — the helper that
+- `RetroGhidra:N100-FLOPPY-3112\ND Code\convert.cs` — the helper that
   turns captured Z80 fragments into ND-100 `DEPOSIT` lines (its embedded strings contain both
   the LOAD-ERROR and WRONG-BOOTSTRAP text).
 

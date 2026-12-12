@@ -291,4 +291,4 @@ modified.
 | No COSMOS "network number" field in this model | absence across ND-60.134 / driftsansvarlig / ND-210580 `[V-negative]` |
 
 **This file:**
-`E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\COSMOS-RE\XROUT-LAN-NEIGHBOUR-ROUTING-RE-2026-07-24.md`
+`SINTRAN\XMSG\DOC\COSMOS-RE\XROUT-LAN-NEIGHBOUR-ROUTING-RE-2026-07-24.md`

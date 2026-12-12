@@ -2,7 +2,7 @@
 
 **For:** the sintran/linker byte-carver.
 **From:** nd500x linker bring-up (2026-07-18).
-**This request:** `/mnt/e/Dev/Ronny/NDInsight/SINTRAN/ND500/CARVE-REQUEST-LINKER-LOAD-ERROR52-V4.md`
+**This request:** `SINTRAN/ND500/CARVE-REQUEST-LINKER-LOAD-ERROR52-V4.md`
 **Builds on:** CARVE-ANSWER-LINKER-LOAD-ERROR52-V3.md ("parameter too long").
 **Disassembly:** `/mnt/d/ND/500/nd-linker/linker-b01.dom.asm`.
 
@@ -72,6 +72,6 @@ CLEAN MON 0B LEAVE (no page fault). So the empty-terminator behaviour is right; 
   fixed at 70 & 64 independent of input length.
 
 ## nd500x refs
-- `/home/ronny/repos/nd500x/test/diag_linkdrive.c` (ND500X_WATCH_VA, KWATCH,
+- `nd500x:test/diag_linkdrive.c` (ND500X_WATCH_VA, KWATCH,
   BREAK_PC/BREAK_DUMP/BREAK_DUMPLEN). Run pinned from
-  `/home/ronny/repos/nd500x/build/link_sandbox/`.
+  `nd500x:build/link_sandbox/`.

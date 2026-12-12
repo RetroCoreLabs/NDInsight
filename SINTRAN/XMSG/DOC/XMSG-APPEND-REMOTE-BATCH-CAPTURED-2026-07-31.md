@@ -1,7 +1,7 @@
 # APPEND-REMOTE-BATCH captured — it is `*XFTRA`, and parameter 11 is the operation code
 
 **Date:** 2026-07-31
-**Capture:** `E:\Dev\Ronny\X25Emulator\pcap\append-remote-batch-102-to-100-2026-07-31.pcapng`
+**Capture:** `X25Emulator:pcap\append-remote-batch-102-to-100-2026-07-31.pcapng`
 **Machines:** two live RetroCore SINTRAN III K images, node 102 (`D102`) and node 100 (`D100`),
 linked by HDLC over TCP (`127.0.0.1:10362`). Both packs are `BIGDISK0-K-*.IMG`.
 **Command driven:** COSMOS File Transfer E02 on 102, `APPEND-REMOTE-BATCH` with

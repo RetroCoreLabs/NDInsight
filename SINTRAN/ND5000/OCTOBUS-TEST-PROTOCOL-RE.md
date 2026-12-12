@@ -381,7 +381,7 @@ uses string lengths up to [71ed]/2 - 6 words.
 
 ## 4b. Alignment vs ND-05.020.01 manual + ND-5800 microcode (added 2026-07-16)
 
-Cross-checked against `E:\Dev\Ronny\ND5000UC\manual\ND-05.020.01 EN ND-5000 Hardware
+Cross-checked against `nd5000uc:manual\ND-05.020.01 EN ND-5000 Hardware
 Description.md` (Appendix 2, Octobus Protocol v5, frame table ~line 10898-10959 + ACCP
 chapter ~line 3928) and the B30 microcode disassembly.
 
@@ -469,7 +469,7 @@ against the d080/d3cb constants above). Headlines [all V]:
 ## 5. Emulator context (why this matters)
 
 **IMPLEMENTED 2026-07-16** in RetroCore
-(E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\, uncommitted):
+(RetroCore:Emulated.HW\ND\CPU\NDBUS\, uncommitted):
 
 - `OctobusStationBase.SendMultibyteMessage` (NDBusOctobus.cs) - the verified
   envelope of section 3.1, one fabric frame per byte, source station in

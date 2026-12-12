@@ -1,7 +1,7 @@
 # NDIX-C as a second XMSG client - what it confirms, corrects, and cannot tell us
 
 **Date:** 2026-08-05
-**Tree examined:** `E:\Dev\Ronny\NDIX-C` (a Unix port for the ND-500 that talks XMSG)
+**Tree examined:** `ndix-c` (a Unix port for the ND-500 that talks XMSG)
 
 NDIX-C is the only **independent** XMSG client we have besides the wire captures. That makes
 it worth reading. It is also a 1987 third-party client, so the rule applied throughout this
@@ -20,13 +20,13 @@ there is no relative way to name it. Links to files inside this repository stay 
 
 The two richest files are easy to miss:
 
- - `E:\Dev\Ronny\NDIX-C\kernel\MASTER\if\xmsg.h` - function codes, option masks, XROUT
+ - `ndix-c:kernel\MASTER\if\xmsg.h` - function codes, option masks, XROUT
    services and error codes, all written as **C octal literals**.
- - `E:\Dev\Ronny\NDIX-C\baseline\bin\cps\` - a complete userland `*XFTRA` file-transfer
+ - `ndix-c:baseline\bin\cps\` - a complete userland `*XFTRA` file-transfer
    client. This is the closest thing in the tree to what our C# does. `sucps.c` is a second
    copy of the same code.
- - `E:\Dev\Ronny\NDIX-C\kernel\MASTER\if\xg.c` - the driver.
- - `E:\Dev\Ronny\NDIX-C\kernel\MASTER\machine\if.h` - the ND-500 front-end call packets.
+ - `ndix-c:kernel\MASTER\if\xg.c` - the driver.
+ - `ndix-c:kernel\MASTER\machine\if.h` - the ND-500 front-end call packets.
 
 **Number-base trap.** Every code in `xmsg.h` is a C octal literal. `060` is **48**, not 60.
 Two independent cross-checks confirm the octal reading: `XFRRE 051` = 41 and `XETHER 055` = 45
@@ -38,7 +38,7 @@ both line up with our own table.
 
 ### 1a. The `*XFTRA` parameter set and wire order
 
-`E:\Dev\Ronny\NDIX-C\baseline\bin\cps\xmsg.c:493-547` appends parameters in this order:
+`ndix-c:baseline\bin\cps\xmsg.c:493-547` appends parameters in this order:
 
 ```
 1, 2, 12, 13, 8, 9, 10, 11
@@ -209,8 +209,8 @@ with ND-500 instruction semantics, never ND-100 ones.
 
 Read directly while writing this document, and safe to rely on:
 
- - `E:\Dev\Ronny\NDIX-C\kernel\MASTER\if\xmsg.h:76-124`
- - `E:\Dev\Ronny\NDIX-C\baseline\bin\cps\xmsg.c:489-550`, and the `FSIZ` / `depas`
+ - `ndix-c:kernel\MASTER\if\xmsg.h:76-124`
+ - `ndix-c:baseline\bin\cps\xmsg.c:489-550`, and the `FSIZ` / `depas`
    definitions in `xmsg.c` and `sucps.c`
  - `XMSG-PL-VALUES-L.INCL` and `XMSG-VALUES-L.SYMB` - the function table, the option bits,
    and the three error bases

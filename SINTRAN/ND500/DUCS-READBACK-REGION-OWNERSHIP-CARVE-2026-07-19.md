@@ -1,9 +1,9 @@
 # DUCS read-back: region-23 / region-25 ownership carve (2026-07-19)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\DUCS-READBACK-REGION-OWNERSHIP-CARVE-2026-07-19.md`
+**Full path:** `SINTRAN\ND500\DUCS-READBACK-REGION-OWNERSHIP-CARVE-2026-07-19.md`
 
 Primary source (every octal address below is a word-address inside this segment, base 40000B):
-`E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\segments-ref\030-S3SM5\030-S3SM5.asm`
+`tools\sintran-segment-carver\versions\L-VSX-500\re\segments-ref\030-S3SM5\030-S3SM5.asm`
 
 Grade: **[V]** = byte-cited in the disassembly · **[I]** = inferred from the code logic · **[UNVERIFIED]** = could not confirm.
 

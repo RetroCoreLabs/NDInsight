@@ -7,9 +7,9 @@ replacing the modern flat screens from the Brick Project Studio pack.
 
 | File | What |
 |---|---|
-| `E:\Dev\Ronny\NDInsight\Hardware\3D-Models\ND246-Terminal.FCStd` | FreeCAD source, 11 objects |
-| `E:\Dev\Ronny\NDInsight\Hardware\3D-Models\ND246-Terminal.obj` | Unity mesh, 21124 tris, full mm |
-| `E:\Dev\Ronny\NDInsight\Hardware\3D-Models\ND246-Terminal.mtl` | Colours (one material per object) |
+| `Hardware\3D-Models\ND246-Terminal.FCStd` | FreeCAD source, 11 objects |
+| `Hardware\3D-Models\ND246-Terminal.obj` | Unity mesh, 21124 tris, full mm |
+| `Hardware\3D-Models\ND246-Terminal.mtl` | Colours (one material per object) |
 
 NOT yet committed to git. NOT yet imported into the Unity project.
 
@@ -35,12 +35,12 @@ mechanical dimensions):
 - Screen: 15 inch CRT, text area 260 x 195 mm, green text on dark green.
 
 Sources (local files):
-- `E:\Dev\Ronny\mirror-sintran-com\mirror\library\libpdpi\ND-246-A1-EN.pdf`
+- `sintran.com mirror:mirror\library\libpdpi\ND-246-A1-EN.pdf`
   (page 1 photo = the look; page 3 = dimensions)
-- `E:\Dev\Ronny\mirror-sintran-com\mirror\library\libother\TDV-2215-01-EN.pdf`
-- Keyboard colour photo: `E:\Dev\Ronny\RetroTerm\spec\TDV2200\kbd-ND246-1.jpeg`
+- `sintran.com mirror:mirror\library\libother\TDV-2215-01-EN.pdf`
+- Keyboard colour photo: `RetroTerm:spec\TDV2200\kbd-ND246-1.jpeg`
 - Whole terminal spec corpus (protocol, ROM disassembly, per-key pixel
-  widths): `E:\Dev\Ronny\RetroTerm\spec\`
+  widths): `RetroTerm:spec\`
 
 ## Model contents (objects and colours)
 
@@ -64,14 +64,14 @@ Key colour split matches the real ND-246 keyboard photo.
 - Bezel recess size (340x280), vent slot field, neck column cross-section.
 - Key row placement and counts per block (the photo layout, simplified:
   round cylinder keycaps at 19 mm pitch; real per-key widths exist in
-  `E:\Dev\Ronny\RetroTerm\spec\Keyboards\KeyBoard-Size-ND246.md` if a
+  `RetroTerm:spec\Keyboards\KeyBoard-Size-ND246.md` if a
   true-layout keyboard is ever wanted).
 - No coiled keyboard cable modelled.
 
 ## Next steps (not done)
 
 1. Commit the three files to git (NDInsight repo).
-2. Copy .obj+.mtl into `E:\Dev\Ronny\UnityDev\NorskData\Assets\Models`,
+2. Copy .obj+.mtl into `Assets\Models` of the NorskData Unity project (UnityDev),
    place one on each office desk, remove/hide the flat screens.
 3. Optional later: emissive green screen material in Unity, or a live
    RetroTerm texture on the screen quad.

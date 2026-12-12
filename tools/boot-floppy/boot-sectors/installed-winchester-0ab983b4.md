@@ -7,7 +7,7 @@ cross-media comparison live in `../DISC-BOOT-SECTOR-ANATOMY.md`.
 
 Extracted from the base64 constant `WinchesterB64` in
 
-`E:\Dev\Ronny\RetroFS\src\RetroFS.NDFS\Creation\NdfsBootBlobs.cs`
+`RetroFS:src\RetroFS.NDFS\Creation\NdfsBootBlobs.cs`
 
 (the RetroFS source comment names the donor drive).
 

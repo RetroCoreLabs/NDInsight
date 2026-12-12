@@ -1146,7 +1146,7 @@ These are the zero-initialised variables, buffers and tables the swapper fills a
 ### 6.3 The run-time stack is proven, not inferred
 
 The `INIT` instruction's documented format
-(`/home/ronny/repos/nd500x/docs/instructions/asm/init.md`) is
+(`nd500x:docs/instructions/asm/init.md`) is
 `INIT <bottom_of_stack>, <main_demand>, <total_demand>`. Line 16 of the listing reads:
 
 ```
@@ -1177,7 +1177,7 @@ The prior analysis (`SINTRAN/ND500/old/SWAPPER-K01-ANALYSIS.md`, section 9) stat
 > RPHS/WPHS for page moves. No IOX/interface-register access on the ND-500 side"
 
 **The listing contradicts this.** There are three `RIOM` instructions. Per
-`/home/ronny/repos/nd500x/docs/instructions/asm/riom.md`, `RIOM` is
+`nd500x:docs/instructions/asm/riom.md`, `RIOM` is
 **Read I/O Processor Memory** - a supervisor-only DMA that "copies data from the I/O
 processor (ND-100) memory to ND-500 memory through the ND-500 interface ... allows the
 ND-500 to access private ND-100 memory that is not directly addressable by the ND-500",

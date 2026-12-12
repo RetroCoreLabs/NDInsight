@@ -1,6 +1,6 @@
 # ND-5800 Microcode: ACCP / Octobus Routine Catalog
 
-**Source binaries**: `E:\Dev\Ronny\ND5000UC\docs\MC\MICRO-5800-B30.DATA` (+ `.LABE`), disassemblies `E:\Dev\Ronny\ND5000UC\microcode\MICRO-5800-B30.md` (work mode 500, primary) and `MICRO-5800-A30.md` (work mode 406). All addresses **octal**. **[V]** = read from the listing, **[I]** = interpretation. Companion to `OCTOBUS-ND100-ND5000-REFERENCE.md` in this folder.
+**Source binaries**: `nd5000uc:docs\MC\MICRO-5800-B30.DATA` (+ `.LABE`), disassemblies `nd5000uc:microcode\MICRO-5800-B30.md` (work mode 500, primary) and `MICRO-5800-A30.md` (work mode 406). All addresses **octal**. **[V]** = read from the listing, **[I]** = interpretation. Companion to `OCTOBUS-ND100-ND5000-REFERENCE.md` in this folder.
 
 Only 23 microwords in B30 touch the ACCP registers directly, through four special operands:
 

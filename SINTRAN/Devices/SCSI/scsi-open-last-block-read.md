@@ -8,7 +8,7 @@ from bytes). Assume nothing that is not tagged VERIFIED.
 
 **Evidence source:** full ND-100 opcode+register execution trace of
 `@ENTER-DIRECTORY,,DISC-SCSI-1,0` on **SINTRAN III VSX/500 version K**, captured to
-`C:\Users\ronny\AppData\Local\trace\file-trace.txt` (438,631 lines; `Opcodes;` lines carry
+`%LOCALAPPDATA%\trace\file-trace.txt` (438,631 lines; `Opcodes;` lines carry
 `X B A D T L` registers in octal, interleaved with `Device;` `[SCSI-TRACE]` lines). Version
 confirmed K by byte-matching the running code at `035766` (`135106`) to the carved
 `versions/K-VSX-500/segments/006-S3FS.bin`.

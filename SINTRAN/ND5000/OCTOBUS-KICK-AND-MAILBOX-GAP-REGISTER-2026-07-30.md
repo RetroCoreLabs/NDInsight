@@ -55,7 +55,7 @@ bit 15 clear, while `ST0PSYS` polls the cell for **zero**.
 
 Resolved by **running the real microcode** (`MICRO-5800-B30.DATA`) from `OCB_KICK03` with
 `X5CLR = 0o77`, in the new test
-`E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.CPU.ND5000\tests\MailboxClrKickTests.cs`.
+`RetroCore:Nuget\HackerCorpLabs.Emulation.CPU.ND5000\tests\MailboxClrKickTests.cs`.
 The write trace is unambiguous:
 
 ```
@@ -1289,5 +1289,5 @@ Remaining, in order:
 - `SINTRAN/NPL-SOURCE/SYMBOLS/L07/N500-SYMBOLS.SYMB.TXT` - `X5CPU=4 X5ACT=5 X5PRO=6 X5CLR=0o10 X5CCL=0o11`, `MPACT=1`, `5ALIV=0o15`
 - `SINTRAN/ND5000/ND5800-MICROCODE-ACCP-OCTOBUS-CATALOG.md` - `OCB_DEC_K` table, kick handlers, `OCB_CLNUP`
 - `MICRO-5800-B30.DATA` + `MICRO-5800-B30.LABE` (in `RetroCore\Nuget\HackerCorpLabs.Emulation.CPU.ND5000\tests\MC\`) - executed oracle + label xref
-- `E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.CPU.ND5000\tests\MailboxClrKickTests.cs` - the executed kick-3 / kick-6 tests
-- `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\OctobusND5000Station.cs:1330-1367` - the kick handler as it stands
+- `RetroCore:Nuget\HackerCorpLabs.Emulation.CPU.ND5000\tests\MailboxClrKickTests.cs` - the executed kick-3 / kick-6 tests
+- `RetroCore:Emulated.HW\ND\CPU\NDBUS\OctobusND5000Station.cs:1330-1367` - the kick handler as it stands

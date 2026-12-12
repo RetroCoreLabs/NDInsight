@@ -9,7 +9,7 @@
 (`…\SINTRAN\XMSG\DOC\XMSG-PROTOCOL.md`, `…\SINTRAN\TAD\TAD-Message-Formats.md`) ·
 `[INF]` = inferred, not yet byte-proven.
 
-> Instruction semantics checked against `E:\Dev\Ronny\nd100-markdown\docs\cpu_documentation.md`.
+> Instruction semantics checked against `nd100-markdown:docs\cpu_documentation.md`.
 > Companion note: this program is one endpoint; the on-wire bytes it produces are specified
 > in the `[DOC]` files, which this analysis anchors to the actual code.
 

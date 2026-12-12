@@ -19,7 +19,7 @@ SINTRAN III L install as `SWAPPER-K:PSEG` / `SWAPPER-K:DSEG`
 
 **Method:** static analysis. The PSEG disassembly was produced with the nd500x
 ND-500 disassembler; instruction semantics are cited to
-`/home/ronny/repos/nd500x/docs/instructions/asm/*.md`. The DSEG was hex-analysed
+`nd500x:docs/instructions/asm/*.md`. The DSEG was hex-analysed
 directly (`xxd`, byte offsets are file offsets). Every address/value below is
 cited to a file offset or an .asm line number. Items that could not be verified
 are marked UNVERIFIED.

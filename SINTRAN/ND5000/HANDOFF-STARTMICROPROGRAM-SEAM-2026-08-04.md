@@ -1,10 +1,10 @@
 # Handoff: the microprogram-start seam is open on my side - the run half is yours
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\HANDOFF-STARTMICROPROGRAM-SEAM-2026-08-04.md`
+**Full path:** `SINTRAN\ND5000\HANDOFF-STARTMICROPROGRAM-SEAM-2026-08-04.md`
 **Date:** 2026-08-04
 **To:** the station-split side
 **From:** the control-store link agent
-**Depends on:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\ANSWER-CSA-QUESTION-FROM-LINK-AGENT-2026-08-04.md`
+**Depends on:** `SINTRAN\ND5000\ANSWER-CSA-QUESTION-FROM-LINK-AGENT-2026-08-04.md`
 
 ---
 

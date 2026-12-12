@@ -90,7 +90,7 @@ Verified 2026-07-31 in the `nd500x` C emulator: [verified]
 - Because it never reads, **device 0 (command buffer) vs device 1 (terminal)
   does not apply to this program** — see the shared note on the two input
   devices in
-  [`E:\Dev\Ronny\ND500UC\docs\DOM-PROGRAM-IO-REFERENCE.md`](../../../../../ND500UC/docs/DOM-PROGRAM-IO-REFERENCE.md)
+  [`ND500UC:docs\DOM-PROGRAM-IO-REFERENCE.md`](../../../../../ND500UC/docs/DOM-PROGRAM-IO-REFERENCE.md)
   section 3. Typing anything after `CPU-STAT` on the command line is simply
   ignored. [inferred — no code path consumes it]
 
@@ -124,7 +124,7 @@ Verified 2026-07-31 in the `nd500x` C emulator: [verified]
   programs measured on this project (2.6 s wall in the one run that
   completed, `corpus701`) — though it is not the single fastest: PLANC-500-G00
   completed in 0.3 s in the same table. [measured,
-  `E:\Dev\Ronny\ND5000UC\BUGS.md` corpus701 table] Use it as the "does the
+  `nd5000uc:BUGS.md` corpus701 table] Use it as the "does the
   octobus/MON-forwarding path work at all" smoke test before trying a
   program with real I/O.
 - All MON calls it makes are **forwarded** to real SINTRAN — none are
@@ -175,7 +175,7 @@ Verified 2026-07-31 in the `nd500x` C emulator: [verified]
   is itself an open, documented question in `BUGS.md` (B1/B23) — treat any
   single run's silence as inconclusive, not as proof CPU-STAT is broken, but
   do not read it as proof CPU-STAT reliably completes either.** [measured,
-  `E:\Dev\Ronny\ND5000UC\BUGS.md` B1 and B23]
+  `nd5000uc:BUGS.md` B1 and B23]
 - Beyond the output-timing question above, there are **no known program-level
   errors** for CPU-STAT — no failed opens, no parked reads, no traps — in any
   measured run. [measured, `BUGS.md`]

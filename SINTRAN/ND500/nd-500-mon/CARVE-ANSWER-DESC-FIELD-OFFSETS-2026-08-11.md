@@ -61,7 +61,7 @@ Segment entries are a linked list, not an indexed array. The head of the list is
 owning domain entry (`016412B  LDD ,X 0` off the domain buffer `037651B`, same treatment).
 
 **Verified against the real file bytes (2026-08-11, this session).** Walked the structure with
-a script over `E:\Dev\Ronny\ND500UC\Floppy\210319H02-XX-01D\description-file.desc` (the vendor
+a script over `ND500UC:Floppy\210319H02-XX-01D\description-file.desc` (the vendor
 floppy's own copy) and the two copies under WSL `~/ND500USERS/`:
 
 - Domain entries found exactly where `56*i + 256*(i div 32 + 1)` says: `SCRATCH-DOMAIN'` at

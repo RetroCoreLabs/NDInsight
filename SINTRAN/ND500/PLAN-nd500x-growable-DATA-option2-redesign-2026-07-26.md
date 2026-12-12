@@ -1,10 +1,10 @@
 # PLAN — nd500x growable seg-0/1 DATA, Option 2 redesign
 
-**File:** `/mnt/e/Dev/Ronny/NDInsight/SINTRAN/ND500/PLAN-nd500x-growable-DATA-option2-redesign-2026-07-26.md`
+**File:** `SINTRAN/ND500/PLAN-nd500x-growable-DATA-option2-redesign-2026-07-26.md`
 **Date:** 2026-07-26
 **Author task:** design (not implement) a >1 MB-capable seg-0/1 DATA mapping that is byte-identical to the proven-good PS_ASI path for the real NC compiler.
-**Main tree (read-only, NOT modified):** `/home/ronny/repos/nd500x`
-**Oracles run for evidence:** `/home/ronny/repos/nd500x-good/build/bin/nd500x` (aa5cd5e, GOOD), `/home/ronny/repos/nd500x-allocdbg/build/bin/nd500x` (951237d-equiv, BAD, env `ND500X_ALLOCDBG`).
+**Main tree (read-only, NOT modified):** `~/repos/nd500x`
+**Oracles run for evidence:** `nd500x-good:build/bin/nd500x` (aa5cd5e, GOOD), `nd500x-allocdbg:build/bin/nd500x` (951237d-equiv, BAD, env `ND500X_ALLOCDBG`).
 
 ---
 
@@ -26,11 +26,11 @@ I confirmed by reading both trees that the **only** good-vs-bad difference is th
 - `nd500x-good` `src/ndlib/ndlib_dom_loader.c` builds seg-0/1 DATA as **PS_ASI single-level + `DATA_GROWTH_RESERVE_PAGES` (512) contiguous reserve** (good tree lines 454–480), and aliases seg-0 to seg-1's PS_ASI PST via a plain data capability.
 - `nd500x-good` `src/cpu/nd500_segment_alloc.c` **already contains** the full PS_ADI growable MON path (`grow_on_fault`, `watermark_alloc_page`, `alloc_backed_segment`, `nd500_mmu_set_pst_entry(..., PS_ADI, ...)` at good line 447). So the MON-connected / scratch segments (seg 2, 4, 11 …) are PS_ADI-growable **in BOTH builds**.
 
-Therefore the seg-4 read-before-write-zeroed event that the prior experiment flagged (`va=0x246C3438`, `/tmp/.../scratchpad/allocdbg.log:600`) is **identical in GOOD and BAD** and is *not* the divergence. The regression `951237d` changed *only* the DOM seg-0/1 DATA path (PS_ASI+reserve → `nd500_segment_adopt_growable_data` + `nd500_segment_register_growable_alias`). The current main-tree HEAD `/home/ronny/repos/nd500x/src/ndlib/ndlib_dom_loader.c:409–529` is the Option-1 stopgap that restored PS_ASI+reserve.
+Therefore the seg-4 read-before-write-zeroed event that the prior experiment flagged (`va=0x246C3438`, `/tmp/.../scratchpad/allocdbg.log:600`) is **identical in GOOD and BAD** and is *not* the divergence. The regression `951237d` changed *only* the DOM seg-0/1 DATA path (PS_ASI+reserve → `nd500_segment_adopt_growable_data` + `nd500_segment_register_growable_alias`). The current main-tree HEAD `nd500x:src/ndlib/ndlib_dom_loader.c:409–529` is the Option-1 stopgap that restored PS_ASI+reserve.
 
 ### 1.2 The decisive observation (logged, reproduced twice)
 
-Running GOOD (`/home/ronny/repos/nd500x-good/build/bin/nd500x`) with the repro emits, and still reaches a clean NC termination:
+Running GOOD (`nd500x-good:build/bin/nd500x`) with the repro emits, and still reaches a clean NC termination:
 
 ```
 [MMU] TRAP: PS_ASI page fault! L1=34 must be 0! vaddr=0x02200000
@@ -110,7 +110,7 @@ Byte-identical-to-NC reduces to two concrete, testable facts against the aa5cd5e
 
 All changes are in the two files the bug report scopes; **no MMU-core change is required** — the PS_ADI L1/L2-invalid paths already call `trap_page_fault` when `grow_on_fault` declines (`nd500_mmu.c:523–558`, `574–593`).
 
-**Change site 1 — `/home/ronny/repos/nd500x/src/cpu/nd500_segment_alloc.c`: add a non-growable, bounded PS_ADI DATA builder.**
+**Change site 1 — `nd500x:src/cpu/nd500_segment_alloc.c`: add a non-growable, bounded PS_ADI DATA builder.**
 Add a sibling to `nd500_segment_adopt_growable_data` (current lines 241–293), e.g. `nd500_segment_map_bounded_data(cpu, m, domain, segment, psn, data_phys_base, data_pages, reserve_pages, watermark_floor_base)`, that:
 1. `watermark_init` + raise `g_next_free_pfn` above `watermark_floor_base` (reuse lines 250–254).
 2. Allocate the L1 table page (`watermark_alloc_page`, line 263).
@@ -123,7 +123,7 @@ Return the L1 PFN so the alias (below) can share it.
 **Change site 2 — same file: do NOT register seg-0/1 as growable.**
 `nd500_segment_register_growable_alias` (lines 304–324) must **not** be used for the seg-0→seg-1 DATA alias. The alias becomes a plain shared PST/data-capability (see change site 3). Leaving seg-0/1 out of `g_growable` is what preserves the trap.
 
-**Change site 3 — `/home/ronny/repos/nd500x/src/ndlib/ndlib_dom_loader.c`: replace the PS_ASI DATA block and the alias.**
+**Change site 3 — `nd500x:src/ndlib/ndlib_dom_loader.c`: replace the PS_ASI DATA block and the alias.**
 - Replace the per-segment PS_ASI DATA block (current HEAD lines 462–506) with a call to `nd500_segment_map_bounded_data(...)` for each `has_data` segment, passing `reserve_pages = DATA_RESERVE_PAGES` (see §3.4). Keep PROG segments PS_ASI (unchanged, lines 429–457) — only DATA changes.
 - Replace the FORTRAN alias (current HEAD lines 520–526) so seg-0's data capability points at **seg-1's PS_ADI PST index** (share the same two-level tables), via `nd500_mmu_set_data_capability(cpu, domain, 0, seg1_psn | DC_WRP)` — a plain capability alias, **not** `register_growable_alias`. Because seg-0/1 are absent from `g_growable`, `0x02200000` (seg field 0) faults exactly as today.
 - The removed "PS_ADI growable pass-2" comment (lines 528–529) is dropped.
@@ -165,7 +165,7 @@ Return the L1 PFN so the alias (below) can share it.
 
 To positively pin the instruction-aligned first divergent data read (the experiment's still-open item):
 
-1. In the **allocdbg copy only** (`/home/ronny/repos/nd500x-allocdbg`), env-gate a print of `cpu->instruction_count` on (a) every seg-0/1 `grow_on_fault` resolution and (b) every `trap_page_fault` for segment 0/1. Rebuild only that copy.
+1. In the **allocdbg copy only** (`~/repos/nd500x-allocdbg`), env-gate a print of `cpu->instruction_count` on (a) every seg-0/1 `grow_on_fault` resolution and (b) every `trap_page_fault` for segment 0/1. Rebuild only that copy.
 2. Add the same instruction-count print to a throwaway instrumented copy of `nd500x-good` at its PS_ASI `L1!=0` trap (`nd500_mmu.c:471`).
 3. Run both with the repro; confirm the seg-0 `0x02200000` event fires at the **same** instruction count in both, and that it equals the bug report's divergence point (`~1,196,939`). Expected: GOOD prints the trap, BAD prints the grow, at the same instruction — which upgrades Q2 from inferred to verified.
 
@@ -177,10 +177,10 @@ This was **not** run here because the mechanism is already established by conver
 
 | File (absolute) | Location | Change |
 |---|---|---|
-| `/home/ronny/repos/nd500x/src/cpu/nd500_segment_alloc.c` | new fn near lines 241–293 | Add `nd500_segment_map_bounded_data()` — PS_ADI, adopt data + eager contiguous zeroed reserve, **no `g_growable` entry** |
-| `/home/ronny/repos/nd500x/src/cpu/nd500_segment_alloc.c` | lines 304–324 | Do **not** call `register_growable_alias` for seg-0/1 |
-| `/home/ronny/repos/nd500x/src/ndlib/ndlib_dom_loader.c` | lines 462–506 | Replace PS_ASI DATA block with a call to the new bounded PS_ADI builder |
-| `/home/ronny/repos/nd500x/src/ndlib/ndlib_dom_loader.c` | lines 520–526 | seg-0 alias = plain shared DC to seg-1's PS_ADI PST (not growable) |
-| `/home/ronny/repos/nd500x/src/cpu/nd500_mmu.c` | 471–475, 519–558, 574–593 | **No change** — existing trap-on-decline behavior is exactly what we want |
+| `nd500x:src/cpu/nd500_segment_alloc.c` | new fn near lines 241–293 | Add `nd500_segment_map_bounded_data()` — PS_ADI, adopt data + eager contiguous zeroed reserve, **no `g_growable` entry** |
+| `nd500x:src/cpu/nd500_segment_alloc.c` | lines 304–324 | Do **not** call `register_growable_alias` for seg-0/1 |
+| `nd500x:src/ndlib/ndlib_dom_loader.c` | lines 462–506 | Replace PS_ASI DATA block with a call to the new bounded PS_ADI builder |
+| `nd500x:src/ndlib/ndlib_dom_loader.c` | lines 520–526 | seg-0 alias = plain shared DC to seg-1's PS_ADI PST (not growable) |
+| `nd500x:src/cpu/nd500_mmu.c` | 471–475, 519–558, 574–593 | **No change** — existing trap-on-decline behavior is exactly what we want |
 
-Header prototype for the new builder goes in `/home/ronny/repos/nd500x/src/cpu/nd500_mmu.h` next to the existing `nd500_segment_adopt_growable_data` declaration (lines 211–225).
+Header prototype for the new builder goes in `nd500x:src/cpu/nd500_mmu.h` next to the existing `nd500_segment_adopt_growable_data` declaration (lines 211–225).

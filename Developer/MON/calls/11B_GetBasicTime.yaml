@@ -101,7 +101,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: implemented
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_11B_GetBasicTime.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_11B_GetBasicTime.c
   last_updated: '2026-07-17'
 
   note: >-
@@ -138,7 +138,7 @@ emulation:
         TUSED, 143B RSIO, 422B GSWSP, 41B ROBJE, 76B SETBS, 62B RMAX, 73B SMAX,
         504B DVOUTS, 503B DVINST) before printing its banner and "Cat-500:"
         prompt. No dependence on the actual value has been observed.
-      note: 'Source: /home/ronny/repos/nd500x/docs/CAT500_UECOM_CSHARP_HANDOFF.md Part C.'
+      note: 'Source: nd500x/docs/CAT500_UECOM_CSHARP_HANDOFF.md Part C.'
     - caller: PLANC-500 probe MC29 (nd-lang), SINTRAN III VSX/500 L on nd100x with its emulated ND-5000 (lane
         2)
       note: 'Measured under SINTRAN III VSX/500 L on nd100x with its ND-5000 (lane 2), PLANC-500 through #MON_P,
@@ -210,9 +210,9 @@ emulation:
         dd if=044-S3IDPIT.bin bs=1 skip=1842 count=2 -> 41 e7.
 
   sources:
-    - doc: '/mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/11B-GetBasicTime/README.md'
+    - doc: 'tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/11B-GetBasicTime/README.md'
       note: 'Dispatch chain + TIME worker, byte-verified.'
-    - doc: /home/ronny/repos/nd500x/docs/MON_CSHARP_SYNC_HANDOFF.md
+    - doc: nd500x/docs/MON_CSHARP_SYNC_HANDOFF.md
       note: 'PART C - the LONGINT/pinned-clock correction, audited, not applied.'
 calling:
   nd100:

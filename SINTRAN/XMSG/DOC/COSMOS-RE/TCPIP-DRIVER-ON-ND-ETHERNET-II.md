@@ -471,6 +471,6 @@ the host put there. That distinguishes the two paths directly, without needing a
 
 ## Related
 
-- `E:\Dev\Repos\Ronny\RetroCore\DOCS\ND_EthernetII_HLE_SEAM_CONTRACT_2026-07-26.md`
-- `E:\Dev\Repos\Ronny\RetroCore\DOCS\ND_EthernetII_DIX_TCPIP_PLAN_2026-07-27.md`
-- `E:\Dev\Ronny\NDInsight\Installation\Communication\Ethernet\x\stripped\docs\PIOC-OS\` - the RTOS
+- `RetroCore:DOCS\ND_EthernetII_HLE_SEAM_CONTRACT_2026-07-26.md`
+- `RetroCore:DOCS\ND_EthernetII_DIX_TCPIP_PLAN_2026-07-27.md`
+- `Installation\Communication\Ethernet\x\stripped\docs\PIOC-OS\` - the RTOS

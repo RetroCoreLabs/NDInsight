@@ -23,7 +23,7 @@ listing shown below. Anything not traceable is marked ASSUMPTION or UNVERIFIED.
 
 **FOUND.** The distribution floppy image is:
 
-    C:\Users\ronny\Downloads\ND-disk-00042.img      (1,310,720 bytes)
+    %USERPROFILE%\Downloads\ND-disk-00042.img      (1,310,720 bytes)
 
 Verified by reading its volume label and file list with ndtool (read-only `-t` mode, run
 2026-07-28):
@@ -47,7 +47,7 @@ product 210319 revision H02 media.
 
 **NOT FOUND**: the prerequisite Backup System floppy `210337I04-XX-01D`. The live-session document
 records it as `ND-disk-00081.img`, but no file of that name exists in
-`C:\Users\ronny\Downloads` or anywhere under `F:\ND` as of 2026-07-28. Its absence does not block
+`%USERPROFILE%\Downloads` or anywhere under `F:\ND` as of 2026-07-28. Its absence does not block
 the installation on THIS image, because the Backup System is already installed on the pack
 (see section 3).
 
@@ -58,15 +58,15 @@ images shipped alongside the L image (`F:\ND\SINTRAN-L - 2026\FLOPPY\`) are
 
 **Repo references to product 210319** (documentation, not media):
 
-- `E:\Dev\Ronny\NDInsight\Installation\INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md`
-- `E:\Dev\Ronny\NDInsight\Installation\Installation-Description\ND-211049-1-EN.md`
+- `Installation\INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md`
+- `Installation\Installation-Description\ND-211049-1-EN.md`
   (lists 210319 LINKAGE-LOADER for ND-500 as a required product)
-- `E:\Dev\Ronny\NDInsight\Installation\Installation-Description\ND-210895-2-EN.md`
+- `Installation\Installation-Description\ND-210895-2-EN.md`
   (lists `210319H` LINKAGE-LOADER for ND-500)
-- `E:\Dev\Ronny\NDInsight\Installation\Installation-Description\ND-211114-1-EN.md`
+- `Installation\Installation-Description\ND-211114-1-EN.md`
   (requires Linkage Loader version H or later)
-- `E:\Dev\Ronny\NDInsight\Installation\Installation-Description\ND-895067-2-EN.md`
-- `E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-500-MON-SETUP-AND-OPERATIONS-GUIDE.md`
+- `Installation\Installation-Description\ND-895067-2-EN.md`
+- `Reference-Manuals\500\ND-500-MON-SETUP-AND-OPERATIONS-GUIDE.md`
 
 ---
 
@@ -185,7 +185,7 @@ running `@ND-500` is required, so nothing is claimed here.
 
 ### 5.0 Mount the distribution floppy
 
-In the emulator, attach `C:\Users\ronny\Downloads\ND-disk-00042.img` to a floppy unit, then in
+In the emulator, attach `%USERPROFILE%\Downloads\ND-disk-00042.img` to a floppy unit, then in
 SINTRAN, logged in as SYSTEM:
 
 ```
@@ -284,12 +284,12 @@ Status of route B: derived from manual ND-60.136.04A sections 6.1.8, 8.1.1, 8.1.
 
 `ndtool` can write files straight into the `.img`, which sidesteps the floppy device entirely.
 
-    E:\Dev\Ronny\norskdata-ndfs\ndfs-c\build-win\ndtool.exe
+    norskdata-ndfs:ndfs-c\build-win\ndtool.exe
 
 Extract from the floppy, then put into the pack. **The emulator must be STOPPED** while writing.
 
 ```
-ndtool.exe -x -o C:\<somewhere>\nll C:\Users\ronny\Downloads\ND-disk-00042.img
+ndtool.exe -x -o C:\<somewhere>\nll %USERPROFILE%\Downloads\ND-disk-00042.img
 
 ndtool.exe --put C:\<somewhere>\nll\LINKAGE-LOAD-H02.PSEG DOMAIN-USER/LINKAGE-LOAD-H02:PSEG "F:\ND\SINTRAN-L - 2026\HDD\BIGDISK0-L.IMG"
 ndtool.exe --put C:\<somewhere>\nll\LINKAGE-LOAD-H02.DSEG DOMAIN-USER/LINKAGE-LOAD-H02:DSEG "F:\ND\SINTRAN-L - 2026\HDD\BIGDISK0-L.IMG"
@@ -451,5 +451,5 @@ All of these are real errors recorded in
 
 **Document created**: 2026-07-28
 **Method**: `sintran-install` skill, repo documents cited inline, and read-only `ndtool` listings
-of `C:\Users\ronny\Downloads\ND-disk-00042.img` and
+of `%USERPROFILE%\Downloads\ND-disk-00042.img` and
 `F:\ND\SINTRAN-L - 2026\HDD\BIGDISK0-L.IMG`.

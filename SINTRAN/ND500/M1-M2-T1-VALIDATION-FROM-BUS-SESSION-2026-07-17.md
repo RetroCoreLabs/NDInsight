@@ -1,6 +1,6 @@
 # M1/M2/T1 validation - from the bus-interface session
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\M1-M2-T1-VALIDATION-FROM-BUS-SESSION-2026-07-17.md`
+**Full path:** `SINTRAN\ND500\M1-M2-T1-VALIDATION-FROM-BUS-SESSION-2026-07-17.md`
 **Reviewing:** RetroCore `14e4c6ab4` (M1 servicer side) + `c8cd1db92` (M1 CPU side + M2 + T1),
 branch ethernet-ii-controller-fixes.
 **Reviewer basis:** MP-P2-N500.NPL (DECOMESS/MCHANDEL/TRAPDECODER/5ACTSWAPPER/RFRRE),

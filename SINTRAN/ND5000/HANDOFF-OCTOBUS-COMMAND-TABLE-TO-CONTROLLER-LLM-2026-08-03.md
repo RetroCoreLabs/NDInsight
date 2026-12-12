@@ -9,7 +9,7 @@
 
 ## Start here
 
-**The table:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\ACCP-OCTOBUS-COMMAND-TABLE-2026-08-02.md`
+**The table:** `SINTRAN\ND5000\ACCP-OCTOBUS-COMMAND-TABLE-2026-08-02.md`
 Every one of the 46 arms with its code, octal, arm address, SINTRAN `CM*` symbol, command name and
 **the evidence for that name, per row**. Read the evidence column before trusting any row.
 

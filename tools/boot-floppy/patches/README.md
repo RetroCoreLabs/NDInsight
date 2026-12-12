@@ -1,6 +1,6 @@
 # Norsk Data SINTRAN III PATCH format
 
-Full path: `E:\Dev\Ronny\NDInsight\tools\boot-floppy\patches\README.md`
+Full path: `tools\boot-floppy\patches\README.md`
 
 Groundwork study: what an ND "SINTRAN III Patch" floppy actually contains, how a
 patch identifies *where* and *what* it changes, and how far that gets us towards

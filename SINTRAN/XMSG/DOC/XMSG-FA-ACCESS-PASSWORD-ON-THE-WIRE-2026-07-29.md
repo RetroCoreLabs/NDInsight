@@ -368,12 +368,12 @@ length. Not explained. Flagged rather than hand-waved.
 
 ## Provenance
 
-Capture: `E:\Dev\Ronny\X25Emulator\pcap\fa-access-secret-102-to-100-2026-07-29.pcapng`
+Capture: `X25Emulator:pcap\fa-access-secret-102-to-100-2026-07-29.pcapng`
 (128 payload frames, both links). Correct-password request = frame 9; wrong-password requests =
 frames 138 and 164.
 
 Fold algorithm:
-`E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\PASSWORD-ALGORITHM.md`
+`tools\sintran-segment-carver\versions\L-VSX-500\re\PASSWORD-ALGORITHM.md`
 (the implementation used here was self-checked against all three of its published vectors -
 `ORANGE`, `TIGER42`, `sky-9` - before being applied).
 

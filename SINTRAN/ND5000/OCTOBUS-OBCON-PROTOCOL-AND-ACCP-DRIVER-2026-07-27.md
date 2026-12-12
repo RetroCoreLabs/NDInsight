@@ -3,10 +3,10 @@
 **Date**: 2026-07-27, **substantially updated 2026-07-28** (sections 1a, 1b, 5c - the
 information byte is now decoded from documentation)
 **Documented sources**:
-- `E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-14001-1-EN DOMINO Standard Hardware Description.md`, chapter 4 "The OCTObus Adapter (OBA)" - the frame
-- `E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-05.017.01 EN ND-5000 HARDWARE MAINTENANCE.md`, chapter 3 "Octobus Communication" - **the information byte encoding**
+- `Reference-Manuals\500\ND-14001-1-EN DOMINO Standard Hardware Description.md`, chapter 4 "The OCTObus Adapter (OBA)" - the frame
+- `Reference-Manuals\500\ND-05.017.01 EN ND-5000 HARDWARE MAINTENANCE.md`, chapter 3 "Octobus Communication" - **the information byte encoding**
 
-**Carved source**: `E:\Dev\Ronny\NDInsight\Installation\Communication\OctobusAccp\eprom\octo.bin`
+**Carved source**: `Installation\Communication\OctobusAccp\eprom\octo.bin`
 
 The manual and the firmware agree, and that agreement is what makes this document usable.
 Where only one of the two supports a claim, it says so.
@@ -55,7 +55,7 @@ is not in this repository and carries no ND number in either manual's related-ma
 
 **It is no longer needed.** The encoding is documented in a different manual we already have:
 
-**`E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-05.017.01 EN ND-5000 HARDWARE MAINTENANCE.md`,
+**`Reference-Manuals\500\ND-05.017.01 EN ND-5000 HARDWARE MAINTENANCE.md`,
 chapter 3 "Octobus Communication", section 3.3 "Introduction to the protocol", 3.3.1 "Message
 format".**
 
@@ -487,7 +487,7 @@ itself, not a second card.
 ## 1f. MOCTOMD IS THE *DESTINATION* OMD - this reframes 1d [2026-07-31]
 
 A re-read of the NPL octobus builders in
-`E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\MP-P2-N500.NPL` corrects the field reading
+`SINTRAN\NPL-SOURCE\NPL\MP-P2-N500.NPL` corrects the field reading
 that section 1d used as its main counter-argument.
 
 There are **four** builders, not one, and they split cleanly by destination:
@@ -600,7 +600,7 @@ octobus receive path.
 
 **Locked by tests**: `ObconMessageTests.ReceiveFlags_Bit5IsTheBroadcastBitOfTheStartFrame` and
 `ObconMessageTests.StationRecord_LayoutMatchesTheStartHandler` in
-`E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.Chips.NorskData\tests\ObconMessageTests.cs`.
+`RetroCore:Nuget\HackerCorpLabs.Emulation.Chips.NorskData\tests\ObconMessageTests.cs`.
 
 ---
 
@@ -692,7 +692,7 @@ for class 3.
 
 ### Locked by tests
 
-In `E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.Machines.Accp\tests\AccpOctobusTraceTests.cs`:
+In `RetroCore:Nuget\HackerCorpLabs.Emulation.Machines.Accp\tests\AccpOctobusTraceTests.cs`:
 
 - `TraceCommand_SetsTheFlagTheOctobusPathReads` - the console command reaches 0x001143B4 both ways.
 - `Cmd3_IsAnAccpCommandChannelAndTheCardAnswers` - inbound CMD 3 is parsed as a command and answered.
@@ -1381,7 +1381,7 @@ Both behaviours are locked in as regression tests
 
 The ROM string table names the message classes itself, which is independent confirmation of
 section 1a. Offsets are into
-`E:\Dev\Ronny\NDInsight\Installation\Communication\OctobusAccp\eprom\octo.bin`.
+`Installation\Communication\OctobusAccp\eprom\octo.bin`.
 
 Console commands (offset 78679):
 
@@ -1483,7 +1483,7 @@ or a live MPM dump.
 
 ### XMSG is not on the octobus
 
-`E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-820026-1c-EN DOMINO and NUCLEUS Software
+`Reference-Manuals\500\ND-820026-1c-EN DOMINO and NUCLEUS Software
 Guide.md`, Figures 2 and 5, both place XMSG on the **ND-100 side**:
 
 ```
@@ -1670,7 +1670,7 @@ and 7 are refused, so losing the cross-check cannot pass unnoticed.
 
 ### Harness
 
-`E:\Dev\Repos\Ronny\RetroCore\Nuget\HackerCorpLabs.Emulation.Machines.Accp\tests\AccpMfBusControllerPeer.cs`
+`RetroCore:Nuget\HackerCorpLabs.Emulation.Machines.Accp\tests\AccpMfBusControllerPeer.cs`
 is a peer that answers the scan, and
 `...\tests\AccpMfBusDiscoveryTests.cs` holds the tests. Six pass; the three model-digit
 cases are `[Ignore]`d with the open item above as the stated reason rather than deleted.
@@ -1751,7 +1751,7 @@ correlation, not something either source states.
 
 **Added 2026-07-28.** Sections 1a and 1b rest on a second documented source:
 
-- `E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-05.017.01 EN ND-5000 HARDWARE MAINTENANCE.md`
+- `Reference-Manuals\500\ND-05.017.01 EN ND-5000 HARDWARE MAINTENANCE.md`
   - chapter 3 "Octobus Communication", especially 3.3 / 3.3.1 (message format), 3.4 (octobus
     hardware on the ND-5000 CPU), 3.6 (ACCP)
   - chapter 8, the `OCTOBUS-DRIVER`, `LIST-SUBPROC-TABLE`, `READ-OCTOBUS-RECEIVE` and

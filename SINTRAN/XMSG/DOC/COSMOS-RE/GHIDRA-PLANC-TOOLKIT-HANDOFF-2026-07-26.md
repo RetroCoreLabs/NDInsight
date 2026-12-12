@@ -2,7 +2,7 @@
 
 **Date**: 2026-07-26
 **Target**: ENCOS Ethernet controller 68000 firmware (PLANC-MC compiled)
-**Skill**: `ghidra-planc` (`C:\Users\ronny\.claude\skills\ghidra-planc\SKILL.md`)
+**Skill**: `ghidra-planc` (`%USERPROFILE%\.claude\skills\ghidra-planc\SKILL.md`)
 
 ---
 
@@ -11,7 +11,7 @@
 Source of record (checked into NDInsight):
 
 ```
-E:\Dev\Ronny\NDInsight\tools\ghidra-planc\
+tools\ghidra-planc\
     PlancFixFlow.java            flow repair - skip returns, undisassembled slots
     PlancAnnotate.java           convention comments
     PlancSetupTypes.java         PLANC data types
@@ -23,16 +23,16 @@ E:\Dev\Ronny\NDInsight\tools\ghidra-planc\
     planc-68000.cspec-snippet.xml
 ```
 
-Ghidra loads them from `C:\Users\ronny\ghidra_scripts\`. **The scripts are COPIED there** -
+Ghidra loads them from `%USERPROFILE%\ghidra_scripts\`. **The scripts are COPIED there** -
 editing the NDInsight copy alone changes nothing. After every edit:
 
 ```powershell
-Copy-Item 'E:\Dev\Ronny\NDInsight\tools\ghidra-planc\*.java' 'C:\Users\ronny\ghidra_scripts\' -Force
+Copy-Item 'tools\ghidra-planc\*.java' '%USERPROFILE%\ghidra_scripts\' -Force
 ```
 
 The `__planc` calling convention is patched into
-`C:\Utils\Ghidra\ghidra_12.0.4_PUBLIC\Ghidra\Processors\68000\data\languages\68000.cspec`
-(backup: `.before-planc.bak`). Launcher: `C:\Utils\ghidraRun.bat`.
+`<Ghidra 12.0.4 install>\Ghidra\Processors\68000\data\languages\68000.cspec`
+(backup: `.before-planc.bak`). Launcher: that install's `ghidraRun.bat`.
 
 ---
 
@@ -378,6 +378,6 @@ flag without replacing the heuristic with a real marker.
 
 ## Related documents
 
-- `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\COSMOS-RE\ETHERNET-II-FEASIBILITY-AND-MODE-WORD-RE-2026-07-25.md`
-- `E:\Dev\Ronny\NDInsight\Installation\Communication\Ethernet\x\stripped\docs\ENCOS-FIRMWARE-SYMBOL-TABLE-2026-07-26.md`
-- `E:\Dev\Ronny\NDInsight\tools\ghidra-planc\README.md`
+- `SINTRAN\XMSG\DOC\COSMOS-RE\ETHERNET-II-FEASIBILITY-AND-MODE-WORD-RE-2026-07-25.md`
+- `Installation\Communication\Ethernet\x\stripped\docs\ENCOS-FIRMWARE-SYMBOL-TABLE-2026-07-26.md`
+- `tools\ghidra-planc\README.md`

@@ -119,7 +119,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: implemented
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_2B_OutByte.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_2B_OutByte.c
   last_updated: '2026-07-17'
 
   parameter_notes:
@@ -185,12 +185,12 @@ emulation:
         recorded once there rather than duplicated.
       evidence: >-
         Same is_character_device()/is_terminal()/is_mass_storage_file() routing in
-        /home/ronny/repos/nd500x/src/libmon/handlers/mon_2B_OutByte.c.
+        nd500x/src/libmon/handlers/mon_2B_OutByte.c.
     - claim: 'The real SINTRAN error codes are used, not invented ones.'
       evidence: >-
         Commit 6b57202 swept the invented 52/53/55/57 out of every handler and
         replaced them from the Appendix A table
-        (/home/ronny/repos/nd500x/src/libmon/mon_errors.h).
+        (nd500x/src/libmon/mon_errors.h).
 
   unverified:
     - >-

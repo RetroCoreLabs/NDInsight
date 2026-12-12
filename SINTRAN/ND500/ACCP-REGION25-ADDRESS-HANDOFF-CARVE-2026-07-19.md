@@ -1,6 +1,6 @@
 # ACCP region-25/23 address handoff — carve result (2026-07-19)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ACCP-REGION25-ADDRESS-HANDOFF-CARVE-2026-07-19.md`
+**Full path:** `SINTRAN\ND500\ACCP-REGION25-ADDRESS-HANDOFF-CARVE-2026-07-19.md`
 
 **Question:** How does the ND-5800 ACCP (MC68000 octobus card) learn the address of the
 control-store read-back buffer ("region-25") so it can DMA the dumped microwords into it during
@@ -10,9 +10,9 @@ Grades: **[V]** = byte/NPL-cited here · **[I]** = inferred from cited code logi
 **[UNVERIFIED]** = could not confirm from the material in hand.
 
 Primary sources:
-- ASM: `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\segments-ref\030-S3SM5\030-S3SM5.asm`
+- ASM: `tools\sintran-segment-carver\versions\L-VSX-500\re\segments-ref\030-S3SM5\030-S3SM5.asm`
   (word-addresses, base 40000B).
-- NPL: `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\RP-P2-N500.NPL` (XMSINIT buffer-base builder),
+- NPL: `SINTRAN\NPL-SOURCE\NPL\RP-P2-N500.NPL` (XMSINIT buffer-base builder),
   `5P-P2-MON60.NPL` (buffer-pool allocation), `DP-P2-VARIABLES.NPL` (pool vars).
 - Prior carves in this folder: `DUCS-READBACK-REGION-OWNERSHIP-CARVE-*`, `LDDTX-REGION-RESOLUTION-CARVE-*`,
   `..\ND5000\CARVE-ANSWER-ND5000-ACTIVATION-WORKFLAG.md`, `..\OS\06-MULTIPORT-MEMORY-AND-ND500-COMMUNICATION.md`.

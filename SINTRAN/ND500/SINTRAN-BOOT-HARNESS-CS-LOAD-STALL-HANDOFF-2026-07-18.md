@@ -1,12 +1,12 @@
 # SINTRAN boot harness - "status" CS-load stall: architect hand-off (2026-07-18)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\SINTRAN-BOOT-HARNESS-CS-LOAD-STALL-HANDOFF-2026-07-18.md`
+**Full path:** `SINTRAN\ND500\SINTRAN-BOOT-HARNESS-CS-LOAD-STALL-HANDOFF-2026-07-18.md`
 **Evidence grade: OBSERVED** (RetroCore emulator, real SINTRAN III L + nd-500-mon J04).
 
 ## What was built (works)
 
 Automated headless harness:
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests\ND100\Nd100SintranNd500BootHarnessTests.cs`
+`RetroCore:Emulated.Tests\ND100\Nd100SintranNd500BootHarnessTests.cs`
 ([Explicit], namespace Emulated.Tests.ND100). Boots SINTRAN III L from the BIGDISK0-L SMD
 image (raw block-0), auto-logs-in as SYSTEM, enters `@nd-500`, and drives `status`. Boot
 milestone PASSES (`SINTRAN III RUNNING`). Reproduces the interactive transcript faithfully up to

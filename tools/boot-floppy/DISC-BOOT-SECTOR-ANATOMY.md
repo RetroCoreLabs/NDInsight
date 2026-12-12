@@ -13,17 +13,17 @@ Companion artefacts produced with this document:
 
 | file | content |
 |---|---|
-| `E:\Dev\Ronny\NDInsight\tools\boot-floppy\boot-sectors\installed-smd-296ed770.bin` | SMD page-0 region, 2000 bytes |
-| `E:\Dev\Ronny\NDInsight\tools\boot-floppy\boot-sectors\installed-smd-296ed770.md` | provenance + octal dump + full disassembly + patch points |
-| `E:\Dev\Ronny\NDInsight\tools\boot-floppy\boot-sectors\installed-winchester-0ab983b4.bin` | Winchester page-0 region |
-| `E:\Dev\Ronny\NDInsight\tools\boot-floppy\boot-sectors\installed-winchester-0ab983b4.md` | ditto |
-| `E:\Dev\Ronny\NDInsight\tools\boot-floppy\boot-sectors\installed-scsi-d90b55c5.bin` | SCSI page-0 region |
-| `E:\Dev\Ronny\NDInsight\tools\boot-floppy\boot-sectors\installed-scsi-d90b55c5.md` | ditto |
-| `E:\Dev\Ronny\NDInsight\tools\boot-floppy\boot-sectors\installed-floppy-f3fe2d5a.bin` | FLOMON floppy stream (out of scope, kept for completeness) |
-| `E:\Dev\Ronny\NDInsight\tools\boot-floppy\boot-sectors\installed-floppy-f3fe2d5a.md` | ditto |
-| `E:\Dev\Ronny\NDInsight\tools\boot-floppy\tools\nd100_disasm.py` | table-driven ND-100 disassembler |
-| `E:\Dev\Ronny\NDInsight\tools\boot-floppy\tools\extract_disc_boot.py` | blob decoder + read-only page-0 scanner |
-| `E:\Dev\Ronny\NDInsight\tools\boot-floppy\tools\make_disc_boot_docs.py` | regenerates the `.bin`/`.md` pairs above |
+| `tools\boot-floppy\boot-sectors\installed-smd-296ed770.bin` | SMD page-0 region, 2000 bytes |
+| `tools\boot-floppy\boot-sectors\installed-smd-296ed770.md` | provenance + octal dump + full disassembly + patch points |
+| `tools\boot-floppy\boot-sectors\installed-winchester-0ab983b4.bin` | Winchester page-0 region |
+| `tools\boot-floppy\boot-sectors\installed-winchester-0ab983b4.md` | ditto |
+| `tools\boot-floppy\boot-sectors\installed-scsi-d90b55c5.bin` | SCSI page-0 region |
+| `tools\boot-floppy\boot-sectors\installed-scsi-d90b55c5.md` | ditto |
+| `tools\boot-floppy\boot-sectors\installed-floppy-f3fe2d5a.bin` | FLOMON floppy stream (out of scope, kept for completeness) |
+| `tools\boot-floppy\boot-sectors\installed-floppy-f3fe2d5a.md` | ditto |
+| `tools\boot-floppy\tools\nd100_disasm.py` | table-driven ND-100 disassembler |
+| `tools\boot-floppy\tools\extract_disc_boot.py` | blob decoder + read-only page-0 scanner |
+| `tools\boot-floppy\tools\make_disc_boot_docs.py` | regenerates the `.bin`/`.md` pairs above |
 
 All disk images were opened **read-only** (`open(path, "rb").read(2048)`); no
 file under `D:\ND\` was modified.
@@ -32,7 +32,7 @@ file under `D:\ND\` was modified.
 
 ## 1. The four RetroFS blobs, decoded
 
-Source: `E:\Dev\Ronny\RetroFS\src\RetroFS.NDFS\Creation\NdfsBootBlobs.cs`
+Source: `RetroFS:src\RetroFS.NDFS\Creation\NdfsBootBlobs.cs`
 lines 25-38 (four base64 constants, `BootRegionSize = 2000`, line 22).
 
 | blob | length | SHA-256 | meaningful | record format |
@@ -70,7 +70,7 @@ machine:
 | `Scsi` | `D:\ND\HDD\scsi-1.img`, `D:\ND\HDD\disk.image`, `D:\ND\HDD\MacDisk.img`, `D:\ND\HDD\test.IMG`, `D:\ND\img-backup\scsi-k.img` |
 
 This closes two items previously marked OPEN in
-`E:\Dev\Ronny\NDInsight\SINTRAN\Filesystem\boot-creation.md` (lines 493-499:
+`SINTRAN\Filesystem\boot-creation.md` (lines 493-499:
 "We have no real Winchester boot image" / "no real SCSI boot image"). Real
 bytes for both now exist and are disassembled here.
 
@@ -103,7 +103,7 @@ genuine `IOXT` at word 290 comes first.
 
 ## 2. The load contract the boot sector has to satisfy
 
-**[VERIFIED]** from `E:\Dev\Ronny\NDInsight\SINTRAN\Filesystem\boot-creation.md`
+**[VERIFIED]** from `SINTRAN\Filesystem\boot-creation.md`
 lines 61-85, citing ND-06.014.2A §4.2.5.2/§4.2.5.3:
 
 * ALD bit 13 = 1 selects **mass-storage load**; ALD bits 0-10 give the
@@ -169,7 +169,7 @@ Notes:
 
 * **[VERIFIED]** P-relative effective address is `inst_start + disp`, i.e.
   relative to the instruction's own address. Confirmed from
-  `E:\Dev\Ronny\ghidra-nd100\ND-100\data\languages\nd100_memory.sinc` line 22
+  `ghidra-nd100:ND-100\data\languages\nd100_memory.sinc` line 22
   (`reloc = inst_start + disp`) and independently from the `JNC *-2` loop
   structure above (the loop must re-enter at the `LDA`, which only works with
   `here + disp`).
@@ -552,7 +552,7 @@ Recorded so nobody mistakes silence for a finished answer.
 
 ```
 # decode the four RetroFS blobs and write the .bin files
-python E:\Dev\Ronny\NDInsight\tools\boot-floppy\tools\extract_disc_boot.py blobs <outdir>
+python tools\boot-floppy\tools\extract_disc_boot.py blobs <outdir>
 
 # summarise page 0 of a real image (read-only)
 python ...\tools\extract_disc_boot.py image D:\ND\HDD\1325.img
@@ -569,7 +569,7 @@ python ...\tools\make_disc_boot_docs.py
 ```
 
 `nd100_disasm.py` builds its opcode table at run time from
-`E:\Dev\Ronny\nd100-definitions\specs\` (`cpu.yaml` +
+`specs\` in the nd100-definitions repository (`cpu.yaml` +
 `instructions/*.yaml` + `operand_types/addressing_modes.yaml`); the only
 hand-written correction is the `BSET`/`BSKP` mask, documented in the source with
 its `ghidra-nd100` slaspec citation.

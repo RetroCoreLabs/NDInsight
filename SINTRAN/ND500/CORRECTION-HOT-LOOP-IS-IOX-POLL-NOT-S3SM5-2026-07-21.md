@@ -100,7 +100,7 @@ emulator fix (most likely: raise the interface STATUS bit 0x40 at IOX reg base+2
 
 # (original, partially-wrong) CORRECTION: the D4 place-domain hot loop is a DEVICE-I/O POLL, not the S3SM5 table scan
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\CORRECTION-HOT-LOOP-IS-IOX-POLL-NOT-S3SM5-2026-07-21.md`
+**Full path:** `SINTRAN\ND500\CORRECTION-HOT-LOOP-IS-IOX-POLL-NOT-S3SM5-2026-07-21.md`
 **Date:** 2026-07-21
 **Grade key:** [V] byte-verified from a live trace; [I] inference; [OPEN] not yet established.
 

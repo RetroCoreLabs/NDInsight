@@ -1,6 +1,6 @@
 # ND-500 <-> SINTRAN 5MPM Mailbox Message Catalog
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\ND500-MAILBOX-MESSAGE-CATALOG.md`
+**Full path:** `SINTRAN\ND500\ND500-MAILBOX-MESSAGE-CATALOG.md`
 **Compiled 2026-07-16** from a full-source sweep (NPL driver docs, system-monitor carve, swapper RE,
 symbol tables, manuals). **Purpose: the specification for reimplementing the ND-500 microcode's
 mailbox servicing as C# logic** in the RetroCore emulator (the emulated CpuND500 is a MACRO-
@@ -195,7 +195,7 @@ flags, ALWAYS preserved (`A/\160000\/MSGN500`, MP:992) | `>100B` = restart-ND-10
 
 ## 7. Microcode-side cross-check (ND-5800 MICRO-5800-B30 disassembly, added 2026-07-16)
 
-Source: `E:\Dev\Ronny\ND5000UC\microcode\MAILBOX-MICROCODE-PSEUDOCODE.md` (full pseudo-C of the
+Source: `nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md` (full pseudo-C of the
 mailbox servicer with per-microword evidence grading; [V]=verified in listing, [D]=derived,
 [X]=cross). **Caution: that image is the ND-5800 (SAMSON/Octobus) revision** — the SINTRAN-facing
 protocol matches, but the MICFU table has generational differences (below).
@@ -478,16 +478,16 @@ block-write trace. Do not cite that claim.
 
 ## 8. Carver responses to the microcode-RE requests (R1-R9), added 2026-07-16
 
-Answers to `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\CARVER-REQUESTS-FROM-MICROCODE-RE.md`. The
-microcode (`E:\Dev\Ronny\ND5000UC\microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`) proves read/write
+Answers to `SINTRAN\ND500\CARVER-REQUESTS-FROM-MICROCODE-RE.md`. The
+microcode (`nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`) proves read/write
 ORDER and VALUES but not absolute offsets or consumers; this section pins them from the SINTRAN side.
 
 **Provenance / how to read the grades below.**
-- **L07 byte source:** `E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\re\segments-ref\026-S3IMPIT\026-S3IMPIT.asm`
+- **L07 byte source:** `tools\sintran-segment-carver\versions\L-VSX-500\re\segments-ref\026-S3IMPIT\026-S3IMPIT.asm`
   (load base 32000B, big-endian .bin; sha256 `0806cd3e...`). This IS the L07 driver image.
-- **L07 offset authority (SYMBOL):** `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\L07\N500-SYMBOLS.SYMB.TXT`
+- **L07 offset authority (SYMBOL):** `SINTRAN\NPL-SOURCE\SYMBOLS\L07\N500-SYMBOLS.SYMB.TXT`
   (L07-native, not s3vs-4). Every field offset below was read from this file.
-- **Routine logic (NPL):** `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\MP-P2-N500.NPL` and
+- **Routine logic (NPL):** `SINTRAN\NPL-SOURCE\NPL\MP-P2-N500.NPL` and
   `RP-P2-N500.NPL` / `CC-P2-N500.NPL`. **Address relation proven this session:** the NPL emits
   s3vs-4 addresses that map to the L07 carve with a constant **+200B shift** in the driver region
   (NPL `NOUTSTR` @140627 <-> L07 `141027` byte-confirmed; NPL GOSW dispatch @137342 <-> L07 ~137542
@@ -742,8 +742,8 @@ OSTRA=44, ABUFA=140, LBUFA=141, TODF=142, SPFLA=143, XADPR=144, 5AP1..5AP5=100/1
 
 ### 8.1 Octobus FIFO follow-ups (O1 asserts) - answers for the microcode-RE LLM, 2026-07-16
 
-Follow-ups to R7 from `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\CARVER-REQUESTS-FROM-MICROCODE-RE.md`
-§10.5. Sources: `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\XC-P2-N500.NPL` (ITOFIFOQ @030370),
+Follow-ups to R7 from `SINTRAN\ND500\CARVER-REQUESTS-FROM-MICROCODE-RE.md`
+§10.5. Sources: `SINTRAN\NPL-SOURCE\NPL\XC-P2-N500.NPL` (ITOFIFOQ @030370),
 `...\MP-P2-N500.NPL` (XN500, XKICK500, CON5IDENT), `...\RP-P2-N500.NPL` (XMSINIT @131123), and
 `...\SYMBOLS\L07\N500-SYMBOLS.SYMB.TXT`. Grades as in §8 (BYTES = in `026-S3IMPIT.asm`; else NPL/SYMBOL).
 
@@ -811,7 +811,7 @@ to pin the exact bits (item 4 is the "can wait" one).
 
 ### 8.2 O1 round 2 - the real head cell + resolved SYSPAR values, 2026-07-16
 
-Sources: `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\CC-P2-N500.NPL` (ITO500XQ @022547),
+Sources: `SINTRAN\NPL-SOURCE\NPL\CC-P2-N500.NPL` (ITO500XQ @022547),
 `...\MP-P2-N500.NPL` (XACTRDY/ACT50-52 @145266-145534), and the L07/swapper `N500-SYMBOLS.SYMB`
 (5-char-truncated names). Offsets SYMBOL(L07); logic NPL.
 

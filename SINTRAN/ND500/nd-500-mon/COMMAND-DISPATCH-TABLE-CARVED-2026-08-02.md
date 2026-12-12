@@ -176,7 +176,7 @@ is what makes the search decisive.
 ## 8. Reproducing it
 
 ```powershell
-cd E:\Dev\Ronny\NDInsight\SINTRAN\ND500\nd-500-mon
+cd SINTRAN\ND500\nd-500-mon
 wsl python3 <path-to>/gen_cmdtable.py nd-500-mon-j04-bank1.bin nd-500-mon-j04-bank2.bin
 ```
 

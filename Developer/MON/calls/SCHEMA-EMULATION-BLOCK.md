@@ -1,6 +1,6 @@
 # MON call YAML - the `emulation:` block
 
-**This document:** `/mnt/e/Dev/Ronny/NDInsight/Developer/MON/calls/SCHEMA-EMULATION-BLOCK.md`
+**This document:** `Developer/MON/calls/SCHEMA-EMULATION-BLOCK.md`
 
 The MON call YAMLs were extracted from the scanned manual
 (`SINTRAN III Monitor Calls`, ND-860228.2 EN). They carry what the manual says.
@@ -41,7 +41,7 @@ emulation:
   # stub            = returns success/error without doing the work (SAY SO)
   # not_implemented = dispatches to nothing
 
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_<N>B_<Name>.c
+  nd500x_handler: nd500x:src/libmon/handlers/mon_<N>B_<Name>.c
   last_updated: 'YYYY-MM-DD'
 
   # OPTIONAL - only for multi-function calls (144B, 336B, 60B ...)
@@ -225,10 +225,10 @@ parameter-size decision, and honest unverified gaps).
 
 ## Where the knowledge lives (for backfilling)
 
-- nd500x handlers: `/home/ronny/repos/nd500x/src/libmon/handlers/mon_*.c` - the
+- nd500x handlers: `nd500x:src/libmon/handlers/mon_*.c` - the
   comments carry carve citations and manual references.
-- Handoff docs: `/home/ronny/repos/nd500x/docs/HANDOFF_*.md`,
-  `/home/ronny/repos/nd500x/docs/MON_CSHARP_SYNC_HANDOFF.md`.
-- Commit messages: `git -C /home/ronny/repos/nd500x log --oneline -- src/libmon/`
+- Handoff docs: `nd500x:docs/HANDOFF_*.md`,
+  `nd500x:docs/MON_CSHARP_SYNC_HANDOFF.md`.
+- Commit messages: `git -C ~/repos/nd500x log --oneline -- src/libmon/`
   - these are often the richest source; each fix records why.
-- Carves: `/mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/`
+- Carves: `tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/`

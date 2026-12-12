@@ -80,7 +80,7 @@ completion. [verified]
   through **MON 317B ExecuteCommand (short name UECOM)**, passing the
   abbreviated command text `'CAT-CAT5-B'` as a length+pointer descriptor
   (SINTRAN command abbreviation resolves this to CAT-CAT5-B06). [verified,
-  `E:\Dev\Ronny\NDInsight\Developer\MON\calls\317B_ExecuteCommand.yaml`,
+  `Developer\MON\calls\317B_ExecuteCommand.yaml`,
   `observed_calls`]
 - Once running, CAT-CAT5 does **not** read from the SINTRAN command buffer
   (device 0) the way a directly-typed program would — its real "input" is
@@ -89,14 +89,14 @@ completion. [verified]
   `SCRATCHnn:DATA`). [verified, same yaml, `observed_calls` note] It reaches
   that scratch segment via **MON 422B GetScratchSegment (GSWSP)** as part of
   its fixed startup sequence. [measured,
-  `E:\Dev\Ronny\NDInsight\Developer\MON\calls\422B_GETSCRATCHSEGMENT.yaml`:
+  `Developer\MON\calls\422B_GETSCRATCHSEGMENT.yaml`:
   "CAT-500 issues GSWSP as part of its fixed startup sequence"]
 - After startup it prints its `Cat-500:` prompt and then reads commands one
   byte at a time via **MON 503B DVINST** (device input). [verified, same
   317B yaml: "prints its banner and 'Cat-500:' prompt, then reads commands
   via 503B DVINST"] Whether that read is device 0 or device 1 in a given run
   is not separately measured here — see the general two-device rule in
-  [`E:\Dev\Ronny\ND500UC\docs\DOM-PROGRAM-IO-REFERENCE.md`](../../../../../ND500UC/docs/DOM-PROGRAM-IO-REFERENCE.md)
+  [`ND500UC:docs\DOM-PROGRAM-IO-REFERENCE.md`](../../../../../ND500UC/docs/DOM-PROGRAM-IO-REFERENCE.md)
   section 3. [OPEN]
 - Direct invocation by typing the bare name `CAT-CAT5-B06` at the `@` prompt
   is possible in principle but is not the intended interface (unchanged
@@ -110,7 +110,7 @@ completion. [verified]
   [verified, `422B_GETSCRATCHSEGMENT.yaml` observed_calls]
 - Banner and prompt text go out via **MON 504B DVOUTS**, the same
   whole-buffer, microcode-inline-copy call CPU-STAT uses (see
-  `E:\Dev\Ronny\ND500UC\docs\DOM-PROGRAM-IO-REFERENCE.md` section 2).
+  `ND500UC:docs\DOM-PROGRAM-IO-REFERENCE.md` section 2).
   [verified]
 - **The object-code output ("code generation") does not happen on this
   emulator today.** MON 317B is a **stub** here — it decodes and logs the
@@ -122,7 +122,7 @@ completion. [verified]
   the scratch file is never turned into an object."]
   **CORRECTION 2026-09-11 — the "stub, always 0 bytes" claim is LANE-SCOPED,
   not universal. Verified by reading
-  `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\ND500\Sintran\MON_317_UECOM.cs`:**
+  `RetroCore:Emulated.HW\ND\CPU\ND500\Sintran\MON_317_UECOM.cs`:**
   (1) that file is gated `#if SINTRAN_EMULATION`, so on the **octobus /
   real-SINTRAN lane 317B is FORWARDED** and real SINTRAN does the nesting —
   the 0-byte NRF there means CAT-CAT5 is not installed / the nested run never
@@ -133,7 +133,7 @@ completion. [verified]
   nd500x / classic 3022 lanes the compile produces a **byte-exact** NRF
   (md5 `80455983fe51dce56307e13cc23d33cf`). The `317B_ExecuteCommand.yaml`
   note predates the hook path. See the lane breakdown in
-  `E:\Dev\Ronny\ND500UC\docs\DOM-PROGRAM-IO-REFERENCE.md` section 7.
+  `ND500UC:docs\DOM-PROGRAM-IO-REFERENCE.md` section 7.
   The strings recovered
   from its own `.DOM` confirm the intended output-file path: `"can't open
   CAT file"`, `"can't map scratch file into memmory"` [sic, in the binary],
@@ -146,7 +146,7 @@ completion. [verified]
   proven for this program specifically. [OPEN]
 - On a **completed** run (corpus701, macro round) it prints its banner,
   `Cat-500: EXIT`, and `program CAT_COMPILER terminated`, then reaches
-  **MON 0B** cleanly (1.3 s). [measured, `E:\Dev\Ronny\ND5000UC\BUGS.md`
+  **MON 0B** cleanly (1.3 s). [measured, `nd5000uc:BUGS.md`
   corpus701 table] This is a DIFFERENT, later run than run319/run326 below
   — see "Common errors."
 
@@ -170,7 +170,7 @@ completion. [verified]
   run319's build as **"earlier"** and run326's as **"same commit"** (i.e.
   same as the reference build used for run324/325) — the two CAT-CAT5 runs
   are explicitly NOT recorded as the same build. [measured,
-  `E:\Dev\Ronny\ND5000UC\BUGS.md` B23 table: "run319 | CAT-CAT5 | earlier |
+  `nd5000uc:BUGS.md` B23 table: "run319 | CAT-CAT5 | earlier |
   ... | run326 | CAT-CAT5 | same commit | ..."]
   This means a "no output" result from CAT-CAT5 is not on its own proof of
   a program-level bug — the run may simply not have left the swapper — but
@@ -180,7 +180,7 @@ completion. [verified]
   heap-allocation trap (`GETB: no heap blocks available for size 2^10`) in
   the two programs that get furthest through this toolchain (CAT-CAT5 and
   NC-A06). This is flagged in BUGS.md as a plausible shared cause, not yet
-  confirmed. [OPEN, `E:\Dev\Ronny\ND5000UC\BUGS.md` line ~1402-1519]
+  confirmed. [OPEN, `nd5000uc:BUGS.md` line ~1402-1519]
 
 ### FAQ
 

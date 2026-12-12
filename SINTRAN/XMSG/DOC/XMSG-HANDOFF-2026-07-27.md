@@ -15,7 +15,7 @@ disassembly question and two carving oddities - no more emulator driving is need
 
 ## 1. What exists now
 
-### The library - `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\SRC\`
+### The library - `SINTRAN\XMSG\SRC\`
 
 | Project | Role |
 |---|---|
@@ -33,7 +33,7 @@ Write clients and servers against `Xmsg.Api`; do not hand-build frames.
 
 ### The capture harness - RetroCore
 
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests\ND100\Nd100SintranEthernetIIBootHarnessTests.cs`
+`RetroCore:Emulated.Tests\ND100\Nd100SintranEthernetIIBootHarnessTests.cs`
 
 | Test | What it captures |
 |---|---|
@@ -156,8 +156,8 @@ concluding anything about the command you just typed.
 Install the updated Wireshark dissector (elevated shell):
 
 ```powershell
-Copy-Item "E:\Dev\Ronny\NDInsight\SINTRAN\Devices\HDLC\WireShark\hdlc_tcp.lua" `
-          "C:\Program Files\Wireshark\plugins\hdlc_tcp.lua" -Force
+Copy-Item "SINTRAN\Devices\HDLC\WireShark\hdlc_tcp.lua" `
+          "%ProgramFiles%\Wireshark\plugins\hdlc_tcp.lua" -Force
 ```
 
 Then Analyze -> Reload Lua Plugins. It now decomposes port fields into port + random and
@@ -167,8 +167,8 @@ predicts the next `ZRAND` value.
 
 ## 6. Where things are
 
-- Docs + index: `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\README.md`
-- Skill (updated 2026-07-27): `C:\Users\ronny\.claude\skills\xmsg-decode\SKILL.md`
+- Docs + index: `SINTRAN\XMSG\DOC\README.md`
+- Skill (updated 2026-07-27): `%USERPROFILE%\.claude\skills\xmsg-decode\SKILL.md`
 - Session walkthrough artifact:
   <https://claude.ai/code/artifact/2fea47cb-2947-48da-981a-bfe7846a8ab6>
 - Commits: NDInsight branch `5000x` (`139436c` library, `2c34103` XSCRS, `851042b` XSGIN,

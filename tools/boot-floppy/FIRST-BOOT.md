@@ -1,6 +1,6 @@
 # FIRST-BOOT — how disc page 0 first reaches a VIRGIN, never-booted ND pack
 
-Full path: `E:\Dev\Ronny\NDInsight\tools\boot-floppy\FIRST-BOOT.md`
+Full path: `tools\boot-floppy\FIRST-BOOT.md`
 
 **The question.** Every prior finding is circular for a blank pack: a *running*
 SINTRAN writes its own disc page 0 at cold-start (routine `PL011`/`FILL2`,
@@ -72,7 +72,7 @@ memory command**", with the octal start address typed in front. So `22!` = start
 execution at address **22B**.
 
 **What is at 22B in the running image.** Carved resident image
-`E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\resident\SINTRAN-DATA_commoncode.bin`
+`tools\sintran-segment-carver\versions\L-VSX-500\resident\SINTRAN-DATA_commoncode.bin`
 (load base 0). Raw big-endian bytes at word 0o16..0o23 (file offset 0x1C..0x27),
 read read-only with `xxd`:
 
@@ -281,9 +281,9 @@ generation procedure uses `22!`, not `DUMP-BOOTSTRAP`.
 
 ## 8. Artifacts
 
-* **Deliverable:** `E:\Dev\Ronny\NDInsight\tools\boot-floppy\FIRST-BOOT.md` (this file).
+* **Deliverable:** `tools\boot-floppy\FIRST-BOOT.md` (this file).
 * **Reusable tool (new):**
-  `E:\Dev\Ronny\NDInsight\tools\boot-floppy\tools\decode_start_vectors.py` —
+  `tools\boot-floppy\tools\decode_start_vectors.py` —
   decodes the ND-100 low-memory `JMP I 1` start-vector table from any carved
   resident image and resolves each target against a SINTRAN symbol list. Opens
   everything read-only. Reproduces the byte-verified 22B→`SINTR` result.
@@ -303,5 +303,5 @@ generation procedure uses `22!`, not `DUMP-BOOTSTRAP`.
 
 No file under `D:\ND\`, no `.img`/`.image`, no carved binary, and no other
 agent's document was modified. Nothing was written outside
-`E:\Dev\Ronny\NDInsight\tools\boot-floppy\FIRST-BOOT.md` and
+`tools\boot-floppy\FIRST-BOOT.md` and
 `…\tools\decode_start_vectors.py`.

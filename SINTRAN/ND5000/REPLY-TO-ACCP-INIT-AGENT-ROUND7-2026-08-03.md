@@ -33,7 +33,7 @@ Every literal in a register's write set, decoded - that method has now produced 
 
 ## 2. The whole octobus command table is carved - all 46 arms
 
-`E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\ACCP-OCTOBUS-COMMAND-TABLE-2026-08-02.md`
+`SINTRAN\ND5000\ACCP-OCTOBUS-COMMAND-TABLE-2026-08-02.md`
 
 **34 verified, 10 inferred, 2 undocumented.** Code, octal, arm address, SINTRAN `CM*` symbol, command
 name and **evidence per row**. Plus the helper/worker map, the ten guard globals and the reply shapes.

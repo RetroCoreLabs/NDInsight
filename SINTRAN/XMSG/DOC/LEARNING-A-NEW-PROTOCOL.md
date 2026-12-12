@@ -29,7 +29,7 @@ automated scans before touching anything.
 ## Step 0 — capture the right traffic
 
 Exercise the new service with REAL traffic between two machines and capture it on the
-`nd100x --hdlc` TCP bridge. Save the `.pcapng` in `E:\Dev\Ronny\X25Emulator\pcap\`.
+`nd100x --hdlc` TCP bridge. Save the `.pcapng` in `X25Emulator:pcap\`.
 Good first targets and how to elicit them:
 
 - **File server family:** the live `list-servers` registry (XMSG-PROTOCOL.md §7.1) shows

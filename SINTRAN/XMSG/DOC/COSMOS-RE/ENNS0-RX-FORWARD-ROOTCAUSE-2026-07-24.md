@@ -7,7 +7,7 @@ Scope: the RECEIVE-forward path - LANCE RX -> 68000 firmware RCVCOMPLETE -> ND-1
 Convention: **[V]** = byte-verified from the firmware disassembly / emulator source / a captured
 frame. **[I]** = inferred (strongly supported, not fully traced). Firmware addresses are hex,
 MC68000 big-endian, base 0x0, binary
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests\NDBusDevices\TestData\encos-ser-all-banks-68k.bin`.
+`RetroCore:Emulated.Tests\NDBusDevices\TestData\encos-ser-all-banks-68k.bin`.
 
 > **CORRECTION (2026-07-25) - this doc's original verdict is SUPERSEDED.**
 > The RX discard WAS a real emulator bug, and it was on the TRANSMIT side, not an unmet
@@ -210,7 +210,7 @@ instrumentation resolves definitively on the next run.
 
 Statically, **no bug was found in the emulator's RX-forward path**:
 - `Am2990Lance.ReceivePacket` / `ReceiveComplete`
-  (`E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\AMD\LANCE\Am7990\Am2990Lance.cs:1359,1492`)
+  (`RetroCore:Emulated.HW\AMD\LANCE\Am7990\Am2990Lance.cs:1359,1492`)
   filter, DMA into the descriptor, clear OWN, write MCNT (+4 for the stripped FCS), and raise
   RINT correctly.
 - The 68K level-2 interrupt reaches RCVCOMPLETE (the trace shows PC 0x5C42), the descriptor
@@ -234,7 +234,7 @@ real gate. What IS added is precise instrumentation to pin the exact gate on the
 
 ## 6. Emulator change made (instrumentation only)
 
-File: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs`
+File: `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs`
 (the 68K PC-watch, `_pcWatch` + `Watch68KPc`). Added, gated by the existing Device log level
 (zero cost when Device logging is off):
 
@@ -303,11 +303,11 @@ The gate the log names tells you exactly where to continue:
 
 ## 9. Files
 
-- Firmware binary: `E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests\NDBusDevices\TestData\encos-ser-all-banks-68k.bin`
-- Emulator change: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs` (`_pcWatch` / `Watch68KPc`)
-- LANCE RX (verified correct): `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\AMD\LANCE\Am7990\Am2990Lance.cs` (`ReceivePacket` 1359, `ReceiveComplete` 1492)
-- Harness + RX probe frame: `E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests\ND100\Nd100SintranEthernetIIBootHarnessTests.cs:476`
-- Related prior RE: `E:\Dev\Ronny\NDInsight\SINTRAN\XMSG\DOC\COSMOS-RE\ENNS0-Startup-RE-2026-07-23\` (ROOT-CAUSE-ENNS0-HANGS-INPUT-WAIT-LU2240B, FIRST-SUPERKICK-BRIDGE-DECODE, MAKE-RUNNABLE-TRIGGER-AND-FIX)
-- Master reference: `E:\Dev\Repos\Ronny\RetroCore\DOCS\ND_EthernetII_MASTER_REFERENCE_2026-07-23.md`
+- Firmware binary: `RetroCore:Emulated.Tests\NDBusDevices\TestData\encos-ser-all-banks-68k.bin`
+- Emulator change: `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs` (`_pcWatch` / `Watch68KPc`)
+- LANCE RX (verified correct): `RetroCore:Emulated.HW\AMD\LANCE\Am7990\Am2990Lance.cs` (`ReceivePacket` 1359, `ReceiveComplete` 1492)
+- Harness + RX probe frame: `RetroCore:Emulated.Tests\ND100\Nd100SintranEthernetIIBootHarnessTests.cs:476`
+- Related prior RE: `SINTRAN\XMSG\DOC\COSMOS-RE\ENNS0-Startup-RE-2026-07-23\` (ROOT-CAUSE-ENNS0-HANGS-INPUT-WAIT-LU2240B, FIRST-SUPERKICK-BRIDGE-DECODE, MAKE-RUNNABLE-TRIGGER-AND-FIX)
+- Master reference: `RetroCore:DOCS\ND_EthernetII_MASTER_REFERENCE_2026-07-23.md`
 </content>
 </invoke>

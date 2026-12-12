@@ -42,9 +42,9 @@ SCSI LBAs, block counts and disk-record fields are **hex/decimal** as marked.
 
 **Provenance of the executed values**
 
-- Disk image: `E:\Dev\Ronny\RetroFS\demo\test-images\ndfs\tor-disk.img`
+- Disk image: `RetroFS:demo\test-images\ndfs\tor-disk.img`
   (132,415,488 bytes = 129,312 blocks of 1024 B).
-- Trace: `C:\Users\ronny\AppData\Local\trace\file-trace.txt` (the failing mount).
+- Trace: `%LOCALAPPDATA%\trace\file-trace.txt` (the failing mount).
   The geometry routine executes once, at trace lines **297260-297293**
   (timestamp 17:18:34.267), when segment `006-S3FS` is the mapped overlay at
   virtual `0x3F25`. (The many OTHER `0x3F25` hits earlier in the trace are a
@@ -83,7 +83,7 @@ long division:
 wrongly believed was an overflow.** `RDIV` divides `61036 / 1 = 61036`. RetroCore
 early-returned without writing A/D, so `,B 14` got 0 instead of `0xEE6C`,
 `SKP IF DD EQL 0` saw a zero quotient, and the mount aborted with 243B. Fixed in
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\ND100\Instructions.RegisterOperations.cs`
+`RetroCore:Emulated.HW\ND\CPU\ND100\Instructions.RegisterOperations.cs`
 (`RDIV()`), which now reproduces the microcode for both signs.
 
 > ### CORRECTED 2026-08-02 — the explanation above was wrong, though the fix was right
@@ -94,7 +94,7 @@ early-returned without writing A/D, so `,B 14` got 0 instead of `0xEE6C`,
 > with `A=0, D=0xEE6C, T=1 -> A=0xEE6C, D=0, STS=010010`.
 >
 > **`61036 / 1` is not an overflow at all.** Read from the real ND microcode
-> (`E:\Dev\Repos\Ronny\ND120CPUEMU\ND120CPU\ROM\ND-110-RASK.LISTING.TXT`, identical in the
+> (`ND120CPUEMU:ND120CPU\ROM\ND-110-RASK.LISTING.TXT`, identical in the
 > ND-120 DELILAH-L listing), the overflow test at `RDIV2` CS `000436` is
 >
 > ```
@@ -324,7 +324,7 @@ overflow WITHOUT writing A/D, leaving A at its stale value (0 from RDIV #1's
 aborted before block 0.
 
 **The fix (applied).** In
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\ND100\Instructions.RegisterOperations.cs`,
+`RetroCore:Emulated.HW\ND\CPU\ND100\Instructions.RegisterOperations.cs`,
 `RDIV()`: on overflow set Z (and trigger the IID interrupt) but ALWAYS fall
 through and write `A = (ushort)quotient`, `D = (ushort)remainder`. Builds clean.
 With that, `,B 14 = 0xEE6C`, the quotient is nonzero, `SKP IF DD EQL 0` is not

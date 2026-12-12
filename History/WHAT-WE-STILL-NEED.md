@@ -291,7 +291,7 @@ gathered. **W** = written up in `History/`.
 
 ### 1. Import from the mirror - it is already on this disk
 
-Everything below is a PDF sitting in `E:\Dev\Ronny\mirror-sintran-com`, most of
+Everything below is a PDF sitting in `sintran.com mirror`, most of
 it already OCR'd once. Nothing needs finding. Full list and file paths in
 **[OCR-WANTED.md](OCR-WANTED.md)**. In order:
 

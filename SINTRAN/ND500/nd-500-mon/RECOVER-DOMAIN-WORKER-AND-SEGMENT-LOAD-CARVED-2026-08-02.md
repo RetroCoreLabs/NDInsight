@@ -166,7 +166,7 @@ RECOVER-DOMAIN, not the loader, and not ISEGLOAD's own handler body.
 ## 7. Reproducing it
 
 ```powershell
-cd E:\Dev\Ronny\NDInsight\SINTRAN\ND500\nd-500-mon
+cd SINTRAN\ND500\nd-500-mon
 wsl python3 <tools>/thunkmap.py nd-500-mon-j04-bank1.bin
 wsl python3 <tools>/resolve.py  nd-500-mon-j04-bank1.bin nd-500-mon-j04-bank2.bin 42115 460
 ```

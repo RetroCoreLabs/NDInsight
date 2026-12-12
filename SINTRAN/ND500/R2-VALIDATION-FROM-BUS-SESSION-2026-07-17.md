@@ -1,12 +1,12 @@
 # R2 validation (threading wiring + Samson start) - from the bus-interface session
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\R2-VALIDATION-FROM-BUS-SESSION-2026-07-17.md`
+**Full path:** `SINTRAN\ND500\R2-VALIDATION-FROM-BUS-SESSION-2026-07-17.md`
 **Reviewing:** RetroCore working-tree R2 (uncommitted at review time; base `5408d5984`):
 `Nd500MicrocodeServicer.cs` (_engineLock + Samson start), `NDBusND500IF.cs` (AttachRealCpu),
 `CpuND500.ProcessControl.cs` (StartProcessFromContextBlock), `INd500ProcessHost.cs` /
 `Nd500CpuProcessBridge.cs` (OnStartProcessSamson). Also re-verified the committed 3a/1a fix.
 **Reviewer basis:** the section 3.10 decode model + lossless B30 listing
-(`E:\Dev\Ronny\ND5000UC\microcode\MICRO-5800-B30.md`), CNTXT-BLOCK-DECODE-2026-07-17.md,
+(`nd5000uc:microcode\MICRO-5800-B30.md`), CNTXT-BLOCK-DECODE-2026-07-17.md,
 MP-P2-N500.NPL, L07 N500-SYMBOLS, the 3022 register semantics (TERM5 byte findings).
 **Code freeze respected** - flags only.
 

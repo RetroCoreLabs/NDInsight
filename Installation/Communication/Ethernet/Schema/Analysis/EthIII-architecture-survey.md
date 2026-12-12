@@ -151,7 +151,7 @@ exactly as on Ethernet II.
 
 ## 7. Software-side facts (from NDInsight installation descriptions)
 
-Found in `E:\Dev\Ronny\NDInsight\Installation\Installation-Description\` (OCR'd product
+Found in `Installation\Installation-Description\` (OCR'd product
 information sheets, ND-895xxx series):
 
 - **Ethernet III controller = ND product 110513** (Ethernet II was 110063).

@@ -1,7 +1,7 @@
 # fn-5 completion staging carve — four answers (relayed 2026-08-17)
 
 Provenance: byte-verified by a carve sub-agent during ND500UC milestone 15
-against `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\swapper\swapper-k01-pseg.asm`
+against `SINTRAN\ND500\swapper\swapper-k01-pseg.asm`
 (line numbers cited). The sub-agent could not reach its requester, so the
 report was relayed via the main session. All grades PROVEN unless noted.
 No loopi sits inside any cited range — the listing is in sync there.

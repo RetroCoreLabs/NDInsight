@@ -1,7 +1,7 @@
 # Carve answer: "Microprogram error: Wrong microprogram" over the octobus (2026-07-19)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\CARVE-ANSWER-OCTOBUS-WRONG-MICROPROGRAM-2026-07-19.md`
-**Answers:** `E:\Dev\Ronny\ND5000UC\CARVER-REQUEST-OCTOBUS-WRONG-MICROPROGRAM-2026-07-19.md`
+**Full path:** `SINTRAN\ND5000\CARVE-ANSWER-OCTOBUS-WRONG-MICROPROGRAM-2026-07-19.md`
+**Answers:** `nd5000uc:CARVER-REQUEST-OCTOBUS-WRONG-MICROPROGRAM-2026-07-19.md`
 **Builds on (do not re-derive):** CARVE-ANSWER-OCTOBUS-CPU-PRESENCE / -ACCP-SELFTEST-CSLOAD /
 -CSLOAD-MICROSTART (all 2026-07-18, this folder).
 **Evidence grade:** **[V]** byte/manual/symbol-cited · **[I]** inferred · **[OPEN]** not carved.
@@ -60,7 +60,7 @@ MessageBody  Current CPUModel      : 1 Byte
 ```
 Cross-checked in `MP-P2-N500.md:1932` (`5OMBREAD` handles "5000-MP: Microprogram errors").
 
-**Microcode site** (`E:\Dev\Ronny\ND5000UC\microcode\MICRO-5800-B30.md`), the `CPU_READ` model/version
+**Microcode site** (`nd5000uc:microcode\MICRO-5800-B30.md`), the `CPU_READ` model/version
 validator called from INIT (`@014574`):
 - `CPU_READ @017130` reads word-7 `CPUMODEL`, extracts the model index, jumps through
   `CPU_MODEL00-17` (`017143-017162`) to a per-model handler `CPUMODxx`.

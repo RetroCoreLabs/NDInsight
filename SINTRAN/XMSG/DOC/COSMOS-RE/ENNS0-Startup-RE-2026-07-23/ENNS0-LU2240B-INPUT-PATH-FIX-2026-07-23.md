@@ -7,9 +7,9 @@ Answers the emulator-vs-SINTRAN question raised by
 `[V]`=VERIFIED (read the bytes / read the source). `[I]`=INFERRED. `[OPEN]`=needs DAP.
 
 Sources read this pass:
-- Emulator: `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs` (4028 lines),
+- Emulator: `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs` (4028 lines),
   `...\NDBUS\NDBusDeviceBase.cs`.
-- SINTRAN drivers: `E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\MP-P2-PIOC-DRIV.NPL` (level-12 PIOC
+- SINTRAN drivers: `SINTRAN\NPL-SOURCE\NPL\MP-P2-PIOC-DRIV.NPL` (level-12 PIOC
   driver `PDRIV`), `...\NPL\RP-P2-PIOC.NPL` (MON 255B `PIOCM`/`PISTA`, per the PIOCM-start finding).
 - Prior findings: `ENNS0-PIOCM-START-FINDINGS-2026-07-23.md`, `ENNS0-LU2240B-DEVICE-PIN-2026-07-23.md`.
 

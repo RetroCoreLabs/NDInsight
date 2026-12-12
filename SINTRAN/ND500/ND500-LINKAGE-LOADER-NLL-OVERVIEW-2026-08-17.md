@@ -9,7 +9,7 @@ instead of repeating them.
 
 | Grade | Meaning |
 |---|---|
-| DOCUMENTED | Stated in a vendor manual (mainly `E:\Dev\Ronny\NDInsight\Reference-Manuals\ND-60.136.04A ND-500 Loader Monitor.md`) |
+| DOCUMENTED | Stated in a vendor manual (mainly `Reference-Manuals\ND-60.136.04A ND-500 Loader Monitor.md`) |
 | OBSERVED | Seen in a real install session, a real file, or a real binary in/near this repo |
 | INFERRED | A conclusion drawn from the above; could be wrong, marked so |
 
@@ -32,7 +32,7 @@ of base SINTRAN, and it ships on its own floppy (media `210319H02-XX-01D`).
 Oddly for its central role, NLL and the ND-500 Monitor are two faces of one manual and share
 many commands — the manual `ND-60.136.04A` covers both. NLL **builds** domains; the Monitor
 **runs** them. (DOCUMENTED, see the side-by-side table in
-`E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-500-MON-SETUP-AND-OPERATIONS-GUIDE.md`
+`Reference-Manuals\500\ND-500-MON-SETUP-AND-OPERATIONS-GUIDE.md`
 section 1.)
 
 ---
@@ -45,7 +45,7 @@ On the ND-500 there is no "just run this file". The only executable unit the ND-
 knows is the **domain**: an address space of 1 to 32 segments, recorded not as a file but as
 a table entry in the owning user's `DESCRIPTION-FILE:DESC`
 (DOCUMENTED, ND-60.136.04A chapter 2; summarized in
-`E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-500-MON-SETUP-AND-OPERATIONS-GUIDE.md`
+`Reference-Manuals\500\ND-500-MON-SETUP-AND-OPERATIONS-GUIDE.md`
 section 3.0). NLL is the only tool in the classic (old-format) toolchain that:
 
 - creates and names domains,
@@ -58,7 +58,7 @@ compilers themselves are delivered **as NLL-built domains**: all thirteen vendor
 floppies checked in the description-file corpus (FORTRAN-500 from 1982 through COBOL-85,
 LED, NOTIS tools to 1989) ship as `DESCRIPTION-FILE:DESC` + `:PSEG`/`:DSEG`/`:LINK` sets —
 the exact output shape of NLL (OBSERVED,
-`E:\Dev\Ronny\NDInsight\SINTRAN\File-Formats\DESCRIPTION-FILE-FORMAT.md` section 5a).
+`SINTRAN\File-Formats\DESCRIPTION-FILE-FORMAT.md` section 5a).
 Setting up a compiler's runtime libraries is also NLL work: the vendor's own utility file on
 the NLL floppy walks through building the shared `FORTRAN-LIB-I` library segment with NLL
 commands (`SET-DOMAIN`, `OPEN-SEGMENT`, `TOTAL-SEGMENT-LOAD`, `SET-AUTO-LINK-SEGMENT`,
@@ -67,7 +67,7 @@ commands (`SET-DOMAIN`, `OPEN-SEGMENT`, `TOTAL-SEGMENT-LOAD`, `SET-AUTO-LINK-SEG
 ### 2.2 Symptoms of its absence
 
 On a SINTRAN system where NLL was never installed (OBSERVED, live session log in
-`E:\Dev\Ronny\NDInsight\Installation\INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md`
+`Installation\INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md`
 sections 1 and 5):
 
 | What you type | What you get | What it really means |
@@ -94,7 +94,7 @@ control (`PMO`/`DMO`/`SLA`/`AJS`), library conditional loading (`LIB`, fast-load
 (PP) and a data pointer (DP), placing bytes into the program and data images and resolving
 symbols as definitions arrive. (DOCUMENTED, ND-60.136.04A chapter 12; bit packing VERIFIED
 against a real compiler-produced file — full decode in
-`E:\Dev\Ronny\NDInsight\SINTRAN\File-Formats\NRF-FILE-FORMAT.md`.)
+`SINTRAN\File-Formats\NRF-FILE-FORMAT.md`.)
 
 ### 3.2 Output: three files per segment plus the description file
 
@@ -105,8 +105,8 @@ formats OBSERVED/decoded in the File-Formats docs):
 |---|---|---|---|
 | `NAME:PSEG` | The instruction (program) image. Read-only at run time, demand-paged straight from this file, never written back — so it needs no swap-file space. | Run time | (raw code image) |
 | `NAME:DSEG` | The data image. May swap; if mapped directly onto its file, writes become permanent. | Run time | (raw data image) |
-| `NAME:LINK` | NLL's in-memory loader symbol table, serialized at CLOSE-SEGMENT: 32-byte cells (name, value, flags) in ascending value order, hence every non-empty `:LINK` is exactly 32k+1 bytes. Used for relinking and by the symbolic debugger; NOT needed to run — several shipped domains have a 0-byte `:LINK`. | Load time / debugger only | `E:\Dev\Ronny\NDInsight\SINTRAN\File-Formats\LINK-FILE-FORMAT.md` (writer carved from NLL's own PSEG) |
-| `DESCRIPTION-FILE:DESC` | The per-user domain index: 56-byte domain entries (name, start address, trap masks, segment bitmap) each pointing at a chain of 192-byte segment entries (file name, PLB/PSIZE, DLB/DSIZE, common-segment info). One file per user, up to 256 domains. | Every name lookup | `E:\Dev\Ronny\NDInsight\SINTRAN\File-Formats\DESCRIPTION-FILE-FORMAT.md` (offsets code-proven, 48/48 size checks across 13 vendor floppies) |
+| `NAME:LINK` | NLL's in-memory loader symbol table, serialized at CLOSE-SEGMENT: 32-byte cells (name, value, flags) in ascending value order, hence every non-empty `:LINK` is exactly 32k+1 bytes. Used for relinking and by the symbolic debugger; NOT needed to run — several shipped domains have a 0-byte `:LINK`. | Load time / debugger only | `SINTRAN\File-Formats\LINK-FILE-FORMAT.md` (writer carved from NLL's own PSEG) |
+| `DESCRIPTION-FILE:DESC` | The per-user domain index: 56-byte domain entries (name, start address, trap masks, segment bitmap) each pointing at a chain of 192-byte segment entries (file name, PLB/PSIZE, DLB/DSIZE, common-segment info). One file per user, up to 256 domains. | Every name lookup | `SINTRAN\File-Formats\DESCRIPTION-FILE-FORMAT.md` (offsets code-proven, 48/48 size checks across 13 vendor floppies) |
 
 A key point that trips newcomers: **the domain itself is not a file**. Deleting the
 `:PSEG`/`:DSEG` files does not delete the domain, and copying the files does not create one —
@@ -222,20 +222,20 @@ flowchart LR
 
 (Layout OBSERVED and code-proven — offsets carved from the Monitor's own reader, sizes
 verified 48/48 across thirteen vendor floppies:
-`E:\Dev\Ronny\NDInsight\SINTRAN\File-Formats\DESCRIPTION-FILE-FORMAT.md`.)
+`SINTRAN\File-Formats\DESCRIPTION-FILE-FORMAT.md`.)
 
 ---
 
 ## 5. The install story
 
 Full detail lives in two companion documents — the live-session walkthrough
-`E:\Dev\Ronny\NDInsight\Installation\INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md` and the
+`Installation\INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md` and the
 worked product-install procedure
-`E:\Dev\Ronny\NDInsight\Installation\ND500-PROGRAM-INSTALL-LINKAGE-LOADER-210319.md`.
+`Installation\ND500-PROGRAM-INSTALL-LINKAGE-LOADER-210319.md`.
 The short version (all OBSERVED unless marked):
 
 - **Media**: NLL H02 ships on floppy `210319H02-XX-01D`, article ND-210319. On this machine
-  the image is `C:\Users\ronny\Downloads\ND-disk-00042.img`, and an exported copy of its
+  the image is `%USERPROFILE%\Downloads\ND-disk-00042.img`, and an exported copy of its
   contents sits in `D:\ND\500\linkage-loader\` (inventoried in section 6 below).
 - **Hard prerequisite**: the Backup System (floppy `210337I04-XX-01D`) must be installed
   first — the NLL installer's environment check fails hard without it.
@@ -266,7 +266,7 @@ The short version (all OBSERVED unless marked):
   stops with `SWAPPING SPACE NOT AVAILABLE`; the fix is `@GIVE-USER-SPACE SYSTEM`,
   `@CREATE-FILE SWAP-FILE-0:SWAP` (contiguous), then `DEFINE-SWAP-FILE` in the Monitor
   (OBSERVED,
-  `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\NLL-INSTALL-SWAPFILE-UNBLOCKED-5SWAP-PROTECT-VIOLATION-2026-07-31.md`).
+  `SINTRAN\ND5000\NLL-INSTALL-SWAPFILE-UNBLOCKED-5SWAP-PROTECT-VIOLATION-2026-07-31.md`).
 
 ### 5.1 Why NLL was the gating install for the ND-5000 bring-up
 
@@ -278,9 +278,9 @@ showed up as an install failure: the machine not made available (`@SET-AVAIL` mi
 CPU attached in interactive sessions, no swap file on the pack, and finally a protect
 violation in shadow process 5SWAP once memory allocation actually ran — a pre-existing
 emulator defect, not an install problem. The methodical chase is in
-`E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\NLL-INSTALL-ROOT-CAUSE-PLAN-2026-07-30.md` and its
+`SINTRAN\ND5000\NLL-INSTALL-ROOT-CAUSE-PLAN-2026-07-30.md` and its
 follow-up
-`E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\NLL-INSTALL-SWAPFILE-UNBLOCKED-5SWAP-PROTECT-VIOLATION-2026-07-31.md`
+`SINTRAN\ND5000\NLL-INSTALL-SWAPFILE-UNBLOCKED-5SWAP-PROTECT-VIOLATION-2026-07-31.md`
 (all OBSERVED).
 
 ---
@@ -304,13 +304,13 @@ follow-up
 
 The file dates on the media are March 1988. The `:UTIL` content answers the old open
 question "what is `:UTIL` for" from
-`E:\Dev\Ronny\NDInsight\Installation\ND500-PROGRAM-INSTALL-LINKAGE-LOADER-210319.md`
+`Installation\ND500-PROGRAM-INSTALL-LINKAGE-LOADER-210319.md`
 section 9: it is a vendor-supplied script/recipe file, not a domain segment type
 (OBSERVED — its text is plain `@LINKAGE-LOADER` command sequences and `@ND` patch dialogs).
 
 ### 6.1 Reverse-engineering staging area
 
-`E:\Dev\Ronny\NDInsight\SINTRAN\ND500\nll-re\` (untracked) holds the carve workbench for NLL
+`SINTRAN\ND500\nll-re\` (untracked) holds the carve workbench for NLL
 itself — listed 2026-08-17:
 
 | File | Size (bytes) | What it is |
@@ -323,7 +323,7 @@ itself — listed 2026-08-17:
 There are no separate notes files in that folder; the findings from this carve are written
 up where they belong — the `:LINK` writer (serializer at virtual `B001166C`, called from the
 CLOSE-SEGMENT worker; the 32-byte cell layout; the SMAX 32k+1 law) is fully documented in
-`E:\Dev\Ronny\NDInsight\SINTRAN\File-Formats\LINK-FILE-FORMAT.md` section 4a, which cites
+`SINTRAN\File-Formats\LINK-FILE-FORMAT.md` section 4a, which cites
 this `.dis` listing as its evidence (OBSERVED). The same carve confirmed NLL's DSEG carries
 the full loader command table (`OPEN-SEGMENT`, `CLOSE-SEGMENT`, `LINK-SEGMENT`,
 `LIBRARY-SEGMENT-LINK`, `FORCE-SEGMENT-LINK`, `GLOBAL-ENTRIES`, ...) and a file-type table
@@ -344,13 +344,13 @@ Two different generations of the same job (DOCUMENTED + OBSERVED):
 | Output | Old domain format: `:PSEG` + `:DSEG` + `:LINK` per segment, indexed by `DESCRIPTION-FILE:DESC` | New self-contained `:DOM` file — one file IS the domain |
 | Name resolution | Description file + Monitor standard-domain table | The `.DOM` file by name |
 | Migration | — | `CONVERT-DOMAIN` converts old-format domains to `:DOM` |
-| In this repo | The 210319 media and everything above | `E:\Dev\Ronny\NDInsight\SINTRAN\ND500-APPS\LINKER-B01\` — preserved with userguide, links C DOMs in the nd500x emulator |
+| In this repo | The 210319 media and everything above | `SINTRAN\ND500-APPS\LINKER-B01\` — preserved with userguide, links C DOMs in the nd500x emulator |
 
-Sources: `E:\Dev\Ronny\NDInsight\SINTRAN\ND500-APPS\README.md` (LINKER-B01 as "ND Linkage
+Sources: `SINTRAN\ND500-APPS\README.md` (LINKER-B01 as "ND Linkage
 editor / domain linker", the C/PLANC link chain, the missing-FORTRAN-LIB gap),
-`E:\Dev\Ronny\NDInsight\SINTRAN\File-Formats\NRF-FILE-FORMAT.md` (both consumers of NRF,
+`SINTRAN\File-Formats\NRF-FILE-FORMAT.md` (both consumers of NRF,
 with the ND Linker manual as the newer NRF revision), and
-`E:\Dev\Ronny\NDInsight\SINTRAN\File-Formats\DOM-FILE-FORMAT.md` (the `:DOM` format that
+`SINTRAN\File-Formats\DOM-FILE-FORMAT.md` (the `:DOM` format that
 replaced the trio). Practical difference for this project: real SINTRAN with the classic
 ND-500 Monitor runs old-format NLL domains; the nd500x emulator's shell runs `:DOM` files —
 which is why both toolchains are kept.
@@ -361,7 +361,7 @@ which is why both toolchains are kept.
 
 NLL's `:PSEG`/`:DSEG` files are not just install artifacts — they are exactly what SINTRAN's
 load rhythm delivers into ND-500 memory at run time. The execution-verified account is
-`E:\Dev\Ronny\ND500UC\docs\ND500-PROCESS-LIFECYCLE.md (chapter 1)`
+`ND500UC:docs\ND500-PROCESS-LIFECYCLE.md (chapter 1)`
 section 6:
 
 - **PLACE transfers no bytes.** `PLACE-DOMAIN` builds ND-100-side bookkeeping from the
@@ -390,20 +390,20 @@ runs them.
 
 | Full path | What it contributes |
 |---|---|
-| `E:\Dev\Ronny\NDInsight\Reference-Manuals\ND-60.136.04A ND-500 Loader Monitor.md` | THE vendor manual: NLL + Monitor, domains/segments (ch 2), loader commands (ch 6), description file (ch 11), NRF (ch 12), errors (ch 13-14), examples (ch 15) |
-| `E:\Dev\Ronny\NDInsight\Reference-Manuals\500\ND-500-MON-SETUP-AND-OPERATIONS-GUIDE.md` | The digest: what a domain is, NLL-vs-Monitor split, worked SET-DOMAIN/LOAD-SEGMENT/LINK-SEGMENT examples, install pointer |
-| `E:\Dev\Ronny\NDInsight\Installation\INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md` | Live install session: symptoms before install, Backup System prerequisite, the 5-module installer, all gotchas G1-G12, the measured 4-copy recovery |
-| `E:\Dev\Ronny\NDInsight\Installation\ND500-PROGRAM-INSTALL-LINKAGE-LOADER-210319.md` | Product-install procedure for the 210319 media: where the media is, pack state, routes A/B/C, ND-100 vs ND-500 install compared, 11 failure modes |
-| `E:\Dev\Ronny\NDInsight\SINTRAN\File-Formats\NRF-FILE-FORMAT.md` | NLL's input format, bit-verified against a real compiler NRF |
-| `E:\Dev\Ronny\NDInsight\SINTRAN\File-Formats\DESCRIPTION-FILE-FORMAT.md` | NLL's index output, offsets code-proven, 13-floppy corpus |
-| `E:\Dev\Ronny\NDInsight\SINTRAN\File-Formats\LINK-FILE-FORMAT.md` | The `:LINK` file decoded from NLL's own serializer code |
-| `E:\Dev\Ronny\NDInsight\SINTRAN\File-Formats\DOM-FILE-FORMAT.md` | The newer self-contained format that replaced the trio |
-| `E:\Dev\Ronny\NDInsight\SINTRAN\ND500-APPS\README.md` | The preserved ND-500 program set incl. LINKER-B01, and the compile/link chain in nd500x |
-| `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\NLL-INSTALL-ROOT-CAUSE-PLAN-2026-07-30.md` | Why the NLL install gated the ND-5000 bring-up; hypothesis-driven debugging record |
-| `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\NLL-INSTALL-SWAPFILE-UNBLOCKED-5SWAP-PROTECT-VIOLATION-2026-07-31.md` | The swap-file prerequisite measured live; the 5SWAP protect violation |
-| `E:\Dev\Ronny\ND500UC\docs\ND500-PROCESS-LIFECYCLE.md (chapter 1)` | Section 6: the proven load rhythm that delivers NLL's PSEG/DSEG bytes into ND-500 memory |
-| `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\SINTRAN-DOMAIN-SETUP-DEEP-DIVE.md` | Domain placement internals (use with that document's noted corrections) |
-| `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\nll-re\LINKAGE-LOAD-H02.PSEG.dis` | Full disassembly of NLL itself — the evidence base for the `:LINK` decode |
+| `Reference-Manuals\ND-60.136.04A ND-500 Loader Monitor.md` | THE vendor manual: NLL + Monitor, domains/segments (ch 2), loader commands (ch 6), description file (ch 11), NRF (ch 12), errors (ch 13-14), examples (ch 15) |
+| `Reference-Manuals\500\ND-500-MON-SETUP-AND-OPERATIONS-GUIDE.md` | The digest: what a domain is, NLL-vs-Monitor split, worked SET-DOMAIN/LOAD-SEGMENT/LINK-SEGMENT examples, install pointer |
+| `Installation\INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md` | Live install session: symptoms before install, Backup System prerequisite, the 5-module installer, all gotchas G1-G12, the measured 4-copy recovery |
+| `Installation\ND500-PROGRAM-INSTALL-LINKAGE-LOADER-210319.md` | Product-install procedure for the 210319 media: where the media is, pack state, routes A/B/C, ND-100 vs ND-500 install compared, 11 failure modes |
+| `SINTRAN\File-Formats\NRF-FILE-FORMAT.md` | NLL's input format, bit-verified against a real compiler NRF |
+| `SINTRAN\File-Formats\DESCRIPTION-FILE-FORMAT.md` | NLL's index output, offsets code-proven, 13-floppy corpus |
+| `SINTRAN\File-Formats\LINK-FILE-FORMAT.md` | The `:LINK` file decoded from NLL's own serializer code |
+| `SINTRAN\File-Formats\DOM-FILE-FORMAT.md` | The newer self-contained format that replaced the trio |
+| `SINTRAN\ND500-APPS\README.md` | The preserved ND-500 program set incl. LINKER-B01, and the compile/link chain in nd500x |
+| `SINTRAN\ND5000\NLL-INSTALL-ROOT-CAUSE-PLAN-2026-07-30.md` | Why the NLL install gated the ND-5000 bring-up; hypothesis-driven debugging record |
+| `SINTRAN\ND5000\NLL-INSTALL-SWAPFILE-UNBLOCKED-5SWAP-PROTECT-VIOLATION-2026-07-31.md` | The swap-file prerequisite measured live; the 5SWAP protect violation |
+| `ND500UC:docs\ND500-PROCESS-LIFECYCLE.md (chapter 1)` | Section 6: the proven load rhythm that delivers NLL's PSEG/DSEG bytes into ND-500 memory |
+| `SINTRAN\ND500\SINTRAN-DOMAIN-SETUP-DEEP-DIVE.md` | Domain placement internals (use with that document's noted corrections) |
+| `SINTRAN\ND500\nll-re\LINKAGE-LOAD-H02.PSEG.dis` | Full disassembly of NLL itself — the evidence base for the `:LINK` decode |
 | `D:\ND\500\linkage-loader\` | The install media export (section 6 above) plus the raw floppy image |
 
 ---
@@ -413,24 +413,24 @@ runs them.
 1. **Root cause of the installer's silent module-4 failure (G12).** The copy claims success
    and does nothing; no error is emitted. The recovery is measured and reliable, but the
    installer bug itself was never carved.
-   (`E:\Dev\Ronny\NDInsight\Installation\INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md` G12.)
+   (`Installation\INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md` G12.)
 2. **The Backup System media is missing on this machine.** `210337I04-XX-01D` /
    `ND-disk-00081.img` could not be found in a search; a fresh pack without the Backup
    System already installed cannot take the installer route until it turns up.
-   (`E:\Dev\Ronny\NDInsight\Installation\ND500-PROGRAM-INSTALL-LINKAGE-LOADER-210319.md` §1.)
+   (`Installation\ND500-PROGRAM-INSTALL-LINKAGE-LOADER-210319.md` §1.)
 3. **No multi-segment domain in the sample corpus.** Every DESC file examined has
    one-segment chains, so the linked-list walk beyond length 1, and several segment-entry
    fields (MINPAGES/MAXPAGES, the fixed-area fields, DLINKDATE's meaning), are unexercised.
-   (`E:\Dev\Ronny\NDInsight\SINTRAN\File-Formats\DESCRIPTION-FILE-FORMAT.md` §4, §5a.)
+   (`SINTRAN\File-Formats\DESCRIPTION-FILE-FORMAT.md` §4, §5a.)
 4. **The L-era `:LINK` string/module regions are undecoded** (needs an L-series NLL binary),
    and it is unexplained why NLL and LED ship with 0-byte `:LINK` files while every compiler
-   has one. (`E:\Dev\Ronny\NDInsight\SINTRAN\File-Formats\LINK-FILE-FORMAT.md` §6.)
+   has one. (`SINTRAN\File-Formats\LINK-FILE-FORMAT.md` §6.)
 5. **A write-side proof of the DESC `size - 1` convention** would have to come from NLL's
    DESC writer; only the reader side and the file evidence are proven so far.
    (`DESCRIPTION-FILE-FORMAT.md` §5a.)
 6. **The 5SWAP protect violation** that appears once NLL actually allocates memory on the
    emulated ND-5000 lane is an open emulator defect, independent of NLL.
-   (`E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\NLL-INSTALL-SWAPFILE-UNBLOCKED-5SWAP-PROTECT-VIOLATION-2026-07-31.md` §3.)
+   (`SINTRAN\ND5000\NLL-INSTALL-SWAPFILE-UNBLOCKED-5SWAP-PROTECT-VIOLATION-2026-07-31.md` §3.)
 7. **INFERRED items in this document**: that the SWAPPER-K01 files were built with NLL
    (section 8 — file shape is old-format, but no build record exists), and that
    `linkage-load-h02.TXT` on the media export is a parity-stripped copy of `:UTIL`
@@ -440,5 +440,5 @@ runs them.
 
 **Document created**: 2026-08-17.
 **Method**: every repo source read in full; the media directory `D:\ND\500\linkage-loader\`
-and the staging directory `E:\Dev\Ronny\NDInsight\SINTRAN\ND500\nll-re\` listed live; nothing
+and the staging directory `SINTRAN\ND500\nll-re\` listed live; nothing
 outside this file was modified.

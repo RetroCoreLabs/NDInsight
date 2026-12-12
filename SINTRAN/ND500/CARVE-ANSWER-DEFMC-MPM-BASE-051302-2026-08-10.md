@@ -4,7 +4,7 @@
 `030-S3SM5` `051302B`-`051450B` to recover the IOXT sequence with which `DEFMC`
 (DEFINE-MEMORY-CONFIGURATION, MON 60B subfunction 040B) programs the MPM BASE / limit
 registers, so the register can be modeled in
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusND500IF.cs`.
+`RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusND500IF.cs`.
 
 **Answer: the premise is false. The range contains NO `IOX`/`IOXT` instruction at all** — it is
 four software memory-accounting routines (`RLSWM`, `RELAA`, `RELAL`, `PTOS3`). `DEFMC` never
@@ -13,7 +13,7 @@ from the ND-100 at all: per the manual they are set only from the MPM cabinet's 
 Maintenance Program console. **No new emulator register is needed.**
 
 All addresses octal. Source binary:
-`E:\Dev\Ronny\NDInsight\tools\sintran-segment-carver\versions\L-VSX-500\segments\030-S3SM5.bin`
+`tools\sintran-segment-carver\versions\L-VSX-500\segments\030-S3SM5.bin`
 (big-endian, load base `40000B` per `030-S3SM5.meta.json`). Symbols: L07 `N500-SYMBOLS`.
 Every word quoted below was re-read from the raw `.bin` in this session (word offset =
 addr − 40000, byte offset = 2×that).

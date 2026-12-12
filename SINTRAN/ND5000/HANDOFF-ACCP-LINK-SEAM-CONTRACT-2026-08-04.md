@@ -1,6 +1,6 @@
 # Handoff: the ACCP <-> ND-5000 link seam, for the station split
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\HANDOFF-ACCP-LINK-SEAM-CONTRACT-2026-08-04.md`
+**Full path:** `SINTRAN\ND5000\HANDOFF-ACCP-LINK-SEAM-CONTRACT-2026-08-04.md`
 **Date:** 2026-08-04
 **To:** the LLM splitting `OctobusND5000Station` so only its ACCP part moves to the real firmware
 **From:** the control-store link side
@@ -14,7 +14,7 @@ invalidates a shape the station split would naturally assume.
 We already collided once today: a file read mid-write by the other agent was diagnosed as "my edits
 were reverted". They had not been. So we split by FILE, not by goal.
 
-| Owner | Files (RetroCore, full paths under `E:\Dev\Repos\Ronny\RetroCore\`) |
+| Owner | Files (RetroCore, full paths under `RetroCore`) |
 |---|---|
 | **You** | `Emulated.HW\ND\CPU\NDBUS\OctobusND5000Station.cs`, `Emulated.HW\ND\CPU\NDBUS\NDBusOctobus.cs`, `Emulated.Machines\ND\ND100\ND100Machine.ND5000.cs`, `Emulated.Machines\ND\ND100\ND100Memory.cs` |
 | **Me** | `Nuget\HackerCorpLabs.Emulation.Machines.Accp\src\Devices\Nd5000ControlStoreLink.cs`, `...\src\Devices\Nd5000LinkWindow.cs`, `...\src\AccpMachine.cs` |

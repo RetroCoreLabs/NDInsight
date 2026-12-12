@@ -10,13 +10,13 @@ machines, starting with the ND-100/CX Compact.
 
 | What | Where |
 |---|---|
-| **The record of findings** | `E:\Dev\Ronny\NDInsight\Hardware\ND-PHYSICAL-MODELS.md` |
+| **The record of findings** | `Hardware\ND-PHYSICAL-MODELS.md` |
 | Drawing set (sections, isometrics, plans, elevations, panels, logo) | https://claude.ai/code/artifact/b38e0d7d-8a21-475e-b309-79f5799bcbb8 |
 | **Open measurement worksheet** with coded callouts | https://claude.ai/code/artifact/fc3c69c7-6625-43db-a93a-58cecfd4176c |
 | Photographs of the real machines | `\\Nas9t\data\NorskData\Pictures\ronny\` |
 | Other ND photos, brochure, panel parts, logo artwork | `\\Nas9t\data\NorskData\Pictures\` |
-| Manual library (7.3 GB) | `E:\Dev\Ronny\mirror-sintran-com` |
-| Panel PROM / part-number notes | `E:\Dev\Repos\Ronny\nd-120\Code\68705\readme.md` |
+| Manual library (7.3 GB) | `sintran.com mirror` |
+| Panel PROM / part-number notes | `nd-120:Code\68705\readme.md` |
 
 The repository author **owns a running ND-100/CX Compact and an ND-100 Satellite**. Direct
 measurement of those machines outranks every manual, and has already been shown to.

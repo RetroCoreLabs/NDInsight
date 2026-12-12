@@ -1040,7 +1040,7 @@ an XSLET header with its join payload appended and sent it with `xmprout`, so if
 had been delivered the body would be far longer than 4 bytes and would start with 1.
 
 This lines up with the working FORTRAN sample `SERVER.SYMB` in
-`E:\Dev\Emulators\ND-Emulators\ND110-02-07-2021\(XMSG)\`, where "a client connected to my server
+`ND110-02-07-2021\(XMSG)\` in a local ND emulator collection (not in this repository), where "a client connected to my server
 port" is its OWN event carrying no user data, separate from any message. The Programmer Guide's
 connection-port text says the server then "sends a (positive) reply to the requester, and thereby
 gives away its own magic number", after which the client uses `XMPFMST` to pick that magic up and
@@ -3761,7 +3761,7 @@ flags and strip the FCS before reading a body.**
 
 ### THE TAD OPCODES WERE IN THIS REPO ALL ALONG - grep the symbol tables before carving
 
-Prompted by reading an earlier independent implementation (`E:\Dev\Ronny\X25Emulator`). Its TAD
+Prompted by reading an earlier independent implementation (`X25Emulator`). Its TAD
 opcode table disagreed with ours on almost every value, so the question had to be settled - and the
 authority turned out to be sitting in this repository:
 

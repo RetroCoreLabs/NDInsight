@@ -237,7 +237,7 @@ Verified live: forcing the updated dissector on `new-conn-to-102-from-100.pcapng
 renders e.g. `Flags/Broadcast: 0x0046 [acknowledged datagram seq = 70]`.
 
 > **Sync step (manual, needs admin):** copy the repo plugin over
-> `C:\Program Files\Wireshark\plugins\hdlc_tcp.lua` so Wireshark uses the updated
+> `%ProgramFiles%\Wireshark\plugins\hdlc_tcp.lua` so Wireshark uses the updated
 > version. The copy could not be done automatically (Program Files is
 > write-protected without elevation).
 

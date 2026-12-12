@@ -129,7 +129,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: verified
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_143B_ExecutionInfo.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_143B_ExecutionInfo.c
   last_updated: '2026-07-17'
 
   note: >-
@@ -193,7 +193,7 @@ emulation:
         RSIO, 422B GSWSP, 41B ROBJE, 76B SETBS, 62B RMAX, 73B SMAX, 504B DVOUTS,
         503B DVINST); it then prints its banner and reads commands via 503B
         DVINST.
-      note: 'Source: /home/ronny/repos/nd500x/docs/CAT500_UECOM_CSHARP_HANDOFF.md Part C.'
+      note: 'Source: nd500x/docs/CAT500_UECOM_CSHARP_HANDOFF.md Part C.'
     - caller: PLANC-500 probe MC29 (nd-lang), SINTRAN III VSX/500 L on nd100x with its emulated ND-5000 (lane
         2), user LANE2; MC25, user SYSTEM
       note: 'Measured under SINTRAN III VSX/500 L on nd100x with its ND-5000 (lane 2), PLANC-500 through #MON_P,
@@ -277,9 +277,9 @@ emulation:
         commit 2d9b00f records that feeding the batch channel merely made it spin.
 
   sources:
-    - doc: '/mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/143B-ExecutionInfo/README.md'
+    - doc: 'tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/143B-ExecutionInfo/README.md'
       note: 'MCTAB[143B] = RSIO = 051430B, worker carved in 003-S3CP.'
-    - doc: /home/ronny/repos/nd500x/src/libmon/handlers/mon_511B_DVIO.c
+    - doc: nd500x/src/libmon/handlers/mon_511B_DVIO.c
       note: 'The coupled change: RSIO InputDev=1 is useless without 511B DVIO (commit 2d9b00f).'
 calling:
   nd100:

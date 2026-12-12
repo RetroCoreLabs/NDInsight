@@ -1,7 +1,7 @@
 # ND Ethernet II emulator - RE session handoff (2026-07-08)
 
 **Target file (all C# edits):**
-`E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs`
+`RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs`
 
 **Goal:** make the emulated ND Ethernet II controller (ND-110063, PCB 3094) work so
 SINTRAN `START-NETWORK-SERVER ENNS0` completes and the COSMOS Ethernet server registers

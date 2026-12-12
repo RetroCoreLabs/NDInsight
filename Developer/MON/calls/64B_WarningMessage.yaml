@@ -102,7 +102,7 @@ extraction:
   ocr_corrected: false
 emulation:
   status: partial
-  nd500x_handler: /home/ronny/repos/nd500x/src/libmon/handlers/mon_64B_WarningMessage.c
+  nd500x_handler: nd500x/src/libmon/handlers/mon_64B_WarningMessage.c
   last_updated: '2026-07-17'
 
   partial_behaviour: >-

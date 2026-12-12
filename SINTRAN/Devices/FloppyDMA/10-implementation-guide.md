@@ -4,11 +4,11 @@ This file (a) tells you what to implement, and (b) reviews the two existing soft
 against the documentation, with special attention to the **boot/autoload path** (which was
 explicitly requested). Reviewed:
 
-- **RetroCore C#** — `E:\Dev\Repos\Ronny\RetroCore\Emulated.HW\ND\CPU\NDBUS\NDBusFloppyDMA.cs`
+- **RetroCore C#** — `RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusFloppyDMA.cs`
   (read in full for this review).
-- **nd100x C** — `/home/ronny/repos/nd100x/src/devices/floppy/deviceFloppyDMA.c` + `.h`
+- **nd100x C** — `nd100x:src/devices/floppy/deviceFloppyDMA.c` + `.h`
   (read in full for this review).
-- Cross-reference: the handoff `E:\Dev\Repos\Ronny\nd-120\Verilog\docs\HANDOFF-nd100x-floppy-dma-manual-fixes.md`.
+- Cross-reference: the handoff `nd-120:Verilog\docs\HANDOFF-nd100x-floppy-dma-manual-fixes.md`.
 
 Verdicts use: **manual** = ND-11.021.1, **firmware** = the `34300G.bin` ROM (authoritative for
 actual behaviour).
@@ -226,7 +226,7 @@ failures.
   running the `BFDIS` driver and confirming it reads the error code from CB+6 bits 9–14 and
   detects the DMA controller via IOX +2 bit 15. [handoff §How to validate]
 - RetroCore has floppy DMA tests under
-  `E:\Dev\Repos\Ronny\RetroCore\Emulated.Tests.ND100\ControllerFloppyDMA\TestNDBusFloppyDMA.cs`
+  `RetroCore:Emulated.Tests.ND100\ControllerFloppyDMA\TestNDBusFloppyDMA.cs`
   — extend these for write-protect (expect error 016₈ at CB+6 bits 9–14), IDENTIFY completion
   (expect RFT + interrupt), and the bit-4 OR flag.
 - The corrected Verilog core + its passing testbench are the bit-exact oracle for the

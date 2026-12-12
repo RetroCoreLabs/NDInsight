@@ -1,6 +1,6 @@
 # Carve log — ACCP E2-P2 dispatcher handlers (running, started 2026-08-09)
 
-**Full path:** `E:\Dev\Ronny\NDInsight\SINTRAN\ND5000\CARVE-ACCP-E2-P2-HANDLER-LOG-2026-08-09.md`
+**Full path:** `SINTRAN\ND5000\CARVE-ACCP-E2-P2-HANDLER-LOG-2026-08-09.md`
 **Purpose:** the running record of carving the 31 unnamed ACCP command handlers (octo.bin, 68000).
 One row per handler; NAMED handlers also get a detailed `CARVE-ACCP-<NAME>-<code>-HANDLER-*.md`.
 Does NOT touch `ACCP-COMPLETE-REFERENCE.md`. Arm map: `CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md`.
