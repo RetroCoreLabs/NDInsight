@@ -15,8 +15,9 @@ all 216 rows of doc 31 that are 377 or below: 0 differences.
 How to read a cell: `MFELL -> xxxxxx` means the call goes to level 2 and its worker is `MCTAB[n]`
 = xxxxxx (0 = not known); a plain address is a handler run straight from level 14. Names after
 the address are symbols with that value in that version's symbol files (5 characters; a name can
-be an unrelated symbol with the same value). Which page table each worker runs under is NOT
-checked here (for L07 MON 0 / 134B it was measured: level 2, MPIT).
+be an unrelated symbol with the same value). Most workers do not run on level 2 but on level 1. The level and
+the page table of every call, for the three versions, are in
+[35-MON-CALL-LEVEL-AND-PAGE-TABLE.md](35-MON-CALL-LEVEL-AND-PAGE-TABLE.md).
 
 Numbers 400 and up do not go through this table (the call number is masked to 8 bits, doc 31).
 

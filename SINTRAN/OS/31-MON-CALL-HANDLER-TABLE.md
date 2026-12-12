@@ -15,7 +15,9 @@ from the `MON` instruction, keeps only the low 8 bits, and jumps through a 256-w
 2. **`MFELL` slot (`072114`).** `MFELL` copies the call number into the X register of **level 2**
    (the monitor level), puts `CALLP` (`032201`) into the P register of level 2, and starts level 2.
    On level 2 the handler is then taken from a second table, **`MCTAB`** (`005620`), one word per call
-   number. For these calls the "Handler" column is `MCTAB[n]`.
+   number. For these calls the "Handler" column is `MCTAB[n]`. **Level 2 only passes the call on:** most
+   handlers then run on **level 1**, in the page table given by a third table, `MPPTA`. See
+   [35-MON-CALL-LEVEL-AND-PAGE-TABLE.md](35-MON-CALL-LEVEL-AND-PAGE-TABLE.md) for the level and page table of every call.
 3. **`MONERR` slot (`072163`).** Illegal call: `T=:A; CALL 9ERR(#00); GO FAR ABOR`.
 4. One slot, **200**, points straight at `XMSGY` (`007516`), the XMSG entry.
 
@@ -30,7 +32,7 @@ Columns:
 | Handler symbol | the L07 symbol(s) whose value equals the handler address. File in brackets: S1 = SYMBOL-1-LIST, S2 = SYMBOL-2-LIST, FS = FILSYS-SYMBOLS, N5 = N500-SYMBOLS, XM = XMSG-SYMBOL-LIST, RT = RTLO-SYMBOLS. Symbols keep only 5 characters; two names on one row are two names with the same value (one of them can be an unrelated name from another table) |
 | Address | the handler address, octal |
 | Non-zero code at the address in | which of six carved page-table images hold a non-zero word at that address (see note E). This is **not** proof of where the handler lives |
-| Level | the level the call is on after level 14 hands it on, read from the bytes of `MFELL` / `IOB14` (note F) |
+| Level | the level the call is on straight after level 14 hands it on (**not** where the handler runs: see [35-MON-CALL-LEVEL-AND-PAGE-TABLE.md](35-MON-CALL-LEVEL-AND-PAGE-TABLE.md)), read from the bytes of `MFELL` / `IOB14` (note F) |
 | NPL source | a label in [SINTRAN/NPL-SOURCE/NPL/](../NPL-SOURCE/NPL/) whose name starts with the 5-character symbol. **This source is another SINTRAN revision, not L07**, and the match is by name only. `+n more` = more labels with the same 5-character start |
 | Analysis folder | the per-call folder under `tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/`, if one exists. Those folders were **not** used to fill any cell here, and several of them are known to be wrong (see "What contradicts other documents") |
 
@@ -52,7 +54,7 @@ Notes used in the table:
 - **(E)** Images checked: RPIT = `025-S3IRPIT`, MPIT = `026-S3IMPIT`, IPIT = `066-S3IIPIT`,
   5PIT = `050-S3I5PIT`, S3FS = `006-S3FS`, S3CP = `003-S3CP`. Most addresses are non-zero in
   several images at once, because the same address is used by many segments (overlays). Which
-  page table is active when the handler runs was not decoded (that is what `CALLP` decides).
+  page table is active when the handler runs is in [35-MON-CALL-LEVEL-AND-PAGE-TABLE.md](35-MON-CALL-LEVEL-AND-PAGE-TABLE.md).
   A handler name from FILSYS-SYMBOLS (FS) tells that the symbol is in the file system's symbol
   list; it was not checked further.
 - **(F)** Read from L07 bytes. `IRW` = `153400 + level*10 + register` (register 2 = P, 7 = X, 0 = status).
@@ -61,7 +63,7 @@ Notes used in the table:
   `150307` (`MST PIE`), `125014` (`JMP` to `RET14`). `IOB14` at `071660`: `153442` (`IRW` level 4, P),
   `170401`, `153440` (`IRW` level 4, status), `170420` (`SAA 20`, bit 4), `150306` (`MST PID`),
   `125014`. "Monitor level = level 2" agrees with [LEVELS-AND-PAGE-TABLES.md](../../tools/sintran-segment-carver/LEVELS-AND-PAGE-TABLES.md).
-  What happens after `CALLP` (another level change, a page-table switch) was not decoded here.
+  What happens after `CALLP` (a change to level 1 and a page-table switch) is decoded in [35-MON-CALL-LEVEL-AND-PAGE-TABLE.md](35-MON-CALL-LEVEL-AND-PAGE-TABLE.md).
 
 ## How it was made (re-run it)
 
