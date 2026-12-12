@@ -1,5 +1,7 @@
 from brf_link import link
-data=open("E:/Dev/Ronny/NDInsight/Installation/Communication/Ethernet/x/encos-err-i-b01.brf",'rb').read()
+from pathlib import Path
+# the .brf lives in this repository; parents[6] is the repository root
+data=open(Path(__file__).resolve().parents[6]/"Installation/Communication/Ethernet/x/encos-err-i-b01.brf",'rb').read()
 img,symbols,refs,main,units=link(data)
 mem=img.mem; loaded=img.loaded
 # find IOXT (0150415) and IOX (164xxx) and MON 255 (0153377)

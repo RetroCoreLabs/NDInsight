@@ -16,10 +16,13 @@ Layout, outermost first:
 The SINTRAN datagram is: 2113 | subtype | dest | src | flags1 | flags2 | checksum
 """
 import collections
+import os
+import shutil
 import subprocess
 import sys
 
-TSHARK = r"C:\Program Files\Wireshark\tshark.exe"
+# tshark from PATH, else the standard Wireshark install folder on Windows.
+TSHARK = shutil.which("tshark") or os.path.expandvars(r"%ProgramFiles%\Wireshark\tshark.exe")
 HUB_PORT = 5010
 
 # Subtypes worth naming; anything else prints as a number.

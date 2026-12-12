@@ -1,5 +1,5 @@
 {
- "source": "C:/Users/ronny/AppData/Local/Temp/retrocore-hle-dram/run-130792/hle-startnet-device.txt",
+ "source": "retrocore-hle-dram/run-130792/hle-startnet-device.txt",
  "counts": {
   "ident_lvl12": 3281,
   "scip": 0,

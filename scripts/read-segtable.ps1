@@ -1,5 +1,5 @@
 param(
-    [string]$DumpFile = "C:\Users\ronny\Downloads\nd100_physmem_256k.bin"
+    [string]$DumpFile = (Join-Path $HOME "Downloads/nd100_physmem_256k.bin")
 )
 
 $data = [System.IO.File]::ReadAllBytes($DumpFile)

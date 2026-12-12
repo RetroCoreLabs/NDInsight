@@ -12,8 +12,10 @@ Access path:
   4. CFLOGDV (CC-P2-COMMON.NPL) uses LDATX to search the table at runtime.
 """
 import sys, os
+from pathlib import Path
 
-DUMP_PATH = r'C:\Users\ronny\Downloads\nd100_physmem_256k.bin'
+# optional first argument: the dump file; default is your Downloads folder
+DUMP_PATH = sys.argv[1] if len(sys.argv) > 1 else str(Path.home() / "Downloads" / "nd100_physmem_256k.bin")
 
 # DPIT #7 page table (from emulator, used for CNVRT access)
 DPIT = {

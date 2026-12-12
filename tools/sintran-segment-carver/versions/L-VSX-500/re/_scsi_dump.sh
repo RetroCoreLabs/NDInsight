@@ -1,7 +1,8 @@
 #!/bin/bash
 # Dump full disassembly ranges from segment 065-S3SIPIT (base 32000B) for the SCSI carve.
-DIR=/mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/segments
-OUT=/mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/kernel-carving/SCSI-DRIVER
+HERE="$(cd "$(dirname "$0")" && pwd)"   # the re/ folder this script is in
+DIR="$HERE/../segments"
+OUT="$HERE/kernel-carving/SCSI-DRIVER"
 mkdir -p "$OUT"
 python3 -c "d=bytearray(open('$DIR/065-S3SIPIT.bin','rb').read());d[0::2],d[1::2]=d[1::2],d[0::2];open('/tmp/x.le','wb').write(d)"
 nd100-dis -a -o -b $((8#32000)) /tmp/x.le 2>/dev/null > /tmp/full.dis

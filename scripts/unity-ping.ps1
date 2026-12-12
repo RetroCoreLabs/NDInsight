@@ -25,7 +25,7 @@ $url = 'http://127.0.0.1:8088/mcp'
 $unity = @(Get-Process Unity -ErrorAction SilentlyContinue)
 if ($unity.Count -eq 0) {
     Write-Output "DOWN: the Unity Editor is not running."
-    Write-Output "      Ask Ronny to open E:\Dev\Ronny\UnityDev\NorskData - never start or kill it yourself."
+    Write-Output "      Ask Ronny to open the NorskData project (UnityDev) - never start or kill it yourself."
     exit 1
 }
 for ($i = 0; $i -lt $unity.Count; $i++) {
@@ -37,7 +37,7 @@ $tcp = Test-NetConnection -ComputerName 127.0.0.1 -Port 8088 -WarningAction Sile
 if (-not $tcp.TcpTestSucceeded) {
     Write-Output "DOWN: nothing listening on 127.0.0.1:8088 - the MCP server is not started."
     Write-Output "      Start it from the MCP for Unity window in the Editor, or run:"
-    Write-Output '      C:\Users\ronny\.local\bin\uvx.exe --prerelease explicit --from "mcpforunityserver>=0.0.0a0" mcp-for-unity --transport http --http-url http://127.0.0.1:8088'
+    Write-Output '      %USERPROFILE%\.local\bin\uvx.exe --prerelease explicit --from "mcpforunityserver>=0.0.0a0" mcp-for-unity --transport http --http-url http://127.0.0.1:8088'
     exit 1
 }
 Write-Output "server  : listening on 127.0.0.1:8088"

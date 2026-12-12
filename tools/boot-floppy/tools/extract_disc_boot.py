@@ -5,7 +5,7 @@ page 0 of real installed Norsk Data hard-disk images.
 
 Sources
 -------
-1. E:\\Dev\\Ronny\\RetroFS\\src\\RetroFS.NDFS\\Creation\\NdfsBootBlobs.cs
+1. src/RetroFS.NDFS/Creation/NdfsBootBlobs.cs in the RetroFS repository
    Four base64 constants (SmdB64, WinchesterB64, ScsiB64, FloppyB64), each the
    full 2000-byte page-0 boot region lifted verbatim off a real drive.  This
    script parses the C# source directly so the blobs never have to be copied
@@ -39,8 +39,12 @@ import hashlib
 import os
 import re
 import sys
+from pathlib import Path
 
-BLOBS_CS = r"E:\Dev\Ronny\RetroFS\src\RetroFS.NDFS\Creation\NdfsBootBlobs.cs"
+# parents[4] is the folder this repository sits in: the RetroFS repository is
+# expected next to it. Set RETROFS_ROOT to point somewhere else.
+BLOBS_REL = "src/RetroFS.NDFS/Creation/NdfsBootBlobs.cs"
+BLOBS_CS = str(Path(os.environ.get("RETROFS_ROOT") or Path(__file__).resolve().parents[4] / "RetroFS") / BLOBS_REL)
 BOOT_REGION = 2000   # NdfsBootBlobs.BootRegionSize
 PAGE = 2048          # NDFS page / block 0 size
 

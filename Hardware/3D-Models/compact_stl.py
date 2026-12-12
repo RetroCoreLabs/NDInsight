@@ -10,6 +10,8 @@ flat + 17 louvres pitch ~16; base frame 40 (colour only, no geometry step); 3 re
 Model base = front panel bottom (the 10 mm castor gap is not modelled).
 NOTE: the lip is drawn as a simple diagonal return - nose/fillet radii are unmeasured.
 """
+import os
+import sys
 import numpy as np
 import trimesh
 from trimesh.creation import box as mkbox
@@ -102,6 +104,8 @@ body = trimesh.boolean.union([body] + fans, engine="manifold")
 out = body.copy()
 out.apply_scale(0.1)
 assert out.is_watertight, "not watertight"
-out.export(r"C:\Users\ronny\.claude\jobs\63f404bf\tmp\compact-1to10.stl")
+# optional first argument: output folder; default is the folder this script is in
+OUTDIR = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
+out.export(os.path.join(OUTDIR, "compact-1to10.stl"))
 print("bounds:", out.bounds.round(2).tolist(), "watertight", out.is_watertight,
       "tris", len(out.faces))

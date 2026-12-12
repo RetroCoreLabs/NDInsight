@@ -10,11 +10,14 @@ ND link header (11 bytes, after LLC A8 A8 03):
     +5..6 sender link id  +7..8 receiver link id  +9..10 plen / other
 Kinds: 0x0F CR, 0x1F CC, 0x20 DT, 0x3F AK, 0x6F DR.
 """
+import os
+import shutil
 import subprocess
 import sys
 import collections
 
-TSHARK = r"C:\Program Files\Wireshark\tshark.exe"
+# tshark from PATH, else the standard Wireshark install folder on Windows.
+TSHARK = shutil.which("tshark") or os.path.expandvars(r"%ProgramFiles%\Wireshark\tshark.exe")
 HUB_PORT = 5010
 
 

@@ -20,10 +20,13 @@ A8 A8 03 LLC):
 Usage:  python linkopen.py nd-to-nd.pcapng
 """
 import collections
+import os
+import shutil
 import subprocess
 import sys
 
-TSHARK = r"C:\Program Files\Wireshark\tshark.exe"
+# tshark from PATH, else the standard Wireshark install folder on Windows.
+TSHARK = shutil.which("tshark") or os.path.expandvars(r"%ProgramFiles%\Wireshark\tshark.exe")
 HUB_PORT = 5010
 
 KIND = {0x0F: "ConnectRequest", 0x20: "Data", 0x3F: "Acknowledge", 0x6F: "DisconnectRequest"}

@@ -69,13 +69,13 @@
   },
 
   "tools": {
-    "tshark": "C:\\Program Files\\Wireshark\\tshark.exe",
+    "tshark": "%ProgramFiles%\\Wireshark\\tshark.exe",
     "loopbackInterface": "\\Device\\NPF_Loopback",
     "captureFilter": "tcp port 10362 or tcp port 10364 or tcp port 10366",
     "dissector": "SINTRAN/Devices/HDLC/WireShark/hdlc_tcp.lua",
     "dissectorFilter": "hdlc_lapb",
-    "lapbSpecWsl": "/home/ronny/repos/os/x25emu/docs/lapb-nd-spec.md",
-    "retroTermExe": "E:\\Dev\\Ronny\\RetroTerm\\publish\\RetroTerm.Desktop.exe"
+    "lapbSpecWsl": "~/repos/os/x25emu/docs/lapb-nd-spec.md",
+    "retroTermExe": "RetroTerm.exe, built from the RetroTerm repository"
   },
 
   "sintran": {

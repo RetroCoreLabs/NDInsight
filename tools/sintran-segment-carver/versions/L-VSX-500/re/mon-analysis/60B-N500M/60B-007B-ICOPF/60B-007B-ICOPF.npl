@@ -1,5 +1,5 @@
 % NPL SOURCE REFERENCE - MON 60B - ICOPF (shared file-name-copy handler)
-% Verbatim from E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\5P-P2-MON60.NPL
+% Verbatim from SINTRAN\NPL-SOURCE\NPL\5P-P2-MON60.NPL
 % NPL logic (different revision than L07 bytes); use for logic, not as bytes.
 
 IPLSWAPPER:  % FUNCTION=007: PLACE SWAPPER

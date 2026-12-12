@@ -1,5 +1,7 @@
 # Validate BRF checksums exactly per spec: sum BEG-byte..END-byte incl S-groups, checksum=one's-complement
-data=open("E:/Dev/Ronny/NDInsight/Installation/Communication/Ethernet/x/encos-err-i-b01.brf",'rb').read()
+from pathlib import Path
+# the .brf lives in this repository; parents[6] is the repository root
+data=open(Path(__file__).resolve().parents[6]/"Installation/Communication/Ethernet/x/encos-err-i-b01.brf",'rb').read()
 p=0; ok=0; bad=0; units=0
 def w16(i): return (data[i]<<8)|data[i+1]
 longf=False
@@ -16,7 +18,7 @@ while p<len(data):
             sg=3 if longf else 2
             # determine group layout to know how many words follow and whether s-group
             def addw(n):
-                nonlocal q,s
+                global q,s
                 for _ in range(n):
                     s=(s+w16(q))&0xFFFF; q+=2
             if cc in (0o1,0o2,0o3,0o10,0o11,0o12,0o25,0o46): addw(1)

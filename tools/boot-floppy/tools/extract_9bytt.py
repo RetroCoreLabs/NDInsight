@@ -327,7 +327,7 @@ def analyse_file(path):
             break
 
     result = {
-        "file": os.path.abspath(path),
+        "file": path,
         "volume": os.path.basename(os.path.dirname(os.path.abspath(path))),
         "banner": banner,
         "guards_seen": all_guards,
@@ -549,7 +549,7 @@ def main():
         try:
             out.append(analyse_file(f))
         except Exception as e:                     # keep going on bad input
-            out.append({"file": os.path.abspath(f), "error": str(e)})
+            out.append({"file": f, "error": str(e)})
 
     catalogue = build_catalogue(out)
     doc = {

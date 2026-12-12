@@ -1,7 +1,7 @@
 % =============================================================================
 % NPL SOURCE REFERENCE - MON 60B subfunction 037B - ICSLOAD
 % Verbatim copy from the MON 60 worker source:
-%   E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\NPL\5P-P2-MON60.NPL
+%   SINTRAN\NPL-SOURCE\NPL\5P-P2-MON60.NPL
 % This is the authoritative logic the .pseudo.c is derived from. NPL is a
 % (possibly) different revision than the carved L07 bytes - use for logic, not
 % as authoritative bytes.

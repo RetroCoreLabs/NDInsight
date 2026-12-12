@@ -292,7 +292,7 @@ def is_nonzero(fields):
 
 
 def main():
-    dump_file = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\ronny\Downloads\nd100_physmem_256k.bin"
+    dump_file = sys.argv[1] if len(sys.argv) > 1 else str(Path.home() / "Downloads" / "nd100_physmem_256k.bin")
     mem = MemoryDump(dump_file)
     print(f"Dump: {mem.word_count} words ({mem.word_count // 1024}KW)")
 

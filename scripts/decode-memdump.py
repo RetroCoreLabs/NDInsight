@@ -15,8 +15,8 @@ tables to locate RT-Descriptions, not the pointer values from the dump.
 
 Usage:
     python decode-memdump.py [dump_file] [symbol_dir]
-    Default dump: C:\\Users\\ronny\\Downloads\\nd100_physmem_256k.bin
-    Default symbols: E:\\Dev\\Ronny\\NDInsight\\SINTRAN\\NPL-SOURCE\\SYMBOLS\\L07
+    Default dump: nd100_physmem_256k.bin in your Downloads folder
+    Default symbols: SINTRAN/NPL-SOURCE/SYMBOLS/L07 in this repository
 """
 
 import sys
@@ -625,8 +625,8 @@ def dump_register_block(mem, rtdlg_addr):
 # =============================================================================
 
 def main():
-    dump_file = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\ronny\Downloads\nd100_physmem_256k.bin"
-    symbol_dir = sys.argv[2] if len(sys.argv) > 2 else r"E:\Dev\Ronny\NDInsight\SINTRAN\NPL-SOURCE\SYMBOLS\L07"
+    dump_file = sys.argv[1] if len(sys.argv) > 1 else str(Path.home() / "Downloads" / "nd100_physmem_256k.bin")
+    symbol_dir = sys.argv[2] if len(sys.argv) > 2 else str(Path(__file__).resolve().parent.parent / "SINTRAN" / "NPL-SOURCE" / "SYMBOLS" / "L07")
 
     if not Path(dump_file).exists():
         print(f"Error: File not found: {dump_file}")

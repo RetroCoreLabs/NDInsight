@@ -3,8 +3,10 @@ Check the physical page allocation table and LDNT access path.
 Reads directly from physical memory (no DPIT needed for startup-time variables).
 """
 import sys
+from pathlib import Path
 
-DUMP_PATH = r'C:\Users\ronny\Downloads\nd100_physmem_256k.bin'
+# optional first argument: the dump file; default is your Downloads folder
+DUMP_PATH = sys.argv[1] if len(sys.argv) > 1 else str(Path.home() / "Downloads" / "nd100_physmem_256k.bin")
 
 with open(DUMP_PATH, 'rb') as f:
     data = f.read()

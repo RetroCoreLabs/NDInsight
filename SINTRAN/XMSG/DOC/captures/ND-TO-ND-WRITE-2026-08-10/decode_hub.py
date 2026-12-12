@@ -11,11 +11,14 @@ Framing, per DOC/COSMOS-ETHERNET-TRANSPORT-FRAMING-2026-08-01.md:
     frame: dstMAC(6) srcMAC(6) len802.3(2) LLC(3: A8 A8 03) ndlink(11) payload
     payload: SINTRAN header (14 bytes) [+ XMSG sub-header (14) + body]
 """
+import os
+import shutil
 import subprocess
 import sys
 import collections
 
-TSHARK = r"C:\Program Files\Wireshark\tshark.exe"
+# tshark from PATH, else the standard Wireshark install folder on Windows.
+TSHARK = shutil.which("tshark") or os.path.expandvars(r"%ProgramFiles%\Wireshark\tshark.exe")
 
 HUB_PORT = 5010
 

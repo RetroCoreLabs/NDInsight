@@ -6,7 +6,7 @@
 #
 # Usage:
 #   .\scripts\install-git-hooks.ps1                 # this repo
-#   .\scripts\install-git-hooks.ps1 -Repo E:\Dev\Repos\Ronny\RetroCore
+#   .\scripts\install-git-hooks.ps1 -Repo ..\RetroCore
 #
 # To undo:  git config --unset core.hooksPath
 

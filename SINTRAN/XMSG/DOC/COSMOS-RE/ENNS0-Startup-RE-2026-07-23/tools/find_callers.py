@@ -1,6 +1,8 @@
 from brf_link import link
 import sys
-fn="E:/Dev/Ronny/NDInsight/Installation/Communication/Ethernet/x/encos-err-i-b01.brf"
+from pathlib import Path
+# the .brf lives in this repository; parents[6] is the repository root
+fn=Path(__file__).resolve().parents[6]/"Installation/Communication/Ethernet/x/encos-err-i-b01.brf"
 data=open(fn,'rb').read()
 img,symbols,refs,main_sym,units=link(data)
 targets={v:k for k,v in symbols.items() if k in

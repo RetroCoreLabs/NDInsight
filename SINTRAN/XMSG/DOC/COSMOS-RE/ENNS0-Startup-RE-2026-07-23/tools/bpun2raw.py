@@ -7,7 +7,7 @@ WHY THIS EXISTS
 ---------------
 ND-100 disassembly is done with **nd100-dis**, the real disassembler:
 
-    /home/ronny/repos/nd100-tools/nd100-dis        (WSL)
+    nd100-dis from the nd100-tools repository        (WSL)
 
 It has full instruction decode plus IO-device and MON-call tables. There used to be an
 ad-hoc `nd100dis.py` in this folder; it has been REMOVED. It was a ~140-line script that

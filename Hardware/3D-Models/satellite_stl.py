@@ -8,6 +8,8 @@ groups 35 apart; grille side margins 10; stand 4 feet 145 tall.
 ASSUMED/OPEN: lip height (set 240), grille louvres (14 indicative), stand footprint
 (22 mm feet, inset positions), recess depth ~16 like the Compact.
 """
+import os
+import sys
 import numpy as np
 import trimesh
 from trimesh.creation import box as mkbox
@@ -108,7 +110,9 @@ SCALE = 0.1
 out = body.copy()
 out.apply_scale(SCALE)
 assert out.is_watertight, "body not watertight"
-out.export(r"C:\Users\ronny\.claude\jobs\63f404bf\tmp\satellite-1to10.stl")
+# optional first argument: output folder; default is the folder this script is in
+OUTDIR = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
+out.export(os.path.join(OUTDIR, "satellite-1to10.stl"))
 print("body:", out.bounds.round(2).tolist(), "watertight", out.is_watertight,
       "tris", len(out.faces))
 
@@ -121,6 +125,6 @@ with_stand = trimesh.boolean.union([body] + legs, engine="manifold")
 ws = with_stand.copy()
 ws.apply_scale(SCALE)
 assert ws.is_watertight, "stand variant not watertight"
-ws.export(r"C:\Users\ronny\.claude\jobs\63f404bf\tmp\satellite-1to10-with-stand.stl")
+ws.export(os.path.join(OUTDIR, "satellite-1to10-with-stand.stl"))
 print("stand:", ws.bounds.round(2).tolist(), "watertight", ws.is_watertight,
       "tris", len(ws.faces))

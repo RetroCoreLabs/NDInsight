@@ -32,9 +32,9 @@ import re
 import sys
 
 # --------------------------------------------------------------------------
-# Configuration (absolute, configured once at the top).
+# Configuration (found from this script's own place, set once at the top).
 # --------------------------------------------------------------------------
-REPO_ROOT = "/mnt/e/Dev/Ronny/NDInsight"
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERSIONS_ROOT = os.path.join(
     REPO_ROOT, "tools", "sintran-segment-carver", "versions"
 )

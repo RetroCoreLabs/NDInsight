@@ -4,7 +4,7 @@ make_disc_boot_docs.py -- emit the boot-sectors/installed-*.bin blobs and their
 companion .md provenance/disassembly/patch-point files.
 
 Reads the four base64 page-0 regions out of
-E:\\Dev\\Ronny\\RetroFS\\src\\RetroFS.NDFS\\Creation\\NdfsBootBlobs.cs (via
+src/RetroFS.NDFS/Creation/NdfsBootBlobs.cs in the RetroFS repository (via
 extract_disc_boot.read_blobs), writes each as
     boot-sectors/installed-<device>-<sha8>.bin
 and a matching .md containing:
@@ -29,7 +29,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from extract_disc_boot import read_blobs, words, meaningful_len, classify, BLOBS_CS  # noqa: E402
+from extract_disc_boot import read_blobs, words, meaningful_len, classify, BLOBS_REL  # noqa: E402
 from nd100_disasm import load_table, disasm_word  # noqa: E402
 
 OUTDIR = os.path.join(os.path.dirname(HERE), "boot-sectors")
@@ -153,7 +153,7 @@ def main(argv):
         md.append("cross-media comparison live in `../DISC-BOOT-SECTOR-ANATOMY.md`.\n")
         md.append("## Provenance\n")
         md.append("Extracted from the base64 constant `%sB64` in\n" % name)
-        md.append("`%s`\n" % BLOBS_CS)
+        md.append("`RetroFS:%s`\n" % BLOBS_REL.replace("/", "\\"))
         md.append("(the RetroFS source comment names the donor drive).\n")
         if PROVENANCE[name]:
             md.append("**[VERIFIED]** bytes 0..1999 of page 0 of these real images on this")

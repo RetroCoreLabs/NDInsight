@@ -14,7 +14,7 @@ Where the opcode table comes from
 NOTHING here is guessed.  The whole table is *extracted at run time* from the
 machine-readable CPU definitions in
 
-    E:\\Dev\\Ronny\\nd100-definitions\\specs\\
+    specs/ in the nd100-definitions repository
 
   * specs/instructions/*.yaml  -- one file per instruction, each carrying an
     octal `opcode:` and a bit `mask:` (or an `instruction_class:` naming a
@@ -55,8 +55,11 @@ As a library:
 
 import os
 import sys
+from pathlib import Path
 
-SPEC_DIR = r"E:\Dev\Ronny\nd100-definitions\specs"
+# parents[4] is the folder this repository sits in: the nd100-definitions repository is
+# expected next to it. Set ND100_DEFINITIONS_ROOT to point somewhere else.
+SPEC_DIR = str(Path(os.environ.get("ND100_DEFINITIONS_ROOT") or Path(__file__).resolve().parents[4] / "nd100-definitions") / "specs")
 
 
 def _oct(n, width=6):

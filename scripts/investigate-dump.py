@@ -18,7 +18,7 @@ import sys
 import os
 from pathlib import Path
 
-DUMP_FILE = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\ronny\Downloads\nd100_physmem_256k.bin"
+DUMP_FILE = sys.argv[1] if len(sys.argv) > 1 else str(Path.home() / "Downloads" / "nd100_physmem_256k.bin")
 
 with open(DUMP_FILE, 'rb') as f:
     data = f.read()

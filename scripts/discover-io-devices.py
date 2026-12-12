@@ -1183,7 +1183,7 @@ def parse_args():
         description="Discover I/O devices from SINTRAN III physical memory dump")
     parser.add_argument(
         "dump_file", nargs="?",
-        default=r"C:\Users\ronny\Downloads\nd100_physmem_256k.bin",
+        default=str(Path.home() / "Downloads" / "nd100_physmem_256k.bin"),
         help="Path to physical memory dump file")
     parser.add_argument(
         "--filter", "-f", dest="filter_level",

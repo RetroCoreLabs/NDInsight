@@ -4,7 +4,7 @@ prog2raw.py - flatten a loaded SINTRAN :PROG image to a raw 16-bit little-endian
 so it can be disassembled with nd100-dis.
 
 Companion to bpun2raw.py; same reasoning. ND-100 disassembly is done with **nd100-dis**
-(`/home/ronny/repos/nd100-tools/nd100-dis`, WSL). The ad-hoc `nd100dis.py` / `disprog.py`
+(`nd100-dis` from the nd100-tools repository, WSL). The ad-hoc `nd100dis.py` / `disprog.py`
 that used to live here have been REMOVED - see bpun2raw.py for why.
 
 USAGE

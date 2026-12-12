@@ -112,7 +112,7 @@
   },
   "streams": [
     {
-      "file": "C:\\Users\\ronny\\AppData\\Local\\Temp\\claude\\E--Dev-Ronny-TSS\\99a76ebf-5679-4047-ab73-913fc5c72446\\scratchpad\\ext\\COSMOS-1\\SINTRAN-I.DATA",
+      "file": "ext\\COSMOS-1\\SINTRAN-I.DATA",
       "volume": "COSMOS-1",
       "banner": "SINTRAN-III  VERSION H   LOAD:     SINTRAN-DISKETTE-I",
       "guards_seen": [
@@ -853,7 +853,7 @@
       }
     },
     {
-      "file": "C:\\Users\\ronny\\AppData\\Local\\Temp\\claude\\E--Dev-Ronny-TSS\\99a76ebf-5679-4047-ab73-913fc5c72446\\scratchpad\\ext\\COSMOS-2\\SINTRAN-II.DATA",
+      "file": "ext\\COSMOS-2\\SINTRAN-II.DATA",
       "volume": "COSMOS-2",
       "banner": "SINTRAN-III  VERSION H   LOAD:     SINTRAN-DISKETTE-II",
       "guards_seen": [],
@@ -893,7 +893,7 @@
       }
     },
     {
-      "file": "C:\\Users\\ronny\\AppData\\Local\\Temp\\claude\\E--Dev-Ronny-TSS\\99a76ebf-5679-4047-ab73-913fc5c72446\\scratchpad\\ext\\DISK3\\SINTRAN-I.DATA",
+      "file": "ext\\DISK3\\SINTRAN-I.DATA",
       "volume": "DISK3",
       "banner": "SINTRAN-III  VERSION H   LOAD:     SINTRAN-DISKETTE-I",
       "guards_seen": [
@@ -1634,7 +1634,7 @@
       }
     },
     {
-      "file": "C:\\Users\\ronny\\AppData\\Local\\Temp\\claude\\E--Dev-Ronny-TSS\\99a76ebf-5679-4047-ab73-913fc5c72446\\scratchpad\\ext\\DISK4\\SINTRAN-II.DATA",
+      "file": "ext\\DISK4\\SINTRAN-II.DATA",
       "volume": "DISK4",
       "banner": "SINTRAN-III  VERSION H   LOAD:     SINTRAN-DISKETTE-II",
       "guards_seen": [],
@@ -1674,7 +1674,7 @@
       }
     },
     {
-      "file": "C:\\Users\\ronny\\AppData\\Local\\Temp\\claude\\E--Dev-Ronny-TSS\\99a76ebf-5679-4047-ab73-913fc5c72446\\scratchpad\\ext\\H-10-203-I\\SINTRAN-I.DATA",
+      "file": "ext\\H-10-203-I\\SINTRAN-I.DATA",
       "volume": "H-10-203-I",
       "banner": "SINTRAN-III  VERSION H   LOAD:     SINTRAN-DISKETTE-I",
       "guards_seen": [
@@ -2415,7 +2415,7 @@
       }
     },
     {
-      "file": "C:\\Users\\ronny\\AppData\\Local\\Temp\\claude\\E--Dev-Ronny-TSS\\99a76ebf-5679-4047-ab73-913fc5c72446\\scratchpad\\ext\\J-900-188-II\\SINTRAN-II.DATA",
+      "file": "ext\\J-900-188-II\\SINTRAN-II.DATA",
       "volume": "J-900-188-II",
       "banner": "SINTRAN-III/VSE  VERSION J   LOAD:     SINTRAN-DISKETTE-II",
       "guards_seen": [],
@@ -2455,7 +2455,7 @@
       }
     },
     {
-      "file": "C:\\Users\\ronny\\AppData\\Local\\Temp\\claude\\E--Dev-Ronny-TSS\\99a76ebf-5679-4047-ab73-913fc5c72446\\scratchpad\\ext\\J-900-188-I\\SINTRAN-I.DATA",
+      "file": "ext\\J-900-188-I\\SINTRAN-I.DATA",
       "volume": "J-900-188-I",
       "banner": "SINTRAN-III/VSE  VERSION J   LOAD:     SINTRAN-DISKETTE-I",
       "guards_seen": [
@@ -3511,7 +3511,7 @@
       }
     },
     {
-      "file": "C:\\Users\\ronny\\AppData\\Local\\Temp\\claude\\E--Dev-Ronny-TSS\\99a76ebf-5679-4047-ab73-913fc5c72446\\scratchpad\\ext\\K05-01D\\SINTRAN.DATA",
+      "file": "ext\\K05-01D\\SINTRAN.DATA",
       "volume": "K05-01D",
       "banner": "SINTRAN-III/VSX  VERSION K   LOAD  SINTRAN-DISKETTE-I",
       "guards_seen": [
@@ -5419,7 +5419,7 @@
       }
     },
     {
-      "file": "C:\\Users\\ronny\\AppData\\Local\\Temp\\claude\\E--Dev-Ronny-TSS\\99a76ebf-5679-4047-ab73-913fc5c72446\\scratchpad\\ext\\M06-01D\\SINTRAN-M-1.DATA",
+      "file": "ext\\M06-01D\\SINTRAN-M-1.DATA",
       "volume": "M06-01D",
       "banner": "SINTRAN-III/VSX  VERSION M   LOAD  SINTRAN-DISKETTE 1",
       "guards_seen": [
@@ -8150,7 +8150,7 @@
       }
     },
     {
-      "file": "C:\\Users\\ronny\\AppData\\Local\\Temp\\claude\\E--Dev-Ronny-TSS\\99a76ebf-5679-4047-ab73-913fc5c72446\\scratchpad\\ext\\M06-02D\\SINTRAN-M-2.DATA",
+      "file": "ext\\M06-02D\\SINTRAN-M-2.DATA",
       "volume": "M06-02D",
       "banner": "SINTRAN-III/VSX  VERSION M   LOAD  SINTRAN-DISKETTE 2",
       "guards_seen": [
@@ -10880,7 +10880,7 @@
       }
     },
     {
-      "file": "C:\\Users\\ronny\\AppData\\Local\\Temp\\claude\\E--Dev-Ronny-TSS\\99a76ebf-5679-4047-ab73-913fc5c72446\\scratchpad\\ext\\N-102-292-I\\SINTRAN.DATA",
+      "file": "ext\\N-102-292-I\\SINTRAN.DATA",
       "volume": "N-102-292-I",
       "banner": "SINTRAN-III/VSE  VERSION J   LOAD.",
       "guards_seen": [
@@ -11936,7 +11936,7 @@
       }
     },
     {
-      "file": "C:\\Users\\ronny\\AppData\\Local\\Temp\\claude\\E--Dev-Ronny-TSS\\99a76ebf-5679-4047-ab73-913fc5c72446\\scratchpad\\ext\\VSXK1\\SINTRAN.DATA",
+      "file": "ext\\VSXK1\\SINTRAN.DATA",
       "volume": "VSXK1",
       "banner": "SINTRAN-III/VSX  VERSION K   LOAD  SINTRAN-DISKETTE-I",
       "guards_seen": [
@@ -13844,7 +13844,7 @@
       }
     },
     {
-      "file": "C:\\Users\\ronny\\AppData\\Local\\Temp\\claude\\E--Dev-Ronny-TSS\\99a76ebf-5679-4047-ab73-913fc5c72446\\scratchpad\\ext\\VSXL1\\SINTRAN-L-1.DATA",
+      "file": "ext\\VSXL1\\SINTRAN-L-1.DATA",
       "volume": "VSXL1",
       "banner": "SINTRAN-III/VSX  VERSION L   LOAD  SINTRAN-DISKETTE 1",
       "guards_seen": [
@@ -16575,7 +16575,7 @@
       }
     },
     {
-      "file": "C:\\Users\\ronny\\AppData\\Local\\Temp\\claude\\E--Dev-Ronny-TSS\\99a76ebf-5679-4047-ab73-913fc5c72446\\scratchpad\\ext\\VSXL2\\SINTRAN-L-2.DATA",
+      "file": "ext\\VSXL2\\SINTRAN-L-2.DATA",
       "volume": "VSXL2",
       "banner": "SINTRAN-III/VSX  VERSION L   LOAD  SINTRAN-DISKETTE 2",
       "guards_seen": [

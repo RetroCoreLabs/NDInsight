@@ -9,7 +9,7 @@
 //  The __planc prototype must exist in the 68000 compiler spec, and Ghidra must have been
 //  RESTARTED since it was added (a cspec is read only at language-load time). The script checks
 //  and refuses to run otherwise.
-//  Snippet + instructions: E:\Dev\Ronny\NDInsight\tools\ghidra-planc\
+//  Snippet + instructions: tools/ghidra-planc/ in the NDInsight repository
 //
 //WHAT IT SELECTS
 //  A function is treated as PLANC-compiled if EITHER

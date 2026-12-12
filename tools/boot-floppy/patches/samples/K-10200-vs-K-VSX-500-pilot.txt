@@ -1,5 +1,5 @@
-patch file : /mnt/c/Users/ronny/AppData/Local/Temp/claude/E--Dev-Ronny-TSS/99a76ebf-5679-4047-ab73-913fc5c72446/scratchpad/patchwork/K05patch/PATCHES-10200.PATC
-segments   : /mnt/e/Dev/Ronny/NDInsight/tools/sintran-segment-carver/versions/K-VSX-500/segments (35 loaded)
+patch file : patchwork/K05patch/PATCHES-10200.PATC
+segments   : tools/sintran-segment-carver/versions/K-VSX-500/segments (35 loaded)
 symbols    : 9106
 
   total                5823

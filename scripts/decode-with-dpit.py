@@ -447,7 +447,7 @@ def print_separator(title, char='='):
 
 
 def main():
-    dump_file = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\ronny\Downloads\nd100_physmem_256k.bin"
+    dump_file = sys.argv[1] if len(sys.argv) > 1 else str(Path.home() / "Downloads" / "nd100_physmem_256k.bin")
 
     # Find JSON reference file (check multiple locations)
     json_file = None
@@ -456,7 +456,7 @@ def main():
     else:
         candidates = [
             Path(__file__).parent.parent / "SINTRAN" / "Release-Documentation" / "sintran-rt-programs.json",
-            Path(r"E:\Dev\Ronny\NDInsight\SINTRAN\Release-Documentation\sintran-rt-programs.json"),
+            Path(__file__).resolve().parent.parent / "SINTRAN" / "SINTRAN Structures" / "sintran-rt-programs.json",
             Path("sintran-rt-programs.json"),
         ]
         for c in candidates:
