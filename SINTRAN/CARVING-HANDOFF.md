@@ -735,6 +735,8 @@ listing for 16B/17B in `16B-GetTerminalType/16B-17B-RPIT.ASM` (terminal type = d
 MON 347B in L07: GOTAB[347B] = MFELL and MCTAB[347B] = `047072B` = MGDAE, the 230B worker (get
 escape/local characters, datafield word `CESCP` -16B); folder `347B-GetEscLocalChars/`, which also
 covers 227B (MSDAE 047070B) and 230B.
+MON 315B: worker `MLAMU` 064224B in `025-S3IRPIT` (the index had `GETSY` in `030-S3SM5`, a value
+collision); folder `315B-LAMUFunction/` has the entry, checks and 1-13B jump table, not the bodies.
 **Suspect, not re-checked:** `260B-UserControl/` reads `USCNT 047120B` in `003-S3CP`, where the
 word is `042515B` (ASCII); its body is the wrong overlay: in `025-S3IRPIT` `USCNT` starts
 `JPL I -> GET0`, `JPL I -> GZTRE` (047120B). Re-read it there before using it.

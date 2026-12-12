@@ -228,7 +228,7 @@ MON N -> ENT14 072167B      level-14 entry (017-S3SMPIT / 026-S3IMPIT, NOT commo
 | 312B | CheckMonCall | `006132B` | **`MOINF=032600`** | (resident / 003-S3CP) | [312B-CheckMonCall/](mon-analysis/312B-CheckMonCall/) | worker VERIFIED; dispatch needs rewrite |
 | 313B | InBufferState | `006133B` | **`IBRSI=110543`** | (resident / 025-S3IRPIT) | [313B-InBufferState/](mon-analysis/313B-InBufferState/) | worker VERIFIED; dispatch needs rewrite |
 | 314B | DefaultRemoteSystem | `006134B` | **`SDRUS=111501`** | 006-S3FS | [314B-DefaultRemoteSystem/](mon-analysis/314B-DefaultRemoteSystem/) | **WORKER CHANGED** (folder said `GOTAB->DSI4=112326 (device stub); no ND-100 work`) |
-| 315B | - | `006135B` | **`GETSY=064224`** | 030-S3SM5 | - | **NO FOLDER** |
+| 315B | LAMUFunction | `006135B` | **`MLAMU=064224`** (GETSY: same value) | 025-S3IRPIT | [315B-LAMUFunction/](mon-analysis/315B-LAMUFunction/) | entry, checks and dispatch VERIFIED (RPIT, 2026-12-12); function bodies not carved |
 | 316B | SetRemoteAccess | `006136B` | **`SLRMO=027530`** | 006-S3FS | [316B-SetRemoteAccess/](mon-analysis/316B-SetRemoteAccess/) | **WORKER CHANGED** (folder said `GOTAB->DSI5=112355 (device stub); no ND-100 work`) |
 | 317B | ExecuteCommand | `006137B` | **`UECOM=050701`** | (resident / 003-S3CP) | [317B-ExecuteCommand/](mon-analysis/317B-ExecuteCommand/) | **byte-verified** |
 | 320B | UELogin | `006140B` | **`UELOG=050726`** | (resident / 003-S3CP) | [320B-UELogin/](mon-analysis/320B-UELogin/) | worker VERIFIED; dispatch needs rewrite |
