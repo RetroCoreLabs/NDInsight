@@ -1330,6 +1330,7 @@ All markdown files in this folder:
 
 | Document | Description |
 |----------|-------------|
+| [KERNEL-AND-SEGMENTS-README.md](KERNEL-AND-SEGMENTS-README.md) | **Start here:** the kernel (levels, page tables, level changes, MON dispatch, routines) and the segments (purposes, disk layout, addresses, loading and replacement), each topic pointing to the document that holds it, with what is not done yet |
 | [00-SINTRAN-ARCHITECTURE-OVERVIEW.md](00-SINTRAN-ARCHITECTURE-OVERVIEW.md) | System overview and component map |
 | [01-BOOT-SEQUENCE.md](01-BOOT-SEQUENCE.md) | The boot in five stages (firmware page-0 load, page-0 bootstrap loads S3IMAGE, SINTR with paging off, monitor up, initial commands and banner), the three copies of the data page, cold versus warm start; then the SINTR code step by step |
 | [02-QUEUE-STRUCTURES-DETAILED.md](02-QUEUE-STRUCTURES-DETAILED.md) | Task scheduling queue structures |

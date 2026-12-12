@@ -1,5 +1,11 @@
 # SINTRAN III PCCS Array - Interrupt Level Configuration Analysis
 
+> **Corrected 2026-12-12 - do not use the bit layout or the names below.** This analysis puts the normal page
+> table in bits 14-10 (it is 14-11), and the names "Program Control Characterization Sets" and "Page Input
+> Tables" are not ND's. The checked decode, read from the carved PCCS of K05, L07 and M06, with ND's own
+> page-table names, is in
+> [../../tools/sintran-segment-carver/LEVELS-AND-PAGE-TABLES.md](../../tools/sintran-segment-carver/LEVELS-AND-PAGE-TABLES.md).
+
 ## Executive Summary
 
 This document provides complete calculations and decoding of the **PCCS (Program Control Characterization Sets) array** defined in **PH-P2-RESTART.NPL** (lines 15-31, source file NDInsight\SINTRAN\NPL-SOURCE\NPL\PH-P2-RESTART.NPL).

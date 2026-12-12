@@ -1,5 +1,7 @@
 # SINTRAN III System-Segment Carver
 
+High-level map of the kernel and segment documentation: [../../SINTRAN/OS/KERNEL-AND-SEGMENTS-README.md](../../SINTRAN/OS/KERNEL-AND-SEGMENTS-README.md).
+
 Full path: `tools/sintran-segment-carver/`
 
 Carves the individual **system segments** out of a SINTRAN III SMD disk image so
