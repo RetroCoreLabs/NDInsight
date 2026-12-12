@@ -741,6 +741,15 @@ collision); folder `315B-LAMUFunction/` has the entry, checks and 1-13B jump tab
 word is `042515B` (ASCII); its body is the wrong overlay: in `025-S3IRPIT` `USCNT` starts
 `JPL I -> GET0`, `JPL I -> GZTRE` (047120B). Re-read it there before using it.
 
+### 4b5. Device interrupts: ident tables, device blocks, HDLC driver, 2026-12-13
+
+Full text: [OS/36-DEVICE-INTERRUPTS-AND-BREAKPOINTS.md](OS/36-DEVICE-INTERRUPTS-AND-BREAKPOINTS.md), K05, L07 and M06.
+Read in the bytes: `ID10`-`ID13`, the tables `ITB10`-`ITB13` with the list of extra codes after them, the rule that the word
+at B-1 is where the driver goes on, and the HDLC request table (L07 `103626B`). The ident tables on disk are not final:
+SINTRAN rewrites them at start, so read them from a running machine.
+Caught live: disk, terminal and floppy on L07; clock and HDLC (set up, XMSG send and receive) on K05.
+Open: HDLC traffic on L07, anything live on M06, and the ordinary HDLC data request (`XSSDATA`, `HDREC`), which XMSG does not use.
+
 ### 4c. DEFERRED (explicitly not now)
 
 - The 87 stale-dispatch ND-100 folders; the 34 `WORKER CHANGED` folders; the 94 missing folders.

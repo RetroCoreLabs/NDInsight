@@ -108,9 +108,14 @@ Breakpoints for HDLC 1 on L07:
 
 | To see | Address | Condition |
 |---|---|---|
-| The set up | `0x8A97` | `B == 075306` or `B == 075450` |
-| Each packet sent | `0x881E` (XMSG uses `0x88D9`) | `PIL == 12 && B == 075306` |
+| The set up | `0x8A97` | `B == 075450` (the input block; the routine then fills in the output block too) |
+| Each packet XMSG sends | `0x88D9` (`XSSND`) | `PIL == 12 && B == 075306` |
+| Each packet sent with the ordinary data request | `0x881E` (`XSSDATA`) | `PIL == 12 && B == 075306` |
 | Each packet received | `0x899E` | `PIL == 13 && B == 075450` |
+
+**XMSG does not use the ordinary data request.** On a live XMSG link `XSSDATA` and `HDREC` never ran. XMSG sends through
+`XSSND` and gives receive buffers through `XSHDR`. At link start the order was `SMCLEAR`, `HDSIN`, `XSHDR`, then the first
+`HIINT`.
 
 ## 6. Finding any other device
 
@@ -133,9 +138,17 @@ Private disk copies in nd100x. Each line is a real interrupt, caught with the br
 | K05 | HDLC 1 output (XMSG link to a second machine) | 12 | 045124 | went on at 062367 |
 | K05 | HDLC 1 input (same link) | 13 | 045266 | went on at 063067 (`HIINT`) |
 
+The HDLC routines of section 5, caught on K05 while an XMSG link started (condition on B only):
+
+| Routine | Level | B |
+|---|---|---|
+| `SMCLEAR` 063364, `HDSIN` 063460, `XSHDR` 063353, `HIINT` 063067 | 13 | 045266 (input) |
+| `XSSND` 062562, `HOINT` 062464 | 12 | 045124 (output) |
+| `XSSDATA` 062266, `HDREC` 062622 | no stop in 120 seconds (decimal), same run | |
+
 Breakpoints that must **not** fire did not: the disk address on level 12, `TYENT` with the block of terminal 5 while
 terminal 1 was used, and `HIINT` on level 12 in the run that caught packets on level 13.
 
 **Not tested live:** HDLC traffic on L07, because XMSG could not be started on that disk. The L07 ident tables were read live with an HDLC card
 fitted, and B-1 of both blocks was as described. M06 is read from the carved images only, as are the SCSI entries,
-the set up routine and the special entries for XMSG.
+`SPSTA`, `TRASET`, `RECSET` and the body of `XSSDATA` and `HDREC`.
