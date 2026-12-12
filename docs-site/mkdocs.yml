@@ -108,5 +108,7 @@ exclude_docs: |
   *.ps1
   *.py
   *.json
+  # the data files of the kernel browser page are read by its index.html
+  !/SINTRAN/kernel-browser/*.json
   *.yaml
   *.yml

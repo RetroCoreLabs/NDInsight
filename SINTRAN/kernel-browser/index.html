@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SINTRAN III kernel browser</title>
+<style>
+:root { color-scheme: light dark;
+  --bg:light-dark(#f5f6f8,#14171b); --panel:light-dark(#fff,#1c2026); --line:light-dark(#d6dae0,#343a43);
+  --ink:light-dark(#1d2229,#e3e7ec); --dim:light-dark(#5d6672,#9aa4b1); --sel:light-dark(#dcebfb,#23405e);
+  --link:light-dark(#0b57a4,#7db8f5); --warn:light-dark(#fff2dc,#3a2d16); --warnline:light-dark(#e5b565,#80602a);
+  --diff:light-dark(#ffe3e3,#4a2226); --mono:ui-monospace,Consolas,monospace; }
+* { box-sizing:border-box; }
+body { margin:0; height:100vh; display:flex; flex-direction:column; font:14px system-ui,sans-serif; color:var(--ink); background:var(--bg); }
+header { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; padding:8px 12px; background:var(--panel); border-bottom:1px solid var(--line); }
+h1 { font-size:16px; margin:0; } h2 { font-size:15px; margin:0 0 8px; } h3 { font-size:13px; margin:0 0 6px; }
+a { color:var(--link); } button,select,input { font:inherit; color:inherit; background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:4px 8px; }
+button { cursor:pointer; } button[aria-pressed=true] { background:var(--sel); }
+:focus-visible { outline:2px solid var(--link); outline-offset:1px; }
+main { flex:1; min-height:0; display:flex; }
+#left { width:400px; min-width:0; display:flex; flex-direction:column; border-right:1px solid var(--line); background:var(--panel); }
+#search { margin:8px; } #count { margin:0 10px 6px; color:var(--dim); font-size:12px; }
+#list { flex:1; min-height:120px; overflow:auto; border-block:1px solid var(--line); }
+.row { display:block; width:100%; text-align:left; border:0; border-radius:0; padding:3px 10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; background:none; font:13px var(--mono); }
+.row:hover { background:var(--bg); } .row[aria-current=true] { background:var(--sel); } .row b { display:inline-block; min-width:58px; color:var(--dim); font-weight:400; } .row i { color:var(--dim); font-style:normal; }
+#meta { height:45%; overflow:auto; padding:10px; overflow-wrap:anywhere; }
+#meta table { border-collapse:collapse; width:100%; font-size:13px; } #meta td { border-bottom:1px solid var(--line); padding:3px 4px; vertical-align:top; } #meta td:first-child { width:120px; color:var(--dim); }
+#meta p { white-space:pre-wrap; }
+#right { flex:1; min-width:0; display:flex; } .pane { flex:1; min-width:0; overflow:auto; padding:10px; background:var(--panel); } .pane + .pane { border-left:1px solid var(--line); }
+.note { margin:6px 0; padding:6px 8px; font:13px system-ui,sans-serif; background:var(--warn); border:1px solid var(--warnline); border-radius:4px; white-space:normal; }
+.code { font:13px/1.45 var(--mono); white-space:pre; } .ln .a,.ln .w,.skip { color:var(--dim); } .dim { color:var(--dim); margin:4px 0; } .lab { color:var(--link); font-weight:600; } .diff { background:var(--diff); }
+.lk { border:0; padding:0; background:none; color:var(--link); text-decoration:underline; font:inherit; }
+@media (max-width:800px) { body { height:auto; } main,#right { flex-direction:column; } #left { width:100%; border-right:0; } #list { max-height:40vh; } #meta { height:auto; } .pane + .pane { border-left:0; border-top:1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>SINTRAN III kernel browser</h1>
+  <span role="group" aria-label="What to list"><button data-mode="mon">Monitor calls</button> <button data-mode="rt">Routines</button> <button data-mode="sym">Symbols</button></span>
+  <label>Version <select id="ver"></select></label>
+  <label>Compare with <select id="cmp"></select></label>
+  <label><input type="checkbox" id="other"> Show words not reached</label>
+  <a href="../OS/35-MON-CALL-LEVEL-AND-PAGE-TABLE/">How calls reach their code</a> <a href="../../">NDInsight</a>
+</header>
+<main>
+  <section id="left" aria-label="List">
+    <input id="search" type="search" aria-label="Filter" placeholder="Filter: number, name, symbol, address">
+    <div id="count"></div><div id="list"></div><div id="meta">Pick an entry in the list. All numbers are octal.</div>
+  </section>
+  <section id="right" aria-label="Code"><div class="pane" id="p1"></div><div class="pane" id="p2" hidden></div></section>
+</main>
+<script>
+const VERSIONS = ['K05', 'L07', 'M06'], MAXROWS = 1500;
+const $ = id => document.getElementById(id), cache = {};
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const st = { v:'L07', c:'', m:'mon', k:'' };
+const uniq = a => [...new Set((a || []).map(n => n.name || n))];
+const rt = x => x && (x.addr + ' ' + uniq(x.names).join(' ') + (x.illegal ? ' (call not allowed)' : ''));
+
+function load(v) {
+  return cache[v] ??= fetch('sintran-' + v + '.json').then(r => {
+    if (!r.ok) throw new Error('The data file for ' + v + ' could not be read (' + r.status + ').');
+    return r.json();
+  }).then(d => {
+    d.byStart = new Map();                       // one address can be different code in different images
+    for (const r of d.routines) { const a = d.byStart.get(r.start); a ? a.push(r) : d.byStart.set(r.start, [r]); }
+    d.symAt = new Map(d.symbols.map(s => [s.addr, uniq(s.names)]));
+    d.names = new Set(d.symbols.flatMap(s => uniq(s.names)));
+    d.routines.sort((a, b) => a.start < b.start ? -1 : a.start > b.start ? 1 : 0);
+    return d;
+  }).catch(e => { delete cache[v]; throw e; });
+}
+const rkey = r => r.start + (r.segment ? '@' + r.segment : '');
+function routine(d, addr, seg) {
+  const a = d.byStart.get(addr); if (!a) return null;
+  return a.find(r => r.segment === seg) || (seg ? a.find(r => !r.decoded) : null) || a[0];
+}
+const callName = c => c.yaml?.name || c.manual || '';
+function items(d) {
+  if (st.m === 'mon') return d.calls.map(c => ({ k:c.mon, t:callName(c), s:(c.yaml?.short || []).join(' '), h:[c.handler, ...uniq(c.handler_symbols)].join(' ') }));
+  if (st.m === 'rt') return d.routines.map(r => ({ k:rkey(r), n:r.start, t:uniq(r.names).join(' '), s:r.decoded ? r.segment : 'not decoded', h:(r.entry_of || []).join(' ') }));
+  return d.symbols.map(s => ({ k:s.addr, t:uniq(s.names).join(' '), s:'', h:'' }));
+}
+function drawList(d) {
+  const words = $('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const hit = items(d).filter(x => { const h = (x.k + (st.m === 'mon' ? 'b ' : ' ') + x.t + ' ' + x.s + ' ' + x.h).toLowerCase(); return words.every(w => h.includes(w)); });
+  $('count').textContent = hit.length + ' entries' + (hit.length > MAXROWS ? ', the first ' + MAXROWS + ' are shown' : '');
+  $('list').innerHTML = hit.slice(0, MAXROWS).map(x => '<button class="row" data-k="' + esc(x.k) + '" aria-current="' + (x.k === st.k) + '"><b>' + esc(x.n || x.k) + (st.m === 'mon' ? 'B' : '') + '</b> ' + esc(x.t) + ' <i>' + esc(x.s) + '</i></button>').join('') || '<div class="note">Nothing matches the filter.</div>';
+}
+const link = (d, addr, seg, text) => '<button class="lk" data-a="' + esc(addr) + '" data-s="' + esc(seg || '') + '">' + esc(text || addr) + '</button>' + (text ? '' : ' ' + esc((d.symAt.get(addr) || []).slice(0, 2).join(' ')));
+function drawMeta(d) {
+  const rows = [], add = (k, v) => { if (v != null && v !== '') rows.push('<tr><td>' + k + '</td><td>' + v + '</td></tr>'); };
+  let title, tail = '';
+  if (st.m === 'mon') {
+    const c = d.calls.find(c => c.mon === st.k); if (!c) return $('meta').innerHTML = '<div class="note">MON ' + esc(st.k) + 'B is not in ' + st.v + '.</div>';
+    const y = c.yaml || {}; title = 'MON ' + c.mon + 'B ' + callName(c);
+    add('Short name', esc((y.short || []).join(', '))); add('Handler', c.handler && link(d, c.handler, c.code_segment));
+    add('Handler names', esc(uniq(c.handler_symbols).join(', '))); add('Level', esc(c.level)); add('Page table', esc(c.page_table));
+    add('Code read from', esc(c.code_segment)); add('Class', esc(c.class)); add('Routine for RT programs', esc(rt(c.rt_routine))); add('Routine for background programs', esc(rt(c.background_routine)));
+    add('GOTAB / MCTAB', c.route && esc(c.route.gotab + ' / ' + c.route.mctab));
+    if (c.level != null && c.handler) { const p = c.page_table_number == null ? null : parseInt(c.page_table_number, 8); add('Breakpoint', '<code>0x' + parseInt(c.handler, 8).toString(16).toUpperCase() + '</code>, condition <code>PIL == ' + c.level + (p == null ? '' : ' &amp;&amp; (PCR &amp; 074000) == 0' + (p * 2048).toString(8)) + '</code>'); }
+    for (const p of y.parameters || []) add('Parameter ' + esc(p.name), esc(p.io + ' ' + p.type) + '<br>' + esc(p.description));
+    if (y.description) tail = '<p>' + esc(y.description) + '</p>';
+    if (y.file) tail += '<a href="https://github.com/RetroCoreLabs/NDInsight/blob/main/Developer/MON/calls/' + encodeURIComponent(y.file) + '">Full description of the call</a>';
+    if (c.warning) tail += '<div class="note">' + esc(c.warning) + '</div>';
+  } else {
+    const [a, seg] = st.k.split('@'), r = routine(d, a, seg); title = (d.symAt.get(a) || [a]).slice(0, 4).join(' ');
+    add('Address', a + ' (0x' + parseInt(a, 8).toString(16).toUpperCase() + ')');
+    const s = d.symbols.find(s => s.addr === a); if (s) add('Symbols', s.names.map(n => esc(n.name + ' (' + n.file + ')')).join('<br>'));
+    if (r) {
+      add('Used as', esc((r.entry_of || []).join(', '))); add('Code read from', esc(r.segment)); add('Page table', esc(r.page_table)); add('Level', esc(r.level));
+      add('Ends at', r.decoded ? (r.end_found ? r.end : 'end not found') : null);
+      const l = (t, a) => (t ? t.map(x => link(d, x.start, x.segment)) : (a || []).map(x => link(d, x, r.segment))).join('<br>'); add('Calls', l(r.call_targets, r.calls)); add('Jumps to', l(r.jumps_to_targets, r.jumps_to)); add('Called by', l(r.called_by_targets, r.called_by));
+    }
+  }
+  $('meta').innerHTML = '<h2>' + esc(title) + '</h2><table>' + rows.join('') + '</table>' + tail;
+}
+// The routine shown for the current choice in version d. Between versions a routine is found by name, because addresses move.
+function pick(d, from) {
+  if (st.m === 'mon') { const c = d.calls.find(c => c.mon === st.k); return c?.handler ? routine(d, c.handler, c.code_segment) : null; }
+  const [a, seg] = st.k.split('@'); if (!from) return routine(d, a, seg);
+  const names = uniq(routine(from, a, seg)?.names); if (!names.length) return null;
+  return d.routines.find(r => uniq(r.names).some(n => names.includes(n))) || null;
+}
+const shown = r => r.lines.filter(l => l.kind !== 'not reached' || $('other').checked);
+// Equal means same instruction; the displacement and the addresses move between versions, so only the operation and any named target count.
+// A symbol value can have several names; the first one that the other version also has is used.
+function sig(d, l, e) {
+  const name = a => { const n = d.symAt.get(a) || []; return n.find(x => e.names.has(x)) || n[0]; };
+  if (l.kind !== 'code') return l.kind + ' ' + (name(l.word) || l.word);
+  const t = (l.target.match(/[0-7]{6}(?!.*[0-7]{6})/) || [])[0], n = t && name(t);
+  return l.text.replace(/-?\b[0-7]+$/, l.target ? '' : '$&') + (n && e.names.has(n) ? ' ' + n : '');
+}
+function differs(a, b) {                          // longest common run of equal lines
+  const n = a.length, m = b.length; if (n * m > 9e6) return null;
+  const t = Array.from({ length:n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) t[i][j] = a[i] === b[j] ? t[i+1][j+1] + 1 : Math.max(t[i+1][j], t[i][j+1]);
+  const x = new Set(a.keys()), y = new Set(b.keys());
+  for (let i = 0, j = 0; i < n && j < m;) { if (a[i] === b[j]) { x.delete(i++); y.delete(j++); } else if (t[i+1][j] >= t[i][j+1]) i++; else j++; }
+  return [x, y];
+}
+function drawPane(el, d, v, r, diff) {
+  if (!st.k) { el.innerHTML = '<h3>' + v + '</h3>The disassembly of the chosen entry is shown here.'; return; }
+  if (!r) { el.innerHTML = '<h3>' + v + '</h3><div class="note">No routine is known for this entry in ' + v + '.</div>'; return; }
+  let h = '<h3>' + v + ' ' + esc(uniq(r.names).join(' ')) + ' ' + r.start + (r.segment ? ', from ' + esc(r.segment) : '') + '</h3>';
+  if (r.warning) h += '<div class="note">' + esc(r.warning) + '</div>';
+  if (!r.decoded) { el.innerHTML = h + '<div class="note">Not decoded: ' + esc(r.why_not_decoded || 'no reason given') + '</div>'; return; }
+  const seg = new Map([...(r.call_targets || []), ...(r.jumps_to_targets || [])].map(x => [x.start, x.segment])), note = new Map(); for (const n of r.notes || []) note.set(n.at, n.what);
+  if (r.npl) h += '<details open><summary>NPL</summary><pre>' + esc(r.npl) + '</pre></details>';
+  if (diff) h += '<div class="dim">' + (diff.size ? 'Marked lines differ between the versions. Moved addresses are not counted, except data words without a name.' : 'No difference found, apart from moved addresses.') + '</div>';
+  h += '<div class="code">'; let last = null;
+  shown(r).forEach((l, i) => {
+    const a = parseInt(l.addr, 8); if (last != null && a !== last + 1) h += '<div class="skip">        ' + (a - last - 1) + ' words (decimal) not shown</div>'; last = a;
+    if (l.label) h += '<div class="lab">' + esc([...new Set(l.label.split(' '))].join(' ')) + ':</div>';
+    const t = esc(l.target).replace(/[0-7]{6}(?!.*[0-7]{6})/, x => d.byStart.has(x) ? '<button class="lk" data-a="' + x + '" data-s="' + esc(seg.get(x) || r.segment) + '">' + x + '</button>' : x);
+    const tn = (l.target.match(/[0-7]{6}(?!.*[0-7]{6})/) || [])[0];
+    h += '<div class="ln' + (diff?.has(i) ? ' diff' : '') + '"' + (note.has(l.addr) ? ' title="' + esc(note.get(l.addr)) + '"' : '') + '><span class="a">' + l.addr + '</span>  <span class="w">' + l.word + '</span>  '
+      + esc(l.kind === 'code' ? l.text : l.kind === 'data' ? '(data)' : '(not reached)').padEnd(22) + ' ' + t + (tn && l.kind === 'code' && /JPL|JMP|=/.test(l.text + l.target) ? ' ' + esc((d.symAt.get(tn) || []).slice(0, 2).join(' ')) : '') + '</div>';
+  });
+  el.innerHTML = h + '</div>' + (r.end_found ? '' : '<div class="note">The end of this routine was not found. The code shown may stop too early.</div>');
+}
+let turn = 0;
+async function draw(keepList) {
+  const me = ++turn, h = '#' + new URLSearchParams(Object.entries(st).filter(e => e[1])); if (location.hash !== h) history.pushState(null, '', h);
+  $('ver').value = st.v; $('cmp').value = st.c; document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === st.m));
+  $('p2').hidden = !st.c;
+  try {
+    if (!cache[st.v]) $('count').textContent = 'Reading ' + st.v + ' ...';
+    const [d, e] = await Promise.all([load(st.v), st.c ? load(st.c) : null]); if (me !== turn) return;
+    if (keepList) document.querySelectorAll('.row').forEach(b => b.setAttribute('aria-current', b.dataset.k === st.k)); else drawList(d);
+    if (st.k) drawMeta(d); else $('meta').innerHTML = 'Pick an entry in the list. Addresses, words and call numbers are octal.<h2>About this data</h2><ul>' + d.notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>';
+    const a = st.k && pick(d), b = st.k && e && pick(e, st.m === 'mon' ? null : d);
+    const df = a?.decoded && b?.decoded ? differs(shown(a).map(l => sig(d, l, e)), shown(b).map(l => sig(e, l, d))) : null;
+    drawPane($('p1'), d, st.v, a, df?.[0]); if (e) drawPane($('p2'), e, st.c, b, df?.[1]);
+  } catch (x) { if (me === turn) { $('count').textContent = ''; $('p1').innerHTML = '<div class="note">' + esc(x.message) + '</div>'; } }
+}
+function fromHash() { const p = new URLSearchParams(location.hash.slice(1)); st.v = VERSIONS.includes(p.get('v')) ? p.get('v') : 'L07'; st.c = VERSIONS.includes(p.get('c')) ? p.get('c') : ''; st.m = ['mon','rt','sym'].includes(p.get('m')) ? p.get('m') : 'mon'; st.k = p.get('k') || ''; draw(); }
+for (const v of VERSIONS) { $('ver').add(new Option(v)); $('cmp').add(new Option(v)); } $('cmp').add(new Option('(none)', ''), 0);
+document.addEventListener('click', e => {
+  const r = e.target.closest('.row'), l = e.target.closest('.lk'), m = e.target.closest('[data-mode]');
+  if (r) { st.k = r.dataset.k; draw(true); }
+  else if (m) { st.m = m.dataset.mode; st.k = ''; $('search').value = ''; draw(); }
+  else if (l) { const other = l.closest('#p2'); if (other) [st.v, st.c] = [st.c, st.v]; st.m = 'rt'; st.k = l.dataset.a + (l.dataset.s ? '@' + l.dataset.s : ''); draw(); }
+});
+$('search').addEventListener('input', () => load(st.v).then(drawList));
+$('ver').onchange = e => { st.v = e.target.value; if (st.m !== 'mon') st.k = ''; draw(); };
+$('cmp').onchange = e => { st.c = e.target.value; draw(true); };
+$('other').onchange = () => draw(true);
+addEventListener('popstate', fromHash); addEventListener('hashchange', fromHash);
+fromHash();
+</script>
+</body>
+</html>
