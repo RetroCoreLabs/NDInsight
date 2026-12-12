@@ -175,8 +175,8 @@ MON N -> ENT14 072167B      level-14 entry (017-S3SMPIT / 026-S3IMPIT, NOT commo
 | 220B | DirectOpen | `006040B` | **`DOPEN=103026`** | 006-S3FS | [220B-DirectOpen/](mon-analysis/220B-DirectOpen/) | worker VERIFIED; dispatch needs rewrite |
 | 221B | CreateFile | `006041B` | **`CRALF=105562`** | 006-S3FS | [221B-CreateFile/](mon-analysis/221B-CreateFile/) | **WORKER CHANGED** (folder said `CRFIL=115425 (FILSYS)`) |
 | 222B | - | `006042B` | **`RINDX=051453`** | 006-S3FS | - | **NO FOLDER** |
-| 227B | - | `006047B` | **`LAOB3=047070`** | 030-S3SM5 | - | **NO FOLDER** |
-| 230B | - | `006050B` | **`MGDAE=047072`** | (resident / 003-S3CP) | - | **NO FOLDER** |
+| 227B | SetEscLocalChars | `006047B` | **`MSDAE=047070`** (also LAOB3, a value collision) | 025-S3IRPIT | [347B-GetEscLocalChars/](mon-analysis/347B-GetEscLocalChars/) | worker body VERIFIED (RPIT, 2026-12-12) |
+| 230B | GetEscLocalChars | `006050B` | **`MGDAE=047072`** | 025-S3IRPIT | [347B-GetEscLocalChars/](mon-analysis/347B-GetEscLocalChars/) | worker body VERIFIED (RPIT, 2026-12-12) |
 | 231B | ExpandFile | `006051B` | **`EXPFI=105555`** | 006-S3FS | [231B-ExpandFile/](mon-analysis/231B-ExpandFile/) | worker VERIFIED; dispatch needs rewrite |
 | 232B | RenameFile | `006052B` | **`MRNFI=106060`** | 006-S3FS | [232B-RenameFile/](mon-analysis/232B-RenameFile/) | worker VERIFIED; dispatch needs rewrite |
 | 233B | SetTemporaryFile | `006053B` | **`STEFI=106052`** | 006-S3FS | [233B-SetTemporaryFile/](mon-analysis/233B-SetTemporaryFile/) | **WORKER CHANGED** (folder said `SETTF=106043 (FILSYS; presets mode 4, joins MDLF`) |
@@ -252,7 +252,7 @@ MON N -> ENT14 072167B      level-14 entry (017-S3SMPIT / 026-S3IMPIT, NOT commo
 | 343B | - | `006163B` | **`MNCFG=125205`** | (resident / 025-S3IRPIT) | - | **NO FOLDER** |
 | 344B | - | `006164B` | **`MOPER=116417`** | (resident / 025-S3IRPIT) | - | **NO FOLDER** |
 | 345B | MTAFunction | `006165B` | **`MTSTA=064636`** | (resident / 025-S3IRPIT) | [345B-MTAFunction/](mon-analysis/345B-MTAFunction/) | worker VERIFIED; dispatch needs rewrite |
-| 347B | - | `006167B` | **`MGDAE=047072`** | (resident / 003-S3CP) | - | **NO FOLDER** |
+| 347B | (manual: NucleusFunction) | `006167B` | **`MGDAE=047072`** - the 230B worker | 025-S3IRPIT | [347B-GetEscLocalChars/](mon-analysis/347B-GetEscLocalChars/) | worker body VERIFIED (RPIT, 2026-12-12); GOTAB[347B] = MFELL |
 | 350B | - | `006170B` | **`RWLSG=047205`** | (resident / 003-S3CP) | - | **NO FOLDER** |
 | 373B | - | `006213B` | **`BFY4I=047337`** | (resident / 003-S3CP) | - | **NO FOLDER** |
 | 374B | - | `006214B` | **`500RD=107434`** | 006-S3FS | - | **NO FOLDER** |

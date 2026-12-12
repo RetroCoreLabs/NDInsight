@@ -732,9 +732,12 @@ listing for 16B/17B in `16B-GetTerminalType/16B-17B-RPIT.ASM` (terminal type = d
 `CTTYP` -17B). Terminal mode lives in four words: `DFLAG` bit 13B, `TINFO` bit 7, `FLAGB` bit 5
 (input datafield) and `SCREEN` (output datafield); MON 52B never writes `FLAGB` bit 5 in L07
 (the block at 046646B-046657B is jumped over).
+MON 347B in L07: GOTAB[347B] = MFELL and MCTAB[347B] = `047072B` = MGDAE, the 230B worker (get
+escape/local characters, datafield word `CESCP` -16B); folder `347B-GetEscLocalChars/`, which also
+covers 227B (MSDAE 047070B) and 230B.
 **Suspect, not re-checked:** `260B-UserControl/` reads `USCNT 047120B` in `003-S3CP`, where the
-word is `042515B` (ASCII); its body is probably the wrong overlay too. Re-read it in
-`025-S3IRPIT` before using it.
+word is `042515B` (ASCII); its body is the wrong overlay: in `025-S3IRPIT` `USCNT` starts
+`JPL I -> GET0`, `JPL I -> GZTRE` (047120B). Re-read it there before using it.
 
 ### 4c. DEFERRED (explicitly not now)
 
