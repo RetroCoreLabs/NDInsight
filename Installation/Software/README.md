@@ -429,7 +429,11 @@ Documented products link from the **Doc** column below.
 | [ND-10704 FORTRAN Interface (T2000 patch)](ND-10704/README.md) | IN-PROGRESS — real floppy decoded, real QED patch script |
 | [ND-10516 FILE-HANDLER](ND-10516/README.md) | IN-PROGRESS — real floppy decoded, installer + main program + samples found |
 | [ND-10732 ND Telex](ND-10732/README.md) | IN-PROGRESS — real floppy decoded, complete real SINTRAN monitor-call install (DMAC assembly) |
-| [ND-210793 NOTIS-BG for ND-500](ND-210793/README.md) | IN-PROGRESS — real floppy decoded, confirms VTM-COMPOUND pattern in the wild |
+| [VTM terminal tables - what they are, why, install, terminal types, text versus graphic](VTM-TERMINAL-TABLES-INSTALL-GUIDE.md) | IN-PROGRESS - from the manuals and the floppies; type 78 test on a machine in progress |
+| [NOTIS family on ND-100 - install guide (all NOTIS floppies in the archive, overview table, order, automation outline, open questions)](NOTIS-FAMILY-INSTALL-GUIDE.md) | IN-PROGRESS - read from sheets and floppy files, not yet run |
+| [ND-10079 NOTIS-WP with NOTIS-TF for ND-100](ND-10079/README.md) | IN-PROGRESS - [ND-10079M](ND-10079/ND-10079M/README.md) M05/M07/M08 sheet and installer macro read, Norwegian single density set |
+| [ND-210793 NOTIS-BG for ND-500, and NOTIS-BG C04 for ND-100](ND-210793/README.md) | IN-PROGRESS — ND-500 real floppy decoded; ND-100 C04 copied from an installed disk, rebuilt 2-floppy set, starts on the K-102 test image |
+| [ND-211019 NOTIS-DRAW for ND-100](ND-211019/README.md) | [ND-211019B04](ND-211019/ND-211019B04/README.md) — IN-PROGRESS: no original floppy; files copied from an installed pack onto a rebuilt floppy with a new install MODE file (untested) |
 | [ND-210794 NOTIS-DS for ND-500](ND-210794/README.md) | STUB — both real floppies confirmed empty/broken |
 | [ND-210865 MERCUR for ND-500](ND-210865/README.md) | IN-PROGRESS — real floppy decoded, runtime module inventory |
 | [ND-210260 NORTEXT-100 Book Pagination](ND-210260/README.md) | IN-PROGRESS — real floppy set decoded, real `:XCOM` installer scripts recovered |

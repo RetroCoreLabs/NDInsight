@@ -154,6 +154,9 @@ happened and never into the files that repeat the claim.
 Folders documenting MON numbers **not present in MCTAB** — may be documenting nothing, need audit:
 `155B`, `175B`, `176B`, `177B`, `324B`.
 
+175B table entries (MCTAB, TMCTAB, MPPTAB, GOTAB), read 2026-12-02, and how to install a routine there:
+`../Developer/MON/USER-DEFINED-MON-175B.md` (patch not yet run on a machine).
+
 ### 1.2 Segment coverage
 
 ~60 segments are carved. **Only 4 were ever disassembled** (`006-S3FS`, `025-S3IRPIT`,

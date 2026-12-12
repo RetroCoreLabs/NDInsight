@@ -123,8 +123,8 @@ control-flow-dense `nd100-code`.
 The SINTRAN resident common code/data lives in memory, not in `SEGFIL0`, so it is not one
 of the numbered segments above. It was extracted separately into `../resident/`:
 
-- `../resident/SINTRAN-DATA_commoncode.bin` — resident common code/data area.
-- `../resident/MACM-AREA-DATA_rtloader.bin` — MACM-area RT-loader resident data.
+- `../resident/SINTRAN-M-DATA_commoncode.bin` — resident common code/data area.
+- `../resident/MACM-M-AREA-DATA_rtloader.bin` — MACM-area RT-loader resident data.
 
 Extraction method (offsets, sizes, byte order) is documented in
 `../../../EXTRACTING-RESIDENT-CODE.md`.

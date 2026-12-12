@@ -30,6 +30,7 @@ This directory contains the complete documentation for all 230 SINTRAN III Monit
 | [calls/60B_N500M_Functions.md](calls/60B_N500M_Functions.md) | Monitor call 60B (N500M): its functions |
 | [calls/60B_N500M_Hardware_Mapping.md](calls/60B_N500M_Hardware_Mapping.md) | Monitor call 60B (N500M): how it maps to the hardware |
 | [calls/SCHEMA-EMULATION-BLOCK.md](calls/SCHEMA-EMULATION-BLOCK.md) | The `emulation:` block in the YAML files: what we learned by emulating the calls, and the rules for writing it |
+| [USER-DEFINED-MON-175B.md](USER-DEFINED-MON-175B.md) | How to add your own monitor call (175B) to the L07 kernel; not yet run on a machine |
 | [mon-call.schema.json](mon-call.schema.json) | JSON Schema for the YAML files |
 
 ## Directory Structure

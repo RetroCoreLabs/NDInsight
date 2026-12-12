@@ -52,7 +52,7 @@ First index entry `0000 48FF` = CONTIGUOUS block **44377B (18687)** - the user
 | 0 | Flag byte | 1 | **VERIFIED** | `0x81` = valid user (`NDFS_USER_ENTRY_FLAG`) |
 | 1 | Enter count | 1 | INFERRED | number of times entered |
 | 2-17 | User name | 16 | **VERIFIED** | ASCII, `0x27`-terminated |
-| 18-19 | Password | 2 | **VERIFIED** | 16-bit (hashed/packed; 0 = none) |
+| 18-19 | Password | 2 | **VERIFIED** | 16-bit fold `ROL16(acc,3)+c`; 0 = none (see 4.2) |
 | 20-23 | Date created | 4 | **VERIFIED** | ND timestamp |
 | 24-27 | Last date entered | 4 | **VERIFIED** | ND timestamp |
 | 28-31 | Pages reserved (quota) | 4 | **VERIFIED** | 32-bit |
@@ -113,11 +113,62 @@ object entry's in-use bit; bit 0 `0x01` is the extra "user" marker.)
 
 ### 4.2 Password (bytes 18-19)
 
-A single 16-bit word. On PACK-ONE SYSTEM it is `0x0000` (no password). The word is
-an obfuscated/packed password, not cleartext; `ndtool --passwd` clears it by
-zeroing this field. Exact hashing: **INFERRED** (16-bit field VERIFIED; algorithm
-not decoded here). Resolve against `006-S3FS` `DPASS` (43376B) / the enter-user
-path.
+A single 16-bit word, big-endian like every other multi-byte field here. On
+PACK-ONE SYSTEM it is `0x0000` (no password - an empty password encodes to 0).
+`ndtool --passwd` clears it by zeroing this field.
+
+**The algorithm is VERIFIED** - carved from the `LOGIN` routine in segment `S3CP`
+(command processor, loads at octal 030000; `LOGIN` at octal 060616) in the
+L-VSX-500 / L07 build, and checked against several real stored account words across
+two users (so there is no per-user salt). The typed string is folded into one 16-bit
+word; it is not a cryptographic hash:
+
+```
+acc = 0
+for each typed character, until CR (015B):
+    c   = toupper(char)                 # letters a-z -> A-Z only; digits/symbols unchanged
+    acc = (ROL16(acc, 3) + c) & 0xFFFF  # rotate-left 3, then add the character
+stored_password_word = acc
+```
+
+- `ROL16(x,3)` is a 16-bit rotate-left by 3 (the carved `SHT ROT 3`); the add is the
+  carved `RADD SA DT` and adds the character unmasked.
+- Case-insensitive (only `a-z` is uppercased; `ORANGE`, `orange`, `OrAnGe` all give
+  14378 decimal) and not salted (two users with the same password get the same word).
+- The stored word is read back in **decimal**. Reading it as octal is a trap:
+  `ORANGE` = 14378 decimal = `0o34052` octal, not `0o14378`.
+
+C, matching the reader's byte order (`user_entry.c` reads the word at +18):
+
+```c
+#include <stdint.h>
+#include <ctype.h>
+
+/* Fold a typed SINTRAN password into its 16-bit stored word.
+   s is the characters typed before CR; letters are uppercased, everything
+   else (digits, punctuation) is added by its raw ASCII value. */
+static uint16_t sintran_password_word(const char *s)
+{
+    uint16_t acc = 0;
+    for (; *s; s++) {
+        uint16_t c = (uint16_t)(unsigned char)toupper((unsigned char)*s);
+        acc = (uint16_t)(((acc << 3) | (acc >> 13)) + c);  /* ROL16(acc,3) + c */
+    }
+    return acc;
+}
+```
+
+Test vectors (decimal / octal / hex): `ORANGE` = 14378 / `0o34052` / `0x382A`;
+`TIGER42` = 37323 / `0o110713` / `0x91CB`; empty = 0.
+
+The full reverse-engineering writeup - the instruction-level disassembly, what is
+proven vs inferred (the 7-bit mask is not confirmed and so is not applied), and the
+security assessment of a 16-bit fold - is in
+`tools/sintran-segment-carver/versions/L-VSX-500/re/PASSWORD-ALGORITHM.md`. The same
+fold is implemented and unit-tested as `SintranPassword.Encode`
+(`SINTRAN/XMSG/SRC/Xmsg.Api/Model/SintranPassword.cs`) and was confirmed on the wire
+in `SINTRAN/XMSG/DOC/XMSG-FA-ACCESS-PASSWORD-ON-THE-WIRE-2026-07-29.md`. Producing /
+consuming code on disk: `006-S3FS` `DPASS` (43376B) / the enter-user path.
 
 ### 4.3 Quota and default access
 
@@ -207,7 +258,8 @@ name field via `LBYT`. See `.../re/mon-analysis/214B-GetUserName/`.
 - Bytes 38-39 and 42-47 - reserved/tracking; byte 47 hinted `mxobl`/`acobl`
   (max/active object-block). NDFS preserves them verbatim (`user_entry.c` lines
   38-41). Resolve against `006-S3FS` `RUSER`/`WUSER`.
-- Password (18-19) hashing algorithm - field VERIFIED, algorithm INFERRED.
+- ~~Password (18-19) hashing algorithm~~ - RESOLVED: field and algorithm both
+  VERIFIED (the `ROL16(acc,3)+c` fold, carved from `S3CP` `LOGIN`). See 4.2.
 
 **Provenance:** real bytes `SMD0.IMG`; reader `user_entry.c`/`.h` +
 `user_friend.c`/`.h`; `ndtool -u` / `--friends` (same library, not an independent check);

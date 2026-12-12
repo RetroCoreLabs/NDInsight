@@ -16855,7 +16855,7 @@ Buffer 3 [Line 3] (20 bytes):
 
 **HDLC/LAPB Layer (Buffer 1 header):**
 ```
-0x07      = LAPB Address (non-standard - different from 0x09)
+0x07      = LAPB Address (different from 0x09 - SHOWN IN CODE: peer receive window 3, see note below)
 0x00      = LAPB Control: I-frame, N(S)=0, N(R)=0
 ```
 
@@ -16895,6 +16895,34 @@ Breakdown:
 ```
 
 **LAPB Address Change:** Traffic switches from 0x07 to 0x09 after the first exchange.
+
+> **Update 2026-11-09 - what the address byte means (MEASURED counts, rule read from the SINTRAN code).**
+> The old reading above ("non-standard", "early phase") is replaced by this.
+>
+> **MEASURED** across all pcap/pcapng captures in NDInsight and RetroIO (good-FCS frames
+> from SINTRAN nodes 100, 102, 103): on I and RR frames the address byte takes exactly
+> 0x09 (10,511 frames, plus 288 as 0x89), 0x07 (442, plus 4 as 0x87), 0x05 (35), 0x03 (4);
+> 0x01 on SABM/UA/DISC/DM/FRMR (2,227); 0x80 is added for an odd info length (0x89, 0x87;
+> no mismatch in 8,578 I-frames). Never above 0x09. The
+> receiving ND accepts every such frame (none of 368 checked 0x07 I-frames was resent).
+> Of the 446 0x07 frames, 368 are I-frames (340 of them the 14-byte XMSG ACK) and 78
+> are RR; 79% of 0x07 I-frames have an odd N(S) (0x09 frames are spread evenly). Our
+> own non-ND senders (node 19999) never send it.
+>
+> **SHOWN IN CODE** (XMSG kernel routine XHSTR at 143630 octal, segment 076-S3XMK; full trace in
+> `SINTRAN/XMSG/DOC/HDLC-ADDRESS-BYTE-ANALYSIS-2026-11-09.md`):
+> address = (window x 2) + 1, window = max(XLRMR - 1, 0) AND 7, where XLRMR is the number of empty
+> frame buffers queued to the HDLC receiver (ND-820023-1 SINTRAN III-VSX System
+> Documentation: "The window size sent to the remote transmitter is one less than this
+> number"; default X4NBF = 5 receive frames per link, XMSG-SYS-DEF-L.SYMB:44). I-frames
+> take the A/C word from XDHAC in the XD-block (XMSG-POFTABS-L03.SYMB:641, offset 23
+> octal); RR/link frames from XLTAC (XMSG-POFTABS-L03.SYMB:543). So 0x09 = 5 free buffers
+> (window 4), 0x07 = 4 (window 3), 0x05 = 3 (window 2), 0x03 = 2 (window 1). The "early
+> phase" 0x07 seen here fits this reading (fewer free buffers while the first frames are
+> being handled); that reason is INFERRED, not traced.
+>
+> **Receiver rule:** accept any address on I/S frames, never drop (as the RetroIO C#
+> LapbLayer does, and libxmsg since commit 39c573b).
 
 ---
 
@@ -17062,7 +17090,7 @@ Possible PAD parameters (ITU-T X.3):
 ### **Total Packets: 127**
 
 **By LAPB Address:**
-- 0x07 address: 8 packets (6.3%) - early phase
+- 0x07 address: 8 packets (6.3%) - early phase (2026-11-09: peer receive window 3, see the update note above)
 - 0x09 address: 74 packets (58.3%) - main phase
 - 0x01 address (SABM/UA): 45 packets (35.4%) - link recovery
 

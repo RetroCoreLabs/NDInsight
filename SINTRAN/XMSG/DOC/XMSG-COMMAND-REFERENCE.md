@@ -37,10 +37,42 @@ XMSG Kernel error: XMSG is either not generated, not loaded or not started
 List-Ports                    - Display all XMSG communication ports
 List-Tasks                    - Show all active XMSG tasks
 List-Messages                 - Display messages in queues
-List-Names                    - Show named systems per port
+List-Names                    - Show one XROUT's name table: system names and named ports
 List-Connections              - Show active network connections
 List-Utilization              - Display XMSG resource usage statistics
 ```
+
+#### LIST-NAMES in detail [VERIFIED live 2026-11-10]
+
+`LIST-NAMES` asks `XROUT system?` and prints that system's XROUT name table:
+every system name defined with `DEF-REMOTE,,NAME NUMBER` (including the
+machine's own) and every named port, with its free connection count.
+
+```
+X-C:list-names
+XROUT system? d100
+System   Port  Free SPs   Name
+   100     0             D100.
+   100     3             *XM-FIDO.
+   100     4       1     *XFTRA.
+   100     8             *TADADM.
+   100     9       2     *FA-FSA.
+   101     0             D101.
+   102     0             D102.
+```
+
+(shortened; the full run is in XMSG-PROTOCOL.md 9.1.2)
+
+- Port 0 rows are system names; the others are named ports on that system.
+- `Free SPs` is shown only for connection servers.
+- Asking ANOTHER machine sends XROUT `XSGNI` (service 69, "get next name")
+  across the network to its XROUT, one request per row. A machine that does
+  not answer it makes `LIST-NAMES` hang. Wire format: XMSG-PROTOCOL.md section
+  9.1.2.
+- The names themselves are local to each machine: they come from that
+  machine's own `DEF-REMOTE` lines, usually in its XMSG start mode file
+  (for example `(PACK-ONE:UTILITY)XMSG-STARTEX-L03:MODE`). `DEF-REMOTE` never
+  sends anything to another machine.
 
 #### Network Status
 ```

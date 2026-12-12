@@ -15,7 +15,11 @@
 -- Verified model highlights implemented below:
 --   • LAPB address bit 0x80 = ODD-info-length marker (0x89 odd / 0x09 even);
 --     a mismatch is a real-machine frame-discard bug signature (expert WARN).
---     Address 0x07 observed on some ACK I-frames — meaning unknown, tolerated.
+--     Address 0x07 observed on some ACK I-frames - tolerated.
+--     SHOWN IN CODE 2026-11-09 (XMSG kernel XHSTR): address = (window x 2) + 1,
+--     window = free receive buffers - 1, so 0x09/0x07/0x05/0x03 = peer
+--     window 4/3/2/1. Any address is accepted on I/S frames. See the vs_addr
+--     comment below and SINTRAN/XMSG/DOC/HDLC-ADDRESS-BYTE-ANALYSIS-2026-11-09.md.
 --   • The "Packet Subtype" byte at header offset 3 is a MESSAGE KIND, never a
 --     length (the old README "Packet Length" label was wrong).
 --   • Every subtype-0x0E data frame carries the seed-model envelope:
@@ -558,13 +562,41 @@ REG.nd_link_frame_kind_vs[0x1F] = "ConnectionConfirm"
 -- LAPB address byte (XMSG-PROTOCOL.md §3.1). Bit 0x80 = odd-info-length marker:
 -- a real ND machine SILENTLY DISCARDS an odd-length I-frame sent with 0x09
 -- (before sequence processing → V(R) freezes, REJ deadlock). 0x07 is observed
--- on a few ACK-carrying I-frames (first of a back-to-back pair) — meaning
--- UNKNOWN; receivers must tolerate it as a data-transfer address.
+-- on a few ACK-carrying I-frames (first of a back-to-back pair); receivers
+-- must tolerate it as a data-transfer address.
+--
+-- MEASURED 2026-11-09 over every pcap/pcapng in NDInsight and RetroIO
+-- (good-FCS frames from SINTRAN nodes 100, 102, 103). On I and RR frames the
+-- address is exactly one of 0x09 (10,511 frames + 288 as 0x89),
+-- 0x07 (442 + 4 as 0x87), 0x05 (35), 0x03 (4); 0x01 on SABM/UA/DISC/DM/FRMR (2,227); plus 0x80 for an odd info
+-- length (0x89, 0x87). Never above 0x09. The receiving ND accepts every one
+-- (none of 368 checked 0x07 I-frames was resent). Of the 446 0x07 frames, 368 are
+-- I-frames (340 of them the 14-byte XMSG ACK) and 78 are RR; 79% of
+-- 0x07 I-frames have an odd N(S) (0x09 frames are spread evenly). Our own
+-- non-ND senders (node 19999) never send it.
+--
+-- SHOWN IN CODE (XMSG kernel routine XHSTR, 143630 octal, segment 076-S3XMK; trace in
+-- SINTRAN/XMSG/DOC/HDLC-ADDRESS-BYTE-ANALYSIS-2026-11-09.md):
+-- address = (window x 2) + 1, window = max(XLRMR - 1, 0) AND 7, where XLRMR is the number of
+-- empty frame buffers queued to the HDLC receiver (ND-820023-1 SINTRAN III-VSX
+-- System Documentation: "The window size sent to the remote transmitter is one
+-- less than this number"; default X4NBF = 5 receive frames per link,
+-- XMSG-SYS-DEF-L.SYMB:44). I-frames take the A/C word from XDHAC in the
+-- XD-block (XMSG-POFTABS-L03.SYMB:641, offset 23 octal); RR/link frames from
+-- XLTAC (XMSG-POFTABS-L03.SYMB:543). So 0x09 = 5 free buffers (window 4),
+-- 0x07 = 4 (window 3), 0x05 = 3 (window 2), 0x03 = 2 (window 1).
+-- Receiver rule: accept ANY address on I/S frames, never drop (RetroIO C#
+-- LapbLayer does this; libxmsg since commit 39c573b).
 local vs_addr = {
     [0x01] = "link management (SABM/UA)",
     [0x09] = "data (even info length)",
     [0x89] = "data (ODD info length)",
-    [0x07] = "ACK variant (meaning unknown - tolerated)",
+    [0x07] = "data, peer window 3",
+    [0x87] = "data, ODD info length, peer window 3",
+    [0x05] = "data, peer window 2",
+    [0x85] = "data, ODD info length, peer window 2",
+    [0x03] = "data, peer window 1",
+    [0x83] = "data, ODD info length, peer window 1",
 }
 
 local vs_stype = {
@@ -2295,7 +2327,8 @@ local function dissect_lapb_frame(unstuffed, pinfo, frame_tree)
     -- ── Address ──────────────────────────────────────────────────────────────
     -- ND extension (spec §3.1): bit 0x80 = ODD-info-length marker on I-frames.
     -- 0x89 = data + odd info, 0x09 = data + even info, 0x01 = link management,
-    -- 0x07 = observed on some ACK I-frames (meaning unknown — tolerated).
+    -- 0x07 = observed on some ACK I-frames (tolerated). 2026-11-09, from the code:
+    -- 0x09/0x07/0x05/0x03 = peer receive window 4/3/2/1 (see vs_addr).
     local addr_item = frame_tree:add(pf.addr, tvb(0, 1))
     local is_iframe = band(ctrl_byte, 0x01) == 0
 

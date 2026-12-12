@@ -32,7 +32,7 @@ to put in it and when, for a terminal session.* An implementer needs both.
 | 5 | Data frames + XMSG sub-header · 5.1 reachability incl. the RESYNC form · 5.2 role byte |
 | 6 | **Secure ACK** — the stateless closed form (`S_ack = seed + 0x0B`), wrap, `0x0002` class |
 | 7 | Addressing: ports, magic numbers, **SERVER vs SERVICE terminology + node architecture drawing** |
-| 8–12 | XF\* function codes · sub-protocol trailers (9.1 XSGSY/routing, 9.2 TAD, 9.4 PAD) · XM5 header · XR\*/XE\* status codes · driver mapping |
+| 8–12 | XF\* function codes · sub-protocol trailers (9.1 XSGSY/routing, 9.1.2 XSGNI/LIST-NAMES, 9.2 TAD, 9.4 PAD) · XM5 header · XR\*/XE\* status codes · driver mapping |
 | 13–17 | Consolidation corrections · open questions · constants · reproduction · implementation checklist |
 | 18 | **The envelope model and scenarios**: 18.4 role/frameFlags decode · 18.5 seed formula · 18.7 accept/port-assign anatomy · 18.8 worked scenarios **S1–S11** (fresh start, continuation, mirror trap, epochs, measured connect/accept table, restart resync, reconnect, reboot, ACK wrap, port-0 dispatch + name census, relay) |
 
@@ -168,7 +168,16 @@ After de-framing: `address(1) | control(1) | information(0..n)`.
 | `0x01` | link-establishment frames (SABM, UA) |
 | `0x09` | data-transfer frames (RR, I-frames) with EVEN info-field length |
 | `0x89` | I-frames with **ODD info-field length** (see below) |
-| `0x07` | observed on a few ACK-carrying I-frames (first of a back-to-back ack pair) — meaning UNKNOWN; tolerate on RX (§6) |
+| `0x07` / `0x87` | I/RR/REJ while the sender has only 4 free receive buffers (window 3) [VERIFIED in code, 2026-11-09] |
+| `0x05` / `0x85` | same, 3 free buffers (window 2) |
+| `0x03` / `0x83` | same, 2 free buffers (window 1) |
+
+> **The data address is the sender's receive window [VERIFIED in code, 2026-11-09].**
+> On I, RR and REJ frames SINTRAN builds address = `window * 2 + 1 (+ 0x80 for an odd
+> I-frame)`, window = free receive buffers (`XLRMR`) - 1, never below 0. `0x09` is the
+> normal case (5 buffers, window 4). Kernel routine `XHSTR` at `143630` octal; full trace
+> and capture counts in [HDLC-ADDRESS-BYTE-ANALYSIS-2026-11-09.md](HDLC-ADDRESS-BYTE-ANALYSIS-2026-11-09.md). Receivers MUST accept any address on I/S
+> frames; senders may always use `0x09`/`0x89`.
 
 > **Address bit `0x80` = odd-info-length marker [VERIFIED, all captures, 230+ data
 > frames, 0 counterexamples].** `0x89` appears on exactly the I-frames whose info field
@@ -257,7 +266,7 @@ RNR = peer busy, T1/N2 timer recovery, window k ≤ 7).
 
 | Aspect | ITU-T LAPB | ND machines (this corpus) | Confidence |
 |--------|-----------|---------------------------|------------|
-| Address byte | `0x03`/`0x01` DTE/DCE with command/response semantics | **`0x01` = link setup (SABM/UA), `0x09` = data transfer (RR/REJ/I)** — role-of-frame, not station identity | [VERIFIED] |
+| Address byte | `0x03`/`0x01` DTE/DCE with command/response semantics | **`0x01` = link setup (SABM/UA), `0x09` = data transfer (RR/REJ/I)** — role-of-frame, not station identity; on data frames bits 1-3 carry the sender's receive window (`0x07`/`0x05`/`0x03` = window 3/2/1, §3.1) | [VERIFIED] |
 | Address bit `0x80` | does not exist (no length signalling in the address) | **set on I-frames with ODD info-field length (`0x89`); receiver DISCARDS odd frames sent as `0x09`** — sender MUST set it, receiver MUST accept both and route on `addr & 0x7F` (§3.1) | [VERIFIED rule; INFERRED mechanism] |
 | U/S frame info field | none (U and S frames carry no information field) | **SABM, UA and RR carry a 2-byte info field = the sender's node (CPU) number**, big-endian | [VERIFIED] |
 | Link setup | one side initiates | **balanced: BOTH stations send SABM and answer the peer's SABM with UA** (§3.4) | [VERIFIED] |
@@ -1226,6 +1235,14 @@ parameter = the system number `0x0067` = 103); only the transport `Flags1` and
 100's `list-route` still prints the `L:`/`T:` routes from the table lookup but
 reports **"no access to system NNN"** with `A:*->` for the actual path.
 
+> **CONFLICT, not yet resolved (2026-11-10).** Three later captures show XSGSY
+> replies on the ANSWERING machine's own Flags1, not the request's - for example
+> `list-routing-info-100-102-then-102-100.pcapng`, where D100 answers request
+> `0x012B` with reply `0x00F4` - and the `XSGNI` walk in 9.1.2 does the same.
+> When the two counts happen to be equal the reply looks like an echo. libxmsg
+> answers on its own count and D100's `list-route` accepts it (live 2026-11-10).
+> The echo claim below should be re-checked against those captures.
+
 **The reply must carry the request's transport counters** [VERIFIED behaviour]:
 a working XSGSY reply carries
 - the same `Flags1` (datagram sequence) as the request,
@@ -1257,6 +1274,101 @@ Reference implementation: `SINTRAN/XMSG/SRC/Xmsg.Live/XmsgNode.cs` (the XSGSY
 branch of `HandleFrame` passes the request's `counter`, `Flags1` and
 `ProtocolId` straight through to `ListRoutingServer.Handle`), exercised live by
 `SINTRAN/XMSG/SRC/Xmsg.Live.Runner`.
+
+### 9.1.2 `LIST-NAMES` / `XSGNI` "get next name" (service 69 = `0x45`)  [VERIFIED live 2026-11-10]
+
+XMSG-COMMAND `LIST-NAMES` prompts `XROUT system?` and prints the NAME TABLE of
+that system's XROUT: every system name (the `DEF-REMOTE,,NAME NUMBER` entries,
+including the machine's own) and every named port (`*TADADM`, `*FA-FSA`, ...)
+with its free connection count. When the system asked is another machine, the
+walk crosses the wire to that machine's XROUT at port 0, one request per entry.
+
+**Evidence.** A complete walk, every frame decoded in order: D102 ran
+`LIST-NAMES` with `XROUT system? d100`, captured on the COSMOS Ethernet hub
+(TCP 5010) on 2026-11-10 - [captures/LIST-NAMES-2026-11-10/](captures/LIST-NAMES-2026-11-10/).
+D100's own request to a gateway (system 101) was seen the same day on HDLC and
+has the same body.
+
+D102 printed:
+
+```
+System   Port  Free SPs   Name
+   100     0             D100.
+   100     3             *XM-FIDO.
+   100     4       1     *XFTRA.
+   100     5             *XM-ENNS0.
+   100     7             *COSPO.
+   100     8             *TADADM.
+   100     9       2     *FA-FSA.
+   100    10       0     *FA-FSA-I.
+   101     0             D101.
+   102     0             D102.
+   103     0             D103.
+   200     0             D200.
+ 19999     0             D19999.
+```
+
+**Request** (asker to the chosen system, Data `0x0E`, Flags1 = the asker's own
+counter to that system):
+
+```
+sub-header  21 00 86 84 | 00 64 0000 | 00 66 06B2 | 0100
+            flags role    dst 100 port 0  src 102 port 06B2  XMCSM
+first       01 45 00 04 01 02 0000        serial 01, service 0x45, 4 bytes, param 1 = 16-bit 0
+next        01 45 00 06 01 04 <magic32>   param 1 = previous reply's magic + 1
+```
+
+The role byte was `0x84` from D102 and `0xC4` from D100 (request to system
+101, live HDLC 10:33:23); the body was the same. What bit 6 of the role means
+here is not known.
+
+**Reply** (the asked system to the asker):
+
+```
+sub-header  21 00 86 60 | 00 66 06B2 | 00 66 06B2 | 0100
+            dst AND src are both the ASKER's system and port, as in the XSGSY reply
+body        01 00 <len16> 01 04 <magic32> FE <n> <name> [00 pad if n is odd] [03 02 <free16>]
+end         01 00 00 04 01 02 0000        param 1 = 0: no more entries
+```
+
+- Byte 0 is the asker's serial, echoed; byte 1 is the status (`00` = XRSOK).
+- `magic32` = system number (high word) : port word (low word). The printed
+  port is `portword >> 7` (`0x01DA` -> 3, `0x0401` -> 8, `0x053F` -> 10).
+- A **system name** row has port word `0x0001`: D101 is `0065 0001`.
+- The name is string parameter 2 (`FE`, length, text). An odd-length name is
+  followed by one `00` so the body stays even; the length byte keeps the real
+  length (`FE 07 "*TADADM" 00`).
+- Parameter 3 (`03 02 <n>`) is present only for connection ports, and is the
+  `Free SPs` column (`*XFTRA` 1, `*FA-FSA` 2, `*FA-FSA-I` 0).
+- Rows come in ascending magic order; the walk asks for the first entry at or
+  above `previous + 1`.
+- **Reply Flags1 is the answering machine's OWN next number to the asker, not the
+  request's**: requests 0012..001F were answered at 0011..001E. Each request and
+  each reply gets the normal 14-byte ACK.
+
+The table from the capture, as bytes after the parameter-1 header:
+
+| magic | name | free |
+|---|---|---|
+| `0064 0001` | D100 | |
+| `0064 01DA` | *XM-FIDO | |
+| `0064 0227` | *XFTRA | 1 |
+| `0064 02D0` | *XM-ENNS0 | |
+| `0064 03AC` | *COSPO | |
+| `0064 0401` | *TADADM | |
+| `0064 04CE` | *FA-FSA | 2 |
+| `0064 053F` | *FA-FSA-I | 0 |
+| `0065 0001` | D101 | |
+| `0066 0001` | D102 | |
+| `0067 0001` | D103 | |
+| `00C8 0001` | D200 | |
+| `4E1F 0001` | D19999 | |
+
+**What this gives a small node.** A gateway can read a host's system names
+(its aliases) over the wire instead of having them typed in: walk the host's
+XROUT with `XSGNI` and keep the rows whose port word is `0x0001`. A node that
+does not answer `XSGNI` at port 0 makes the host's `LIST-NAMES` for that node
+hang: it waits for ever after the ACK (seen live 2026-11-10, D100 against 101).
 
 ### 9.2 TAD trailer (`0xDD`)  [VERIFIED]
 

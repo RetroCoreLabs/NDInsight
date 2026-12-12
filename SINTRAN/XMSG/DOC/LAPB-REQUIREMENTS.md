@@ -33,7 +33,11 @@ where the corpus is silent.
 
 - A1. [ND] Address byte encodes frame ROLE, not station: `0x01` = link management
   (SABM/UA), `0x09` = data transfer (I/RR/RNR/REJ). There is no command/response
-  addressing.
+  addressing. On data frames the value is the sender's receive window:
+  address = window * 2 + 1, window = free receive buffers - 1, so `0x07`/`0x05`/`0x03`
+  (window 3/2/1) also occur. A receiver MUST accept any address on I/S frames.
+  [VERIFIED in code 2026-11-09: kernel routine XHSTR; see
+  [HDLC-ADDRESS-BYTE-ANALYSIS-2026-11-09.md](HDLC-ADDRESS-BYTE-ANALYSIS-2026-11-09.md)]
 - A1b. [ND] **Address bit `0x80` = odd-info-length marker.** An I-frame whose
   information field has an ODD byte count MUST carry address `0x89`; even-length
   I-frames carry `0x09`. VERIFIED across all captures (230+ data frames, zero true

@@ -1,0 +1,32 @@
+Read these files first, in this order:
+1. README.md and PLAN.md in this folder.
+2. ../../../CLAUDE.md (the NDInsight rules).
+3. ../../sintran-segment-carver/EXTRACTING-SEGMENTS.md and RE-MASTER-PLAN.md.
+
+Task: find out what the real-time program DMASRV (files/DMA-SERVER.SEGM) does and why
+files/START-UP.MODE starts XMSG before it. Ronny's hypothesis, which is NOT proven: DMASRV
+transfers files to an ND machine over XMSG after booting this floppy, perhaps together with
+the BACKUP-SYSTEM. Treat it as something to test, not as a fact.
+
+Rules:
+- Assume nothing. Every statement is MEASURED (read from a file or a run, with the file name
+  and the address or line) or marked INFERRED or UNKNOWN.
+- Use plain words. Names, not pronouns: write "Ronny", not "you".
+- Do not use absolute paths in any markdown file. Use relative paths.
+- Do not use Unicode in code or assembler comments.
+- Do not commit, push, or change files outside this folder without Ronny's word.
+- Do not kill processes. Do not rebuild or run long jobs without asking first.
+- Do not modify image/FLOPPY-SINTRAN.img. Work on copies of files/.
+- The image hash differs from one reported earlier (see README.md). Do not claim anything
+  about the original diskette.
+
+Do now: PLAN.md steps 1 to 3 only. Step 1 is the hash check. Step 2 is cutting out the DMASRV
+code from the segment files. Step 3 is the disassembly of DMASRV and the routines SRVSL,
+SRVFR and SRVTO. Write the result in DMASRV.md in this folder: what each routine does, which
+XMSG monitor calls it makes, the evidence, and what was NOT checked. Then stop and report to
+Ronny before starting step 4.
+
+Tips for starting it:
+- Skill: if the LLM can load a skill, nd100-ghidra fits the disassembly work.
+- Scope: the prompt stops after step 3 on purpose. The XMSG interface and the emulator run (steps 4 to 6) should wait for Ronny's review.
+- Boot background: the floppy-monitor and level 15 findings are in PLAN.md. They matter only if the LLM boots the image in an emulator.

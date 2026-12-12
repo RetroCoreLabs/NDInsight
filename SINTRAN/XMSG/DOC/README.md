@@ -23,6 +23,8 @@ official constant files.
 |----------|-------|
 | [LAPB-REQUIREMENTS.md](LAPB-REQUIREMENTS.md) | Requirements on the LAPB implementation |
 | [LAPB-CONFORMANCE.md](LAPB-CONFORMANCE.md) | Conformance notes for the ND LAPB dialect |
+| [HDLC-ADDRESS-BYTE-ANALYSIS-2026-11-09.md](HDLC-ADDRESS-BYTE-ANALYSIS-2026-11-09.md) | **What the LAPB address byte means** - 0x09/0x07/0x05/0x03 is SINTRAN's receive window (free buffers - 1), read from the kernel routine XHSTR; 0x80 marks an odd length; accept any address |
+| [HDLC-LINK-BRINGUP-STATES-2026-11-10.md](HDLC-LINK-BRINGUP-STATES-2026-11-10.md) | **How an XMSG HDLC link comes up** - SINTRAN's own link state machine (not textbook LAPB), read from kernel segment 076-S3XMK: one SABM *or* UA plus one more frame reaches RUN; a SABM in RUN kills the link |
 
 ## TAD (terminal access) protocol work
 

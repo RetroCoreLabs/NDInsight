@@ -164,6 +164,16 @@ document list: **EN** English, **NO** Norwegian, **SW** Swedish.
 
 ---
 
+### NOTIS-BG - Business Graphics
+
+| Manual | Document # | Lines | Description |
+|--------|-----------|-------|-------------|
+| **[NOTIS-BG Brukerveiledning](./ND-863033-2-NO.md)** | ND-863033.2 NO | 5,550 | (NO) Norwegian user guide for NOTIS-BG business graphics. |
+
+**Key Topics:** business graphics, charts, data tables, pages, chart descriptions
+
+---
+
 ### NOTIS-1 (Early NOTIS)
 
 | Manual | Document # | Lines | Description |

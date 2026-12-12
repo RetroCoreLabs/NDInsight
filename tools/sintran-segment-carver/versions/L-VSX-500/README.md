@@ -17,6 +17,26 @@ Do NOT re-derive the page/carve model - it is settled and proven against the raw
 
 ---
 
+## What is done
+
+L07 is the reference version. Almost all of the reverse engineering has been done on it.
+
+| Step | State |
+|------|-------|
+| Segment carve | **Done.** 79 segment `.bin` files in `segments/`. The names come from the live `LIST-SEGMENT` (`inputs/list-segment.txt`). |
+| Resident code | **Done**, with a disassembly (`resident/SINTRAN-DATA_commoncode.dis`). |
+| MON calls | 156 per-call folders in `re/mon-analysis/`; index in `re/MON-CALL-INDEX.md`. |
+| Segment analyses | 70 verified per-segment folders in `re/segments-ref/`. |
+| Other analysis trees | `re/command-processor/`, `re/kernel-carving/`, `re/domino-nucleus-io/`, `re/ND500-SYSTEM-MONITOR/` (the ND-100 to ND-500 interface), `re/mon-emulation/`, `re/instruction-semantics/`. |
+| Password / login | `re/PASSWORD-ALGORITHM.md`, `re/README-password-login.md`. |
+| Release notes (section 8.3) | Parsed into `section83-from-manual.json`, and used in the segment reconcile. Release notes: `../../../../SINTRAN/Release-Documentation/ND-860230-6-EN Sintran III - Release Information - L-Version.md`. |
+| Status of record | `../../../../SINTRAN/CARVING-HANDOFF.md` |
+
+**Not done:** a byte-level comparison against K05 and M06. The release notes say what changed
+between K, L and M, and nobody has checked that against the carved bytes.
+
+---
+
 ## What is in this folder
 
 | Path | What it is |

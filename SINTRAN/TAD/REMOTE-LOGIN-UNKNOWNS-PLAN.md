@@ -181,7 +181,7 @@ Steps:
    match the mailbox (input start 40), so either MEMORY is the wrong address space or this M build has
    other addresses - NOT a result. Next: read them with `@LOOK-AT PHYSICAL` after finding the
    resident page mapping, or carve the M image for the initial values.
-   Tried 2026-12-07: words 4730-4737 of the carved `M-VSX-500/resident/SINTRAN-DATA_commoncode.bin`
+   Tried 2026-12-07: words 4730-4737 of the carved `M-VSX-500/resident/SINTRAN-M-DATA_commoncode.bin`
    (read as word = offset/2) hold code-like values (046017, 070030, ...), so that file does not start at
    address 0 or is not this area - its load address must be found first. NOT a result.
    Checked: EXTRACTING-RESIDENT-CODE.md says that file IS at base 0, so 4733 there is common CODE, not
@@ -200,7 +200,7 @@ Steps:
    are 0 and something fills them at run time; nothing in our NPL source stores to them. Who fills them
    is OPEN - GUESS, NOT VALIDATED: the card, or code in the missing part. Next: read them on a running
    machine with @LOOK-AT on the right space, or set a DAP write breakpoint (needs Ronny's OK).
-   Checked 2026-12-09 in Ghidra (M carve resident/SINTRAN-DATA_commoncode.bin, base 0): M06 symbols put
+   Checked 2026-12-09 in Ghidra (M carve resident/SINTRAN-M-DATA_commoncode.bin, base 0): M06 symbols put
    MTIBS..MTOMA at 4733-4736 (0x9DB-0x9DE) and MTMBINI at 064553 (0x696B). In this carve 0x9DB is code
    and 0x696B is all zero words, so neither the variables nor MTMBINI are in this file: they live in
    another resident area (the terminal-driver / data part) that we have not carved. The eight 0x09DB

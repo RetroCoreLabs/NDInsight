@@ -25,6 +25,9 @@ The card's KiCad project is in LOKI too, under `hardware/kicad/controller/`.
   is terminated on the backplane: values, supply, resting voltage, full C connector pin table
 - [ND-100-BUS-CYCLES.md](ND-100-BUS-CYCLES.md) - every ND-100 bus cycle (allocation, IOX in/out, IDENT,
   DMA read/write, timeout) step by step from ND-06.016.01, with timing and sequence diagrams
+- [3207-BUS-INTERFACE.md](3207-BUS-INTERFACE.md) - how the real ND-100 SCSI/floppy card 3207 talks to the
+  bus, read gate by gate from the ND-Schematics drawings (SCSI side, sheets 20-24), as a reference for the
+  LOKI FPGA bus interface; every statement marked READ / INFERRED / OPEN
 - [ND-Compact-Backwiring/](ND-Compact-Backwiring/README.md) - photos of an ND Compact backplane
   board (ND print 324409), connector side and solder/backwiring side (PL1..PL12)
 - [Olimex-rp2350/](Olimex-rp2350/) - Olimex RP2350-PICO2-BB48R and Raspberry Pi datasheets
