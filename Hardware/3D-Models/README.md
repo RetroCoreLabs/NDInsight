@@ -23,6 +23,18 @@ Regenerate with `python satellite_stl.py` / `python compact_stl.py`
 (needs `pip install trimesh manifold3d shapely numpy`; output paths are set at the
 bottom of each script). Change the `SCALE` / `apply_scale` value for other sizes.
 
+## The ND 246 terminal model
+
+`ND246-Terminal.FCStd` (with `.obj` / `.mtl` at full size in mm) is drawn from the factory numbers:
+cabinet, keyboard and stand sizes are in the product sheet,
+[ND-246-A1-EN.md](../../Installation/Product-Info/ND-246-A1-EN.md). The TDV 2215 datasheet gives the
+same mechanical numbers.
+
+- The stand can put the cabinet bottom 130 to 220 mm above the desk; the model uses 175 mm.
+- Drawn by eye from photos, not measured: the bezel recess (340 x 280 mm), the vent slots, the neck
+  column and the place of each key (round caps at 19 mm pitch). No keyboard cable is modelled.
+- For Unity: copy both `.obj` and `.mtl`, scale 0.001, rotation X = -90. The terminal stands on z = 0.
+
 ## What is measured vs assumed
 
 Everything dimensioned in the record file is used as measured. Marked assumptions:

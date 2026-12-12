@@ -137,6 +137,10 @@ EXIT
 - One-time install: `@(210580: FLOPPY-USER)ENCOS-INJ`, which generates `(UTILITY)ENCOS-LOAD-D-B01:MODE`
   for the cold-start (HENT) file - pages 2-4.
 - Monitor program `@(utility)encos-mon` for trace and statistics - pages 8-9.
+- Seen on an emulated ND-100 on 2026-08-04, in one of eleven restarts: `START-NETWORK-SERVER ENNS0`
+  answered `XMSG error code: -45` (XMSG not started), and every command after it, `START-LINK`
+  included, failed the same way. The cause was not found. A system reached only over HDLC does not
+  need `ENNS0`.
 
 ### A.4 Inside SINTRAN versus separate RT programs
 

@@ -1911,6 +1911,12 @@ UG6 p.162, p.223; CODE `CHAT.PLNC`.
 - `twod(10)(2)` works but `twod(10,2)` "gives much faster access at runtime".
 - `ADDR(subarray)` builds a real array descriptor, storable in an `ARRAY POINTER`.
 - Subarrays of fewer dimensions than the whole array cannot be READ/WRITE modified (UG6 p.223).
+- **A subarray at a large computed offset in a big array can pass the wrong bytes, and it compiles
+  clean.** Seen twice, the last time on D100 on 2026-09-01: `cache(base : base + lineWide - 1)`, with `base` a line
+  number times 77 in a 23100-byte array, gave line 0's bytes for every line; a subarray starting at
+  `w*16` failed too. Plain indexing of the same array read the right bytes. Short ones such as
+  `name(0:len-1)` work. What exactly separates the two was not measured. Safe way: copy the part
+  into a small fixed array with a loop and an index, and pass that.
 
 **Detect:** `\w\)\s*\(` - the slow two-step subscript form. Note, not error.
 **Source:** RM5 4.1.6 (p.108); UG6 p.161; CODE.
