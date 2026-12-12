@@ -39,7 +39,6 @@ The work was produced by two parallel sessions and merged here:
 | `README-CAPTURE-VALIDATION.md`       | **The validation plan** — 7 capture scenarios (S1–S7) → which `[INF]`/`[CANDIDATE]`/`[UNKNOWN]` claim each confirms, and which need a debugger trace vs a pcap |
 | `REVIEW-CORRECTIONS-BRIEF.md`        | The methodology brief (decode bytes, don't infer) that drove the corrections pass |
 | `REPLY-TO-FILE-TRA-XFTRA-SESSION.md` | The FA op catalog + the data-driven finding + the bit-7 rule, handed between sessions |
-| `FOLDER-REORG-NOTICE.md`             | The notice that established this layout |
 
 ### Root-level docs (Ethernet II card / ENNS0 network server)
 

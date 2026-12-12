@@ -881,7 +881,6 @@ This overview document provides the foundation. Detailed information is in these
 | Document | Focus |
 |----------|-------|
 | [MPM5-KEY-FINDINGS.md](MPM5-KEY-FINDINGS.md) | MPM5 multiport memory hardware details from official manual |
-| [MPM5-DOCUMENTATION-UPDATE-SUMMARY.md](MPM5-DOCUMENTATION-UPDATE-SUMMARY.md) | MPM5 documentation updates and corrections |
 
 ### Emulator Implementation
 
@@ -897,7 +896,6 @@ This overview document provides the foundation. Detailed information is in these
 
 | Document | Purpose |
 |----------|---------|
-| [KERNEL-DOCUMENTATION-SUMMARY.md](KERNEL-DOCUMENTATION-SUMMARY.md) | Summary of kernel documentation (Chapters 13-19) |
 | [README-NEW-DOCUMENTATION.md](README-NEW-DOCUMENTATION.md) | Overview of new documentation |
 
 ### Developer Guides

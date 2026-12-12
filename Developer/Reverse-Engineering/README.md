@@ -26,6 +26,12 @@ maps, and MON/IOX detection. Derived from a disassembler verified against real
 [ND-60.096 §2.3](<../../Reference-Manuals/ND-60.096.01 MAC Interactive Assembly and Debugging System User's Guide.md>)
 (authoritative repertoire).
 
+### [ND-100-Instruction-Reference.md](ND-100-Instruction-Reference.md)
+**Every instruction on its own**
+
+Generated reference: format, opcode mask, operands and description for each
+ND-100 instruction. Not checked against the manuals.
+
 ---
 
 ## Related

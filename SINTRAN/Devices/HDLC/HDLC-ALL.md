@@ -5,7 +5,7 @@
 ## Document Structure
 
 This master reference combines:
-- **All 53 markdown files** from detailed analysis (to-delete folder) - complete content
+- **The early analysis files** (since removed as separate files) - complete content
 - **All 6 consolidated documents** (01-HDLC through 06-HDLC) - complete content  
 - **Complete pseudocode**, register definitions, hardware specifications, protocol implementation
 - **Every discovery**, correction, clarification, and implementation detail

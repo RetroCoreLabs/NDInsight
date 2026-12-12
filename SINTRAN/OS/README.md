@@ -1380,7 +1380,6 @@ All markdown files in this folder:
 
 | Document | Description |
 |----------|-------------|
-| [MPM5-DOCUMENTATION-UPDATE-SUMMARY.md](MPM5-DOCUMENTATION-UPDATE-SUMMARY.md) | MPM5 documentation update summary |
 | [MPM5-KEY-FINDINGS.md](MPM5-KEY-FINDINGS.md) | Key findings from MPM5 analysis |
 | [MPM5-MEMORY-DETECTION-AND-IDENTIFICATION.md](MPM5-MEMORY-DETECTION-AND-IDENTIFICATION.md) | MPM5 memory detection and identification |
 
@@ -1388,7 +1387,6 @@ All markdown files in this folder:
 
 | Document | Description |
 |----------|-------------|
-| [KERNEL-DOCUMENTATION-SUMMARY.md](KERNEL-DOCUMENTATION-SUMMARY.md) | Kernel documentation summary |
 | [N500DF-STRUCTURE-COMPLETE-REFERENCE.md](N500DF-STRUCTURE-COMPLETE-REFERENCE.md) | ND-500 datafield structure complete reference |
 | [SEGMENTS-INTRO-AND-DEEP-DIVE.md](SEGMENTS-INTRO-AND-DEEP-DIVE.md) | Segments introduction and deep dive |
 

@@ -89,7 +89,7 @@ Complete HDLC (High-Level Data Link Control) protocol implementation analysis. T
 **Before:** 50+ scattered analysis files
 **After:** a hierarchical structure (learning / reference / deep-dives / implementation / appendices)
 **Method:** Content analysis, deduplication, logical grouping
-**Preserved:** Original files in the `HDLC/archive/` subdirectory
+**Preserved:** The text of the original files is in [HDLC/HDLC-ALL.md](HDLC/HDLC-ALL.md)
 
 ### Hardware Interface
 

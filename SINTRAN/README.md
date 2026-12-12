@@ -293,13 +293,11 @@ Unnumbered references in the same folder:
 | [SINTRAN-SOURCE-RECOVERY-PLAN.md](SINTRAN-SOURCE-RECOVERY-PLAN.md) | The tool chain state and the phases to rebuild SINTRAN from source (the facts live in OS/01, 11, 29, 30) |
 | [OS/BUS-EXPANDER-BUSC-REGISTER-REFERENCE.md](OS/BUS-EXPANDER-BUSC-REGISTER-REFERENCE.md) | Bus expander BUSC registers |
 | [OS/MEMORY-TYPE-DETECTION.md](OS/MEMORY-TYPE-DETECTION.md), [OS/HOW-TO-DETECT-FIRST-2MB-AS-LOCAL-MEMORY.md](OS/HOW-TO-DETECT-FIRST-2MB-AS-LOCAL-MEMORY.md), [OS/MPM5-MEMORY-DETECTION-AND-IDENTIFICATION.md](OS/MPM5-MEMORY-DETECTION-AND-IDENTIFICATION.md) | Memory detection and identification |
-| [OS/KERNEL-DOCUMENTATION-SUMMARY.md](OS/KERNEL-DOCUMENTATION-SUMMARY.md) | Summary of the kernel documentation set |
 
 ### Hardware Documentation
 
 **MPM5 Multiport Memory:**
 - [OS/MPM5-KEY-FINDINGS.md](OS/MPM5-KEY-FINDINGS.md) - Hardware details from official manual
-- [OS/MPM5-DOCUMENTATION-UPDATE-SUMMARY.md](OS/MPM5-DOCUMENTATION-UPDATE-SUMMARY.md) - Documentation updates
 
 **Device Drivers:**
 - [Devices/HDLC/](Devices/HDLC/) - HDLC communication controller

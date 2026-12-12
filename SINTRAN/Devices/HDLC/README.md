@@ -119,7 +119,7 @@
 | [HDLC-Frame-Format-Reference.md](HDLC-Frame-Format-Reference.md) | Wire-level decoding reference: the bit-stuffed flag layer, LAPB address/control/FCS framing, and COM5025/DMA/DCB handling | 625 lines |
 | [ND-100 Pico PCB-Interface Reference.md](<ND-100 Pico PCB-Interface Reference.md>) | Design reference for an RS-422 interface board between the ND-100/110 HDLC card and a Raspberry Pi Pico W | 297 lines |
 | [WireShark/](WireShark/README.md) | `hdlc_tcp.lua` - Wireshark/tshark dissector for SINTRAN III traffic on the `nd100x --hdlc` TCP bridge and the COSMOS Ethernet hub | 2 files |
-| [archive/](archive/README.md) | The analysis files this documentation was built from, kept for history | 57 files |
+| [archive/](archive/README.md) | What happened to the early analysis files this documentation was built from | 1 file |
 
 The old consolidated `01-HDLC-Hardware-Reference.md` and the two `REORGANIZATION-*.md` notes
 that this table used to list were deleted; the hardware reference now lives in
@@ -221,7 +221,7 @@ Detailed hardware specifications:
 
 Measured 2026-09-18.
 
-- **Total Documentation**: 20 focused documents + HDLC-ALL master reference + the 4 standalone references under "Special Documents" (87 tracked files in the folder, 57 of them in `archive/`)
+- **Total Documentation**: 20 focused documents + HDLC-ALL master reference + the 4 standalone references under "Special Documents" (33 tracked files in the folder, counted 2026-12-12)
 - **Learning Documents**: 4 files (672 lines)
 - **Reference Documents**: 4 files (993 lines)
 - **Implementation Guides**: 4 files (596 lines)
@@ -287,7 +287,7 @@ When updating this documentation:
 ├── 🔬 deep-dives/ (4 docs - advanced topics)
 ├── 📝 appendices/ (4 docs - reference data)
 ├── 🦈 WireShark/ (hdlc_tcp.lua dissector)
-├── 🗄️ archive/ (source analysis files, history only)
+├── 🗄️ archive/ (note on the removed early analysis files)
 └── 📚 HDLC-ALL.md (master reference - 23K lines)
 ```
 

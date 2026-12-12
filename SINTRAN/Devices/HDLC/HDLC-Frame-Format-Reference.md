@@ -512,7 +512,7 @@ HIINT: T:=HDEV+RRTS; *EXR ST                     % READ RECEIVER STATUS
 ## 10. Captured Frame Walk-throughs
 
 *Removed.* The byte sequences previously listed here came from secondary
-analysis files in `Devices/HDLC/archive/to-delete/` (e.g.
+analysis files, now only in [HDLC-ALL.md](HDLC-ALL.md) (e.g.
 `Deep_Frame_Analysis_Connected.md`, `Complete_Packet_Type_Analysis.md`) that
 are themselves annotations of an underlying `connected.txt` capture which is
 **not present in this repository**. Without the original capture, the byte

@@ -110,8 +110,7 @@ in the core specs, so treat the specs as authoritative.
 | [XMSG-TO-RETROCORE-POCSPROCES-REPLY-FIELDS-2026-08-09.md](XMSG-TO-RETROCORE-POCSPROCES-REPLY-FIELDS-2026-08-09.md) - the answer: identity comes from runtime global 0x1E21A (settled); 0x45B8 is a system-number-class value with a one-grep test to decide echo vs derive; reply selection NOT known |
 
 Note: the `ProtoCode/` folder directly under DOC is an empty leftover from the
-reorganization that moved its contents to [COSMOS-RE/ProtoCode/](COSMOS-RE/ProtoCode/README.md)
-(see [COSMOS-RE/Planning/FOLDER-REORG-NOTICE.md](COSMOS-RE/Planning/FOLDER-REORG-NOTICE.md)).
+reorganization that moved its contents to [COSMOS-RE/ProtoCode/](COSMOS-RE/ProtoCode/README.md).
 
 ---
 
