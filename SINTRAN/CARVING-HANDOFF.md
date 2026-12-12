@@ -721,6 +721,21 @@ and `41285655`.
 - `.../re/command-processor/LIST-RT/README.md` section 4a: LSSRV's table at `106660B` is S3CP's server
   table (six RT descriptions, matches lane 2), not XMSG's name table; the old "all 0" line was wrong.
 
+### 4b4. Monitor-call workers on RPIT: 52B, 306B, 16B/17B, 2026-12-12
+
+Resident monitor-call workers at `044xxxB-047xxxB` (index column "(resident / 003-S3CP)") are
+in **`025-S3IRPIT`** (RPIT image, load 032000B; `016-S3SRPIT` byte-identical), not in `003-S3CP`
+and not in commoncode. Proof per call: the MCTAB word, the entry right after the worker's local
+words, `GET0`-`GET3` (000366B-000374B) at the entry, `RET` (010341B) at the exit, and coherent
+siblings. New folders `52B-TerminalMode/` (MTERM) and `306B-GetTerminalMode/` (GTMOD); RPIT
+listing for 16B/17B in `16B-GetTerminalType/16B-17B-RPIT.ASM` (terminal type = datafield word
+`CTTYP` -17B). Terminal mode lives in four words: `DFLAG` bit 13B, `TINFO` bit 7, `FLAGB` bit 5
+(input datafield) and `SCREEN` (output datafield); MON 52B never writes `FLAGB` bit 5 in L07
+(the block at 046646B-046657B is jumped over).
+**Suspect, not re-checked:** `260B-UserControl/` reads `USCNT 047120B` in `003-S3CP`, where the
+word is `042515B` (ASCII); its body is probably the wrong overlay too. Re-read it in
+`025-S3IRPIT` before using it.
+
 ### 4c. DEFERRED (explicitly not now)
 
 - The 87 stale-dispatch ND-100 folders; the 34 `WORKER CHANGED` folders; the 94 missing folders.

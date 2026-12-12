@@ -1,0 +1,151 @@
+; ============================================================================
+; MON 52B (octal) TERMO / TerminalMode - worker MTERM = 046535B
+; SINTRAN III VSX/500 L07. Segment 025-S3IRPIT ("Image of RPIT", load 032000B);
+; 016-S3SRPIT (the save copy) is byte-identical over 046533B-046716B.
+; Listing: nd100-dis on the byte-swapped carve, base 032000B. The <NAME> column is
+; every SYMBOL-1/2-LIST name whose VALUE equals the address - value collisions, NOT
+; labels of this code (only MTERM and GTMOD are this code's own names).
+; [pool]=value lines resolve one more level on I-mode operands.
+;
+; Read (all byte-proven unless marked):
+;  046533, 046534   two local words: 046533 = saved B, 046534 = MODE (STA -10 at 046544)
+;  046535 JPL I -> GET2 (000370)          D0 := ,B 20, D1 := ,B 21 (two parameters)
+;  046536-046542    (D0 AND 177700B) = 100B  -> error 2       (device 100B-177B refused)
+;  046543-046551    MODE := D1; MODE < 0 or MODE > 17B -> error 201B (LDA 17 -> 046713 = 000201)
+;  046552-046565    if BACKG (004004) <> 0 and BFIEL(144200)[-103B] = 0 and D0 = 1:
+;                   device := BFIEL[-147B] (value-collision names: XTTNO) [names INFERRED]
+;  046566 JPL I -> LOGPH (010376)         A, D := the device's two datafields
+;  046567-046572    A = 0 or D = 0 -> error 174B
+;  046573           X := A-datafield; 046575 saved B := B; B := D
+;  046577-046610    MMASK(T=DFLAG 177766B): bit 13B (5CAPITAL) := MODE bit 0, on X
+;  046622-046633    MMASK(T=TINFO 177733B): bit 7 (5CRDLY)   := MODE bit 1, on X
+;  046634 SWAP SB DX -> X := D-datafield
+;  046635-046643    XSTDF(T=SCREEN 177770B): word := MODE bit 2 ? 1 : 0, on X
+;  046644 SWAP back; 046645 JMP -> 046660   ** skips 046646-046657 **
+;  046646-046657    MMASK(T=FLAGB 000042B): bit 5 (5LBLOG) := MODE bit 3  -- NOT REACHED:
+;                   no jump or pool word in 025-S3IRPIT names 046646-046657 (checked)
+;  046660-046667    if X-datafield word 3 bit 4: XISWT(A=MODE), T := B, BMTMOD (120264B,
+;                   send terminal mode to a TAD; source RP-P2-TAD.NPL "CALLED FROM MTERMODE")
+;  046670-046673    B := saved B; ZAREG := 0; JMP RET (010341)   - no skip
+;  046674-046702    error exits: ZAREG := 201B / 2 / 174B; JMP RET
+;
+; MMASK (004545B, commoncode): new := (old AND A) OR D, with A = -1, D = 0 and one
+; bit set in D or cleared in A by the BSET before the call; under IOF.
+; XGTDF 004475B / XSTDF 004515B: read / write word X+T of the datafield; if word 3
+; bit 13B is set the datafield is elsewhere: address word -3, bank word -4 >> 6 (LDATX/STATX).
+; ============================================================================
+046533  000000  	STZ 0
+046534  000000  	STZ 0
+046535  135055  	JPL I 55		; -> 046612                       <MTERM>   [046612]=000370 ER233,GET2,SG37/2
+046536  044420  	LDA ,B 20
+046537  070054  	AND 54
+046540  171100  	SAT 100
+046541  142065  	SKP IF DA UEQ ST
+046542  125052  	JMP I 52		; -> 046614   [046614]=046676 
+046543  044421  	LDA ,B 21
+046544  004370  	STA -10
+046545  130404  	JAN 4		; -> 046551
+046546  171017  	SAT 17
+046547  143056  	SKP IF DT LST SA
+046550  124002  	JMP 2		; -> 046552                          <PL015/2>
+046551  124123  	JMP 123		; -> 046674
+046552  045043  	LDA I 43
+046553  131012  	JAZ 12		; -> 046565
+046554  054042  	LDX 42
+046555  046275  	LDA ,X -103
+046556  131407  	JAF 7		; -> 046565
+046557  044420  	LDA ,B 20
+046560  171001  	SAT 1
+046561  140065  	SKP IF DA EQL ST
+046562  124003  	JMP 3		; -> 046565
+046563  046231  	LDA ,X -147
+046564  124002  	JMP 2		; -> 046566                          <CRSRT>
+046565  044420  	LDA ,B 20
+046566  135031  	JPL I 31		; -> 046617   [046617]=010376 LOGPH
+046567  131003  	JAZ 3		; -> 046572
+046570  140001  	SKP IF DD EQL 0
+046571  124002  	JMP 2		; -> 046573
+046572  124106  	JMP 106		; -> 046700
+046573  146157  	RADD CLD SA DX
+046574  146135  	RADD CLD SB DA
+046575  004336  	STA -42
+046576  146113  	RADD CLD SD DB                              <CRLRT>
+046577  170777  	SAA -1
+046600  146101  	RADD CLD 0 DD
+046601  050333  	LDT -45
+046602  175206  	BSKP ONE 0 DT
+046603  124003  	JMP 3		; -> 046606
+046604  174331  	BSET ONE 130 DD
+046605  124002  	JMP 2		; -> 046607
+046606  174135  	BSET ZRO 130 DA
+046607  050011  	LDT 11
+046610  135011  	JPL I 11		; -> 046621                       <CRESE>   [046621]=004545 SABRG,MMASK
+046611  124011  	JMP 11		; -> 046622
+046612  000370  	STZ -10
+046613  177700  	BORA 
+046614  046676  	LDA ,X ,B -102
+046615  004004  	STA 4                                       <DLREE>
+046616  144200  	SWAP CM1 0 0                                <IIDTA>
+046617  010376  	STT -2
+046620  177766  	BORA 160 DT                                 <RIDTA>
+046621  004545  	STA ,B 145
+046622  170777  	SAA -1                                      <IEIDT>
+046623  146101  	RADD CLD 0 DD
+046624  050310  	LDT -70                                     <REIDT>
+046625  175216  	BSKP ONE 10 DT
+046626  124003  	JMP 3		; -> 046631
+046627  174271  	BSET ONE 70 DD
+046630  124002  	JMP 2		; -> 046632                          <SFFUN/2>
+046631  174075  	BSET ZRO 70 DA
+046632  050051  	LDT 51
+046633  135051  	JPL I 51		; -> 046704   [046704]=004545 SABRG,MMASK
+046634  144037  	SWAP SB DX
+046635  146105  	RADD CLD 0 DA
+046636  050276  	LDT -102
+046637  175226  	BSKP ONE 20 DT
+046640  124002  	JMP 2		; -> 046642
+046641  172401  	AAA 1
+046642  050043  	LDT 43
+046643  135043  	JPL I 43		; -> 046706   [046706]=004515 XSTDF
+046644  144037  	SWAP SB DX
+046645  124013  	JMP 13		; -> 046660
+046646  170777  	SAA -1
+046647  146101  	RADD CLD 0 DD                               <TFDIS/2>
+046650  044264  	LDA -114
+046651  175235  	BSKP ONE 30 DA
+046652  124003  	JMP 3		; -> 046655
+046653  174251  	BSET ONE 50 DD
+046654  124002  	JMP 2		; -> 046656
+046655  174055  	BSET ZRO 50 DA
+046656  050031  	LDT 31
+046657  135025  	JPL I 25		; -> 046704   [046704]=004545 SABRG,MMASK
+046660  046003  	LDA ,X 3
+046661  175245  	BSKP ONE 40 DA                              <SCSI2/2>
+046662  124006  	JMP 6		; -> 046670
+046663  044251  	LDA -127
+046664  135024  	JPL I 24		; -> 046710   [046710]=017622 XISWT/2
+046665  050246  	LDT -132                                    <T1P06>
+046666  135023  	JPL I 23		; -> 046711   [046711]=120264 BMTMO/2
+046667  144400  	RAND 0 0
+046670  044243  	LDA -135
+046671  146153  	RADD CLD SA DB
+046672  000412  	STZ ,B 12
+046673  125017  	JMP I 17		; -> 046712   [046712]=010341 RET
+046674  044017  	LDA 17
+046675  124004  	JMP 4		; -> 046701
+046676  170402  	SAA 2
+046677  124002  	JMP 2		; -> 046701
+046700  170574  	SAA 174
+046701  004412  	STA ,B 12
+046702  125010  	JMP I 10		; -> 046712   [046712]=010341 RET
+046703  177733  	BORA 130 DB
+046704  004545  	STA ,B 145
+046705  177770  	BORA 
+046706  004515  	STA ,B 115                                  <SCSDB/2>
+046707  000042  	STZ 42
+046710  017622  	STX I ,B ,X -156
+046711  120264  	MPY -114
+046712  010341  	STT -37
+046713  000201  	STZ -177
+046714  000000  	STZ 0
+046715  000000  	STZ 0

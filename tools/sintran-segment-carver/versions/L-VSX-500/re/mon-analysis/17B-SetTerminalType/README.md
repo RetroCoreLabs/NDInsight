@@ -1,5 +1,17 @@
 # MON 17B (octal) - SetTerminalType (MSTTY)
 
+> **2026-12-12, RPIT carve - read this first.** The worker bytes below were read in
+> commoncode, which is the wrong image for these addresses: monitor-call workers run on RPIT
+> (`025-S3IRPIT`, load 032000B). The RPIT code is in
+> [`../16B-GetTerminalType/16B-17B-RPIT.ASM`](../16B-GetTerminalType/16B-17B-RPIT.ASM) (byte-verified, MCTAB[16B] = 044630B,
+> MCTAB[17B] = 044626B). In short: the device is the caller's **T**; the terminal type is word
+> **`CTTYP` = -17B** of the device's first (A) datafield from `LOGPH`; MSTTY writes the caller's A
+> there and, for a terminal with word 3 bit 4 set, sends it on with `CMSTYP` (120462B); MGTTY
+> returns it in A; both give a skip return. Errors (A, no skip): 2 (device 100B-177B), 25B (set
+> only, see the listing), 33B (no datafield), 240B (word 3 has neither bit 5 nor bit 4). The text
+> below is kept as it was and has not been rewritten.
+
+
 Sets the **terminal type** - the code that tells SINTRAN III how to handle a
 particular terminal (a wrong type distorts the screen and disables the function
 keys; appendix H lists the types). Input `T` = logical device number, `A` =

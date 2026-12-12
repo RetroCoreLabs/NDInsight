@@ -57,8 +57,8 @@ MON N -> ENT14 072167B      level-14 entry (017-S3SMPIT / 026-S3IMPIT, NOT commo
 | 013B | ClearInBuffer | `005633B` | **`CIBUF=044120`** | (resident / 003-S3CP) | [013B-ClearInBuffer/](mon-analysis/013B-ClearInBuffer/) | worker VERIFIED; dispatch needs rewrite |
 | 014B | ClearOutBuffer | `005634B` | **`COBUF=044125`** | (resident / 003-S3CP) | [014B-ClearOutBuffer/](mon-analysis/014B-ClearOutBuffer/) | worker VERIFIED; dispatch needs rewrite |
 | 015B | (undocumented) | `005635B` | **`SETUP=103417`** | 006-S3FS | [015B-Undocumented/](mon-analysis/015B-Undocumented/) | **WORKER CHANGED** (folder said `F1615=120501 (SYMBOL-2)`) |
-| 016B | GetTerminalType | `005636B` | **`MGTTY=044630`** | (resident / 003-S3CP) | [16B-GetTerminalType/](mon-analysis/16B-GetTerminalType/) | worker VERIFIED; dispatch needs rewrite |
-| 017B | SetTerminalType | `005637B` | **`MSTTY=044626`** | (resident / 003-S3CP) | [17B-SetTerminalType/](mon-analysis/17B-SetTerminalType/) | worker VERIFIED; dispatch needs rewrite |
+| 016B | GetTerminalType | `005636B` | **`MGTTY=044630`** | 025-S3IRPIT | [16B-GetTerminalType/](mon-analysis/16B-GetTerminalType/) | worker body VERIFIED on RPIT 2026-12-12 (16B-17B-RPIT.ASM); old README text read commoncode |
+| 017B | SetTerminalType | `005637B` | **`MSTTY=044626`** | 025-S3IRPIT | [17B-SetTerminalType/](mon-analysis/17B-SetTerminalType/) | worker body VERIFIED on RPIT 2026-12-12 (../16B-GetTerminalType/16B-17B-RPIT.ASM) |
 | 020B | - | `005640B` | **`WCI=103463`** | 006-S3FS | - | **NO FOLDER** |
 | 021B | - | `005641B` | **`M8INB=033734`** | (resident / 003-S3CP) | - | **NO FOLDER** |
 | 022B | - | `005642B` | **`M8OUT=033557`** | (resident / 003-S3CP) | - | **NO FOLDER** |
@@ -84,7 +84,7 @@ MON N -> ENT14 072167B      level-14 entry (017-S3SMPIT / 026-S3IMPIT, NOT commo
 | 047B | - | `005667B` | **`BSBRK=002274`** | (resident / 003-S3CP) | - | **NO FOLDER** |
 | 050B | OpenFile | `005670B` | **`OPFIL=103034`** | 006-S3FS | [50B-OpenFile/](mon-analysis/50B-OpenFile/) | **WORKER CHANGED** (folder said `OPENF=123525 (FILSYS; calls FOPEN=67432)`) |
 | 051B | DMACBreakpoint | `005671B` | **`GBRKD=014263`** | (resident / 003-S3CP) | [051B-DMACBreakpoint/](mon-analysis/051B-DMACBreakpoint/) | **WORKER CHANGED** (folder said `F1633=121147 (SYMBOL-2)`) |
-| 052B | - | `005672B` | **`MTERM=046535`** | (resident / 003-S3CP) | - | **NO FOLDER** |
+| 052B | TerminalMode | `005672B` | **`MTERM=046535`** | 025-S3IRPIT | [52B-TerminalMode/](mon-analysis/52B-TerminalMode/) | worker body VERIFIED (RPIT, 2026-12-12) |
 | 053B | GetSegmentEntry | `005673B` | **`MRSEG=040232`** | (resident / 003-S3CP) | [53B-GetSegmentEntry/](mon-analysis/53B-GetSegmentEntry/) | **WORKER CHANGED** (folder said `F1634 entry thunk=121174 (SYMBOL-2, 025; JMP I -`) |
 | 054B | DeleteFile | `005674B` | **`MDLFI=106063`** | 006-S3FS | [54B-DeleteFile/](mon-analysis/54B-DeleteFile/) | worker VERIFIED; dispatch needs rewrite |
 | 055B | - | `005675B` | **`RSPQE=106212`** | 006-S3FS | - | **NO FOLDER** |
@@ -222,7 +222,7 @@ MON N -> ENT14 072167B      level-14 entry (017-S3SMPIT / 026-S3IMPIT, NOT commo
 | 303B | - | `006123B` | **`ELOFF=110362`** | (resident / 025-S3IRPIT) | - | **NO FOLDER** |
 | 304B | SendSIBASMessage | `006124B` | **`MAPSI=103675`** | (resident / 025-S3IRPIT) | [304B-SendSIBASMessage/](mon-analysis/304B-SendSIBASMessage/) | worker VERIFIED; dispatch needs rewrite |
 | 305B | GetSIBASMessage | `006125B` | **`MSIBB=104221`** | (resident / 025-S3IRPIT) | [305B-GetSIBASMessage/](mon-analysis/305B-GetSIBASMessage/) | worker VERIFIED; dispatch needs rewrite |
-| 306B | - | `006126B` | **`GTMOD=046716`** | (resident / 003-S3CP) | - | **NO FOLDER** |
+| 306B | GetTerminalMode | `006126B` | **`GTMOD=046716`** | 025-S3IRPIT | [306B-GetTerminalMode/](mon-analysis/306B-GetTerminalMode/) | worker body VERIFIED (RPIT, 2026-12-12) |
 | 307B | - | `006127B` | **`TNOWA=044746`** | (resident / 003-S3CP) | - | **NO FOLDER** |
 | 311B | WriteDirEntry | `006131B` | **`WDIEN=107106`** | 006-S3FS | [311B-WriteDirEntry/](mon-analysis/311B-WriteDirEntry/) | worker VERIFIED; dispatch needs rewrite |
 | 312B | CheckMonCall | `006132B` | **`MOINF=032600`** | (resident / 003-S3CP) | [312B-CheckMonCall/](mon-analysis/312B-CheckMonCall/) | worker VERIFIED; dispatch needs rewrite |
