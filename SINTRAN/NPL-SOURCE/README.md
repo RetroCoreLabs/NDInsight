@@ -4,6 +4,42 @@ This directory contains **SINTRAN III operating system source code** written in 
 
 ---
 
+## Which SINTRAN Version Is This Source?
+
+**`s3vs-4.symb` and `NPL/` are SINTRAN III version L.** The code is closest to level **L07**, but it was generated with other options than the L07 system in `SYMBOLS/L07/` and the L07 carve. It is **not** version J; the version-J source is in [`../NPL-SOURCE-2/`](../NPL-SOURCE-2/README.md). Checked 2026-12-12.
+
+The listing has no version text in it, so the version was measured. For each pair of labels that follow each other in the listing, the number of words between them was compared with the same pair in each version's `SYMBOL-1-LIST` and `SYMBOL-2-LIST`. This does not depend on where the code was placed. The version-J listing was run through the same test as a control:
+
+| Symbol tables | `s3vs-4.symb` (this folder): same / different | `S3VS-6.SYMB` (`../NPL-SOURCE-2/`): same / different |
+|---|---|---|
+| J | 70 / 161 (30.3% same) | **428 / 38 (91.8% same)** |
+| K03 | 528 / 263 (66.8%) | 110 / 232 (32.2%) |
+| K05 | 746 / 210 (78.0%) | 110 / 232 (32.2%) |
+| **L07** | **1180 / 22 (98.2%)** | 103 / 231 (30.8%) |
+| M06 | 1028 / 162 (86.4%) | 104 / 229 (31.2%) |
+
+(Pairs more than 2000B words apart in the listing, or more than 400B words different, are left out: there the labels usually belong to different compilation units.)
+
+More evidence:
+
+- **63 label pairs have the listing's length in L07 only**, not in K05 or M06 (for example `N500C`..`5STDR` in `NPL/MP-P2-N500.NPL`: listing 675, K05 670, L07 675, M06 684; decimal words). Only 3 have it in M06 only.
+- **Dates in the comments** go up to 28 April 1988 (`s3vs-4.symb` line 57488). The version-L release information is dated September 1988, version M 1990. The newest date found in the version-J listing is 4 September 1985.
+- **The routine `NOUTSTR`**, compiled from this source, gave the same 64 words as the L07 carve (done in the nd-lang project, 2026-12-12).
+
+### Where it differs from L07
+
+- **Addresses.** Most code is at another address than in L07 (often 200B, 136B or 376B lower). Use the NPL for the logic and `SYMBOLS/L07/` for L07 addresses. Never use the address column of the listing as an L07 address.
+- **Options.** The L07 system has the library mark `8DTMT` (magnetic tape from direct tasks); K05 and M06 do not. The release information lists "Direct task" and "Magnetic Tape from direct task" as something only some standard systems have.
+- **Level-14 entry (`BEG14`).** L07 has an extra block at 072207-072224, right after the monitor call number is saved: a monitor call from interrupt level 6 to 9 goes to the error routine `TDTLEV`. This source, K05 and M06 do not have it. Read word by word, the rest of the level-14 code up to `ERR14` has the same steps in L07. ASSUMPTION: the block belongs to the direct-task option.
+
+### Not known
+
+- Whether the source is exactly level 07 or a nearby L level. No other L level is available here to compare with.
+- The cause of every one of the 22 different lengths. Some fit an option (tape, symbolic debugger segments, user-defined devices, CAMAC), but they were not proved one by one.
+- Equal length does not prove equal code: a changed constant does not show in this test.
+
+---
+
 ## Contents
 
 ### Source Files

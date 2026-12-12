@@ -20,6 +20,8 @@ carver agent, not independently re-checked here).
 **VERIFIED**: `SINTRAN\NPL-SOURCE\NPL\` is the **s3vs-4 build
 job, Pass-2 (P2) compilation units only**. It is **NOT the L07 build**:
 
+- **Version (measured 2026-12-12): version L, closest to level L07, generated with other
+  options.** Method and numbers: `README.md`, "Which SINTRAN Version Is This Source?".
 - Listing addresses in the NPL files belong to the s3vs-4 generation and do NOT match
   L07. Example: label `M1` is at listing address 071455 in
   `SINTRAN\NPL-SOURCE\NPL\MP-P2-2.NPL` line 231, while L07 has
