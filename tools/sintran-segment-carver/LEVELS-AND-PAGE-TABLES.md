@@ -82,7 +82,7 @@ Page tables are numbered in octal. "Alt" means the alternative (data) page table
 |----------|--------|
 | the **scheduler**? | `STUPR`, on **level 2**, the SINTRAN III monitor |
 | **paging** (page faults, swapping)? | The fault arrives on **level 14** and is handed to segment administration on **level 3** (ring 3) |
-| the **file system**? | It has **no level of its own**. It lives in **FPIT (page table 4)**, and "file-system monitor calls are processed in the file system PIT" (K release notes 10.3). It runs on **level 1, in the calling program's context**: the program's level-1 PCR word (`ACTPRI`) gets normal page table FPIT and is loaded with `*TRR PCR` (`RTREF.ACTPRI/\\NCLEAR+NFPIT=:X.ACTPRI; *TRR PCR`, `CC-P2-COMMON.NPL`). Read in the NPL source; not checked in the carved bytes. |
+| the **file system**? | It has **no level of its own**. It lives in **FPIT (page table 4)**, and "file-system monitor calls are processed in the file system PIT" (K release notes 10.3). It runs on **level 1, in the calling program's context**: the program's level-1 PCR word (`ACTPRI`) gets normal page table FPIT and is loaded with `*TRR PCR` (`RTREF.ACTPRI/\NCLEAR+NFPIT=:X.ACTPRI; *TRR PCR`, `CC-P2-COMMON.NPL`). Read in the NPL source; not checked in the carved bytes. |
 | **monitor calls**? | They enter on **level 14**. Most are carried out in **RPIT** (page table 10), a few in SPIT (11), and file-system calls in FPIT (4) |
 | the **disk drivers**? | **Level 11**: in IPIT on L07 and M06, in MPIT on K05 |
 | **XMSG**? | **Level 5**, page table 6 (XPIT) |
