@@ -1,5 +1,15 @@
 # Contributing
 
+## Where help is wanted
+
+The repository is a work in progress. Areas for contribution (moved here from the main README):
+
+- additional SINTRAN subsystem analysis
+- emulator bug fixes and improvements
+- protocol trace analysis
+- hardware documentation
+- historical information and context
+
 ## Docs site
 
 The site at <https://retrocorelabs.github.io/NDInsight/> is built with MkDocs Material from
