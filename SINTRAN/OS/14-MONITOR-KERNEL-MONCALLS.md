@@ -282,7 +282,7 @@ RET: A=:ZAREG; D=:ZDREG; X=:ZXREG; T=:ZTREG
      GO FAR RETXIT
 ```
 
-#### RETSTUPR - Return through STUPR (Set User Program)
+#### RETSTUPR - Return through STUPR ("START HIGHEST PRIORITY READY PROGRAM", IP-P2-SEGADM.NPL line 1133; corrected 2026-12-12)
 ```npl
 RETSTUPR: GO FAR STUPR
 ```
@@ -327,6 +327,8 @@ INTEGER ARRAY GOTAB:=(
 - **M1, M2, M21, etc.:** Actual handler addresses
 
 ### 4.2 GOTAB Map (Partial)
+
+> **Corrected 2026-12-12:** this table is wrong in the carved L07 bytes: `MFELL` is the normal route (not "illegal"), `M1`/`M2` are InByte/OutByte stubs to level 4 (not file calls), and 20 slots go to the illegal-call routine `MONERR`. Use [31-MON-CALL-HANDLER-TABLE.md](31-MON-CALL-HANDLER-TABLE.md).
 
 | Decimal | Octal | Symbol | Handler | Purpose |
 |---------|-------|--------|---------|---------|
@@ -1437,6 +1439,8 @@ public class MonitorCallProfiler
 ## Appendix A: Complete GOTAB Reference
 
 ### GOTAB Entry List (Decimal/Octal/Symbol)
+
+> **Corrected 2026-12-12:** wrong, see [31-MON-CALL-HANDLER-TABLE.md](31-MON-CALL-HANDLER-TABLE.md).
 
 | Dec | Oct | Symbol | Description |
 |-----|-----|--------|-------------|

@@ -389,9 +389,9 @@ sequenceDiagram
     New->>New: Continue execution
 ```
 
-### 5.2 STUPR - Set User Program
+### 5.2 STUPR - START HIGHEST PRIORITY READY PROGRAM
 
-**STUPR** (Set User Program) is the core context switch routine.
+**STUPR** (START HIGHEST PRIORITY READY PROGRAM) is the core context switch routine.
 
 **Pseudo-code:**
 
@@ -444,7 +444,7 @@ A =: X.ACTPRI
 - Time: ~50-100 µs on ND-100
 - MMU switch: 1 instruction, ~1 µs
 
-### 5.3 PSTUPR - Priority Set User Program
+### 5.3 PSTUPR - Priority START HIGHEST PRIORITY READY PROGRAM
 
 **PSTUPR** is similar to STUPR but with priority considerations:
 
@@ -1189,7 +1189,7 @@ namespace RetroCore.Emulated.SINTRAN.Scheduler
         }
         
         /// <summary>
-        /// STUPR - Set User Program (context switch)
+        /// STUPR - START HIGHEST PRIORITY READY PROGRAM (context switch)
         /// </summary>
         public void STUPR()
         {

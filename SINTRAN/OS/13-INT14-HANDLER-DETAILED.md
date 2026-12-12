@@ -38,7 +38,7 @@
 - **Priority:** Level 14 is higher priority than all device interrupts but lower than Level 15
 - **Synchronous:** Most Level 14 interrupts are synchronous (triggered by executing program)
 - **Context:** Executes in Ring 2 with ADPIT page tables
-- **Entry Point:** `ENT14` in `MP-P2-2.NPL` (address `072011`)
+- **Entry Point:** `ENT14` in `MP-P2-2.NPL` (`072011` is the listing address; real: K05 046705, L07 072167, M06 073003 - corrected 2026-12-12, see [32-KERNEL-ENTRY-POINTS.md](32-KERNEL-ENTRY-POINTS.md))
 - **Return Point:** `RET14` for simple return, or various abort/resume paths
 
 ### 1.2 Relationship to ND-500
@@ -1231,6 +1231,8 @@ public class MonitorCallDispatcher
 | `PEAERR` | INTEGER | Physical Error Address |
 
 ### Entry Points
+
+> **Corrected 2026-12-12:** the addresses below are from the NPL listing (another revision), not from any carved version. Real addresses: [32-KERNEL-ENTRY-POINTS.md](32-KERNEL-ENTRY-POINTS.md).
 
 | Symbol | Address | Purpose |
 |--------|---------|---------|

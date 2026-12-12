@@ -438,7 +438,7 @@ Live observation (booted L07, 2026-07-09): the resident kernel-data DPIT pages m
 `vpn n → physical page 64+n`** — page 2 → 66 (root cells) and page 5 → 69 (RT table at
 `012071₈`) were both confirmed by reading known structures at the predicted physical addresses.
 Handy for manual DAP work, but code must still derive the map live. A beautiful self-consistency
-check: segment 23₈ (`S3DPIT`) has `BPAGL = 01010₈` → core-map head physical page `BPAGL/4 = 66` —
+check: segment 23₈ (`S3DPIT`) has `BPAGL = 000410₈` (corrected 2026-12-12: was written 01010₈, which /4 gives 130, not 66; the dump holds 000410₈) → core-map head physical page `BPAGL/4 = 66` —
 the DPIT's own first page **is** the page the translation used. **VERIFIED (live).**
 
 ### 4.3b Reading the cells over DAP (manual debugging recipe)
@@ -746,7 +746,7 @@ Read flat at `phys:0x3A800`; examples (all fields per §3.3):
 - Segment `1` (`5BCOM`): `SEGLE=254` pages, `SGSTA=0xE200` (WPM+RPM+FPM, ring 1), `BPAGL≠0`.
 - Segment `3` (`S3CP`): `LOGAD=0x24C`, 52 pages, `MADR=0x580`, in RAM.
 - Segment `10₈` (`S3RTFIL`): `LOGAD=0x80`, 64 pages, `MADR=0x7EF` — the RTFIL/PSGNA segment (§6.4).
-- Segment `23₈` (`S3DPIT`): 45 pages, `BPAGL=01010₈` → head physical page **66** = the very page
+- Segment `23₈` (`S3DPIT`): 45 pages, `BPAGL=000410₈` → head physical page **66** = the very page
   the DPIT translation resolved to (§4.3) — the mapping validates itself.
 - Segment `37₈` (`S3RTD`): `LOGAD=0x40`, 64 pages, `MADR=0x901` — RT-loader data (command/help
   text visible as plain ASCII in its core pages).

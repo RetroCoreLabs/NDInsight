@@ -77,8 +77,7 @@ comment says "START HIGHEST PRIORITY READY PROGRAM".
 | The NPL source files and what is in each | [../NPL-SOURCE/README.md](../NPL-SOURCE/README.md) |
 | Named routines in the carved segments | [../../tools/sintran-segment-carver/versions/L-VSX-500/README.md](../../tools/sintran-segment-carver/versions/L-VSX-500/README.md) |
 
-**Not done:** no single list of the kernel's entry points (interrupt entries, `ENT14`, `STUPR`, `PAGEFAULT`,
-`MONCALL` ...) with their address in each version.
+| Entry points and kernel data roots with their address in K05, L07 and M06 | [32-KERNEL-ENTRY-POINTS.md](32-KERNEL-ENTRY-POINTS.md) |
 
 > Caution: several of the older numbered documents (00, 13, 14, 16, 17) were written before the carving
 > and contain C# sketches and claims not checked against the bytes. Where a newer document disagrees,
@@ -100,7 +99,8 @@ The L07 carve contains 79 segment files (`versions/L-VSX-500/segments/*.bin`, ea
 | Which NPL source file ended up in which segment | [29-SEGMENT-MAP-FROM-THE-GENERATION.md](29-SEGMENT-MAP-FROM-THE-GENERATION.md) |
 | The carved files themselves, per version | [../../tools/sintran-segment-carver/versions/README.md](../../tools/sintran-segment-carver/versions/README.md) |
 
-**Not done:** segments 131, 133, 140 and 141 are carved, but no document says what they are.
+Segments 131 (QED editor), 140 (COSMOS file server FA-SERVER-TAD) and 141 (COSMOS FS-ADMINISTRATOR) were identified by matching their bytes to program files; 133 is still not known:
+[UNNAMED-SEGMENTS-131-133-140-141.md](../../tools/sintran-segment-carver/versions/L-VSX-500/segments/UNNAMED-SEGMENTS-131-133-140-141.md).
 
 ## 2. MON calls and the code that runs them
 
@@ -112,9 +112,10 @@ The L07 carve contains 79 segment files (`versions/L-VSX-500/segments/*.bin`, ea
 | What each call does, from the manual | [../../Developer/MON/README.md](../../Developer/MON/README.md) |
 | Kernel side of monitor calls | [14-MONITOR-KERNEL-MONCALLS.md](14-MONITOR-KERNEL-MONCALLS.md) |
 
-**Not done:** there is no one table with every MON number, its handler routine and the segment it is in.
-Several folders are stubs ("carved-only") or come from a different source revision; the
-mon-analysis README marks which.
+| Every MON number with its handler and level, read from `GOTAB` and `MCTAB` in the carved L07 bytes | [31-MON-CALL-HANDLER-TABLE.md](31-MON-CALL-HANDLER-TABLE.md) |
+
+**Not done:** which segment each handler lives in (overlays share addresses), and the routing of calls 400B and up
+on the ND-500 side. Several mon-analysis folders are stubs ("carved-only"); its README marks which.
 
 ## 3. How segments sit on the disk
 
@@ -141,8 +142,9 @@ to a physical page; the **core map** records which segment owns each physical pa
 | Page table -> level, PCR bits, page-table-entry bits (with pictures) | [../../tools/sintran-segment-carver/LEVELS-AND-PAGE-TABLES.md](../../tools/sintran-segment-carver/LEVELS-AND-PAGE-TABLES.md), [04-MMU-CONTEXT-SWITCHING.md](04-MMU-CONTEXT-SWITCHING.md) section 2 |
 | Reading the tables from a running machine; what `LOGAD` really is | [22-READING-RT-AND-SEGMENT-TABLES-FROM-MEMORY.md](22-READING-RT-AND-SEGMENT-TABLES-FROM-MEMORY.md) section 3 |
 
-**Not done:** no single worked example follows one routine all the way from its disk byte to its physical
-memory word.
+**Worked example:** the file-system routine `GFILI` followed from its byte in SEGFIL0 to its page table entry:
+[33-DISK-TO-MEMORY-WORKED-EXAMPLE.md](33-DISK-TO-MEMORY-WORKED-EXAMPLE.md). The physical page itself can only be
+read on a running machine.
 
 ## 5. Loading, mapping, activating and replacing segments
 

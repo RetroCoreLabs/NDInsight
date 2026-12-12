@@ -292,6 +292,8 @@ addr    word     (decoded as instruction - IGNORE)   meaning as a GOTAB entry
 ```
 (disassembly of `116-S3SERWD.bin`, base `03000`)
 
+> **Corrected 2026-12-12 (checked in the carved L07 bytes):** `GOTAB` starts at `071233`, so `071254` is slot 21B, not 20B; every label from `071254` on is one slot too low. `MFELL` (`072114`) is not "illegal": it is the normal route for most calls, which hands the call to level 2 through a second table `MCTAB`. Illegal calls go to `MONERR` (`072163`). Full checked table: [31-MON-CALL-HANDLER-TABLE.md](31-MON-CALL-HANDLER-TABLE.md).
+
 Read the **word** column: `072114` everywhere is `MFELL`; `071633` is `M1`;
 `071635` is `M2`; `071637..071645` are `M21..M24`. That is exactly the source
 array above.
@@ -320,7 +322,7 @@ You can tell which, by reading where the handler's code sits and what it does.
 ```mermaid
 flowchart TD
     D["GOTAB(T) → handler entry<br/>(via JMP ,X)"] --> Q{"which handler?"}
-    Q -->|"MFELL / undefined slot"| ERR["illegal MON<br/>ACTMON (072114/072117)<br/>arms monitor level → error"]
+    Q -->|"MONERR slot (072163)"| ERR["illegal MON<br/>(corrected 2026-12-12: MFELL 072114 is the<br/>normal route to level 2, see doc 31)"]
     Q -->|"light call<br/>(quick, no I/O)"| L14["finishes on level 14<br/>returns to the user"]
     Q -->|"I/O call<br/>M1 INBT, M2 OUTBT, ..."| L4["hop to B-level (level 4)<br/>via IOB14 (071660)"]
     L4 --> QB{"needs block / file I/O?"}
@@ -452,16 +454,15 @@ name for `n` (`MON 1` = `INBT`). The `GOTAB(n)` entry gives the handler label
 | `2` (`MON 2`) | OutByte / `OUTBT` | `GOTAB(2) = M2 = 071635` | Level 4 (via `IOB14`) |
 | `21B..24B` | 8-bit byte I/O (`M8INB` etc.) | `GOTAB(21B..24B) = M21..M24` | Level 4 |
 | `63B` | In4x2Bytes / `B4INW` | `GOTAB(63B) = M63` | Level 4 (via `IOB14`) |
-| `310B` | XMSG entry (`XMSGY`) | `GOTAB(310B) = XMSGY` | XMSG / monitor path |
-| `0`, most others | (illegal / undefined) | `GOTAB(n) = MFELL` | Level 14 -> abort |
+| `200B` | XMSG entry (`XMSGY`) | `GOTAB(200B) = XMSGY = 007516` (corrected 2026-12-12: was 310B; slot 310B is an `M310` stub to level 4) | XMSG / monitor path |
+| `0`, most others | normal route (corrected 2026-12-12: not illegal) | `GOTAB(n) = MFELL`, then `MCTAB(n)` | level 2; see [31](31-MON-CALL-HANDLER-TABLE.md) |
 
 (All GOTAB values VERIFIED from `MP-P2-2.NPL:184-215` and the disassembly in
 Section 5. Names VERIFIED from the reference manual lines cited above.)
 
 **ND-500 extended calls.** Some high-numbered calls route to the ND-500 monitor
 segment rather than an ND-100 handler: `MON 300B` (EUSEL), `347B` (NUCL), `350B`
-(RWSEG), `440B` (AttachSegment), `515B` (SMTRANS). **UNCERTAIN in this guide:**
-those numbers exceed 255, so they cannot be plain `GOTAB` indices - they are
+(RWSEG), `440B` (AttachSegment), `515B` (SMTRANS). **Corrected 2026-12-12:** 300B, 347B and 350B are below 377B (255) and are ordinary `GOTAB` slots (`MFELL`). Calls from 400B up never reach `GOTAB`: level 14 keeps only the low 8 bits (mask `000377` at `072266`); see [31](31-MON-CALL-HANDLER-TABLE.md). The earlier text said: those numbers exceed 255, so they cannot be plain `GOTAB` indices - they are
 handled by the ND-500 command path; see the ND-500 documentation. This guide does
 not disassemble that path.
 

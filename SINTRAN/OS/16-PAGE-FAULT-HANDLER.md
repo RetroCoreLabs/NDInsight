@@ -1550,7 +1550,7 @@ namespace RetroCore.Emulated.SINTRAN.VM
 | **IPAGFAULT** | Level 14 entry | MP-P2-2.NPL:071567 |
 | **PAGEFAULT** | Monitor entry | IP-P2-SEGADM.NPL:034555 |
 | **LIMCHECK** | Segment bounds check | IP-P2-SEGADM.NPL:034751 |
-| **SEGIN** | Load from disk | IP-P2-SEGADM.NPL:034722 |
+| **SEGIN** | Load from disk | IP-P2-SEGADM.NPL:036651 (corrected 2026-12-12: 034722 is a `CALL SEGIN` inside PAGEFAULT; symbols K05 116643, L07/M06 036651) |
 | **FPFCOUNT** | Statistics | (conditional, 8SWLG) |
 
 ### Global Variables
