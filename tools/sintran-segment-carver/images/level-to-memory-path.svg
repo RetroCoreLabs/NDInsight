@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1100" height="430" fill="#FFFFFF"/>
+<text x="30" y="40" font-size="24" font-weight="bold" fill="#212121">How a level, a page table and a segment fit together</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#424242"/></marker></defs>
+<rect x="30" y="80" width="230" height="190" rx="10" fill="#2196F3" fill-opacity="0.10" stroke="#2196F3" stroke-width="2.5"/>
+<text x="44" y="108" font-size="16" font-weight="bold" fill="#2196F3">1. The interrupt level</text>
+<text x="44" y="136" font-size="14" fill="#212121">The CPU always runs on one of</text>
+<text x="44" y="158" font-size="14" fill="#212121">16 levels. A device interrupt</text>
+<text x="44" y="180" font-size="14" fill="#212121">or a monitor call moves it</text>
+<text x="44" y="202" font-size="14" fill="#212121">to a higher level.</text>
+<rect x="300" y="80" width="230" height="190" rx="10" fill="#3F51B5" fill-opacity="0.10" stroke="#3F51B5" stroke-width="2.5"/>
+<text x="314" y="108" font-size="16" font-weight="bold" fill="#3F51B5">2. Paging control register</text>
+<text x="314" y="136" font-size="14" fill="#212121">One per level (PCCS gives</text>
+<text x="314" y="158" font-size="14" fill="#212121">the start values). It names:</text>
+<text x="314" y="180" font-size="14" fill="#212121">- the normal page table</text>
+<text x="314" y="202" font-size="14" fill="#212121">- the alternative page table</text>
+<text x="314" y="224" font-size="14" fill="#212121">- the protection ring</text>
+<rect x="570" y="80" width="230" height="190" rx="10" fill="#009688" fill-opacity="0.10" stroke="#009688" stroke-width="2.5"/>
+<text x="584" y="108" font-size="16" font-weight="bold" fill="#009688">3. The page table (PIT)</text>
+<text x="584" y="136" font-size="14" fill="#212121">64 entries, one per 1K-word</text>
+<text x="584" y="158" font-size="14" fill="#212121">page of the 64K-word logical</text>
+<text x="584" y="180" font-size="14" fill="#212121">address space. Each entry</text>
+<text x="584" y="202" font-size="14" fill="#212121">points to a physical page.</text>
+<rect x="840" y="80" width="230" height="190" rx="10" fill="#4CAF50" fill-opacity="0.10" stroke="#4CAF50" stroke-width="2.5"/>
+<text x="854" y="108" font-size="16" font-weight="bold" fill="#4CAF50">4. Physical memory</text>
+<text x="854" y="136" font-size="14" fill="#212121">The real pages. A segment</text>
+<text x="854" y="158" font-size="14" fill="#212121">(file system, command</text>
+<text x="854" y="180" font-size="14" fill="#212121">segment, XMSG, ...) is loaded</text>
+<text x="854" y="202" font-size="14" fill="#212121">into some of them and</text>
+<text x="854" y="224" font-size="14" fill="#212121">entered in a PIT.</text>
+<line x1="262" y1="175" x2="298" y2="175" stroke="#424242" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="532" y1="175" x2="568" y2="175" stroke="#424242" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="802" y1="175" x2="838" y2="175" stroke="#424242" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="30" y="300" width="1040" height="110" rx="10" fill="#FFA726" fill-opacity="0.12" stroke="#FFA726" stroke-width="2"/>
+<text x="46" y="328" font-size="16" font-weight="bold" fill="#E65100">Example: a disk interrupt in L07</text>
+<text x="46" y="354" font-size="14" fill="#212121">The disk controller interrupts on level 11. The level-11 control register says: normal page table 15 (IPIT), alternative 7 (DPIT), ring 2.</text>
+<text x="46" y="378" font-size="14" fill="#212121">So the CPU fetches the driver code through IPIT, and reads the disk datafield through DPIT. Both are picked by the hardware from that one register.</text>
+<text x="46" y="400" font-size="12" fill="#616161">Hardware: ND-100 Functional Description - the level picks the control register, status bit 0 (PTM) picks normal or alternative table for data.</text>
+</svg>

@@ -25,6 +25,7 @@ L07 is the reference version. Almost all of the reverse engineering has been don
 |------|-------|
 | Segment carve | **Done.** 79 segment `.bin` files in `segments/`. The names come from the live `LIST-SEGMENT` (`inputs/list-segment.txt`). |
 | Resident code | **Done**, with a disassembly (`resident/SINTRAN-DATA_commoncode.dis`). |
+| Symbols | `../../../../SINTRAN/NPL-SOURCE/SYMBOLS/L07/` (+ XMSG, `l07-kallsyms.txt`), and per segment `re/segments-ref/<SEG>/<SEG>.symbols.txt`. See `../../CARVING-OVERVIEW.md` section 3a. |
 | MON calls | 156 per-call folders in `re/mon-analysis/`; index in `re/MON-CALL-INDEX.md`. |
 | Segment analyses | 70 verified per-segment folders in `re/segments-ref/`. |
 | Other analysis trees | `re/command-processor/`, `re/kernel-carving/`, `re/domino-nucleus-io/`, `re/ND500-SYSTEM-MONITOR/` (the ND-100 to ND-500 interface), `re/mon-emulation/`, `re/instruction-semantics/`. |
@@ -51,6 +52,14 @@ between K, L and M, and nobody has checked that against the carved bytes.
 | `mon-calls/` | Empty placeholder. Live MON-call analysis is under `re/mon-analysis/`. |
 
 ---
+
+## Interrupt levels and page tables
+
+This carve's levels and page tables, read from its `PCCS` table:
+
+![L07 levels and page tables](../../images/levels-and-page-tables-L07-M06.svg)
+
+Explanation, tables, version differences and how it was read: `../../LEVELS-AND-PAGE-TABLES.md`.
 
 ## How to EXTEND this (carve more L07 data)
 

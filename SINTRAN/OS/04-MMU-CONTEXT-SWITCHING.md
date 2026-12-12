@@ -191,53 +191,37 @@ When a program is activated, its `ACTPRI` is loaded into the CPU's PCR, immediat
 
 ## 5. PCR Format and Meaning
 
-### 5.1 PCR Bit Layout (6 bits)
+### 5.1 PCR Bit Layout - two paging modes
 
-```
-Bit:    5    4    3    2    1    0
-      ┌────┬────┬────┬────┬────┬────┐
-      │NPIT│NPIT│APIT│APIT│RING│RING│
-      └────┴────┴────┴────┴────┴────┘
-```
+**Correction 2026-12-12.** The ND paging hardware has two layouts:
 
-| Bits | Field | Values | Meaning |
-|------|-------|--------|---------|
-| 5-4  | NPIT  | 0-3    | **Normal PIT number** (which of 4 PITs to use) |
-| 3-2  | APIT  | 0-3    | **Alternative PIT number** (for special instructions) |
-| 1-0  | RING  | 0-3    | **Protection ring** (0=most privileged, 3=least) |
+- **Four page tables** ("normal" and "extended four-page-table" mode). This is the NORD-10 and original
+  ND-100 MMU: "ND-100 has 4 page tables" (ND-06.014.2A section 2.3.6). This section earlier showed only this
+  mode, with 2-bit page-table fields. Those bit positions have **not** been checked against the manual,
+  because the OCR of its bit chart is damaged.
+- **Sixteen page tables** (extended mode, ND-110 and later): "Extended mode may use either four or
+  sixteen page tables" (ND-06.026.1 section 3.3). **SINTRAN III VSX runs in this mode.** Bit 2 of every
+  PCR value SINTRAN loads is 1, meaning 16-page-table mode (VSX System Documentation, `INIPRI` format).
+
+16-page-table layout, checked against the carved bytes of K05, L07 and M06:
+
+| Bits | Field |
+|------|-------|
+| 14-11 | normal page table (0-17 octal) |
+| 10-7 | alternative page table |
+| 6-3 | program level |
+| 2 | 1 = 16-page-table mode |
+| 1-0 | ring |
+
+**Rings: ring 3 is the MOST privileged**, ring 0 the least. Only ring 3 may access the page tables
+(ND-06.014.2A section 2.3.6.2). This section earlier said the opposite.
 
 ### 5.2 Common PCR Values
 
-From `PH-P2-RESTART.NPL` lines 16-31 (PCR initialization table):
-
-```npl
-INTEGER ARRAY PCCS:=(
-    NMPIT+ADPIT+ERNG2+000,      % Level 0  - Kernel
-    NMPIT+ADPIT+ERNG2+ALEVB,    % Level 1  - RT programs (RPIT)
-    NMPIT+ADPIT+ERNG2+MLEVB,    % Level 2  - Monitor
-    NIPIT+ADPIT+ERNG3+SLEVB,    % Level 3  - Monitor (IPIT, Ring 3)
-    NRPIT+ADPIT+ERNG2+BLEVB,    % Level 4  - INBT/OUTBT (RPIT)
-    NXPIT+ADPIT+ERNG2+50,       % Level 5  - Special
-    64,                         % Level 6  - Reserved
-    74,                         % Level 7  - Reserved
-    104,                        % Level 8  - Reserved
-    114,                        % Level 9  - Reserved
-    NMPIT+ADPIT+ERNG2+LV10B,    % Level 10 - Output devices (MPIT)
-    NIPIT+ADPIT+ERNG2+LV11B,    % Level 11 - Mass storage (IPIT)
-    NMPIT+ADPIT+ERNG2+LV12B,    % Level 12 - Input devices (MPIT)
-    NMPIT+ADPIT+ERNG2+LV13B,    % Level 13 - Clock (MPIT)
-    NMPIT+ADPIT+ERNG2+LV14B,    % Level 14 - Internal interrupts (MPIT)
-    174);                       % Level 15 - Reserved
-```
-
-**Symbol meanings:**
-- `NMPIT` = 0 (PIT 0 - resident monitor)
-- `NRPIT` = 1 (PIT 1 - RT programs)
-- `NIPIT` = 3 (PIT 3 - I/O system)
-- `N5PIT` = varies (ND-500 programs)
-- `ADPIT` = Driver PIT (alternative)
-- `ERNG2` = Ring 2 (standard protection)
-- `ERNG3` = Ring 3 (more restricted)
+**Correction 2026-12-12.** The symbol values listed here earlier (`NMPIT = 0`, `NRPIT = 1`, `NIPIT = 3`) were
+wrong. The real values and the decoded `PCCS` table for every carved version, with what each level does,
+are in one place: `../../tools/sintran-segment-carver/LEVELS-AND-PAGE-TABLES.md`. Short version:
+`NMPIT` = page table 12 (MPIT), `NIPIT` = 15 (IPIT), `NRPIT` = 10 (RPIT), `NXPIT` = 6 (XPIT), `ADPIT` = alternative 7 (DPIT).
 
 ### 5.3 PIT to Address Space Mapping
 

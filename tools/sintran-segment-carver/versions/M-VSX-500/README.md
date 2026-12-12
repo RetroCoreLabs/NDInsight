@@ -12,6 +12,7 @@ Version index: `../README.md`.
 | Segment names | **Not from M itself.** The names were copied from L07 by segment number, because M's own `LIST-SEGMENT` has not been captured. Trust the number; treat the name as a hint. |
 | Segment table | Read live (bank 2) - `inputs/segment-table-bank2.bin`. Raw segment file: `inputs/m-segfil0-be.bin`. |
 | Resident code | **Done.** `resident/SINTRAN-M-DATA_commoncode.bin` and `resident/MACM-M-AREA-DATA_rtloader.bin`. |
+| Symbols | `../../../../SINTRAN/NPL-SOURCE/SYMBOLS/M06/` (including N500 and N5000 symbols), plus `../../../../SINTRAN/XMSG/nd-files/XMSG-VALUES-M.SYMB`. See `../../CARVING-OVERVIEW.md` section 3a. |
 | Reconciled facts | `segment-facts.json`. |
 | ND-120/ND-110 microcode | Present (segments 110-113 octal). Its version is **not decoded** - see `../../../../SINTRAN/OS/25-ND120-MICROCODE-VERSION.md`. |
 | Reverse engineering of the M code | **Not done here.** No `re/` folder for M. |
@@ -23,6 +24,14 @@ Version index: `../README.md`.
 - `../../../../SINTRAN/Print/07a-CARVED-INTERNALS-FINDINGS.md` - which spooling segments are present.
 - `../../../../SINTRAN/TAD/REMOTE-LOGIN-UNKNOWNS-PLAN.md`
 - `../../../../tools/boot-floppy/CARVED-DISC-SUPPORT.md` - disc support per version.
+
+## Interrupt levels and page tables
+
+This carve's levels and page tables, read from its `PCCS` table:
+
+![M06 levels and page tables](../../images/levels-and-page-tables-L07-M06.svg)
+
+Explanation, tables, version differences and how it was read: `../../LEVELS-AND-PAGE-TABLES.md`.
 
 ## What is left
 

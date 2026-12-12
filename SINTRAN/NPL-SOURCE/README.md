@@ -31,7 +31,8 @@ The `SYMBOLS/` subfolder contains **symbol tables for three SINTRAN III versions
 ```
 SYMBOLS/
 ├── J/      (5 files - SINTRAN III version J, from distribution floppies gen. 86-08-04)
-├── K03/    (6 files - SINTRAN III version K, level 03)
+├── K03/    (6 files - SINTRAN III version K, level 03 - an older 1988 K pack)
+├── K05/    (6 files - the K pack the K05 carve came from, 1998-07-06; see K05/README.md)
 ├── L07/    (7 files - SINTRAN III version L, level 07)
 └── M06/    (8 files - SINTRAN III version M, level 06)
 ```

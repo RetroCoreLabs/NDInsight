@@ -12,6 +12,8 @@ is included as the worked example.
 
 | Document | What it covers |
 |----------|----------------|
+| **[LEVELS-AND-PAGE-TABLES.md](LEVELS-AND-PAGE-TABLES.md)** | What runs on each of the 16 interrupt levels, which page table each uses, and how segments fit in - with pictures, per version (read from the carved `PCCS`). |
+| **[CARVING-OVERVIEW.md](CARVING-OVERVIEW.md)** | Why we carve, the kinds of carving, and what has been done per SINTRAN version and per program. |
 | **[EXTRACTING-SEGMENTS.md](EXTRACTING-SEGMENTS.md)** | The full procedure: page/carve model, fact sources, `reconcile.py` -> `carve.py` pipeline, loading each segment into Ghidra, `nd100-dis` byte order. **Read this first.** |
 | **[EXTRACTING-RESIDENT-CODE.md](EXTRACTING-RESIDENT-CODE.md)** | The memory-**resident** code/data the carver skips: resident common code/data, RT-loader area, level-14 MON dispatch, and why the resident data cells are runtime-only. |
 | **[versions/L-VSX-500/re/README.md](versions/L-VSX-500/re/README.md)** | The L07 reverse-engineering tree: monitor-call analysis (incl. the full MON 60B / N500M carve) and the byte-verified ND-500 system-monitor carve (the ND-100 <-> ND-500 interface, end to end). |

@@ -12,6 +12,7 @@ Version index: `../README.md`.
 | Segment names | **From the machine itself** - the live `@RT-LOADER LIST-SEGMENT` in `inputs/list-segment.txt`. |
 | Segment table | Read live (bank 2) - `inputs/segment-table-bank2.bin`, also kept as `inputs/sgt-K.b64`. |
 | Resident code | **Done.** `resident/SINTRAN-DATA_commoncode.bin` (resident common code) and `resident/MACM-AREA-DATA_rtloader.bin` (RT-loader area). |
+| Symbols | `../../../../SINTRAN/NPL-SOURCE/SYMBOLS/K05/` - taken from this same disk (proof in that folder's README). Do not use `K03/`: it is an older 1988 K pack. See `../../CARVING-OVERVIEW.md` section 3a. |
 | Reconciled facts | `segment-facts.json` (the `reconcile.py` output that `carve.py` reads). |
 | Reverse engineering of the K code | **Not done here.** There is no `re/` folder for K. K bytes have been used for single questions in other documents (below), but no segment or MON call has been analysed for K as a whole. |
 | Checked against the K release notes | **Not done.** Release notes: `../../../../SINTRAN/Release-Documentation/ND-60230-5-EN SINTRAN III - Release Information - K-version.md`. |
@@ -28,6 +29,14 @@ Version index: `../README.md`.
 
 - K's segment list is smaller than L's, and some segments have other names (for example `S3COM`, not `S3CP`).
 - K05 has no ND-120/ND-110 microcode segments. Those first appear in L07.
+
+## Interrupt levels and page tables
+
+This carve's levels and page tables, read from its `PCCS` table:
+
+![K05 levels and page tables](../../images/levels-and-page-tables-K05.svg)
+
+Explanation, tables, version differences and how it was read: `../../LEVELS-AND-PAGE-TABLES.md`.
 
 ## What is left
 

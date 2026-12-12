@@ -928,6 +928,9 @@ This overview document provides the foundation. Detailed information is in these
 
 ### A.1 Interrupt Levels Quick Reference
 
+**Corrected 2026-12-12:** level 2 is the monitor and level 3 is segment administration. The full table,
+with page tables per version, is in `../../tools/sintran-segment-carver/LEVELS-AND-PAGE-TABLES.md`.
+
 | Level | Name | Usage | Priority |
 |-------|------|-------|----------|
 | 14 | ENT14 | Internal interrupts | Highest |
@@ -936,7 +939,8 @@ This overview document provides the foundation. Detailed information is in these
 | 11 | Mass Storage | Disk controllers | ↓ |
 | 10 | Output | Character output devices | ↓ |
 | 4 | INBT/OUTBT | Character I/O calls | ↓ |
-| 3 | Monitor | Kernel, scheduler | ↓ |
+| 3 | Segment administration | Paging and swapping (ring 3) | ↓ |
+| 2 | Monitor | SINTRAN III monitor, scheduler (`STUPR`) | ↓ |
 | 1 | RT Programs | User programs | ↓ |
 | 0 | Idle | Idle loop | Lowest |
 

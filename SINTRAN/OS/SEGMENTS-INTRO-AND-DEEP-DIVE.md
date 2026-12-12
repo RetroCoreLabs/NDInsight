@@ -1670,7 +1670,7 @@ SEGADM runs on level 3 (SLEV) with **paging ON** (IP-P2-SEGADM.NPL lines 23-26).
 | < 500 | **MPIT** (#12₈) | NMPIT+ADPIT+ERNG3+SLEVB |
 | >= 500 | **RPIT** (#10₈) | NIPIT+ADPIT+ERNG3+SLEVB = 065637₈ |
 
-The PCCS table in PH-P2-RESTART.NPL (line 19) shows the gen >= 500 value: `NIPIT+ADPIT+ERNG3+SLEVB`. In either case, the Normal PIT for level 3 (IPIT #15₈) provides the segment code, while DPIT (#7₈) is the Alternate PIT. The ring is 3 (not 2 like most system levels), giving SEGADM slightly less privilege.
+The PCCS table in PH-P2-RESTART.NPL (line 19) shows the gen >= 500 value: `NIPIT+ADPIT+ERNG3+SLEVB`. In either case, the Normal PIT for level 3 (IPIT #15₈) provides the segment code, while DPIT (#7₈) is the Alternate PIT. The ring is 3 (not 2 like most system levels). Ring 3 is the **most** privileged ring and the only one that may access the page tables (ND-06.014.2A section 2.3.6.2), which segment administration needs. (Corrected 2026-12-12; see `../../tools/sintran-segment-carver/LEVELS-AND-PAGE-TABLES.md`.)
 
 > **Source**: [SINTRAN III Release History](../Release-Documentation/SINTRAN-III-Release-History.md) Section 7.2 ("SegAdm (gen >= 500)") and PH-P2-RESTART.NPL PCCS table.
 
