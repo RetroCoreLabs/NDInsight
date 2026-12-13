@@ -16,7 +16,7 @@ side; `6036 B` and connector position labels `PL1` / `PL12` on the solder side.
 | `nd-324409-B4.jpg` | Solder/backwiring side: through-hole pin field for the 12 connector positions (PL1..PL12) and the backwiring traces |
 
 Useful together with the pin/signal documentation in
-`ND-100-BUS-C-CONNECTOR.md` (moved to the LOKI repository, in this repository's git history).
+[../ND-100-BUS-C-CONNECTOR.md](../ND-100-BUS-C-CONNECTOR.md).
 
 ---
 

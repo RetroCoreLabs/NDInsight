@@ -195,8 +195,7 @@ stated on it.
 
 - ND-Schematics (RetroCoreLabs/RetroSchematic): the 4-slot backwiring design
   `src/sheets/nd-100/324409-nd-100-backwiring-4-slot.rsc` is wired from this sheet.
-- LOKI (RetroCoreLabs/LOKI): `docs/design/ND-100-BUS-C-CONNECTOR.md`, the full C connector
-  reference.
+- [ND-100-BUS-C-CONNECTOR.md](ND-100-BUS-C-CONNECTOR.md): the full C connector reference.
 - `ND-100-IO-ND-06.016.01_NORD-100_Input_Output_System_1980.pdf` in this folder: its
   "Bus Termination Circuitry" figure is about ending a bus cycle (the timeout), not these resistors.
 

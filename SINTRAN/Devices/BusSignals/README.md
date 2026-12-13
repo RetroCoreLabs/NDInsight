@@ -4,12 +4,10 @@ Reference material for the physical bus of the ND-100/ND-110/ND-120 shared backp
 
 ## Moved to LOKI
 
-The controller-card design documents that used to live here are now kept only in the
-**LOKI** repository (RetroCoreLabs/LOKI), under `docs/design/`:
+The design documents of the LOKI controller card that used to live here are kept in the
+**LOKI** repository (RetroCoreLabs/LOKI). LOKI has since split both of these into its
+[docs/](https://github.com/RetroCoreLabs/LOKI/tree/main/docs) pages (start with `HARDWARE.md`):
 
-- `ND-100-BUS-C-CONNECTOR.md` - complete C connector (ND-BUS) signal reference: DIN 41612
-  pinout, all 60 logic signals, ND-120 driver/receiver ICs, bus cycle protocols, daisy chains,
-  5V/3.3V level shifting
 - `CONTROLLER-DESIGN.md` - the LOKI multi-device controller card (Olimex RP2350-PICO2-BB48R):
   architecture, pin allocation, PIO state machines, power, design reasoning
 - `SCHEMATIC-CAPTURE.md` - schematic capture reference: designators, net names, per-IC pin
@@ -21,6 +19,9 @@ The card's KiCad project is in LOKI too, under `hardware/kicad/controller/`.
 
 - `ND-100-IO-ND-06.016.01_NORD-100_Input_Output_System_1980.pdf` - the original Norsk Data
   I/O System manual (OCR text: `Reference-Manuals/ND-06.016.01_NORD-100_Input_Output_System.md`)
+- [ND-100-BUS-C-CONNECTOR.md](ND-100-BUS-C-CONNECTOR.md) - complete C connector (ND-BUS) signal
+  reference: DIN 41612 pinout, all 60 logic signals, ND-120 driver/receiver ICs, bus cycle
+  protocols, daisy chains, 5V/3.3V level shifting
 - [ND-100-BUS-TERMINATION.md](ND-100-BUS-TERMINATION.md) - ND's 1988 sheet on how every bus line
   is terminated on the backplane: values, supply, resting voltage, full C connector pin table
 - [ND-100-BUS-CYCLES.md](ND-100-BUS-CYCLES.md) - every ND-100 bus cycle (allocation, IOX in/out, IDENT,
