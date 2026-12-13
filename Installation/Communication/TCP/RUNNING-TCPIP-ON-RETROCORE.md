@@ -1121,7 +1121,7 @@ All paths are relative to the root of this repository.
 | `Installation/Installation-Description/ND-895036-2-EN.md` | COSMOS Basic Module (210374G): TADADM, XFTRAD, spooling, file server |
 | `Installation/Communication/COSMOS Basic/COSMOS-Basic-Install-Guide.md` | Practical install/start guide for the Basic Module, rev E04 |
 | `Reference-Manuals/ND-60.164.3 EN COSMOS Programmer Guide.md` | XMSG and XROUT. Appendix B is the routing/directory record format, needed to decode what the PIOC and SINTRAN say to each other |
-| `Installation/Communication/Ethernet/ND-210580-02-EN.md` | The Ethernet option: `ENNS<n>` network-server naming and the install dialogue |
+| `Installation/Installation-Description/ND-210580-02-EN.md` | The Ethernet option: `ENNS<n>` network-server naming and the install dialogue |
 | `Reference-Manuals/ND-60.197.01 EN Ethernet Basic Software Programmer Guide.md` | Ethernet basic software. **Section 2.4 is the authoritative MAC address format** (`08 00 26` + byte-reversed ND system number + physical user) |
 | `Reference-Manuals/Devices/ND-12.055.1 EN Ethernet II Controller.md` | The card itself: up to four controllers, thumbwheel 12J, the IOX/ident/bank table |
 | `Reference-Manuals/ND-860372.1 EN SINTRAN SLIB Programmer's Guide` | SLIB and, in chapter 10, TCPIP-MONITOR |

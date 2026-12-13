@@ -355,7 +355,7 @@ but the conclusion drawn from it was wrong. Do not cite it as evidence about SIN
 
 **Multiple controllers are documented and supported.** `Reference-Manuals\Devices\ND-12.055.1 EN
 Ethernet II Controller.md`: *"ND-100 based systems can drive a maximum of four Ethernet II
-controllers."* `Installation\Communication\Ethernet\ND-210580-02-EN.md`: *"ENNS1 ==> EtherNet
+controllers."* `Installation\Installation-Description\ND-210580-02-EN.md`: *"ENNS1 ==> EtherNet
 Network Server 1. Where 1 is the same number as the thumbwheel setting of the Ethernet Interface."*
 SINTRAN is generated for up to 3 Ethernet interfaces, and COSMOS reserves virtual sysids 9800-9803
 for four concurrent network servers.

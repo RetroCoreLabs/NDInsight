@@ -171,7 +171,7 @@ Targets:
 
 - `SINTRAN\XMSG\DOC\ENNS0-XROUT-GETMAGIC-FINDINGS-2026-07-07.md` + `ENNS0-XROUT-DISASSEMBLY-HANDOFF.md` (removed 2026-12-12, in git history)
   - the earlier getMagic/XSGMG registration analysis.
-- `Installation\Communication\Ethernet\ND-210580-02-EN.md` - official COSMOS Ethernet Option
+- `Installation\Installation-Description\ND-210580-02-EN.md` - official COSMOS Ethernet Option
   install + operator doc (ENCOS-INJ install, the page-6 start recipe, LIST-NETWORK-SERVERS).
 - `SINTRAN\NPL-SOURCE\NPL\RP-P2-PIOC.NPL` - the kernel PIOCM (MON 255B) driver (PISTA T=6).
 - RetroCore emulator + logging: `Emulated.HW\ND\CPU\NDBUS\NDBusEthernetII.cs` +

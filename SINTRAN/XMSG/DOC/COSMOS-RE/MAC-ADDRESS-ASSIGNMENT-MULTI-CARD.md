@@ -175,4 +175,4 @@ the experiment is not yet conclusive.
   the authoritative address format
 - `Reference-Manuals\Devices\ND-12.055.1 EN Ethernet II Controller.md` - four controllers maximum;
   thumbwheel 12J and the 7J/9J bank straps
-- `Installation\Communication\Ethernet\ND-210580-02-EN.md` - the ENNS<thumbwheel> naming convention
+- `Installation\Installation-Description\ND-210580-02-EN.md` - the ENNS<thumbwheel> naming convention

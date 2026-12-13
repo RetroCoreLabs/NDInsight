@@ -253,7 +253,7 @@ What exists, all pointing the same way but none decisive:
   (`ND-895061-1A-EN.md`); "**All controllers with TCP-device number >= 4 are running the TCP/IP Basic
   Module/III**" (`ND-895628-1-EN.md`).
 - [V] The COSMOS Ethernet II Option installation description
-  (`..\..\..\..\Installation\Communication\Ethernet\ND-210580-02-EN.md`) contains **zero occurrences
+  (`..\..\..\..\Installation\Installation-Description\ND-210580-02-EN.md`) contains **zero occurrences
   of "TCP"**.
 - [V] `..\..\..\..\Installation\Product-Info\ND-110587-A1-EN.md` lists "incompatible high-level
   protocols such as XNS, **TCP/IP**, DECnet, OSI, and **COSMOS**" - ND treated them as distinct,

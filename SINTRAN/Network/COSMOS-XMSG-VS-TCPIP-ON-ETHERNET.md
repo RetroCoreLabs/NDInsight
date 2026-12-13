@@ -26,7 +26,7 @@ ND-100 downloads the card's whole program into it at start-up, as four 128 KB ba
 
 Sources:
 - 68000, 512 KB, no EPROM, downloaded; two firmwares for one board, `ENCOS` (`*XM-ENNS0`) and `*TCP`: `Installation/Communication/TCP/RE/TELNET-XMSG-SIN.md` section 1.
-- ENCOS file list: `Installation/Communication/Ethernet/ND-210580-02-EN.md` page 2.
+- ENCOS file list: `Installation/Installation-Description/ND-210580-02-EN.md` page 2.
 - TCP-SER banks are 68000 memory images, not ND-100 code: `Installation/Communication/TCP/README.md` section 7.
 - COSMOS framing is LLC1/MAC (802.3), ARPA stack is LLC1/DIX: `Reference-Manuals/Devices/ND-12.055.1 EN Ethernet II Controller.md` Appendix C, as quoted in `SINTRAN/XMSG/DOC/COSMOS-RE/HOW-ND-SHIPPED-TCPIP-PRODUCT-EVIDENCE-2026-07-26.md` section 4. (I read the quote, not the manual page itself.)
 - `*TCP` / `*TCPn` naming, patched in place by interface number: `Installation/Communication/TCP/RE/TELNET-XMSG-SIN.md` section 8, question 7.
@@ -58,7 +58,7 @@ sources show:
 - That manual is for the **two-board Ethernet I** interface, not the one-board ND-110063 (the import
   note at the top of the same file, quoting document page 3).
 - The ENCOS file list for product 210580 contains no file named as Ethernet Basic Software
-  (`Installation/Communication/Ethernet/ND-210580-02-EN.md` page 2).
+  (`Installation/Installation-Description/ND-210580-02-EN.md` page 2).
 
 So: Ethernet Basic Software is a **separate programming interface for user-written link-level
 protocols**, itself built on XMSG. **NOT VALIDATED:** that COSMOS (ENCOS) or the TCP/IP gateway is
@@ -89,7 +89,7 @@ Sources:
   `XMPFREA` read, `XMPFCLS` close, and the rest): `Reference-Manuals/ND-60.164.3 EN COSMOS Programmer Guide.md`
   page 25 (file lines 825-845). The low-level form is section 3.1.1 "Open a Port (XFOPN)" and on,
   same file; `XFSND` page 272, `XFRCV` page 275 (table of contents).
-- ENNS naming and the server being on the card: `Installation/Communication/Ethernet/ND-210580-02-EN.md`
+- ENNS naming and the server being on the card: `Installation/Installation-Description/ND-210580-02-EN.md`
   page 4 ("ENNS1 ==> EtherNet Network Server 1. Where 1 is the same number as the thumbwheel
   setting"); page 5 `LIST-VERSION` shows `ENNS0 B01 210580 / COSMOS Ethernet I - IOC Server`, and
   the table shows ND-110063 identifying itself as "Ethernet II - XMSG Server" or "IOC Server".
@@ -148,7 +148,7 @@ EXIT
 |---|---|---|
 | XMSG kernel (MON 200B) | inside SINTRAN | `Developer/MON/calls/200B_XMSGFunction.yaml` |
 | PIOC driver (message rings, level 12) | inside SINTRAN | `SINTRAN/NPL-SOURCE/NPL/MP-P2-PIOC-DRIV.NPL` lines 1-60 |
-| `ENNS0` RT program (supervisor on the ND-100 side, started with `@RT ENNS0`) | RT program | `Installation/Communication/Ethernet/ND-210580-02-EN.md` page 6; "Max/Min number of RT-descriptions: 2" page 1 |
+| `ENNS0` RT program (supervisor on the ND-100 side, started with `@RT ENNS0`) | RT program | `Installation/Installation-Description/ND-210580-02-EN.md` page 6; "Max/Min number of RT-descriptions: 2" page 1 |
 | `POPWR` powerfail handler | RT program | same file, page 9 |
 | the network server proper (COSMOS protocol) | on the card (ENCOS) | same file, page 2 ("Server for 110063, bank 0..3") |
 

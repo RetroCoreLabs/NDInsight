@@ -19,7 +19,7 @@ checked against the bytes) or ASSUMPTION.
   wiring, and interrupt architecture as C# with extensive comments).
 - **Hardware manual**: `..\..\..\..\Reference-Manuals\Devices\ND-12.055.1 EN Ethernet II Controller.md`
   (registers, thumbwheels, bank mapping, MFP vectors). NDWiki: 3094.
-- **PD sheet / install doc**: `..\ND-210580-02-EN.md`
+- **PD sheet / install doc**: `..\..\..\..\Installation-Description\ND-210580-02-EN.md`
 - **Chips**: AMD Am7990 LANCE (Ethernet), Motorola MC68901 MFP
   (USART/timers/interrupt controller), MC68000 @ 10 MHz.
 

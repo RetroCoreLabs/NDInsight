@@ -11,7 +11,7 @@ controller (PCB 3094), loaded and supervised from the ND-100 side.
 
 | File | Contents |
 |------|----------|
-| [ND-210580-02-EN.md](ND-210580-02-EN.md) / [ND-210580-02-EN.pdf](ND-210580-02-EN.pdf) | Norsk Data Program Description sheet for product 210580 (dated 87.03.24) |
+| [ND-210580-02-EN.md](../../Installation-Description/ND-210580-02-EN.md) / [ND-210580-02-EN.pdf](ND-210580-02-EN.pdf) | Norsk Data Program Description sheet for product 210580 (dated 87.03.24) |
 | `210580B01-XX-01D.img` | Distribution floppy image (directory name on disk: `210580B01-XX-01D`) |
 | [x/](x/README.md) | Files extracted from the distribution floppy (ENCOS firmware BPUNs, ND-100-side programs and BRFs) |
 | [x/stripped/](x/stripped/README.md) | The four firmware banks stripped out of their BPUN containers as raw 68000 binaries, plus the complete firmware reverse-engineering docs and a C# behavioral model |
