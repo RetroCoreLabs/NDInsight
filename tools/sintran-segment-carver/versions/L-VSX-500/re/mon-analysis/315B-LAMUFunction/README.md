@@ -59,11 +59,62 @@ Para3 6, Para4 272B): skip return, A 0, Para2 177774B, Para3 6, Para4 500B (nd-l
 RCRS 065331B, the parts read:
 - Para2 (B+21) 0: B+21 := -2, then a loop (065347-065360): 066065 is called for each number, B+21 counted down,
   until it gives 0; so Para2 comes back as the LAMU number (177774B = -4 measured). What 066065 tests: not read.
-- Para4 (B+23) 0 (as function 12B gives it): 065427-065431 word -170 := 0, word -171 := Para3; MON 61 at 065436;
-  its normal return at 065440 calls ALTOF and stores A in B+23 and T in B+34, then the entry: word 0 B+23, word 1
-  B+22 (Para3, the pages), word 2 the constant 140000B, word 3 B+34. Whether ALTOF keeps A was not read, so that
-  B+23 (500B measured) is MON 61's answer is a reading, not proven.
+- First check (065333-065342): Para3 (B+22) must be above 0 and below 200B (the word at 065476), else error 277B
+  (the word at 065477). Para3 0 giving 277B is what lane 2 measured (MPAR); 200B and above was read, not measured.
+- MON 61 parameter list: A at the call holds 065243B, a list of six addresses 065235B-065242B (the six cells);
+  D 2000B. Cell 065235 := 5 (FuncCode, 065374), cell 065236 := Para3 (the pages, 065376). Then
+  [corrected 2026-12-13, round 26: the earlier text here gave the wrong branch]:
+  - Para4 (B+23) 0, as function 12B gives it (065400-065406): cell 065237 := 100B, cell 065240 := 177777B;
+  - Para4 177777B (065407-065425): the word at X+60B of the entry the word 074 points at, if not -1 (not read
+    further);
+  - any other Para4 (065427-065431): cell 065237 := Para4, cell 065240 := Para4 + Para3.
+  MON 61 at 065436 (FIXC5 = 076540B in this segment, MON-CALL-INDEX.md); its P+1 return (065437) is the error path
+  (065456-065472: error 12B/26B/25B words chosen by T = 3 and Para4, not followed further); the skip return
+  (065440) calls ALTOF and stores A in B+23 and T in B+34, then the entry: word 0 B+23, word 1 B+22 (Para3, the
+  pages), word 2 the constant 140000B, word 3 B+34. Whether ALTOF keeps A was not read, so that B+23 (500B
+  measured) is MON 61's answer is a reading, not proven. What MON 61 function 5 does with 100B and 177777B: not
+  read (its function table at 077557B was not followed).
+- 066065 (GLAPP) / 066066 (GAPP): the LAMU table entry of the number in B+21 (GLAPP) or A (GAPP): a negative number
+  (system LAMU) n gives (-n-1) * 4 + the word 004377, a positive n gives n * 3 + the word 004245 (constants at
+  066160-066163); X := the entry, A := its word 0 (the load at 066077 goes through the word 004244). Word 0 = 0
+  means the entry is free. So the count-down loop takes the first number from -2 down whose entry is free (lane 2:
+  -2 and -3 in use, -4 taken). After the loop 066102 (CHLID: the number is in the table's range, else error 271B,
+  word 066165) and GLAPP again: an entry in use is error 272B (word at 065505).
 - Write-back 064367-064404 for functions 1, 11B, 12B: Para2 := B+21, Para4 := B+23 (through the local copies of the
   parameter addresses at 064220 and 064222); Para3 is not written.
 
-Open: 066065, 064537 (connect), 065044, what MON 61 here gives, and what connecting at 272B does to the page table.
+## The connect routine RCOL 064537B-064647B [byte, read 2026-12-13, round 26]
+
+Function 12B calls it with B+21 the LAMU number, B+22 0, B+23 the given Para4 (the logical page, 272B).
+
+```
+064537  B+42 := L ; call CHLID 066102 ; call GLAPP 066065
+064543  entry free (A = 0): error 300B (word 064655)                     ; no such LAMU
+064546  MAIL: B+30 := entry word 1 (pages) + B+23 - 1                    ; the last logical page
+064552  B+30 >= 300B, or B+23 < 100B: error 301B (word 064656)           ; logical pages 100B-277B only
+064563  call SACLE 066126: B+22 0 -> the calling program; B+25 := the
+        base of that RT program's access table (from the RT description:
+        (RT address - word 004020) / 26B, times the word 004250, times 2,
+        plus the word 004246; a remainder gives error 274B, word 066173;
+        B+22 0 takes the RT address from the word 004007)
+064564  B+26 := 0 ; B+31 := 177777B
+064567  loop B+26 = 0 .. (word 004250) - 1:
+          GLCAC 066056: X := entry B+26 of the access table (2 words), A := word 0 (LAMU), D := word 1 (page)
+          A = B+21 (this LAMU already connected): A := 0, return           (064646)
+          A = 0 (free slot): B+31 := B+26 if it is still 177777B
+          else GAPP for that LAMU: if its pages overlap B+23..B+30: error 302B (word 064663)
+064632  B+31 = 177777B (no free slot): error 275B (word 064665)
+064636  GAAC 066057 with B+31: word 0 := B+21 (LAMU), word 1 := B+23 (logical page) ; A := 0 ; return
+```
+
+So connecting writes one two-word entry {LAMU number, first logical page} into the calling RT program's access
+table. RCOL itself does not touch a page table. Where SINTRAN III enters the LAMU's physical pages into the
+program's page tables (at once elsewhere, at a page fault, or when the program is started) was not found in this
+round: the access table base word 004246 and the size words 004250 / 004020 are resident; their readers were not
+searched.
+
+Reading, NOT VALIDATED: the logical page numbers 100B-277B are page tables 1 and 2 (100B-177B table 1, 200B-277B
+table 2), so 272B would be page table 2 pages 72B-77B (logical 164000B-177777B for 6 pages).
+
+Open: 065044, MON 61 function 5 (FIXC5 076540B, function table 077557B), who fills the page table from the access
+table, and which LAMUs -2 and -3 are on lane 2.
