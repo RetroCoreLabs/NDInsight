@@ -84,7 +84,7 @@ function device(d, q) {
   for (const n of inames(q)) { if (DEVICES[n]) return DEVICES[n]; const m = /^DT\d\d([RW])$/.exec(n); if (m) return m[1] === 'R' ? 'Terminal input' : 'Terminal output'; }
   return '';
 }
-const goesOn = (d, q) => hdlc(d, q)?.['B-1'] || q.continue_at || SEEN[d.version]?.[ikey(q)];
+const goesOn = (d, q) => hdlc(d, q)?.['B-1'] || q.continue_at || q.running?.continue_at || SEEN[d.version]?.[ikey(q)];
 // The routine the driver goes on in. The address is often inside a routine, right after its wait.
 function driver(d, q) {
   const a = goesOn(d, q), seg = q.segment || (q.page_table_number === '15' ? '066-S3IIPIT' : '026-S3IMPIT'); if (!a) return null;
@@ -133,7 +133,9 @@ function drawMeta(d) {
     add('Level (decimal)', q.level); add('Ident code', esc(q.code)); add('Device block', esc(blk) + ' ' + esc((b ? uniq(b.block_names) : inames(q)).join(' ')));
     if (b) add('Block on disk', esc(q.block) + ', a placeholder. SINTRAN puts in the real block at start when the card is fitted.');
     add('Found in', list ? 'The list of extra codes, ITE' + q.level : 'The ident table, ITB' + q.level); add('Page table', esc(q.page_table_number));
-    add('Driver goes on at', go ? (r ? link(d, r.start, r.segment, go) + (r.start === go ? ' ' + esc(uniq(r.names).join(' ')) : ', in ' + esc(uniq(r.names).join(' ') || r.start)) : esc(go)) + (seen ? '<br>Seen on a running ' + st.v + ', not on the disk. It can be another address next time: the word before the block, ' + (parseInt(blk, 8) - 1).toString(8).padStart(6, '0') + ', holds it.' : '') : 'Not known from the disk. Read the word before the block, ' + (parseInt(blk, 8) - 1).toString(8).padStart(6, '0') + ', on a running system.');
+    add('Driver goes on at', go ? (r ? link(d, r.start, r.segment, go) + (r.start === go ? ' ' + esc(uniq(r.names).join(' ')) : ', in ' + esc(uniq(r.names).join(' ') || r.start)) : esc(go)) + (seen ? '<br>Seen on a running ' + st.v + ', not on the disk. A driver that waits in more than one place can go on elsewhere next time: the word before the block, ' + (parseInt(blk, 8) - 1).toString(8).padStart(6, '0') + ', holds it.' : '') : 'Not known from the disk. Read the word before the block, ' + (parseInt(blk, 8) - 1).toString(8).padStart(6, '0') + ', on a running system.');
+    const at = SEEN[st.v]?.[ikey(q)]; if (seen && at && at !== go) { const x = (d.byStart.get(at) || []).find(r => r.decoded && r.segment === (q.page_table_number === '15' ? '066-S3IIPIT' : '026-S3IMPIT')); add('Also seen at', x ? link(d, at, x.segment, at) : at); }
+    if (q.running === null) add('Card', 'Not fitted on the ' + st.v + ' system that was read while running.');
     const j = (JUMP[st.v][q.level] || JUMP[st.v].x)[list ? 1 : 0];
     add('Breakpoint', '<code>0x' + parseInt(j, 8).toString(16).toUpperCase() + '</code>, condition <code>PIL == ' + q.level + ' &amp;&amp; B == 0' + blk.replace(/^0+/, '') + '</code><br>Stops at ' + j + ', where the interrupt code jumps to the driver of this device.');
     if (b) for (const x of d.hdlc.requests) add('Request ' + x.request, esc(x.what) + ': ' + (x.goes_through ? link(d, x.request === 1 ? b['B+73'] : b['B+72']) : link(d, x.address)));
@@ -219,7 +221,20 @@ document.addEventListener('click', e => {
   else if (l) { const other = l.closest('#p2'); if (other) [st.v, st.c] = [st.c, st.v]; st.m = 'rt'; st.k = l.dataset.a + (l.dataset.s ? '@' + l.dataset.s : ''); draw(); }
 });
 $('search').addEventListener('input', () => load(st.v).then(drawList));
-$('ver').onchange = e => { st.v = e.target.value; if (st.m !== 'mon' && st.m !== 'int') st.k = ''; draw(); };
+// Addresses move between versions, so a routine or symbol is found again by name.
+$('ver').onchange = async e => {
+  const from = st.v, k = st.k, to = e.target.value; st.v = to;
+  if (k && (st.m === 'rt' || st.m === 'sym')) {
+    st.k = '';
+    try {
+      const [d, n] = await Promise.all([load(from), load(to)]); if (st.v !== to) return;
+      const [a, seg] = k.split('@');
+      if (st.m === 'rt') { const r = routine(d, a, seg), names = uniq(r?.names), x = names.length && (n.routines.find(q => q.segment === r.segment && uniq(q.names).some(m => names.includes(m))) || n.routines.find(q => uniq(q.names).some(m => names.includes(m)))); st.k = x ? rkey(x) : ''; }
+      else { const names = d.symAt.get(a) || [], x = n.symbols.find(s => names.length && uniq(s.names).includes(names[0])); st.k = x ? x.addr : ''; }
+    } catch { /* draw() shows the message */ }
+  }
+  draw();
+};
 $('cmp').onchange = e => { st.c = e.target.value; draw(true); };
 $('other').onchange = () => draw(true);
 addEventListener('popstate', fromHash); addEventListener('hashchange', fromHash);
