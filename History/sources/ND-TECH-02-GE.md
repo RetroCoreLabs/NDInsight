@@ -707,9 +707,9 @@ graph TD;
 
 |              | 2D                                      | 3D                                      |
 |--------------|------------------------------------------|-----------------------------------------|
-| Grundelemente | ![Grundelemente 2D](ascii-grund-2d)      | ![Grundelemente 3D](ascii-grund-3d)     |
-| Symbole      | ![Symbole 2D](ascii-symbole-2d)          | ![Symbole 3D](ascii-symbole-3d)         |
-| Varianten    | ![Varianten 2D](ascii-varianten-2d)      | ![Varianten 3D](ascii-varianten-3d)     |
+| Grundelemente | [Image: Grundelemente 2D]      | [Image: Grundelemente 3D]     |
+| Symbole      | [Image: Symbole 2D]          | [Image: Symbole 3D]         |
+| Varianten    | [Image: Varianten 2D]      | [Image: Varianten 3D]     |
 
 ```plaintext
 ascii-grund-2d
@@ -770,7 +770,7 @@ ascii-varianten-3d
 
 *Bild 2.3-2: Systematik geometrischer Bauteilbeschreibungen*
 
-![Bild 2.3-3: Einflüsse auf die Benutzerfreundlichkeit](ascii-einfluesse)
+[Image not included: Bild 2.3-3: Einflüsse auf die Benutzerfreundlichkeit]
 
 ```plaintext
 ascii-einfluesse
@@ -884,11 +884,11 @@ Abstrakte, logische Darstellung
 
 |               |                                                   |
 |---------------|---------------------------------------------------|
-| **BAUGRUPPEN** | ![Baugruppen](geometry1.png)                    |
-| **EINZELTEILE** | ![Einzelteile](geometry2.png)                  |
-| **FLÄCHEN**    | ![Flächen](geometry3.png)                       |
-| **KONTURELEMENTE** | ![Konturelemente](geometry4.png)            |
-| **PUNKTE**     | ![Punkte](geometry5.png)                        |
+| **BAUGRUPPEN** | [Image: Baugruppen]                    |
+| **EINZELTEILE** | [Image: Einzelteile]                  |
+| **FLÄCHEN**    | [Image: Flächen]                       |
+| **KONTURELEMENTE** | [Image: Konturelemente]            |
+| **PUNKTE**     | [Image: Punkte]                        |
 
 *Bild 2.3-6: Geometrische Elemente eines 2D/3D-Systems, Beispiel TECHNOVISION*
 
@@ -1100,7 +1100,7 @@ Die Mehrzahl der CAD/CAM-Arbeitsplätze ist mit einem grafischen und einem alpha
 
 # Aufbau von CAD/CAM-Systemen
 
-![Technische Zeichnung](aufbau.png)  
+[Image not included: Technische Zeichnung]  
 
 **Bild 2.4-2:** Vergleich monochromer und farbiger Darstellungen mit Rasterdisplays
 
@@ -1116,7 +1116,7 @@ Scanned by Jonny Oddene for Sintran Data © 2024
 
 # Aufbau von CAD/CAM-Systemen
 
-![Photo: Bildschirmarbeitsplatz TECHNOVISION mit Eingabetablett](embedded-image)
+[Image not included: Photo: Bildschirmarbeitsplatz TECHNOVISION mit Eingabetablett]
 
 **Bild 2.4-3: Bildschirmarbeitsplatz TECHNOVISION mit Eingabetablett**
 
@@ -2153,18 +2153,18 @@ Das Verfahren der Kontaktflächenverknüpfung basiert auf der Verwendung von Kon
 
 |   |   | B |   |   |
 |---|---|---|---|---|
-| ![Diagram](plaintext://) | ![Diagram](plaintext://) | ![Diagram](plaintext://) | ![Diagram](plaintext://) | ![Diagram](plaintext://) |
+| [Image: Diagram] | [Image: Diagram] | [Image: Diagram] | [Image: Diagram] | [Image: Diagram] |
 | LS | RL | LS | RL |   |
 |   |   |   |   |   |
-| ![Diagram](plaintext://) | ![Diagram](plaintext://) | ![Diagram](plaintext://) | ![Diagram](plaintext://) | ![Diagram](plaintext://) |
+| [Image: Diagram] | [Image: Diagram] | [Image: Diagram] | [Image: Diagram] | [Image: Diagram] |
 | VA | DA | VA | DA |   |
 
 |   |   | A |   |   |
 |---|---|---|---|---|
-| ![Diagram](plaintext://) | ![Diagram](plaintext://) | ![Diagram](plaintext://) | ![Diagram](plaintext://) | ![Diagram](plaintext://) |
+| [Image: Diagram] | [Image: Diagram] | [Image: Diagram] | [Image: Diagram] | [Image: Diagram] |
 | LS | RL | LS | RL |   |
 |   |   |   |   |   |
-| ![Diagram](plaintext://) | ![Diagram](plaintext://) | ![Diagram](plaintext://) | ![Diagram](plaintext://) | ![Diagram](plaintext://) |
+| [Image: Diagram] | [Image: Diagram] | [Image: Diagram] | [Image: Diagram] | [Image: Diagram] |
 | VA | DA | VA | DA |   |
 
 Bild 3.2.4: Interaktive Eingabe von Volumen mit dem System TECH3D
@@ -2175,7 +2175,7 @@ Bild 3.2.4: Interaktive Eingabe von Volumen mit dem System TECH3D
 
 # Zeichnungserstellung und geometrisches Modellieren
 
-![3D Diagram](diagram.jpg)
+[Image not included: 3D Diagram]
 
 **Bild 3.2.2-5**: Beispiel von Kontaktflächenverknüpfungen
 
@@ -2306,7 +2306,7 @@ Ein weiteres Beispiel, das unter Anwendung der gleichen Vorgehensweise erzeugt w
 
 # Zeichnungserstellung und geometrisches Modellieren
 
-![Photo: Farblich schattierte Explosionsdarstellung von technischen Komponenten](attachment)
+[Image not included: Photo: Farblich schattierte Explosionsdarstellung von technischen Komponenten]
 
 *Bild 3.2.2-10: Farblich schattierte Explosionsdarstellung, erzeugt mit TECH3D.*
 
@@ -3134,7 +3134,7 @@ Einen Planungsablauf für konventionelles Drehen enthält Bild 4.2.2-4.
 
 # Anwendungssysteme
 
-![Graphische Zwischenausgabe bei der Planung für die konventionelle Drehbearbeitung](Bild 4.2.2-4)
+[Image not included: Graphische Zwischenausgabe bei der Planung für die konventionelle Drehbearbeitung]
 
 Bild 4.2.2-4: Graphische Zwischenausgabe bei der Planung für die konventionelle Drehbearbeitung\[23\]
 
@@ -3186,7 +3186,7 @@ Beim Festlegen der Teile auf der Blechtafel wird überprüft, ob der vorgewählt
 
 Ausgangsbasis für die Brennschneidplanung ist der Schachtelplan. Nach Eingabe der Brennschneidmaschine wird grafisch-interaktiv die Brennschneidfolge festgelegt. Hierzu wird vom Planer das gewünschte Werkstück identifiziert, die Umlaufrichtung des Schneidbrenners um das Werkstück, der Anschnittfahnentyp und die Lage des Anschnittes gewählt. Die Schneidwege und die Eilgangswege werden automatisch generiert.
 
-![Photo: Schachtelplanerstellung](https://scanned_image_placeholder)
+[Image not included: Photo: Schachtelplanerstellung]
     
 Bild 4.2.2-6: _Schachtelplanerstellung [46]_
 
@@ -3445,7 +3445,7 @@ graph TB
 
 Eine echtzeitorientierte Sichtgeräteanwendung mit schattierten Darstellungen könnte zukünftig die Visualisierung bei der Bewegungssimulation noch verbessern. *Bild 4.2.4-3* enthält als Studienobjekt einen mit COMPAC erstellten farbschattierten Industrieroboter[29].
 
-![Photo: Farbschattierte Roboterdarstellung](image-url-placeholder)
+[Image not included: Photo: Farbschattierte Roboterdarstellung]
 
 *Bild 4.2.4-3*: Farbschattierte Roboterdarstellung[29]
 

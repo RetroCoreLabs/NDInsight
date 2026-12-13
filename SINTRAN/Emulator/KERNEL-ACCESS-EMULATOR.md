@@ -2725,7 +2725,7 @@ This document provides complete C# implementation for accessing SINTRAN III kern
 
 For complete emulator debug window implementations with C# code, see:
 
-**[EMULATOR-DEBUG-WINDOWS-COMPLETE.md](EMULATOR-DEBUG-WINDOWS-COMPLETE.md)**
+**`EMULATOR-DEBUG-WINDOWS-COMPLETE.md` (not in this repository)**
 
 This document provides:
 - **Process List Window**: Monitor all RT and background programs with state, priority, MMU settings
@@ -2739,7 +2739,7 @@ This document provides:
 
 For comprehensive ND-500 communication, DMA, and physical address translation, see:
 
-**[05-ND500-DMA-KERNEL.md](05-ND500-DMA-KERNEL.md)**
+**[05-ND500-DMA-KERNEL.md](../OS/05-ND500-DMA-KERNEL.md)**
 
 This document covers:
 - **ND-500 Architecture**: Hardware interface, registers, datafields
@@ -2757,10 +2757,10 @@ This document covers:
 
 ### Related Documents
 
-- [00-SINTRAN-ARCHITECTURE-OVERVIEW.md](00-SINTRAN-ARCHITECTURE-OVERVIEW.md) - System architecture
-- [01-BOOT-SEQUENCE.md](01-BOOT-SEQUENCE.md) - Boot process and initialization
-- [02-QUEUE-STRUCTURES-DETAILED.md](02-QUEUE-STRUCTURES-DETAILED.md) - Queue mechanisms
-- [03-CPU-DETECTION-AND-INITIALIZATION.md](03-CPU-DETECTION-AND-INITIALIZATION.md) - CPU detection
-- [04-MMU-CONTEXT-SWITCHING.md](04-MMU-CONTEXT-SWITCHING.md) - MMU reconfiguration
-- [NPL-DEVELOPER-GUIDE.md](NPL-DEVELOPER-GUIDE.md) - NORD PL language reference
+- [00-SINTRAN-ARCHITECTURE-OVERVIEW.md](../OS/00-SINTRAN-ARCHITECTURE-OVERVIEW.md) - System architecture
+- [01-BOOT-SEQUENCE.md](../OS/01-BOOT-SEQUENCE.md) - Boot process and initialization
+- [02-QUEUE-STRUCTURES-DETAILED.md](../OS/02-QUEUE-STRUCTURES-DETAILED.md) - Queue mechanisms
+- [03-CPU-DETECTION-AND-INITIALIZATION.md](../OS/03-CPU-DETECTION-AND-INITIALIZATION.md) - CPU detection
+- [04-MMU-CONTEXT-SWITCHING.md](../OS/04-MMU-CONTEXT-SWITCHING.md) - MMU reconfiguration
+- [NPL-DEVELOPER-GUIDE.md](../../Developer/Languages/System/NPL-DEVELOPER-GUIDE.md) - NORD PL language reference
 

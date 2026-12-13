@@ -911,7 +911,7 @@ Section 11 of that document (lines 696-722) currently reads:
 > second retry constant is most plausibly PFECSLOAD = 2063B "LOAD CS. AFTER POWER
 > FAIL" (5P-P2-MON60.NPL:91) but the disassembly recorded 0x080F (= 2063 DECIMAL) -
 > a base-confusion discrepancy pending recheck (UNVERIFIED which reading is right;
-> see the review note in [ND500-MON-RE-FINDINGS.md](ND500-MON-RE-FINDINGS.md)).
+> see the review note in [ND500-MON-RE-FINDINGS.md](../ND500-MON-RE-FINDINGS.md)).
 
 The arithmetic, done carefully:
 

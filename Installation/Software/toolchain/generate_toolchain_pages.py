@@ -92,8 +92,11 @@ def product_page(folder, d):
     L.append("")
     L.append(d["summary"].strip())
     L.append("")
-    L.append("Back to the [compiler and tool overview](../toolchain/README.md). "
-             "Product page: [README.md](README.md).")
+    back = "Back to the [compiler and tool overview](../toolchain/README.md)."
+    # Not every product folder has a README (ND-210526 has none): no link to a missing page.
+    if (folder / "README.md").exists():
+        back += " Product page: [README.md](README.md)."
+    L.append(back)
     L.append("")
     L.append("## State")
     L.append("")

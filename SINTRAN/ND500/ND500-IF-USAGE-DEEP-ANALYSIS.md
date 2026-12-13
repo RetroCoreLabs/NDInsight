@@ -1139,12 +1139,12 @@ flowchart TD
 
 ## Related Documents
 
-- [ND-500 Interface Overview](ND-500-INTERFACE.md) - High-level interface description
+- [ND-500 Interface Overview](old/ND-500-INTERFACE.md) (retired page) - High-level interface description
 - [MP-P2-N500 Analysis](MP-P2-N500.md) - Main driver module analysis
 - [CC-P2-N500 Analysis](CC-P2-N500.md) - Command/control module analysis
 - [XC-P2-N500 Analysis](XC-P2-N500.md) - Exception handling analysis
 - [ND500 Initialization Guide](ND500-INITIALIZATION-AND-EXECUTION-GUIDE.md) - Boot and startup sequences
-- [ND500 Boot Detection](ND500-BOOT-DETECTION-MECHANISM.md) - Hardware detection mechanism
+- [ND500 Boot Detection](old/ND500-BOOT-DETECTION-MECHANISM.md) (retired page) - Hardware detection mechanism
 
 ---
 

@@ -191,9 +191,9 @@ CHECK_STATUS
 ---
 
 **See Also**:
-- [01-HDLC-Hardware-Reference.md](01-HDLC-Hardware-Reference.md) - X.21 protocol details
-- [04-HDLC-Interrupt-Handlers.md](04-HDLC-Interrupt-Handlers.md) - State machine implementation
-- [06-HDLC-Emulator-Guide.md](06-HDLC-Emulator-Guide.md) - Complete C# implementation
+- [03-Hardware-Overview.md](../learning/03-Hardware-Overview.md) - X.21 protocol details
+- [Interrupt-Reference.md](Interrupt-Reference.md) - State machine implementation
+- [Emulator-Implementation-Guide.md](../implementation/Emulator-Implementation-Guide.md) - Complete C# implementation
 
 **Document Version**: 2.0 (Consolidated)  
 **Source Files**: SINTRAN_HDLC_Complete_Pseudocode.md, SINTRAN_HDLC_Pseudocode.md, LAPB_vs_X25_Protocol_Handling.md, PAD_Connection_Deep_Analysis.md, HDLC_Variable_Reference.md, SINTRAN_Variable_Name_Analysis.md

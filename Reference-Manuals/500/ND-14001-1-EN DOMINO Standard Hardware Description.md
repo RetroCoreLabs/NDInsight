@@ -431,9 +431,9 @@ Also:
 
 The figure below is a simplified view of an application using the DOMINO I/O system. It is a 32-bit environment based on the MFbus and the OCTObus.
 
-![Figure 1: DOMINO I/O architecture](data:image/jpeg;base64)
+[Image not included: Figure 1: DOMINO I/O architecture]
 
-![Diagram Description](data:image/jpeg;base64)
+[Image not included: Diagram Description]
 
 | Component            | Description                |
 |----------------------|----------------------------|
@@ -1305,7 +1305,7 @@ Writing a one to the address decoded as ENOCRES enables the OCTObus reset signal
 
 The watchdog timer is implemented as follows:
 
-![Watchdog Timer Diagram](image)
+[Image not included: Watchdog Timer Diagram]
 
 _Figure 14. The watchdog timer_
 
@@ -2479,7 +2479,7 @@ Note: The yellow LED is connected to the address strobe (AS) of the microprocess
 
 The standard layout for all DIOC cards is:
 
-![DIOC Card Layout](image-placeholder)
+[Image not included: DIOC Card Layout]
 
 A, B, C, D | MF connectors  
 T1, T2 | test connectors  

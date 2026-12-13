@@ -77,9 +77,9 @@ Bits 7-0:   COM5025 register value (direct chip control)
 ---
 
 **See Also**:
-- [01-HDLC-Hardware-Reference.md](01-HDLC-Hardware-Reference.md) - Hardware constants
-- [02-HDLC-Register-Reference.md](02-HDLC-Register-Reference.md) - Register details
-- [04-HDLC-Interrupt-Handlers.md](04-HDLC-Interrupt-Handlers.md) - Interrupt processing
+- [03-Hardware-Overview.md](../learning/03-Hardware-Overview.md) - Hardware constants
+- [Register-Reference.md](Register-Reference.md) - Register details
+- [Interrupt-Reference.md](Interrupt-Reference.md) - Interrupt processing
 
 **Document Version**: 2.0 (Consolidated)  
 **Source Files**: Deep_Analysis_of_DMA_Transmit_XSSDATA.md, DMA_Send_Receive_Pseudocode.md, DMA_Bits_Detailed_Explanation.md, SINTRAN_DMA_Operations_Diagram.md, and 4 others

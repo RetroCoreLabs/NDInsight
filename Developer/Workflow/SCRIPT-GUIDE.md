@@ -737,7 +737,7 @@ OUTPUT FILE: @               % Reset to terminal
 
 ## See Also
 
-- **[SINTRAN-COMMANDS-REFERENCE.md](../SINTRAN-COMMANDS-REFERENCE.md)** - Complete SINTRAN III command reference including @CC
+- **[SINTRAN-COMMANDS-REFERENCE.md](../../Reference-Manuals/SINTRAN-COMMANDS-REFERENCE.md)** - Complete SINTRAN III command reference including @CC
 - **[COMPILER-COMMANDS-REFERENCE.md](COMPILER-COMMANDS-REFERENCE.md)** - Compiler and linker commands
 - **[LINKING-GUIDE.md](LINKING-GUIDE.md)** - Understanding the build process
 

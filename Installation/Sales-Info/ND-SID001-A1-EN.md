@@ -6,7 +6,7 @@
 
 ### High-End Computer Systems from Norsk Data
 
-![ND-5000 Series Computer](image_url_placeholder)
+[Image not included: ND-5000 Series Computer]
 
 ND  
 Norsk Data

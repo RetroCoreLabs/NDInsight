@@ -203,9 +203,9 @@ lock (deviceLock)
 ---
 
 **See Also**:
-- [02-HDLC-Register-Reference.md](02-HDLC-Register-Reference.md) - Status register bits
-- [05-HDLC-Protocol-Implementation.md](05-HDLC-Protocol-Implementation.md) - Protocol state machines
-- [06-HDLC-Emulator-Guide.md](06-HDLC-Emulator-Guide.md) - Complete implementation
+- [Register-Reference.md](Register-Reference.md) - Status register bits
+- [Protocol-Reference.md](Protocol-Reference.md) - Protocol state machines
+- [Emulator-Implementation-Guide.md](../implementation/Emulator-Implementation-Guide.md) - Complete implementation
 
 **Document Version**: 2.0 (Consolidated)  
 **Source Files**: HIINT_Deep_Analysis.md, HOINT_Deep_Analysis.md, HASTAT_Bit_Processing_Analysis.md, ACTSW_State_Analysis.md, SINTRAN_Timer_Analysis.md

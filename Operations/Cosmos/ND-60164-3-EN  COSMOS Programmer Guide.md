@@ -13767,7 +13767,7 @@ Norsk Data ND-60.164.3 EN
 
   The next expected event to occur is a response indication event (RREVrsin), which tells the client that a response has arrived. The client may now send another request, or he/she may disconnect by sending a RRPBDCRQ.
 
-![Flowchart of RR-LOW-CLIENT](image.png)
+[Image not included: Flowchart of RR-LOW-CLIENT]
 
 Fig. 2. Flowchart of RR-LOW-CLIENT
 

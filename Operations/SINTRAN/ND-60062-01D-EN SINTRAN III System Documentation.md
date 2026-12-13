@@ -549,7 +549,7 @@ Scanned by Jonny Oddene for Sintran Data © 2021
 
 # The Ring Protect System
 
-![The Ring Protect System](image-url-placeholder)
+[Image not included: The Ring Protect System]
 
 Figure 2.5 The Ring Protect System
 
@@ -1304,7 +1304,7 @@ The routines on level 10-13 use the monitor queue in order to activate the monit
 
 # Call Hierarchy for Monitor Calls
 
-![Call Hierarchy Diagram](image-link)
+[Image not included: Call Hierarchy Diagram]
 
 ## Levels
 
@@ -1410,7 +1410,7 @@ Revision D
 
 # Control Flow for Monitor Call Decoding
 
-![Control Flow Diagram](image-url)
+[Image not included: Control Flow Diagram]
 
 **Figure 3.12:** Control Flow for Monitor Call Decoding.
 
@@ -1831,7 +1831,7 @@ Revision D
 
 # Inserting a Program into a Waiting Queue
 
-![Queue Diagram](queue-diagram.png)
+[Image not included: Queue Diagram]
 
 **Figure 3.16**: Inserting a Program into a Waiting Queue
 
@@ -1871,7 +1871,7 @@ The final removal is done in the same way as for the execution queue; in fact, a
 
 # Removal of a Program from a Waiting Queue
 
-![Diagram of program removal from queue.](image-url)
+[Image not included: Diagram of program removal from queue.]
 
 Figure 3.17: Removal of a Program from a Waiting Queue.
 
@@ -2243,7 +2243,7 @@ Revision D
 
 # Program Using Three Segments
 
-![Figure 3.22: Program Using Three Segment.](data:image/*)
+[Image not included: Figure 3.22: Program Using Three Segment.]
 
 Figure 3.22 shows an example of how a program might use its segments. The private segments A and B do not overlap, segment A uses the logical address space 0 - 47 777₈, and segment B uses the address space 110 000₈ - 147 777₈.
 
@@ -2423,7 +2423,7 @@ The window mechanism makes use of
 |--------------------------|
 | buffer window | user window |
 
-![The Window Mechanism](3-54.png)
+[Image not included: The Window Mechanism]
 
 _Figure 3.27: The Window Mechanism_
 
@@ -5654,7 +5654,7 @@ Scanned by Jonny Oddene for Sintran Data © 2021
 
 # Round Robin Time Slicing
 
-![Round Robin Time Slicing Diagram](image_url)
+[Image not included: Round Robin Time Slicing Diagram]
 
 | Nodes | Arc Weight |
 |-------|------------|
@@ -6826,7 +6826,7 @@ ND-60.062.01 Rev. B
 
 Figure 4.29 shows a transition diagram between the four states depending on the input character.
 
-![Transition Diagram](nd-60_067.jpg)
+[Image not included: Transition Diagram]
 
 Figure 4.29: Transition Diagram.
 

@@ -23822,7 +23822,7 @@ _All unused wires must be connected to ground on both sides._
 
 ## Page 776
 
-![Blank Page](./images/blank-page.png)
+[Image not included: Blank Page]
 
 ---
 

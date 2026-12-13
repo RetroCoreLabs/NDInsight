@@ -4,7 +4,7 @@
 Client User Guide  
 ND-860284.1 EN  
 
-![Norsk Data Logo](image-url)  
+[Image not included: Norsk Data Logo]  
 
 ND  
 Norsk Data  

@@ -15,6 +15,15 @@
         "ABSPATH"
       ],
       "reason": "DOS and Windows paths quoted from an original Norsk Data document and an ND-OWS AUTOEXEC.BAT. They are the historical content, not paths on a developer's machine. Approved by the owner 2026-12-12."
+    },
+    {
+      "files": [
+        "Installation/Software/_templates/PRODUCT-TEMPLATE.md"
+      ],
+      "checks": [
+        "LINK"
+      ],
+      "reason": "A fill-in template. The link target <ND-XXXXXU>/README.md is the blank the writer replaces, not a page."
     }
   ]
 }

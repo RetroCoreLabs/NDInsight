@@ -132,7 +132,7 @@ not packet types:
 
 - `5DPIT = 000023` — the *"DPIT #7, Data/DMA segment"* (segment 19 in the
   SINTRAN segment table), per
-  [SINTRAN Structures/SINTRAN-STRUCTURES.md](SINTRAN%20Structures/SINTRAN-STRUCTURES.md)
+  [SINTRAN Structures/SINTRAN-STRUCTURES.md](../../SINTRAN%20Structures/SINTRAN-STRUCTURES.md)
   line 700, and the `SYMBOLS\L07\XMSG-SYMBOL-LIST.SYMB.TXT` / `K03` tables.
 
 The `5` prefix denotes the segment table, not "layer 5". The numeric match is a

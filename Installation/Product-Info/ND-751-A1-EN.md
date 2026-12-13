@@ -2,7 +2,7 @@
 
 # Hardware Distributing Systems
 
-![Photo: ND 751 Modem Rack with Modems and Power Supply](insert_description_here)
+[Image not included: Photo: ND 751 Modem Rack with Modems and Power Supply]
 
 ## Expansion System for ND 750
 - **ND 751 19” Modem Rack**

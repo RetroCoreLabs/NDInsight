@@ -823,7 +823,7 @@ This document has covered:
 
 **For additional details:**
 - **[05-ND500-PROGRAMS-SPECIAL.md](05-ND500-PROGRAMS-SPECIAL.md)** - Complete ND-500 program lifecycle and characteristics
-- **[KERNEL-ACCESS-EMULATOR.md](KERNEL-ACCESS-EMULATOR.md)** - Emulator integration
+- **[KERNEL-ACCESS-EMULATOR.md](../Emulator/KERNEL-ACCESS-EMULATOR.md)** - Emulator integration
 - **[04-MMU-CONTEXT-SWITCHING.md](04-MMU-CONTEXT-SWITCHING.md)** - MMU and PIT usage
 - **Analysis/ND500/\*.md** - Detailed NPL analysis
 

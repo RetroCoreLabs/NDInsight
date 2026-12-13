@@ -43,7 +43,7 @@ other simple `:BPUN`-shaped product in this catalog (PLANC A/B, Backup-System B)
 2. Dump the compiler reentrant. **Start address 0, restart address 1.** Source: the Program
    Description sheet for `FTN-2090I` ("FTN", NORD 10/100 FORTRAN COMPILER, PART OF ND-NUMBER
    10023K and 10033K), printed in
-   [ND-10033K FORTRAN 32 BITS FLOATING FORMAT](../../../Reference-Manuals/ND-10033K%20FORTRAN%2032%20BITS%20FLOATING%20FORMAT.md):
+   [ND-10033K FORTRAN 32 BITS FLOATING FORMAT](../../../../Reference-Manuals/ND-10033K%20FORTRAN%2032%20BITS%20FLOATING%20FORMAT.md):
    boundaries `0<76370+tables`, START ADDRESS 0, RESTART ADDRESS 1. That sheet is shared by the
    48-bit (10023K) and 32-bit (10033K) products, and the floppy file name `FTN-2090I` matches the
    sheet's revision log. Its own example is `@DUMP-REENTRANT FTN-20901,0,1,<input file>` (the

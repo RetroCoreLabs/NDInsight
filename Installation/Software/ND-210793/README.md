@@ -140,7 +140,7 @@ Full file list with destination user (the user the file must end up on):
 
 5. Rights. A copy gets the owner's default rights, not the rights of the source. The installed files use
    RWACD for all three on the programs and fonts, and `R` public with `RWACD` own on the error text files. The
-   full table is in [NOTIS-BG-DRAW-TPE-MANUAL-COPY-STEPS.md](NOTIS-BG-DRAW-TPE-MANUAL-COPY-STEPS.md). Set them
+   full table is in [NOTIS-BG-DRAW-TPE-MANUAL-COPY-STEPS.md](../NOTIS-BG-DRAW-TPE-MANUAL-COPY-STEPS.md). Set them
    with `@SET-FILE-ACCESS`. Whether the default rights are already enough is not verified.
 6. Load the programs: `@MODE (NOTIS)BG-100-DUMP-C:MODE`. It loads 8 reentrant programs
    (`BGEN0C..2C`, `PREN0C..3C`, `BGRASTC`) into free segments. Free segments are not verified on a new machine.
@@ -154,7 +154,7 @@ Full file list with destination user (the user the file must end up on):
 
 ### Test with the example charts
 
-From the ND-500 install description ([ND-210793-3-EN.md](../Installation-Description/ND-210793-3-EN.md),
+From the ND-500 install description ([ND-210793-3-EN.md](../../Installation-Description/ND-210793-3-EN.md),
 section 8 "Using the Example Files"), which names the same example files:
 
 1. Copy `BG-EX01..07` to your own user.

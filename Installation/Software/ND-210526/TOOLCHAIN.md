@@ -6,7 +6,7 @@ NOTIS-WP for ND-500 (ND-210526), ND-500, versions N08 (installed on HD00_imaged.
 
 The NOTIS word processor for the ND-500, WP-500-N08: an old-format domain (:PSEG, :DSEG, :LINK and an entry in DOMAIN-USER's DESCRIPTION-FILE) that also uses the segments of WP-DUMMY-ENCRYPT and WP-PRINT-N08. It refuses to run unless the user logged in through User Environment (ND 210518).
 
-Back to the [compiler and tool overview](../toolchain/README.md). Product page: [README.md](README.md).
+Back to the [compiler and tool overview](../toolchain/README.md).
 
 ## State
 

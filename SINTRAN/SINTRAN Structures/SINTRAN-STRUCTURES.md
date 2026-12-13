@@ -1551,7 +1551,7 @@ Sizes computed from consecutive symbol address differences in L07/SYMBOL-2-LIST:
 ## 9. ND-500 Process Descriptor
 
 The ND-500 process descriptor manages ND-500 coprocessor processes. For detailed
-documentation, see [N500DF-STRUCTURE-COMPLETE-REFERENCE.md](ND500/N500DF-STRUCTURE-COMPLETE-REFERENCE.md).
+documentation, see [N500DF-STRUCTURE-COMPLETE-REFERENCE.md](../OS/N500DF-STRUCTURE-COMPLETE-REFERENCE.md).
 
 **Entry size**: `5PRDSIZE` (referenced in PH-P2-OPPSTART.NPL line 1418 and
 5P-P2-MON60.NPL line 1566: `X+5PRDSIZE`)

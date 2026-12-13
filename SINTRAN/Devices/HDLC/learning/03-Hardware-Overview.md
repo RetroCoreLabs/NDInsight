@@ -316,9 +316,9 @@ T:=HDEV+WTTC    % Set T register to register address
 
 ## Related Documentation
 
-- **[02-HDLC-Register-Reference.md](02-HDLC-Register-Reference.md)** - Complete register map and bit definitions
-- **[03-HDLC-DMA-Operations.md](03-HDLC-DMA-Operations.md)** - DMA descriptor structure and operations
-- **[06-HDLC-Emulator-Guide.md](06-HDLC-Emulator-Guide.md)** - C# implementation guide
+- **[Register-Reference.md](../reference/Register-Reference.md)** - Complete register map and bit definitions
+- **[DMA-Reference.md](../reference/DMA-Reference.md)** - DMA descriptor structure and operations
+- **[Emulator-Implementation-Guide.md](../implementation/Emulator-Implementation-Guide.md)** - C# implementation guide
 
 ---
 

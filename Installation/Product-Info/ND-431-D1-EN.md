@@ -2,7 +2,7 @@
 
 # ND COMPUTER SYSTEMS
 
-![Photo: Band Printer](ND-logo.png)
+[Image not included: Photo: Band Printer]
 
 ## ND 431X BAND PRINTER, 600 lpm
 ## ND 458 BAND PRINTER INTERFACE

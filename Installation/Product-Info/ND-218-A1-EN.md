@@ -2,7 +2,7 @@
 
 # ND 218 Graphics Colour Plotter
 
-![Norsk Data Logo](ascii_art_placeholder_for_logo)
+[Image not included: Norsk Data Logo]
 
 ## Introduction
 

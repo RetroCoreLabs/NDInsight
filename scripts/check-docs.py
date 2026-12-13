@@ -69,6 +69,7 @@ import os
 import re
 import subprocess
 import sys
+from urllib.parse import unquote
 
 LINK = re.compile(r"(!?)\[([^\]]*)\]\(([^)]+)\)")
 
@@ -295,6 +296,8 @@ def check_links(root, path, report, config):
     # not: a drive letter sitting in a comment is still in a published file, and will be
     # uncommented by somebody one day.
     s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
+    # Nothing inside a code block is a link either: "hooks[n](context)" is C#, not Markdown.
+    s = re.sub(r"^[ \t]*(```|~~~).*?^[ \t]*\1[ \t]*$", "", s, flags=re.S | re.M)
 
     base = os.path.dirname(path)
     rel = os.path.relpath(path, root)
@@ -312,6 +315,9 @@ def check_links(root, path, report, config):
 
         if target.startswith(("http://", "https://", "#", "mailto:")):
             continue
+        # [text](<path with spaces>) is valid Markdown; the brackets are not part of the path.
+        if target.startswith("<") and target.endswith(">"):
+            target = target[1:-1]
         filepart = target.split("#", 1)[0]
         if not filepart:
             continue
@@ -330,7 +336,7 @@ def check_links(root, path, report, config):
         # already has an opinion about it.
         if re.match(r"^[A-Za-z]:[\\/]", filepart):
             continue
-        filepart = filepart.replace("%20", " ")
+        filepart = unquote(filepart)  # %20, %23 (#) and the rest, as GitHub does
         resolved = os.path.normpath(os.path.join(base, filepart))
         checked += 1
         if not os.path.exists(resolved):

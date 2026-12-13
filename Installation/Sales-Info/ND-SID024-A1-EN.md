@@ -448,7 +448,7 @@ This is achieved by appropriate layering of all the system software, including t
 
 SINTRAN and NDIX are both divided into two main parts. One part runs in the ND-5000 CPU, and the other in the ND-110 processor. In general, the clock, I/O operations and maintenance of the system are performed in the ND-110 processor, while the execution of the applications, servers and the utilities, together with the physical memory scheduling (i.e. Memory Management System) are taken care of by the main processor (ND-5000).
 
-![Diagram of System Organization](image-placeholder)
+[Image not included: Diagram of System Organization]
 
 ```
    +--------+  +---------------------+

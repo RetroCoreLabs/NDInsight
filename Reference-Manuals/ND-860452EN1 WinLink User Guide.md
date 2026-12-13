@@ -108,7 +108,7 @@ One of the most important functions of WinLink is that you can use your PC as a 
 
 ## Logging in
 
-![Notis Terminal](image.jpg)
+[Image not included: Notis Terminal]
 
 1. In **Program Manager**, under **ND Applications**, double-click on the icon for **NOTIS Terminal**.
 2. You will see a window something like this:

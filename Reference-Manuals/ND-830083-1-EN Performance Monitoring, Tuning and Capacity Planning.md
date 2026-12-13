@@ -1136,26 +1136,26 @@ Enter a period (.) or a blank space if you do not want to measure the item.
 
 |       |                                                                                  |
 |-------|----------------------------------------------------------------------------------|
-| ![Image](https://via.placeholder.com/20) | Move the column pointer (move between the columns).                  |
-| ![Image](https://via.placeholder.com/20) | FIELD                                                                                |
+| [Image] | Move the column pointer (move between the columns).                  |
+| [Image] | FIELD                                                                                |
 
 Mark the column the column pointer ("^") is placed on. That log primitive becomes "current", the column is highlighted, the corresponding screen picture for this log primitive is displayed and the cursor is placed in the correct input field.
 
 |       |                                                                                  |
 |-------|----------------------------------------------------------------------------------|
-| ![Image](https://via.placeholder.com/20) | MOVE                                                                                 |
+| [Image] | MOVE                                                                                 |
 
 Move the marked column (the current column) to the column where the column pointer is. If expand mode is on, the column will be inserted into the table without overwriting anything. You can rearrange the columns this way.
 
 |       |                                                                                  |
 |-------|----------------------------------------------------------------------------------|
-| ![Image](https://via.placeholder.com/20) | DELETE                                                                               |
+| [Image] | DELETE                                                                               |
 
 Delete the marked column. This has the same effect as typing a period or space in the corresponding input field.
 
 |       |                                                                                  |
 |-------|----------------------------------------------------------------------------------|
-| ![Image](https://via.placeholder.com/20) | JUST                                                                                 |
+| [Image] | JUST                                                                                 |
 | >> << | Justify all columns according to the current justification mode (remove empty columns). To change mode, press << or >>. The status line shows the current justification mode. |
 
 ---

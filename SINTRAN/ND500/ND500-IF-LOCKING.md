@@ -413,7 +413,7 @@ level-12 driver - see the master reference sections 7.3-7.4 and 10.3.
 
 ## Related Documentation
 
-- [ND-500 Reference Manual](../../Reference-Manuals/500/ND-05.009.4%20EN%20ND-500%20Reference%20Manual.md)
+- [ND-500 Reference Manual](../../Reference-Manuals/ND-05.009.4%20EN%20ND-500%20Reference%20Manual.md)
 - [ND-500/ND-100 Interface Comprehensive Guide](ND500-ND5000-INTERFACE-COMPREHENSIVE-GUIDE.md)
 - [SINTRAN Monitor Calls](../../Reference-Manuals/ND-860228-2-EN%20SINTRAN%20III%20Monitor%20Calls.md)
 

@@ -543,10 +543,10 @@ A:=100; T:=HDEV+WRTC; *EXR ST
 
 ## Related Documentation
 
-- **[01-HDLC-Hardware-Reference.md](01-HDLC-Hardware-Reference.md)** - Hardware specifications and constants
-- **[03-HDLC-DMA-Operations.md](03-HDLC-DMA-Operations.md)** - DMA descriptor structure
-- **[04-HDLC-Interrupt-Handlers.md](04-HDLC-Interrupt-Handlers.md)** - Interrupt processing details
-- **[06-HDLC-Emulator-Guide.md](06-HDLC-Emulator-Guide.md)** - C# implementation guide
+- **[03-Hardware-Overview.md](learning/03-Hardware-Overview.md)** - Hardware specifications and constants
+- **[DMA-Reference.md](reference/DMA-Reference.md)** - DMA descriptor structure
+- **[Interrupt-Reference.md](reference/Interrupt-Reference.md)** - Interrupt processing details
+- **[Emulator-Implementation-Guide.md](implementation/Emulator-Implementation-Guide.md)** - C# implementation guide
 
 ---
 
@@ -881,9 +881,9 @@ T:=HDEV+WTTC    % Set T register to register address
 
 ## Related Documentation
 
-- **[02-HDLC-Register-Reference.md](02-HDLC-Register-Reference.md)** - Complete register map and bit definitions
-- **[03-HDLC-DMA-Operations.md](03-HDLC-DMA-Operations.md)** - DMA descriptor structure and operations
-- **[06-HDLC-Emulator-Guide.md](06-HDLC-Emulator-Guide.md)** - C# implementation guide
+- **[Register-Reference.md](reference/Register-Reference.md)** - Complete register map and bit definitions
+- **[DMA-Reference.md](reference/DMA-Reference.md)** - DMA descriptor structure and operations
+- **[Emulator-Implementation-Guide.md](implementation/Emulator-Implementation-Guide.md)** - C# implementation guide
 
 ---
 
@@ -979,9 +979,9 @@ Bits 7-0:   COM5025 register value (direct chip control)
 ---
 
 **See Also**:
-- [01-HDLC-Hardware-Reference.md](01-HDLC-Hardware-Reference.md) - Hardware constants
-- [02-HDLC-Register-Reference.md](02-HDLC-Register-Reference.md) - Register details
-- [04-HDLC-Interrupt-Handlers.md](04-HDLC-Interrupt-Handlers.md) - Interrupt processing
+- [03-Hardware-Overview.md](learning/03-Hardware-Overview.md) - Hardware constants
+- [Register-Reference.md](reference/Register-Reference.md) - Register details
+- [Interrupt-Reference.md](reference/Interrupt-Reference.md) - Interrupt processing
 
 **Document Version**: 2.0 (Consolidated)  
 **Source Files**: Deep_Analysis_of_DMA_Transmit_XSSDATA.md, DMA_Send_Receive_Pseudocode.md, DMA_Bits_Detailed_Explanation.md, SINTRAN_DMA_Operations_Diagram.md, and 4 others
@@ -1200,9 +1200,9 @@ lock (deviceLock)
 ---
 
 **See Also**:
-- [02-HDLC-Register-Reference.md](02-HDLC-Register-Reference.md) - Status register bits
-- [05-HDLC-Protocol-Implementation.md](05-HDLC-Protocol-Implementation.md) - Protocol state machines
-- [06-HDLC-Emulator-Guide.md](06-HDLC-Emulator-Guide.md) - Complete implementation
+- [Register-Reference.md](reference/Register-Reference.md) - Status register bits
+- [Protocol-Reference.md](reference/Protocol-Reference.md) - Protocol state machines
+- [Emulator-Implementation-Guide.md](implementation/Emulator-Implementation-Guide.md) - Complete implementation
 
 **Document Version**: 2.0 (Consolidated)  
 **Source Files**: HIINT_Deep_Analysis.md, HOINT_Deep_Analysis.md, HASTAT_Bit_Processing_Analysis.md, ACTSW_State_Analysis.md, SINTRAN_Timer_Analysis.md
@@ -1409,9 +1409,9 @@ CHECK_STATUS
 ---
 
 **See Also**:
-- [01-HDLC-Hardware-Reference.md](01-HDLC-Hardware-Reference.md) - X.21 protocol details
-- [04-HDLC-Interrupt-Handlers.md](04-HDLC-Interrupt-Handlers.md) - State machine implementation
-- [06-HDLC-Emulator-Guide.md](06-HDLC-Emulator-Guide.md) - Complete C# implementation
+- [03-Hardware-Overview.md](learning/03-Hardware-Overview.md) - X.21 protocol details
+- [Interrupt-Reference.md](reference/Interrupt-Reference.md) - State machine implementation
+- [Emulator-Implementation-Guide.md](implementation/Emulator-Implementation-Guide.md) - Complete C# implementation
 
 **Document Version**: 2.0 (Consolidated)  
 **Source Files**: SINTRAN_HDLC_Complete_Pseudocode.md, SINTRAN_HDLC_Pseudocode.md, LAPB_vs_X25_Protocol_Handling.md, PAD_Connection_Deep_Analysis.md, HDLC_Variable_Reference.md, SINTRAN_Variable_Name_Analysis.md

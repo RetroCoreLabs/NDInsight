@@ -27,7 +27,7 @@ reconstructed byte-for-byte from a captured RetroCore trace.
   [SCSI-TRACE-HOWTO.md](SCSI-TRACE-HOWTO.md) (what a healthy transaction looks like),
   [SCSI-ENTER-DIRECTORY-COMPLETE.md](SCSI-ENTER-DIRECTORY-COMPLETE.md) (the cause, found later),
   [scsi-open-last-block-read.md](scsi-open-last-block-read.md),
-  [scsi-mount-geometry.md](scsi-mount-geometry.md).
+  [scsi-mount-geometry.md](../../Filesystem/code-logic/scsi-mount-geometry.md).
 
 **One-line result of the run (VERIFIED):** the mount is **not a hang**. SINTRAN issues exactly
 three SCSI commands - `INQUIRY`, `READ CAPACITY`, `READ_6 lba=129311` (the LAST block) - the last
@@ -265,7 +265,7 @@ Same select/IDENTIFY/command handshake. The CDB this time is
 CAPACITY just returned** - SINTRAN reads the *last* block of the device, not block 0
 (INFERRED: the driver copies the READ-CAPACITY last-LBA straight into the READ_6 CDB; consistent
 with [scsi-open-last-block-read.md](scsi-open-last-block-read.md) and
-[scsi-mount-geometry.md](scsi-mount-geometry.md), which call this the control-record read (function-42 connect), not a capacity
+[scsi-mount-geometry.md](../../Filesystem/code-logic/scsi-mount-geometry.md), which call this the control-record read (function-42 connect), not a capacity
 leak). `readBlock lba=129311` returns `08 00 54 D9 80 00 00 00 ... 01 F9 1F ...` (the checksummed
 area/layout table). This 1024-byte block DMAs **in** to word address `0x04C600`
 (`WHMAR=0x0004`, `WLMAR=0xC600`, `WTC2=0x0004`, `WTCL=0x0400` = 1024 bytes). MAR advances from

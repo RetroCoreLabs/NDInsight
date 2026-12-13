@@ -482,10 +482,10 @@ A:=100; T:=HDEV+WRTC; *EXR ST
 
 ## Related Documentation
 
-- **[01-HDLC-Hardware-Reference.md](01-HDLC-Hardware-Reference.md)** - Hardware specifications and constants
-- **[03-HDLC-DMA-Operations.md](03-HDLC-DMA-Operations.md)** - DMA descriptor structure
-- **[04-HDLC-Interrupt-Handlers.md](04-HDLC-Interrupt-Handlers.md)** - Interrupt processing details
-- **[06-HDLC-Emulator-Guide.md](06-HDLC-Emulator-Guide.md)** - C# implementation guide
+- **[03-Hardware-Overview.md](../learning/03-Hardware-Overview.md)** - Hardware specifications and constants
+- **[DMA-Reference.md](DMA-Reference.md)** - DMA descriptor structure
+- **[Interrupt-Reference.md](Interrupt-Reference.md)** - Interrupt processing details
+- **[Emulator-Implementation-Guide.md](../implementation/Emulator-Implementation-Guide.md)** - C# implementation guide
 
 ---
 

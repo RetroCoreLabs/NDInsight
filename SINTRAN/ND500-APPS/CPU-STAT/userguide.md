@@ -90,7 +90,7 @@ Verified 2026-07-31 in the `nd500x` C emulator: [verified]
 - Because it never reads, **device 0 (command buffer) vs device 1 (terminal)
   does not apply to this program** — see the shared note on the two input
   devices in
-  [`ND500UC:docs\DOM-PROGRAM-IO-REFERENCE.md`](../../../../../ND500UC/docs/DOM-PROGRAM-IO-REFERENCE.md)
+  `docs/DOM-PROGRAM-IO-REFERENCE.md` in the ND500UC repository
   section 3. Typing anything after `CPU-STAT` on the command line is simply
   ignored. [inferred — no code path consumes it]
 

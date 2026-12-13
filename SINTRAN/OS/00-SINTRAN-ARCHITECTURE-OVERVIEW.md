@@ -896,7 +896,7 @@ This overview document provides the foundation. Detailed information is in these
 
 | Document | Purpose |
 |----------|---------|
-| [README-NEW-DOCUMENTATION.md](README-NEW-DOCUMENTATION.md) | Overview of new documentation |
+| `README-NEW-DOCUMENTATION.md` (not in this repository) | Overview of new documentation |
 
 ### Developer Guides
 

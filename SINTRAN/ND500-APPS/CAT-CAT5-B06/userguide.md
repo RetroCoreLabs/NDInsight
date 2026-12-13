@@ -96,7 +96,7 @@ completion. [verified]
   317B yaml: "prints its banner and 'Cat-500:' prompt, then reads commands
   via 503B DVINST"] Whether that read is device 0 or device 1 in a given run
   is not separately measured here — see the general two-device rule in
-  [`ND500UC:docs\DOM-PROGRAM-IO-REFERENCE.md`](../../../../../ND500UC/docs/DOM-PROGRAM-IO-REFERENCE.md)
+  `docs/DOM-PROGRAM-IO-REFERENCE.md` in the ND500UC repository
   section 3. [OPEN]
 - Direct invocation by typing the bare name `CAT-CAT5-B06` at the `@` prompt
   is possible in principle but is not the intended interface (unchanged

@@ -367,7 +367,7 @@ Each device and host adapter has a unique SCSI identification (ID) number set by
 
 The SCSI filestore cabinet can hold up to two magnetic tape drives, or six optical disk drives, or twelve hard disk drives, or any combination of the above. The devices are connected to two SCSI bus cables in the rear of the cabinet. The two cables may be joined to form one bus by connecting the upper ends of the two cables, but no more than eight devices and host adapters may be connected to one bus.
 
-![SCSI Filestore cabinet](insert-image-link-here)
+[Image not included: SCSI Filestore cabinet]
 
 ---
 
@@ -751,7 +751,7 @@ I'm sorry, it seems the page is blank aside from some footer information. If you
 
 The 5¼-inch WREN IV magnetic disk drive exists in two versions, the ND-110396 single-ended SCSI version used in the ND-5000ES C and the ND-110328 differential SCSI version used in the filestore cabinets. Both versions have 9 data surfaces, an average seek time of 16.5 milliseconds, average latency of 8.3 milliseconds and a 9-15 Mbits/second transfer rate (4 Mbytes/second bursts). No operator maintenance or other scheduled maintenance is required.
 
-![WREN IV disk drive](image_placeholder.png)
+[Image not included: WREN IV disk drive]
 
 ---
 
@@ -1277,7 +1277,7 @@ You can protect existing data on the cartridge by turning the write-protect plug
 
 |         |         |
 |---------|---------|
-| ![Write-protect plug icon](data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=) | ![Write-protect plug icon](data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=) |
+| [Image: Write-protect plug icon] | [Image: Write-protect plug icon] |
 | Writing permitted | Writing prohibited |
 
 *Write-protect plug*
@@ -1314,7 +1314,7 @@ The drive is designed so that the cartridge can be loaded in only one orientatio
 
 3. Move the head loading lever as far down as it goes.
 
-![Inserting the cartridge](attachment.jpg)
+[Image not included: Inserting the cartridge]
 
 *DOMINO SCSI Operator Guide*  
 *ND-814009.1EN*
@@ -1385,7 +1385,7 @@ Also check that the write-protect tab on the cartridge is set to match the desir
 
 | Write allowed | Protect from erasure |
 |---------------|----------------------|
-| ![Write Protect Tab](source) | ![Write Protect Tab](source) |
+| [Image: Write Protect Tab] | [Image: Write Protect Tab] |
 
 ## Fill in the Label
 
@@ -1397,7 +1397,7 @@ Press the unload switch to open the drive door. If there is already a cartridge 
 
 | Unload switch | Unload switch |
 |---------------|---------------|
-| ![Unload Switch](source) | ![Unload Switch](source) |
+| [Image: Unload Switch] | [Image: Unload Switch] |
 
 DOMINO SCSI Operator Guide  
 ND-814009.1.EN
@@ -1410,13 +1410,13 @@ ND-814009.1.EN
 
 Insert the cartridge with the label side to the right and the cartridge lid facing towards the drive.
 
-![Inserting the cartridge](image)
+[Image not included: Inserting the cartridge]
 
 # Close Door
 
 Gently close the drive door. The tape cartridge is loaded automatically. After about 30 seconds, the green LED comes on, indicating that the tape drive is ready for operation.
 
-![Closing door](image)
+[Image not included: Closing door]
 
 DOMINO SCSI Operator Guide  
 ND-814009.1EN
@@ -1429,7 +1429,7 @@ ND-814009.1EN
 
 When the backup is finished, start the unload procedure by pressing the unload switch. The green LED now turns off. After rewinding the tape (can take a few minutes, depending on the length of the tape used), the tape drive unloads the tape cartridge.
 
-![Removing cartridge](image.png)
+[Image not included: Removing cartridge]
 
 ## If the cartridge does not unload
 

@@ -1991,7 +1991,7 @@ If an error occurs during transmission, the following is reported:
 
 # Chapter 3 DOMINO Monitor
 
-![Diagram](image.png)
+[Image not included: Diagram]
 
 ---
 
@@ -3624,7 +3624,7 @@ is ─► <routine name>
 
 Each file name in the LOAD LIST command is converted to one load command for the linkage loader. Between the load commands the user can insert anything he wants by using the INSERT command.
 
-![Figure 15. DOMINOS configuration. LOAD LIST](image_placeholder)
+[Image not included: Figure 15. DOMINOS configuration. LOAD LIST]
 
 ## INSERT
 
@@ -3634,7 +3634,7 @@ The optional INSERT statement is used in connection with LOAD LIST and the SKIP 
 | ----- |
 | The use of INSERT statements can result in incompatibility when larger changes in the generated mode file structure are introduced with a new version of the configurator. |
 
-![Figure 16. DOMINOS configuration. INSERT](image_placeholder)
+[Image not included: Figure 16. DOMINOS configuration. INSERT]
 
 ---
 
@@ -6583,7 +6583,7 @@ _Figure 27. Message buffer layout in bufferarea_
 
 ## 7.4.1 NUCLEUS call sequence - an example
 
-![Figure 28. Creating ports and names in NUCLEUS](figure28.png)
+[Image not included: Figure 28. Creating ports and names in NUCLEUS]
 
 1. Process A (server) creates a port (nkCrePort), and assigns a name to it (nkCreName).
 2. Process B (client) creates a port (nkCrePort).
@@ -7268,7 +7268,7 @@ The error status identifying the cause of the error is sent to the Processor Man
 
 # Chapter 9: Error Handling in NUCLEUS
 
-![Figure 35. Error in NUCLEUS](image-url)
+[Image not included: Figure 35. Error in NUCLEUS]
 
 | Component            | Description                    |
 |----------------------|--------------------------------|

@@ -2,7 +2,7 @@
 
 # ND Computer Systems
 
-![Photo: Printer with Acoustic Cover](image)
+[Image not included: Photo: Printer with Acoustic Cover]
 
 ## ND 232 TEXT PRINTER
 Diablo 1650 for RS 232 Interface

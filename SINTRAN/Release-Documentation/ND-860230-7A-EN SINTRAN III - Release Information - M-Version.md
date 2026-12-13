@@ -8,7 +8,7 @@ ND-860230EN7A
 
 ---
 
-![NorskData Logo](ND-Logo.png)
+[Image not included: NorskData Logo]
 
 Scanned by Jonny Oddene for Sintran Data © 2021.
 

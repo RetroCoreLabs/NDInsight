@@ -79,7 +79,7 @@ NOTIS-WP together with the user interface part of NOTIS-DS (Document Storage) an
 
 The MS-DOS 3.1 operating system running on the Intel 80286 is delivered with the system, including MS-WINDOWS and Desktop Application Package. A file-exchange function is embedded in the ND version of the MD-DOS, allowing files to be accessed from either environment.
 
-![Photo: The ND-Butterfly Workstation adds to your computing resources.](image-placeholder)
+[Image not included: Photo: The ND-Butterfly Workstation adds to your computing resources.]
 
 The keyboard and the monitor are the same as for the ND-BUTTERFLY range, giving ND-NOTIS functionality with IBM compatibility.
 

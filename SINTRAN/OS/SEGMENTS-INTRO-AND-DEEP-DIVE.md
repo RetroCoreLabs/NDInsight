@@ -1736,5 +1736,5 @@ These are **pointers** stored in identity-mapped memory. SEGST contains the offs
 - [RT Segments and SEGFIL](../OS/11-RT-SEGMENTS-AND-SEGFIL.md) -- Higher-level SEGFIL overview
 - [Page Fault Handler](../OS/16-PAGE-FAULT-HANDLER.md) -- Additional page fault flow details
 - [MMU Context Switching](../OS/04-MMU-CONTEXT-SWITCHING.md) -- MMU/PCR fundamentals (prerequisite)
-- [SINTRAN Internal Structures](../SINTRAN-STRUCTURES.md) -- Verified data structures reference (segment table, core map, LDXTX/LDATX, PCR format)
+- [SINTRAN Internal Structures](../SINTRAN%20Structures/SINTRAN-STRUCTURES.md) -- Verified data structures reference (segment table, core map, LDXTX/LDATX, PCR format)
 - [SINTRAN III Release History](../Release-Documentation/SINTRAN-III-Release-History.md) -- Version evolution J through N (PITs, segment limits, swapper, monitor calls)
