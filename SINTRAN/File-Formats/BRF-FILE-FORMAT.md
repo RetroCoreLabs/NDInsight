@@ -12,7 +12,7 @@ ND Relocating Loader, the Real Time Loader and the BRF Editor. Default file type
 **Validation:** every structural claim below marked VERIFIED was checked byte-by-byte
 against two real BRF files (PLANC compiler output, ENCOS error modules,
 `Installation/Communication/Ethernet/x/encos-err-i-b01.brf` and `encos-err-ii-b01.brf`).
-See [Validation Against Real Files](#validation-against-real-files) at the end.
+See [Validation Against Real Files](#9-validation-against-real-files) at the end.
 
 Related: [PROG-FILE-FORMAT.md](PROG-FILE-FORMAT.md) - the executable format the loader
 produces from BRF input.

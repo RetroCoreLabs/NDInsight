@@ -19,274 +19,274 @@
 
 | Octal | Name | Short Name | Description |
 |-------|------|------------|-------------|
-| [0B](#0b-exitfromprogram-leave) | [ExitFromProgram](#0b-exitfromprogram-leave) | LEAVE | Terminates the program. Returns to SINTRAN III. Batch jobs c... |
-| [1B](#1b-inbyte-inbt) | [InByte](#1b-inbyte-inbt) | INBT | Reads one byte from a character device, e.g. a terminal or a... |
-| [2B](#2b-outbyte-outbt) | [OutByte](#2b-outbyte-outbt) | OUTBT | Writes one byte to a character device, e.g. a terminal or an... |
-| [3B](#3b-setecho-echom) | [SetEcho](#3b-setecho-echom) | ECHOM | When you press a key on the terminal, a character is normall... |
-| [4B](#4b-setbreak-brkm) | [SetBreak](#4b-setbreak-brkm) | BRKM | Sets the break characters for a terminal. Normally, a progra... |
-| [5B](#5b-readscratchfile-rdisk) | [ReadScratchFile](#5b-readscratchfile-rdisk) | RDISK | Reads randomly from the scratch file. One block is transferr... |
-| [6B](#6b-writescratchfile-wdisk) | [WriteScratchFile](#6b-writescratchfile-wdisk) | WDISK | Writes randomly to the scratch file. One block is transferre... |
-| [7B](#7b-readblock-rpage) | [ReadBlock](#7b-readblock-rpage) | RPAGE | Reads randomly from a file. You read one block at a time. Th... |
-| [10B](#10b-writeblock-wpage) | [WriteBlock](#10b-writeblock-wpage) | WPAGE | Writes randomly to a file. You write one block at a time. Th... |
-| [11B](#11b-getbasictime-time) | [GetBasicTime](#11b-getbasictime-time) | TIME | **Time**... |
-| [12B](#12b-setcommandbuffer-setcm) | [SetCommandBuffer](#12b-setcommandbuffer-setcm) | SETCM | Transfers a string to the command buffer. The command buffer... |
-| [13B](#13b-clearinbuffer-cibuf) | [ClearInBuffer](#13b-clearinbuffer-cibuf) | CIBUF | Clears a device input buffer. Input from character devices, ... |
-| [14B](#14b-clearoutbuffer-cobuf) | [ClearOutBuffer](#14b-clearoutbuffer-cobuf) | COBUF | Clears a device output buffer. Output to character devices, ... |
-| [15B](#15b-setup-setup) | [SETUP](#15b-setup-setup) | SETUP | Not in the Monitor Calls manual (ND-860228.2 EN). From an ND... |
-| [16B](#16b-getterminaltype-mgtty) | [GetTerminalType](#16b-getterminaltype-mgtty) | MGTTY | Gets the terminal type. The terminal type tells SINTRAN III ... |
-| [17B](#17b-setterminaltype-mstty) | [SetTerminalType](#17b-setterminaltype-mstty) | MSTTY | Sets the type of a terminal. The terminal type tells SINTRAN... |
-| [20B](#20b-wci-wci) | [WCI](#20b-wci-wci) | WCI | The manual (section 2.14) gives only the short name WCI. Fro... |
-| [21B](#21b-inupto8bytes-m8inb) | [InUpTo8Bytes](#21b-inupto8bytes-m8inb) | M8INB | See also In8Bytes, InByte, InString, In4x2Bytes, and Out8Byt... |
-| [22B](#22b-outupto8bytes-m8out) | [OutUpTo8Bytes](#22b-outupto8bytes-m8out) | M8OUT | Writes up to 8 characters to a device, e.g. a terminal or an... |
-| [23B](#23b-in8bytes-b8inb) | [In8Bytes](#23b-in8bytes-b8inb) | B8INB | Reads 8 bytes from a device. The input is fast, but the moni... |
-| [24B](#24b-out8bytes-b8out) | [Out8Bytes](#24b-out8bytes-b8out) | B8OUT | Writes 8 bytes to a character device, e.g. a terminal. All 8... |
-| [25B](#25b-setposition) | [SetPosition](#25b-setposition) |  | Not in the Monitor Calls manual (ND-860228.2 EN) nor in its ... |
-| [26B](#26b-getlastbyte-lastc) | [GetLastByte](#26b-getlastbyte-lastc) | LASTC | Gets the last character typed on a terminal. The monitor cal... |
-| [27B](#27b-getrtdescr-rtdsc) | [GetRTDescr](#27b-getrtdescr-rtdsc) | RTDSC | Reads an RT description. The RT description contains various... |
-| [30B](#30b-getownrtaddress-getrt) | [GetOwnRTAddress](#30b-getownrtaddress-getrt) | GETRT | Gets the address of the calling program's RT description. Ba... |
-| [31B](#31b-ioinstruction-exiox) | [IOInstruction](#31b-ioinstruction-exiox) | EXIOX | Executes an IOX machine instruction. The IOX instruction han... |
-| [32B](#32b-outmessage-msg) | [OutMessage](#32b-outmessage-msg) | MSG | Writes a message to the user's terminal. This is convenient ... |
-| [33B](#33b-altpagetable-alton) | [AltPageTable](#33b-altpagetable-alton) | ALTON | Switches page table. Each page table allows you to access 12... |
-| [34B](#34b-normalpagetable-altoff) | [NormalPageTable](#34b-normalpagetable-altoff) | ALTOFF | Sets the alternative page table equal to the normal page tab... |
-| [35B](#35b-outnumber-iout) | [OutNumber](#35b-outnumber-iout) | IOUT | Writes a number to the user's terminal. The number can be ou... |
-| [36B](#36b-nowaitswitch-nowt) | [NoWaitSwitch](#36b-nowaitswitch-nowt) | NOWT | Switches No Wait on and off. No Wait is useful for input fro... |
-| [37B](#37b-readadchannel-airdw) | [ReadADChannel](#37b-readadchannel-airdw) | AIRDW | Reads an analog to digital channel.... |
-| [40B](#40b-closespoolingfile-spclo) | [CloseSpoolingFile](#40b-closespoolingfile-spclo) | SPCLO | Appends an opened file to a spooling queue. You specify a te... |
-| [41B](#41b-readobjectentry-robje) | [ReadObjectEntry](#41b-readobjectentry-robje) | ROBJE | Gets information about an opened file. An object entry descr... |
-| [42B](#42b-openfrombuffer) | [OpenFromBuffer](#42b-openfrombuffer) |  | Not in the Monitor Calls manual (ND-860228.2 EN); named here... |
-| [43B](#43b-closefile-close) | [CloseFile](#43b-closefile-close) | CLOSE | Closes one or more files. Files must be opened before they a... |
-| [44B](#44b-getuserentry-ruser) | [GetUserEntry](#44b-getuserentry-ruser) | RUSER | Gets information about a user. The user entry in the directo... |
-| [45B](#45b-gettypering-gtypr) | [GetTypeRing](#45b-gettypering-gtypr) | GTYPR | Return file/device information for a unit. Given an open-fil... |
-| [46B](#46b-getbreakpointinfo-gbrk) | [GetBreakpointInfo](#46b-getbreakpointinfo-gbrk) | GBRK | ND-100 debug monitor call: get information on a debug breakp... |
-| [47B](#47b-setbreakpoint-sbrk) | [SetBreakpoint](#47b-setbreakpoint-sbrk) | SBRK | ND-100 debug monitor call: start a program to be debugged / ... |
-| [50B](#50b-openfile-open) | [OpenFile](#50b-openfile-open) | OPEN | Opens a file. You cannot access a file before you open it. S... |
-| [51B](#51b-dmacbreakpoint-dmac) | [DMACBreakpoint](#51b-dmacbreakpoint-dmac) | DMAC | ND-100 debug monitor call: assembly (DMAC) breakpoints (manu... |
-| [52B](#52b-terminalmode-termo) | [TerminalMode](#52b-terminalmode-termo) | TERMO | Selects various terminal functions. You may stop output on f... |
-| [53B](#53b-getsegmententry-rsegm) | [GetSegmentEntry](#53b-getsegmententry-rsegm) | RSEGM | Gets information about a segment in the ND-100. The monitor ... |
-| [54B](#54b-deletefile-mdlfi) | [DeleteFile](#54b-deletefile-mdlfi) | MDLFI | Deletes a file. The pages of the file are released.... |
-| [55B](#55b-getspoolingentry-rsqpe) | [GetSpoolingEntry](#55b-getspoolingentry-rsqpe) | RSQPE | Gets the next spooling queue entry, that is, the next file t... |
-| [56B](#56b-setuserparam-paset) | [SetUserParam](#56b-setuserparam-paset) | PASET | Sets information about a background program. Use GetUserPara... |
-| [57B](#57b-getuserparam-pagei) | [GetUserParam](#57b-getuserparam-pagei) | PAGEI | Gets information about why the last program terminated. Ther... |
-| [60B](#60b-n500m-nd500function) | [N500M](#60b-n500m-nd500function) | ND500Function | ND-500 Monitor Function - The primary way ND-100 programs co... |
-| [61B](#61b-memoryallocation-fixc5) | [MemoryAllocation](#61b-memoryallocation-fixc5) | FIXC5 | Fixes or unfixes ND-100 segments to be used by the ND-500 Mo... |
-| [62B](#62b-getbytesinfile-rmax) | [GetBytesInFile](#62b-getbytesinfile-rmax) | RMAX | Gets the number of bytes in a file. Only the bytes containin... |
-| [63B](#63b-in4x2bytes-b41nw) | [In4x2Bytes](#63b-in4x2bytes-b41nw) | B41NW | Reads 8 bytes from a word-oriented or character-oriented dev... |
-| [64B](#64b-warningmessage-ermsg) | [WarningMessage](#64b-warningmessage-ermsg) | ERMSG | Outputs a file system error message. Appendix A shows the me... |
-| [65B](#65b-errormessage-qerms) | [ErrorMessage](#65b-errormessage-qerms) | QERMS | Displays a file system error message. Appendix A shows the m... |
-| [66B](#66b-inbufferspace-isize) | [InBufferSpace](#66b-inbufferspace-isize) | ISIZE | Gets the current number of bytes in the input buffer. Termin... |
-| [67B](#67b-outbufferspace-osize) | [OutBufferSpace](#67b-outbufferspace-osize) | OSIZE | Gets the number of free bytes in the output buffer (number o... |
-| [70B](#70b-callcommand-commnd) | [CallCommand](#70b-callcommand-commnd) | COMMND | Executes a SINTRAN III command from a program. The program t... |
-| [71B](#71b-disableescape-descf) | [DisableEscape](#71b-disableescape-descf) | DESCF | The ESCAPE key on the terminal normally terminates a program... |
-| [72B](#72b-enableescape-eescf) | [EnableEscape](#72b-enableescape-eescf) | EESCF | Enables the ESCAPE key on the terminal. The ESCAPE key norma... |
-| [73B](#73b-setmaxbytes-smax) | [SetMaxBytes](#73b-setmaxbytes-smax) | SMAX | Sets the value of the maximum byte pointer in an opened file... |
-| [74B](#74b-setstartbyte-setbt) | [SetStartByte](#74b-setstartbyte-setbt) | SETBT | Sets the next byte to be read or written in an opened mass-s... |
-| [75B](#75b-getstartbyte-reabt) | [GetStartByte](#75b-getstartbyte-reabt) | REABT | Gets the number of the next byte to access in a file. The by... |
-| [76B](#76b-setblocksize-setbs) | [SetBlockSize](#76b-setblocksize-setbs) | SETBS | Sets the block size of an opened file. Monitor calls which r... |
-| [77B](#77b-setstartblock-setbl) | [SetStartBlock](#77b-setstartblock-setbl) | SETBL | Sets the next block to be read or written in an opened file.... |
-| [100B](#100b-startrtprogram-rt) | [StartRTProgram](#100b-startrtprogram-rt) | RT | Starts an RT program. The program is moved to the execution ... |
-| [101B](#101b-delaystart-set) | [DelayStart](#101b-delaystart-set) | SET | Starts an RT program after a specified time. The RT program ... |
-| [102B](#102b-startuptime-abset) | [StartupTime](#102b-startuptime-abset) | ABSET | Starts an RT program at a specified time of the day. The RT ... |
-| [103B](#103b-startupinterval-intv) | [StartupInterval](#103b-startupinterval-intv) | INTV | Prepares an RT program for periodic execution. The interval ... |
-| [104B](#104b-suspendprogram-hold) | [SuspendProgram](#104b-suspendprogram-hold) | HOLD | Suspends the execution of your program for a given time. The... |
-| [105B](#105b-stoprtprogram-abort) | [StopRTProgram](#105b-stoprtprogram-abort) | ABORT | Stops an RT program. It is removed from the time or executio... |
-| [106B](#106b-startoninterrupt-conct) | [StartOnInterrupt](#106b-startoninterrupt-conct) | CONCT | StartOnInterrupt connects an RT program to interrupts from a... |
-| [107B](#107b-nointerruptstart-dscnt) | [NoInterruptStart](#107b-nointerruptstart-dscnt) | DSCNT | StartOnInterrupt connects an RT program to interrupts from a... |
-| [110B](#110b-setrtpriority-prior) | [SetRTPriority](#110b-setrtpriority-prior) | PRIOR | Sets the priority of an RT program. RT programs may be given... |
-| [111B](#111b-setclock-updat) | [SetClock](#111b-setclock-updat) | UPDAT | Gives new values to the computer's clock and calendar. If th... |
-| [112B](#112b-adjustclock-cladj) | [AdjustClock](#112b-adjustclock-cladj) | CLADJ | Sets the computer's clock (i.e. the current system time) for... |
-| [113B](#113b-getcurrenttime-clock) | [GetCurrentTime](#113b-getcurrenttime-clock) | CLOCK | Gets the current system time and date.... |
-| [114B](#114b-gettimeused-tused) | [GetTimeUsed](#114b-gettimeused-tused) | TUSED | Gets the time you have used the CPU since you logged in. In ... |
-| [115B](#115b-fixscattered-fix) | [FixScattered](#115b-fixscattered-fix) | FIX | Place a segment in physical memory. Its pages will no longer... |
-| [116B](#116b-unfixsegment-unfix) | [UnfixSegment](#116b-unfixsegment-unfix) | UNFIX | Releases a fixed segment and removes it from the Page Index ... |
-| [117B](#117b-readfromfile-rfile) | [ReadFromFile](#117b-readfromfile-rfile) | RFILE | Reads any number of bytes from a file. The read operation mu... |
-| [120B](#120b-writetofile-wfile) | [WriteToFile](#120b-writetofile-wfile) | WFILE | Writes any number of bytes to a file. The read operation mus... |
-| [121B](#121b-awaitfiletransfer-waitf) | [AwaitFileTransfer](#121b-awaitfiletransfer-waitf) | WAITF | Checks that a data transfer to or from a mass-storage file i... |
-| [122B](#122b-reserveresource-resrv) | [ReserveResource](#122b-reserveresource-resrv) | RESRV | Reserves a device or file for your program only. You release... |
-| [123B](#123b-releaseresource-reles) | [ReleaseResource](#123b-releaseresource-reles) | RELES | Releases a reserved device or file. The resource can then be... |
-| [124B](#124b-forcereserve-prsrv) | [ForceReserve](#124b-forcereserve-prsrv) | PRSRV | Reserves a device for an RT program other than that which is... |
-| [125B](#125b-forcerelease-prlrs) | [ForceRelease](#125b-forcerelease-prlrs) | PRLRS | Releases a device reserved by an RT program other than that ... |
-| [126B](#126b-exactdelaystart-dset) | [ExactDelayStart](#126b-exactdelaystart-dset) | DSET | Sets an RT program to start after a given period. It is then... |
-| [127B](#127b-exactstartup-dabst) | [ExactStartup](#127b-exactstartup-dabst) | DABST | Starts an RT program at a specific time. The time is given i... |
-| [130B](#130b-exactinterval-dintv) | [ExactInterval](#130b-exactinterval-dintv) | DINTV | Prepares an RT program for periodic execution. The interval ... |
-| [131B](#131b-datatransfer-abstr) | [DataTransfer](#131b-datatransfer-abstr) | ABSTR | Transfers data between physical memory and a mass-storage de... |
-| [132B](#132b-jumptosegment-mcall) | [JumpToSegment](#132b-jumptosegment-mcall) | MCALL | Calls a routine on another segment in the ND-100. You can di... |
-| [133B](#133b-exitfromsegment-mexit) | [ExitFromSegment](#133b-exitfromsegment-mexit) | MEXIT | Exchanges one or both current segments. Commonly used to ret... |
-| [134B](#134b-exitrtprogram-rtext) | [ExitRTProgram](#134b-exitrtprogram-rtext) | RTEXT | Terminates the calling RT or background program. Releases al... |
-| [135B](#135b-waitforrestart-rtwt) | [WaitForRestart](#135b-waitforrestart-rtwt) | RTWT | Sets the RT program in a waiting state. It is restarted by S... |
-| [136B](#136b-enablertstart-rton) | [EnableRTStart](#136b-enablertstart-rton) | RTON | RTON RT programs cannot be started after DisableRTStart has ... |
-| [137B](#137b-disablertstart-rtoff) | [DisableRTStart](#137b-disablertstart-rtoff) | RTOFF | Disables start of RT programs. No RT program can be started ... |
-| [140B](#140b-reservationinfo-whdev) | [ReservationInfo](#140b-reservationinfo-whdev) | WHDEV | Checks that a device is not reserved. If it is reserved, you... |
-| [141B](#141b-devicecontrol-ioset) | [DeviceControl](#141b-devicecontrol-ioset) | IOSET | Sets control information for a character device, e.g. a term... |
-| [142B](#142b-toerrordevice-ermon) | [ToErrorDevice](#142b-toerrordevice-ermon) | ERMON | Outputs a user-defined, real-time error. The error message i... |
-| [143B](#143b-executioninfo-rsio) | [ExecutionInfo](#143b-executioninfo-rsio) | RSIO | Gets information about the execution of the calling program.... |
-| [144B](#144b-devicefunction-magtp) | [DeviceFunction](#144b-devicefunction-magtp) | MAGTP | Performs various operations on floppy disks, magnetic tapes,... |
-| [146B](#146b-privinstruction-ipriv) | [PrivInstruction](#146b-privinstruction-ipriv) | IPRIV | Executes a privileged machine instruction on the ND-100. Pri... |
-| [147B](#147b-camacfunction-camac) | [CAMACFunction](#147b-camacfunction-camac) | CAMAC | Operates the CAMAC, i.e. executes the NAF register. CAMAC is... |
-| [150B](#150b-camacglregister-gl) | [CAMACGLRegister](#150b-camacglregister-gl) | GL | Read the CAMAC GL (Graded LAM - "look at me") register or th... |
-| [151B](#151b-getrtaddress-grtda) | [GetRTAddress](#151b-getrtaddress-grtda) | GRTDA | Gets the address of an RT description. You specify the name ... |
-| [152B](#152b-getrtname-grtna) | [GetRTName](#152b-getrtname-grtna) | GRTNA | Gets the name of an RT program. You specify the RT descripti... |
-| [153B](#153b-camacioinstruction-ioxn) | [CAMACIOInstruction](#153b-camacioinstruction-ioxn) | IOXN | Executes a single IOX instruction for CAMAC. See under CAMAC... |
-| [154B](#154b-assigncamaclam-assig) | [AssignCAMACLAM](#154b-assigncamaclam-assig) | ASSIG | Assigns a graded LAM in the CAMAC identification table to a ... |
-| [155B](#155b-graphicfunction-graph) | [GraphicFunction](#155b-graphicfunction-graph) | GRAPH | Executes various functions on a graphic peripheral, such as ... |
-| [157B](#157b-segmenttopagetable-entsg) | [SegmentToPageTable](#157b-segmenttopagetable-entsg) | ENTSG | Enters a routine as a direct task or as a device driver, and... |
-| [160B](#160b-fixcontiguous-fixc) | [FixContiguous](#160b-fixcontiguous-fixc) | FIXC | Places a segment in physical memory. Its pages will no longe... |
-| [161B](#161b-instring-instr) | [InString](#161b-instring-instr) | INSTR | Reads a string of characters from a peripheral device, e.g. ... |
-| [162B](#162b-outstring-outst) | [OutString](#162b-outstring-outst) | OUTST | Writes a string of characters to a peripheral file, e.g., a ... |
-| [163B](#163b-awaitrequest-wrqi) | [AwaitRequest](#163b-awaitrequest-wrqi) | WRQI | Wait for a request via ND-Net (manual section 2.14, short na... |
-| [164B](#164b-savesegment-wseg) | [SaveSegment](#164b-savesegment-wseg) | WSEG | Saves a segment in the ND-100. All pages in physical memory ... |
-| [165B](#165b-getinregisters-diw) | [GetInRegisters](#165b-getinregisters-diw) | DIW | Reads the device interface registers.... |
-| [166B](#166b-setoutregisters-dolw) | [SetOutRegisters](#166b-setoutregisters-dolw) | DOLW | Set device-interface (output) registers (manual section 2.14... |
-| [167B](#167b-attachsegment-reent) | [AttachSegment](#167b-attachsegment-reent) | REENT | Attaches a reentrant segment to your two current segments. T... |
-| [170B](#170b-userdef0-us0) | [UserDef0](#170b-userdef0-us0) | US0 | User-defined monitor call. You can implement up to 8 monitor... |
-| [171B](#171b-userdef1-us1) | [UserDef1](#171b-userdef1-us1) | US1 | User-defined monitor call. You can implement up to 8 monitor... |
-| [172B](#172b-userdef2-us2) | [UserDef2](#172b-userdef2-us2) | US2 | User-defined monitor call. You can implement up to 8 monitor... |
-| [173B](#173b-userdef3-us3) | [UserDef3](#173b-userdef3-us3) | US3 | User-defined monitor call. You can implement up to 8 monitor... |
-| [174B](#174b-userdef4-us4) | [UserDef4](#174b-userdef4-us4) | US4 | User-defined monitor call. You can implement up to 8 monitor... |
-| [175B](#175b-userdef5-us5) | [UserDef5](#175b-userdef5-us5) | US5 | User-defined monitor call. You can implement up to 8 monitor... |
-| [176B](#176b-userdef6-us6) | [UserDef6](#176b-userdef6-us6) | US6 | User-defined monitor call. You can implement up to 8 monitor... |
-| [177B](#177b-userdef7-us7) | [UserDef7](#177b-userdef7-us7) | US7 | User-defined monitor call. You can implement up to 8 monitor... |
-| [200B](#200b-xmsgfunction-xmsg) | [XMSGFunction](#200b-xmsgfunction-xmsg) | XMSG | Performs various data communication functions. All types of ... |
-| [201B](#201b-hdlcfunction-mhdlc) | [HDLCfunction](#201b-hdlcfunction-mhdlc) | MHDLC | Performs various HDLC functions. A HDLC is a high-level data... |
-| [206B](#206b-terminationhandling-edtrm) | [TerminationHandling](#206b-terminationhandling-edtrm) | EDTRM | Switches termination handling on and off.... |
-| [207B](#207b-geterrorinfo-rerrp) | [GetErrorInfo](#207b-geterrorinfo-rerrp) | RERRP | Gets information about the last real-time error. The monitor... |
-| [212B](#212b-reentrantsegment-sreen) | [ReentrantSegment](#212b-reentrantsegment-sreen) | SREEN | Connects a reentrant segment to your two current segments. A... |
-| [213B](#213b-getdiruserindexes-muidi) | [GetDirUserIndexes](#213b-getdiruserindexes-muidi) | MUIDI | Gets a directory index and a user index. You have to specify... |
-| [214B](#214b-getusername-gusna) | [GetUserName](#214b-getusername-gusna) | GUSNA | Gets the name of a user. The user may be on a remote compute... |
-| [215B](#215b-getobjectentry-drobj) | [GetObjectEntry](#215b-getobjectentry-drobj) | DROBJ | Gets information about a file. An object entry describes eac... |
-| [216B](#216b-setobjectentry-dwobj) | [SetObjectEntry](#216b-setobjectentry-dwobj) | DWOBJ | Changes the description of a file. An object entry describes... |
-| [217B](#217b-getallfileindexes-guioi) | [GetAllFileIndexes](#217b-getallfileindexes-guioi) | GUIOI | Gets the directory index, the user index, and the object ind... |
-| [220B](#220b-directopen-dopen) | [DirectOpen](#220b-directopen-dopen) | DOPEN | Opens a file. Files must be opened before they can be access... |
-| [221B](#221b-createfile-cralf) | [CreateFile](#221b-createfile-cralf) | CRALF | Creates a file. The file may be indexed, contiguous, or allo... |
-| [222B](#222b-getaddressarea-gbsiz) | [GetAddressArea](#222b-getaddressarea-gbsiz) | GBSIZ | Gets the size of your address area. Your address area may co... |
-| [227B](#227b-setesclocalchars-msdae) | [SetEscLocalChars](#227b-setesclocalchars-msdae) | MSDAE | You can terminate most programs with the ESCAPE key. A LOCAL... |
-| [230B](#230b-getesclocalchars-mgdae) | [GetEscLocalChars](#230b-getesclocalchars-mgdae) | MGDAE | Gets ESCAPE and LOCAL characters. You can terminate most pro... |
-| [231B](#231b-expandfile-expfi) | [ExpandFile](#231b-expandfile-expfi) | EXPFI | Expands the file size. You use this monitor call to increase... |
-| [232B](#232b-renamefile-mrnfi) | [RenameFile](#232b-renamefile-mrnfi) | MRNFI | See also @RENAME-FILE.... |
-| [233B](#233b-settemporaryfile-stefi) | [SetTemporaryFile](#233b-settemporaryfile-stefi) | STEFI | Defines a file to store information temporarily. The file ca... |
-| [234B](#234b-setperipheralname-spefi) | [SetPeripheralName](#234b-setperipheralname-spefi) | SPEFI | Defines a peripheral file, e.g. a printer. You connect a fil... |
-| [235B](#235b-scratchopen-scrop) | [ScratchOpen](#235b-scratchopen-scrop) | SCROP | Opens a file as a scratch file. A maximum of 64 pages of the... |
-| [236B](#236b-setpermanentopen-sperd) | [SetPermanentOpen](#236b-setpermanentopen-sperd) | SPERD | Sets a file permanently open. The file is not closed by Clos... |
-| [237B](#237b-setfileaccess-sfacc) | [SetFileAccess](#237b-setfileaccess-sfacc) | SFACC | Sets the access protection for a file. You should specify th... |
-| [240B](#240b-appendspooling-apspe) | [AppendSpooling](#240b-appendspooling-apspe) | APSPE | Prints a file. The printer has a queue of files waiting to b... |
-| [241B](#241b-newuser-suscn) | [NewUser](#241b-newuser-suscn) | SUSCN | Switches the user name you are logged in under. The command ... |
-| [242B](#242b-olduser-ruscn) | [OldUser](#242b-olduser-ruscn) | RUSCN | Switches back to the user name you were logged in under befo... |
-| [243B](#243b-getdirnameindex-fdina) | [GetDirNameIndex](#243b-getdirnameindex-fdina) | FDINA | Gets directory index and name index. The name index identifi... |
-| [244B](#244b-getdirentry-gdien) | [GetDirEntry](#244b-getdirentry-gdien) | GDIEN | Gets information about a directory. The directory entry is r... |
-| [245B](#245b-getnameentry-gnaen) | [GetNameEntry](#245b-getnameentry-gnaen) | GNAEN | Gets information about devices, e.g. disks and floppy disks.... |
-| [246B](#246b-reservedir-redir) | [ReserveDir](#246b-reservedir-redir) | REDIR | Reserves a directory for special use. The directory must be ... |
-| [247B](#247b-releasedir-rldir) | [ReleaseDir](#247b-releasedir-rldir) | RLDIR | Releases a directory. The directory must have been reserved ... |
-| [250B](#250b-getdefaultdir-fdfdi) | [GetDefaultDir](#250b-getdefaultdir-fdfdi) | FDFDI | Gets the user’s default directory. The directory index and t... |
-| [251B](#251b-copypage-copag) | [CopyPage](#251b-copypage-copag) | COPAG | Copies file pages between two opened files. One of the files... |
-| [252B](#252b-backupclose-bclos) | [BackupClose](#252b-backupclose-bclos) | BCLOS | Closes a file. The version number and the last date accessed... |
-| [253B](#253b-newfileversion-craln) | [NewFileVersion](#253b-newfileversion-craln) | CRALN | Creates new versions of a file. You may create new versions ... |
-| [254B](#254b-geterrordevice-gerdv) | [GetErrorDevice](#254b-geterrordevice-gerdv) | GERDV | Gets the logical device number of the error device. The erro... |
-| [255B](#255b-piocfunction-piocm) | [PIOCFunction](#255b-piocfunction-piocm) | PIOCM | PIOC is a programmable input and output processor primarily ... |
-| [256B](#256b-fullfilename-deabf) | [FullFileName](#256b-fullfilename-deabf) | DEABF | Returns a complete file name from an abbreviated one. The di... |
-| [257B](#257b-openfileinfo-fopen) | [OpenFileInfo](#257b-openfileinfo-fopen) | FOPEN | Gets information about an open file. You specify the file na... |
-| [260B](#260b-usercontrol-uscnt) | [UserControl](#260b-usercontrol-uscnt) | USCNT | Set user control of a device (manual section 2.14, short nam... |
-| [261B](#261b-systemcontrol-synct) | [SystemControl](#261b-systemcontrol-synct) | SYNCT | System control of a device (manual section 2.14, short name ... |
-| [262B](#262b-getsysteminfo-cpust) | [GetSystemInfo](#262b-getsysteminfo-cpust) | CPUST | Gets various system information. The system number, the CPU ... |
-| [263B](#263b-getdevicetype-gdevt) | [GetDeviceType](#263b-getdevicetype-gdevt) | GDEVT | Gets the device type, e.g. terminal, floppy disk, mass-stora... |
-| [264B](#264b-nd500readfile-500rf) | [ND500ReadFile](#264b-nd500readfile-500rf) | 500RF | ND-500 read file (manual section 2.14, short name 500RF). UN... |
-| [265B](#265b-nd500writefile-500wf) | [ND500WriteFile](#265b-nd500writefile-500wf) | 500WF | ND-500 write file (manual section 2.14, short name 500WF). U... |
-| [266B](#266b-nd500magtape-500mt) | [ND500MagTape](#266b-nd500magtape-500mt) | 500MT | ND-500 magnetic-tape access (manual section 2.14, short name... |
-| [267B](#267b-timeout-tmout) | [TimeOut](#267b-timeout-tmout) | TMOUT | Suspends the execution of your program for a given time. The... |
-| [270B](#270b-readdiskpage-rdpag) | [ReadDiskPage](#270b-readdiskpage-rdpag) | RDPAG | Reads one or more directory pages. Any page can be read.... |
-| [271B](#271b-writediskpage-wdpag) | [WriteDiskPage](#271b-writediskpage-wdpag) | WDPAG | Writes to one or more pages in a directory. Any page can be ... |
-| [272B](#272b-deletepage-delpg) | [DeletePage](#272b-deletepage-delpg) | DELPG | Deletes pages from a file. Pages between two page numbers ar... |
-| [273B](#273b-getfilename-mgfil) | [GetFileName](#273b-getfilename-mgfil) | MGFIL | Gets the name of a file. You specify the directory index, th... |
-| [274B](#274b-getfileindexes-fobjn) | [GetFileIndexes](#274b-getfileindexes-fobjn) | FOBJN | Gets the directory index, the user index, and the object ind... |
-| [275B](#275b-setterminalname-strfi) | [SetTerminalName](#275b-setterminalname-strfi) | STRFI | Defines the file name to be used for terminals. This is norm... |
-| [276B](#276b-enablelocal-elofu) | [EnableLocal](#276b-enablelocal-elofu) | ELOFU | You may log in on remote computers through the COSMOS data n... |
-| [277B](#277b-disablelocal-dlofu) | [DisableLocal](#277b-disablelocal-dlofu) | DLOFU | You may log in on remote computers through the COSMOS data n... |
-| [300B](#300b-setescapehandling-eusel) | [SetEscapeHandling](#300b-setescapehandling-eusel) | EUSEL | Enables user-defined escape handling. When the ESCAPE key is... |
-| [301B](#301b-stopescapehandling-dusel) | [StopEscapeHandling](#301b-stopescapehandling-dusel) | DUSEL | Disables user-defined escape handling. The ESCAPE key termin... |
-| [302B](#302b-onesclocalfunction-elon) | [OnEscLocalFunction](#302b-onesclocalfunction-elon) | ELON | Enables delayed escape and local functions for your terminal... |
-| [303B](#303b-offesclocalfunction-eloff) | [OffEscLocalFunction](#303b-offesclocalfunction-eloff) | ELOFF | Delays the escape and local functions for your terminal. The... |
-| [304B](#304b-sendsibasmessage-mapsib) | [SendSIBASMessage](#304b-sendsibasmessage-mapsib) | MAPSIB | Sends a request message to the SIBAS database system (SIBAS ... |
-| [305B](#305b-getsibasmessage-msibb) | [GetSIBASMessage](#305b-getsibasmessage-msibb) | MSIBB | Retrieves a message from the SIBAS database system (server s... |
-| [306B](#306b-getterminalmode-gtmod) | [GetTerminalMode](#306b-getterminalmode-gtmod) | GTMOD | Gets the terminal mode. The terminal mode tells how the term... |
-| [307B](#307b-terminalnowait-tnowai) | [TerminalNoWait](#307b-terminalnowait-tnowai) | TNOWAI | Switches No Wait on and off. No Wait is useful for input fro... |
-| [310B](#310b-in8andflag-tbin8) | [In8AndFlag](#310b-in8andflag-tbin8) | TBIN8 | Reads 8 bytes from a device, e.g., a terminal. The monitor c... |
-| [311B](#311b-writedirentry-wdien) | [WriteDirEntry](#311b-writedirentry-wdien) | WDIEN | Changes the information about a directory. The complete cont... |
-| [312B](#312b-checkmoncall-moinf) | [CheckMonCall](#312b-checkmoncall-moinf) | MOINF | Some monitor calls are optional or only available in later v... |
-| [313B](#313b-inbufferstate-ibrisz) | [InBufferState](#313b-inbufferstate-ibrisz) | IBRISZ | Gets information about an input buffer. The current number o... |
-| [314B](#314b-defaultremotesystem-srusi) | [DefaultRemoteSystem](#314b-defaultremotesystem-srusi) | SRUSI | Sets default values for COSMOS remote file access. You can s... |
-| [315B](#315b-lamufunction-mlamu) | [LAMUFunction](#315b-lamufunction-mlamu) | MLAMU | Performs various functions on the LAMU system. A LAMU is a l... |
-| [316B](#316b-setremoteaccess-srlmo) | [SetRemoteAccess](#316b-setremoteaccess-srlmo) | SRLMO | Switches remote file access on and off. The COSMOS network a... |
-| [317B](#317b-executecommand-uecom) | [ExecuteCommand](#317b-executecommand-uecom) | UECOM | Executes a SINTRAN III command. Specify the command name and... |
-| [320B](#320b-uelogin-uelog) | [UELogin](#320b-uelogin-uelog) | UELOG | User Environment login (manual section 2.14) - logs a user i... |
-| [321B](#321b-ueadministrator-ueadm) | [UEAdministrator](#321b-ueadministrator-ueadm) | UEADM | Handle User Environment (administrator) (manual section 2.14... |
-| [322B](#322b-getsegmentno-gsgno) | [GetSegmentNo](#322b-getsegmentno-gsgno) | GSGNO | Gets the number of a segment in the ND-100. You specify the ... |
-| [323B](#323b-segmentoverlay-splre) | [SegmentOverlay](#323b-segmentoverlay-splre) | SPLRE | Used to build multisegment programs in the ND-100. It is mai... |
-| [324B](#324b-octobusfunction-octio) | [OctobusFunction](#324b-octobusfunction-octio) | OCTIO | Performs various functions on an old Octobus (earlier than v... |
-| [325B](#325b-batchmodeecho-mbech) | [BatchModeEcho](#325b-batchmodeecho-mbech) | MBECH | Controls echo of input and output if the program is executed... |
-| [326B](#326b-loginstart-mlogi) | [LogInStart](#326b-loginstart-mlogi) | MLOGI | Logs in a user on a terminal and starts a subsystem.... |
-| [327B](#327b-filesystemfunction-fsmty) | [FileSystemFunction](#327b-filesystemfunction-fsmty) | FSMTY | Multifunction monitor call to make sure that an uncontrolled... |
-| [330B](#330b-terminalstatus-terst) | [TerminalStatus](#330b-terminalstatus-terst) | TERST | Gets information about a terminal. The user logged in, the t... |
-| [331B](#331b-diskmirroring-msysu) | [DiskMirroring](#331b-diskmirroring-msysu) | MSYSU | Disk-mirroring control (manual section 2.14). Provides 16 su... |
-| [332B](#332b-terminallineinfo-trepp) | [TerminalLineInfo](#332b-terminallineinfo-trepp) | TREPP | Gets information about a terminal line. You may also enable ... |
-| [333B](#333b-dmafunction-udma) | [DMAFunction](#333b-dmafunction-udma) | UDMA | Various DMA functions for Direct Memory Access operations.... |
-| [334B](#334b-geterrormessage-getxm) | [GetErrorMessage](#334b-geterrormessage-getxm) | GETXM | Gets a SINTRAN III error message text. Appendix A shows the ... |
-| [335B](#335b-transferdata-exabs) | [TransferData](#335b-transferdata-exabs) | EXABS | Transfers data between physical memory and a mass-storage de... |
-| [336B](#336b-terminal-iomty) | [Terminal](#336b-terminal-iomty) | IOMTY | This I/O multifunction monitor call is used to change the at... |
-| [337B](#337b-changesegment-spchg) | [ChangeSegment](#337b-changesegment-spchg) | SPCHG | Changes the segment and the page table your program uses. Th... |
-| [340B](#340b-readsystemrecord-rsrec) | [ReadSystemRecord](#340b-readsystemrecord-rsrec) | RSREC | Used to read the system record into a buffer.... |
-| [341B](#341b-segmentfunction-sgmty) | [SegmentFunction](#341b-segmentfunction-sgmty) | SGMTY | This is a multifunction monitor call used to change the acti... |
-| [342B](#342b-uelamufunction-adp) | [UELAMUFunction](#342b-uelamufunction-adp) | ADP | User-Environment LAMU (Logical Address Mapping Unit) functio... |
-| [343B](#343b-configuration-confg) | [Configuration](#343b-configuration-confg) | CONFG | System configuration read/write (manual sections 2.14 and 2.... |
-| [344B](#344b-performance-perf0) | [Performance](#344b-performance-perf0) | PERF0 | Performance measurement / monitoring function (manual sectio... |
-| [345B](#345b-mtafunction-mtad) | [MTAFunction](#345b-mtafunction-mtad) | MTAD | MTA (multi-terminal access / terminal-line) function (manual... |
-| [347B](#347b-nucleusfunction-nucl) | [NucleusFunction](#347b-nucleusfunction-nucl) | NUCL | Nucleus function (manual section 2.14, short name NUCL). UNV... |
-| [350B](#350b-readwritesegment-rwseg) | [ReadWriteSegment](#350b-readwritesegment-rwseg) | RWSEG | Read or write a single location on a segment or in physical ... |
-| [351B](#351b-openfilebyindex-iopen) | [OpenFileByIndex](#351b-openfilebyindex-iopen) | IOPEN | Open a file by its directory, user and file-object indexes (... |
-| [352B](#352b-eventsystem-event) | [EventSystem](#352b-eventsystem-event) | EVENT | Multifunction monitor call giving access to the SINTRAN III ... |
-| [400B](#400b-errorreturn-macroe) | [ErrorReturn](#400b-errorreturn-macroe) | MACROE | Terminates the program and sets an error code. The error cod... |
-| [401B](#401b-disassemble-diass) | [DisAssemble](#401b-disassemble-diass) | DIASS | Disassembles one machine instruction on the ND-500. Output i... |
-| [402B](#402b-getinputflags-rflag) | [GetInputFlags](#402b-getinputflags-rflag) | RFLAG | ND-100 and ND-500 programs may communicate through two 32-bi... |
-| [403B](#403b-setoutputflags-wflag) | [SetOutputFlags](#403b-setoutputflags-wflag) | WFLAG | ND-100 and ND-500 programs may communicate through two 32-bi... |
-| [404B](#404b-fixioarea-iofix) | [FixIOArea](#404b-fixioarea-iofix) | IOFIX | Fixes an address area in a domain in physical memory. The me... |
-| [405B](#405b-switchuserbreak-ustrk) | [SwitchUserBreak](#405b-switchuserbreak-ustrk) | USTRK | Switches user-defined escape handling on and off. The user-d... |
-| [406B](#406b-accessrtcommon-rwrtc) | [AccessRTCommon](#406b-accessrtcommon-rwrtc) | RWRTC | Reads from or writes to RT common from an ND-500 program. RT... |
-| [407B](#407b-getstopinfo-tpstra) | [GetStopInfo](#407b-getstopinfo-tpstra) | TPSTRA | Stop process and return information (manual section 2.14, sh... |
-| [410B](#410b-fixinmemory-fixmem) | [FixInMemory](#410b-fixinmemory-fixmem) | FIXMEM | Fixes a logical segment (either whole or in part) of a user'... |
-| [411B](#411b-memoryunfix-unfixm) | [MemoryUnfix](#411b-memoryunfix-unfixm) | UNFIXM | Releases a fixed segment in your domain from physical memory... |
-| [412B](#412b-fileassegment-fscnt) | [FileAsSegment](#412b-fileassegment-fscnt) | FSCNT | Connects a file as a segment to your domain. You can then ac... |
-| [413B](#413b-filenotassegment-fscdnt) | [FileNotAsSegment](#413b-filenotassegment-fscdnt) | FSCDNT | Disconnects a file as a segment in your domain. FileAsSegmen... |
-| [414B](#414b-bcnafcamac-bcnaf) | [BCNAFCAMAC](#414b-bcnafcamac-bcnaf) | BCNAF | Special CAMAC function on the ND-500. (Same as mon 156 TRACB... |
-| [415B](#415b-bcnaf1camac-bcnaf1) | [BCNAF1CAMAC](#415b-bcnaf1camac-bcnaf1) | BCNAF1 | Special CAMAC monitor call for the ND-500. (Same as mon 176 ... |
-| [416B](#416b-savend500segment-wsegn) | [SaveND500Segment](#416b-savend500segment-wsegn) | WSEGN | Writes all modified pages of a segment back to the disk.... |
-| [417B](#417b-maxpagesinmemory-mxpisg) | [MaxPagesInMemory](#417b-maxpagesinmemory-mxpisg) | MXPISG | Sets the maximum number of pages a segment may have in physi... |
-| [420B](#420b-getuserregisters-grblk) | [GetUserRegisters](#420b-getuserregisters-grblk) | GRBLK | SwitchUserBreak allows you to save the registers when you te... |
-| [421B](#421b-getactivesegment-gasgm) | [GetActiveSegment](#421b-getactivesegment-gasgm) | GASGM | Gets the name of the segments in your domain. A 2048 byte bu... |
-| [422B](#422b-getscratchsegment-gswsp) | [GetScratchSegment](#422b-getscratchsegment-gswsp) | GSWSP | Connects an empty data segment to the user's domain and rese... |
-| [423B](#423b-copycapability-capcop) | [CopyCapability](#423b-copycapability-capcop) | CAPCOP | Copies a capability for a segment. The segment itself is als... |
-| [424B](#424b-clearcapability-capcle) | [ClearCapability](#424b-clearcapability-capcle) | CAPCLE | Clears a capability. A capability describes each logical seg... |
-| [425B](#425b-setprocessname-sprnam) | [SetProcessName](#425b-setprocessname-sprnam) | SPRNAM | Defines a new name for your process.... |
-| [426B](#426b-getprocessno-gprnam) | [GetProcessNo](#426b-getprocessno-gprnam) | GPRNAM | Gets the number of a process in the ND-500. You specify the ... |
-| [427B](#427b-getownprocessinfo-gprnme) | [GetOwnProcessInfo](#427b-getownprocessinfo-gprnme) | GPRNME | Gets the name and number of your own process in the ND-500. ... |
-| [430B](#430b-translateaddress-adr100) | [TranslateAddress](#430b-translateaddress-adr100) | ADR100 | Translates an ND-500 logical address to an ND-100 physical a... |
-| [431B](#431b-awaittransfer-mwaitf) | [AwaitTransfer](#431b-awaittransfer-mwaitf) | MWAITF | Checks that a data transfer to or from a mass-storage file i... |
-| [432B](#432b-sibasfunction-sibfu) | [SIBASFunction](#432b-sibasfunction-sibfu) | SIBFU | Various SIBAS functions (manual section 2.14, short name SIB... |
-| [435B](#435b-forcetrap-prt) | [ForceTrap](#435b-forcetrap-prt) | PRT | Forces a programmed trap to occur in another ND-500 process.... |
-| [436B](#436b-setnd500param-5paset) | [SetND500Param](#436b-setnd500param-5paset) | 5PASET | Sets information about an ND-500 program. Use GetND500Param ... |
-| [437B](#437b-getnd500param-5paget) | [GetND500Param](#437b-getnd500param-5paget) | 5PAGET | Gets information about why the last ND-500 program terminate... |
-| [440B](#440b-attach500segment-at5sgm) | [Attach500Segment](#440b-attach500segment-at5sgm) | AT5SGM | Maps a logical ND-500 data segment onto shared ND-100/ND-500... |
-| [441B](#441b-placesegment-place) | [PlaceSegment](#441b-placesegment-place) | PLACE | Place a program or data segment (ND-500/5000 only). Maps a p... |
-| [500B](#500b-startprocess-startp) | [StartProcess](#500b-startprocess-startp) | STARTP | Starts a process in the ND-500. You identify the process wit... |
-| [501B](#501b-stopprocess-stoppr) | [StopProcess](#501b-stopprocess-stoppr) | STOPPR | Sets the current process in a wait state. StartProcess resta... |
-| [502B](#502b-switchprocess-switchp) | [SwitchProcess](#502b-switchprocess-switchp) | SWITCHP | Sets the current process in a wait state. Restarts another p... |
-| [503B](#503b-inputstring-dvinst) | [InputString](#503b-inputstring-dvinst) | DVINST | Reads a string from a device, e.g. a terminal or an opened f... |
-| [504B](#504b-outputstring-dvouts) | [OutputString](#504b-outputstring-dvouts) | DVOUTS | Writes a string to a device, e.g. a terminal or an opened fi... |
-| [505B](#505b-gettrapreason-gerrcod) | [GetTrapReason](#505b-gettrapreason-gerrcod) | GERRCOD | Gets the error code from the swapper process. This is only r... |
-| [506B](#506b-answersibas-5sibmo) | [AnswerSIBAS](#506b-answersibas-5sibmo) | 5SIBMO | Services a SIBAS-server request coming from the ND-500. Vali... |
-| [507B](#507b-setprocesspriority-sprio) | [SetProcessPriority](#507b-setprocesspriority-sprio) | SPRIO | Sets the priority for a process in the ND-500. The prioritie... |
-| [510B](#510b-callswapper-swmc) | [CallSwapper](#510b-callswapper-swmc) | SWMC | Monitor call to the ND-500 swapper. Packs a swapper trap/fun... |
-| [511B](#511b-dvio-dvio) | [DVIO](#511b-dvio-dvio) | DVIO | ND-500 device I/O monitor call: outputs a prompt string to a... |
-| [512B](#512b-xmsgcalla-a5xmsg) | [XMSGCallA](#512b-xmsgcalla-a5xmsg) | A5XMSG | ND-500 XMSG gateway (non-buffer convention). Provides the ND... |
-| [513B](#513b-xmsgcallb-b5xmsg) | [XMSGCallB](#513b-xmsgcallb-b5xmsg) | B5XMSG | ND-500 XMSG gateway (buffer-carrying convention). Identical ... |
-| [514B](#514b-nd500timeout-5tmout) | [ND500TimeOut](#514b-nd500timeout-5tmout) | 5TMOUT | Suspends the execution of an ND-500 program for a given time... |
-| [515B](#515b-multipledatatransfer-5mtrans) | [MultipleDataTransfer](#515b-multipledatatransfer-5mtrans) | 5MTRANS | Fast disk transfer / event / start service for the ND-500. P... |
+| [0B](#0b---exitfromprogram-leave) | [ExitFromProgram](#0b---exitfromprogram-leave) | LEAVE | Terminates the program. Returns to SINTRAN III. Batch jobs c... |
+| [1B](#1b---inbyte-inbt) | [InByte](#1b---inbyte-inbt) | INBT | Reads one byte from a character device, e.g. a terminal or a... |
+| [2B](#2b---outbyte-outbt) | [OutByte](#2b---outbyte-outbt) | OUTBT | Writes one byte to a character device, e.g. a terminal or an... |
+| [3B](#3b---setecho-echom) | [SetEcho](#3b---setecho-echom) | ECHOM | When you press a key on the terminal, a character is normall... |
+| [4B](#4b---setbreak-brkm) | [SetBreak](#4b---setbreak-brkm) | BRKM | Sets the break characters for a terminal. Normally, a progra... |
+| [5B](#5b---readscratchfile-rdisk) | [ReadScratchFile](#5b---readscratchfile-rdisk) | RDISK | Reads randomly from the scratch file. One block is transferr... |
+| [6B](#6b---writescratchfile-wdisk) | [WriteScratchFile](#6b---writescratchfile-wdisk) | WDISK | Writes randomly to the scratch file. One block is transferre... |
+| [7B](#7b---readblock-rpage) | [ReadBlock](#7b---readblock-rpage) | RPAGE | Reads randomly from a file. You read one block at a time. Th... |
+| [10B](#10b---writeblock-wpage) | [WriteBlock](#10b---writeblock-wpage) | WPAGE | Writes randomly to a file. You write one block at a time. Th... |
+| [11B](#11b---getbasictime-time) | [GetBasicTime](#11b---getbasictime-time) | TIME | **Time**... |
+| [12B](#12b---setcommandbuffer-setcm) | [SetCommandBuffer](#12b---setcommandbuffer-setcm) | SETCM | Transfers a string to the command buffer. The command buffer... |
+| [13B](#13b---clearinbuffer-cibuf) | [ClearInBuffer](#13b---clearinbuffer-cibuf) | CIBUF | Clears a device input buffer. Input from character devices, ... |
+| [14B](#14b---clearoutbuffer-cobuf) | [ClearOutBuffer](#14b---clearoutbuffer-cobuf) | COBUF | Clears a device output buffer. Output to character devices, ... |
+| [15B](#15b---setup-setup) | [SETUP](#15b---setup-setup) | SETUP | Not in the Monitor Calls manual (ND-860228.2 EN). From an ND... |
+| [16B](#16b---getterminaltype-mgtty) | [GetTerminalType](#16b---getterminaltype-mgtty) | MGTTY | Gets the terminal type. The terminal type tells SINTRAN III ... |
+| [17B](#17b---setterminaltype-mstty) | [SetTerminalType](#17b---setterminaltype-mstty) | MSTTY | Sets the type of a terminal. The terminal type tells SINTRAN... |
+| [20B](#20b---wci-wci) | [WCI](#20b---wci-wci) | WCI | The manual (section 2.14) gives only the short name WCI. Fro... |
+| [21B](#21b---inupto8bytes-m8inb) | [InUpTo8Bytes](#21b---inupto8bytes-m8inb) | M8INB | See also In8Bytes, InByte, InString, In4x2Bytes, and Out8Byt... |
+| [22B](#22b---outupto8bytes-m8out) | [OutUpTo8Bytes](#22b---outupto8bytes-m8out) | M8OUT | Writes up to 8 characters to a device, e.g. a terminal or an... |
+| [23B](#23b---in8bytes-b8inb) | [In8Bytes](#23b---in8bytes-b8inb) | B8INB | Reads 8 bytes from a device. The input is fast, but the moni... |
+| [24B](#24b---out8bytes-b8out) | [Out8Bytes](#24b---out8bytes-b8out) | B8OUT | Writes 8 bytes to a character device, e.g. a terminal. All 8... |
+| [25B](#25b---setposition) | [SetPosition](#25b---setposition) |  | Not in the Monitor Calls manual (ND-860228.2 EN) nor in its ... |
+| [26B](#26b---getlastbyte-lastc) | [GetLastByte](#26b---getlastbyte-lastc) | LASTC | Gets the last character typed on a terminal. The monitor cal... |
+| [27B](#27b---getrtdescr-rtdsc) | [GetRTDescr](#27b---getrtdescr-rtdsc) | RTDSC | Reads an RT description. The RT description contains various... |
+| [30B](#30b---getownrtaddress-getrt) | [GetOwnRTAddress](#30b---getownrtaddress-getrt) | GETRT | Gets the address of the calling program's RT description. Ba... |
+| [31B](#31b---ioinstruction-exiox) | [IOInstruction](#31b---ioinstruction-exiox) | EXIOX | Executes an IOX machine instruction. The IOX instruction han... |
+| [32B](#32b---outmessage-msg) | [OutMessage](#32b---outmessage-msg) | MSG | Writes a message to the user's terminal. This is convenient ... |
+| [33B](#33b---altpagetable-alton) | [AltPageTable](#33b---altpagetable-alton) | ALTON | Switches page table. Each page table allows you to access 12... |
+| [34B](#34b---normalpagetable-altoff) | [NormalPageTable](#34b---normalpagetable-altoff) | ALTOFF | Sets the alternative page table equal to the normal page tab... |
+| [35B](#35b---outnumber-iout) | [OutNumber](#35b---outnumber-iout) | IOUT | Writes a number to the user's terminal. The number can be ou... |
+| [36B](#36b---nowaitswitch-nowt) | [NoWaitSwitch](#36b---nowaitswitch-nowt) | NOWT | Switches No Wait on and off. No Wait is useful for input fro... |
+| [37B](#37b---readadchannel-airdw) | [ReadADChannel](#37b---readadchannel-airdw) | AIRDW | Reads an analog to digital channel.... |
+| [40B](#40b---closespoolingfile-spclo) | [CloseSpoolingFile](#40b---closespoolingfile-spclo) | SPCLO | Appends an opened file to a spooling queue. You specify a te... |
+| [41B](#41b---readobjectentry-robje) | [ReadObjectEntry](#41b---readobjectentry-robje) | ROBJE | Gets information about an opened file. An object entry descr... |
+| [42B](#42b---openfrombuffer) | [OpenFromBuffer](#42b---openfrombuffer) |  | Not in the Monitor Calls manual (ND-860228.2 EN); named here... |
+| [43B](#43b---closefile-close) | [CloseFile](#43b---closefile-close) | CLOSE | Closes one or more files. Files must be opened before they a... |
+| [44B](#44b---getuserentry-ruser) | [GetUserEntry](#44b---getuserentry-ruser) | RUSER | Gets information about a user. The user entry in the directo... |
+| [45B](#45b---gettypering-gtypr) | [GetTypeRing](#45b---gettypering-gtypr) | GTYPR | Return file/device information for a unit. Given an open-fil... |
+| [46B](#46b---getbreakpointinfo-gbrk) | [GetBreakpointInfo](#46b---getbreakpointinfo-gbrk) | GBRK | ND-100 debug monitor call: get information on a debug breakp... |
+| [47B](#47b---setbreakpoint-sbrk) | [SetBreakpoint](#47b---setbreakpoint-sbrk) | SBRK | ND-100 debug monitor call: start a program to be debugged / ... |
+| [50B](#50b---openfile-open) | [OpenFile](#50b---openfile-open) | OPEN | Opens a file. You cannot access a file before you open it. S... |
+| [51B](#51b---dmacbreakpoint-dmac) | [DMACBreakpoint](#51b---dmacbreakpoint-dmac) | DMAC | ND-100 debug monitor call: assembly (DMAC) breakpoints (manu... |
+| [52B](#52b---terminalmode-termo) | [TerminalMode](#52b---terminalmode-termo) | TERMO | Selects various terminal functions. You may stop output on f... |
+| [53B](#53b---getsegmententry-rsegm) | [GetSegmentEntry](#53b---getsegmententry-rsegm) | RSEGM | Gets information about a segment in the ND-100. The monitor ... |
+| [54B](#54b---deletefile-mdlfi) | [DeleteFile](#54b---deletefile-mdlfi) | MDLFI | Deletes a file. The pages of the file are released.... |
+| [55B](#55b---getspoolingentry-rsqpe) | [GetSpoolingEntry](#55b---getspoolingentry-rsqpe) | RSQPE | Gets the next spooling queue entry, that is, the next file t... |
+| [56B](#56b---setuserparam-paset) | [SetUserParam](#56b---setuserparam-paset) | PASET | Sets information about a background program. Use GetUserPara... |
+| [57B](#57b---getuserparam-pagei) | [GetUserParam](#57b---getuserparam-pagei) | PAGEI | Gets information about why the last program terminated. Ther... |
+| [60B](#60b---n500m-nd500function) | [N500M](#60b---n500m-nd500function) | ND500Function | ND-500 Monitor Function - The primary way ND-100 programs co... |
+| [61B](#61b---memoryallocation-fixc5) | [MemoryAllocation](#61b---memoryallocation-fixc5) | FIXC5 | Fixes or unfixes ND-100 segments to be used by the ND-500 Mo... |
+| [62B](#62b---getbytesinfile-rmax) | [GetBytesInFile](#62b---getbytesinfile-rmax) | RMAX | Gets the number of bytes in a file. Only the bytes containin... |
+| [63B](#63b---in4x2bytes-b41nw) | [In4x2Bytes](#63b---in4x2bytes-b41nw) | B41NW | Reads 8 bytes from a word-oriented or character-oriented dev... |
+| [64B](#64b---warningmessage-ermsg) | [WarningMessage](#64b---warningmessage-ermsg) | ERMSG | Outputs a file system error message. Appendix A shows the me... |
+| [65B](#65b---errormessage-qerms) | [ErrorMessage](#65b---errormessage-qerms) | QERMS | Displays a file system error message. Appendix A shows the m... |
+| [66B](#66b---inbufferspace-isize) | [InBufferSpace](#66b---inbufferspace-isize) | ISIZE | Gets the current number of bytes in the input buffer. Termin... |
+| [67B](#67b---outbufferspace-osize) | [OutBufferSpace](#67b---outbufferspace-osize) | OSIZE | Gets the number of free bytes in the output buffer (number o... |
+| [70B](#70b---callcommand-commnd) | [CallCommand](#70b---callcommand-commnd) | COMMND | Executes a SINTRAN III command from a program. The program t... |
+| [71B](#71b---disableescape-descf) | [DisableEscape](#71b---disableescape-descf) | DESCF | The ESCAPE key on the terminal normally terminates a program... |
+| [72B](#72b---enableescape-eescf) | [EnableEscape](#72b---enableescape-eescf) | EESCF | Enables the ESCAPE key on the terminal. The ESCAPE key norma... |
+| [73B](#73b---setmaxbytes-smax) | [SetMaxBytes](#73b---setmaxbytes-smax) | SMAX | Sets the value of the maximum byte pointer in an opened file... |
+| [74B](#74b---setstartbyte-setbt) | [SetStartByte](#74b---setstartbyte-setbt) | SETBT | Sets the next byte to be read or written in an opened mass-s... |
+| [75B](#75b---getstartbyte-reabt) | [GetStartByte](#75b---getstartbyte-reabt) | REABT | Gets the number of the next byte to access in a file. The by... |
+| [76B](#76b---setblocksize-setbs) | [SetBlockSize](#76b---setblocksize-setbs) | SETBS | Sets the block size of an opened file. Monitor calls which r... |
+| [77B](#77b---setstartblock-setbl) | [SetStartBlock](#77b---setstartblock-setbl) | SETBL | Sets the next block to be read or written in an opened file.... |
+| [100B](#100b---startrtprogram-rt) | [StartRTProgram](#100b---startrtprogram-rt) | RT | Starts an RT program. The program is moved to the execution ... |
+| [101B](#101b---delaystart-set) | [DelayStart](#101b---delaystart-set) | SET | Starts an RT program after a specified time. The RT program ... |
+| [102B](#102b---startuptime-abset) | [StartupTime](#102b---startuptime-abset) | ABSET | Starts an RT program at a specified time of the day. The RT ... |
+| [103B](#103b---startupinterval-intv) | [StartupInterval](#103b---startupinterval-intv) | INTV | Prepares an RT program for periodic execution. The interval ... |
+| [104B](#104b---suspendprogram-hold) | [SuspendProgram](#104b---suspendprogram-hold) | HOLD | Suspends the execution of your program for a given time. The... |
+| [105B](#105b---stoprtprogram-abort) | [StopRTProgram](#105b---stoprtprogram-abort) | ABORT | Stops an RT program. It is removed from the time or executio... |
+| [106B](#106b---startoninterrupt-conct) | [StartOnInterrupt](#106b---startoninterrupt-conct) | CONCT | StartOnInterrupt connects an RT program to interrupts from a... |
+| [107B](#107b---nointerruptstart-dscnt) | [NoInterruptStart](#107b---nointerruptstart-dscnt) | DSCNT | StartOnInterrupt connects an RT program to interrupts from a... |
+| [110B](#110b---setrtpriority-prior) | [SetRTPriority](#110b---setrtpriority-prior) | PRIOR | Sets the priority of an RT program. RT programs may be given... |
+| [111B](#111b---setclock-updat) | [SetClock](#111b---setclock-updat) | UPDAT | Gives new values to the computer's clock and calendar. If th... |
+| [112B](#112b---adjustclock-cladj) | [AdjustClock](#112b---adjustclock-cladj) | CLADJ | Sets the computer's clock (i.e. the current system time) for... |
+| [113B](#113b---getcurrenttime-clock) | [GetCurrentTime](#113b---getcurrenttime-clock) | CLOCK | Gets the current system time and date.... |
+| [114B](#114b---gettimeused-tused) | [GetTimeUsed](#114b---gettimeused-tused) | TUSED | Gets the time you have used the CPU since you logged in. In ... |
+| [115B](#115b---fixscattered-fix) | [FixScattered](#115b---fixscattered-fix) | FIX | Place a segment in physical memory. Its pages will no longer... |
+| [116B](#116b---unfixsegment-unfix) | [UnfixSegment](#116b---unfixsegment-unfix) | UNFIX | Releases a fixed segment and removes it from the Page Index ... |
+| [117B](#117b---readfromfile-rfile) | [ReadFromFile](#117b---readfromfile-rfile) | RFILE | Reads any number of bytes from a file. The read operation mu... |
+| [120B](#120b---writetofile-wfile) | [WriteToFile](#120b---writetofile-wfile) | WFILE | Writes any number of bytes to a file. The read operation mus... |
+| [121B](#121b---awaitfiletransfer-waitf) | [AwaitFileTransfer](#121b---awaitfiletransfer-waitf) | WAITF | Checks that a data transfer to or from a mass-storage file i... |
+| [122B](#122b---reserveresource-resrv) | [ReserveResource](#122b---reserveresource-resrv) | RESRV | Reserves a device or file for your program only. You release... |
+| [123B](#123b---releaseresource-reles) | [ReleaseResource](#123b---releaseresource-reles) | RELES | Releases a reserved device or file. The resource can then be... |
+| [124B](#124b---forcereserve-prsrv) | [ForceReserve](#124b---forcereserve-prsrv) | PRSRV | Reserves a device for an RT program other than that which is... |
+| [125B](#125b---forcerelease-prlrs) | [ForceRelease](#125b---forcerelease-prlrs) | PRLRS | Releases a device reserved by an RT program other than that ... |
+| [126B](#126b---exactdelaystart-dset) | [ExactDelayStart](#126b---exactdelaystart-dset) | DSET | Sets an RT program to start after a given period. It is then... |
+| [127B](#127b---exactstartup-dabst) | [ExactStartup](#127b---exactstartup-dabst) | DABST | Starts an RT program at a specific time. The time is given i... |
+| [130B](#130b---exactinterval-dintv) | [ExactInterval](#130b---exactinterval-dintv) | DINTV | Prepares an RT program for periodic execution. The interval ... |
+| [131B](#131b---datatransfer-abstr) | [DataTransfer](#131b---datatransfer-abstr) | ABSTR | Transfers data between physical memory and a mass-storage de... |
+| [132B](#132b---jumptosegment-mcall) | [JumpToSegment](#132b---jumptosegment-mcall) | MCALL | Calls a routine on another segment in the ND-100. You can di... |
+| [133B](#133b---exitfromsegment-mexit) | [ExitFromSegment](#133b---exitfromsegment-mexit) | MEXIT | Exchanges one or both current segments. Commonly used to ret... |
+| [134B](#134b---exitrtprogram-rtext) | [ExitRTProgram](#134b---exitrtprogram-rtext) | RTEXT | Terminates the calling RT or background program. Releases al... |
+| [135B](#135b---waitforrestart-rtwt) | [WaitForRestart](#135b---waitforrestart-rtwt) | RTWT | Sets the RT program in a waiting state. It is restarted by S... |
+| [136B](#136b---enablertstart-rton) | [EnableRTStart](#136b---enablertstart-rton) | RTON | RTON RT programs cannot be started after DisableRTStart has ... |
+| [137B](#137b---disablertstart-rtoff) | [DisableRTStart](#137b---disablertstart-rtoff) | RTOFF | Disables start of RT programs. No RT program can be started ... |
+| [140B](#140b---reservationinfo-whdev) | [ReservationInfo](#140b---reservationinfo-whdev) | WHDEV | Checks that a device is not reserved. If it is reserved, you... |
+| [141B](#141b---devicecontrol-ioset) | [DeviceControl](#141b---devicecontrol-ioset) | IOSET | Sets control information for a character device, e.g. a term... |
+| [142B](#142b---toerrordevice-ermon) | [ToErrorDevice](#142b---toerrordevice-ermon) | ERMON | Outputs a user-defined, real-time error. The error message i... |
+| [143B](#143b---executioninfo-rsio) | [ExecutionInfo](#143b---executioninfo-rsio) | RSIO | Gets information about the execution of the calling program.... |
+| [144B](#144b---devicefunction-magtp) | [DeviceFunction](#144b---devicefunction-magtp) | MAGTP | Performs various operations on floppy disks, magnetic tapes,... |
+| [146B](#146b---privinstruction-ipriv) | [PrivInstruction](#146b---privinstruction-ipriv) | IPRIV | Executes a privileged machine instruction on the ND-100. Pri... |
+| [147B](#147b---camacfunction-camac) | [CAMACFunction](#147b---camacfunction-camac) | CAMAC | Operates the CAMAC, i.e. executes the NAF register. CAMAC is... |
+| [150B](#150b---camacglregister-gl) | [CAMACGLRegister](#150b---camacglregister-gl) | GL | Read the CAMAC GL (Graded LAM - "look at me") register or th... |
+| [151B](#151b---getrtaddress-grtda) | [GetRTAddress](#151b---getrtaddress-grtda) | GRTDA | Gets the address of an RT description. You specify the name ... |
+| [152B](#152b---getrtname-grtna) | [GetRTName](#152b---getrtname-grtna) | GRTNA | Gets the name of an RT program. You specify the RT descripti... |
+| [153B](#153b---camacioinstruction-ioxn) | [CAMACIOInstruction](#153b---camacioinstruction-ioxn) | IOXN | Executes a single IOX instruction for CAMAC. See under CAMAC... |
+| [154B](#154b---assigncamaclam-assig) | [AssignCAMACLAM](#154b---assigncamaclam-assig) | ASSIG | Assigns a graded LAM in the CAMAC identification table to a ... |
+| [155B](#155b---graphicfunction-graph) | [GraphicFunction](#155b---graphicfunction-graph) | GRAPH | Executes various functions on a graphic peripheral, such as ... |
+| [157B](#157b---segmenttopagetable-entsg) | [SegmentToPageTable](#157b---segmenttopagetable-entsg) | ENTSG | Enters a routine as a direct task or as a device driver, and... |
+| [160B](#160b---fixcontiguous-fixc) | [FixContiguous](#160b---fixcontiguous-fixc) | FIXC | Places a segment in physical memory. Its pages will no longe... |
+| [161B](#161b---instring-instr) | [InString](#161b---instring-instr) | INSTR | Reads a string of characters from a peripheral device, e.g. ... |
+| [162B](#162b---outstring-outst) | [OutString](#162b---outstring-outst) | OUTST | Writes a string of characters to a peripheral file, e.g., a ... |
+| [163B](#163b---awaitrequest-wrqi) | [AwaitRequest](#163b---awaitrequest-wrqi) | WRQI | Wait for a request via ND-Net (manual section 2.14, short na... |
+| [164B](#164b---savesegment-wseg) | [SaveSegment](#164b---savesegment-wseg) | WSEG | Saves a segment in the ND-100. All pages in physical memory ... |
+| [165B](#165b---getinregisters-diw) | [GetInRegisters](#165b---getinregisters-diw) | DIW | Reads the device interface registers.... |
+| [166B](#166b---setoutregisters-dolw) | [SetOutRegisters](#166b---setoutregisters-dolw) | DOLW | Set device-interface (output) registers (manual section 2.14... |
+| [167B](#167b---attachsegment-reent) | [AttachSegment](#167b---attachsegment-reent) | REENT | Attaches a reentrant segment to your two current segments. T... |
+| [170B](#170b---userdef0-us0) | [UserDef0](#170b---userdef0-us0) | US0 | User-defined monitor call. You can implement up to 8 monitor... |
+| [171B](#171b---userdef1-us1) | [UserDef1](#171b---userdef1-us1) | US1 | User-defined monitor call. You can implement up to 8 monitor... |
+| [172B](#172b---userdef2-us2) | [UserDef2](#172b---userdef2-us2) | US2 | User-defined monitor call. You can implement up to 8 monitor... |
+| [173B](#173b---userdef3-us3) | [UserDef3](#173b---userdef3-us3) | US3 | User-defined monitor call. You can implement up to 8 monitor... |
+| [174B](#174b---userdef4-us4) | [UserDef4](#174b---userdef4-us4) | US4 | User-defined monitor call. You can implement up to 8 monitor... |
+| [175B](#175b---userdef5-us5) | [UserDef5](#175b---userdef5-us5) | US5 | User-defined monitor call. You can implement up to 8 monitor... |
+| [176B](#176b---userdef6-us6) | [UserDef6](#176b---userdef6-us6) | US6 | User-defined monitor call. You can implement up to 8 monitor... |
+| [177B](#177b---userdef7-us7) | [UserDef7](#177b---userdef7-us7) | US7 | User-defined monitor call. You can implement up to 8 monitor... |
+| [200B](#200b---xmsgfunction-xmsg) | [XMSGFunction](#200b---xmsgfunction-xmsg) | XMSG | Performs various data communication functions. All types of ... |
+| [201B](#201b---hdlcfunction-mhdlc) | [HDLCfunction](#201b---hdlcfunction-mhdlc) | MHDLC | Performs various HDLC functions. A HDLC is a high-level data... |
+| [206B](#206b---terminationhandling-edtrm) | [TerminationHandling](#206b---terminationhandling-edtrm) | EDTRM | Switches termination handling on and off.... |
+| [207B](#207b---geterrorinfo-rerrp) | [GetErrorInfo](#207b---geterrorinfo-rerrp) | RERRP | Gets information about the last real-time error. The monitor... |
+| [212B](#212b---reentrantsegment-sreen) | [ReentrantSegment](#212b---reentrantsegment-sreen) | SREEN | Connects a reentrant segment to your two current segments. A... |
+| [213B](#213b---getdiruserindexes-muidi) | [GetDirUserIndexes](#213b---getdiruserindexes-muidi) | MUIDI | Gets a directory index and a user index. You have to specify... |
+| [214B](#214b---getusername-gusna) | [GetUserName](#214b---getusername-gusna) | GUSNA | Gets the name of a user. The user may be on a remote compute... |
+| [215B](#215b---getobjectentry-drobj) | [GetObjectEntry](#215b---getobjectentry-drobj) | DROBJ | Gets information about a file. An object entry describes eac... |
+| [216B](#216b---setobjectentry-dwobj) | [SetObjectEntry](#216b---setobjectentry-dwobj) | DWOBJ | Changes the description of a file. An object entry describes... |
+| [217B](#217b---getallfileindexes-guioi) | [GetAllFileIndexes](#217b---getallfileindexes-guioi) | GUIOI | Gets the directory index, the user index, and the object ind... |
+| [220B](#220b---directopen-dopen) | [DirectOpen](#220b---directopen-dopen) | DOPEN | Opens a file. Files must be opened before they can be access... |
+| [221B](#221b---createfile-cralf) | [CreateFile](#221b---createfile-cralf) | CRALF | Creates a file. The file may be indexed, contiguous, or allo... |
+| [222B](#222b---getaddressarea-gbsiz) | [GetAddressArea](#222b---getaddressarea-gbsiz) | GBSIZ | Gets the size of your address area. Your address area may co... |
+| [227B](#227b---setesclocalchars-msdae) | [SetEscLocalChars](#227b---setesclocalchars-msdae) | MSDAE | You can terminate most programs with the ESCAPE key. A LOCAL... |
+| [230B](#230b---getesclocalchars-mgdae) | [GetEscLocalChars](#230b---getesclocalchars-mgdae) | MGDAE | Gets ESCAPE and LOCAL characters. You can terminate most pro... |
+| [231B](#231b---expandfile-expfi) | [ExpandFile](#231b---expandfile-expfi) | EXPFI | Expands the file size. You use this monitor call to increase... |
+| [232B](#232b---renamefile-mrnfi) | [RenameFile](#232b---renamefile-mrnfi) | MRNFI | See also @RENAME-FILE.... |
+| [233B](#233b---settemporaryfile-stefi) | [SetTemporaryFile](#233b---settemporaryfile-stefi) | STEFI | Defines a file to store information temporarily. The file ca... |
+| [234B](#234b---setperipheralname-spefi) | [SetPeripheralName](#234b---setperipheralname-spefi) | SPEFI | Defines a peripheral file, e.g. a printer. You connect a fil... |
+| [235B](#235b---scratchopen-scrop) | [ScratchOpen](#235b---scratchopen-scrop) | SCROP | Opens a file as a scratch file. A maximum of 64 pages of the... |
+| [236B](#236b---setpermanentopen-sperd) | [SetPermanentOpen](#236b---setpermanentopen-sperd) | SPERD | Sets a file permanently open. The file is not closed by Clos... |
+| [237B](#237b---setfileaccess-sfacc) | [SetFileAccess](#237b---setfileaccess-sfacc) | SFACC | Sets the access protection for a file. You should specify th... |
+| [240B](#240b---appendspooling-apspe) | [AppendSpooling](#240b---appendspooling-apspe) | APSPE | Prints a file. The printer has a queue of files waiting to b... |
+| [241B](#241b---newuser-suscn) | [NewUser](#241b---newuser-suscn) | SUSCN | Switches the user name you are logged in under. The command ... |
+| [242B](#242b---olduser-ruscn) | [OldUser](#242b---olduser-ruscn) | RUSCN | Switches back to the user name you were logged in under befo... |
+| [243B](#243b---getdirnameindex-fdina) | [GetDirNameIndex](#243b---getdirnameindex-fdina) | FDINA | Gets directory index and name index. The name index identifi... |
+| [244B](#244b---getdirentry-gdien) | [GetDirEntry](#244b---getdirentry-gdien) | GDIEN | Gets information about a directory. The directory entry is r... |
+| [245B](#245b---getnameentry-gnaen) | [GetNameEntry](#245b---getnameentry-gnaen) | GNAEN | Gets information about devices, e.g. disks and floppy disks.... |
+| [246B](#246b---reservedir-redir) | [ReserveDir](#246b---reservedir-redir) | REDIR | Reserves a directory for special use. The directory must be ... |
+| [247B](#247b---releasedir-rldir) | [ReleaseDir](#247b---releasedir-rldir) | RLDIR | Releases a directory. The directory must have been reserved ... |
+| [250B](#250b---getdefaultdir-fdfdi) | [GetDefaultDir](#250b---getdefaultdir-fdfdi) | FDFDI | Gets the user’s default directory. The directory index and t... |
+| [251B](#251b---copypage-copag) | [CopyPage](#251b---copypage-copag) | COPAG | Copies file pages between two opened files. One of the files... |
+| [252B](#252b---backupclose-bclos) | [BackupClose](#252b---backupclose-bclos) | BCLOS | Closes a file. The version number and the last date accessed... |
+| [253B](#253b---newfileversion-craln) | [NewFileVersion](#253b---newfileversion-craln) | CRALN | Creates new versions of a file. You may create new versions ... |
+| [254B](#254b---geterrordevice-gerdv) | [GetErrorDevice](#254b---geterrordevice-gerdv) | GERDV | Gets the logical device number of the error device. The erro... |
+| [255B](#255b---piocfunction-piocm) | [PIOCFunction](#255b---piocfunction-piocm) | PIOCM | PIOC is a programmable input and output processor primarily ... |
+| [256B](#256b---fullfilename-deabf) | [FullFileName](#256b---fullfilename-deabf) | DEABF | Returns a complete file name from an abbreviated one. The di... |
+| [257B](#257b---openfileinfo-fopen) | [OpenFileInfo](#257b---openfileinfo-fopen) | FOPEN | Gets information about an open file. You specify the file na... |
+| [260B](#260b---usercontrol-uscnt) | [UserControl](#260b---usercontrol-uscnt) | USCNT | Set user control of a device (manual section 2.14, short nam... |
+| [261B](#261b---systemcontrol-synct) | [SystemControl](#261b---systemcontrol-synct) | SYNCT | System control of a device (manual section 2.14, short name ... |
+| [262B](#262b---getsysteminfo-cpust) | [GetSystemInfo](#262b---getsysteminfo-cpust) | CPUST | Gets various system information. The system number, the CPU ... |
+| [263B](#263b---getdevicetype-gdevt) | [GetDeviceType](#263b---getdevicetype-gdevt) | GDEVT | Gets the device type, e.g. terminal, floppy disk, mass-stora... |
+| [264B](#264b---nd500readfile-500rf) | [ND500ReadFile](#264b---nd500readfile-500rf) | 500RF | ND-500 read file (manual section 2.14, short name 500RF). UN... |
+| [265B](#265b---nd500writefile-500wf) | [ND500WriteFile](#265b---nd500writefile-500wf) | 500WF | ND-500 write file (manual section 2.14, short name 500WF). U... |
+| [266B](#266b---nd500magtape-500mt) | [ND500MagTape](#266b---nd500magtape-500mt) | 500MT | ND-500 magnetic-tape access (manual section 2.14, short name... |
+| [267B](#267b---timeout-tmout) | [TimeOut](#267b---timeout-tmout) | TMOUT | Suspends the execution of your program for a given time. The... |
+| [270B](#270b---readdiskpage-rdpag) | [ReadDiskPage](#270b---readdiskpage-rdpag) | RDPAG | Reads one or more directory pages. Any page can be read.... |
+| [271B](#271b---writediskpage-wdpag) | [WriteDiskPage](#271b---writediskpage-wdpag) | WDPAG | Writes to one or more pages in a directory. Any page can be ... |
+| [272B](#272b---deletepage-delpg) | [DeletePage](#272b---deletepage-delpg) | DELPG | Deletes pages from a file. Pages between two page numbers ar... |
+| [273B](#273b---getfilename-mgfil) | [GetFileName](#273b---getfilename-mgfil) | MGFIL | Gets the name of a file. You specify the directory index, th... |
+| [274B](#274b---getfileindexes-fobjn) | [GetFileIndexes](#274b---getfileindexes-fobjn) | FOBJN | Gets the directory index, the user index, and the object ind... |
+| [275B](#275b---setterminalname-strfi) | [SetTerminalName](#275b---setterminalname-strfi) | STRFI | Defines the file name to be used for terminals. This is norm... |
+| [276B](#276b---enablelocal-elofu) | [EnableLocal](#276b---enablelocal-elofu) | ELOFU | You may log in on remote computers through the COSMOS data n... |
+| [277B](#277b---disablelocal-dlofu) | [DisableLocal](#277b---disablelocal-dlofu) | DLOFU | You may log in on remote computers through the COSMOS data n... |
+| [300B](#300b---setescapehandling-eusel) | [SetEscapeHandling](#300b---setescapehandling-eusel) | EUSEL | Enables user-defined escape handling. When the ESCAPE key is... |
+| [301B](#301b---stopescapehandling-dusel) | [StopEscapeHandling](#301b---stopescapehandling-dusel) | DUSEL | Disables user-defined escape handling. The ESCAPE key termin... |
+| [302B](#302b---onesclocalfunction-elon) | [OnEscLocalFunction](#302b---onesclocalfunction-elon) | ELON | Enables delayed escape and local functions for your terminal... |
+| [303B](#303b---offesclocalfunction-eloff) | [OffEscLocalFunction](#303b---offesclocalfunction-eloff) | ELOFF | Delays the escape and local functions for your terminal. The... |
+| [304B](#304b---sendsibasmessage-mapsib) | [SendSIBASMessage](#304b---sendsibasmessage-mapsib) | MAPSIB | Sends a request message to the SIBAS database system (SIBAS ... |
+| [305B](#305b---getsibasmessage-msibb) | [GetSIBASMessage](#305b---getsibasmessage-msibb) | MSIBB | Retrieves a message from the SIBAS database system (server s... |
+| [306B](#306b---getterminalmode-gtmod) | [GetTerminalMode](#306b---getterminalmode-gtmod) | GTMOD | Gets the terminal mode. The terminal mode tells how the term... |
+| [307B](#307b---terminalnowait-tnowai) | [TerminalNoWait](#307b---terminalnowait-tnowai) | TNOWAI | Switches No Wait on and off. No Wait is useful for input fro... |
+| [310B](#310b---in8andflag-tbin8) | [In8AndFlag](#310b---in8andflag-tbin8) | TBIN8 | Reads 8 bytes from a device, e.g., a terminal. The monitor c... |
+| [311B](#311b---writedirentry-wdien) | [WriteDirEntry](#311b---writedirentry-wdien) | WDIEN | Changes the information about a directory. The complete cont... |
+| [312B](#312b---checkmoncall-moinf) | [CheckMonCall](#312b---checkmoncall-moinf) | MOINF | Some monitor calls are optional or only available in later v... |
+| [313B](#313b---inbufferstate-ibrisz) | [InBufferState](#313b---inbufferstate-ibrisz) | IBRISZ | Gets information about an input buffer. The current number o... |
+| [314B](#314b---defaultremotesystem-srusi) | [DefaultRemoteSystem](#314b---defaultremotesystem-srusi) | SRUSI | Sets default values for COSMOS remote file access. You can s... |
+| [315B](#315b---lamufunction-mlamu) | [LAMUFunction](#315b---lamufunction-mlamu) | MLAMU | Performs various functions on the LAMU system. A LAMU is a l... |
+| [316B](#316b---setremoteaccess-srlmo) | [SetRemoteAccess](#316b---setremoteaccess-srlmo) | SRLMO | Switches remote file access on and off. The COSMOS network a... |
+| [317B](#317b---executecommand-uecom) | [ExecuteCommand](#317b---executecommand-uecom) | UECOM | Executes a SINTRAN III command. Specify the command name and... |
+| [320B](#320b---uelogin-uelog) | [UELogin](#320b---uelogin-uelog) | UELOG | User Environment login (manual section 2.14) - logs a user i... |
+| [321B](#321b---ueadministrator-ueadm) | [UEAdministrator](#321b---ueadministrator-ueadm) | UEADM | Handle User Environment (administrator) (manual section 2.14... |
+| [322B](#322b---getsegmentno-gsgno) | [GetSegmentNo](#322b---getsegmentno-gsgno) | GSGNO | Gets the number of a segment in the ND-100. You specify the ... |
+| [323B](#323b---segmentoverlay-splre) | [SegmentOverlay](#323b---segmentoverlay-splre) | SPLRE | Used to build multisegment programs in the ND-100. It is mai... |
+| [324B](#324b---octobusfunction-octio) | [OctobusFunction](#324b---octobusfunction-octio) | OCTIO | Performs various functions on an old Octobus (earlier than v... |
+| [325B](#325b---batchmodeecho-mbech) | [BatchModeEcho](#325b---batchmodeecho-mbech) | MBECH | Controls echo of input and output if the program is executed... |
+| [326B](#326b---loginstart-mlogi) | [LogInStart](#326b---loginstart-mlogi) | MLOGI | Logs in a user on a terminal and starts a subsystem.... |
+| [327B](#327b---filesystemfunction-fsmty) | [FileSystemFunction](#327b---filesystemfunction-fsmty) | FSMTY | Multifunction monitor call to make sure that an uncontrolled... |
+| [330B](#330b---terminalstatus-terst) | [TerminalStatus](#330b---terminalstatus-terst) | TERST | Gets information about a terminal. The user logged in, the t... |
+| [331B](#331b---diskmirroring-msysu) | [DiskMirroring](#331b---diskmirroring-msysu) | MSYSU | Disk-mirroring control (manual section 2.14). Provides 16 su... |
+| [332B](#332b---terminallineinfo-trepp) | [TerminalLineInfo](#332b---terminallineinfo-trepp) | TREPP | Gets information about a terminal line. You may also enable ... |
+| [333B](#333b---dmafunction-udma) | [DMAFunction](#333b---dmafunction-udma) | UDMA | Various DMA functions for Direct Memory Access operations.... |
+| [334B](#334b---geterrormessage-getxm) | [GetErrorMessage](#334b---geterrormessage-getxm) | GETXM | Gets a SINTRAN III error message text. Appendix A shows the ... |
+| [335B](#335b---transferdata-exabs) | [TransferData](#335b---transferdata-exabs) | EXABS | Transfers data between physical memory and a mass-storage de... |
+| [336B](#336b---terminal-iomty) | [Terminal](#336b---terminal-iomty) | IOMTY | This I/O multifunction monitor call is used to change the at... |
+| [337B](#337b---changesegment-spchg) | [ChangeSegment](#337b---changesegment-spchg) | SPCHG | Changes the segment and the page table your program uses. Th... |
+| [340B](#340b---readsystemrecord-rsrec) | [ReadSystemRecord](#340b---readsystemrecord-rsrec) | RSREC | Used to read the system record into a buffer.... |
+| [341B](#341b---segmentfunction-sgmty) | [SegmentFunction](#341b---segmentfunction-sgmty) | SGMTY | This is a multifunction monitor call used to change the acti... |
+| [342B](#342b---uelamufunction-adp) | [UELAMUFunction](#342b---uelamufunction-adp) | ADP | User-Environment LAMU (Logical Address Mapping Unit) functio... |
+| [343B](#343b---configuration-confg) | [Configuration](#343b---configuration-confg) | CONFG | System configuration read/write (manual sections 2.14 and 2.... |
+| [344B](#344b---performance-perf0) | [Performance](#344b---performance-perf0) | PERF0 | Performance measurement / monitoring function (manual sectio... |
+| [345B](#345b---mtafunction-mtad) | [MTAFunction](#345b---mtafunction-mtad) | MTAD | MTA (multi-terminal access / terminal-line) function (manual... |
+| [347B](#347b---nucleusfunction-nucl) | [NucleusFunction](#347b---nucleusfunction-nucl) | NUCL | Nucleus function (manual section 2.14, short name NUCL). UNV... |
+| [350B](#350b---readwritesegment-rwseg) | [ReadWriteSegment](#350b---readwritesegment-rwseg) | RWSEG | Read or write a single location on a segment or in physical ... |
+| [351B](#351b---openfilebyindex-iopen) | [OpenFileByIndex](#351b---openfilebyindex-iopen) | IOPEN | Open a file by its directory, user and file-object indexes (... |
+| [352B](#352b---eventsystem-event) | [EventSystem](#352b---eventsystem-event) | EVENT | Multifunction monitor call giving access to the SINTRAN III ... |
+| [400B](#400b---errorreturn-macroe) | [ErrorReturn](#400b---errorreturn-macroe) | MACROE | Terminates the program and sets an error code. The error cod... |
+| [401B](#401b---disassemble-diass) | [DisAssemble](#401b---disassemble-diass) | DIASS | Disassembles one machine instruction on the ND-500. Output i... |
+| [402B](#402b---getinputflags-rflag) | [GetInputFlags](#402b---getinputflags-rflag) | RFLAG | ND-100 and ND-500 programs may communicate through two 32-bi... |
+| [403B](#403b---setoutputflags-wflag) | [SetOutputFlags](#403b---setoutputflags-wflag) | WFLAG | ND-100 and ND-500 programs may communicate through two 32-bi... |
+| [404B](#404b---fixioarea-iofix) | [FixIOArea](#404b---fixioarea-iofix) | IOFIX | Fixes an address area in a domain in physical memory. The me... |
+| [405B](#405b---switchuserbreak-ustrk) | [SwitchUserBreak](#405b---switchuserbreak-ustrk) | USTRK | Switches user-defined escape handling on and off. The user-d... |
+| [406B](#406b---accessrtcommon-rwrtc) | [AccessRTCommon](#406b---accessrtcommon-rwrtc) | RWRTC | Reads from or writes to RT common from an ND-500 program. RT... |
+| [407B](#407b---getstopinfo-tpstra) | [GetStopInfo](#407b---getstopinfo-tpstra) | TPSTRA | Stop process and return information (manual section 2.14, sh... |
+| [410B](#410b---fixinmemory-fixmem) | [FixInMemory](#410b---fixinmemory-fixmem) | FIXMEM | Fixes a logical segment (either whole or in part) of a user'... |
+| [411B](#411b---memoryunfix-unfixm) | [MemoryUnfix](#411b---memoryunfix-unfixm) | UNFIXM | Releases a fixed segment in your domain from physical memory... |
+| [412B](#412b---fileassegment-fscnt) | [FileAsSegment](#412b---fileassegment-fscnt) | FSCNT | Connects a file as a segment to your domain. You can then ac... |
+| [413B](#413b---filenotassegment-fscdnt) | [FileNotAsSegment](#413b---filenotassegment-fscdnt) | FSCDNT | Disconnects a file as a segment in your domain. FileAsSegmen... |
+| [414B](#414b---bcnafcamac-bcnaf) | [BCNAFCAMAC](#414b---bcnafcamac-bcnaf) | BCNAF | Special CAMAC function on the ND-500. (Same as mon 156 TRACB... |
+| [415B](#415b---bcnaf1camac-bcnaf1) | [BCNAF1CAMAC](#415b---bcnaf1camac-bcnaf1) | BCNAF1 | Special CAMAC monitor call for the ND-500. (Same as mon 176 ... |
+| [416B](#416b---savend500segment-wsegn) | [SaveND500Segment](#416b---savend500segment-wsegn) | WSEGN | Writes all modified pages of a segment back to the disk.... |
+| [417B](#417b---maxpagesinmemory-mxpisg) | [MaxPagesInMemory](#417b---maxpagesinmemory-mxpisg) | MXPISG | Sets the maximum number of pages a segment may have in physi... |
+| [420B](#420b---getuserregisters-grblk) | [GetUserRegisters](#420b---getuserregisters-grblk) | GRBLK | SwitchUserBreak allows you to save the registers when you te... |
+| [421B](#421b---getactivesegment-gasgm) | [GetActiveSegment](#421b---getactivesegment-gasgm) | GASGM | Gets the name of the segments in your domain. A 2048 byte bu... |
+| [422B](#422b---getscratchsegment-gswsp) | [GetScratchSegment](#422b---getscratchsegment-gswsp) | GSWSP | Connects an empty data segment to the user's domain and rese... |
+| [423B](#423b---copycapability-capcop) | [CopyCapability](#423b---copycapability-capcop) | CAPCOP | Copies a capability for a segment. The segment itself is als... |
+| [424B](#424b---clearcapability-capcle) | [ClearCapability](#424b---clearcapability-capcle) | CAPCLE | Clears a capability. A capability describes each logical seg... |
+| [425B](#425b---setprocessname-sprnam) | [SetProcessName](#425b---setprocessname-sprnam) | SPRNAM | Defines a new name for your process.... |
+| [426B](#426b---getprocessno-gprnam) | [GetProcessNo](#426b---getprocessno-gprnam) | GPRNAM | Gets the number of a process in the ND-500. You specify the ... |
+| [427B](#427b---getownprocessinfo-gprnme) | [GetOwnProcessInfo](#427b---getownprocessinfo-gprnme) | GPRNME | Gets the name and number of your own process in the ND-500. ... |
+| [430B](#430b---translateaddress-adr100) | [TranslateAddress](#430b---translateaddress-adr100) | ADR100 | Translates an ND-500 logical address to an ND-100 physical a... |
+| [431B](#431b---awaittransfer-mwaitf) | [AwaitTransfer](#431b---awaittransfer-mwaitf) | MWAITF | Checks that a data transfer to or from a mass-storage file i... |
+| [432B](#432b---sibasfunction-sibfu) | [SIBASFunction](#432b---sibasfunction-sibfu) | SIBFU | Various SIBAS functions (manual section 2.14, short name SIB... |
+| [435B](#435b---forcetrap-prt) | [ForceTrap](#435b---forcetrap-prt) | PRT | Forces a programmed trap to occur in another ND-500 process.... |
+| [436B](#436b---setnd500param-5paset) | [SetND500Param](#436b---setnd500param-5paset) | 5PASET | Sets information about an ND-500 program. Use GetND500Param ... |
+| [437B](#437b---getnd500param-5paget) | [GetND500Param](#437b---getnd500param-5paget) | 5PAGET | Gets information about why the last ND-500 program terminate... |
+| [440B](#440b---attach500segment-at5sgm) | [Attach500Segment](#440b---attach500segment-at5sgm) | AT5SGM | Maps a logical ND-500 data segment onto shared ND-100/ND-500... |
+| [441B](#441b---placesegment-place) | [PlaceSegment](#441b---placesegment-place) | PLACE | Place a program or data segment (ND-500/5000 only). Maps a p... |
+| [500B](#500b---startprocess-startp) | [StartProcess](#500b---startprocess-startp) | STARTP | Starts a process in the ND-500. You identify the process wit... |
+| [501B](#501b---stopprocess-stoppr) | [StopProcess](#501b---stopprocess-stoppr) | STOPPR | Sets the current process in a wait state. StartProcess resta... |
+| [502B](#502b---switchprocess-switchp) | [SwitchProcess](#502b---switchprocess-switchp) | SWITCHP | Sets the current process in a wait state. Restarts another p... |
+| [503B](#503b---inputstring-dvinst) | [InputString](#503b---inputstring-dvinst) | DVINST | Reads a string from a device, e.g. a terminal or an opened f... |
+| [504B](#504b---outputstring-dvouts) | [OutputString](#504b---outputstring-dvouts) | DVOUTS | Writes a string to a device, e.g. a terminal or an opened fi... |
+| [505B](#505b---gettrapreason-gerrcod) | [GetTrapReason](#505b---gettrapreason-gerrcod) | GERRCOD | Gets the error code from the swapper process. This is only r... |
+| [506B](#506b---answersibas-5sibmo) | [AnswerSIBAS](#506b---answersibas-5sibmo) | 5SIBMO | Services a SIBAS-server request coming from the ND-500. Vali... |
+| [507B](#507b---setprocesspriority-sprio) | [SetProcessPriority](#507b---setprocesspriority-sprio) | SPRIO | Sets the priority for a process in the ND-500. The prioritie... |
+| [510B](#510b---callswapper-swmc) | [CallSwapper](#510b---callswapper-swmc) | SWMC | Monitor call to the ND-500 swapper. Packs a swapper trap/fun... |
+| [511B](#511b---dvio-dvio) | [DVIO](#511b---dvio-dvio) | DVIO | ND-500 device I/O monitor call: outputs a prompt string to a... |
+| [512B](#512b---xmsgcalla-a5xmsg) | [XMSGCallA](#512b---xmsgcalla-a5xmsg) | A5XMSG | ND-500 XMSG gateway (non-buffer convention). Provides the ND... |
+| [513B](#513b---xmsgcallb-b5xmsg) | [XMSGCallB](#513b---xmsgcallb-b5xmsg) | B5XMSG | ND-500 XMSG gateway (buffer-carrying convention). Identical ... |
+| [514B](#514b---nd500timeout-5tmout) | [ND500TimeOut](#514b---nd500timeout-5tmout) | 5TMOUT | Suspends the execution of an ND-500 program for a given time... |
+| [515B](#515b---multipledatatransfer-5mtrans) | [MultipleDataTransfer](#515b---multipledatatransfer-5mtrans) | 5MTRANS | Fast disk transfer / event / start service for the ND-500. P... |
 
 ---
 
@@ -294,274 +294,274 @@
 
 | Name | Octal | Short Name | Description |
 |------|-------|------------|-------------|
-| [AccessRTCommon](#406b-accessrtcommon-rwrtc) | [406B](#406b-accessrtcommon-rwrtc) | RWRTC | Reads from or writes to RT common from an ND-500 program. RT... |
-| [AdjustClock](#112b-adjustclock-cladj) | [112B](#112b-adjustclock-cladj) | CLADJ | Sets the computer's clock (i.e. the current system time) for... |
-| [AltPageTable](#33b-altpagetable-alton) | [33B](#33b-altpagetable-alton) | ALTON | Switches page table. Each page table allows you to access 12... |
-| [AnswerSIBAS](#506b-answersibas-5sibmo) | [506B](#506b-answersibas-5sibmo) | 5SIBMO | Services a SIBAS-server request coming from the ND-500. Vali... |
-| [AppendSpooling](#240b-appendspooling-apspe) | [240B](#240b-appendspooling-apspe) | APSPE | Prints a file. The printer has a queue of files waiting to b... |
-| [AssignCAMACLAM](#154b-assigncamaclam-assig) | [154B](#154b-assigncamaclam-assig) | ASSIG | Assigns a graded LAM in the CAMAC identification table to a ... |
-| [Attach500Segment](#440b-attach500segment-at5sgm) | [440B](#440b-attach500segment-at5sgm) | AT5SGM | Maps a logical ND-500 data segment onto shared ND-100/ND-500... |
-| [AttachSegment](#167b-attachsegment-reent) | [167B](#167b-attachsegment-reent) | REENT | Attaches a reentrant segment to your two current segments. T... |
-| [AwaitFileTransfer](#121b-awaitfiletransfer-waitf) | [121B](#121b-awaitfiletransfer-waitf) | WAITF | Checks that a data transfer to or from a mass-storage file i... |
-| [AwaitRequest](#163b-awaitrequest-wrqi) | [163B](#163b-awaitrequest-wrqi) | WRQI | Wait for a request via ND-Net (manual section 2.14, short na... |
-| [AwaitTransfer](#431b-awaittransfer-mwaitf) | [431B](#431b-awaittransfer-mwaitf) | MWAITF | Checks that a data transfer to or from a mass-storage file i... |
-| [BackupClose](#252b-backupclose-bclos) | [252B](#252b-backupclose-bclos) | BCLOS | Closes a file. The version number and the last date accessed... |
-| [BatchModeEcho](#325b-batchmodeecho-mbech) | [325B](#325b-batchmodeecho-mbech) | MBECH | Controls echo of input and output if the program is executed... |
-| [BCNAF1CAMAC](#415b-bcnaf1camac-bcnaf1) | [415B](#415b-bcnaf1camac-bcnaf1) | BCNAF1 | Special CAMAC monitor call for the ND-500. (Same as mon 176 ... |
-| [BCNAFCAMAC](#414b-bcnafcamac-bcnaf) | [414B](#414b-bcnafcamac-bcnaf) | BCNAF | Special CAMAC function on the ND-500. (Same as mon 156 TRACB... |
-| [CallCommand](#70b-callcommand-commnd) | [70B](#70b-callcommand-commnd) | COMMND | Executes a SINTRAN III command from a program. The program t... |
-| [CallSwapper](#510b-callswapper-swmc) | [510B](#510b-callswapper-swmc) | SWMC | Monitor call to the ND-500 swapper. Packs a swapper trap/fun... |
-| [CAMACFunction](#147b-camacfunction-camac) | [147B](#147b-camacfunction-camac) | CAMAC | Operates the CAMAC, i.e. executes the NAF register. CAMAC is... |
-| [CAMACGLRegister](#150b-camacglregister-gl) | [150B](#150b-camacglregister-gl) | GL | Read the CAMAC GL (Graded LAM - "look at me") register or th... |
-| [CAMACIOInstruction](#153b-camacioinstruction-ioxn) | [153B](#153b-camacioinstruction-ioxn) | IOXN | Executes a single IOX instruction for CAMAC. See under CAMAC... |
-| [ChangeSegment](#337b-changesegment-spchg) | [337B](#337b-changesegment-spchg) | SPCHG | Changes the segment and the page table your program uses. Th... |
-| [CheckMonCall](#312b-checkmoncall-moinf) | [312B](#312b-checkmoncall-moinf) | MOINF | Some monitor calls are optional or only available in later v... |
-| [ClearCapability](#424b-clearcapability-capcle) | [424B](#424b-clearcapability-capcle) | CAPCLE | Clears a capability. A capability describes each logical seg... |
-| [ClearInBuffer](#13b-clearinbuffer-cibuf) | [13B](#13b-clearinbuffer-cibuf) | CIBUF | Clears a device input buffer. Input from character devices, ... |
-| [ClearOutBuffer](#14b-clearoutbuffer-cobuf) | [14B](#14b-clearoutbuffer-cobuf) | COBUF | Clears a device output buffer. Output to character devices, ... |
-| [CloseFile](#43b-closefile-close) | [43B](#43b-closefile-close) | CLOSE | Closes one or more files. Files must be opened before they a... |
-| [CloseSpoolingFile](#40b-closespoolingfile-spclo) | [40B](#40b-closespoolingfile-spclo) | SPCLO | Appends an opened file to a spooling queue. You specify a te... |
-| [Configuration](#343b-configuration-confg) | [343B](#343b-configuration-confg) | CONFG | System configuration read/write (manual sections 2.14 and 2.... |
-| [CopyCapability](#423b-copycapability-capcop) | [423B](#423b-copycapability-capcop) | CAPCOP | Copies a capability for a segment. The segment itself is als... |
-| [CopyPage](#251b-copypage-copag) | [251B](#251b-copypage-copag) | COPAG | Copies file pages between two opened files. One of the files... |
-| [CreateFile](#221b-createfile-cralf) | [221B](#221b-createfile-cralf) | CRALF | Creates a file. The file may be indexed, contiguous, or allo... |
-| [DataTransfer](#131b-datatransfer-abstr) | [131B](#131b-datatransfer-abstr) | ABSTR | Transfers data between physical memory and a mass-storage de... |
-| [DefaultRemoteSystem](#314b-defaultremotesystem-srusi) | [314B](#314b-defaultremotesystem-srusi) | SRUSI | Sets default values for COSMOS remote file access. You can s... |
-| [DelayStart](#101b-delaystart-set) | [101B](#101b-delaystart-set) | SET | Starts an RT program after a specified time. The RT program ... |
-| [DeleteFile](#54b-deletefile-mdlfi) | [54B](#54b-deletefile-mdlfi) | MDLFI | Deletes a file. The pages of the file are released.... |
-| [DeletePage](#272b-deletepage-delpg) | [272B](#272b-deletepage-delpg) | DELPG | Deletes pages from a file. Pages between two page numbers ar... |
-| [DeviceControl](#141b-devicecontrol-ioset) | [141B](#141b-devicecontrol-ioset) | IOSET | Sets control information for a character device, e.g. a term... |
-| [DeviceFunction](#144b-devicefunction-magtp) | [144B](#144b-devicefunction-magtp) | MAGTP | Performs various operations on floppy disks, magnetic tapes,... |
-| [DirectOpen](#220b-directopen-dopen) | [220B](#220b-directopen-dopen) | DOPEN | Opens a file. Files must be opened before they can be access... |
-| [DisableEscape](#71b-disableescape-descf) | [71B](#71b-disableescape-descf) | DESCF | The ESCAPE key on the terminal normally terminates a program... |
-| [DisableLocal](#277b-disablelocal-dlofu) | [277B](#277b-disablelocal-dlofu) | DLOFU | You may log in on remote computers through the COSMOS data n... |
-| [DisableRTStart](#137b-disablertstart-rtoff) | [137B](#137b-disablertstart-rtoff) | RTOFF | Disables start of RT programs. No RT program can be started ... |
-| [DisAssemble](#401b-disassemble-diass) | [401B](#401b-disassemble-diass) | DIASS | Disassembles one machine instruction on the ND-500. Output i... |
-| [DiskMirroring](#331b-diskmirroring-msysu) | [331B](#331b-diskmirroring-msysu) | MSYSU | Disk-mirroring control (manual section 2.14). Provides 16 su... |
-| [DMACBreakpoint](#51b-dmacbreakpoint-dmac) | [51B](#51b-dmacbreakpoint-dmac) | DMAC | ND-100 debug monitor call: assembly (DMAC) breakpoints (manu... |
-| [DMAFunction](#333b-dmafunction-udma) | [333B](#333b-dmafunction-udma) | UDMA | Various DMA functions for Direct Memory Access operations.... |
-| [DVIO](#511b-dvio-dvio) | [511B](#511b-dvio-dvio) | DVIO | ND-500 device I/O monitor call: outputs a prompt string to a... |
-| [EnableEscape](#72b-enableescape-eescf) | [72B](#72b-enableescape-eescf) | EESCF | Enables the ESCAPE key on the terminal. The ESCAPE key norma... |
-| [EnableLocal](#276b-enablelocal-elofu) | [276B](#276b-enablelocal-elofu) | ELOFU | You may log in on remote computers through the COSMOS data n... |
-| [EnableRTStart](#136b-enablertstart-rton) | [136B](#136b-enablertstart-rton) | RTON | RTON RT programs cannot be started after DisableRTStart has ... |
-| [ErrorMessage](#65b-errormessage-qerms) | [65B](#65b-errormessage-qerms) | QERMS | Displays a file system error message. Appendix A shows the m... |
-| [ErrorReturn](#400b-errorreturn-macroe) | [400B](#400b-errorreturn-macroe) | MACROE | Terminates the program and sets an error code. The error cod... |
-| [EventSystem](#352b-eventsystem-event) | [352B](#352b-eventsystem-event) | EVENT | Multifunction monitor call giving access to the SINTRAN III ... |
-| [ExactDelayStart](#126b-exactdelaystart-dset) | [126B](#126b-exactdelaystart-dset) | DSET | Sets an RT program to start after a given period. It is then... |
-| [ExactInterval](#130b-exactinterval-dintv) | [130B](#130b-exactinterval-dintv) | DINTV | Prepares an RT program for periodic execution. The interval ... |
-| [ExactStartup](#127b-exactstartup-dabst) | [127B](#127b-exactstartup-dabst) | DABST | Starts an RT program at a specific time. The time is given i... |
-| [ExecuteCommand](#317b-executecommand-uecom) | [317B](#317b-executecommand-uecom) | UECOM | Executes a SINTRAN III command. Specify the command name and... |
-| [ExecutionInfo](#143b-executioninfo-rsio) | [143B](#143b-executioninfo-rsio) | RSIO | Gets information about the execution of the calling program.... |
-| [ExitFromProgram](#0b-exitfromprogram-leave) | [0B](#0b-exitfromprogram-leave) | LEAVE | Terminates the program. Returns to SINTRAN III. Batch jobs c... |
-| [ExitFromSegment](#133b-exitfromsegment-mexit) | [133B](#133b-exitfromsegment-mexit) | MEXIT | Exchanges one or both current segments. Commonly used to ret... |
-| [ExitRTProgram](#134b-exitrtprogram-rtext) | [134B](#134b-exitrtprogram-rtext) | RTEXT | Terminates the calling RT or background program. Releases al... |
-| [ExpandFile](#231b-expandfile-expfi) | [231B](#231b-expandfile-expfi) | EXPFI | Expands the file size. You use this monitor call to increase... |
-| [FileAsSegment](#412b-fileassegment-fscnt) | [412B](#412b-fileassegment-fscnt) | FSCNT | Connects a file as a segment to your domain. You can then ac... |
-| [FileNotAsSegment](#413b-filenotassegment-fscdnt) | [413B](#413b-filenotassegment-fscdnt) | FSCDNT | Disconnects a file as a segment in your domain. FileAsSegmen... |
-| [FileSystemFunction](#327b-filesystemfunction-fsmty) | [327B](#327b-filesystemfunction-fsmty) | FSMTY | Multifunction monitor call to make sure that an uncontrolled... |
-| [FixContiguous](#160b-fixcontiguous-fixc) | [160B](#160b-fixcontiguous-fixc) | FIXC | Places a segment in physical memory. Its pages will no longe... |
-| [FixInMemory](#410b-fixinmemory-fixmem) | [410B](#410b-fixinmemory-fixmem) | FIXMEM | Fixes a logical segment (either whole or in part) of a user'... |
-| [FixIOArea](#404b-fixioarea-iofix) | [404B](#404b-fixioarea-iofix) | IOFIX | Fixes an address area in a domain in physical memory. The me... |
-| [FixScattered](#115b-fixscattered-fix) | [115B](#115b-fixscattered-fix) | FIX | Place a segment in physical memory. Its pages will no longer... |
-| [ForceRelease](#125b-forcerelease-prlrs) | [125B](#125b-forcerelease-prlrs) | PRLRS | Releases a device reserved by an RT program other than that ... |
-| [ForceReserve](#124b-forcereserve-prsrv) | [124B](#124b-forcereserve-prsrv) | PRSRV | Reserves a device for an RT program other than that which is... |
-| [ForceTrap](#435b-forcetrap-prt) | [435B](#435b-forcetrap-prt) | PRT | Forces a programmed trap to occur in another ND-500 process.... |
-| [FullFileName](#256b-fullfilename-deabf) | [256B](#256b-fullfilename-deabf) | DEABF | Returns a complete file name from an abbreviated one. The di... |
-| [GetActiveSegment](#421b-getactivesegment-gasgm) | [421B](#421b-getactivesegment-gasgm) | GASGM | Gets the name of the segments in your domain. A 2048 byte bu... |
-| [GetAddressArea](#222b-getaddressarea-gbsiz) | [222B](#222b-getaddressarea-gbsiz) | GBSIZ | Gets the size of your address area. Your address area may co... |
-| [GetAllFileIndexes](#217b-getallfileindexes-guioi) | [217B](#217b-getallfileindexes-guioi) | GUIOI | Gets the directory index, the user index, and the object ind... |
-| [GetBasicTime](#11b-getbasictime-time) | [11B](#11b-getbasictime-time) | TIME | **Time**... |
-| [GetBreakpointInfo](#46b-getbreakpointinfo-gbrk) | [46B](#46b-getbreakpointinfo-gbrk) | GBRK | ND-100 debug monitor call: get information on a debug breakp... |
-| [GetBytesInFile](#62b-getbytesinfile-rmax) | [62B](#62b-getbytesinfile-rmax) | RMAX | Gets the number of bytes in a file. Only the bytes containin... |
-| [GetCurrentTime](#113b-getcurrenttime-clock) | [113B](#113b-getcurrenttime-clock) | CLOCK | Gets the current system time and date.... |
-| [GetDefaultDir](#250b-getdefaultdir-fdfdi) | [250B](#250b-getdefaultdir-fdfdi) | FDFDI | Gets the user’s default directory. The directory index and t... |
-| [GetDeviceType](#263b-getdevicetype-gdevt) | [263B](#263b-getdevicetype-gdevt) | GDEVT | Gets the device type, e.g. terminal, floppy disk, mass-stora... |
-| [GetDirEntry](#244b-getdirentry-gdien) | [244B](#244b-getdirentry-gdien) | GDIEN | Gets information about a directory. The directory entry is r... |
-| [GetDirNameIndex](#243b-getdirnameindex-fdina) | [243B](#243b-getdirnameindex-fdina) | FDINA | Gets directory index and name index. The name index identifi... |
-| [GetDirUserIndexes](#213b-getdiruserindexes-muidi) | [213B](#213b-getdiruserindexes-muidi) | MUIDI | Gets a directory index and a user index. You have to specify... |
-| [GetErrorDevice](#254b-geterrordevice-gerdv) | [254B](#254b-geterrordevice-gerdv) | GERDV | Gets the logical device number of the error device. The erro... |
-| [GetErrorInfo](#207b-geterrorinfo-rerrp) | [207B](#207b-geterrorinfo-rerrp) | RERRP | Gets information about the last real-time error. The monitor... |
-| [GetErrorMessage](#334b-geterrormessage-getxm) | [334B](#334b-geterrormessage-getxm) | GETXM | Gets a SINTRAN III error message text. Appendix A shows the ... |
-| [GetEscLocalChars](#230b-getesclocalchars-mgdae) | [230B](#230b-getesclocalchars-mgdae) | MGDAE | Gets ESCAPE and LOCAL characters. You can terminate most pro... |
-| [GetFileIndexes](#274b-getfileindexes-fobjn) | [274B](#274b-getfileindexes-fobjn) | FOBJN | Gets the directory index, the user index, and the object ind... |
-| [GetFileName](#273b-getfilename-mgfil) | [273B](#273b-getfilename-mgfil) | MGFIL | Gets the name of a file. You specify the directory index, th... |
-| [GetInputFlags](#402b-getinputflags-rflag) | [402B](#402b-getinputflags-rflag) | RFLAG | ND-100 and ND-500 programs may communicate through two 32-bi... |
-| [GetInRegisters](#165b-getinregisters-diw) | [165B](#165b-getinregisters-diw) | DIW | Reads the device interface registers.... |
-| [GetLastByte](#26b-getlastbyte-lastc) | [26B](#26b-getlastbyte-lastc) | LASTC | Gets the last character typed on a terminal. The monitor cal... |
-| [GetNameEntry](#245b-getnameentry-gnaen) | [245B](#245b-getnameentry-gnaen) | GNAEN | Gets information about devices, e.g. disks and floppy disks.... |
-| [GetND500Param](#437b-getnd500param-5paget) | [437B](#437b-getnd500param-5paget) | 5PAGET | Gets information about why the last ND-500 program terminate... |
-| [GetObjectEntry](#215b-getobjectentry-drobj) | [215B](#215b-getobjectentry-drobj) | DROBJ | Gets information about a file. An object entry describes eac... |
-| [GetOwnProcessInfo](#427b-getownprocessinfo-gprnme) | [427B](#427b-getownprocessinfo-gprnme) | GPRNME | Gets the name and number of your own process in the ND-500. ... |
-| [GetOwnRTAddress](#30b-getownrtaddress-getrt) | [30B](#30b-getownrtaddress-getrt) | GETRT | Gets the address of the calling program's RT description. Ba... |
-| [GetProcessNo](#426b-getprocessno-gprnam) | [426B](#426b-getprocessno-gprnam) | GPRNAM | Gets the number of a process in the ND-500. You specify the ... |
-| [GetRTAddress](#151b-getrtaddress-grtda) | [151B](#151b-getrtaddress-grtda) | GRTDA | Gets the address of an RT description. You specify the name ... |
-| [GetRTDescr](#27b-getrtdescr-rtdsc) | [27B](#27b-getrtdescr-rtdsc) | RTDSC | Reads an RT description. The RT description contains various... |
-| [GetRTName](#152b-getrtname-grtna) | [152B](#152b-getrtname-grtna) | GRTNA | Gets the name of an RT program. You specify the RT descripti... |
-| [GetScratchSegment](#422b-getscratchsegment-gswsp) | [422B](#422b-getscratchsegment-gswsp) | GSWSP | Connects an empty data segment to the user's domain and rese... |
-| [GetSegmentEntry](#53b-getsegmententry-rsegm) | [53B](#53b-getsegmententry-rsegm) | RSEGM | Gets information about a segment in the ND-100. The monitor ... |
-| [GetSegmentNo](#322b-getsegmentno-gsgno) | [322B](#322b-getsegmentno-gsgno) | GSGNO | Gets the number of a segment in the ND-100. You specify the ... |
-| [GetSIBASMessage](#305b-getsibasmessage-msibb) | [305B](#305b-getsibasmessage-msibb) | MSIBB | Retrieves a message from the SIBAS database system (server s... |
-| [GetSpoolingEntry](#55b-getspoolingentry-rsqpe) | [55B](#55b-getspoolingentry-rsqpe) | RSQPE | Gets the next spooling queue entry, that is, the next file t... |
-| [GetStartByte](#75b-getstartbyte-reabt) | [75B](#75b-getstartbyte-reabt) | REABT | Gets the number of the next byte to access in a file. The by... |
-| [GetStopInfo](#407b-getstopinfo-tpstra) | [407B](#407b-getstopinfo-tpstra) | TPSTRA | Stop process and return information (manual section 2.14, sh... |
-| [GetSystemInfo](#262b-getsysteminfo-cpust) | [262B](#262b-getsysteminfo-cpust) | CPUST | Gets various system information. The system number, the CPU ... |
-| [GetTerminalMode](#306b-getterminalmode-gtmod) | [306B](#306b-getterminalmode-gtmod) | GTMOD | Gets the terminal mode. The terminal mode tells how the term... |
-| [GetTerminalType](#16b-getterminaltype-mgtty) | [16B](#16b-getterminaltype-mgtty) | MGTTY | Gets the terminal type. The terminal type tells SINTRAN III ... |
-| [GetTimeUsed](#114b-gettimeused-tused) | [114B](#114b-gettimeused-tused) | TUSED | Gets the time you have used the CPU since you logged in. In ... |
-| [GetTrapReason](#505b-gettrapreason-gerrcod) | [505B](#505b-gettrapreason-gerrcod) | GERRCOD | Gets the error code from the swapper process. This is only r... |
-| [GetTypeRing](#45b-gettypering-gtypr) | [45B](#45b-gettypering-gtypr) | GTYPR | Return file/device information for a unit. Given an open-fil... |
-| [GetUserEntry](#44b-getuserentry-ruser) | [44B](#44b-getuserentry-ruser) | RUSER | Gets information about a user. The user entry in the directo... |
-| [GetUserName](#214b-getusername-gusna) | [214B](#214b-getusername-gusna) | GUSNA | Gets the name of a user. The user may be on a remote compute... |
-| [GetUserParam](#57b-getuserparam-pagei) | [57B](#57b-getuserparam-pagei) | PAGEI | Gets information about why the last program terminated. Ther... |
-| [GetUserRegisters](#420b-getuserregisters-grblk) | [420B](#420b-getuserregisters-grblk) | GRBLK | SwitchUserBreak allows you to save the registers when you te... |
-| [GraphicFunction](#155b-graphicfunction-graph) | [155B](#155b-graphicfunction-graph) | GRAPH | Executes various functions on a graphic peripheral, such as ... |
-| [HDLCfunction](#201b-hdlcfunction-mhdlc) | [201B](#201b-hdlcfunction-mhdlc) | MHDLC | Performs various HDLC functions. A HDLC is a high-level data... |
-| [In4x2Bytes](#63b-in4x2bytes-b41nw) | [63B](#63b-in4x2bytes-b41nw) | B41NW | Reads 8 bytes from a word-oriented or character-oriented dev... |
-| [In8AndFlag](#310b-in8andflag-tbin8) | [310B](#310b-in8andflag-tbin8) | TBIN8 | Reads 8 bytes from a device, e.g., a terminal. The monitor c... |
-| [In8Bytes](#23b-in8bytes-b8inb) | [23B](#23b-in8bytes-b8inb) | B8INB | Reads 8 bytes from a device. The input is fast, but the moni... |
-| [InBufferSpace](#66b-inbufferspace-isize) | [66B](#66b-inbufferspace-isize) | ISIZE | Gets the current number of bytes in the input buffer. Termin... |
-| [InBufferState](#313b-inbufferstate-ibrisz) | [313B](#313b-inbufferstate-ibrisz) | IBRISZ | Gets information about an input buffer. The current number o... |
-| [InByte](#1b-inbyte-inbt) | [1B](#1b-inbyte-inbt) | INBT | Reads one byte from a character device, e.g. a terminal or a... |
-| [InputString](#503b-inputstring-dvinst) | [503B](#503b-inputstring-dvinst) | DVINST | Reads a string from a device, e.g. a terminal or an opened f... |
-| [InString](#161b-instring-instr) | [161B](#161b-instring-instr) | INSTR | Reads a string of characters from a peripheral device, e.g. ... |
-| [InUpTo8Bytes](#21b-inupto8bytes-m8inb) | [21B](#21b-inupto8bytes-m8inb) | M8INB | See also In8Bytes, InByte, InString, In4x2Bytes, and Out8Byt... |
-| [IOInstruction](#31b-ioinstruction-exiox) | [31B](#31b-ioinstruction-exiox) | EXIOX | Executes an IOX machine instruction. The IOX instruction han... |
-| [JumpToSegment](#132b-jumptosegment-mcall) | [132B](#132b-jumptosegment-mcall) | MCALL | Calls a routine on another segment in the ND-100. You can di... |
-| [LAMUFunction](#315b-lamufunction-mlamu) | [315B](#315b-lamufunction-mlamu) | MLAMU | Performs various functions on the LAMU system. A LAMU is a l... |
-| [LogInStart](#326b-loginstart-mlogi) | [326B](#326b-loginstart-mlogi) | MLOGI | Logs in a user on a terminal and starts a subsystem.... |
-| [MaxPagesInMemory](#417b-maxpagesinmemory-mxpisg) | [417B](#417b-maxpagesinmemory-mxpisg) | MXPISG | Sets the maximum number of pages a segment may have in physi... |
-| [MemoryAllocation](#61b-memoryallocation-fixc5) | [61B](#61b-memoryallocation-fixc5) | FIXC5 | Fixes or unfixes ND-100 segments to be used by the ND-500 Mo... |
-| [MemoryUnfix](#411b-memoryunfix-unfixm) | [411B](#411b-memoryunfix-unfixm) | UNFIXM | Releases a fixed segment in your domain from physical memory... |
-| [MTAFunction](#345b-mtafunction-mtad) | [345B](#345b-mtafunction-mtad) | MTAD | MTA (multi-terminal access / terminal-line) function (manual... |
-| [MultipleDataTransfer](#515b-multipledatatransfer-5mtrans) | [515B](#515b-multipledatatransfer-5mtrans) | 5MTRANS | Fast disk transfer / event / start service for the ND-500. P... |
-| [N500M](#60b-n500m-nd500function) | [60B](#60b-n500m-nd500function) | ND500Function | ND-500 Monitor Function - The primary way ND-100 programs co... |
-| [ND500MagTape](#266b-nd500magtape-500mt) | [266B](#266b-nd500magtape-500mt) | 500MT | ND-500 magnetic-tape access (manual section 2.14, short name... |
-| [ND500ReadFile](#264b-nd500readfile-500rf) | [264B](#264b-nd500readfile-500rf) | 500RF | ND-500 read file (manual section 2.14, short name 500RF). UN... |
-| [ND500TimeOut](#514b-nd500timeout-5tmout) | [514B](#514b-nd500timeout-5tmout) | 5TMOUT | Suspends the execution of an ND-500 program for a given time... |
-| [ND500WriteFile](#265b-nd500writefile-500wf) | [265B](#265b-nd500writefile-500wf) | 500WF | ND-500 write file (manual section 2.14, short name 500WF). U... |
-| [NewFileVersion](#253b-newfileversion-craln) | [253B](#253b-newfileversion-craln) | CRALN | Creates new versions of a file. You may create new versions ... |
-| [NewUser](#241b-newuser-suscn) | [241B](#241b-newuser-suscn) | SUSCN | Switches the user name you are logged in under. The command ... |
-| [NoInterruptStart](#107b-nointerruptstart-dscnt) | [107B](#107b-nointerruptstart-dscnt) | DSCNT | StartOnInterrupt connects an RT program to interrupts from a... |
-| [NormalPageTable](#34b-normalpagetable-altoff) | [34B](#34b-normalpagetable-altoff) | ALTOFF | Sets the alternative page table equal to the normal page tab... |
-| [NoWaitSwitch](#36b-nowaitswitch-nowt) | [36B](#36b-nowaitswitch-nowt) | NOWT | Switches No Wait on and off. No Wait is useful for input fro... |
-| [NucleusFunction](#347b-nucleusfunction-nucl) | [347B](#347b-nucleusfunction-nucl) | NUCL | Nucleus function (manual section 2.14, short name NUCL). UNV... |
-| [OctobusFunction](#324b-octobusfunction-octio) | [324B](#324b-octobusfunction-octio) | OCTIO | Performs various functions on an old Octobus (earlier than v... |
-| [OffEscLocalFunction](#303b-offesclocalfunction-eloff) | [303B](#303b-offesclocalfunction-eloff) | ELOFF | Delays the escape and local functions for your terminal. The... |
-| [OldUser](#242b-olduser-ruscn) | [242B](#242b-olduser-ruscn) | RUSCN | Switches back to the user name you were logged in under befo... |
-| [OnEscLocalFunction](#302b-onesclocalfunction-elon) | [302B](#302b-onesclocalfunction-elon) | ELON | Enables delayed escape and local functions for your terminal... |
-| [OpenFile](#50b-openfile-open) | [50B](#50b-openfile-open) | OPEN | Opens a file. You cannot access a file before you open it. S... |
-| [OpenFileByIndex](#351b-openfilebyindex-iopen) | [351B](#351b-openfilebyindex-iopen) | IOPEN | Open a file by its directory, user and file-object indexes (... |
-| [OpenFileInfo](#257b-openfileinfo-fopen) | [257B](#257b-openfileinfo-fopen) | FOPEN | Gets information about an open file. You specify the file na... |
-| [OpenFromBuffer](#42b-openfrombuffer) | [42B](#42b-openfrombuffer) |  | Not in the Monitor Calls manual (ND-860228.2 EN); named here... |
-| [Out8Bytes](#24b-out8bytes-b8out) | [24B](#24b-out8bytes-b8out) | B8OUT | Writes 8 bytes to a character device, e.g. a terminal. All 8... |
-| [OutBufferSpace](#67b-outbufferspace-osize) | [67B](#67b-outbufferspace-osize) | OSIZE | Gets the number of free bytes in the output buffer (number o... |
-| [OutByte](#2b-outbyte-outbt) | [2B](#2b-outbyte-outbt) | OUTBT | Writes one byte to a character device, e.g. a terminal or an... |
-| [OutMessage](#32b-outmessage-msg) | [32B](#32b-outmessage-msg) | MSG | Writes a message to the user's terminal. This is convenient ... |
-| [OutNumber](#35b-outnumber-iout) | [35B](#35b-outnumber-iout) | IOUT | Writes a number to the user's terminal. The number can be ou... |
-| [OutputString](#504b-outputstring-dvouts) | [504B](#504b-outputstring-dvouts) | DVOUTS | Writes a string to a device, e.g. a terminal or an opened fi... |
-| [OutString](#162b-outstring-outst) | [162B](#162b-outstring-outst) | OUTST | Writes a string of characters to a peripheral file, e.g., a ... |
-| [OutUpTo8Bytes](#22b-outupto8bytes-m8out) | [22B](#22b-outupto8bytes-m8out) | M8OUT | Writes up to 8 characters to a device, e.g. a terminal or an... |
-| [Performance](#344b-performance-perf0) | [344B](#344b-performance-perf0) | PERF0 | Performance measurement / monitoring function (manual sectio... |
-| [PIOCFunction](#255b-piocfunction-piocm) | [255B](#255b-piocfunction-piocm) | PIOCM | PIOC is a programmable input and output processor primarily ... |
-| [PlaceSegment](#441b-placesegment-place) | [441B](#441b-placesegment-place) | PLACE | Place a program or data segment (ND-500/5000 only). Maps a p... |
-| [PrivInstruction](#146b-privinstruction-ipriv) | [146B](#146b-privinstruction-ipriv) | IPRIV | Executes a privileged machine instruction on the ND-100. Pri... |
-| [ReadADChannel](#37b-readadchannel-airdw) | [37B](#37b-readadchannel-airdw) | AIRDW | Reads an analog to digital channel.... |
-| [ReadBlock](#7b-readblock-rpage) | [7B](#7b-readblock-rpage) | RPAGE | Reads randomly from a file. You read one block at a time. Th... |
-| [ReadDiskPage](#270b-readdiskpage-rdpag) | [270B](#270b-readdiskpage-rdpag) | RDPAG | Reads one or more directory pages. Any page can be read.... |
-| [ReadFromFile](#117b-readfromfile-rfile) | [117B](#117b-readfromfile-rfile) | RFILE | Reads any number of bytes from a file. The read operation mu... |
-| [ReadObjectEntry](#41b-readobjectentry-robje) | [41B](#41b-readobjectentry-robje) | ROBJE | Gets information about an opened file. An object entry descr... |
-| [ReadScratchFile](#5b-readscratchfile-rdisk) | [5B](#5b-readscratchfile-rdisk) | RDISK | Reads randomly from the scratch file. One block is transferr... |
-| [ReadSystemRecord](#340b-readsystemrecord-rsrec) | [340B](#340b-readsystemrecord-rsrec) | RSREC | Used to read the system record into a buffer.... |
-| [ReadWriteSegment](#350b-readwritesegment-rwseg) | [350B](#350b-readwritesegment-rwseg) | RWSEG | Read or write a single location on a segment or in physical ... |
-| [ReentrantSegment](#212b-reentrantsegment-sreen) | [212B](#212b-reentrantsegment-sreen) | SREEN | Connects a reentrant segment to your two current segments. A... |
-| [ReleaseDir](#247b-releasedir-rldir) | [247B](#247b-releasedir-rldir) | RLDIR | Releases a directory. The directory must have been reserved ... |
-| [ReleaseResource](#123b-releaseresource-reles) | [123B](#123b-releaseresource-reles) | RELES | Releases a reserved device or file. The resource can then be... |
-| [RenameFile](#232b-renamefile-mrnfi) | [232B](#232b-renamefile-mrnfi) | MRNFI | See also @RENAME-FILE.... |
-| [ReservationInfo](#140b-reservationinfo-whdev) | [140B](#140b-reservationinfo-whdev) | WHDEV | Checks that a device is not reserved. If it is reserved, you... |
-| [ReserveDir](#246b-reservedir-redir) | [246B](#246b-reservedir-redir) | REDIR | Reserves a directory for special use. The directory must be ... |
-| [ReserveResource](#122b-reserveresource-resrv) | [122B](#122b-reserveresource-resrv) | RESRV | Reserves a device or file for your program only. You release... |
-| [SaveND500Segment](#416b-savend500segment-wsegn) | [416B](#416b-savend500segment-wsegn) | WSEGN | Writes all modified pages of a segment back to the disk.... |
-| [SaveSegment](#164b-savesegment-wseg) | [164B](#164b-savesegment-wseg) | WSEG | Saves a segment in the ND-100. All pages in physical memory ... |
-| [ScratchOpen](#235b-scratchopen-scrop) | [235B](#235b-scratchopen-scrop) | SCROP | Opens a file as a scratch file. A maximum of 64 pages of the... |
-| [SegmentFunction](#341b-segmentfunction-sgmty) | [341B](#341b-segmentfunction-sgmty) | SGMTY | This is a multifunction monitor call used to change the acti... |
-| [SegmentOverlay](#323b-segmentoverlay-splre) | [323B](#323b-segmentoverlay-splre) | SPLRE | Used to build multisegment programs in the ND-100. It is mai... |
-| [SegmentToPageTable](#157b-segmenttopagetable-entsg) | [157B](#157b-segmenttopagetable-entsg) | ENTSG | Enters a routine as a direct task or as a device driver, and... |
-| [SendSIBASMessage](#304b-sendsibasmessage-mapsib) | [304B](#304b-sendsibasmessage-mapsib) | MAPSIB | Sends a request message to the SIBAS database system (SIBAS ... |
-| [SetBlockSize](#76b-setblocksize-setbs) | [76B](#76b-setblocksize-setbs) | SETBS | Sets the block size of an opened file. Monitor calls which r... |
-| [SetBreak](#4b-setbreak-brkm) | [4B](#4b-setbreak-brkm) | BRKM | Sets the break characters for a terminal. Normally, a progra... |
-| [SetBreakpoint](#47b-setbreakpoint-sbrk) | [47B](#47b-setbreakpoint-sbrk) | SBRK | ND-100 debug monitor call: start a program to be debugged / ... |
-| [SetClock](#111b-setclock-updat) | [111B](#111b-setclock-updat) | UPDAT | Gives new values to the computer's clock and calendar. If th... |
-| [SetCommandBuffer](#12b-setcommandbuffer-setcm) | [12B](#12b-setcommandbuffer-setcm) | SETCM | Transfers a string to the command buffer. The command buffer... |
-| [SetEcho](#3b-setecho-echom) | [3B](#3b-setecho-echom) | ECHOM | When you press a key on the terminal, a character is normall... |
-| [SetEscapeHandling](#300b-setescapehandling-eusel) | [300B](#300b-setescapehandling-eusel) | EUSEL | Enables user-defined escape handling. When the ESCAPE key is... |
-| [SetEscLocalChars](#227b-setesclocalchars-msdae) | [227B](#227b-setesclocalchars-msdae) | MSDAE | You can terminate most programs with the ESCAPE key. A LOCAL... |
-| [SetFileAccess](#237b-setfileaccess-sfacc) | [237B](#237b-setfileaccess-sfacc) | SFACC | Sets the access protection for a file. You should specify th... |
-| [SetMaxBytes](#73b-setmaxbytes-smax) | [73B](#73b-setmaxbytes-smax) | SMAX | Sets the value of the maximum byte pointer in an opened file... |
-| [SetND500Param](#436b-setnd500param-5paset) | [436B](#436b-setnd500param-5paset) | 5PASET | Sets information about an ND-500 program. Use GetND500Param ... |
-| [SetObjectEntry](#216b-setobjectentry-dwobj) | [216B](#216b-setobjectentry-dwobj) | DWOBJ | Changes the description of a file. An object entry describes... |
-| [SetOutputFlags](#403b-setoutputflags-wflag) | [403B](#403b-setoutputflags-wflag) | WFLAG | ND-100 and ND-500 programs may communicate through two 32-bi... |
-| [SetOutRegisters](#166b-setoutregisters-dolw) | [166B](#166b-setoutregisters-dolw) | DOLW | Set device-interface (output) registers (manual section 2.14... |
-| [SetPeripheralName](#234b-setperipheralname-spefi) | [234B](#234b-setperipheralname-spefi) | SPEFI | Defines a peripheral file, e.g. a printer. You connect a fil... |
-| [SetPermanentOpen](#236b-setpermanentopen-sperd) | [236B](#236b-setpermanentopen-sperd) | SPERD | Sets a file permanently open. The file is not closed by Clos... |
-| [SetPosition](#25b-setposition) | [25B](#25b-setposition) |  | Not in the Monitor Calls manual (ND-860228.2 EN) nor in its ... |
-| [SetProcessName](#425b-setprocessname-sprnam) | [425B](#425b-setprocessname-sprnam) | SPRNAM | Defines a new name for your process.... |
-| [SetProcessPriority](#507b-setprocesspriority-sprio) | [507B](#507b-setprocesspriority-sprio) | SPRIO | Sets the priority for a process in the ND-500. The prioritie... |
-| [SetRemoteAccess](#316b-setremoteaccess-srlmo) | [316B](#316b-setremoteaccess-srlmo) | SRLMO | Switches remote file access on and off. The COSMOS network a... |
-| [SetRTPriority](#110b-setrtpriority-prior) | [110B](#110b-setrtpriority-prior) | PRIOR | Sets the priority of an RT program. RT programs may be given... |
-| [SetStartBlock](#77b-setstartblock-setbl) | [77B](#77b-setstartblock-setbl) | SETBL | Sets the next block to be read or written in an opened file.... |
-| [SetStartByte](#74b-setstartbyte-setbt) | [74B](#74b-setstartbyte-setbt) | SETBT | Sets the next byte to be read or written in an opened mass-s... |
-| [SetTemporaryFile](#233b-settemporaryfile-stefi) | [233B](#233b-settemporaryfile-stefi) | STEFI | Defines a file to store information temporarily. The file ca... |
-| [SetTerminalName](#275b-setterminalname-strfi) | [275B](#275b-setterminalname-strfi) | STRFI | Defines the file name to be used for terminals. This is norm... |
-| [SetTerminalType](#17b-setterminaltype-mstty) | [17B](#17b-setterminaltype-mstty) | MSTTY | Sets the type of a terminal. The terminal type tells SINTRAN... |
-| [SETUP](#15b-setup-setup) | [15B](#15b-setup-setup) | SETUP | Not in the Monitor Calls manual (ND-860228.2 EN). From an ND... |
-| [SetUserParam](#56b-setuserparam-paset) | [56B](#56b-setuserparam-paset) | PASET | Sets information about a background program. Use GetUserPara... |
-| [SIBASFunction](#432b-sibasfunction-sibfu) | [432B](#432b-sibasfunction-sibfu) | SIBFU | Various SIBAS functions (manual section 2.14, short name SIB... |
-| [StartOnInterrupt](#106b-startoninterrupt-conct) | [106B](#106b-startoninterrupt-conct) | CONCT | StartOnInterrupt connects an RT program to interrupts from a... |
-| [StartProcess](#500b-startprocess-startp) | [500B](#500b-startprocess-startp) | STARTP | Starts a process in the ND-500. You identify the process wit... |
-| [StartRTProgram](#100b-startrtprogram-rt) | [100B](#100b-startrtprogram-rt) | RT | Starts an RT program. The program is moved to the execution ... |
-| [StartupInterval](#103b-startupinterval-intv) | [103B](#103b-startupinterval-intv) | INTV | Prepares an RT program for periodic execution. The interval ... |
-| [StartupTime](#102b-startuptime-abset) | [102B](#102b-startuptime-abset) | ABSET | Starts an RT program at a specified time of the day. The RT ... |
-| [StopEscapeHandling](#301b-stopescapehandling-dusel) | [301B](#301b-stopescapehandling-dusel) | DUSEL | Disables user-defined escape handling. The ESCAPE key termin... |
-| [StopProcess](#501b-stopprocess-stoppr) | [501B](#501b-stopprocess-stoppr) | STOPPR | Sets the current process in a wait state. StartProcess resta... |
-| [StopRTProgram](#105b-stoprtprogram-abort) | [105B](#105b-stoprtprogram-abort) | ABORT | Stops an RT program. It is removed from the time or executio... |
-| [SuspendProgram](#104b-suspendprogram-hold) | [104B](#104b-suspendprogram-hold) | HOLD | Suspends the execution of your program for a given time. The... |
-| [SwitchProcess](#502b-switchprocess-switchp) | [502B](#502b-switchprocess-switchp) | SWITCHP | Sets the current process in a wait state. Restarts another p... |
-| [SwitchUserBreak](#405b-switchuserbreak-ustrk) | [405B](#405b-switchuserbreak-ustrk) | USTRK | Switches user-defined escape handling on and off. The user-d... |
-| [SystemControl](#261b-systemcontrol-synct) | [261B](#261b-systemcontrol-synct) | SYNCT | System control of a device (manual section 2.14, short name ... |
-| [Terminal](#336b-terminal-iomty) | [336B](#336b-terminal-iomty) | IOMTY | This I/O multifunction monitor call is used to change the at... |
-| [TerminalLineInfo](#332b-terminallineinfo-trepp) | [332B](#332b-terminallineinfo-trepp) | TREPP | Gets information about a terminal line. You may also enable ... |
-| [TerminalMode](#52b-terminalmode-termo) | [52B](#52b-terminalmode-termo) | TERMO | Selects various terminal functions. You may stop output on f... |
-| [TerminalNoWait](#307b-terminalnowait-tnowai) | [307B](#307b-terminalnowait-tnowai) | TNOWAI | Switches No Wait on and off. No Wait is useful for input fro... |
-| [TerminalStatus](#330b-terminalstatus-terst) | [330B](#330b-terminalstatus-terst) | TERST | Gets information about a terminal. The user logged in, the t... |
-| [TerminationHandling](#206b-terminationhandling-edtrm) | [206B](#206b-terminationhandling-edtrm) | EDTRM | Switches termination handling on and off.... |
-| [TimeOut](#267b-timeout-tmout) | [267B](#267b-timeout-tmout) | TMOUT | Suspends the execution of your program for a given time. The... |
-| [ToErrorDevice](#142b-toerrordevice-ermon) | [142B](#142b-toerrordevice-ermon) | ERMON | Outputs a user-defined, real-time error. The error message i... |
-| [TransferData](#335b-transferdata-exabs) | [335B](#335b-transferdata-exabs) | EXABS | Transfers data between physical memory and a mass-storage de... |
-| [TranslateAddress](#430b-translateaddress-adr100) | [430B](#430b-translateaddress-adr100) | ADR100 | Translates an ND-500 logical address to an ND-100 physical a... |
-| [UEAdministrator](#321b-ueadministrator-ueadm) | [321B](#321b-ueadministrator-ueadm) | UEADM | Handle User Environment (administrator) (manual section 2.14... |
-| [UELAMUFunction](#342b-uelamufunction-adp) | [342B](#342b-uelamufunction-adp) | ADP | User-Environment LAMU (Logical Address Mapping Unit) functio... |
-| [UELogin](#320b-uelogin-uelog) | [320B](#320b-uelogin-uelog) | UELOG | User Environment login (manual section 2.14) - logs a user i... |
-| [UnfixSegment](#116b-unfixsegment-unfix) | [116B](#116b-unfixsegment-unfix) | UNFIX | Releases a fixed segment and removes it from the Page Index ... |
-| [UserControl](#260b-usercontrol-uscnt) | [260B](#260b-usercontrol-uscnt) | USCNT | Set user control of a device (manual section 2.14, short nam... |
-| [UserDef0](#170b-userdef0-us0) | [170B](#170b-userdef0-us0) | US0 | User-defined monitor call. You can implement up to 8 monitor... |
-| [UserDef1](#171b-userdef1-us1) | [171B](#171b-userdef1-us1) | US1 | User-defined monitor call. You can implement up to 8 monitor... |
-| [UserDef2](#172b-userdef2-us2) | [172B](#172b-userdef2-us2) | US2 | User-defined monitor call. You can implement up to 8 monitor... |
-| [UserDef3](#173b-userdef3-us3) | [173B](#173b-userdef3-us3) | US3 | User-defined monitor call. You can implement up to 8 monitor... |
-| [UserDef4](#174b-userdef4-us4) | [174B](#174b-userdef4-us4) | US4 | User-defined monitor call. You can implement up to 8 monitor... |
-| [UserDef5](#175b-userdef5-us5) | [175B](#175b-userdef5-us5) | US5 | User-defined monitor call. You can implement up to 8 monitor... |
-| [UserDef6](#176b-userdef6-us6) | [176B](#176b-userdef6-us6) | US6 | User-defined monitor call. You can implement up to 8 monitor... |
-| [UserDef7](#177b-userdef7-us7) | [177B](#177b-userdef7-us7) | US7 | User-defined monitor call. You can implement up to 8 monitor... |
-| [WaitForRestart](#135b-waitforrestart-rtwt) | [135B](#135b-waitforrestart-rtwt) | RTWT | Sets the RT program in a waiting state. It is restarted by S... |
-| [WarningMessage](#64b-warningmessage-ermsg) | [64B](#64b-warningmessage-ermsg) | ERMSG | Outputs a file system error message. Appendix A shows the me... |
-| [WCI](#20b-wci-wci) | [20B](#20b-wci-wci) | WCI | The manual (section 2.14) gives only the short name WCI. Fro... |
-| [WriteBlock](#10b-writeblock-wpage) | [10B](#10b-writeblock-wpage) | WPAGE | Writes randomly to a file. You write one block at a time. Th... |
-| [WriteDirEntry](#311b-writedirentry-wdien) | [311B](#311b-writedirentry-wdien) | WDIEN | Changes the information about a directory. The complete cont... |
-| [WriteDiskPage](#271b-writediskpage-wdpag) | [271B](#271b-writediskpage-wdpag) | WDPAG | Writes to one or more pages in a directory. Any page can be ... |
-| [WriteScratchFile](#6b-writescratchfile-wdisk) | [6B](#6b-writescratchfile-wdisk) | WDISK | Writes randomly to the scratch file. One block is transferre... |
-| [WriteToFile](#120b-writetofile-wfile) | [120B](#120b-writetofile-wfile) | WFILE | Writes any number of bytes to a file. The read operation mus... |
-| [XMSGCallA](#512b-xmsgcalla-a5xmsg) | [512B](#512b-xmsgcalla-a5xmsg) | A5XMSG | ND-500 XMSG gateway (non-buffer convention). Provides the ND... |
-| [XMSGCallB](#513b-xmsgcallb-b5xmsg) | [513B](#513b-xmsgcallb-b5xmsg) | B5XMSG | ND-500 XMSG gateway (buffer-carrying convention). Identical ... |
-| [XMSGFunction](#200b-xmsgfunction-xmsg) | [200B](#200b-xmsgfunction-xmsg) | XMSG | Performs various data communication functions. All types of ... |
+| [AccessRTCommon](#406b---accessrtcommon-rwrtc) | [406B](#406b---accessrtcommon-rwrtc) | RWRTC | Reads from or writes to RT common from an ND-500 program. RT... |
+| [AdjustClock](#112b---adjustclock-cladj) | [112B](#112b---adjustclock-cladj) | CLADJ | Sets the computer's clock (i.e. the current system time) for... |
+| [AltPageTable](#33b---altpagetable-alton) | [33B](#33b---altpagetable-alton) | ALTON | Switches page table. Each page table allows you to access 12... |
+| [AnswerSIBAS](#506b---answersibas-5sibmo) | [506B](#506b---answersibas-5sibmo) | 5SIBMO | Services a SIBAS-server request coming from the ND-500. Vali... |
+| [AppendSpooling](#240b---appendspooling-apspe) | [240B](#240b---appendspooling-apspe) | APSPE | Prints a file. The printer has a queue of files waiting to b... |
+| [AssignCAMACLAM](#154b---assigncamaclam-assig) | [154B](#154b---assigncamaclam-assig) | ASSIG | Assigns a graded LAM in the CAMAC identification table to a ... |
+| [Attach500Segment](#440b---attach500segment-at5sgm) | [440B](#440b---attach500segment-at5sgm) | AT5SGM | Maps a logical ND-500 data segment onto shared ND-100/ND-500... |
+| [AttachSegment](#167b---attachsegment-reent) | [167B](#167b---attachsegment-reent) | REENT | Attaches a reentrant segment to your two current segments. T... |
+| [AwaitFileTransfer](#121b---awaitfiletransfer-waitf) | [121B](#121b---awaitfiletransfer-waitf) | WAITF | Checks that a data transfer to or from a mass-storage file i... |
+| [AwaitRequest](#163b---awaitrequest-wrqi) | [163B](#163b---awaitrequest-wrqi) | WRQI | Wait for a request via ND-Net (manual section 2.14, short na... |
+| [AwaitTransfer](#431b---awaittransfer-mwaitf) | [431B](#431b---awaittransfer-mwaitf) | MWAITF | Checks that a data transfer to or from a mass-storage file i... |
+| [BackupClose](#252b---backupclose-bclos) | [252B](#252b---backupclose-bclos) | BCLOS | Closes a file. The version number and the last date accessed... |
+| [BatchModeEcho](#325b---batchmodeecho-mbech) | [325B](#325b---batchmodeecho-mbech) | MBECH | Controls echo of input and output if the program is executed... |
+| [BCNAF1CAMAC](#415b---bcnaf1camac-bcnaf1) | [415B](#415b---bcnaf1camac-bcnaf1) | BCNAF1 | Special CAMAC monitor call for the ND-500. (Same as mon 176 ... |
+| [BCNAFCAMAC](#414b---bcnafcamac-bcnaf) | [414B](#414b---bcnafcamac-bcnaf) | BCNAF | Special CAMAC function on the ND-500. (Same as mon 156 TRACB... |
+| [CallCommand](#70b---callcommand-commnd) | [70B](#70b---callcommand-commnd) | COMMND | Executes a SINTRAN III command from a program. The program t... |
+| [CallSwapper](#510b---callswapper-swmc) | [510B](#510b---callswapper-swmc) | SWMC | Monitor call to the ND-500 swapper. Packs a swapper trap/fun... |
+| [CAMACFunction](#147b---camacfunction-camac) | [147B](#147b---camacfunction-camac) | CAMAC | Operates the CAMAC, i.e. executes the NAF register. CAMAC is... |
+| [CAMACGLRegister](#150b---camacglregister-gl) | [150B](#150b---camacglregister-gl) | GL | Read the CAMAC GL (Graded LAM - "look at me") register or th... |
+| [CAMACIOInstruction](#153b---camacioinstruction-ioxn) | [153B](#153b---camacioinstruction-ioxn) | IOXN | Executes a single IOX instruction for CAMAC. See under CAMAC... |
+| [ChangeSegment](#337b---changesegment-spchg) | [337B](#337b---changesegment-spchg) | SPCHG | Changes the segment and the page table your program uses. Th... |
+| [CheckMonCall](#312b---checkmoncall-moinf) | [312B](#312b---checkmoncall-moinf) | MOINF | Some monitor calls are optional or only available in later v... |
+| [ClearCapability](#424b---clearcapability-capcle) | [424B](#424b---clearcapability-capcle) | CAPCLE | Clears a capability. A capability describes each logical seg... |
+| [ClearInBuffer](#13b---clearinbuffer-cibuf) | [13B](#13b---clearinbuffer-cibuf) | CIBUF | Clears a device input buffer. Input from character devices, ... |
+| [ClearOutBuffer](#14b---clearoutbuffer-cobuf) | [14B](#14b---clearoutbuffer-cobuf) | COBUF | Clears a device output buffer. Output to character devices, ... |
+| [CloseFile](#43b---closefile-close) | [43B](#43b---closefile-close) | CLOSE | Closes one or more files. Files must be opened before they a... |
+| [CloseSpoolingFile](#40b---closespoolingfile-spclo) | [40B](#40b---closespoolingfile-spclo) | SPCLO | Appends an opened file to a spooling queue. You specify a te... |
+| [Configuration](#343b---configuration-confg) | [343B](#343b---configuration-confg) | CONFG | System configuration read/write (manual sections 2.14 and 2.... |
+| [CopyCapability](#423b---copycapability-capcop) | [423B](#423b---copycapability-capcop) | CAPCOP | Copies a capability for a segment. The segment itself is als... |
+| [CopyPage](#251b---copypage-copag) | [251B](#251b---copypage-copag) | COPAG | Copies file pages between two opened files. One of the files... |
+| [CreateFile](#221b---createfile-cralf) | [221B](#221b---createfile-cralf) | CRALF | Creates a file. The file may be indexed, contiguous, or allo... |
+| [DataTransfer](#131b---datatransfer-abstr) | [131B](#131b---datatransfer-abstr) | ABSTR | Transfers data between physical memory and a mass-storage de... |
+| [DefaultRemoteSystem](#314b---defaultremotesystem-srusi) | [314B](#314b---defaultremotesystem-srusi) | SRUSI | Sets default values for COSMOS remote file access. You can s... |
+| [DelayStart](#101b---delaystart-set) | [101B](#101b---delaystart-set) | SET | Starts an RT program after a specified time. The RT program ... |
+| [DeleteFile](#54b---deletefile-mdlfi) | [54B](#54b---deletefile-mdlfi) | MDLFI | Deletes a file. The pages of the file are released.... |
+| [DeletePage](#272b---deletepage-delpg) | [272B](#272b---deletepage-delpg) | DELPG | Deletes pages from a file. Pages between two page numbers ar... |
+| [DeviceControl](#141b---devicecontrol-ioset) | [141B](#141b---devicecontrol-ioset) | IOSET | Sets control information for a character device, e.g. a term... |
+| [DeviceFunction](#144b---devicefunction-magtp) | [144B](#144b---devicefunction-magtp) | MAGTP | Performs various operations on floppy disks, magnetic tapes,... |
+| [DirectOpen](#220b---directopen-dopen) | [220B](#220b---directopen-dopen) | DOPEN | Opens a file. Files must be opened before they can be access... |
+| [DisableEscape](#71b---disableescape-descf) | [71B](#71b---disableescape-descf) | DESCF | The ESCAPE key on the terminal normally terminates a program... |
+| [DisableLocal](#277b---disablelocal-dlofu) | [277B](#277b---disablelocal-dlofu) | DLOFU | You may log in on remote computers through the COSMOS data n... |
+| [DisableRTStart](#137b---disablertstart-rtoff) | [137B](#137b---disablertstart-rtoff) | RTOFF | Disables start of RT programs. No RT program can be started ... |
+| [DisAssemble](#401b---disassemble-diass) | [401B](#401b---disassemble-diass) | DIASS | Disassembles one machine instruction on the ND-500. Output i... |
+| [DiskMirroring](#331b---diskmirroring-msysu) | [331B](#331b---diskmirroring-msysu) | MSYSU | Disk-mirroring control (manual section 2.14). Provides 16 su... |
+| [DMACBreakpoint](#51b---dmacbreakpoint-dmac) | [51B](#51b---dmacbreakpoint-dmac) | DMAC | ND-100 debug monitor call: assembly (DMAC) breakpoints (manu... |
+| [DMAFunction](#333b---dmafunction-udma) | [333B](#333b---dmafunction-udma) | UDMA | Various DMA functions for Direct Memory Access operations.... |
+| [DVIO](#511b---dvio-dvio) | [511B](#511b---dvio-dvio) | DVIO | ND-500 device I/O monitor call: outputs a prompt string to a... |
+| [EnableEscape](#72b---enableescape-eescf) | [72B](#72b---enableescape-eescf) | EESCF | Enables the ESCAPE key on the terminal. The ESCAPE key norma... |
+| [EnableLocal](#276b---enablelocal-elofu) | [276B](#276b---enablelocal-elofu) | ELOFU | You may log in on remote computers through the COSMOS data n... |
+| [EnableRTStart](#136b---enablertstart-rton) | [136B](#136b---enablertstart-rton) | RTON | RTON RT programs cannot be started after DisableRTStart has ... |
+| [ErrorMessage](#65b---errormessage-qerms) | [65B](#65b---errormessage-qerms) | QERMS | Displays a file system error message. Appendix A shows the m... |
+| [ErrorReturn](#400b---errorreturn-macroe) | [400B](#400b---errorreturn-macroe) | MACROE | Terminates the program and sets an error code. The error cod... |
+| [EventSystem](#352b---eventsystem-event) | [352B](#352b---eventsystem-event) | EVENT | Multifunction monitor call giving access to the SINTRAN III ... |
+| [ExactDelayStart](#126b---exactdelaystart-dset) | [126B](#126b---exactdelaystart-dset) | DSET | Sets an RT program to start after a given period. It is then... |
+| [ExactInterval](#130b---exactinterval-dintv) | [130B](#130b---exactinterval-dintv) | DINTV | Prepares an RT program for periodic execution. The interval ... |
+| [ExactStartup](#127b---exactstartup-dabst) | [127B](#127b---exactstartup-dabst) | DABST | Starts an RT program at a specific time. The time is given i... |
+| [ExecuteCommand](#317b---executecommand-uecom) | [317B](#317b---executecommand-uecom) | UECOM | Executes a SINTRAN III command. Specify the command name and... |
+| [ExecutionInfo](#143b---executioninfo-rsio) | [143B](#143b---executioninfo-rsio) | RSIO | Gets information about the execution of the calling program.... |
+| [ExitFromProgram](#0b---exitfromprogram-leave) | [0B](#0b---exitfromprogram-leave) | LEAVE | Terminates the program. Returns to SINTRAN III. Batch jobs c... |
+| [ExitFromSegment](#133b---exitfromsegment-mexit) | [133B](#133b---exitfromsegment-mexit) | MEXIT | Exchanges one or both current segments. Commonly used to ret... |
+| [ExitRTProgram](#134b---exitrtprogram-rtext) | [134B](#134b---exitrtprogram-rtext) | RTEXT | Terminates the calling RT or background program. Releases al... |
+| [ExpandFile](#231b---expandfile-expfi) | [231B](#231b---expandfile-expfi) | EXPFI | Expands the file size. You use this monitor call to increase... |
+| [FileAsSegment](#412b---fileassegment-fscnt) | [412B](#412b---fileassegment-fscnt) | FSCNT | Connects a file as a segment to your domain. You can then ac... |
+| [FileNotAsSegment](#413b---filenotassegment-fscdnt) | [413B](#413b---filenotassegment-fscdnt) | FSCDNT | Disconnects a file as a segment in your domain. FileAsSegmen... |
+| [FileSystemFunction](#327b---filesystemfunction-fsmty) | [327B](#327b---filesystemfunction-fsmty) | FSMTY | Multifunction monitor call to make sure that an uncontrolled... |
+| [FixContiguous](#160b---fixcontiguous-fixc) | [160B](#160b---fixcontiguous-fixc) | FIXC | Places a segment in physical memory. Its pages will no longe... |
+| [FixInMemory](#410b---fixinmemory-fixmem) | [410B](#410b---fixinmemory-fixmem) | FIXMEM | Fixes a logical segment (either whole or in part) of a user'... |
+| [FixIOArea](#404b---fixioarea-iofix) | [404B](#404b---fixioarea-iofix) | IOFIX | Fixes an address area in a domain in physical memory. The me... |
+| [FixScattered](#115b---fixscattered-fix) | [115B](#115b---fixscattered-fix) | FIX | Place a segment in physical memory. Its pages will no longer... |
+| [ForceRelease](#125b---forcerelease-prlrs) | [125B](#125b---forcerelease-prlrs) | PRLRS | Releases a device reserved by an RT program other than that ... |
+| [ForceReserve](#124b---forcereserve-prsrv) | [124B](#124b---forcereserve-prsrv) | PRSRV | Reserves a device for an RT program other than that which is... |
+| [ForceTrap](#435b---forcetrap-prt) | [435B](#435b---forcetrap-prt) | PRT | Forces a programmed trap to occur in another ND-500 process.... |
+| [FullFileName](#256b---fullfilename-deabf) | [256B](#256b---fullfilename-deabf) | DEABF | Returns a complete file name from an abbreviated one. The di... |
+| [GetActiveSegment](#421b---getactivesegment-gasgm) | [421B](#421b---getactivesegment-gasgm) | GASGM | Gets the name of the segments in your domain. A 2048 byte bu... |
+| [GetAddressArea](#222b---getaddressarea-gbsiz) | [222B](#222b---getaddressarea-gbsiz) | GBSIZ | Gets the size of your address area. Your address area may co... |
+| [GetAllFileIndexes](#217b---getallfileindexes-guioi) | [217B](#217b---getallfileindexes-guioi) | GUIOI | Gets the directory index, the user index, and the object ind... |
+| [GetBasicTime](#11b---getbasictime-time) | [11B](#11b---getbasictime-time) | TIME | **Time**... |
+| [GetBreakpointInfo](#46b---getbreakpointinfo-gbrk) | [46B](#46b---getbreakpointinfo-gbrk) | GBRK | ND-100 debug monitor call: get information on a debug breakp... |
+| [GetBytesInFile](#62b---getbytesinfile-rmax) | [62B](#62b---getbytesinfile-rmax) | RMAX | Gets the number of bytes in a file. Only the bytes containin... |
+| [GetCurrentTime](#113b---getcurrenttime-clock) | [113B](#113b---getcurrenttime-clock) | CLOCK | Gets the current system time and date.... |
+| [GetDefaultDir](#250b---getdefaultdir-fdfdi) | [250B](#250b---getdefaultdir-fdfdi) | FDFDI | Gets the user’s default directory. The directory index and t... |
+| [GetDeviceType](#263b---getdevicetype-gdevt) | [263B](#263b---getdevicetype-gdevt) | GDEVT | Gets the device type, e.g. terminal, floppy disk, mass-stora... |
+| [GetDirEntry](#244b---getdirentry-gdien) | [244B](#244b---getdirentry-gdien) | GDIEN | Gets information about a directory. The directory entry is r... |
+| [GetDirNameIndex](#243b---getdirnameindex-fdina) | [243B](#243b---getdirnameindex-fdina) | FDINA | Gets directory index and name index. The name index identifi... |
+| [GetDirUserIndexes](#213b---getdiruserindexes-muidi) | [213B](#213b---getdiruserindexes-muidi) | MUIDI | Gets a directory index and a user index. You have to specify... |
+| [GetErrorDevice](#254b---geterrordevice-gerdv) | [254B](#254b---geterrordevice-gerdv) | GERDV | Gets the logical device number of the error device. The erro... |
+| [GetErrorInfo](#207b---geterrorinfo-rerrp) | [207B](#207b---geterrorinfo-rerrp) | RERRP | Gets information about the last real-time error. The monitor... |
+| [GetErrorMessage](#334b---geterrormessage-getxm) | [334B](#334b---geterrormessage-getxm) | GETXM | Gets a SINTRAN III error message text. Appendix A shows the ... |
+| [GetEscLocalChars](#230b---getesclocalchars-mgdae) | [230B](#230b---getesclocalchars-mgdae) | MGDAE | Gets ESCAPE and LOCAL characters. You can terminate most pro... |
+| [GetFileIndexes](#274b---getfileindexes-fobjn) | [274B](#274b---getfileindexes-fobjn) | FOBJN | Gets the directory index, the user index, and the object ind... |
+| [GetFileName](#273b---getfilename-mgfil) | [273B](#273b---getfilename-mgfil) | MGFIL | Gets the name of a file. You specify the directory index, th... |
+| [GetInputFlags](#402b---getinputflags-rflag) | [402B](#402b---getinputflags-rflag) | RFLAG | ND-100 and ND-500 programs may communicate through two 32-bi... |
+| [GetInRegisters](#165b---getinregisters-diw) | [165B](#165b---getinregisters-diw) | DIW | Reads the device interface registers.... |
+| [GetLastByte](#26b---getlastbyte-lastc) | [26B](#26b---getlastbyte-lastc) | LASTC | Gets the last character typed on a terminal. The monitor cal... |
+| [GetNameEntry](#245b---getnameentry-gnaen) | [245B](#245b---getnameentry-gnaen) | GNAEN | Gets information about devices, e.g. disks and floppy disks.... |
+| [GetND500Param](#437b---getnd500param-5paget) | [437B](#437b---getnd500param-5paget) | 5PAGET | Gets information about why the last ND-500 program terminate... |
+| [GetObjectEntry](#215b---getobjectentry-drobj) | [215B](#215b---getobjectentry-drobj) | DROBJ | Gets information about a file. An object entry describes eac... |
+| [GetOwnProcessInfo](#427b---getownprocessinfo-gprnme) | [427B](#427b---getownprocessinfo-gprnme) | GPRNME | Gets the name and number of your own process in the ND-500. ... |
+| [GetOwnRTAddress](#30b---getownrtaddress-getrt) | [30B](#30b---getownrtaddress-getrt) | GETRT | Gets the address of the calling program's RT description. Ba... |
+| [GetProcessNo](#426b---getprocessno-gprnam) | [426B](#426b---getprocessno-gprnam) | GPRNAM | Gets the number of a process in the ND-500. You specify the ... |
+| [GetRTAddress](#151b---getrtaddress-grtda) | [151B](#151b---getrtaddress-grtda) | GRTDA | Gets the address of an RT description. You specify the name ... |
+| [GetRTDescr](#27b---getrtdescr-rtdsc) | [27B](#27b---getrtdescr-rtdsc) | RTDSC | Reads an RT description. The RT description contains various... |
+| [GetRTName](#152b---getrtname-grtna) | [152B](#152b---getrtname-grtna) | GRTNA | Gets the name of an RT program. You specify the RT descripti... |
+| [GetScratchSegment](#422b---getscratchsegment-gswsp) | [422B](#422b---getscratchsegment-gswsp) | GSWSP | Connects an empty data segment to the user's domain and rese... |
+| [GetSegmentEntry](#53b---getsegmententry-rsegm) | [53B](#53b---getsegmententry-rsegm) | RSEGM | Gets information about a segment in the ND-100. The monitor ... |
+| [GetSegmentNo](#322b---getsegmentno-gsgno) | [322B](#322b---getsegmentno-gsgno) | GSGNO | Gets the number of a segment in the ND-100. You specify the ... |
+| [GetSIBASMessage](#305b---getsibasmessage-msibb) | [305B](#305b---getsibasmessage-msibb) | MSIBB | Retrieves a message from the SIBAS database system (server s... |
+| [GetSpoolingEntry](#55b---getspoolingentry-rsqpe) | [55B](#55b---getspoolingentry-rsqpe) | RSQPE | Gets the next spooling queue entry, that is, the next file t... |
+| [GetStartByte](#75b---getstartbyte-reabt) | [75B](#75b---getstartbyte-reabt) | REABT | Gets the number of the next byte to access in a file. The by... |
+| [GetStopInfo](#407b---getstopinfo-tpstra) | [407B](#407b---getstopinfo-tpstra) | TPSTRA | Stop process and return information (manual section 2.14, sh... |
+| [GetSystemInfo](#262b---getsysteminfo-cpust) | [262B](#262b---getsysteminfo-cpust) | CPUST | Gets various system information. The system number, the CPU ... |
+| [GetTerminalMode](#306b---getterminalmode-gtmod) | [306B](#306b---getterminalmode-gtmod) | GTMOD | Gets the terminal mode. The terminal mode tells how the term... |
+| [GetTerminalType](#16b---getterminaltype-mgtty) | [16B](#16b---getterminaltype-mgtty) | MGTTY | Gets the terminal type. The terminal type tells SINTRAN III ... |
+| [GetTimeUsed](#114b---gettimeused-tused) | [114B](#114b---gettimeused-tused) | TUSED | Gets the time you have used the CPU since you logged in. In ... |
+| [GetTrapReason](#505b---gettrapreason-gerrcod) | [505B](#505b---gettrapreason-gerrcod) | GERRCOD | Gets the error code from the swapper process. This is only r... |
+| [GetTypeRing](#45b---gettypering-gtypr) | [45B](#45b---gettypering-gtypr) | GTYPR | Return file/device information for a unit. Given an open-fil... |
+| [GetUserEntry](#44b---getuserentry-ruser) | [44B](#44b---getuserentry-ruser) | RUSER | Gets information about a user. The user entry in the directo... |
+| [GetUserName](#214b---getusername-gusna) | [214B](#214b---getusername-gusna) | GUSNA | Gets the name of a user. The user may be on a remote compute... |
+| [GetUserParam](#57b---getuserparam-pagei) | [57B](#57b---getuserparam-pagei) | PAGEI | Gets information about why the last program terminated. Ther... |
+| [GetUserRegisters](#420b---getuserregisters-grblk) | [420B](#420b---getuserregisters-grblk) | GRBLK | SwitchUserBreak allows you to save the registers when you te... |
+| [GraphicFunction](#155b---graphicfunction-graph) | [155B](#155b---graphicfunction-graph) | GRAPH | Executes various functions on a graphic peripheral, such as ... |
+| [HDLCfunction](#201b---hdlcfunction-mhdlc) | [201B](#201b---hdlcfunction-mhdlc) | MHDLC | Performs various HDLC functions. A HDLC is a high-level data... |
+| [In4x2Bytes](#63b---in4x2bytes-b41nw) | [63B](#63b---in4x2bytes-b41nw) | B41NW | Reads 8 bytes from a word-oriented or character-oriented dev... |
+| [In8AndFlag](#310b---in8andflag-tbin8) | [310B](#310b---in8andflag-tbin8) | TBIN8 | Reads 8 bytes from a device, e.g., a terminal. The monitor c... |
+| [In8Bytes](#23b---in8bytes-b8inb) | [23B](#23b---in8bytes-b8inb) | B8INB | Reads 8 bytes from a device. The input is fast, but the moni... |
+| [InBufferSpace](#66b---inbufferspace-isize) | [66B](#66b---inbufferspace-isize) | ISIZE | Gets the current number of bytes in the input buffer. Termin... |
+| [InBufferState](#313b---inbufferstate-ibrisz) | [313B](#313b---inbufferstate-ibrisz) | IBRISZ | Gets information about an input buffer. The current number o... |
+| [InByte](#1b---inbyte-inbt) | [1B](#1b---inbyte-inbt) | INBT | Reads one byte from a character device, e.g. a terminal or a... |
+| [InputString](#503b---inputstring-dvinst) | [503B](#503b---inputstring-dvinst) | DVINST | Reads a string from a device, e.g. a terminal or an opened f... |
+| [InString](#161b---instring-instr) | [161B](#161b---instring-instr) | INSTR | Reads a string of characters from a peripheral device, e.g. ... |
+| [InUpTo8Bytes](#21b---inupto8bytes-m8inb) | [21B](#21b---inupto8bytes-m8inb) | M8INB | See also In8Bytes, InByte, InString, In4x2Bytes, and Out8Byt... |
+| [IOInstruction](#31b---ioinstruction-exiox) | [31B](#31b---ioinstruction-exiox) | EXIOX | Executes an IOX machine instruction. The IOX instruction han... |
+| [JumpToSegment](#132b---jumptosegment-mcall) | [132B](#132b---jumptosegment-mcall) | MCALL | Calls a routine on another segment in the ND-100. You can di... |
+| [LAMUFunction](#315b---lamufunction-mlamu) | [315B](#315b---lamufunction-mlamu) | MLAMU | Performs various functions on the LAMU system. A LAMU is a l... |
+| [LogInStart](#326b---loginstart-mlogi) | [326B](#326b---loginstart-mlogi) | MLOGI | Logs in a user on a terminal and starts a subsystem.... |
+| [MaxPagesInMemory](#417b---maxpagesinmemory-mxpisg) | [417B](#417b---maxpagesinmemory-mxpisg) | MXPISG | Sets the maximum number of pages a segment may have in physi... |
+| [MemoryAllocation](#61b---memoryallocation-fixc5) | [61B](#61b---memoryallocation-fixc5) | FIXC5 | Fixes or unfixes ND-100 segments to be used by the ND-500 Mo... |
+| [MemoryUnfix](#411b---memoryunfix-unfixm) | [411B](#411b---memoryunfix-unfixm) | UNFIXM | Releases a fixed segment in your domain from physical memory... |
+| [MTAFunction](#345b---mtafunction-mtad) | [345B](#345b---mtafunction-mtad) | MTAD | MTA (multi-terminal access / terminal-line) function (manual... |
+| [MultipleDataTransfer](#515b---multipledatatransfer-5mtrans) | [515B](#515b---multipledatatransfer-5mtrans) | 5MTRANS | Fast disk transfer / event / start service for the ND-500. P... |
+| [N500M](#60b---n500m-nd500function) | [60B](#60b---n500m-nd500function) | ND500Function | ND-500 Monitor Function - The primary way ND-100 programs co... |
+| [ND500MagTape](#266b---nd500magtape-500mt) | [266B](#266b---nd500magtape-500mt) | 500MT | ND-500 magnetic-tape access (manual section 2.14, short name... |
+| [ND500ReadFile](#264b---nd500readfile-500rf) | [264B](#264b---nd500readfile-500rf) | 500RF | ND-500 read file (manual section 2.14, short name 500RF). UN... |
+| [ND500TimeOut](#514b---nd500timeout-5tmout) | [514B](#514b---nd500timeout-5tmout) | 5TMOUT | Suspends the execution of an ND-500 program for a given time... |
+| [ND500WriteFile](#265b---nd500writefile-500wf) | [265B](#265b---nd500writefile-500wf) | 500WF | ND-500 write file (manual section 2.14, short name 500WF). U... |
+| [NewFileVersion](#253b---newfileversion-craln) | [253B](#253b---newfileversion-craln) | CRALN | Creates new versions of a file. You may create new versions ... |
+| [NewUser](#241b---newuser-suscn) | [241B](#241b---newuser-suscn) | SUSCN | Switches the user name you are logged in under. The command ... |
+| [NoInterruptStart](#107b---nointerruptstart-dscnt) | [107B](#107b---nointerruptstart-dscnt) | DSCNT | StartOnInterrupt connects an RT program to interrupts from a... |
+| [NormalPageTable](#34b---normalpagetable-altoff) | [34B](#34b---normalpagetable-altoff) | ALTOFF | Sets the alternative page table equal to the normal page tab... |
+| [NoWaitSwitch](#36b---nowaitswitch-nowt) | [36B](#36b---nowaitswitch-nowt) | NOWT | Switches No Wait on and off. No Wait is useful for input fro... |
+| [NucleusFunction](#347b---nucleusfunction-nucl) | [347B](#347b---nucleusfunction-nucl) | NUCL | Nucleus function (manual section 2.14, short name NUCL). UNV... |
+| [OctobusFunction](#324b---octobusfunction-octio) | [324B](#324b---octobusfunction-octio) | OCTIO | Performs various functions on an old Octobus (earlier than v... |
+| [OffEscLocalFunction](#303b---offesclocalfunction-eloff) | [303B](#303b---offesclocalfunction-eloff) | ELOFF | Delays the escape and local functions for your terminal. The... |
+| [OldUser](#242b---olduser-ruscn) | [242B](#242b---olduser-ruscn) | RUSCN | Switches back to the user name you were logged in under befo... |
+| [OnEscLocalFunction](#302b---onesclocalfunction-elon) | [302B](#302b---onesclocalfunction-elon) | ELON | Enables delayed escape and local functions for your terminal... |
+| [OpenFile](#50b---openfile-open) | [50B](#50b---openfile-open) | OPEN | Opens a file. You cannot access a file before you open it. S... |
+| [OpenFileByIndex](#351b---openfilebyindex-iopen) | [351B](#351b---openfilebyindex-iopen) | IOPEN | Open a file by its directory, user and file-object indexes (... |
+| [OpenFileInfo](#257b---openfileinfo-fopen) | [257B](#257b---openfileinfo-fopen) | FOPEN | Gets information about an open file. You specify the file na... |
+| [OpenFromBuffer](#42b---openfrombuffer) | [42B](#42b---openfrombuffer) |  | Not in the Monitor Calls manual (ND-860228.2 EN); named here... |
+| [Out8Bytes](#24b---out8bytes-b8out) | [24B](#24b---out8bytes-b8out) | B8OUT | Writes 8 bytes to a character device, e.g. a terminal. All 8... |
+| [OutBufferSpace](#67b---outbufferspace-osize) | [67B](#67b---outbufferspace-osize) | OSIZE | Gets the number of free bytes in the output buffer (number o... |
+| [OutByte](#2b---outbyte-outbt) | [2B](#2b---outbyte-outbt) | OUTBT | Writes one byte to a character device, e.g. a terminal or an... |
+| [OutMessage](#32b---outmessage-msg) | [32B](#32b---outmessage-msg) | MSG | Writes a message to the user's terminal. This is convenient ... |
+| [OutNumber](#35b---outnumber-iout) | [35B](#35b---outnumber-iout) | IOUT | Writes a number to the user's terminal. The number can be ou... |
+| [OutputString](#504b---outputstring-dvouts) | [504B](#504b---outputstring-dvouts) | DVOUTS | Writes a string to a device, e.g. a terminal or an opened fi... |
+| [OutString](#162b---outstring-outst) | [162B](#162b---outstring-outst) | OUTST | Writes a string of characters to a peripheral file, e.g., a ... |
+| [OutUpTo8Bytes](#22b---outupto8bytes-m8out) | [22B](#22b---outupto8bytes-m8out) | M8OUT | Writes up to 8 characters to a device, e.g. a terminal or an... |
+| [Performance](#344b---performance-perf0) | [344B](#344b---performance-perf0) | PERF0 | Performance measurement / monitoring function (manual sectio... |
+| [PIOCFunction](#255b---piocfunction-piocm) | [255B](#255b---piocfunction-piocm) | PIOCM | PIOC is a programmable input and output processor primarily ... |
+| [PlaceSegment](#441b---placesegment-place) | [441B](#441b---placesegment-place) | PLACE | Place a program or data segment (ND-500/5000 only). Maps a p... |
+| [PrivInstruction](#146b---privinstruction-ipriv) | [146B](#146b---privinstruction-ipriv) | IPRIV | Executes a privileged machine instruction on the ND-100. Pri... |
+| [ReadADChannel](#37b---readadchannel-airdw) | [37B](#37b---readadchannel-airdw) | AIRDW | Reads an analog to digital channel.... |
+| [ReadBlock](#7b---readblock-rpage) | [7B](#7b---readblock-rpage) | RPAGE | Reads randomly from a file. You read one block at a time. Th... |
+| [ReadDiskPage](#270b---readdiskpage-rdpag) | [270B](#270b---readdiskpage-rdpag) | RDPAG | Reads one or more directory pages. Any page can be read.... |
+| [ReadFromFile](#117b---readfromfile-rfile) | [117B](#117b---readfromfile-rfile) | RFILE | Reads any number of bytes from a file. The read operation mu... |
+| [ReadObjectEntry](#41b---readobjectentry-robje) | [41B](#41b---readobjectentry-robje) | ROBJE | Gets information about an opened file. An object entry descr... |
+| [ReadScratchFile](#5b---readscratchfile-rdisk) | [5B](#5b---readscratchfile-rdisk) | RDISK | Reads randomly from the scratch file. One block is transferr... |
+| [ReadSystemRecord](#340b---readsystemrecord-rsrec) | [340B](#340b---readsystemrecord-rsrec) | RSREC | Used to read the system record into a buffer.... |
+| [ReadWriteSegment](#350b---readwritesegment-rwseg) | [350B](#350b---readwritesegment-rwseg) | RWSEG | Read or write a single location on a segment or in physical ... |
+| [ReentrantSegment](#212b---reentrantsegment-sreen) | [212B](#212b---reentrantsegment-sreen) | SREEN | Connects a reentrant segment to your two current segments. A... |
+| [ReleaseDir](#247b---releasedir-rldir) | [247B](#247b---releasedir-rldir) | RLDIR | Releases a directory. The directory must have been reserved ... |
+| [ReleaseResource](#123b---releaseresource-reles) | [123B](#123b---releaseresource-reles) | RELES | Releases a reserved device or file. The resource can then be... |
+| [RenameFile](#232b---renamefile-mrnfi) | [232B](#232b---renamefile-mrnfi) | MRNFI | See also @RENAME-FILE.... |
+| [ReservationInfo](#140b---reservationinfo-whdev) | [140B](#140b---reservationinfo-whdev) | WHDEV | Checks that a device is not reserved. If it is reserved, you... |
+| [ReserveDir](#246b---reservedir-redir) | [246B](#246b---reservedir-redir) | REDIR | Reserves a directory for special use. The directory must be ... |
+| [ReserveResource](#122b---reserveresource-resrv) | [122B](#122b---reserveresource-resrv) | RESRV | Reserves a device or file for your program only. You release... |
+| [SaveND500Segment](#416b---savend500segment-wsegn) | [416B](#416b---savend500segment-wsegn) | WSEGN | Writes all modified pages of a segment back to the disk.... |
+| [SaveSegment](#164b---savesegment-wseg) | [164B](#164b---savesegment-wseg) | WSEG | Saves a segment in the ND-100. All pages in physical memory ... |
+| [ScratchOpen](#235b---scratchopen-scrop) | [235B](#235b---scratchopen-scrop) | SCROP | Opens a file as a scratch file. A maximum of 64 pages of the... |
+| [SegmentFunction](#341b---segmentfunction-sgmty) | [341B](#341b---segmentfunction-sgmty) | SGMTY | This is a multifunction monitor call used to change the acti... |
+| [SegmentOverlay](#323b---segmentoverlay-splre) | [323B](#323b---segmentoverlay-splre) | SPLRE | Used to build multisegment programs in the ND-100. It is mai... |
+| [SegmentToPageTable](#157b---segmenttopagetable-entsg) | [157B](#157b---segmenttopagetable-entsg) | ENTSG | Enters a routine as a direct task or as a device driver, and... |
+| [SendSIBASMessage](#304b---sendsibasmessage-mapsib) | [304B](#304b---sendsibasmessage-mapsib) | MAPSIB | Sends a request message to the SIBAS database system (SIBAS ... |
+| [SetBlockSize](#76b---setblocksize-setbs) | [76B](#76b---setblocksize-setbs) | SETBS | Sets the block size of an opened file. Monitor calls which r... |
+| [SetBreak](#4b---setbreak-brkm) | [4B](#4b---setbreak-brkm) | BRKM | Sets the break characters for a terminal. Normally, a progra... |
+| [SetBreakpoint](#47b---setbreakpoint-sbrk) | [47B](#47b---setbreakpoint-sbrk) | SBRK | ND-100 debug monitor call: start a program to be debugged / ... |
+| [SetClock](#111b---setclock-updat) | [111B](#111b---setclock-updat) | UPDAT | Gives new values to the computer's clock and calendar. If th... |
+| [SetCommandBuffer](#12b---setcommandbuffer-setcm) | [12B](#12b---setcommandbuffer-setcm) | SETCM | Transfers a string to the command buffer. The command buffer... |
+| [SetEcho](#3b---setecho-echom) | [3B](#3b---setecho-echom) | ECHOM | When you press a key on the terminal, a character is normall... |
+| [SetEscapeHandling](#300b---setescapehandling-eusel) | [300B](#300b---setescapehandling-eusel) | EUSEL | Enables user-defined escape handling. When the ESCAPE key is... |
+| [SetEscLocalChars](#227b---setesclocalchars-msdae) | [227B](#227b---setesclocalchars-msdae) | MSDAE | You can terminate most programs with the ESCAPE key. A LOCAL... |
+| [SetFileAccess](#237b---setfileaccess-sfacc) | [237B](#237b---setfileaccess-sfacc) | SFACC | Sets the access protection for a file. You should specify th... |
+| [SetMaxBytes](#73b---setmaxbytes-smax) | [73B](#73b---setmaxbytes-smax) | SMAX | Sets the value of the maximum byte pointer in an opened file... |
+| [SetND500Param](#436b---setnd500param-5paset) | [436B](#436b---setnd500param-5paset) | 5PASET | Sets information about an ND-500 program. Use GetND500Param ... |
+| [SetObjectEntry](#216b---setobjectentry-dwobj) | [216B](#216b---setobjectentry-dwobj) | DWOBJ | Changes the description of a file. An object entry describes... |
+| [SetOutputFlags](#403b---setoutputflags-wflag) | [403B](#403b---setoutputflags-wflag) | WFLAG | ND-100 and ND-500 programs may communicate through two 32-bi... |
+| [SetOutRegisters](#166b---setoutregisters-dolw) | [166B](#166b---setoutregisters-dolw) | DOLW | Set device-interface (output) registers (manual section 2.14... |
+| [SetPeripheralName](#234b---setperipheralname-spefi) | [234B](#234b---setperipheralname-spefi) | SPEFI | Defines a peripheral file, e.g. a printer. You connect a fil... |
+| [SetPermanentOpen](#236b---setpermanentopen-sperd) | [236B](#236b---setpermanentopen-sperd) | SPERD | Sets a file permanently open. The file is not closed by Clos... |
+| [SetPosition](#25b---setposition) | [25B](#25b---setposition) |  | Not in the Monitor Calls manual (ND-860228.2 EN) nor in its ... |
+| [SetProcessName](#425b---setprocessname-sprnam) | [425B](#425b---setprocessname-sprnam) | SPRNAM | Defines a new name for your process.... |
+| [SetProcessPriority](#507b---setprocesspriority-sprio) | [507B](#507b---setprocesspriority-sprio) | SPRIO | Sets the priority for a process in the ND-500. The prioritie... |
+| [SetRemoteAccess](#316b---setremoteaccess-srlmo) | [316B](#316b---setremoteaccess-srlmo) | SRLMO | Switches remote file access on and off. The COSMOS network a... |
+| [SetRTPriority](#110b---setrtpriority-prior) | [110B](#110b---setrtpriority-prior) | PRIOR | Sets the priority of an RT program. RT programs may be given... |
+| [SetStartBlock](#77b---setstartblock-setbl) | [77B](#77b---setstartblock-setbl) | SETBL | Sets the next block to be read or written in an opened file.... |
+| [SetStartByte](#74b---setstartbyte-setbt) | [74B](#74b---setstartbyte-setbt) | SETBT | Sets the next byte to be read or written in an opened mass-s... |
+| [SetTemporaryFile](#233b---settemporaryfile-stefi) | [233B](#233b---settemporaryfile-stefi) | STEFI | Defines a file to store information temporarily. The file ca... |
+| [SetTerminalName](#275b---setterminalname-strfi) | [275B](#275b---setterminalname-strfi) | STRFI | Defines the file name to be used for terminals. This is norm... |
+| [SetTerminalType](#17b---setterminaltype-mstty) | [17B](#17b---setterminaltype-mstty) | MSTTY | Sets the type of a terminal. The terminal type tells SINTRAN... |
+| [SETUP](#15b---setup-setup) | [15B](#15b---setup-setup) | SETUP | Not in the Monitor Calls manual (ND-860228.2 EN). From an ND... |
+| [SetUserParam](#56b---setuserparam-paset) | [56B](#56b---setuserparam-paset) | PASET | Sets information about a background program. Use GetUserPara... |
+| [SIBASFunction](#432b---sibasfunction-sibfu) | [432B](#432b---sibasfunction-sibfu) | SIBFU | Various SIBAS functions (manual section 2.14, short name SIB... |
+| [StartOnInterrupt](#106b---startoninterrupt-conct) | [106B](#106b---startoninterrupt-conct) | CONCT | StartOnInterrupt connects an RT program to interrupts from a... |
+| [StartProcess](#500b---startprocess-startp) | [500B](#500b---startprocess-startp) | STARTP | Starts a process in the ND-500. You identify the process wit... |
+| [StartRTProgram](#100b---startrtprogram-rt) | [100B](#100b---startrtprogram-rt) | RT | Starts an RT program. The program is moved to the execution ... |
+| [StartupInterval](#103b---startupinterval-intv) | [103B](#103b---startupinterval-intv) | INTV | Prepares an RT program for periodic execution. The interval ... |
+| [StartupTime](#102b---startuptime-abset) | [102B](#102b---startuptime-abset) | ABSET | Starts an RT program at a specified time of the day. The RT ... |
+| [StopEscapeHandling](#301b---stopescapehandling-dusel) | [301B](#301b---stopescapehandling-dusel) | DUSEL | Disables user-defined escape handling. The ESCAPE key termin... |
+| [StopProcess](#501b---stopprocess-stoppr) | [501B](#501b---stopprocess-stoppr) | STOPPR | Sets the current process in a wait state. StartProcess resta... |
+| [StopRTProgram](#105b---stoprtprogram-abort) | [105B](#105b---stoprtprogram-abort) | ABORT | Stops an RT program. It is removed from the time or executio... |
+| [SuspendProgram](#104b---suspendprogram-hold) | [104B](#104b---suspendprogram-hold) | HOLD | Suspends the execution of your program for a given time. The... |
+| [SwitchProcess](#502b---switchprocess-switchp) | [502B](#502b---switchprocess-switchp) | SWITCHP | Sets the current process in a wait state. Restarts another p... |
+| [SwitchUserBreak](#405b---switchuserbreak-ustrk) | [405B](#405b---switchuserbreak-ustrk) | USTRK | Switches user-defined escape handling on and off. The user-d... |
+| [SystemControl](#261b---systemcontrol-synct) | [261B](#261b---systemcontrol-synct) | SYNCT | System control of a device (manual section 2.14, short name ... |
+| [Terminal](#336b---terminal-iomty) | [336B](#336b---terminal-iomty) | IOMTY | This I/O multifunction monitor call is used to change the at... |
+| [TerminalLineInfo](#332b---terminallineinfo-trepp) | [332B](#332b---terminallineinfo-trepp) | TREPP | Gets information about a terminal line. You may also enable ... |
+| [TerminalMode](#52b---terminalmode-termo) | [52B](#52b---terminalmode-termo) | TERMO | Selects various terminal functions. You may stop output on f... |
+| [TerminalNoWait](#307b---terminalnowait-tnowai) | [307B](#307b---terminalnowait-tnowai) | TNOWAI | Switches No Wait on and off. No Wait is useful for input fro... |
+| [TerminalStatus](#330b---terminalstatus-terst) | [330B](#330b---terminalstatus-terst) | TERST | Gets information about a terminal. The user logged in, the t... |
+| [TerminationHandling](#206b---terminationhandling-edtrm) | [206B](#206b---terminationhandling-edtrm) | EDTRM | Switches termination handling on and off.... |
+| [TimeOut](#267b---timeout-tmout) | [267B](#267b---timeout-tmout) | TMOUT | Suspends the execution of your program for a given time. The... |
+| [ToErrorDevice](#142b---toerrordevice-ermon) | [142B](#142b---toerrordevice-ermon) | ERMON | Outputs a user-defined, real-time error. The error message i... |
+| [TransferData](#335b---transferdata-exabs) | [335B](#335b---transferdata-exabs) | EXABS | Transfers data between physical memory and a mass-storage de... |
+| [TranslateAddress](#430b---translateaddress-adr100) | [430B](#430b---translateaddress-adr100) | ADR100 | Translates an ND-500 logical address to an ND-100 physical a... |
+| [UEAdministrator](#321b---ueadministrator-ueadm) | [321B](#321b---ueadministrator-ueadm) | UEADM | Handle User Environment (administrator) (manual section 2.14... |
+| [UELAMUFunction](#342b---uelamufunction-adp) | [342B](#342b---uelamufunction-adp) | ADP | User-Environment LAMU (Logical Address Mapping Unit) functio... |
+| [UELogin](#320b---uelogin-uelog) | [320B](#320b---uelogin-uelog) | UELOG | User Environment login (manual section 2.14) - logs a user i... |
+| [UnfixSegment](#116b---unfixsegment-unfix) | [116B](#116b---unfixsegment-unfix) | UNFIX | Releases a fixed segment and removes it from the Page Index ... |
+| [UserControl](#260b---usercontrol-uscnt) | [260B](#260b---usercontrol-uscnt) | USCNT | Set user control of a device (manual section 2.14, short nam... |
+| [UserDef0](#170b---userdef0-us0) | [170B](#170b---userdef0-us0) | US0 | User-defined monitor call. You can implement up to 8 monitor... |
+| [UserDef1](#171b---userdef1-us1) | [171B](#171b---userdef1-us1) | US1 | User-defined monitor call. You can implement up to 8 monitor... |
+| [UserDef2](#172b---userdef2-us2) | [172B](#172b---userdef2-us2) | US2 | User-defined monitor call. You can implement up to 8 monitor... |
+| [UserDef3](#173b---userdef3-us3) | [173B](#173b---userdef3-us3) | US3 | User-defined monitor call. You can implement up to 8 monitor... |
+| [UserDef4](#174b---userdef4-us4) | [174B](#174b---userdef4-us4) | US4 | User-defined monitor call. You can implement up to 8 monitor... |
+| [UserDef5](#175b---userdef5-us5) | [175B](#175b---userdef5-us5) | US5 | User-defined monitor call. You can implement up to 8 monitor... |
+| [UserDef6](#176b---userdef6-us6) | [176B](#176b---userdef6-us6) | US6 | User-defined monitor call. You can implement up to 8 monitor... |
+| [UserDef7](#177b---userdef7-us7) | [177B](#177b---userdef7-us7) | US7 | User-defined monitor call. You can implement up to 8 monitor... |
+| [WaitForRestart](#135b---waitforrestart-rtwt) | [135B](#135b---waitforrestart-rtwt) | RTWT | Sets the RT program in a waiting state. It is restarted by S... |
+| [WarningMessage](#64b---warningmessage-ermsg) | [64B](#64b---warningmessage-ermsg) | ERMSG | Outputs a file system error message. Appendix A shows the me... |
+| [WCI](#20b---wci-wci) | [20B](#20b---wci-wci) | WCI | The manual (section 2.14) gives only the short name WCI. Fro... |
+| [WriteBlock](#10b---writeblock-wpage) | [10B](#10b---writeblock-wpage) | WPAGE | Writes randomly to a file. You write one block at a time. Th... |
+| [WriteDirEntry](#311b---writedirentry-wdien) | [311B](#311b---writedirentry-wdien) | WDIEN | Changes the information about a directory. The complete cont... |
+| [WriteDiskPage](#271b---writediskpage-wdpag) | [271B](#271b---writediskpage-wdpag) | WDPAG | Writes to one or more pages in a directory. Any page can be ... |
+| [WriteScratchFile](#6b---writescratchfile-wdisk) | [6B](#6b---writescratchfile-wdisk) | WDISK | Writes randomly to the scratch file. One block is transferre... |
+| [WriteToFile](#120b---writetofile-wfile) | [120B](#120b---writetofile-wfile) | WFILE | Writes any number of bytes to a file. The read operation mus... |
+| [XMSGCallA](#512b---xmsgcalla-a5xmsg) | [512B](#512b---xmsgcalla-a5xmsg) | A5XMSG | ND-500 XMSG gateway (non-buffer convention). Provides the ND... |
+| [XMSGCallB](#513b---xmsgcallb-b5xmsg) | [513B](#513b---xmsgcallb-b5xmsg) | B5XMSG | ND-500 XMSG gateway (buffer-carrying convention). Identical ... |
+| [XMSGFunction](#200b---xmsgfunction-xmsg) | [200B](#200b---xmsgfunction-xmsg) | XMSG | Performs various data communication functions. All types of ... |
 
 ---
 
@@ -569,272 +569,272 @@
 
 | Short Name | Name | Octal | Description |
 |------------|------|-------|-------------|
-| **500MT** | [ND500MagTape](#266b-nd500magtape-500mt) | [266B](#266b-nd500magtape-500mt) | ND-500 magnetic-tape access (manual section 2.14, short name... |
-| **500RF** | [ND500ReadFile](#264b-nd500readfile-500rf) | [264B](#264b-nd500readfile-500rf) | ND-500 read file (manual section 2.14, short name 500RF). UN... |
-| **500WF** | [ND500WriteFile](#265b-nd500writefile-500wf) | [265B](#265b-nd500writefile-500wf) | ND-500 write file (manual section 2.14, short name 500WF). U... |
-| **5MTRANS** | [MultipleDataTransfer](#515b-multipledatatransfer-5mtrans) | [515B](#515b-multipledatatransfer-5mtrans) | Fast disk transfer / event / start service for the ND-500. P... |
-| **5PAGET** | [GetND500Param](#437b-getnd500param-5paget) | [437B](#437b-getnd500param-5paget) | Gets information about why the last ND-500 program terminate... |
-| **5PASET** | [SetND500Param](#436b-setnd500param-5paset) | [436B](#436b-setnd500param-5paset) | Sets information about an ND-500 program. Use GetND500Param ... |
-| **5SIBMO** | [AnswerSIBAS](#506b-answersibas-5sibmo) | [506B](#506b-answersibas-5sibmo) | Services a SIBAS-server request coming from the ND-500. Vali... |
-| **5TMOUT** | [ND500TimeOut](#514b-nd500timeout-5tmout) | [514B](#514b-nd500timeout-5tmout) | Suspends the execution of an ND-500 program for a given time... |
-| **A5XMSG** | [XMSGCallA](#512b-xmsgcalla-a5xmsg) | [512B](#512b-xmsgcalla-a5xmsg) | ND-500 XMSG gateway (non-buffer convention). Provides the ND... |
-| **ABORT** | [StopRTProgram](#105b-stoprtprogram-abort) | [105B](#105b-stoprtprogram-abort) | Stops an RT program. It is removed from the time or executio... |
-| **ABSET** | [StartupTime](#102b-startuptime-abset) | [102B](#102b-startuptime-abset) | Starts an RT program at a specified time of the day. The RT ... |
-| **ABSTR** | [DataTransfer](#131b-datatransfer-abstr) | [131B](#131b-datatransfer-abstr) | Transfers data between physical memory and a mass-storage de... |
-| **ADP** | [UELAMUFunction](#342b-uelamufunction-adp) | [342B](#342b-uelamufunction-adp) | User-Environment LAMU (Logical Address Mapping Unit) functio... |
-| **ADR100** | [TranslateAddress](#430b-translateaddress-adr100) | [430B](#430b-translateaddress-adr100) | Translates an ND-500 logical address to an ND-100 physical a... |
-| **AIRDW** | [ReadADChannel](#37b-readadchannel-airdw) | [37B](#37b-readadchannel-airdw) | Reads an analog to digital channel.... |
-| **ALTOFF** | [NormalPageTable](#34b-normalpagetable-altoff) | [34B](#34b-normalpagetable-altoff) | Sets the alternative page table equal to the normal page tab... |
-| **ALTON** | [AltPageTable](#33b-altpagetable-alton) | [33B](#33b-altpagetable-alton) | Switches page table. Each page table allows you to access 12... |
-| **APSPE** | [AppendSpooling](#240b-appendspooling-apspe) | [240B](#240b-appendspooling-apspe) | Prints a file. The printer has a queue of files waiting to b... |
-| **ASSIG** | [AssignCAMACLAM](#154b-assigncamaclam-assig) | [154B](#154b-assigncamaclam-assig) | Assigns a graded LAM in the CAMAC identification table to a ... |
-| **AT5SGM** | [Attach500Segment](#440b-attach500segment-at5sgm) | [440B](#440b-attach500segment-at5sgm) | Maps a logical ND-500 data segment onto shared ND-100/ND-500... |
-| **B41NW** | [In4x2Bytes](#63b-in4x2bytes-b41nw) | [63B](#63b-in4x2bytes-b41nw) | Reads 8 bytes from a word-oriented or character-oriented dev... |
-| **B5XMSG** | [XMSGCallB](#513b-xmsgcallb-b5xmsg) | [513B](#513b-xmsgcallb-b5xmsg) | ND-500 XMSG gateway (buffer-carrying convention). Identical ... |
-| **B8INB** | [In8Bytes](#23b-in8bytes-b8inb) | [23B](#23b-in8bytes-b8inb) | Reads 8 bytes from a device. The input is fast, but the moni... |
-| **B8OUT** | [Out8Bytes](#24b-out8bytes-b8out) | [24B](#24b-out8bytes-b8out) | Writes 8 bytes to a character device, e.g. a terminal. All 8... |
-| **BCLOS** | [BackupClose](#252b-backupclose-bclos) | [252B](#252b-backupclose-bclos) | Closes a file. The version number and the last date accessed... |
-| **BCNAF** | [BCNAFCAMAC](#414b-bcnafcamac-bcnaf) | [414B](#414b-bcnafcamac-bcnaf) | Special CAMAC function on the ND-500. (Same as mon 156 TRACB... |
-| **BCNAF1** | [BCNAF1CAMAC](#415b-bcnaf1camac-bcnaf1) | [415B](#415b-bcnaf1camac-bcnaf1) | Special CAMAC monitor call for the ND-500. (Same as mon 176 ... |
-| **BRKM** | [SetBreak](#4b-setbreak-brkm) | [4B](#4b-setbreak-brkm) | Sets the break characters for a terminal. Normally, a progra... |
-| **CAMAC** | [CAMACFunction](#147b-camacfunction-camac) | [147B](#147b-camacfunction-camac) | Operates the CAMAC, i.e. executes the NAF register. CAMAC is... |
-| **CAPCLE** | [ClearCapability](#424b-clearcapability-capcle) | [424B](#424b-clearcapability-capcle) | Clears a capability. A capability describes each logical seg... |
-| **CAPCOP** | [CopyCapability](#423b-copycapability-capcop) | [423B](#423b-copycapability-capcop) | Copies a capability for a segment. The segment itself is als... |
-| **CIBUF** | [ClearInBuffer](#13b-clearinbuffer-cibuf) | [13B](#13b-clearinbuffer-cibuf) | Clears a device input buffer. Input from character devices, ... |
-| **CLADJ** | [AdjustClock](#112b-adjustclock-cladj) | [112B](#112b-adjustclock-cladj) | Sets the computer's clock (i.e. the current system time) for... |
-| **CLOCK** | [GetCurrentTime](#113b-getcurrenttime-clock) | [113B](#113b-getcurrenttime-clock) | Gets the current system time and date.... |
-| **CLOSE** | [CloseFile](#43b-closefile-close) | [43B](#43b-closefile-close) | Closes one or more files. Files must be opened before they a... |
-| **COBUF** | [ClearOutBuffer](#14b-clearoutbuffer-cobuf) | [14B](#14b-clearoutbuffer-cobuf) | Clears a device output buffer. Output to character devices, ... |
-| **COMMND** | [CallCommand](#70b-callcommand-commnd) | [70B](#70b-callcommand-commnd) | Executes a SINTRAN III command from a program. The program t... |
-| **CONCT** | [StartOnInterrupt](#106b-startoninterrupt-conct) | [106B](#106b-startoninterrupt-conct) | StartOnInterrupt connects an RT program to interrupts from a... |
-| **CONFG** | [Configuration](#343b-configuration-confg) | [343B](#343b-configuration-confg) | System configuration read/write (manual sections 2.14 and 2.... |
-| **COPAG** | [CopyPage](#251b-copypage-copag) | [251B](#251b-copypage-copag) | Copies file pages between two opened files. One of the files... |
-| **CPUST** | [GetSystemInfo](#262b-getsysteminfo-cpust) | [262B](#262b-getsysteminfo-cpust) | Gets various system information. The system number, the CPU ... |
-| **CRALF** | [CreateFile](#221b-createfile-cralf) | [221B](#221b-createfile-cralf) | Creates a file. The file may be indexed, contiguous, or allo... |
-| **CRALN** | [NewFileVersion](#253b-newfileversion-craln) | [253B](#253b-newfileversion-craln) | Creates new versions of a file. You may create new versions ... |
-| **DABST** | [ExactStartup](#127b-exactstartup-dabst) | [127B](#127b-exactstartup-dabst) | Starts an RT program at a specific time. The time is given i... |
-| **DEABF** | [FullFileName](#256b-fullfilename-deabf) | [256B](#256b-fullfilename-deabf) | Returns a complete file name from an abbreviated one. The di... |
-| **DELPG** | [DeletePage](#272b-deletepage-delpg) | [272B](#272b-deletepage-delpg) | Deletes pages from a file. Pages between two page numbers ar... |
-| **DESCF** | [DisableEscape](#71b-disableescape-descf) | [71B](#71b-disableescape-descf) | The ESCAPE key on the terminal normally terminates a program... |
-| **DIASS** | [DisAssemble](#401b-disassemble-diass) | [401B](#401b-disassemble-diass) | Disassembles one machine instruction on the ND-500. Output i... |
-| **DINTV** | [ExactInterval](#130b-exactinterval-dintv) | [130B](#130b-exactinterval-dintv) | Prepares an RT program for periodic execution. The interval ... |
-| **DIW** | [GetInRegisters](#165b-getinregisters-diw) | [165B](#165b-getinregisters-diw) | Reads the device interface registers.... |
-| **DLOFU** | [DisableLocal](#277b-disablelocal-dlofu) | [277B](#277b-disablelocal-dlofu) | You may log in on remote computers through the COSMOS data n... |
-| **DMAC** | [DMACBreakpoint](#51b-dmacbreakpoint-dmac) | [51B](#51b-dmacbreakpoint-dmac) | ND-100 debug monitor call: assembly (DMAC) breakpoints (manu... |
-| **DOLW** | [SetOutRegisters](#166b-setoutregisters-dolw) | [166B](#166b-setoutregisters-dolw) | Set device-interface (output) registers (manual section 2.14... |
-| **DOPEN** | [DirectOpen](#220b-directopen-dopen) | [220B](#220b-directopen-dopen) | Opens a file. Files must be opened before they can be access... |
-| **DROBJ** | [GetObjectEntry](#215b-getobjectentry-drobj) | [215B](#215b-getobjectentry-drobj) | Gets information about a file. An object entry describes eac... |
-| **DSCNT** | [NoInterruptStart](#107b-nointerruptstart-dscnt) | [107B](#107b-nointerruptstart-dscnt) | StartOnInterrupt connects an RT program to interrupts from a... |
-| **DSET** | [ExactDelayStart](#126b-exactdelaystart-dset) | [126B](#126b-exactdelaystart-dset) | Sets an RT program to start after a given period. It is then... |
-| **DUSEL** | [StopEscapeHandling](#301b-stopescapehandling-dusel) | [301B](#301b-stopescapehandling-dusel) | Disables user-defined escape handling. The ESCAPE key termin... |
-| **DVINST** | [InputString](#503b-inputstring-dvinst) | [503B](#503b-inputstring-dvinst) | Reads a string from a device, e.g. a terminal or an opened f... |
-| **DVIO** | [DVIO](#511b-dvio-dvio) | [511B](#511b-dvio-dvio) | ND-500 device I/O monitor call: outputs a prompt string to a... |
-| **DVOUTS** | [OutputString](#504b-outputstring-dvouts) | [504B](#504b-outputstring-dvouts) | Writes a string to a device, e.g. a terminal or an opened fi... |
-| **DWOBJ** | [SetObjectEntry](#216b-setobjectentry-dwobj) | [216B](#216b-setobjectentry-dwobj) | Changes the description of a file. An object entry describes... |
-| **ECHOM** | [SetEcho](#3b-setecho-echom) | [3B](#3b-setecho-echom) | When you press a key on the terminal, a character is normall... |
-| **EDTRM** | [TerminationHandling](#206b-terminationhandling-edtrm) | [206B](#206b-terminationhandling-edtrm) | Switches termination handling on and off.... |
-| **EESCF** | [EnableEscape](#72b-enableescape-eescf) | [72B](#72b-enableescape-eescf) | Enables the ESCAPE key on the terminal. The ESCAPE key norma... |
-| **ELOFF** | [OffEscLocalFunction](#303b-offesclocalfunction-eloff) | [303B](#303b-offesclocalfunction-eloff) | Delays the escape and local functions for your terminal. The... |
-| **ELOFU** | [EnableLocal](#276b-enablelocal-elofu) | [276B](#276b-enablelocal-elofu) | You may log in on remote computers through the COSMOS data n... |
-| **ELON** | [OnEscLocalFunction](#302b-onesclocalfunction-elon) | [302B](#302b-onesclocalfunction-elon) | Enables delayed escape and local functions for your terminal... |
-| **ENTSG** | [SegmentToPageTable](#157b-segmenttopagetable-entsg) | [157B](#157b-segmenttopagetable-entsg) | Enters a routine as a direct task or as a device driver, and... |
-| **ERMON** | [ToErrorDevice](#142b-toerrordevice-ermon) | [142B](#142b-toerrordevice-ermon) | Outputs a user-defined, real-time error. The error message i... |
-| **ERMSG** | [WarningMessage](#64b-warningmessage-ermsg) | [64B](#64b-warningmessage-ermsg) | Outputs a file system error message. Appendix A shows the me... |
-| **EUSEL** | [SetEscapeHandling](#300b-setescapehandling-eusel) | [300B](#300b-setescapehandling-eusel) | Enables user-defined escape handling. When the ESCAPE key is... |
-| **EVENT** | [EventSystem](#352b-eventsystem-event) | [352B](#352b-eventsystem-event) | Multifunction monitor call giving access to the SINTRAN III ... |
-| **EXABS** | [TransferData](#335b-transferdata-exabs) | [335B](#335b-transferdata-exabs) | Transfers data between physical memory and a mass-storage de... |
-| **EXIOX** | [IOInstruction](#31b-ioinstruction-exiox) | [31B](#31b-ioinstruction-exiox) | Executes an IOX machine instruction. The IOX instruction han... |
-| **EXPFI** | [ExpandFile](#231b-expandfile-expfi) | [231B](#231b-expandfile-expfi) | Expands the file size. You use this monitor call to increase... |
-| **FDFDI** | [GetDefaultDir](#250b-getdefaultdir-fdfdi) | [250B](#250b-getdefaultdir-fdfdi) | Gets the user’s default directory. The directory index and t... |
-| **FDINA** | [GetDirNameIndex](#243b-getdirnameindex-fdina) | [243B](#243b-getdirnameindex-fdina) | Gets directory index and name index. The name index identifi... |
-| **FIX** | [FixScattered](#115b-fixscattered-fix) | [115B](#115b-fixscattered-fix) | Place a segment in physical memory. Its pages will no longer... |
-| **FIXC** | [FixContiguous](#160b-fixcontiguous-fixc) | [160B](#160b-fixcontiguous-fixc) | Places a segment in physical memory. Its pages will no longe... |
-| **FIXC5** | [MemoryAllocation](#61b-memoryallocation-fixc5) | [61B](#61b-memoryallocation-fixc5) | Fixes or unfixes ND-100 segments to be used by the ND-500 Mo... |
-| **FIXMEM** | [FixInMemory](#410b-fixinmemory-fixmem) | [410B](#410b-fixinmemory-fixmem) | Fixes a logical segment (either whole or in part) of a user'... |
-| **FOBJN** | [GetFileIndexes](#274b-getfileindexes-fobjn) | [274B](#274b-getfileindexes-fobjn) | Gets the directory index, the user index, and the object ind... |
-| **FOPEN** | [OpenFileInfo](#257b-openfileinfo-fopen) | [257B](#257b-openfileinfo-fopen) | Gets information about an open file. You specify the file na... |
-| **FSCDNT** | [FileNotAsSegment](#413b-filenotassegment-fscdnt) | [413B](#413b-filenotassegment-fscdnt) | Disconnects a file as a segment in your domain. FileAsSegmen... |
-| **FSCNT** | [FileAsSegment](#412b-fileassegment-fscnt) | [412B](#412b-fileassegment-fscnt) | Connects a file as a segment to your domain. You can then ac... |
-| **FSMTY** | [FileSystemFunction](#327b-filesystemfunction-fsmty) | [327B](#327b-filesystemfunction-fsmty) | Multifunction monitor call to make sure that an uncontrolled... |
-| **GASGM** | [GetActiveSegment](#421b-getactivesegment-gasgm) | [421B](#421b-getactivesegment-gasgm) | Gets the name of the segments in your domain. A 2048 byte bu... |
-| **GBRK** | [GetBreakpointInfo](#46b-getbreakpointinfo-gbrk) | [46B](#46b-getbreakpointinfo-gbrk) | ND-100 debug monitor call: get information on a debug breakp... |
-| **GBSIZ** | [GetAddressArea](#222b-getaddressarea-gbsiz) | [222B](#222b-getaddressarea-gbsiz) | Gets the size of your address area. Your address area may co... |
-| **GDEVT** | [GetDeviceType](#263b-getdevicetype-gdevt) | [263B](#263b-getdevicetype-gdevt) | Gets the device type, e.g. terminal, floppy disk, mass-stora... |
-| **GDIEN** | [GetDirEntry](#244b-getdirentry-gdien) | [244B](#244b-getdirentry-gdien) | Gets information about a directory. The directory entry is r... |
-| **GERDV** | [GetErrorDevice](#254b-geterrordevice-gerdv) | [254B](#254b-geterrordevice-gerdv) | Gets the logical device number of the error device. The erro... |
-| **GERRCOD** | [GetTrapReason](#505b-gettrapreason-gerrcod) | [505B](#505b-gettrapreason-gerrcod) | Gets the error code from the swapper process. This is only r... |
-| **GETRT** | [GetOwnRTAddress](#30b-getownrtaddress-getrt) | [30B](#30b-getownrtaddress-getrt) | Gets the address of the calling program's RT description. Ba... |
-| **GETXM** | [GetErrorMessage](#334b-geterrormessage-getxm) | [334B](#334b-geterrormessage-getxm) | Gets a SINTRAN III error message text. Appendix A shows the ... |
-| **GL** | [CAMACGLRegister](#150b-camacglregister-gl) | [150B](#150b-camacglregister-gl) | Read the CAMAC GL (Graded LAM - "look at me") register or th... |
-| **GNAEN** | [GetNameEntry](#245b-getnameentry-gnaen) | [245B](#245b-getnameentry-gnaen) | Gets information about devices, e.g. disks and floppy disks.... |
-| **GPRNAM** | [GetProcessNo](#426b-getprocessno-gprnam) | [426B](#426b-getprocessno-gprnam) | Gets the number of a process in the ND-500. You specify the ... |
-| **GPRNME** | [GetOwnProcessInfo](#427b-getownprocessinfo-gprnme) | [427B](#427b-getownprocessinfo-gprnme) | Gets the name and number of your own process in the ND-500. ... |
-| **GRAPH** | [GraphicFunction](#155b-graphicfunction-graph) | [155B](#155b-graphicfunction-graph) | Executes various functions on a graphic peripheral, such as ... |
-| **GRBLK** | [GetUserRegisters](#420b-getuserregisters-grblk) | [420B](#420b-getuserregisters-grblk) | SwitchUserBreak allows you to save the registers when you te... |
-| **GRTDA** | [GetRTAddress](#151b-getrtaddress-grtda) | [151B](#151b-getrtaddress-grtda) | Gets the address of an RT description. You specify the name ... |
-| **GRTNA** | [GetRTName](#152b-getrtname-grtna) | [152B](#152b-getrtname-grtna) | Gets the name of an RT program. You specify the RT descripti... |
-| **GSGNO** | [GetSegmentNo](#322b-getsegmentno-gsgno) | [322B](#322b-getsegmentno-gsgno) | Gets the number of a segment in the ND-100. You specify the ... |
-| **GSWSP** | [GetScratchSegment](#422b-getscratchsegment-gswsp) | [422B](#422b-getscratchsegment-gswsp) | Connects an empty data segment to the user's domain and rese... |
-| **GTMOD** | [GetTerminalMode](#306b-getterminalmode-gtmod) | [306B](#306b-getterminalmode-gtmod) | Gets the terminal mode. The terminal mode tells how the term... |
-| **GTYPR** | [GetTypeRing](#45b-gettypering-gtypr) | [45B](#45b-gettypering-gtypr) | Return file/device information for a unit. Given an open-fil... |
-| **GUIOI** | [GetAllFileIndexes](#217b-getallfileindexes-guioi) | [217B](#217b-getallfileindexes-guioi) | Gets the directory index, the user index, and the object ind... |
-| **GUSNA** | [GetUserName](#214b-getusername-gusna) | [214B](#214b-getusername-gusna) | Gets the name of a user. The user may be on a remote compute... |
-| **HOLD** | [SuspendProgram](#104b-suspendprogram-hold) | [104B](#104b-suspendprogram-hold) | Suspends the execution of your program for a given time. The... |
-| **IBRISZ** | [InBufferState](#313b-inbufferstate-ibrisz) | [313B](#313b-inbufferstate-ibrisz) | Gets information about an input buffer. The current number o... |
-| **INBT** | [InByte](#1b-inbyte-inbt) | [1B](#1b-inbyte-inbt) | Reads one byte from a character device, e.g. a terminal or a... |
-| **INSTR** | [InString](#161b-instring-instr) | [161B](#161b-instring-instr) | Reads a string of characters from a peripheral device, e.g. ... |
-| **INTV** | [StartupInterval](#103b-startupinterval-intv) | [103B](#103b-startupinterval-intv) | Prepares an RT program for periodic execution. The interval ... |
-| **IOFIX** | [FixIOArea](#404b-fixioarea-iofix) | [404B](#404b-fixioarea-iofix) | Fixes an address area in a domain in physical memory. The me... |
-| **IOMTY** | [Terminal](#336b-terminal-iomty) | [336B](#336b-terminal-iomty) | This I/O multifunction monitor call is used to change the at... |
-| **IOPEN** | [OpenFileByIndex](#351b-openfilebyindex-iopen) | [351B](#351b-openfilebyindex-iopen) | Open a file by its directory, user and file-object indexes (... |
-| **IOSET** | [DeviceControl](#141b-devicecontrol-ioset) | [141B](#141b-devicecontrol-ioset) | Sets control information for a character device, e.g. a term... |
-| **IOUT** | [OutNumber](#35b-outnumber-iout) | [35B](#35b-outnumber-iout) | Writes a number to the user's terminal. The number can be ou... |
-| **IOXN** | [CAMACIOInstruction](#153b-camacioinstruction-ioxn) | [153B](#153b-camacioinstruction-ioxn) | Executes a single IOX instruction for CAMAC. See under CAMAC... |
-| **IPRIV** | [PrivInstruction](#146b-privinstruction-ipriv) | [146B](#146b-privinstruction-ipriv) | Executes a privileged machine instruction on the ND-100. Pri... |
-| **ISIZE** | [InBufferSpace](#66b-inbufferspace-isize) | [66B](#66b-inbufferspace-isize) | Gets the current number of bytes in the input buffer. Termin... |
-| **LASTC** | [GetLastByte](#26b-getlastbyte-lastc) | [26B](#26b-getlastbyte-lastc) | Gets the last character typed on a terminal. The monitor cal... |
-| **LEAVE** | [ExitFromProgram](#0b-exitfromprogram-leave) | [0B](#0b-exitfromprogram-leave) | Terminates the program. Returns to SINTRAN III. Batch jobs c... |
-| **M8INB** | [InUpTo8Bytes](#21b-inupto8bytes-m8inb) | [21B](#21b-inupto8bytes-m8inb) | See also In8Bytes, InByte, InString, In4x2Bytes, and Out8Byt... |
-| **M8OUT** | [OutUpTo8Bytes](#22b-outupto8bytes-m8out) | [22B](#22b-outupto8bytes-m8out) | Writes up to 8 characters to a device, e.g. a terminal or an... |
-| **MACROE** | [ErrorReturn](#400b-errorreturn-macroe) | [400B](#400b-errorreturn-macroe) | Terminates the program and sets an error code. The error cod... |
-| **MAGTP** | [DeviceFunction](#144b-devicefunction-magtp) | [144B](#144b-devicefunction-magtp) | Performs various operations on floppy disks, magnetic tapes,... |
-| **MAPSIB** | [SendSIBASMessage](#304b-sendsibasmessage-mapsib) | [304B](#304b-sendsibasmessage-mapsib) | Sends a request message to the SIBAS database system (SIBAS ... |
-| **MBECH** | [BatchModeEcho](#325b-batchmodeecho-mbech) | [325B](#325b-batchmodeecho-mbech) | Controls echo of input and output if the program is executed... |
-| **MCALL** | [JumpToSegment](#132b-jumptosegment-mcall) | [132B](#132b-jumptosegment-mcall) | Calls a routine on another segment in the ND-100. You can di... |
-| **MDLFI** | [DeleteFile](#54b-deletefile-mdlfi) | [54B](#54b-deletefile-mdlfi) | Deletes a file. The pages of the file are released.... |
-| **MEXIT** | [ExitFromSegment](#133b-exitfromsegment-mexit) | [133B](#133b-exitfromsegment-mexit) | Exchanges one or both current segments. Commonly used to ret... |
-| **MGDAE** | [GetEscLocalChars](#230b-getesclocalchars-mgdae) | [230B](#230b-getesclocalchars-mgdae) | Gets ESCAPE and LOCAL characters. You can terminate most pro... |
-| **MGFIL** | [GetFileName](#273b-getfilename-mgfil) | [273B](#273b-getfilename-mgfil) | Gets the name of a file. You specify the directory index, th... |
-| **MGTTY** | [GetTerminalType](#16b-getterminaltype-mgtty) | [16B](#16b-getterminaltype-mgtty) | Gets the terminal type. The terminal type tells SINTRAN III ... |
-| **MHDLC** | [HDLCfunction](#201b-hdlcfunction-mhdlc) | [201B](#201b-hdlcfunction-mhdlc) | Performs various HDLC functions. A HDLC is a high-level data... |
-| **MLAMU** | [LAMUFunction](#315b-lamufunction-mlamu) | [315B](#315b-lamufunction-mlamu) | Performs various functions on the LAMU system. A LAMU is a l... |
-| **MLOGI** | [LogInStart](#326b-loginstart-mlogi) | [326B](#326b-loginstart-mlogi) | Logs in a user on a terminal and starts a subsystem.... |
-| **MOINF** | [CheckMonCall](#312b-checkmoncall-moinf) | [312B](#312b-checkmoncall-moinf) | Some monitor calls are optional or only available in later v... |
-| **MRNFI** | [RenameFile](#232b-renamefile-mrnfi) | [232B](#232b-renamefile-mrnfi) | See also @RENAME-FILE.... |
-| **MSDAE** | [SetEscLocalChars](#227b-setesclocalchars-msdae) | [227B](#227b-setesclocalchars-msdae) | You can terminate most programs with the ESCAPE key. A LOCAL... |
-| **MSG** | [OutMessage](#32b-outmessage-msg) | [32B](#32b-outmessage-msg) | Writes a message to the user's terminal. This is convenient ... |
-| **MSIBB** | [GetSIBASMessage](#305b-getsibasmessage-msibb) | [305B](#305b-getsibasmessage-msibb) | Retrieves a message from the SIBAS database system (server s... |
-| **MSTTY** | [SetTerminalType](#17b-setterminaltype-mstty) | [17B](#17b-setterminaltype-mstty) | Sets the type of a terminal. The terminal type tells SINTRAN... |
-| **MSYSU** | [DiskMirroring](#331b-diskmirroring-msysu) | [331B](#331b-diskmirroring-msysu) | Disk-mirroring control (manual section 2.14). Provides 16 su... |
-| **MTAD** | [MTAFunction](#345b-mtafunction-mtad) | [345B](#345b-mtafunction-mtad) | MTA (multi-terminal access / terminal-line) function (manual... |
-| **MUIDI** | [GetDirUserIndexes](#213b-getdiruserindexes-muidi) | [213B](#213b-getdiruserindexes-muidi) | Gets a directory index and a user index. You have to specify... |
-| **MWAITF** | [AwaitTransfer](#431b-awaittransfer-mwaitf) | [431B](#431b-awaittransfer-mwaitf) | Checks that a data transfer to or from a mass-storage file i... |
-| **MXPISG** | [MaxPagesInMemory](#417b-maxpagesinmemory-mxpisg) | [417B](#417b-maxpagesinmemory-mxpisg) | Sets the maximum number of pages a segment may have in physi... |
-| **ND500Function** | [N500M](#60b-n500m-nd500function) | [60B](#60b-n500m-nd500function) | ND-500 Monitor Function - The primary way ND-100 programs co... |
-| **NOWT** | [NoWaitSwitch](#36b-nowaitswitch-nowt) | [36B](#36b-nowaitswitch-nowt) | Switches No Wait on and off. No Wait is useful for input fro... |
-| **NUCL** | [NucleusFunction](#347b-nucleusfunction-nucl) | [347B](#347b-nucleusfunction-nucl) | Nucleus function (manual section 2.14, short name NUCL). UNV... |
-| **OCTIO** | [OctobusFunction](#324b-octobusfunction-octio) | [324B](#324b-octobusfunction-octio) | Performs various functions on an old Octobus (earlier than v... |
-| **OPEN** | [OpenFile](#50b-openfile-open) | [50B](#50b-openfile-open) | Opens a file. You cannot access a file before you open it. S... |
-| **OSIZE** | [OutBufferSpace](#67b-outbufferspace-osize) | [67B](#67b-outbufferspace-osize) | Gets the number of free bytes in the output buffer (number o... |
-| **OUTBT** | [OutByte](#2b-outbyte-outbt) | [2B](#2b-outbyte-outbt) | Writes one byte to a character device, e.g. a terminal or an... |
-| **OUTST** | [OutString](#162b-outstring-outst) | [162B](#162b-outstring-outst) | Writes a string of characters to a peripheral file, e.g., a ... |
-| **PAGEI** | [GetUserParam](#57b-getuserparam-pagei) | [57B](#57b-getuserparam-pagei) | Gets information about why the last program terminated. Ther... |
-| **PASET** | [SetUserParam](#56b-setuserparam-paset) | [56B](#56b-setuserparam-paset) | Sets information about a background program. Use GetUserPara... |
-| **PERF0** | [Performance](#344b-performance-perf0) | [344B](#344b-performance-perf0) | Performance measurement / monitoring function (manual sectio... |
-| **PIOCM** | [PIOCFunction](#255b-piocfunction-piocm) | [255B](#255b-piocfunction-piocm) | PIOC is a programmable input and output processor primarily ... |
-| **PLACE** | [PlaceSegment](#441b-placesegment-place) | [441B](#441b-placesegment-place) | Place a program or data segment (ND-500/5000 only). Maps a p... |
-| **PRIOR** | [SetRTPriority](#110b-setrtpriority-prior) | [110B](#110b-setrtpriority-prior) | Sets the priority of an RT program. RT programs may be given... |
-| **PRLRS** | [ForceRelease](#125b-forcerelease-prlrs) | [125B](#125b-forcerelease-prlrs) | Releases a device reserved by an RT program other than that ... |
-| **PRSRV** | [ForceReserve](#124b-forcereserve-prsrv) | [124B](#124b-forcereserve-prsrv) | Reserves a device for an RT program other than that which is... |
-| **PRT** | [ForceTrap](#435b-forcetrap-prt) | [435B](#435b-forcetrap-prt) | Forces a programmed trap to occur in another ND-500 process.... |
-| **QERMS** | [ErrorMessage](#65b-errormessage-qerms) | [65B](#65b-errormessage-qerms) | Displays a file system error message. Appendix A shows the m... |
-| **RDISK** | [ReadScratchFile](#5b-readscratchfile-rdisk) | [5B](#5b-readscratchfile-rdisk) | Reads randomly from the scratch file. One block is transferr... |
-| **RDPAG** | [ReadDiskPage](#270b-readdiskpage-rdpag) | [270B](#270b-readdiskpage-rdpag) | Reads one or more directory pages. Any page can be read.... |
-| **REABT** | [GetStartByte](#75b-getstartbyte-reabt) | [75B](#75b-getstartbyte-reabt) | Gets the number of the next byte to access in a file. The by... |
-| **REDIR** | [ReserveDir](#246b-reservedir-redir) | [246B](#246b-reservedir-redir) | Reserves a directory for special use. The directory must be ... |
-| **REENT** | [AttachSegment](#167b-attachsegment-reent) | [167B](#167b-attachsegment-reent) | Attaches a reentrant segment to your two current segments. T... |
-| **RELES** | [ReleaseResource](#123b-releaseresource-reles) | [123B](#123b-releaseresource-reles) | Releases a reserved device or file. The resource can then be... |
-| **RERRP** | [GetErrorInfo](#207b-geterrorinfo-rerrp) | [207B](#207b-geterrorinfo-rerrp) | Gets information about the last real-time error. The monitor... |
-| **RESRV** | [ReserveResource](#122b-reserveresource-resrv) | [122B](#122b-reserveresource-resrv) | Reserves a device or file for your program only. You release... |
-| **RFILE** | [ReadFromFile](#117b-readfromfile-rfile) | [117B](#117b-readfromfile-rfile) | Reads any number of bytes from a file. The read operation mu... |
-| **RFLAG** | [GetInputFlags](#402b-getinputflags-rflag) | [402B](#402b-getinputflags-rflag) | ND-100 and ND-500 programs may communicate through two 32-bi... |
-| **RLDIR** | [ReleaseDir](#247b-releasedir-rldir) | [247B](#247b-releasedir-rldir) | Releases a directory. The directory must have been reserved ... |
-| **RMAX** | [GetBytesInFile](#62b-getbytesinfile-rmax) | [62B](#62b-getbytesinfile-rmax) | Gets the number of bytes in a file. Only the bytes containin... |
-| **ROBJE** | [ReadObjectEntry](#41b-readobjectentry-robje) | [41B](#41b-readobjectentry-robje) | Gets information about an opened file. An object entry descr... |
-| **RPAGE** | [ReadBlock](#7b-readblock-rpage) | [7B](#7b-readblock-rpage) | Reads randomly from a file. You read one block at a time. Th... |
-| **RSEGM** | [GetSegmentEntry](#53b-getsegmententry-rsegm) | [53B](#53b-getsegmententry-rsegm) | Gets information about a segment in the ND-100. The monitor ... |
-| **RSIO** | [ExecutionInfo](#143b-executioninfo-rsio) | [143B](#143b-executioninfo-rsio) | Gets information about the execution of the calling program.... |
-| **RSQPE** | [GetSpoolingEntry](#55b-getspoolingentry-rsqpe) | [55B](#55b-getspoolingentry-rsqpe) | Gets the next spooling queue entry, that is, the next file t... |
-| **RSREC** | [ReadSystemRecord](#340b-readsystemrecord-rsrec) | [340B](#340b-readsystemrecord-rsrec) | Used to read the system record into a buffer.... |
-| **RT** | [StartRTProgram](#100b-startrtprogram-rt) | [100B](#100b-startrtprogram-rt) | Starts an RT program. The program is moved to the execution ... |
-| **RTDSC** | [GetRTDescr](#27b-getrtdescr-rtdsc) | [27B](#27b-getrtdescr-rtdsc) | Reads an RT description. The RT description contains various... |
-| **RTEXT** | [ExitRTProgram](#134b-exitrtprogram-rtext) | [134B](#134b-exitrtprogram-rtext) | Terminates the calling RT or background program. Releases al... |
-| **RTOFF** | [DisableRTStart](#137b-disablertstart-rtoff) | [137B](#137b-disablertstart-rtoff) | Disables start of RT programs. No RT program can be started ... |
-| **RTON** | [EnableRTStart](#136b-enablertstart-rton) | [136B](#136b-enablertstart-rton) | RTON RT programs cannot be started after DisableRTStart has ... |
-| **RTWT** | [WaitForRestart](#135b-waitforrestart-rtwt) | [135B](#135b-waitforrestart-rtwt) | Sets the RT program in a waiting state. It is restarted by S... |
-| **RUSCN** | [OldUser](#242b-olduser-ruscn) | [242B](#242b-olduser-ruscn) | Switches back to the user name you were logged in under befo... |
-| **RUSER** | [GetUserEntry](#44b-getuserentry-ruser) | [44B](#44b-getuserentry-ruser) | Gets information about a user. The user entry in the directo... |
-| **RWRTC** | [AccessRTCommon](#406b-accessrtcommon-rwrtc) | [406B](#406b-accessrtcommon-rwrtc) | Reads from or writes to RT common from an ND-500 program. RT... |
-| **RWSEG** | [ReadWriteSegment](#350b-readwritesegment-rwseg) | [350B](#350b-readwritesegment-rwseg) | Read or write a single location on a segment or in physical ... |
-| **SBRK** | [SetBreakpoint](#47b-setbreakpoint-sbrk) | [47B](#47b-setbreakpoint-sbrk) | ND-100 debug monitor call: start a program to be debugged / ... |
-| **SCROP** | [ScratchOpen](#235b-scratchopen-scrop) | [235B](#235b-scratchopen-scrop) | Opens a file as a scratch file. A maximum of 64 pages of the... |
-| **SET** | [DelayStart](#101b-delaystart-set) | [101B](#101b-delaystart-set) | Starts an RT program after a specified time. The RT program ... |
-| **SETBL** | [SetStartBlock](#77b-setstartblock-setbl) | [77B](#77b-setstartblock-setbl) | Sets the next block to be read or written in an opened file.... |
-| **SETBS** | [SetBlockSize](#76b-setblocksize-setbs) | [76B](#76b-setblocksize-setbs) | Sets the block size of an opened file. Monitor calls which r... |
-| **SETBT** | [SetStartByte](#74b-setstartbyte-setbt) | [74B](#74b-setstartbyte-setbt) | Sets the next byte to be read or written in an opened mass-s... |
-| **SETCM** | [SetCommandBuffer](#12b-setcommandbuffer-setcm) | [12B](#12b-setcommandbuffer-setcm) | Transfers a string to the command buffer. The command buffer... |
-| **SETUP** | [SETUP](#15b-setup-setup) | [15B](#15b-setup-setup) | Not in the Monitor Calls manual (ND-860228.2 EN). From an ND... |
-| **SFACC** | [SetFileAccess](#237b-setfileaccess-sfacc) | [237B](#237b-setfileaccess-sfacc) | Sets the access protection for a file. You should specify th... |
-| **SGMTY** | [SegmentFunction](#341b-segmentfunction-sgmty) | [341B](#341b-segmentfunction-sgmty) | This is a multifunction monitor call used to change the acti... |
-| **SIBFU** | [SIBASFunction](#432b-sibasfunction-sibfu) | [432B](#432b-sibasfunction-sibfu) | Various SIBAS functions (manual section 2.14, short name SIB... |
-| **SMAX** | [SetMaxBytes](#73b-setmaxbytes-smax) | [73B](#73b-setmaxbytes-smax) | Sets the value of the maximum byte pointer in an opened file... |
-| **SPCHG** | [ChangeSegment](#337b-changesegment-spchg) | [337B](#337b-changesegment-spchg) | Changes the segment and the page table your program uses. Th... |
-| **SPCLO** | [CloseSpoolingFile](#40b-closespoolingfile-spclo) | [40B](#40b-closespoolingfile-spclo) | Appends an opened file to a spooling queue. You specify a te... |
-| **SPEFI** | [SetPeripheralName](#234b-setperipheralname-spefi) | [234B](#234b-setperipheralname-spefi) | Defines a peripheral file, e.g. a printer. You connect a fil... |
-| **SPERD** | [SetPermanentOpen](#236b-setpermanentopen-sperd) | [236B](#236b-setpermanentopen-sperd) | Sets a file permanently open. The file is not closed by Clos... |
-| **SPLRE** | [SegmentOverlay](#323b-segmentoverlay-splre) | [323B](#323b-segmentoverlay-splre) | Used to build multisegment programs in the ND-100. It is mai... |
-| **SPRIO** | [SetProcessPriority](#507b-setprocesspriority-sprio) | [507B](#507b-setprocesspriority-sprio) | Sets the priority for a process in the ND-500. The prioritie... |
-| **SPRNAM** | [SetProcessName](#425b-setprocessname-sprnam) | [425B](#425b-setprocessname-sprnam) | Defines a new name for your process.... |
-| **SREEN** | [ReentrantSegment](#212b-reentrantsegment-sreen) | [212B](#212b-reentrantsegment-sreen) | Connects a reentrant segment to your two current segments. A... |
-| **SRLMO** | [SetRemoteAccess](#316b-setremoteaccess-srlmo) | [316B](#316b-setremoteaccess-srlmo) | Switches remote file access on and off. The COSMOS network a... |
-| **SRUSI** | [DefaultRemoteSystem](#314b-defaultremotesystem-srusi) | [314B](#314b-defaultremotesystem-srusi) | Sets default values for COSMOS remote file access. You can s... |
-| **STARTP** | [StartProcess](#500b-startprocess-startp) | [500B](#500b-startprocess-startp) | Starts a process in the ND-500. You identify the process wit... |
-| **STEFI** | [SetTemporaryFile](#233b-settemporaryfile-stefi) | [233B](#233b-settemporaryfile-stefi) | Defines a file to store information temporarily. The file ca... |
-| **STOPPR** | [StopProcess](#501b-stopprocess-stoppr) | [501B](#501b-stopprocess-stoppr) | Sets the current process in a wait state. StartProcess resta... |
-| **STRFI** | [SetTerminalName](#275b-setterminalname-strfi) | [275B](#275b-setterminalname-strfi) | Defines the file name to be used for terminals. This is norm... |
-| **SUSCN** | [NewUser](#241b-newuser-suscn) | [241B](#241b-newuser-suscn) | Switches the user name you are logged in under. The command ... |
-| **SWITCHP** | [SwitchProcess](#502b-switchprocess-switchp) | [502B](#502b-switchprocess-switchp) | Sets the current process in a wait state. Restarts another p... |
-| **SWMC** | [CallSwapper](#510b-callswapper-swmc) | [510B](#510b-callswapper-swmc) | Monitor call to the ND-500 swapper. Packs a swapper trap/fun... |
-| **SYNCT** | [SystemControl](#261b-systemcontrol-synct) | [261B](#261b-systemcontrol-synct) | System control of a device (manual section 2.14, short name ... |
-| **TBIN8** | [In8AndFlag](#310b-in8andflag-tbin8) | [310B](#310b-in8andflag-tbin8) | Reads 8 bytes from a device, e.g., a terminal. The monitor c... |
-| **TERMO** | [TerminalMode](#52b-terminalmode-termo) | [52B](#52b-terminalmode-termo) | Selects various terminal functions. You may stop output on f... |
-| **TERST** | [TerminalStatus](#330b-terminalstatus-terst) | [330B](#330b-terminalstatus-terst) | Gets information about a terminal. The user logged in, the t... |
-| **TIME** | [GetBasicTime](#11b-getbasictime-time) | [11B](#11b-getbasictime-time) | **Time**... |
-| **TMOUT** | [TimeOut](#267b-timeout-tmout) | [267B](#267b-timeout-tmout) | Suspends the execution of your program for a given time. The... |
-| **TNOWAI** | [TerminalNoWait](#307b-terminalnowait-tnowai) | [307B](#307b-terminalnowait-tnowai) | Switches No Wait on and off. No Wait is useful for input fro... |
-| **TPSTRA** | [GetStopInfo](#407b-getstopinfo-tpstra) | [407B](#407b-getstopinfo-tpstra) | Stop process and return information (manual section 2.14, sh... |
-| **TREPP** | [TerminalLineInfo](#332b-terminallineinfo-trepp) | [332B](#332b-terminallineinfo-trepp) | Gets information about a terminal line. You may also enable ... |
-| **TUSED** | [GetTimeUsed](#114b-gettimeused-tused) | [114B](#114b-gettimeused-tused) | Gets the time you have used the CPU since you logged in. In ... |
-| **UDMA** | [DMAFunction](#333b-dmafunction-udma) | [333B](#333b-dmafunction-udma) | Various DMA functions for Direct Memory Access operations.... |
-| **UEADM** | [UEAdministrator](#321b-ueadministrator-ueadm) | [321B](#321b-ueadministrator-ueadm) | Handle User Environment (administrator) (manual section 2.14... |
-| **UECOM** | [ExecuteCommand](#317b-executecommand-uecom) | [317B](#317b-executecommand-uecom) | Executes a SINTRAN III command. Specify the command name and... |
-| **UELOG** | [UELogin](#320b-uelogin-uelog) | [320B](#320b-uelogin-uelog) | User Environment login (manual section 2.14) - logs a user i... |
-| **UNFIX** | [UnfixSegment](#116b-unfixsegment-unfix) | [116B](#116b-unfixsegment-unfix) | Releases a fixed segment and removes it from the Page Index ... |
-| **UNFIXM** | [MemoryUnfix](#411b-memoryunfix-unfixm) | [411B](#411b-memoryunfix-unfixm) | Releases a fixed segment in your domain from physical memory... |
-| **UPDAT** | [SetClock](#111b-setclock-updat) | [111B](#111b-setclock-updat) | Gives new values to the computer's clock and calendar. If th... |
-| **US0** | [UserDef0](#170b-userdef0-us0) | [170B](#170b-userdef0-us0) | User-defined monitor call. You can implement up to 8 monitor... |
-| **US1** | [UserDef1](#171b-userdef1-us1) | [171B](#171b-userdef1-us1) | User-defined monitor call. You can implement up to 8 monitor... |
-| **US2** | [UserDef2](#172b-userdef2-us2) | [172B](#172b-userdef2-us2) | User-defined monitor call. You can implement up to 8 monitor... |
-| **US3** | [UserDef3](#173b-userdef3-us3) | [173B](#173b-userdef3-us3) | User-defined monitor call. You can implement up to 8 monitor... |
-| **US4** | [UserDef4](#174b-userdef4-us4) | [174B](#174b-userdef4-us4) | User-defined monitor call. You can implement up to 8 monitor... |
-| **US5** | [UserDef5](#175b-userdef5-us5) | [175B](#175b-userdef5-us5) | User-defined monitor call. You can implement up to 8 monitor... |
-| **US6** | [UserDef6](#176b-userdef6-us6) | [176B](#176b-userdef6-us6) | User-defined monitor call. You can implement up to 8 monitor... |
-| **US7** | [UserDef7](#177b-userdef7-us7) | [177B](#177b-userdef7-us7) | User-defined monitor call. You can implement up to 8 monitor... |
-| **USCNT** | [UserControl](#260b-usercontrol-uscnt) | [260B](#260b-usercontrol-uscnt) | Set user control of a device (manual section 2.14, short nam... |
-| **USTRK** | [SwitchUserBreak](#405b-switchuserbreak-ustrk) | [405B](#405b-switchuserbreak-ustrk) | Switches user-defined escape handling on and off. The user-d... |
-| **WAITF** | [AwaitFileTransfer](#121b-awaitfiletransfer-waitf) | [121B](#121b-awaitfiletransfer-waitf) | Checks that a data transfer to or from a mass-storage file i... |
-| **WCI** | [WCI](#20b-wci-wci) | [20B](#20b-wci-wci) | The manual (section 2.14) gives only the short name WCI. Fro... |
-| **WDIEN** | [WriteDirEntry](#311b-writedirentry-wdien) | [311B](#311b-writedirentry-wdien) | Changes the information about a directory. The complete cont... |
-| **WDISK** | [WriteScratchFile](#6b-writescratchfile-wdisk) | [6B](#6b-writescratchfile-wdisk) | Writes randomly to the scratch file. One block is transferre... |
-| **WDPAG** | [WriteDiskPage](#271b-writediskpage-wdpag) | [271B](#271b-writediskpage-wdpag) | Writes to one or more pages in a directory. Any page can be ... |
-| **WFILE** | [WriteToFile](#120b-writetofile-wfile) | [120B](#120b-writetofile-wfile) | Writes any number of bytes to a file. The read operation mus... |
-| **WFLAG** | [SetOutputFlags](#403b-setoutputflags-wflag) | [403B](#403b-setoutputflags-wflag) | ND-100 and ND-500 programs may communicate through two 32-bi... |
-| **WHDEV** | [ReservationInfo](#140b-reservationinfo-whdev) | [140B](#140b-reservationinfo-whdev) | Checks that a device is not reserved. If it is reserved, you... |
-| **WPAGE** | [WriteBlock](#10b-writeblock-wpage) | [10B](#10b-writeblock-wpage) | Writes randomly to a file. You write one block at a time. Th... |
-| **WRQI** | [AwaitRequest](#163b-awaitrequest-wrqi) | [163B](#163b-awaitrequest-wrqi) | Wait for a request via ND-Net (manual section 2.14, short na... |
-| **WSEG** | [SaveSegment](#164b-savesegment-wseg) | [164B](#164b-savesegment-wseg) | Saves a segment in the ND-100. All pages in physical memory ... |
-| **WSEGN** | [SaveND500Segment](#416b-savend500segment-wsegn) | [416B](#416b-savend500segment-wsegn) | Writes all modified pages of a segment back to the disk.... |
-| **XMSG** | [XMSGFunction](#200b-xmsgfunction-xmsg) | [200B](#200b-xmsgfunction-xmsg) | Performs various data communication functions. All types of ... |
+| **500MT** | [ND500MagTape](#266b---nd500magtape-500mt) | [266B](#266b---nd500magtape-500mt) | ND-500 magnetic-tape access (manual section 2.14, short name... |
+| **500RF** | [ND500ReadFile](#264b---nd500readfile-500rf) | [264B](#264b---nd500readfile-500rf) | ND-500 read file (manual section 2.14, short name 500RF). UN... |
+| **500WF** | [ND500WriteFile](#265b---nd500writefile-500wf) | [265B](#265b---nd500writefile-500wf) | ND-500 write file (manual section 2.14, short name 500WF). U... |
+| **5MTRANS** | [MultipleDataTransfer](#515b---multipledatatransfer-5mtrans) | [515B](#515b---multipledatatransfer-5mtrans) | Fast disk transfer / event / start service for the ND-500. P... |
+| **5PAGET** | [GetND500Param](#437b---getnd500param-5paget) | [437B](#437b---getnd500param-5paget) | Gets information about why the last ND-500 program terminate... |
+| **5PASET** | [SetND500Param](#436b---setnd500param-5paset) | [436B](#436b---setnd500param-5paset) | Sets information about an ND-500 program. Use GetND500Param ... |
+| **5SIBMO** | [AnswerSIBAS](#506b---answersibas-5sibmo) | [506B](#506b---answersibas-5sibmo) | Services a SIBAS-server request coming from the ND-500. Vali... |
+| **5TMOUT** | [ND500TimeOut](#514b---nd500timeout-5tmout) | [514B](#514b---nd500timeout-5tmout) | Suspends the execution of an ND-500 program for a given time... |
+| **A5XMSG** | [XMSGCallA](#512b---xmsgcalla-a5xmsg) | [512B](#512b---xmsgcalla-a5xmsg) | ND-500 XMSG gateway (non-buffer convention). Provides the ND... |
+| **ABORT** | [StopRTProgram](#105b---stoprtprogram-abort) | [105B](#105b---stoprtprogram-abort) | Stops an RT program. It is removed from the time or executio... |
+| **ABSET** | [StartupTime](#102b---startuptime-abset) | [102B](#102b---startuptime-abset) | Starts an RT program at a specified time of the day. The RT ... |
+| **ABSTR** | [DataTransfer](#131b---datatransfer-abstr) | [131B](#131b---datatransfer-abstr) | Transfers data between physical memory and a mass-storage de... |
+| **ADP** | [UELAMUFunction](#342b---uelamufunction-adp) | [342B](#342b---uelamufunction-adp) | User-Environment LAMU (Logical Address Mapping Unit) functio... |
+| **ADR100** | [TranslateAddress](#430b---translateaddress-adr100) | [430B](#430b---translateaddress-adr100) | Translates an ND-500 logical address to an ND-100 physical a... |
+| **AIRDW** | [ReadADChannel](#37b---readadchannel-airdw) | [37B](#37b---readadchannel-airdw) | Reads an analog to digital channel.... |
+| **ALTOFF** | [NormalPageTable](#34b---normalpagetable-altoff) | [34B](#34b---normalpagetable-altoff) | Sets the alternative page table equal to the normal page tab... |
+| **ALTON** | [AltPageTable](#33b---altpagetable-alton) | [33B](#33b---altpagetable-alton) | Switches page table. Each page table allows you to access 12... |
+| **APSPE** | [AppendSpooling](#240b---appendspooling-apspe) | [240B](#240b---appendspooling-apspe) | Prints a file. The printer has a queue of files waiting to b... |
+| **ASSIG** | [AssignCAMACLAM](#154b---assigncamaclam-assig) | [154B](#154b---assigncamaclam-assig) | Assigns a graded LAM in the CAMAC identification table to a ... |
+| **AT5SGM** | [Attach500Segment](#440b---attach500segment-at5sgm) | [440B](#440b---attach500segment-at5sgm) | Maps a logical ND-500 data segment onto shared ND-100/ND-500... |
+| **B41NW** | [In4x2Bytes](#63b---in4x2bytes-b41nw) | [63B](#63b---in4x2bytes-b41nw) | Reads 8 bytes from a word-oriented or character-oriented dev... |
+| **B5XMSG** | [XMSGCallB](#513b---xmsgcallb-b5xmsg) | [513B](#513b---xmsgcallb-b5xmsg) | ND-500 XMSG gateway (buffer-carrying convention). Identical ... |
+| **B8INB** | [In8Bytes](#23b---in8bytes-b8inb) | [23B](#23b---in8bytes-b8inb) | Reads 8 bytes from a device. The input is fast, but the moni... |
+| **B8OUT** | [Out8Bytes](#24b---out8bytes-b8out) | [24B](#24b---out8bytes-b8out) | Writes 8 bytes to a character device, e.g. a terminal. All 8... |
+| **BCLOS** | [BackupClose](#252b---backupclose-bclos) | [252B](#252b---backupclose-bclos) | Closes a file. The version number and the last date accessed... |
+| **BCNAF** | [BCNAFCAMAC](#414b---bcnafcamac-bcnaf) | [414B](#414b---bcnafcamac-bcnaf) | Special CAMAC function on the ND-500. (Same as mon 156 TRACB... |
+| **BCNAF1** | [BCNAF1CAMAC](#415b---bcnaf1camac-bcnaf1) | [415B](#415b---bcnaf1camac-bcnaf1) | Special CAMAC monitor call for the ND-500. (Same as mon 176 ... |
+| **BRKM** | [SetBreak](#4b---setbreak-brkm) | [4B](#4b---setbreak-brkm) | Sets the break characters for a terminal. Normally, a progra... |
+| **CAMAC** | [CAMACFunction](#147b---camacfunction-camac) | [147B](#147b---camacfunction-camac) | Operates the CAMAC, i.e. executes the NAF register. CAMAC is... |
+| **CAPCLE** | [ClearCapability](#424b---clearcapability-capcle) | [424B](#424b---clearcapability-capcle) | Clears a capability. A capability describes each logical seg... |
+| **CAPCOP** | [CopyCapability](#423b---copycapability-capcop) | [423B](#423b---copycapability-capcop) | Copies a capability for a segment. The segment itself is als... |
+| **CIBUF** | [ClearInBuffer](#13b---clearinbuffer-cibuf) | [13B](#13b---clearinbuffer-cibuf) | Clears a device input buffer. Input from character devices, ... |
+| **CLADJ** | [AdjustClock](#112b---adjustclock-cladj) | [112B](#112b---adjustclock-cladj) | Sets the computer's clock (i.e. the current system time) for... |
+| **CLOCK** | [GetCurrentTime](#113b---getcurrenttime-clock) | [113B](#113b---getcurrenttime-clock) | Gets the current system time and date.... |
+| **CLOSE** | [CloseFile](#43b---closefile-close) | [43B](#43b---closefile-close) | Closes one or more files. Files must be opened before they a... |
+| **COBUF** | [ClearOutBuffer](#14b---clearoutbuffer-cobuf) | [14B](#14b---clearoutbuffer-cobuf) | Clears a device output buffer. Output to character devices, ... |
+| **COMMND** | [CallCommand](#70b---callcommand-commnd) | [70B](#70b---callcommand-commnd) | Executes a SINTRAN III command from a program. The program t... |
+| **CONCT** | [StartOnInterrupt](#106b---startoninterrupt-conct) | [106B](#106b---startoninterrupt-conct) | StartOnInterrupt connects an RT program to interrupts from a... |
+| **CONFG** | [Configuration](#343b---configuration-confg) | [343B](#343b---configuration-confg) | System configuration read/write (manual sections 2.14 and 2.... |
+| **COPAG** | [CopyPage](#251b---copypage-copag) | [251B](#251b---copypage-copag) | Copies file pages between two opened files. One of the files... |
+| **CPUST** | [GetSystemInfo](#262b---getsysteminfo-cpust) | [262B](#262b---getsysteminfo-cpust) | Gets various system information. The system number, the CPU ... |
+| **CRALF** | [CreateFile](#221b---createfile-cralf) | [221B](#221b---createfile-cralf) | Creates a file. The file may be indexed, contiguous, or allo... |
+| **CRALN** | [NewFileVersion](#253b---newfileversion-craln) | [253B](#253b---newfileversion-craln) | Creates new versions of a file. You may create new versions ... |
+| **DABST** | [ExactStartup](#127b---exactstartup-dabst) | [127B](#127b---exactstartup-dabst) | Starts an RT program at a specific time. The time is given i... |
+| **DEABF** | [FullFileName](#256b---fullfilename-deabf) | [256B](#256b---fullfilename-deabf) | Returns a complete file name from an abbreviated one. The di... |
+| **DELPG** | [DeletePage](#272b---deletepage-delpg) | [272B](#272b---deletepage-delpg) | Deletes pages from a file. Pages between two page numbers ar... |
+| **DESCF** | [DisableEscape](#71b---disableescape-descf) | [71B](#71b---disableescape-descf) | The ESCAPE key on the terminal normally terminates a program... |
+| **DIASS** | [DisAssemble](#401b---disassemble-diass) | [401B](#401b---disassemble-diass) | Disassembles one machine instruction on the ND-500. Output i... |
+| **DINTV** | [ExactInterval](#130b---exactinterval-dintv) | [130B](#130b---exactinterval-dintv) | Prepares an RT program for periodic execution. The interval ... |
+| **DIW** | [GetInRegisters](#165b---getinregisters-diw) | [165B](#165b---getinregisters-diw) | Reads the device interface registers.... |
+| **DLOFU** | [DisableLocal](#277b---disablelocal-dlofu) | [277B](#277b---disablelocal-dlofu) | You may log in on remote computers through the COSMOS data n... |
+| **DMAC** | [DMACBreakpoint](#51b---dmacbreakpoint-dmac) | [51B](#51b---dmacbreakpoint-dmac) | ND-100 debug monitor call: assembly (DMAC) breakpoints (manu... |
+| **DOLW** | [SetOutRegisters](#166b---setoutregisters-dolw) | [166B](#166b---setoutregisters-dolw) | Set device-interface (output) registers (manual section 2.14... |
+| **DOPEN** | [DirectOpen](#220b---directopen-dopen) | [220B](#220b---directopen-dopen) | Opens a file. Files must be opened before they can be access... |
+| **DROBJ** | [GetObjectEntry](#215b---getobjectentry-drobj) | [215B](#215b---getobjectentry-drobj) | Gets information about a file. An object entry describes eac... |
+| **DSCNT** | [NoInterruptStart](#107b---nointerruptstart-dscnt) | [107B](#107b---nointerruptstart-dscnt) | StartOnInterrupt connects an RT program to interrupts from a... |
+| **DSET** | [ExactDelayStart](#126b---exactdelaystart-dset) | [126B](#126b---exactdelaystart-dset) | Sets an RT program to start after a given period. It is then... |
+| **DUSEL** | [StopEscapeHandling](#301b---stopescapehandling-dusel) | [301B](#301b---stopescapehandling-dusel) | Disables user-defined escape handling. The ESCAPE key termin... |
+| **DVINST** | [InputString](#503b---inputstring-dvinst) | [503B](#503b---inputstring-dvinst) | Reads a string from a device, e.g. a terminal or an opened f... |
+| **DVIO** | [DVIO](#511b---dvio-dvio) | [511B](#511b---dvio-dvio) | ND-500 device I/O monitor call: outputs a prompt string to a... |
+| **DVOUTS** | [OutputString](#504b---outputstring-dvouts) | [504B](#504b---outputstring-dvouts) | Writes a string to a device, e.g. a terminal or an opened fi... |
+| **DWOBJ** | [SetObjectEntry](#216b---setobjectentry-dwobj) | [216B](#216b---setobjectentry-dwobj) | Changes the description of a file. An object entry describes... |
+| **ECHOM** | [SetEcho](#3b---setecho-echom) | [3B](#3b---setecho-echom) | When you press a key on the terminal, a character is normall... |
+| **EDTRM** | [TerminationHandling](#206b---terminationhandling-edtrm) | [206B](#206b---terminationhandling-edtrm) | Switches termination handling on and off.... |
+| **EESCF** | [EnableEscape](#72b---enableescape-eescf) | [72B](#72b---enableescape-eescf) | Enables the ESCAPE key on the terminal. The ESCAPE key norma... |
+| **ELOFF** | [OffEscLocalFunction](#303b---offesclocalfunction-eloff) | [303B](#303b---offesclocalfunction-eloff) | Delays the escape and local functions for your terminal. The... |
+| **ELOFU** | [EnableLocal](#276b---enablelocal-elofu) | [276B](#276b---enablelocal-elofu) | You may log in on remote computers through the COSMOS data n... |
+| **ELON** | [OnEscLocalFunction](#302b---onesclocalfunction-elon) | [302B](#302b---onesclocalfunction-elon) | Enables delayed escape and local functions for your terminal... |
+| **ENTSG** | [SegmentToPageTable](#157b---segmenttopagetable-entsg) | [157B](#157b---segmenttopagetable-entsg) | Enters a routine as a direct task or as a device driver, and... |
+| **ERMON** | [ToErrorDevice](#142b---toerrordevice-ermon) | [142B](#142b---toerrordevice-ermon) | Outputs a user-defined, real-time error. The error message i... |
+| **ERMSG** | [WarningMessage](#64b---warningmessage-ermsg) | [64B](#64b---warningmessage-ermsg) | Outputs a file system error message. Appendix A shows the me... |
+| **EUSEL** | [SetEscapeHandling](#300b---setescapehandling-eusel) | [300B](#300b---setescapehandling-eusel) | Enables user-defined escape handling. When the ESCAPE key is... |
+| **EVENT** | [EventSystem](#352b---eventsystem-event) | [352B](#352b---eventsystem-event) | Multifunction monitor call giving access to the SINTRAN III ... |
+| **EXABS** | [TransferData](#335b---transferdata-exabs) | [335B](#335b---transferdata-exabs) | Transfers data between physical memory and a mass-storage de... |
+| **EXIOX** | [IOInstruction](#31b---ioinstruction-exiox) | [31B](#31b---ioinstruction-exiox) | Executes an IOX machine instruction. The IOX instruction han... |
+| **EXPFI** | [ExpandFile](#231b---expandfile-expfi) | [231B](#231b---expandfile-expfi) | Expands the file size. You use this monitor call to increase... |
+| **FDFDI** | [GetDefaultDir](#250b---getdefaultdir-fdfdi) | [250B](#250b---getdefaultdir-fdfdi) | Gets the user’s default directory. The directory index and t... |
+| **FDINA** | [GetDirNameIndex](#243b---getdirnameindex-fdina) | [243B](#243b---getdirnameindex-fdina) | Gets directory index and name index. The name index identifi... |
+| **FIX** | [FixScattered](#115b---fixscattered-fix) | [115B](#115b---fixscattered-fix) | Place a segment in physical memory. Its pages will no longer... |
+| **FIXC** | [FixContiguous](#160b---fixcontiguous-fixc) | [160B](#160b---fixcontiguous-fixc) | Places a segment in physical memory. Its pages will no longe... |
+| **FIXC5** | [MemoryAllocation](#61b---memoryallocation-fixc5) | [61B](#61b---memoryallocation-fixc5) | Fixes or unfixes ND-100 segments to be used by the ND-500 Mo... |
+| **FIXMEM** | [FixInMemory](#410b---fixinmemory-fixmem) | [410B](#410b---fixinmemory-fixmem) | Fixes a logical segment (either whole or in part) of a user'... |
+| **FOBJN** | [GetFileIndexes](#274b---getfileindexes-fobjn) | [274B](#274b---getfileindexes-fobjn) | Gets the directory index, the user index, and the object ind... |
+| **FOPEN** | [OpenFileInfo](#257b---openfileinfo-fopen) | [257B](#257b---openfileinfo-fopen) | Gets information about an open file. You specify the file na... |
+| **FSCDNT** | [FileNotAsSegment](#413b---filenotassegment-fscdnt) | [413B](#413b---filenotassegment-fscdnt) | Disconnects a file as a segment in your domain. FileAsSegmen... |
+| **FSCNT** | [FileAsSegment](#412b---fileassegment-fscnt) | [412B](#412b---fileassegment-fscnt) | Connects a file as a segment to your domain. You can then ac... |
+| **FSMTY** | [FileSystemFunction](#327b---filesystemfunction-fsmty) | [327B](#327b---filesystemfunction-fsmty) | Multifunction monitor call to make sure that an uncontrolled... |
+| **GASGM** | [GetActiveSegment](#421b---getactivesegment-gasgm) | [421B](#421b---getactivesegment-gasgm) | Gets the name of the segments in your domain. A 2048 byte bu... |
+| **GBRK** | [GetBreakpointInfo](#46b---getbreakpointinfo-gbrk) | [46B](#46b---getbreakpointinfo-gbrk) | ND-100 debug monitor call: get information on a debug breakp... |
+| **GBSIZ** | [GetAddressArea](#222b---getaddressarea-gbsiz) | [222B](#222b---getaddressarea-gbsiz) | Gets the size of your address area. Your address area may co... |
+| **GDEVT** | [GetDeviceType](#263b---getdevicetype-gdevt) | [263B](#263b---getdevicetype-gdevt) | Gets the device type, e.g. terminal, floppy disk, mass-stora... |
+| **GDIEN** | [GetDirEntry](#244b---getdirentry-gdien) | [244B](#244b---getdirentry-gdien) | Gets information about a directory. The directory entry is r... |
+| **GERDV** | [GetErrorDevice](#254b---geterrordevice-gerdv) | [254B](#254b---geterrordevice-gerdv) | Gets the logical device number of the error device. The erro... |
+| **GERRCOD** | [GetTrapReason](#505b---gettrapreason-gerrcod) | [505B](#505b---gettrapreason-gerrcod) | Gets the error code from the swapper process. This is only r... |
+| **GETRT** | [GetOwnRTAddress](#30b---getownrtaddress-getrt) | [30B](#30b---getownrtaddress-getrt) | Gets the address of the calling program's RT description. Ba... |
+| **GETXM** | [GetErrorMessage](#334b---geterrormessage-getxm) | [334B](#334b---geterrormessage-getxm) | Gets a SINTRAN III error message text. Appendix A shows the ... |
+| **GL** | [CAMACGLRegister](#150b---camacglregister-gl) | [150B](#150b---camacglregister-gl) | Read the CAMAC GL (Graded LAM - "look at me") register or th... |
+| **GNAEN** | [GetNameEntry](#245b---getnameentry-gnaen) | [245B](#245b---getnameentry-gnaen) | Gets information about devices, e.g. disks and floppy disks.... |
+| **GPRNAM** | [GetProcessNo](#426b---getprocessno-gprnam) | [426B](#426b---getprocessno-gprnam) | Gets the number of a process in the ND-500. You specify the ... |
+| **GPRNME** | [GetOwnProcessInfo](#427b---getownprocessinfo-gprnme) | [427B](#427b---getownprocessinfo-gprnme) | Gets the name and number of your own process in the ND-500. ... |
+| **GRAPH** | [GraphicFunction](#155b---graphicfunction-graph) | [155B](#155b---graphicfunction-graph) | Executes various functions on a graphic peripheral, such as ... |
+| **GRBLK** | [GetUserRegisters](#420b---getuserregisters-grblk) | [420B](#420b---getuserregisters-grblk) | SwitchUserBreak allows you to save the registers when you te... |
+| **GRTDA** | [GetRTAddress](#151b---getrtaddress-grtda) | [151B](#151b---getrtaddress-grtda) | Gets the address of an RT description. You specify the name ... |
+| **GRTNA** | [GetRTName](#152b---getrtname-grtna) | [152B](#152b---getrtname-grtna) | Gets the name of an RT program. You specify the RT descripti... |
+| **GSGNO** | [GetSegmentNo](#322b---getsegmentno-gsgno) | [322B](#322b---getsegmentno-gsgno) | Gets the number of a segment in the ND-100. You specify the ... |
+| **GSWSP** | [GetScratchSegment](#422b---getscratchsegment-gswsp) | [422B](#422b---getscratchsegment-gswsp) | Connects an empty data segment to the user's domain and rese... |
+| **GTMOD** | [GetTerminalMode](#306b---getterminalmode-gtmod) | [306B](#306b---getterminalmode-gtmod) | Gets the terminal mode. The terminal mode tells how the term... |
+| **GTYPR** | [GetTypeRing](#45b---gettypering-gtypr) | [45B](#45b---gettypering-gtypr) | Return file/device information for a unit. Given an open-fil... |
+| **GUIOI** | [GetAllFileIndexes](#217b---getallfileindexes-guioi) | [217B](#217b---getallfileindexes-guioi) | Gets the directory index, the user index, and the object ind... |
+| **GUSNA** | [GetUserName](#214b---getusername-gusna) | [214B](#214b---getusername-gusna) | Gets the name of a user. The user may be on a remote compute... |
+| **HOLD** | [SuspendProgram](#104b---suspendprogram-hold) | [104B](#104b---suspendprogram-hold) | Suspends the execution of your program for a given time. The... |
+| **IBRISZ** | [InBufferState](#313b---inbufferstate-ibrisz) | [313B](#313b---inbufferstate-ibrisz) | Gets information about an input buffer. The current number o... |
+| **INBT** | [InByte](#1b---inbyte-inbt) | [1B](#1b---inbyte-inbt) | Reads one byte from a character device, e.g. a terminal or a... |
+| **INSTR** | [InString](#161b---instring-instr) | [161B](#161b---instring-instr) | Reads a string of characters from a peripheral device, e.g. ... |
+| **INTV** | [StartupInterval](#103b---startupinterval-intv) | [103B](#103b---startupinterval-intv) | Prepares an RT program for periodic execution. The interval ... |
+| **IOFIX** | [FixIOArea](#404b---fixioarea-iofix) | [404B](#404b---fixioarea-iofix) | Fixes an address area in a domain in physical memory. The me... |
+| **IOMTY** | [Terminal](#336b---terminal-iomty) | [336B](#336b---terminal-iomty) | This I/O multifunction monitor call is used to change the at... |
+| **IOPEN** | [OpenFileByIndex](#351b---openfilebyindex-iopen) | [351B](#351b---openfilebyindex-iopen) | Open a file by its directory, user and file-object indexes (... |
+| **IOSET** | [DeviceControl](#141b---devicecontrol-ioset) | [141B](#141b---devicecontrol-ioset) | Sets control information for a character device, e.g. a term... |
+| **IOUT** | [OutNumber](#35b---outnumber-iout) | [35B](#35b---outnumber-iout) | Writes a number to the user's terminal. The number can be ou... |
+| **IOXN** | [CAMACIOInstruction](#153b---camacioinstruction-ioxn) | [153B](#153b---camacioinstruction-ioxn) | Executes a single IOX instruction for CAMAC. See under CAMAC... |
+| **IPRIV** | [PrivInstruction](#146b---privinstruction-ipriv) | [146B](#146b---privinstruction-ipriv) | Executes a privileged machine instruction on the ND-100. Pri... |
+| **ISIZE** | [InBufferSpace](#66b---inbufferspace-isize) | [66B](#66b---inbufferspace-isize) | Gets the current number of bytes in the input buffer. Termin... |
+| **LASTC** | [GetLastByte](#26b---getlastbyte-lastc) | [26B](#26b---getlastbyte-lastc) | Gets the last character typed on a terminal. The monitor cal... |
+| **LEAVE** | [ExitFromProgram](#0b---exitfromprogram-leave) | [0B](#0b---exitfromprogram-leave) | Terminates the program. Returns to SINTRAN III. Batch jobs c... |
+| **M8INB** | [InUpTo8Bytes](#21b---inupto8bytes-m8inb) | [21B](#21b---inupto8bytes-m8inb) | See also In8Bytes, InByte, InString, In4x2Bytes, and Out8Byt... |
+| **M8OUT** | [OutUpTo8Bytes](#22b---outupto8bytes-m8out) | [22B](#22b---outupto8bytes-m8out) | Writes up to 8 characters to a device, e.g. a terminal or an... |
+| **MACROE** | [ErrorReturn](#400b---errorreturn-macroe) | [400B](#400b---errorreturn-macroe) | Terminates the program and sets an error code. The error cod... |
+| **MAGTP** | [DeviceFunction](#144b---devicefunction-magtp) | [144B](#144b---devicefunction-magtp) | Performs various operations on floppy disks, magnetic tapes,... |
+| **MAPSIB** | [SendSIBASMessage](#304b---sendsibasmessage-mapsib) | [304B](#304b---sendsibasmessage-mapsib) | Sends a request message to the SIBAS database system (SIBAS ... |
+| **MBECH** | [BatchModeEcho](#325b---batchmodeecho-mbech) | [325B](#325b---batchmodeecho-mbech) | Controls echo of input and output if the program is executed... |
+| **MCALL** | [JumpToSegment](#132b---jumptosegment-mcall) | [132B](#132b---jumptosegment-mcall) | Calls a routine on another segment in the ND-100. You can di... |
+| **MDLFI** | [DeleteFile](#54b---deletefile-mdlfi) | [54B](#54b---deletefile-mdlfi) | Deletes a file. The pages of the file are released.... |
+| **MEXIT** | [ExitFromSegment](#133b---exitfromsegment-mexit) | [133B](#133b---exitfromsegment-mexit) | Exchanges one or both current segments. Commonly used to ret... |
+| **MGDAE** | [GetEscLocalChars](#230b---getesclocalchars-mgdae) | [230B](#230b---getesclocalchars-mgdae) | Gets ESCAPE and LOCAL characters. You can terminate most pro... |
+| **MGFIL** | [GetFileName](#273b---getfilename-mgfil) | [273B](#273b---getfilename-mgfil) | Gets the name of a file. You specify the directory index, th... |
+| **MGTTY** | [GetTerminalType](#16b---getterminaltype-mgtty) | [16B](#16b---getterminaltype-mgtty) | Gets the terminal type. The terminal type tells SINTRAN III ... |
+| **MHDLC** | [HDLCfunction](#201b---hdlcfunction-mhdlc) | [201B](#201b---hdlcfunction-mhdlc) | Performs various HDLC functions. A HDLC is a high-level data... |
+| **MLAMU** | [LAMUFunction](#315b---lamufunction-mlamu) | [315B](#315b---lamufunction-mlamu) | Performs various functions on the LAMU system. A LAMU is a l... |
+| **MLOGI** | [LogInStart](#326b---loginstart-mlogi) | [326B](#326b---loginstart-mlogi) | Logs in a user on a terminal and starts a subsystem.... |
+| **MOINF** | [CheckMonCall](#312b---checkmoncall-moinf) | [312B](#312b---checkmoncall-moinf) | Some monitor calls are optional or only available in later v... |
+| **MRNFI** | [RenameFile](#232b---renamefile-mrnfi) | [232B](#232b---renamefile-mrnfi) | See also @RENAME-FILE.... |
+| **MSDAE** | [SetEscLocalChars](#227b---setesclocalchars-msdae) | [227B](#227b---setesclocalchars-msdae) | You can terminate most programs with the ESCAPE key. A LOCAL... |
+| **MSG** | [OutMessage](#32b---outmessage-msg) | [32B](#32b---outmessage-msg) | Writes a message to the user's terminal. This is convenient ... |
+| **MSIBB** | [GetSIBASMessage](#305b---getsibasmessage-msibb) | [305B](#305b---getsibasmessage-msibb) | Retrieves a message from the SIBAS database system (server s... |
+| **MSTTY** | [SetTerminalType](#17b---setterminaltype-mstty) | [17B](#17b---setterminaltype-mstty) | Sets the type of a terminal. The terminal type tells SINTRAN... |
+| **MSYSU** | [DiskMirroring](#331b---diskmirroring-msysu) | [331B](#331b---diskmirroring-msysu) | Disk-mirroring control (manual section 2.14). Provides 16 su... |
+| **MTAD** | [MTAFunction](#345b---mtafunction-mtad) | [345B](#345b---mtafunction-mtad) | MTA (multi-terminal access / terminal-line) function (manual... |
+| **MUIDI** | [GetDirUserIndexes](#213b---getdiruserindexes-muidi) | [213B](#213b---getdiruserindexes-muidi) | Gets a directory index and a user index. You have to specify... |
+| **MWAITF** | [AwaitTransfer](#431b---awaittransfer-mwaitf) | [431B](#431b---awaittransfer-mwaitf) | Checks that a data transfer to or from a mass-storage file i... |
+| **MXPISG** | [MaxPagesInMemory](#417b---maxpagesinmemory-mxpisg) | [417B](#417b---maxpagesinmemory-mxpisg) | Sets the maximum number of pages a segment may have in physi... |
+| **ND500Function** | [N500M](#60b---n500m-nd500function) | [60B](#60b---n500m-nd500function) | ND-500 Monitor Function - The primary way ND-100 programs co... |
+| **NOWT** | [NoWaitSwitch](#36b---nowaitswitch-nowt) | [36B](#36b---nowaitswitch-nowt) | Switches No Wait on and off. No Wait is useful for input fro... |
+| **NUCL** | [NucleusFunction](#347b---nucleusfunction-nucl) | [347B](#347b---nucleusfunction-nucl) | Nucleus function (manual section 2.14, short name NUCL). UNV... |
+| **OCTIO** | [OctobusFunction](#324b---octobusfunction-octio) | [324B](#324b---octobusfunction-octio) | Performs various functions on an old Octobus (earlier than v... |
+| **OPEN** | [OpenFile](#50b---openfile-open) | [50B](#50b---openfile-open) | Opens a file. You cannot access a file before you open it. S... |
+| **OSIZE** | [OutBufferSpace](#67b---outbufferspace-osize) | [67B](#67b---outbufferspace-osize) | Gets the number of free bytes in the output buffer (number o... |
+| **OUTBT** | [OutByte](#2b---outbyte-outbt) | [2B](#2b---outbyte-outbt) | Writes one byte to a character device, e.g. a terminal or an... |
+| **OUTST** | [OutString](#162b---outstring-outst) | [162B](#162b---outstring-outst) | Writes a string of characters to a peripheral file, e.g., a ... |
+| **PAGEI** | [GetUserParam](#57b---getuserparam-pagei) | [57B](#57b---getuserparam-pagei) | Gets information about why the last program terminated. Ther... |
+| **PASET** | [SetUserParam](#56b---setuserparam-paset) | [56B](#56b---setuserparam-paset) | Sets information about a background program. Use GetUserPara... |
+| **PERF0** | [Performance](#344b---performance-perf0) | [344B](#344b---performance-perf0) | Performance measurement / monitoring function (manual sectio... |
+| **PIOCM** | [PIOCFunction](#255b---piocfunction-piocm) | [255B](#255b---piocfunction-piocm) | PIOC is a programmable input and output processor primarily ... |
+| **PLACE** | [PlaceSegment](#441b---placesegment-place) | [441B](#441b---placesegment-place) | Place a program or data segment (ND-500/5000 only). Maps a p... |
+| **PRIOR** | [SetRTPriority](#110b---setrtpriority-prior) | [110B](#110b---setrtpriority-prior) | Sets the priority of an RT program. RT programs may be given... |
+| **PRLRS** | [ForceRelease](#125b---forcerelease-prlrs) | [125B](#125b---forcerelease-prlrs) | Releases a device reserved by an RT program other than that ... |
+| **PRSRV** | [ForceReserve](#124b---forcereserve-prsrv) | [124B](#124b---forcereserve-prsrv) | Reserves a device for an RT program other than that which is... |
+| **PRT** | [ForceTrap](#435b---forcetrap-prt) | [435B](#435b---forcetrap-prt) | Forces a programmed trap to occur in another ND-500 process.... |
+| **QERMS** | [ErrorMessage](#65b---errormessage-qerms) | [65B](#65b---errormessage-qerms) | Displays a file system error message. Appendix A shows the m... |
+| **RDISK** | [ReadScratchFile](#5b---readscratchfile-rdisk) | [5B](#5b---readscratchfile-rdisk) | Reads randomly from the scratch file. One block is transferr... |
+| **RDPAG** | [ReadDiskPage](#270b---readdiskpage-rdpag) | [270B](#270b---readdiskpage-rdpag) | Reads one or more directory pages. Any page can be read.... |
+| **REABT** | [GetStartByte](#75b---getstartbyte-reabt) | [75B](#75b---getstartbyte-reabt) | Gets the number of the next byte to access in a file. The by... |
+| **REDIR** | [ReserveDir](#246b---reservedir-redir) | [246B](#246b---reservedir-redir) | Reserves a directory for special use. The directory must be ... |
+| **REENT** | [AttachSegment](#167b---attachsegment-reent) | [167B](#167b---attachsegment-reent) | Attaches a reentrant segment to your two current segments. T... |
+| **RELES** | [ReleaseResource](#123b---releaseresource-reles) | [123B](#123b---releaseresource-reles) | Releases a reserved device or file. The resource can then be... |
+| **RERRP** | [GetErrorInfo](#207b---geterrorinfo-rerrp) | [207B](#207b---geterrorinfo-rerrp) | Gets information about the last real-time error. The monitor... |
+| **RESRV** | [ReserveResource](#122b---reserveresource-resrv) | [122B](#122b---reserveresource-resrv) | Reserves a device or file for your program only. You release... |
+| **RFILE** | [ReadFromFile](#117b---readfromfile-rfile) | [117B](#117b---readfromfile-rfile) | Reads any number of bytes from a file. The read operation mu... |
+| **RFLAG** | [GetInputFlags](#402b---getinputflags-rflag) | [402B](#402b---getinputflags-rflag) | ND-100 and ND-500 programs may communicate through two 32-bi... |
+| **RLDIR** | [ReleaseDir](#247b---releasedir-rldir) | [247B](#247b---releasedir-rldir) | Releases a directory. The directory must have been reserved ... |
+| **RMAX** | [GetBytesInFile](#62b---getbytesinfile-rmax) | [62B](#62b---getbytesinfile-rmax) | Gets the number of bytes in a file. Only the bytes containin... |
+| **ROBJE** | [ReadObjectEntry](#41b---readobjectentry-robje) | [41B](#41b---readobjectentry-robje) | Gets information about an opened file. An object entry descr... |
+| **RPAGE** | [ReadBlock](#7b---readblock-rpage) | [7B](#7b---readblock-rpage) | Reads randomly from a file. You read one block at a time. Th... |
+| **RSEGM** | [GetSegmentEntry](#53b---getsegmententry-rsegm) | [53B](#53b---getsegmententry-rsegm) | Gets information about a segment in the ND-100. The monitor ... |
+| **RSIO** | [ExecutionInfo](#143b---executioninfo-rsio) | [143B](#143b---executioninfo-rsio) | Gets information about the execution of the calling program.... |
+| **RSQPE** | [GetSpoolingEntry](#55b---getspoolingentry-rsqpe) | [55B](#55b---getspoolingentry-rsqpe) | Gets the next spooling queue entry, that is, the next file t... |
+| **RSREC** | [ReadSystemRecord](#340b---readsystemrecord-rsrec) | [340B](#340b---readsystemrecord-rsrec) | Used to read the system record into a buffer.... |
+| **RT** | [StartRTProgram](#100b---startrtprogram-rt) | [100B](#100b---startrtprogram-rt) | Starts an RT program. The program is moved to the execution ... |
+| **RTDSC** | [GetRTDescr](#27b---getrtdescr-rtdsc) | [27B](#27b---getrtdescr-rtdsc) | Reads an RT description. The RT description contains various... |
+| **RTEXT** | [ExitRTProgram](#134b---exitrtprogram-rtext) | [134B](#134b---exitrtprogram-rtext) | Terminates the calling RT or background program. Releases al... |
+| **RTOFF** | [DisableRTStart](#137b---disablertstart-rtoff) | [137B](#137b---disablertstart-rtoff) | Disables start of RT programs. No RT program can be started ... |
+| **RTON** | [EnableRTStart](#136b---enablertstart-rton) | [136B](#136b---enablertstart-rton) | RTON RT programs cannot be started after DisableRTStart has ... |
+| **RTWT** | [WaitForRestart](#135b---waitforrestart-rtwt) | [135B](#135b---waitforrestart-rtwt) | Sets the RT program in a waiting state. It is restarted by S... |
+| **RUSCN** | [OldUser](#242b---olduser-ruscn) | [242B](#242b---olduser-ruscn) | Switches back to the user name you were logged in under befo... |
+| **RUSER** | [GetUserEntry](#44b---getuserentry-ruser) | [44B](#44b---getuserentry-ruser) | Gets information about a user. The user entry in the directo... |
+| **RWRTC** | [AccessRTCommon](#406b---accessrtcommon-rwrtc) | [406B](#406b---accessrtcommon-rwrtc) | Reads from or writes to RT common from an ND-500 program. RT... |
+| **RWSEG** | [ReadWriteSegment](#350b---readwritesegment-rwseg) | [350B](#350b---readwritesegment-rwseg) | Read or write a single location on a segment or in physical ... |
+| **SBRK** | [SetBreakpoint](#47b---setbreakpoint-sbrk) | [47B](#47b---setbreakpoint-sbrk) | ND-100 debug monitor call: start a program to be debugged / ... |
+| **SCROP** | [ScratchOpen](#235b---scratchopen-scrop) | [235B](#235b---scratchopen-scrop) | Opens a file as a scratch file. A maximum of 64 pages of the... |
+| **SET** | [DelayStart](#101b---delaystart-set) | [101B](#101b---delaystart-set) | Starts an RT program after a specified time. The RT program ... |
+| **SETBL** | [SetStartBlock](#77b---setstartblock-setbl) | [77B](#77b---setstartblock-setbl) | Sets the next block to be read or written in an opened file.... |
+| **SETBS** | [SetBlockSize](#76b---setblocksize-setbs) | [76B](#76b---setblocksize-setbs) | Sets the block size of an opened file. Monitor calls which r... |
+| **SETBT** | [SetStartByte](#74b---setstartbyte-setbt) | [74B](#74b---setstartbyte-setbt) | Sets the next byte to be read or written in an opened mass-s... |
+| **SETCM** | [SetCommandBuffer](#12b---setcommandbuffer-setcm) | [12B](#12b---setcommandbuffer-setcm) | Transfers a string to the command buffer. The command buffer... |
+| **SETUP** | [SETUP](#15b---setup-setup) | [15B](#15b---setup-setup) | Not in the Monitor Calls manual (ND-860228.2 EN). From an ND... |
+| **SFACC** | [SetFileAccess](#237b---setfileaccess-sfacc) | [237B](#237b---setfileaccess-sfacc) | Sets the access protection for a file. You should specify th... |
+| **SGMTY** | [SegmentFunction](#341b---segmentfunction-sgmty) | [341B](#341b---segmentfunction-sgmty) | This is a multifunction monitor call used to change the acti... |
+| **SIBFU** | [SIBASFunction](#432b---sibasfunction-sibfu) | [432B](#432b---sibasfunction-sibfu) | Various SIBAS functions (manual section 2.14, short name SIB... |
+| **SMAX** | [SetMaxBytes](#73b---setmaxbytes-smax) | [73B](#73b---setmaxbytes-smax) | Sets the value of the maximum byte pointer in an opened file... |
+| **SPCHG** | [ChangeSegment](#337b---changesegment-spchg) | [337B](#337b---changesegment-spchg) | Changes the segment and the page table your program uses. Th... |
+| **SPCLO** | [CloseSpoolingFile](#40b---closespoolingfile-spclo) | [40B](#40b---closespoolingfile-spclo) | Appends an opened file to a spooling queue. You specify a te... |
+| **SPEFI** | [SetPeripheralName](#234b---setperipheralname-spefi) | [234B](#234b---setperipheralname-spefi) | Defines a peripheral file, e.g. a printer. You connect a fil... |
+| **SPERD** | [SetPermanentOpen](#236b---setpermanentopen-sperd) | [236B](#236b---setpermanentopen-sperd) | Sets a file permanently open. The file is not closed by Clos... |
+| **SPLRE** | [SegmentOverlay](#323b---segmentoverlay-splre) | [323B](#323b---segmentoverlay-splre) | Used to build multisegment programs in the ND-100. It is mai... |
+| **SPRIO** | [SetProcessPriority](#507b---setprocesspriority-sprio) | [507B](#507b---setprocesspriority-sprio) | Sets the priority for a process in the ND-500. The prioritie... |
+| **SPRNAM** | [SetProcessName](#425b---setprocessname-sprnam) | [425B](#425b---setprocessname-sprnam) | Defines a new name for your process.... |
+| **SREEN** | [ReentrantSegment](#212b---reentrantsegment-sreen) | [212B](#212b---reentrantsegment-sreen) | Connects a reentrant segment to your two current segments. A... |
+| **SRLMO** | [SetRemoteAccess](#316b---setremoteaccess-srlmo) | [316B](#316b---setremoteaccess-srlmo) | Switches remote file access on and off. The COSMOS network a... |
+| **SRUSI** | [DefaultRemoteSystem](#314b---defaultremotesystem-srusi) | [314B](#314b---defaultremotesystem-srusi) | Sets default values for COSMOS remote file access. You can s... |
+| **STARTP** | [StartProcess](#500b---startprocess-startp) | [500B](#500b---startprocess-startp) | Starts a process in the ND-500. You identify the process wit... |
+| **STEFI** | [SetTemporaryFile](#233b---settemporaryfile-stefi) | [233B](#233b---settemporaryfile-stefi) | Defines a file to store information temporarily. The file ca... |
+| **STOPPR** | [StopProcess](#501b---stopprocess-stoppr) | [501B](#501b---stopprocess-stoppr) | Sets the current process in a wait state. StartProcess resta... |
+| **STRFI** | [SetTerminalName](#275b---setterminalname-strfi) | [275B](#275b---setterminalname-strfi) | Defines the file name to be used for terminals. This is norm... |
+| **SUSCN** | [NewUser](#241b---newuser-suscn) | [241B](#241b---newuser-suscn) | Switches the user name you are logged in under. The command ... |
+| **SWITCHP** | [SwitchProcess](#502b---switchprocess-switchp) | [502B](#502b---switchprocess-switchp) | Sets the current process in a wait state. Restarts another p... |
+| **SWMC** | [CallSwapper](#510b---callswapper-swmc) | [510B](#510b---callswapper-swmc) | Monitor call to the ND-500 swapper. Packs a swapper trap/fun... |
+| **SYNCT** | [SystemControl](#261b---systemcontrol-synct) | [261B](#261b---systemcontrol-synct) | System control of a device (manual section 2.14, short name ... |
+| **TBIN8** | [In8AndFlag](#310b---in8andflag-tbin8) | [310B](#310b---in8andflag-tbin8) | Reads 8 bytes from a device, e.g., a terminal. The monitor c... |
+| **TERMO** | [TerminalMode](#52b---terminalmode-termo) | [52B](#52b---terminalmode-termo) | Selects various terminal functions. You may stop output on f... |
+| **TERST** | [TerminalStatus](#330b---terminalstatus-terst) | [330B](#330b---terminalstatus-terst) | Gets information about a terminal. The user logged in, the t... |
+| **TIME** | [GetBasicTime](#11b---getbasictime-time) | [11B](#11b---getbasictime-time) | **Time**... |
+| **TMOUT** | [TimeOut](#267b---timeout-tmout) | [267B](#267b---timeout-tmout) | Suspends the execution of your program for a given time. The... |
+| **TNOWAI** | [TerminalNoWait](#307b---terminalnowait-tnowai) | [307B](#307b---terminalnowait-tnowai) | Switches No Wait on and off. No Wait is useful for input fro... |
+| **TPSTRA** | [GetStopInfo](#407b---getstopinfo-tpstra) | [407B](#407b---getstopinfo-tpstra) | Stop process and return information (manual section 2.14, sh... |
+| **TREPP** | [TerminalLineInfo](#332b---terminallineinfo-trepp) | [332B](#332b---terminallineinfo-trepp) | Gets information about a terminal line. You may also enable ... |
+| **TUSED** | [GetTimeUsed](#114b---gettimeused-tused) | [114B](#114b---gettimeused-tused) | Gets the time you have used the CPU since you logged in. In ... |
+| **UDMA** | [DMAFunction](#333b---dmafunction-udma) | [333B](#333b---dmafunction-udma) | Various DMA functions for Direct Memory Access operations.... |
+| **UEADM** | [UEAdministrator](#321b---ueadministrator-ueadm) | [321B](#321b---ueadministrator-ueadm) | Handle User Environment (administrator) (manual section 2.14... |
+| **UECOM** | [ExecuteCommand](#317b---executecommand-uecom) | [317B](#317b---executecommand-uecom) | Executes a SINTRAN III command. Specify the command name and... |
+| **UELOG** | [UELogin](#320b---uelogin-uelog) | [320B](#320b---uelogin-uelog) | User Environment login (manual section 2.14) - logs a user i... |
+| **UNFIX** | [UnfixSegment](#116b---unfixsegment-unfix) | [116B](#116b---unfixsegment-unfix) | Releases a fixed segment and removes it from the Page Index ... |
+| **UNFIXM** | [MemoryUnfix](#411b---memoryunfix-unfixm) | [411B](#411b---memoryunfix-unfixm) | Releases a fixed segment in your domain from physical memory... |
+| **UPDAT** | [SetClock](#111b---setclock-updat) | [111B](#111b---setclock-updat) | Gives new values to the computer's clock and calendar. If th... |
+| **US0** | [UserDef0](#170b---userdef0-us0) | [170B](#170b---userdef0-us0) | User-defined monitor call. You can implement up to 8 monitor... |
+| **US1** | [UserDef1](#171b---userdef1-us1) | [171B](#171b---userdef1-us1) | User-defined monitor call. You can implement up to 8 monitor... |
+| **US2** | [UserDef2](#172b---userdef2-us2) | [172B](#172b---userdef2-us2) | User-defined monitor call. You can implement up to 8 monitor... |
+| **US3** | [UserDef3](#173b---userdef3-us3) | [173B](#173b---userdef3-us3) | User-defined monitor call. You can implement up to 8 monitor... |
+| **US4** | [UserDef4](#174b---userdef4-us4) | [174B](#174b---userdef4-us4) | User-defined monitor call. You can implement up to 8 monitor... |
+| **US5** | [UserDef5](#175b---userdef5-us5) | [175B](#175b---userdef5-us5) | User-defined monitor call. You can implement up to 8 monitor... |
+| **US6** | [UserDef6](#176b---userdef6-us6) | [176B](#176b---userdef6-us6) | User-defined monitor call. You can implement up to 8 monitor... |
+| **US7** | [UserDef7](#177b---userdef7-us7) | [177B](#177b---userdef7-us7) | User-defined monitor call. You can implement up to 8 monitor... |
+| **USCNT** | [UserControl](#260b---usercontrol-uscnt) | [260B](#260b---usercontrol-uscnt) | Set user control of a device (manual section 2.14, short nam... |
+| **USTRK** | [SwitchUserBreak](#405b---switchuserbreak-ustrk) | [405B](#405b---switchuserbreak-ustrk) | Switches user-defined escape handling on and off. The user-d... |
+| **WAITF** | [AwaitFileTransfer](#121b---awaitfiletransfer-waitf) | [121B](#121b---awaitfiletransfer-waitf) | Checks that a data transfer to or from a mass-storage file i... |
+| **WCI** | [WCI](#20b---wci-wci) | [20B](#20b---wci-wci) | The manual (section 2.14) gives only the short name WCI. Fro... |
+| **WDIEN** | [WriteDirEntry](#311b---writedirentry-wdien) | [311B](#311b---writedirentry-wdien) | Changes the information about a directory. The complete cont... |
+| **WDISK** | [WriteScratchFile](#6b---writescratchfile-wdisk) | [6B](#6b---writescratchfile-wdisk) | Writes randomly to the scratch file. One block is transferre... |
+| **WDPAG** | [WriteDiskPage](#271b---writediskpage-wdpag) | [271B](#271b---writediskpage-wdpag) | Writes to one or more pages in a directory. Any page can be ... |
+| **WFILE** | [WriteToFile](#120b---writetofile-wfile) | [120B](#120b---writetofile-wfile) | Writes any number of bytes to a file. The read operation mus... |
+| **WFLAG** | [SetOutputFlags](#403b---setoutputflags-wflag) | [403B](#403b---setoutputflags-wflag) | ND-100 and ND-500 programs may communicate through two 32-bi... |
+| **WHDEV** | [ReservationInfo](#140b---reservationinfo-whdev) | [140B](#140b---reservationinfo-whdev) | Checks that a device is not reserved. If it is reserved, you... |
+| **WPAGE** | [WriteBlock](#10b---writeblock-wpage) | [10B](#10b---writeblock-wpage) | Writes randomly to a file. You write one block at a time. Th... |
+| **WRQI** | [AwaitRequest](#163b---awaitrequest-wrqi) | [163B](#163b---awaitrequest-wrqi) | Wait for a request via ND-Net (manual section 2.14, short na... |
+| **WSEG** | [SaveSegment](#164b---savesegment-wseg) | [164B](#164b---savesegment-wseg) | Saves a segment in the ND-100. All pages in physical memory ... |
+| **WSEGN** | [SaveND500Segment](#416b---savend500segment-wsegn) | [416B](#416b---savend500segment-wsegn) | Writes all modified pages of a segment back to the disk.... |
+| **XMSG** | [XMSGFunction](#200b---xmsgfunction-xmsg) | [200B](#200b---xmsgfunction-xmsg) | Performs various data communication functions. All types of ... |
 
 ---
 
@@ -851,7 +851,7 @@ Terminates the program. Returns to SINTRAN III. Batch jobs continues with the ne
 
 #### See Also
 
-[ExitRTProgram](#134b-exitrtprogram-rtext)
+[ExitRTProgram](#134b---exitrtprogram-rtext)
 
 #### Examples
 
@@ -913,7 +913,7 @@ Reads one byte from a character device, e.g. a terminal or an opened file. If th
 
 #### See Also
 
-[In8AndFlag](#310b-in8andflag-tbin8), [InUpTo8Bytes](#21b-inupto8bytes-m8inb), [In8Bytes](#23b-in8bytes-b8inb), [InString](#161b-instring-instr), [InputString](#503b-inputstring-dvinst), [In4x2Bytes](#63b-in4x2bytes-b41nw), [OutByte](#2b-outbyte-outbt)
+[In8AndFlag](#310b---in8andflag-tbin8), [InUpTo8Bytes](#21b---inupto8bytes-m8inb), [In8Bytes](#23b---in8bytes-b8inb), [InString](#161b---instring-instr), [InputString](#503b---inputstring-dvinst), [In4x2Bytes](#63b---in4x2bytes-b41nw), [OutByte](#2b---outbyte-outbt)
 
 #### Examples
 
@@ -1031,7 +1031,7 @@ Writes one byte to a character device, e.g. a terminal or an opened file. If the
 
 #### See Also
 
-[OutUpTo8Bytes](#22b-outupto8bytes-m8out), [Out8Bytes](#24b-out8bytes-b8out), [OutString](#162b-outstring-outst), [OutputString](#504b-outputstring-dvouts), [OutMessage](#32b-outmessage-msg), [OutNumber](#35b-outnumber-iout), and InByte
+[OutUpTo8Bytes](#22b---outupto8bytes-m8out), [Out8Bytes](#24b---out8bytes-b8out), [OutString](#162b---outstring-outst), [OutputString](#504b---outputstring-dvouts), [OutMessage](#32b---outmessage-msg), [OutNumber](#35b---outnumber-iout), and InByte
 
 #### Examples
 
@@ -1151,7 +1151,7 @@ When you press a key on the terminal, a character is normally displayed. This is
 
 #### See Also
 
-[SetBreak](#4b-setbreak-brkm)
+[SetBreak](#4b---setbreak-brkm)
 
 #### Examples
 
@@ -1263,7 +1263,7 @@ Sets the break characters for a terminal. Normally, a program waits for input. W
 
 #### See Also
 
-[SetEcho](#3b-setecho-echom)
+[SetEcho](#3b---setecho-echom)
 
 #### Examples
 
@@ -1374,7 +1374,7 @@ Reads randomly from the scratch file. One block is transferred. There is one scr
 
 #### See Also
 
-[ReadBlock](#7b-readblock-rpage), ReadFromFile. ReadFromFile is the most efficient monitor call
+[ReadBlock](#7b---readblock-rpage), ReadFromFile. ReadFromFile is the most efficient monitor call
 
 #### Examples
 
@@ -1474,7 +1474,7 @@ Writes randomly to the scratch file. One block is transferred. There is one scra
 
 #### See Also
 
-[WriteBlock](#10b-writeblock-wpage), [WriteToFile](#120b-writetofile-wfile), and ReadScratchFile
+[WriteBlock](#10b---writeblock-wpage), [WriteToFile](#120b---writetofile-wfile), and ReadScratchFile
 
 #### Examples
 
@@ -1578,7 +1578,7 @@ Reads randomly from a file. You read one block at a time. The file must be opene
 
 #### See Also
 
-[SetStartBlock](#77b-setstartblock-setbl), [SetBlockSize](#76b-setblocksize-setbs), [ReadDiskPage](#270b-readdiskpage-rdpag), [ReadFromFile](#117b-readfromfile-rfile), [WriteBlock](#10b-writeblock-wpage)
+[SetStartBlock](#77b---setstartblock-setbl), [SetBlockSize](#76b---setblocksize-setbs), [ReadDiskPage](#270b---readdiskpage-rdpag), [ReadFromFile](#117b---readfromfile-rfile), [WriteBlock](#10b---writeblock-wpage)
 
 #### Examples
 
@@ -1686,7 +1686,7 @@ Writes randomly to a file. You write one block at a time. The file must be opene
 
 #### See Also
 
-[SetStartBlock](#77b-setstartblock-setbl), [SetBlockSize](#76b-setblocksize-setbs), [WriteDiskPage](#271b-writediskpage-wdpag), WriteFromFile, [ReadBlock](#7b-readblock-rpage)
+[SetStartBlock](#77b---setstartblock-setbl), [SetBlockSize](#76b---setblocksize-setbs), [WriteDiskPage](#271b---writediskpage-wdpag), WriteFromFile, [ReadBlock](#7b---readblock-rpage)
 
 #### Examples
 
@@ -1792,7 +1792,7 @@ Gets the current internal time. The internal time is specified in basic time uni
 
 #### See Also
 
-[GetCurrentTime](#113b-getcurrenttime-clock), [AdjustClock](#112b-adjustclock-cladj), and SetClock
+[GetCurrentTime](#113b---getcurrenttime-clock), [AdjustClock](#112b---adjustclock-cladj), and SetClock
 
 #### Examples
 
@@ -1988,7 +1988,7 @@ Clears a device input buffer. Input from character devices, e.g. terminals, are 
 
 #### See Also
 
-@CLEAR-DEVICE, [ClearOutBuffer](#14b-clearoutbuffer-cobuf), and DeviceControl
+@CLEAR-DEVICE, [ClearOutBuffer](#14b---clearoutbuffer-cobuf), and DeviceControl
 
 #### Examples
 
@@ -2095,7 +2095,7 @@ Clears a device output buffer. Output to character devices, e.g. terminals, are 
 
 #### See Also
 
-@CLEAR-DEVICE, [ClearInBuffer](#13b-clearinbuffer-cibuf), [DeviceControl](#141b-devicecontrol-ioset)
+@CLEAR-DEVICE, [ClearInBuffer](#13b---clearinbuffer-cibuf), [DeviceControl](#141b---devicecontrol-ioset)
 
 #### Examples
 
@@ -2225,7 +2225,7 @@ Gets the terminal type. The terminal type tells SINTRAN III how to handle a part
 
 #### See Also
 
-[SetTerminalType](#17b-setterminaltype-mstty), and @GET-TERMINAL-TYPE
+[SetTerminalType](#17b---setterminaltype-mstty), and @GET-TERMINAL-TYPE
 
 #### Examples
 
@@ -2340,7 +2340,7 @@ Sets the type of a terminal. The terminal type tells SINTRAN III how to handle a
 
 #### See Also
 
-[GetTerminalType](#16b-getterminaltype-mgtty), @SET-TERMINAL-TYPE
+[GetTerminalType](#16b---getterminaltype-mgtty), @SET-TERMINAL-TYPE
 
 #### Examples
 
@@ -2481,7 +2481,7 @@ See also In8Bytes, InByte, InString, In4x2Bytes, and Out8Bytes.
 
 #### See Also
 
-[In8Bytes](#23b-in8bytes-b8inb), [InByte](#1b-inbyte-inbt), [InString](#161b-instring-instr), [In4x2Bytes](#63b-in4x2bytes-b41nw), and Out8Bytes
+[In8Bytes](#23b---in8bytes-b8inb), [InByte](#1b---inbyte-inbt), [InString](#161b---instring-instr), [In4x2Bytes](#63b---in4x2bytes-b41nw), and Out8Bytes
 
 #### Examples
 
@@ -2606,7 +2606,7 @@ Writes up to 8 characters to a device, e.g. a terminal or an internal device.
 
 #### See Also
 
-[OutMessage](#32b-outmessage-msg), [Out8Bytes](#24b-out8bytes-b8out), [OutputString](#504b-outputstring-dvouts), [OutString](#162b-outstring-outst), [OutNumber](#35b-outnumber-iout), [OutByte](#2b-outbyte-outbt), and InUpTo8Bytes
+[OutMessage](#32b---outmessage-msg), [Out8Bytes](#24b---out8bytes-b8out), [OutputString](#504b---outputstring-dvouts), [OutString](#162b---outstring-outst), [OutNumber](#35b---outnumber-iout), [OutByte](#2b---outbyte-outbt), and InUpTo8Bytes
 
 #### Examples
 
@@ -2729,7 +2729,7 @@ Reads 8 bytes from a device. The input is fast, but the monitor call does not ap
 
 #### See Also
 
-[In8AndFlag](#310b-in8andflag-tbin8), [InUpTo8Bytes](#21b-inupto8bytes-m8inb), [InByte](#1b-inbyte-inbt), [InString](#161b-instring-instr), [InputString](#503b-inputstring-dvinst), [In4x2Bytes](#63b-in4x2bytes-b41nw), and Out8Bytes
+[In8AndFlag](#310b---in8andflag-tbin8), [InUpTo8Bytes](#21b---inupto8bytes-m8inb), [InByte](#1b---inbyte-inbt), [InString](#161b---instring-instr), [InputString](#503b---inputstring-dvinst), [In4x2Bytes](#63b---in4x2bytes-b41nw), and Out8Bytes
 
 #### Examples
 
@@ -2864,7 +2864,7 @@ Writes 8 bytes to a character device, e.g. a terminal. All 8 bytes are output. O
 
 #### See Also
 
-[OutUpTo8Bytes](#22b-outupto8bytes-m8out), [OutByte](#2b-outbyte-outbt), [OutString](#162b-outstring-outst), [OutputString](#504b-outputstring-dvouts), [OutMessage](#32b-outmessage-msg), [OutNumber](#35b-outnumber-iout), and In8Bytes
+[OutUpTo8Bytes](#22b---outupto8bytes-m8out), [OutByte](#2b---outbyte-outbt), [OutString](#162b---outstring-outst), [OutputString](#504b---outputstring-dvouts), [OutMessage](#32b---outmessage-msg), [OutNumber](#35b---outnumber-iout), and In8Bytes
 
 #### Examples
 
@@ -3004,7 +3004,7 @@ Gets the last character typed on a terminal. The monitor call can be used to ter
 
 #### See Also
 
-[InByte](#1b-inbyte-inbt)
+[InByte](#1b---inbyte-inbt)
 
 #### Examples
 
@@ -3111,7 +3111,7 @@ Reads an RT description. The RT description contains various information about a
 
 #### See Also
 
-[GetOwnRTAddress](#30b-getownrtaddress-getrt), @LIST-RT-DESCRIPTION
+[GetOwnRTAddress](#30b---getownrtaddress-getrt), @LIST-RT-DESCRIPTION
 
 #### Examples
 
@@ -3230,7 +3230,7 @@ Gets the address of the calling program's RT description. Background programs ge
 
 #### See Also
 
-[GetRTAddress](#151b-getrtaddress-grtda), [GetRTDescr](#27b-getrtdescr-rtdsc), [GetRTName](#152b-getrtname-grtna), and @LIST-RT-PROGRAMS
+[GetRTAddress](#151b---getrtaddress-grtda), [GetRTDescr](#27b---getrtdescr-rtdsc), [GetRTName](#152b---getrtname-grtna), and @LIST-RT-PROGRAMS
 
 #### Examples
 
@@ -3328,7 +3328,7 @@ Executes an IOX machine instruction. The IOX instruction handles the device regi
 
 #### See Also
 
-[PrivInstruction](#146b-privinstruction-ipriv), [CAMACIOInstruction](#153b-camacioinstruction-ioxn), @EXECUTE-IOX
+[PrivInstruction](#146b---privinstruction-ipriv), [CAMACIOInstruction](#153b---camacioinstruction-ioxn), @EXECUTE-IOX
 
 #### Examples
 
@@ -3436,7 +3436,7 @@ Writes a message to the user's terminal. This is convenient for error messages i
 
 #### See Also
 
-[OutUpTo8Bytes](#22b-outupto8bytes-m8out), [Out8Bytes](#24b-out8bytes-b8out), [OutString](#162b-outstring-outst), [OutputString](#504b-outputstring-dvouts), [OutNumber](#35b-outnumber-iout), and OutByte
+[OutUpTo8Bytes](#22b---outupto8bytes-m8out), [Out8Bytes](#24b---out8bytes-b8out), [OutString](#162b---outstring-outst), [OutputString](#504b---outputstring-dvouts), [OutNumber](#35b---outnumber-iout), and OutByte
 
 #### Examples
 
@@ -3528,7 +3528,7 @@ Switches page table. Each page table allows you to access 128 Kbyte memory. SINT
 
 #### See Also
 
-[NormalPageTable](#34b-normalpagetable-altoff)
+[NormalPageTable](#34b---normalpagetable-altoff)
 
 #### Examples
 
@@ -3606,7 +3606,7 @@ Sets the alternative page table equal to the normal page table. All memory addre
 
 #### See Also
 
-[AltPageTable](#33b-altpagetable-alton), @ALTOFF
+[AltPageTable](#33b---altpagetable-alton), @ALTOFF
 
 #### Examples
 
@@ -3687,7 +3687,7 @@ Writes a number to the user's terminal. The number can be output as an octal or 
 
 #### See Also
 
-[OutMessage](#32b-outmessage-msg), [OutUpTo8Bytes](#22b-outupto8bytes-m8out), [Out8Bytes](#24b-out8bytes-b8out), [OutString](#162b-outstring-outst), [OutputString](#504b-outputstring-dvouts), and OutByte
+[OutMessage](#32b---outmessage-msg), [OutUpTo8Bytes](#22b---outupto8bytes-m8out), [Out8Bytes](#24b---out8bytes-b8out), [OutString](#162b---outstring-outst), [OutputString](#504b---outputstring-dvouts), and OutByte
 
 #### Examples
 
@@ -3791,7 +3791,7 @@ Switches No Wait on and off. No Wait is useful for input from, and output to sev
 
 #### See Also
 
-[InByte](#1b-inbyte-inbt), [OutByte](#2b-outbyte-outbt), and TerminalNoWait
+[InByte](#1b---inbyte-inbt), [OutByte](#2b---outbyte-outbt), and TerminalNoWait
 
 #### Examples
 
@@ -4010,7 +4010,7 @@ Appends an opened file to a spooling queue. You specify a text to be printed on 
 
 #### See Also
 
-[CloseFile](#43b-closefile-close), [AppendSpooling](#240b-appendspooling-apspe), @DEFINE-SPOOLING-CONDITIONS
+[CloseFile](#43b---closefile-close), [AppendSpooling](#240b---appendspooling-apspe), @DEFINE-SPOOLING-CONDITIONS
 
 #### Examples
 
@@ -4142,7 +4142,7 @@ Gets information about an opened file. An object entry describes each file. It c
 
 #### See Also
 
-[GetObjectEntry](#215b-getobjectentry-drobj), [SetObjectEntry](#216b-setobjectentry-dwobj)
+[GetObjectEntry](#215b---getobjectentry-drobj), [SetObjectEntry](#216b---setobjectentry-dwobj)
 
 #### Examples
 
@@ -4282,7 +4282,7 @@ Closes one or more files. Files must be opened before they are accessed. Afterwa
 
 #### See Also
 
-[OpenFile](#50b-openfile-open), [CloseSpoolingFile](#40b-closespoolingfile-spclo), [BackupClose](#252b-backupclose-bclos), and @CLOSE-FILE
+[OpenFile](#50b---openfile-open), [CloseSpoolingFile](#40b---closespoolingfile-spclo), [BackupClose](#252b---backupclose-bclos), and @CLOSE-FILE
 
 #### Examples
 
@@ -4392,7 +4392,7 @@ Gets information about a user. The user entry in the directory is returned. It c
 
 #### See Also
 
-[GetUserName](#214b-getusername-gusna), @DUMP-USER-ENTRY
+[GetUserName](#214b---getusername-gusna), @DUMP-USER-ENTRY
 
 #### Examples
 
@@ -4518,7 +4518,7 @@ Return file/device information for a unit. Given an open-file number or a device
 
 #### See Also
 
-[FileSystemFunction](#327b-filesystemfunction-fsmty), [InputString](#503b-inputstring-dvinst)
+[FileSystemFunction](#327b---filesystemfunction-fsmty), [InputString](#503b---inputstring-dvinst)
 
 #### Examples
 
@@ -4572,7 +4572,7 @@ ND-100 debug monitor call: get information on a debug breakpoint (manual section
 
 #### See Also
 
-DefineBreakpoint, [SetBreakpoint](#47b-setbreakpoint-sbrk), [DMACBreakpoint](#51b-dmacbreakpoint-dmac)
+DefineBreakpoint, [SetBreakpoint](#47b---setbreakpoint-sbrk), [DMACBreakpoint](#51b---dmacbreakpoint-dmac)
 
 #### Examples
 
@@ -4596,7 +4596,7 @@ ND-100 debug monitor call: start a program to be debugged / set a breakpoint (ma
 
 #### See Also
 
-DefineBreakpoint, [GetBreakpointInfo](#46b-getbreakpointinfo-gbrk), [DMACBreakpoint](#51b-dmacbreakpoint-dmac)
+DefineBreakpoint, [GetBreakpointInfo](#46b---getbreakpointinfo-gbrk), [DMACBreakpoint](#51b---dmacbreakpoint-dmac)
 
 #### Examples
 
@@ -4623,7 +4623,7 @@ Opens a file. You cannot access a file before you open it. Specify what kind of 
 
 #### See Also
 
-[ScratchOpen](#235b-scratchopen-scrop), [SetPermanentOpen](#236b-setpermanentopen-sperd), [DirectOpen](#220b-directopen-dopen), and @OPEN-FILE
+[ScratchOpen](#235b---scratchopen-scrop), [SetPermanentOpen](#236b---setpermanentopen-sperd), [DirectOpen](#220b---directopen-dopen), and @OPEN-FILE
 
 #### Examples
 
@@ -4751,7 +4751,7 @@ ND-100 debug monitor call: assembly (DMAC) breakpoints (manual section 2.14, sho
 
 #### See Also
 
-DefineBreakpoint, [GetBreakpointInfo](#46b-getbreakpointinfo-gbrk), [SetBreakpoint](#47b-setbreakpoint-sbrk)
+DefineBreakpoint, [GetBreakpointInfo](#46b---getbreakpointinfo-gbrk), [SetBreakpoint](#47b---setbreakpoint-sbrk)
 
 #### Examples
 
@@ -4778,7 +4778,7 @@ Selects various terminal functions. You may stop output on full page. Input may 
 
 #### See Also
 
-[GetTerminalMode](#306b-getterminalmode-gtmod), @TERMINAL-MODE
+[GetTerminalMode](#306b---getterminalmode-gtmod), @TERMINAL-MODE
 
 #### Examples
 
@@ -5131,7 +5131,7 @@ Gets the next spooling queue entry, that is, the next file to be printed. The en
 
 #### See Also
 
-[AppendSpooling](#240b-appendspooling-apspe), [CloseSpoolingFile](#40b-closespoolingfile-spclo), and @LIST-SPOOLING-QUEUE
+[AppendSpooling](#240b---appendspooling-apspe), [CloseSpoolingFile](#40b---closespoolingfile-spclo), and @LIST-SPOOLING-QUEUE
 
 #### Examples
 
@@ -5247,7 +5247,7 @@ Sets information about a background program. Use GetUserParam to read the 5 para
 
 #### See Also
 
-[TerminationHandling](#206b-terminationhandling-edtrm), [GetUserParam](#57b-getuserparam-pagei), @DEFINE-TERMINATION-HANDLING, @DISABLE-TERMINATION-HANDLING, @SET-USER-PARAMETERS
+[TerminationHandling](#206b---terminationhandling-edtrm), [GetUserParam](#57b---getuserparam-pagei), @DEFINE-TERMINATION-HANDLING, @DISABLE-TERMINATION-HANDLING, @SET-USER-PARAMETERS
 
 #### Examples
 
@@ -5356,7 +5356,7 @@ Gets information about why the last program terminated. There are 5 parameters f
 
 #### See Also
 
-[TerminationHandling](#206b-terminationhandling-edtrm), [GetND500Param](#437b-getnd500param-5paget), @DEFINE-TERMINATION-HANDLING, @DISABLE-TERMINATION-HANDLING, and @SET-USER-PARAMETERS
+[TerminationHandling](#206b---terminationhandling-edtrm), [GetND500Param](#437b---getnd500param-5paget), @DEFINE-TERMINATION-HANDLING, @DISABLE-TERMINATION-HANDLING, and @SET-USER-PARAMETERS
 
 #### Examples
 
@@ -5615,7 +5615,7 @@ Fixes or unfixes ND-100 segments to be used by the ND-500 Monitor. You may also 
 
 #### See Also
 
-[FixScattered](#115b-fixscattered-fix), [FixInMemory](#410b-fixinmemory-fixmem), [FixContiguous](#160b-fixcontiguous-fixc), UnFixSegment
+[FixScattered](#115b---fixscattered-fix), [FixInMemory](#410b---fixinmemory-fixmem), [FixContiguous](#160b---fixcontiguous-fixc), UnFixSegment
 
 #### Examples
 
@@ -5725,7 +5725,7 @@ Gets the number of bytes in a file. Only the bytes containing data are counted.
 
 #### See Also
 
-[SetMaxBytes](#73b-setmaxbytes-smax), [GetBytesInFile](#62b-getbytesinfile-rmax), @FILE-STATISTICS
+[SetMaxBytes](#73b---setmaxbytes-smax), [GetBytesInFile](#62b---getbytesinfile-rmax), @FILE-STATISTICS
 
 #### Examples
 
@@ -5846,7 +5846,7 @@ Reads 8 bytes from a word-oriented or character-oriented device, e.g. internal d
 
 #### See Also
 
-[In8Bytes](#23b-in8bytes-b8inb), [InUpTo8Bytes](#21b-inupto8bytes-m8inb), [In8AndFlag](#310b-in8andflag-tbin8), [InString](#161b-instring-instr), [InputString](#503b-inputstring-dvinst), [InByte](#1b-inbyte-inbt), and Out8Bytes
+[In8Bytes](#23b---in8bytes-b8inb), [InUpTo8Bytes](#21b---inupto8bytes-m8inb), [In8AndFlag](#310b---in8andflag-tbin8), [InString](#161b---instring-instr), [InputString](#503b---inputstring-dvinst), [InByte](#1b---inbyte-inbt), and Out8Bytes
 
 #### Examples
 
@@ -5980,7 +5980,7 @@ Outputs a file system error message. Appendix A shows the messages connected to 
 
 #### See Also
 
-[GetErrorMessage](#334b-geterrormessage-getxm), ErrorMessage. ErrorMessage writes out the error message, terminates the program
+[GetErrorMessage](#334b---geterrormessage-getxm), ErrorMessage. ErrorMessage writes out the error message, terminates the program
 
 #### Examples
 
@@ -6079,7 +6079,7 @@ Displays a file system error message. Appendix A shows the messages connected to
 
 #### See Also
 
-[GetErrorMessage](#334b-geterrormessage-getxm), WarningMessage. WarningMessage writes out the error message without terminating the program
+[GetErrorMessage](#334b---geterrormessage-getxm), WarningMessage. WarningMessage writes out the error message without terminating the program
 
 #### Examples
 
@@ -6178,7 +6178,7 @@ Gets the current number of bytes in the input buffer. Terminals and other charac
 
 #### See Also
 
-[InBufferState](#313b-inbufferstate-ibrisz), [ClearInBuffer](#13b-clearinbuffer-cibuf), [OutBufferSpace](#67b-outbufferspace-osize)
+[InBufferState](#313b---inbufferstate-ibrisz), [ClearInBuffer](#13b---clearinbuffer-cibuf), [OutBufferSpace](#67b---outbufferspace-osize)
 
 #### Examples
 
@@ -6294,7 +6294,7 @@ Gets the number of free bytes in the output buffer (number of bytes which can be
 
 #### See Also
 
-[ClearOutBuffer](#14b-clearoutbuffer-cobuf), [InBufferSpace](#66b-inbufferspace-isize)
+[ClearOutBuffer](#14b---clearoutbuffer-cobuf), [InBufferSpace](#66b---inbufferspace-isize)
 
 #### Examples
 
@@ -6412,7 +6412,7 @@ Executes a SINTRAN III command from a program. The program terminates if an erro
 
 #### See Also
 
-[ExecuteCommand](#317b-executecommand-uecom), SetCommandBuffer. ExecuteCommand does not terminate the program if an error occurs
+[ExecuteCommand](#317b---executecommand-uecom), SetCommandBuffer. ExecuteCommand does not terminate the program if an error occurs
 
 #### Examples
 
@@ -6508,7 +6508,7 @@ The ESCAPE key on the terminal normally terminates a program. This is called use
 
 #### See Also
 
-[EnableEscape](#72b-enableescape-eescf), [SetEscapeHandling](#300b-setescapehandling-eusel), @DISABLE-ESCAPE-FUNCTION
+[EnableEscape](#72b---enableescape-eescf), [SetEscapeHandling](#300b---setescapehandling-eusel), @DISABLE-ESCAPE-FUNCTION
 
 #### Examples
 
@@ -6607,7 +6607,7 @@ Enables the ESCAPE key on the terminal. The ESCAPE key normally terminates a pro
 
 #### See Also
 
-[DisableEscape](#71b-disableescape-descf), [SetEscapeHandling](#300b-setescapehandling-eusel), and @ENABLE-ESCAPE-FUNCTION
+[DisableEscape](#71b---disableescape-descf), [SetEscapeHandling](#300b---setescapehandling-eusel), and @ENABLE-ESCAPE-FUNCTION
 
 #### Examples
 
@@ -6706,7 +6706,7 @@ Sets the value of the maximum byte pointer in an opened file (i.e. the number of
 
 #### See Also
 
-GetBytesInfile, [SetStartByte](#74b-setstartbyte-setbt)
+GetBytesInfile, [SetStartByte](#74b---setstartbyte-setbt)
 
 #### Examples
 
@@ -6825,7 +6825,7 @@ Sets the next byte to be read or written in an opened mass-storage file.
 
 #### See Also
 
-[GetStartByte](#75b-getstartbyte-reabt), [SetStartBlock](#77b-setstartblock-setbl), [SetMaxBytes](#73b-setmaxbytes-smax), and @SET-BYTE-POINTER
+[GetStartByte](#75b---getstartbyte-reabt), [SetStartBlock](#77b---setstartblock-setbl), [SetMaxBytes](#73b---setmaxbytes-smax), and @SET-BYTE-POINTER
 
 #### Examples
 
@@ -6944,7 +6944,7 @@ Gets the number of the next byte to access in a file. The bytes in a file are nu
 
 #### See Also
 
-[SetStartByte](#74b-setstartbyte-setbt), [SetStartBlock](#77b-setstartblock-setbl)
+[SetStartByte](#74b---setstartbyte-setbt), [SetStartBlock](#77b---setstartblock-setbl)
 
 #### Examples
 
@@ -7065,7 +7065,7 @@ Sets the block size of an opened file. Monitor calls which read randomly from, o
 
 #### See Also
 
-[SetStartBlock](#77b-setstartblock-setbl), [ReadFromFile](#117b-readfromfile-rfile), [WriteToFile](#120b-writetofile-wfile), and @SET-BLOCK-SIZE
+[SetStartBlock](#77b---setstartblock-setbl), [ReadFromFile](#117b---readfromfile-rfile), [WriteToFile](#120b---writetofile-wfile), and @SET-BLOCK-SIZE
 
 #### Examples
 
@@ -7183,7 +7183,7 @@ Sets the next block to be read or written in an opened file. You may access the 
 
 #### See Also
 
-[SetStartByte](#74b-setstartbyte-setbt), @SET-BLOCK-POINTER. The monitor call is identical to SetStartByte with the block number multiplied by the block size as parameter
+[SetStartByte](#74b---setstartbyte-setbt), @SET-BLOCK-POINTER. The monitor call is identical to SetStartByte with the block number multiplied by the block size as parameter
 
 #### Examples
 
@@ -7297,7 +7297,7 @@ Starts an RT program. The program is moved to the execution queue. It is execute
 
 #### See Also
 
-[StartupTime](#102b-startuptime-abset), [StartupInterval](#103b-startupinterval-intv), [DelayStart](#101b-delaystart-set), and @RT
+[StartupTime](#102b---startuptime-abset), [StartupInterval](#103b---startupinterval-intv), [DelayStart](#101b---delaystart-set), and @RT
 
 #### Examples
 
@@ -7399,7 +7399,7 @@ Starts an RT program after a specified time. The RT program is put in the time q
 
 #### See Also
 
-@SET, [StartupTime](#102b-startuptime-abset)
+@SET, [StartupTime](#102b---startuptime-abset)
 
 #### Examples
 
@@ -7511,7 +7511,7 @@ Starts an RT program at a specified time of the day. The RT program is then put 
 
 #### See Also
 
-[ExactStartup](#127b-exactstartup-dabst), DelayStartup, [AdjustClock](#112b-adjustclock-cladj), @ABSET
+[ExactStartup](#127b---exactstartup-dabst), DelayStartup, [AdjustClock](#112b---adjustclock-cladj), @ABSET
 
 #### Examples
 
@@ -7626,7 +7626,7 @@ Prepares an RT program for periodic execution. The interval between the executio
 
 #### See Also
 
-[ExactInterval](#130b-exactinterval-dintv), @INTV
+[ExactInterval](#130b---exactinterval-dintv), @INTV
 
 #### Examples
 
@@ -7729,7 +7729,7 @@ Suspends the execution of your program for a given time. The execution then cont
 
 #### See Also
 
-[TimeOut](#267b-timeout-tmout), [WaitForRestart](#135b-waitforrestart-rtwt), @HOLD
+[TimeOut](#267b---timeout-tmout), [WaitForRestart](#135b---waitforrestart-rtwt), @HOLD
 
 #### Examples
 
@@ -7829,7 +7829,7 @@ Stops an RT program. It is removed from the time or execution queue. All reserve
 
 #### See Also
 
-[ExitRTProgram](#134b-exitrtprogram-rtext), @ABORT
+[ExitRTProgram](#134b---exitrtprogram-rtext), @ABORT
 
 #### Examples
 
@@ -7914,7 +7914,7 @@ StartOnInterrupt connects an RT program to interrupts from a device. The RT prog
 
 #### See Also
 
-[NoInterruptStart](#107b-nointerruptstart-dscnt), @CONCT
+[NoInterruptStart](#107b---nointerruptstart-dscnt), @CONCT
 
 #### Examples
 
@@ -8018,7 +8018,7 @@ StartOnInterrupt connects an RT program to interrupts from a device. You remove 
 
 #### See Also
 
-[StartOnInterrupt](#106b-startoninterrupt-conct), @DSCNT
+[StartOnInterrupt](#106b---startoninterrupt-conct), @DSCNT
 
 #### Examples
 
@@ -8218,7 +8218,7 @@ Gives new values to the computer's clock and calendar. If the computer panel has
 
 #### See Also
 
-[AdjustClock](#112b-adjustclock-cladj), [GetCurrentTime](#113b-getcurrenttime-clock), and GetBasicTime
+[AdjustClock](#112b---adjustclock-cladj), [GetCurrentTime](#113b---getcurrenttime-clock), and GetBasicTime
 
 #### Examples
 
@@ -8336,7 +8336,7 @@ Sets the computer's clock (i.e. the current system time) forward or back. If the
 
 #### See Also
 
-[SetClock](#111b-setclock-updat), [GetCurrentTime](#113b-getcurrenttime-clock), [StartupTime](#102b-startuptime-abset), [GetBasicTime](#11b-getbasictime-time)
+[SetClock](#111b---setclock-updat), [GetCurrentTime](#113b---getcurrenttime-clock), [StartupTime](#102b---startuptime-abset), [GetBasicTime](#11b---getbasictime-time)
 
 #### Examples
 
@@ -8440,7 +8440,7 @@ Gets the current system time and date.
 
 #### See Also
 
-[GetBasicTime](#11b-getbasictime-time), [AdjustClock](#112b-adjustclock-cladj), [SetClock](#111b-setclock-updat), and @DATCL
+[GetBasicTime](#11b---getbasictime-time), [AdjustClock](#112b---adjustclock-cladj), [SetClock](#111b---setclock-updat), and @DATCL
 
 #### Examples
 
@@ -8648,7 +8648,7 @@ Place a segment in physical memory. Its pages will no longer be swapped to the d
 
 #### See Also
 
-UnFixSegment, [FixContiguous](#160b-fixcontiguous-fixc), [FixInMemory](#410b-fixinmemory-fixmem), [MemoryAllocation](#61b-memoryallocation-fixc5), [FixIOArea](#404b-fixioarea-iofix), and @FIXC
+UnFixSegment, [FixContiguous](#160b---fixcontiguous-fixc), [FixInMemory](#410b---fixinmemory-fixmem), [MemoryAllocation](#61b---memoryallocation-fixc5), [FixIOArea](#404b---fixioarea-iofix), and @FIXC
 
 #### Examples
 
@@ -8744,7 +8744,7 @@ Releases a fixed segment and removes it from the Page Index Table (PIT). Its pag
 
 #### See Also
 
-[FixInMemory](#410b-fixinmemory-fixmem), [MemoryAllocation](#61b-memoryallocation-fixc5), [FixIOArea](#404b-fixioarea-iofix), and @UNFIX
+[FixInMemory](#410b---fixinmemory-fixmem), [MemoryAllocation](#61b---memoryallocation-fixc5), [FixIOArea](#404b---fixioarea-iofix), and @UNFIX
 
 #### Examples
 
@@ -8850,7 +8850,7 @@ Reads any number of bytes from a file. The read operation must start at the begi
 
 #### See Also
 
-[SetStartBlock](#77b-setstartblock-setbl), [SetBlockSize](#76b-setblocksize-setbs), [ReadDiskPage](#270b-readdiskpage-rdpag), [ReadBlock](#7b-readblock-rpage), [WriteBlock](#10b-writeblock-wpage), and WriteToFile
+[SetStartBlock](#77b---setstartblock-setbl), [SetBlockSize](#76b---setblocksize-setbs), [ReadDiskPage](#270b---readdiskpage-rdpag), [ReadBlock](#7b---readblock-rpage), [WriteBlock](#10b---writeblock-wpage), and WriteToFile
 
 #### Examples
 
@@ -8996,7 +8996,7 @@ Writes any number of bytes to a file. The read operation must start at the begin
 
 #### See Also
 
-[SetStartBlock](#77b-setstartblock-setbl), [SetBlockSize](#76b-setblocksize-setbs), [WriteDiskPage](#271b-writediskpage-wdpag), [WriteBlock](#10b-writeblock-wpage), and ReadFromFile
+[SetStartBlock](#77b---setstartblock-setbl), [SetBlockSize](#76b---setblocksize-setbs), [WriteDiskPage](#271b---writediskpage-wdpag), [WriteBlock](#10b---writeblock-wpage), and ReadFromFile
 
 #### Examples
 
@@ -9147,7 +9147,7 @@ Checks that a data transfer to or from a mass-storage file is completed. The mon
 
 #### See Also
 
-[AwaitTransfer](#431b-awaittransfer-mwaitf)
+[AwaitTransfer](#431b---awaittransfer-mwaitf)
 
 #### Examples
 
@@ -9262,7 +9262,7 @@ Reserves a device or file for your program only. You release it with ReleaseReso
 
 #### See Also
 
-[ForceReserve](#124b-forcereserve-prsrv), [ReserveDir](#246b-reservedir-redir), @RESRV, @RESERVE-FILE, and @RESERVE-DEVICE-UNIT
+[ForceReserve](#124b---forcereserve-prsrv), [ReserveDir](#246b---reservedir-redir), @RESRV, @RESERVE-FILE, and @RESERVE-DEVICE-UNIT
 
 #### Examples
 
@@ -9375,7 +9375,7 @@ Releases a reserved device or file. The resource can then be used by another pro
 
 #### See Also
 
-[ForceRelease](#125b-forcerelease-prlrs), [ReserveResource](#122b-reserveresource-resrv), [ReleaseDir](#247b-releasedir-rldir), @RESRV, @RELEASE-FILE, and @RELEASE-DEVICE-UNIT
+[ForceRelease](#125b---forcerelease-prlrs), [ReserveResource](#122b---reserveresource-resrv), [ReleaseDir](#247b---releasedir-rldir), @RESRV, @RELEASE-FILE, and @RELEASE-DEVICE-UNIT
 
 #### Examples
 
@@ -9478,7 +9478,7 @@ Reserves a device for an RT program other than that which is calling. Use ForceR
 
 #### See Also
 
-[ForceRelease](#125b-forcerelease-prlrs), [ReserveResource](#122b-reserveresource-resrv), and @PRSRV
+[ForceRelease](#125b---forcerelease-prlrs), [ReserveResource](#122b---reserveresource-resrv), and @PRSRV
 
 #### Examples
 
@@ -9589,7 +9589,7 @@ Releases a device reserved by an RT program other than that which is calling. Yo
 
 #### See Also
 
-[ForceReserve](#124b-forcereserve-prsrv), [ReleaseResource](#123b-releaseresource-reles), and @PRLRS
+[ForceReserve](#124b---forcereserve-prsrv), [ReleaseResource](#123b---releaseresource-reles), and @PRLRS
 
 #### Examples
 
@@ -9693,7 +9693,7 @@ Sets an RT program to start after a given period. It is then moved from the time
 
 #### See Also
 
-[SetClock](#111b-setclock-updat), [AdjustClock](#112b-adjustclock-cladj), [DelayStart](#101b-delaystart-set)
+[SetClock](#111b---setclock-updat), [AdjustClock](#112b---adjustclock-cladj), [DelayStart](#101b---delaystart-set)
 
 #### Examples
 
@@ -9896,7 +9896,7 @@ Prepares an RT program for periodic execution. The interval between the executio
 
 #### See Also
 
-[StartupInterval](#103b-startupinterval-intv), @DINTV. StartupInterval allows you to specify intervals in seconds, minutes or hours
+[StartupInterval](#103b---startupinterval-intv), @DINTV. StartupInterval allows you to specify intervals in seconds, minutes or hours
 
 #### Examples
 
@@ -10008,7 +10008,7 @@ Transfers data between physical memory and a mass-storage device, e.g. a disk or
 
 #### See Also
 
-[TransferData](#335b-transferdata-exabs), [ReadFromFile](#117b-readfromfile-rfile), WriteToFile. TransferData allows you to use any page table
+[TransferData](#335b---transferdata-exabs), [ReadFromFile](#117b---readfromfile-rfile), WriteToFile. TransferData allows you to use any page table
 
 #### Examples
 
@@ -10138,7 +10138,7 @@ Calls a routine on another segment in the ND-100. You can divide an ND-100 RT pr
 
 #### See Also
 
-[ExitFromSegment](#133b-exitfromsegment-mexit), [ChangeSegment](#337b-changesegment-spchg), [SegmentFunction](#341b-segmentfunction-sgmty)
+[ExitFromSegment](#133b---exitfromsegment-mexit), [ChangeSegment](#337b---changesegment-spchg), [SegmentFunction](#341b---segmentfunction-sgmty)
 
 #### Examples
 
@@ -10191,7 +10191,7 @@ Exchanges one or both current segments. Commonly used to return after the monito
 
 #### See Also
 
-[JumpToSegment](#132b-jumptosegment-mcall), [ChangeSegment](#337b-changesegment-spchg), [SegmentFunction](#341b-segmentfunction-sgmty)
+[JumpToSegment](#132b---jumptosegment-mcall), [ChangeSegment](#337b---changesegment-spchg), [SegmentFunction](#341b---segmentfunction-sgmty)
 
 #### Examples
 
@@ -10245,7 +10245,7 @@ Terminates the calling RT or background program. Releases all reserved resources
 
 #### See Also
 
-[ExitFromProgram](#0b-exitfromprogram-leave), [StopRTProgram](#105b-stoprtprogram-abort)
+[ExitFromProgram](#0b---exitfromprogram-leave), [StopRTProgram](#105b---stoprtprogram-abort)
 
 #### Examples
 
@@ -10292,7 +10292,7 @@ Sets the RT program in a waiting state. It is restarted by StartRTProgram or @RT
 
 #### See Also
 
-[SuspendProgram](#104b-suspendprogram-hold)
+[SuspendProgram](#104b---suspendprogram-hold)
 
 #### Examples
 
@@ -10372,7 +10372,7 @@ RTON RT programs cannot be started after DisableRTStart has been executed. Use E
 
 #### See Also
 
-[DisableRTStart](#137b-disablertstart-rtoff), and @RTON
+[DisableRTStart](#137b---disablertstart-rtoff), and @RTON
 
 #### Examples
 
@@ -10468,7 +10468,7 @@ Disables start of RT programs. No RT program can be started before EnableRTStart
 
 #### See Also
 
-[EnableRTStart](#136b-enablertstart-rton), and @RTOFF
+[EnableRTStart](#136b---enablertstart-rton), and @RTOFF
 
 #### Examples
 
@@ -10566,7 +10566,7 @@ Checks that a device is not reserved. If it is reserved, you will receive inform
 
 #### See Also
 
-[ReserveResource](#122b-reserveresource-resrv), [ReleaseResource](#123b-releaseresource-reles), and @LIST-DEVICE
+[ReserveResource](#122b---reserveresource-resrv), [ReleaseResource](#123b---releaseresource-reles), and @LIST-DEVICE
 
 #### Examples
 
@@ -10678,7 +10678,7 @@ Sets control information for a character device, e.g. a terminal or a printer. T
 
 #### See Also
 
-[DeviceFunction](#144b-devicefunction-magtp), @IOSET
+[DeviceFunction](#144b---devicefunction-magtp), @IOSET
 
 #### Examples
 
@@ -10793,7 +10793,7 @@ Outputs a user-defined, real-time error. The error message is output on the erro
 
 #### See Also
 
-[WarningMessage](#64b-warningmessage-ermsg), [ErrorMessage](#65b-errormessage-qerms), and OutMessage
+[WarningMessage](#64b---warningmessage-ermsg), [ErrorMessage](#65b---errormessage-qerms), and OutMessage
 
 #### Examples
 
@@ -11001,7 +11001,7 @@ Performs various operations on floppy disks, magnetic tapes, Versatec plotters, 
 
 #### See Also
 
-[DeviceControl](#141b-devicecontrol-ioset), @DEVICE-FUNCTION
+[DeviceControl](#141b---devicecontrol-ioset), @DEVICE-FUNCTION
 
 #### Examples
 
@@ -11133,7 +11133,7 @@ Executes a privileged machine instruction on the ND-100. Privileged instructions
 
 #### See Also
 
-[IOInstruction](#31b-ioinstruction-exiox)
+[IOInstruction](#31b---ioinstruction-exiox)
 
 #### Examples
 
@@ -11255,7 +11255,7 @@ If bit 15 in Crate Number is set to 1, Value is treated as an integer instead of
 
 #### See Also
 
-[AssignCAMACLAM](#154b-assigncamaclam-assig), [BCNAFCAMAC](#414b-bcnafcamac-bcnaf), [BCNAF1CAMAC](#415b-bcnaf1camac-bcnaf1), [CAMACIOInstruction](#153b-camacioinstruction-ioxn), [CAMACGLRegister](#150b-camacglregister-gl)
+[AssignCAMACLAM](#154b---assigncamaclam-assig), [BCNAFCAMAC](#414b---bcnafcamac-bcnaf), [BCNAF1CAMAC](#415b---bcnaf1camac-bcnaf1), [CAMACIOInstruction](#153b---camacioinstruction-ioxn), [CAMACGLRegister](#150b---camacglregister-gl)
 
 #### Examples
 
@@ -11376,7 +11376,7 @@ When a program requests interrupt, it generates a LAM to the control station. Up
 
 #### See Also
 
-[CAMACFunction](#147b-camacfunction-camac), [AssignCAMACLAM](#154b-assigncamaclam-assig), [BCNAFCAMAC](#414b-bcnafcamac-bcnaf), [BCNAF1CAMAC](#415b-bcnaf1camac-bcnaf1), [CAMACIOInstruction](#153b-camacioinstruction-ioxn)
+[CAMACFunction](#147b---camacfunction-camac), [AssignCAMACLAM](#154b---assigncamaclam-assig), [BCNAFCAMAC](#414b---bcnafcamac-bcnaf), [BCNAF1CAMAC](#415b---bcnaf1camac-bcnaf1), [CAMACIOInstruction](#153b---camacioinstruction-ioxn)
 
 #### Examples
 
@@ -11480,7 +11480,7 @@ Gets the address of an RT description. You specify the name of the RT program. S
 
 #### See Also
 
-[GetRTDescr](#27b-getrtdescr-rtdsc), [GetRTName](#152b-getrtname-grtna), @LIST-RT-PROGRAM
+[GetRTDescr](#27b---getrtdescr-rtdsc), [GetRTName](#152b---getrtname-grtna), @LIST-RT-PROGRAM
 
 #### Examples
 
@@ -11589,7 +11589,7 @@ Gets the name of an RT program. You specify the RT description address.
 
 #### See Also
 
-[GetOwnRTAddress](#30b-getownrtaddress-getrt), [GetRTAddress](#151b-getrtaddress-grtda), [GetRTDescr](#27b-getrtdescr-rtdsc), @GET-RT-NAME, and @LIST-RT-Programs
+[GetOwnRTAddress](#30b---getownrtaddress-getrt), [GetRTAddress](#151b---getrtaddress-grtda), [GetRTDescr](#27b---getrtdescr-rtdsc), @GET-RT-NAME, and @LIST-RT-Programs
 
 #### Examples
 
@@ -11702,7 +11702,7 @@ Executes a single IOX instruction for CAMAC. See under CAMACFunction (mon 147) f
 
 #### See Also
 
-[CAMACFunction](#147b-camacfunction-camac), [AssignCAMACLAM](#154b-assigncamaclam-assig), [BCNAFCAMAC](#414b-bcnafcamac-bcnaf), [BCNAF1CAMAC](#415b-bcnaf1camac-bcnaf1), [CAMACGLRegister](#150b-camacglregister-gl)
+[CAMACFunction](#147b---camacfunction-camac), [AssignCAMACLAM](#154b---assigncamaclam-assig), [BCNAFCAMAC](#414b---bcnafcamac-bcnaf), [BCNAF1CAMAC](#415b---bcnaf1camac-bcnaf1), [CAMACGLRegister](#150b---camacglregister-gl)
 
 #### Examples
 
@@ -11811,7 +11811,7 @@ Assigns a graded LAM in the CAMAC identification table to a logical device numbe
 
 #### See Also
 
-[CAMACFunction](#147b-camacfunction-camac), [BCNAFCAMAC](#414b-bcnafcamac-bcnaf), [BCNAF1CAMAC](#415b-bcnaf1camac-bcnaf1), [CAMACIOInstruction](#153b-camacioinstruction-ioxn), [CAMACGLRegister](#150b-camacglregister-gl)
+[CAMACFunction](#147b---camacfunction-camac), [BCNAFCAMAC](#414b---bcnafcamac-bcnaf), [BCNAF1CAMAC](#415b---bcnaf1camac-bcnaf1), [CAMACIOInstruction](#153b---camacioinstruction-ioxn), [CAMACGLRegister](#150b---camacglregister-gl)
 
 #### Examples
 
@@ -11932,7 +11932,7 @@ Executes various functions on a graphic peripheral, such as a NORDCOM terminal, 
 
 #### See Also
 
-[SuspendProgram](#104b-suspendprogram-hold)
+[SuspendProgram](#104b---suspendprogram-hold)
 
 #### Examples
 
@@ -12165,7 +12165,7 @@ Places a segment in physical memory. Its pages will no longer be swapped to the 
 
 #### See Also
 
-[UnfixSegment](#116b-unfixsegment-unfix), [FixScattered](#115b-fixscattered-fix), [FixInMemory](#410b-fixinmemory-fixmem), [MemoryAllocation](#61b-memoryallocation-fixc5), [FixIOArea](#404b-fixioarea-iofix), and @FIXC
+[UnfixSegment](#116b---unfixsegment-unfix), [FixScattered](#115b---fixscattered-fix), [FixInMemory](#410b---fixinmemory-fixmem), [MemoryAllocation](#61b---memoryallocation-fixc5), [FixIOArea](#404b---fixioarea-iofix), and @FIXC
 
 #### Examples
 
@@ -12270,7 +12270,7 @@ Reads a string of characters from a peripheral device, e.g. a terminal.
 
 #### See Also
 
-[InputString](#503b-inputstring-dvinst), [In8AndFlag](#310b-in8andflag-tbin8), [InUpTo8Bytes](#21b-inupto8bytes-m8inb), [In8Bytes](#23b-in8bytes-b8inb), [In4x2Bytes](#63b-in4x2bytes-b41nw), and OutString
+[InputString](#503b---inputstring-dvinst), [In8AndFlag](#310b---in8andflag-tbin8), [InUpTo8Bytes](#21b---inupto8bytes-m8inb), [In8Bytes](#23b---in8bytes-b8inb), [In4x2Bytes](#63b---in4x2bytes-b41nw), and OutString
 
 #### Examples
 
@@ -12406,7 +12406,7 @@ Writes a string of characters to a peripheral file, e.g., a terminal or a printe
 
 #### See Also
 
-[OutMessage](#32b-outmessage-msg), [OutUpTo8Bytes](#22b-outupto8bytes-m8out), [Out8Bytes](#24b-out8bytes-b8out), [OutputString](#504b-outputstring-dvouts), [OutNumber](#35b-outnumber-iout), [OutByte](#2b-outbyte-outbt), and InString
+[OutMessage](#32b---outmessage-msg), [OutUpTo8Bytes](#22b---outupto8bytes-m8out), [Out8Bytes](#24b---out8bytes-b8out), [OutputString](#504b---outputstring-dvouts), [OutNumber](#35b---outnumber-iout), [OutByte](#2b---outbyte-outbt), and InString
 
 #### Examples
 
@@ -12534,7 +12534,7 @@ Saves a segment in the ND-100. All pages in physical memory which have been chan
 
 #### See Also
 
-[SaveND500Segment](#416b-savend500segment-wsegn)
+[SaveND500Segment](#416b---savend500segment-wsegn)
 
 #### Examples
 
@@ -12633,7 +12633,7 @@ Reads the device interface registers.
 
 #### See Also
 
-[SetOutRegisters](#166b-setoutregisters-dolw)
+[SetOutRegisters](#166b---setoutregisters-dolw)
 
 #### Examples
 
@@ -12686,7 +12686,7 @@ Attaches a reentrant segment to your two current segments. The address areas of 
 
 #### See Also
 
-[ReentrantSegment](#212b-reentrantsegment-sreen)
+[ReentrantSegment](#212b---reentrantsegment-sreen)
 
 #### Examples
 
@@ -13169,7 +13169,7 @@ Connects a reentrant segment to your two current segments. All modified pages of
 
 #### See Also
 
-[AttachSegment](#167b-attachsegment-reent)
+[AttachSegment](#167b---attachsegment-reent)
 
 #### Examples
 
@@ -13385,7 +13385,7 @@ Gets the name of a user. The user may be on a remote computer if the COSMOS netw
 
 #### See Also
 
-[GetUserEntry](#44b-getuserentry-ruser), [ExecutionInfo](#143b-executioninfo-rsio)
+[GetUserEntry](#44b---getuserentry-ruser), [ExecutionInfo](#143b---executioninfo-rsio)
 
 #### Examples
 
@@ -13519,7 +13519,7 @@ Gets information about a file. An object entry describes each file. It contains 
 
 #### See Also
 
-[ReadObjectEntry](#41b-readobjectentry-robje), [SetObjectEntry](#216b-setobjectentry-dwobj), and GetAllFileIndexes
+[ReadObjectEntry](#41b---readobjectentry-robje), [SetObjectEntry](#216b---setobjectentry-dwobj), and GetAllFileIndexes
 
 #### Examples
 
@@ -13669,7 +13669,7 @@ Changes the description of a file. An object entry describes each file. It conta
 
 #### See Also
 
-[GetObjectEntry](#215b-getobjectentry-drobj), [GetAllFileIndexes](#217b-getallfileindexes-guioi), and @CHANGE-OBJECT-ENTRY
+[GetObjectEntry](#215b---getobjectentry-drobj), [GetAllFileIndexes](#217b---getallfileindexes-guioi), and @CHANGE-OBJECT-ENTRY
 
 #### Examples
 
@@ -13811,7 +13811,7 @@ Gets the directory index, the user index, and the object index of a file. These 
 
 #### See Also
 
-[GetDirUserIndexes](#213b-getdiruserindexes-muidi), [GetDirNameIndex](#243b-getdirnameindex-fdina), [GetFileIndexes](#274b-getfileindexes-fobjn), [GetDirEntry](#244b-getdirentry-gdien), [GetUserEntry](#44b-getuserentry-ruser), [GetObjectEntry](#215b-getobjectentry-drobj), and GetDefaultDir
+[GetDirUserIndexes](#213b---getdiruserindexes-muidi), [GetDirNameIndex](#243b---getdirnameindex-fdina), [GetFileIndexes](#274b---getfileindexes-fobjn), [GetDirEntry](#244b---getdirentry-gdien), [GetUserEntry](#44b---getuserentry-ruser), [GetObjectEntry](#215b---getobjectentry-drobj), and GetDefaultDir
 
 #### Examples
 
@@ -13957,7 +13957,7 @@ Opens a file. Files must be opened before they can be accessed. For public users
 
 #### See Also
 
-[OpenFile](#50b-openfile-open), [CloseFile](#43b-closefile-close)
+[OpenFile](#50b---openfile-open), [CloseFile](#43b---closefile-close)
 
 #### Examples
 
@@ -14086,7 +14086,7 @@ Creates a file. The file may be indexed, contiguous, or allocated. Most files ar
 
 #### See Also
 
-@CREATE-FILE, @ALLOCATE-FILE, [NewFileVersion](#253b-newfileversion-craln), and ExpandFile
+@CREATE-FILE, @ALLOCATE-FILE, [NewFileVersion](#253b---newfileversion-craln), and ExpandFile
 
 #### Examples
 
@@ -14292,7 +14292,7 @@ You can terminate most programs with the ESCAPE key. A LOCAL key has a similar f
 
 #### See Also
 
-[SetEscapeHandling](#300b-setescapehandling-eusel), [GetEscLocalChars](#230b-getesclocalchars-mgdae), OnEscLocalChars, OffEscLocalChars
+[SetEscapeHandling](#300b---setescapehandling-eusel), [GetEscLocalChars](#230b---getesclocalchars-mgdae), OnEscLocalChars, OffEscLocalChars
 
 #### Examples
 
@@ -14393,7 +14393,7 @@ Gets ESCAPE and LOCAL characters. You can terminate most programs with the ESCAP
 
 #### See Also
 
-[SetEscapeHandling](#300b-setescapehandling-eusel), [SetEscLocalChars](#227b-setesclocalchars-msdae), OnEscLocalChars, OffEscLocalChars
+[SetEscapeHandling](#300b---setescapehandling-eusel), [SetEscLocalChars](#227b---setesclocalchars-msdae), OnEscLocalChars, OffEscLocalChars
 
 #### Examples
 
@@ -14495,7 +14495,7 @@ Expands the file size. You use this monitor call to increase the size of contigu
 
 #### See Also
 
-[CreateFile](#221b-createfile-cralf), @EXPAND-FILE
+[CreateFile](#221b---createfile-cralf), @EXPAND-FILE
 
 #### Examples
 
@@ -14725,7 +14725,7 @@ Defines a file to store information temporarily. The file can be read once. When
 
 #### See Also
 
-[CreateFile](#221b-createfile-cralf), @SET-TEMPORARY-FILE
+[CreateFile](#221b---createfile-cralf), @SET-TEMPORARY-FILE
 
 #### Examples
 
@@ -14958,7 +14958,7 @@ Opens a file as a scratch file. A maximum of 64 pages of the file is kept when y
 
 #### See Also
 
-[OpenFile](#50b-openfile-open), [SetPermanentOpen](#236b-setpermanentopen-sperd), [DirectOpen](#220b-directopen-dopen), [CloseFile](#43b-closefile-close), @SCRATCH-OPEN
+[OpenFile](#50b---openfile-open), [SetPermanentOpen](#236b---setpermanentopen-sperd), [DirectOpen](#220b---directopen-dopen), [CloseFile](#43b---closefile-close), @SCRATCH-OPEN
 
 #### Examples
 
@@ -15085,7 +15085,7 @@ Sets a file permanently open. The file is not closed by CloseFile with -1 as fil
 
 #### See Also
 
-[OpenFile](#50b-openfile-open), [CloseFile](#43b-closefile-close), and @SET-PERMANENT-OPEN
+[OpenFile](#50b---openfile-open), [CloseFile](#43b---closefile-close), and @SET-PERMANENT-OPEN
 
 #### Examples
 
@@ -15199,7 +15199,7 @@ Sets the access protection for a file. You should specify the access for yoursel
 
 #### See Also
 
-CreateFriend, [SetObjectEntry](#216b-setobjectentry-dwobj), @SET-FILE-ACCESS, and @SET-DEFAULT-FILE-ACCESS
+CreateFriend, [SetObjectEntry](#216b---setobjectentry-dwobj), @SET-FILE-ACCESS, and @SET-DEFAULT-FILE-ACCESS
 
 #### Examples
 
@@ -15331,7 +15331,7 @@ Prints a file. The printer has a queue of files waiting to be output. The file i
 
 #### See Also
 
-[CloseSpoolingFile](#40b-closespoolingfile-spclo), @APPEND-SPOOLING-FILE
+[CloseSpoolingFile](#40b---closespoolingfile-spclo), @APPEND-SPOOLING-FILE
 
 #### Examples
 
@@ -15472,7 +15472,7 @@ Switches the user name you are logged in under. The command is similar to loggin
 
 #### See Also
 
-[OldUser](#242b-olduser-ruscn), @ENTER
+[OldUser](#242b---olduser-ruscn), @ENTER
 
 #### Examples
 
@@ -15585,7 +15585,7 @@ Switches back to the user name you were logged in under before NewUser. The comm
 
 #### See Also
 
-[NewUser](#241b-newuser-suscn), QENTER
+[NewUser](#241b---newuser-suscn), QENTER
 
 #### Examples
 
@@ -15684,7 +15684,7 @@ Gets directory index and name index. The name index identifies the device descri
 
 #### See Also
 
-[GetDirUserIndexes](#213b-getdiruserindexes-muidi), [GetAllFileIndexes](#217b-getallfileindexes-guioi), [GetDirEntry](#244b-getdirentry-gdien)
+[GetDirUserIndexes](#213b---getdiruserindexes-muidi), [GetAllFileIndexes](#217b---getallfileindexes-guioi), [GetDirEntry](#244b---getdirentry-gdien)
 
 #### Examples
 
@@ -15806,7 +15806,7 @@ Gets information about a directory. The directory entry is returned. Appendix C 
 
 #### See Also
 
-[GetDirUserIndexes](#213b-getdiruserindexes-muidi), [WriteDirEntry](#311b-writedirentry-wdien), [GetUserEntry](#44b-getuserentry-ruser), and GetObjectEntry
+[GetDirUserIndexes](#213b---getdiruserindexes-muidi), [WriteDirEntry](#311b---writedirentry-wdien), [GetUserEntry](#44b---getuserentry-ruser), and GetObjectEntry
 
 #### Examples
 
@@ -15942,7 +15942,7 @@ Gets information about devices, e.g. disks and floppy disks. The monitor call re
 
 #### See Also
 
-[GetDirEntry](#244b-getdirentry-gdien)
+[GetDirEntry](#244b---getdirentry-gdien)
 
 #### Examples
 
@@ -16060,7 +16060,7 @@ Reserves a directory for special use. The directory must be entered. Other users
 
 #### See Also
 
-[ReleaseDir](#247b-releasedir-rldir)
+[ReleaseDir](#247b---releasedir-rldir)
 
 #### Examples
 
@@ -16170,7 +16170,7 @@ Releases a directory. The directory must have been reserved with ReserveDir.
 
 #### See Also
 
-[ReleaseResource](#123b-releaseresource-reles)
+[ReleaseResource](#123b---releaseresource-reles)
 
 #### Examples
 
@@ -16267,7 +16267,7 @@ Gets the user’s default directory. The directory index and the user index are 
 
 #### See Also
 
-[GetDirUserIndexes](#213b-getdiruserindexes-muidi), [GetDirNameIndex](#243b-getdirnameindex-fdina), [GetFileIndexes](#274b-getfileindexes-fobjn), [GetDirEntry](#244b-getdirentry-gdien), [GetUserEntry](#44b-getuserentry-ruser), [GetObjectEntry](#215b-getobjectentry-drobj), and GetAllFileIndexes
+[GetDirUserIndexes](#213b---getdiruserindexes-muidi), [GetDirNameIndex](#243b---getdirnameindex-fdina), [GetFileIndexes](#274b---getfileindexes-fobjn), [GetDirEntry](#244b---getdirentry-gdien), [GetUserEntry](#44b---getuserentry-ruser), [GetObjectEntry](#215b---getobjectentry-drobj), and GetAllFileIndexes
 
 #### Examples
 
@@ -16472,7 +16472,7 @@ Closes a file. The version number and the last date accessed are unchanged. The 
 
 #### See Also
 
-[CloseFile](#43b-closefile-close)
+[CloseFile](#43b---closefile-close)
 
 #### Examples
 
@@ -16590,7 +16590,7 @@ Creates new versions of a file. You may create new versions for both indexed, co
 
 #### See Also
 
-[CreateFile](#221b-createfile-cralf), @CREATE-NEW-VERSIONS, and @ALLOCATE-NEW-VERSIONS
+[CreateFile](#221b---createfile-cralf), @CREATE-NEW-VERSIONS, and @ALLOCATE-NEW-VERSIONS
 
 #### Examples
 
@@ -16814,7 +16814,7 @@ PIOC is a programmable input and output processor primarily used in data communi
 
 #### See Also
 
-[XMSGFunction](#200b-xmsgfunction-xmsg), HDLCFunction
+[XMSGFunction](#200b---xmsgfunction-xmsg), HDLCFunction
 
 #### Examples
 
@@ -16840,7 +16840,7 @@ Returns a complete file name from an abbreviated one. The directory, the user, t
 
 #### See Also
 
-[GetFileName](#273b-getfilename-mgfil)
+[GetFileName](#273b---getfilename-mgfil)
 
 #### Examples
 
@@ -16963,7 +16963,7 @@ Gets information about an open file. You specify the file name. The monitor call
 
 #### See Also
 
-[OpenFile](#50b-openfile-open)
+[OpenFile](#50b---openfile-open)
 
 #### Examples
 
@@ -17408,7 +17408,7 @@ Suspends the execution of your program for a given time. The execution then cont
 
 #### See Also
 
-[SuspendProgram](#104b-suspendprogram-hold), WaitforRestart, and ND500TimeOut
+[SuspendProgram](#104b---suspendprogram-hold), WaitforRestart, and ND500TimeOut
 
 #### Examples
 
@@ -17533,7 +17533,7 @@ Reads one or more directory pages. Any page can be read.
 
 #### See Also
 
-[WriteDiskPage](#271b-writediskpage-wdpag)
+[WriteDiskPage](#271b---writediskpage-wdpag)
 
 #### Examples
 
@@ -17669,7 +17669,7 @@ Writes to one or more pages in a directory. Any page can be written to.
 
 #### See Also
 
-[ReadDiskPage](#270b-readdiskpage-rdpag)
+[ReadDiskPage](#270b---readdiskpage-rdpag)
 
 #### Examples
 
@@ -17803,7 +17803,7 @@ Deletes pages from a file. Pages between two page numbers are removed.
 
 #### See Also
 
-[DeleteFile](#54b-deletefile-mdlfi)
+[DeleteFile](#54b---deletefile-mdlfi)
 
 #### Examples
 
@@ -17936,7 +17936,7 @@ Gets the name of a file. You specify the directory index, the user index, and th
 
 #### See Also
 
-[FullFileName](#256b-fullfilename-deabf)
+[FullFileName](#256b---fullfilename-deabf)
 
 #### Examples
 
@@ -18074,7 +18074,7 @@ Gets the directory index, the user index, and the object index of a file. These 
 
 #### See Also
 
-[GetAllFileIndexes](#217b-getallfileindexes-guioi), [GetDirUserIndexes](#213b-getdiruserindexes-muidi), [GetDirNameIndex](#243b-getdirnameindex-fdina), [GetDirEntry](#244b-getdirentry-gdien), [GetUserEntry](#44b-getuserentry-ruser), [GetObjectEntry](#215b-getobjectentry-drobj), and GetDefaultDir
+[GetAllFileIndexes](#217b---getallfileindexes-guioi), [GetDirUserIndexes](#213b---getdiruserindexes-muidi), [GetDirNameIndex](#243b---getdirnameindex-fdina), [GetDirEntry](#244b---getdirentry-gdien), [GetUserEntry](#44b---getuserentry-ruser), [GetObjectEntry](#215b---getobjectentry-drobj), and GetDefaultDir
 
 #### Examples
 
@@ -18211,7 +18211,7 @@ Defines the file name to be used for terminals. This is normally `TERMINAL:`. Ba
 
 #### See Also
 
-[SetPeripheralName](#234b-setperipheralname-spefi), @SET-TERMINAL-FILE
+[SetPeripheralName](#234b---setperipheralname-spefi), @SET-TERMINAL-FILE
 
 #### Examples
 
@@ -18308,7 +18308,7 @@ You may log in on remote computers through the COSMOS data network. A key on the
 
 #### See Also
 
-[DisableLocal](#277b-disablelocal-dlofu)
+[DisableLocal](#277b---disablelocal-dlofu)
 
 #### Examples
 
@@ -18392,7 +18392,7 @@ You may log in on remote computers through the COSMOS data network. A key on the
 
 #### See Also
 
-[EnableLocal](#276b-enablelocal-elofu)
+[EnableLocal](#276b---enablelocal-elofu)
 
 #### Examples
 
@@ -18444,7 +18444,7 @@ Enables user-defined escape handling. When the ESCAPE key is pressed, execution 
 
 #### See Also
 
-[EnableEscape](#72b-enableescape-eescf), [OffEscLocalFunction](#303b-offesclocalfunction-eloff)
+[EnableEscape](#72b---enableescape-eescf), [OffEscLocalFunction](#303b---offesclocalfunction-eloff)
 
 #### Examples
 
@@ -18534,7 +18534,7 @@ Disables user-defined escape handling. The ESCAPE key terminates the program as 
 
 #### See Also
 
-StartEscapeHandling, [DisableEscape](#71b-disableescape-descf)
+StartEscapeHandling, [DisableEscape](#71b---disableescape-descf)
 
 #### Examples
 
@@ -18601,7 +18601,7 @@ Enables delayed escape and local functions for your terminal. The ESCAPE key the
 
 #### See Also
 
-[SetEscapeHandling](#300b-setescapehandling-eusel), [OffEscLocalFunction](#303b-offesclocalfunction-eloff), [EnableEscape](#72b-enableescape-eescf), and EnableLocal
+[SetEscapeHandling](#300b---setescapehandling-eusel), [OffEscLocalFunction](#303b---offesclocalfunction-eloff), [EnableEscape](#72b---enableescape-eescf), and EnableLocal
 
 #### Examples
 
@@ -18681,7 +18681,7 @@ Delays the escape and local functions for your terminal. Then the ESCAPE key or 
 
 #### See Also
 
-[SetEscapeHandling](#300b-setescapehandling-eusel), [OnEscLocalFunction](#302b-onesclocalfunction-elon), [DisableEscape](#71b-disableescape-descf), and DisableLocal
+[SetEscapeHandling](#300b---setescapehandling-eusel), [OnEscLocalFunction](#302b---onesclocalfunction-elon), [DisableEscape](#71b---disableescape-descf), and DisableLocal
 
 #### Examples
 
@@ -18758,7 +18758,7 @@ Sends a request message to the SIBAS database system (SIBAS inter-process commun
 
 #### See Also
 
-[GetSIBASMessage](#305b-getsibasmessage-msibb), [AnswerSIBAS](#506b-answersibas-5sibmo)
+[GetSIBASMessage](#305b---getsibasmessage-msibb), [AnswerSIBAS](#506b---answersibas-5sibmo)
 
 #### Examples
 
@@ -18776,7 +18776,7 @@ Retrieves a message from the SIBAS database system (server side of the SIBAS int
 
 #### See Also
 
-[SendSIBASMessage](#304b-sendsibasmessage-mapsib), [AnswerSIBAS](#506b-answersibas-5sibmo)
+[SendSIBASMessage](#304b---sendsibasmessage-mapsib), [AnswerSIBAS](#506b---answersibas-5sibmo)
 
 #### Examples
 
@@ -18801,7 +18801,7 @@ Gets the terminal mode. The terminal mode tells how the terminal function, i.e. 
 
 #### See Also
 
-[TerminalMode](#52b-terminalmode-termo), @TERMINAL-MODE
+[TerminalMode](#52b---terminalmode-termo), @TERMINAL-MODE
 
 #### Examples
 
@@ -18919,7 +18919,7 @@ Switches No Wait on and off. No Wait is useful for input from, and output to, ch
 
 #### See Also
 
-[InByte](#1b-inbyte-inbt), [OutByte](#2b-outbyte-outbt), and NoWaitSwitch
+[InByte](#1b---inbyte-inbt), [OutByte](#2b---outbyte-outbt), and NoWaitSwitch
 
 #### Examples
 
@@ -19033,7 +19033,7 @@ Reads 8 bytes from a device, e.g., a terminal. The monitor call applies to the d
 
 #### See Also
 
-[In8Bytes](#23b-in8bytes-b8inb), [InUpTo8Bytes](#21b-inupto8bytes-m8inb), [InByte](#1b-inbyte-inbt), [InString](#161b-instring-instr), [InputString](#503b-inputstring-dvinst), [In4x2Bytes](#63b-in4x2bytes-b41nw), and Out8Bytes
+[In8Bytes](#23b---in8bytes-b8inb), [InUpTo8Bytes](#21b---inupto8bytes-m8inb), [InByte](#1b---inbyte-inbt), [InString](#161b---instring-instr), [InputString](#503b---inputstring-dvinst), [In4x2Bytes](#63b---in4x2bytes-b41nw), and Out8Bytes
 
 #### Examples
 
@@ -19160,7 +19160,7 @@ Changes the information about a directory. The complete contents of the director
 
 #### See Also
 
-[GetDirUserIndexes](#213b-getdiruserindexes-muidi), and GetDirEntry
+[GetDirUserIndexes](#213b---getdiruserindexes-muidi), and GetDirEntry
 
 #### Examples
 
@@ -19377,7 +19377,7 @@ Gets information about an input buffer. The current number of bytes in it, and t
 
 #### See Also
 
-[InBufferSpace](#66b-inbufferspace-isize), [ClearInBuffer](#13b-clearinbuffer-cibuf), [OutBufferSpace](#67b-outbufferspace-osize)
+[InBufferSpace](#66b---inbufferspace-isize), [ClearInBuffer](#13b---clearinbuffer-cibuf), [OutBufferSpace](#67b---outbufferspace-osize)
 
 #### Examples
 
@@ -19838,7 +19838,7 @@ Executes a SINTRAN III command. Specify the command name and the parameters as a
 
 #### See Also
 
-[CallCommand](#70b-callcommand-commnd), SetCommandBuffer. CallCommand terminates the program if an error occurs
+[CallCommand](#70b---callcommand-commnd), SetCommandBuffer. CallCommand terminates the program if an error occurs
 
 #### Examples
 
@@ -19965,7 +19965,7 @@ Handle User Environment (administrator) (manual section 2.14, short name UEADM).
 
 #### See Also
 
-[UELogin](#320b-uelogin-uelog)
+[UELogin](#320b---uelogin-uelog)
 
 #### Examples
 
@@ -19989,7 +19989,7 @@ Gets the number of a segment in the ND-100. You specify the segment name. Segmen
 
 #### See Also
 
-[GetSegmentEntry](#53b-getsegmententry-rsegm)
+[GetSegmentEntry](#53b---getsegmententry-rsegm)
 
 #### Examples
 
@@ -20265,7 +20265,7 @@ Controls echo of input and output if the program is executed in a batch or mode 
 
 #### See Also
 
-[SetEcho](#3b-setecho-echom)
+[SetEcho](#3b---setecho-echom)
 
 #### Examples
 
@@ -20372,7 +20372,7 @@ Logs in a user on a terminal and starts a subsystem.
 
 #### See Also
 
-[SetUserParam](#56b-setuserparam-paset), @DUMP-PROGRAM-REENTRANT
+[SetUserParam](#56b---setuserparam-paset), @DUMP-PROGRAM-REENTRANT
 
 #### Examples
 
@@ -20492,7 +20492,7 @@ Multifunction monitor call to make sure that an uncontrolled system stop does no
 
 #### See Also
 
-[OpenFile](#50b-openfile-open)
+[OpenFile](#50b---openfile-open)
 
 #### Examples
 
@@ -20761,7 +20761,7 @@ Gets information about a terminal line. You may also enable programs to continue
 
 #### See Also
 
-[TerminalStatus](#330b-terminalstatus-terst)
+[TerminalStatus](#330b---terminalstatus-terst)
 
 #### Examples
 
@@ -21031,7 +21031,7 @@ Gets a SINTRAN III error message text. Appendix A shows the messages connected t
 
 #### See Also
 
-[WarningMessage](#64b-warningmessage-ermsg), ErrorMessage. ErrorMessage writes out the error message, terminates the program
+[WarningMessage](#64b---warningmessage-ermsg), ErrorMessage. ErrorMessage writes out the error message, terminates the program
 
 #### Examples
 
@@ -21150,7 +21150,7 @@ Transfers data between physical memory and a mass-storage device, e.g. a disk. Y
 
 #### See Also
 
-[DataTransfer](#131b-datatransfer-abstr), [ReadFromFile](#117b-readfromfile-rfile), and WriteToFile
+[DataTransfer](#131b---datatransfer-abstr), [ReadFromFile](#117b---readfromfile-rfile), and WriteToFile
 
 #### Examples
 
@@ -21261,7 +21261,7 @@ This monitor call needs a varying number of input and output parameters dependin
 
 #### See Also
 
-[SetBreak](#4b-setbreak-brkm), [SetEcho](#3b-setecho-echom)
+[SetBreak](#4b---setbreak-brkm), [SetEcho](#3b---setecho-echom)
 
 #### Examples
 
@@ -21300,7 +21300,7 @@ Changes the segment and the page table your program uses. The monitor call is si
 
 #### See Also
 
-[JumpToSegment](#132b-jumptosegment-mcall), [ExitFromSegment](#133b-exitfromsegment-mexit), and SegmentFunction
+[JumpToSegment](#132b---jumptosegment-mcall), [ExitFromSegment](#133b---exitfromsegment-mexit), and SegmentFunction
 
 #### Examples
 
@@ -21427,7 +21427,7 @@ This is a multifunction monitor call used to change the active segments of a pro
 
 #### See Also
 
-[ChangeSegment](#337b-changesegment-spchg), [JumpToSegment](#132b-jumptosegment-mcall), [ExitFromSegment](#133b-exitfromsegment-mexit)
+[ChangeSegment](#337b---changesegment-spchg), [JumpToSegment](#132b---jumptosegment-mcall), [ExitFromSegment](#133b---exitfromsegment-mexit)
 
 #### Examples
 
@@ -21465,7 +21465,7 @@ User-Environment LAMU (Logical Address Mapping Unit) function (manual sections 2
 
 #### See Also
 
-[LAMUFunction](#315b-lamufunction-mlamu)
+[LAMUFunction](#315b---lamufunction-mlamu)
 
 #### Examples
 
@@ -21555,7 +21555,7 @@ Read or write a single location on a segment or in physical memory. A parameter 
 
 #### See Also
 
-[ReadDiskPage](#270b-readdiskpage-rdpag), [WriteDiskPage](#271b-writediskpage-wdpag)
+[ReadDiskPage](#270b---readdiskpage-rdpag), [WriteDiskPage](#271b---writediskpage-wdpag)
 
 #### Examples
 
@@ -21597,7 +21597,7 @@ Open a file by its directory, user and file-object indexes (or return those inde
 
 #### See Also
 
-[OpenFile](#50b-openfile-open), [DirectOpen](#220b-directopen-dopen), SCRATCHOPEN
+[OpenFile](#50b---openfile-open), [DirectOpen](#220b---directopen-dopen), SCRATCHOPEN
 
 #### Examples
 
@@ -21645,7 +21645,7 @@ Multifunction monitor call giving access to the SINTRAN III event system, which 
 
 #### See Also
 
-[NucleusFunction](#347b-nucleusfunction-nucl), [AwaitRequest](#163b-awaitrequest-wrqi)
+[NucleusFunction](#347b---nucleusfunction-nucl), [AwaitRequest](#163b---awaitrequest-wrqi)
 
 #### Examples
 
@@ -21831,7 +21831,7 @@ ND-100 and ND-500 programs may communicate through two 32-bit flag arrays. You c
 
 #### See Also
 
-[SetOutputFlags](#403b-setoutputflags-wflag), [ND500Function](#60b-n500m-nd500function)
+[SetOutputFlags](#403b---setoutputflags-wflag), [ND500Function](#60b---n500m-nd500function)
 
 #### Examples
 
@@ -21913,7 +21913,7 @@ ND-100 and ND-500 programs may communicate through two 32-bit flag arrays. You c
 
 #### See Also
 
-[SetOutputFlags](#403b-setoutputflags-wflag)
+[SetOutputFlags](#403b---setoutputflags-wflag)
 
 #### Examples
 
@@ -21997,7 +21997,7 @@ Fixes an address area in a domain in physical memory. The memory area can be use
 
 #### See Also
 
-[FixScattered](#115b-fixscattered-fix), [FixContiguous](#160b-fixcontiguous-fixc), [FixInMemory](#410b-fixinmemory-fixmem), and MemoryAllocation
+[FixScattered](#115b---fixscattered-fix), [FixContiguous](#160b---fixcontiguous-fixc), [FixInMemory](#410b---fixinmemory-fixmem), and MemoryAllocation
 
 #### Examples
 
@@ -22080,7 +22080,7 @@ Switches user-defined escape handling on and off. The user-defined escape handli
 
 #### See Also
 
-[GetUserRegisters](#420b-getuserregisters-grblk)
+[GetUserRegisters](#420b---getuserregisters-grblk)
 
 #### Examples
 
@@ -22167,7 +22167,7 @@ Reads from or writes to RT common from an ND-500 program. RT common is an area i
 
 #### See Also
 
-[GetInputFlags](#402b-getinputflags-rflag), [SetOutputFlags](#403b-setoutputflags-wflag)
+[GetInputFlags](#402b---getinputflags-rflag), [SetOutputFlags](#403b---setoutputflags-wflag)
 
 #### Examples
 
@@ -22279,7 +22279,7 @@ Fixes a logical segment (either whole or in part) of a user's domain in physical
 
 #### See Also
 
-[MemoryUnfix](#411b-memoryunfix-unfixm)
+[MemoryUnfix](#411b---memoryunfix-unfixm)
 
 #### Examples
 
@@ -22368,7 +22368,7 @@ Releases a fixed segment in your domain from physical memory. A fixed segment ha
 
 #### See Also
 
-[FixInMemory](#410b-fixinmemory-fixmem)
+[FixInMemory](#410b---fixinmemory-fixmem)
 
 #### Examples
 
@@ -22548,7 +22548,7 @@ Disconnects a file as a segment in your domain. FileAsSegment allows files to be
 
 #### See Also
 
-[FileAsSegment](#412b-fileassegment-fscnt)
+[FileAsSegment](#412b---fileassegment-fscnt)
 
 #### Examples
 
@@ -22633,7 +22633,7 @@ Special CAMAC function on the ND-500. (Same as mon 156 TRACB.)
 
 #### See Also
 
-[CAMACFunction](#147b-camacfunction-camac), [AssignCAMACLAM](#154b-assigncamaclam-assig), [BCNAF1CAMAC](#415b-bcnaf1camac-bcnaf1), [CAMACIOInstruction](#153b-camacioinstruction-ioxn), [CAMACGLRegister](#150b-camacglregister-gl)
+[CAMACFunction](#147b---camacfunction-camac), [AssignCAMACLAM](#154b---assigncamaclam-assig), [BCNAF1CAMAC](#415b---bcnaf1camac-bcnaf1), [CAMACIOInstruction](#153b---camacioinstruction-ioxn), [CAMACGLRegister](#150b---camacglregister-gl)
 
 #### Examples
 
@@ -22730,7 +22730,7 @@ Special CAMAC monitor call for the ND-500. (Same as mon 176 - user-defined monit
 
 #### See Also
 
-[CAMACFunction](#147b-camacfunction-camac), [AssignCAMACLAM](#154b-assigncamaclam-assig), [BCNAFCAMAC](#414b-bcnafcamac-bcnaf), [CAMACIOInstruction](#153b-camacioinstruction-ioxn), [CAMACGLRegister](#150b-camacglregister-gl)
+[CAMACFunction](#147b---camacfunction-camac), [AssignCAMACLAM](#154b---assigncamaclam-assig), [BCNAFCAMAC](#414b---bcnafcamac-bcnaf), [CAMACIOInstruction](#153b---camacioinstruction-ioxn), [CAMACGLRegister](#150b---camacglregister-gl)
 
 #### Examples
 
@@ -22828,7 +22828,7 @@ Writes all modified pages of a segment back to the disk.
 
 #### See Also
 
-[SaveSegment](#164b-savesegment-wseg)
+[SaveSegment](#164b---savesegment-wseg)
 
 #### Examples
 
@@ -22929,7 +22929,7 @@ Sets the maximum number of pages a segment may have in physical memory at a time
 
 #### See Also
 
-[FixInMemory](#410b-fixinmemory-fixmem)
+[FixInMemory](#410b---fixinmemory-fixmem)
 
 #### Examples
 
@@ -23021,7 +23021,7 @@ SwitchUserBreak allows you to save the registers when you terminate an ND-500 pr
 
 #### See Also
 
-[SwitchUserBreak](#405b-switchuserbreak-ustrk)
+[SwitchUserBreak](#405b---switchuserbreak-ustrk)
 
 #### Examples
 
@@ -23181,7 +23181,7 @@ Connects an empty data segment to the user's domain and reserves space for it on
 
 #### See Also
 
-[ClearCapability](#424b-clearcapability-capcle)
+[ClearCapability](#424b---clearcapability-capcle)
 
 #### Examples
 
@@ -23284,7 +23284,7 @@ Copies a capability for a segment. The segment itself is also copied. A capabili
 
 #### See Also
 
-[ClearCapability](#424b-clearcapability-capcle)
+[ClearCapability](#424b---clearcapability-capcle)
 
 #### Examples
 
@@ -23399,7 +23399,7 @@ Clears a capability. A capability describes each logical segment in a domain. Th
 
 #### See Also
 
-[CopyCapability](#423b-copycapability-capcop)
+[CopyCapability](#423b---copycapability-capcop)
 
 #### Examples
 
@@ -23495,7 +23495,7 @@ Defines a new name for your process.
 
 #### See Also
 
-[GetProcessNo](#426b-getprocessno-gprnam), [GetOwnProcessInfo](#427b-getownprocessinfo-gprnme)
+[GetProcessNo](#426b---getprocessno-gprnam), [GetOwnProcessInfo](#427b---getownprocessinfo-gprnme)
 
 #### Examples
 
@@ -23578,7 +23578,7 @@ Gets the number of a process in the ND-500. You specify the process name. The pr
 
 #### See Also
 
-[GetOwnProcessInfo](#427b-getownprocessinfo-gprnme), [SetProcessName](#425b-setprocessname-sprnam)
+[GetOwnProcessInfo](#427b---getownprocessinfo-gprnme), [SetProcessName](#425b---setprocessname-sprnam)
 
 #### Examples
 
@@ -23666,7 +23666,7 @@ Gets the name and number of your own process in the ND-500. You get a process ea
 
 #### See Also
 
-[GetProcessNo](#426b-getprocessno-gprnam), [SetProcessName](#425b-setprocessname-sprnam)
+[GetProcessNo](#426b---getprocessno-gprnam), [SetProcessName](#425b---setprocessname-sprnam)
 
 #### Examples
 
@@ -23842,7 +23842,7 @@ Checks that a data transfer to or from a mass-storage file is completed. The mon
 
 #### See Also
 
-[AwaitFileTransfer](#121b-awaitfiletransfer-waitf)
+[AwaitFileTransfer](#121b---awaitfiletransfer-waitf)
 
 #### Examples
 
@@ -23924,7 +23924,7 @@ Various SIBAS functions (manual section 2.14, short name SIBFU). UNVERIFIED - th
 
 #### See Also
 
-[SendSIBASMessage](#304b-sendsibasmessage-mapsib), [GetSIBASMessage](#305b-getsibasmessage-msibb), [AnswerSIBAS](#506b-answersibas-5sibmo)
+[SendSIBASMessage](#304b---sendsibasmessage-mapsib), [GetSIBASMessage](#305b---getsibasmessage-msibb), [AnswerSIBAS](#506b---answersibas-5sibmo)
 
 #### Examples
 
@@ -23951,7 +23951,7 @@ Forces a programmed trap to occur in another ND-500 process. The trap handler in
 
 #### See Also
 
-[GetTrapReason](#505b-gettrapreason-gerrcod)
+[GetTrapReason](#505b---gettrapreason-gerrcod)
 
 #### Examples
 
@@ -23990,7 +23990,7 @@ Sets information about an ND-500 program. Use GetND500Param to read the 5 parame
 
 #### See Also
 
-[TerminationHandling](#206b-terminationhandling-edtrm), [GetUserParam](#57b-getuserparam-pagei), [SetUserParam](#56b-setuserparam-paset), and GetND500Param
+[TerminationHandling](#206b---terminationhandling-edtrm), [GetUserParam](#57b---getuserparam-pagei), [SetUserParam](#56b---setuserparam-paset), and GetND500Param
 
 #### Examples
 
@@ -24083,7 +24083,7 @@ Gets information about why the last ND-500 program terminated. There are five pa
 
 #### See Also
 
-[TerminationHandling](#206b-terminationhandling-edtrm), [SetND500Param](#436b-setnd500param-5paset), [GetUserParam](#57b-getuserparam-pagei), and SetUserParam
+[TerminationHandling](#206b---terminationhandling-edtrm), [SetND500Param](#436b---setnd500param-5paset), [GetUserParam](#57b---getuserparam-pagei), and SetUserParam
 
 #### Examples
 
@@ -24221,7 +24221,7 @@ Place a program or data segment (ND-500/5000 only). Maps a portion of a file (gi
 
 #### See Also
 
-[N500M](#60b-n500m-nd500function), [ClearCapability](#424b-clearcapability-capcle), [Attach500Segment](#440b-attach500segment-at5sgm)
+[N500M](#60b---n500m-nd500function), [ClearCapability](#424b---clearcapability-capcle), [Attach500Segment](#440b---attach500segment-at5sgm)
 
 #### Examples
 
@@ -24257,7 +24257,7 @@ Starts a process in the ND-500. You identify the process with the process number
 
 #### See Also
 
-[StopProcess](#501b-stopprocess-stoppr), [SwitchProcess](#502b-switchprocess-switchp)
+[StopProcess](#501b---stopprocess-stoppr), [SwitchProcess](#502b---switchprocess-switchp)
 
 #### Examples
 
@@ -24346,7 +24346,7 @@ Sets the current process in a wait state. StartProcess restarts the process. Exe
 
 #### See Also
 
-[StartProcess](#500b-startprocess-startp), [SwitchProcess](#502b-switchprocess-switchp)
+[StartProcess](#500b---startprocess-startp), [SwitchProcess](#502b---switchprocess-switchp)
 
 #### Examples
 
@@ -24407,7 +24407,7 @@ Sets the current process in a wait state. Restarts another process. This is simi
 
 #### See Also
 
-[StartProcess](#500b-startprocess-startp), [StopProcess](#501b-stopprocess-stoppr)
+[StartProcess](#500b---startprocess-startp), [StopProcess](#501b---stopprocess-stoppr)
 
 #### Examples
 
@@ -24500,7 +24500,7 @@ Reads a string from a device, e.g. a terminal or an opened file. This monitor ca
 
 #### See Also
 
-[InByte](#1b-inbyte-inbt), [InString](#161b-instring-instr), [OutputString](#504b-outputstring-dvouts)
+[InByte](#1b---inbyte-inbt), [InString](#161b---instring-instr), [OutputString](#504b---outputstring-dvouts)
 
 #### Examples
 
@@ -24632,7 +24632,7 @@ Writes a string to a device, e.g. a terminal or an opened file.
 
 #### See Also
 
-[OutMessage](#32b-outmessage-msg), [OutUpTo8Bytes](#22b-outupto8bytes-m8out), [Out8Bytes](#24b-out8bytes-b8out), [OutString](#162b-outstring-outst), [OutNumber](#35b-outnumber-iout), [OutByte](#2b-outbyte-outbt), and InputString
+[OutMessage](#32b---outmessage-msg), [OutUpTo8Bytes](#22b---outupto8bytes-m8out), [Out8Bytes](#24b---out8bytes-b8out), [OutString](#162b---outstring-outst), [OutNumber](#35b---outnumber-iout), [OutByte](#2b---outbyte-outbt), and InputString
 
 #### Examples
 
@@ -24802,7 +24802,7 @@ Services a SIBAS-server request coming from the ND-500. Validates the SIBAS numb
 
 #### See Also
 
-[GetSIBASMessage](#305b-getsibasmessage-msibb), [AnswerSIBAS](#506b-answersibas-5sibmo)
+[GetSIBASMessage](#305b---getsibasmessage-msibb), [AnswerSIBAS](#506b---answersibas-5sibmo)
 
 #### Examples
 
@@ -24829,7 +24829,7 @@ Sets the priority for a process in the ND-500. The priorities vary from 0 to 255
 
 #### See Also
 
-[SetRTPriority](#110b-setrtpriority-prior)
+[SetRTPriority](#110b---setrtpriority-prior)
 
 #### Examples
 
@@ -24909,7 +24909,7 @@ Monitor call to the ND-500 swapper. Packs a swapper trap/function code into the 
 
 #### See Also
 
-[GetTrapReason](#505b-gettrapreason-gerrcod)
+[GetTrapReason](#505b---gettrapreason-gerrcod)
 
 #### Examples
 
@@ -24935,7 +24935,7 @@ ND-500 device I/O monitor call: outputs a prompt string to a terminal-class devi
 
 #### See Also
 
-[OutputString](#504b-outputstring-dvouts), [InputString](#503b-inputstring-dvinst)
+[OutputString](#504b---outputstring-dvouts), [InputString](#503b---inputstring-dvinst)
 
 #### Examples
 
@@ -24959,7 +24959,7 @@ ND-500 XMSG gateway (non-buffer convention). Provides the ND-500 side of the XMS
 
 #### See Also
 
-[XMSGFunction](#200b-xmsgfunction-xmsg), [XMSGCallB](#513b-xmsgcallb-b5xmsg)
+[XMSGFunction](#200b---xmsgfunction-xmsg), [XMSGCallB](#513b---xmsgcallb-b5xmsg)
 
 #### Examples
 
@@ -24983,7 +24983,7 @@ ND-500 XMSG gateway (buffer-carrying convention). Identical handler body to A5XM
 
 #### See Also
 
-[XMSGFunction](#200b-xmsgfunction-xmsg), [XMSGCallA](#512b-xmsgcalla-a5xmsg)
+[XMSGFunction](#200b---xmsgfunction-xmsg), [XMSGCallA](#512b---xmsgcalla-a5xmsg)
 
 #### Examples
 
@@ -25012,7 +25012,7 @@ Suspends the execution of an ND-500 program for a given time. The execution then
 
 #### See Also
 
-[TimeOut](#267b-timeout-tmout), [SuspendProgram](#104b-suspendprogram-hold), [WaitForRestart](#135b-waitforrestart-rtwt)
+[TimeOut](#267b---timeout-tmout), [SuspendProgram](#104b---suspendprogram-hold), [WaitForRestart](#135b---waitforrestart-rtwt)
 
 #### Examples
 
@@ -25098,7 +25098,7 @@ Fast disk transfer / event / start service for the ND-500. Provides eight functi
 
 #### See Also
 
-[DataTransfer](#131b-datatransfer-abstr), [AwaitTransfer](#431b-awaittransfer-mwaitf)
+[DataTransfer](#131b---datatransfer-abstr), [AwaitTransfer](#431b---awaittransfer-mwaitf)
 
 #### Examples
 

@@ -17,6 +17,7 @@ WHAT IT CHECKS
 Group 1, every markdown file. These are about the file being correct:
 
   LINK          a relative link pointing at a file that is not there
+  ANCHOR        a link to a heading in the same page (#like-this) that is not there
   ESCAPES       a relative link that climbs out of the repository root. It resolves on
                 the machine it was written on, where the other repository happens to sit
                 next door, and 404s for everybody else. Those belong in the text as plain
@@ -69,6 +70,7 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 from urllib.parse import unquote
 
 LINK = re.compile(r"(!?)\[([^\]]*)\]\(([^)]+)\)")
@@ -284,6 +286,60 @@ def check_abspaths(root, path, report, config):
                 ":" + str(n) + "  " + line.strip()[:100])
 
 
+def without_code_blocks(s):
+    """The text with every fenced code block blanked out, line numbers kept.
+
+    A fence closes on the same character, at least as long, with nothing after it. That is
+    why a ``` block can show a ```mermaid line inside a longer fence.
+    """
+    out = []
+    fence = None
+    for line in s.split("\n"):
+        m = re.match(r"^\s*(`{3,}|~{3,})(.*)$", line)
+        if fence is None:
+            if m and not (m.group(1)[0] == "`" and "`" in m.group(2)):
+                fence = m.group(1)
+                out.append("")
+            else:
+                out.append(line)
+            continue
+        if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) \
+                and not m.group(2).strip():
+            fence = None
+        out.append("")
+    return "\n".join(out)
+
+
+def page_anchors(s):
+    """Every name a #link in this page can jump to, the way GitHub makes them.
+
+    Lower case, punctuation and symbols dropped, each space one hyphen - never squeezed, so
+    "1B - InByte" is 1b---inbyte. A repeated heading gets -1, -2 and so on. An explicit
+    <a id="..."> or <a name="..."> counts too.
+    """
+    names = set(n.lower() for n in re.findall(r"<\w+\s[^>]*?\b(?:id|name)=[\"']([^\"']+)[\"']", s))
+    seen = {}
+    lines = without_code_blocks(s).split("\n")
+    texts = []
+    for n, line in enumerate(lines):
+        line = line.rstrip()
+        m = re.match(r"^ {0,3}#{1,6}[ \t]+(.*?)(?:[ \t]+#+)?$", line)
+        if m:
+            texts.append(m.group(1))
+        elif n and re.match(r"^ {0,3}(=+|-{2,})$", line) and lines[n - 1].strip():
+            texts.append(lines[n - 1].strip())      # a heading underlined with === or ---
+    for text in texts:
+        text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", text)
+        text = re.sub(r"<[^>]+>", "", text)
+        text = re.sub(r"[`*]", "", text).strip().lower()
+        name = "".join("-" if c == " " else c for c in text
+                       if c in "-_ " or c.isalnum() or unicodedata.category(c)[0] == "M")
+        count = seen.get(name, 0)
+        seen[name] = count + 1
+        names.add(name if count == 0 else name + "-" + str(count))
+    return names
+
+
 def check_links(root, path, report, config):
     s = io.open(path, encoding="utf-8", errors="replace").read()
 
@@ -297,7 +353,8 @@ def check_links(root, path, report, config):
     # uncommented by somebody one day.
     s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
     # Nothing inside a code block is a link either: "hooks[n](context)" is C#, not Markdown.
-    s = re.sub(r"^[ \t]*(```|~~~).*?^[ \t]*\1[ \t]*$", "", s, flags=re.S | re.M)
+    anchors = page_anchors(s)
+    s = without_code_blocks(s)
 
     base = os.path.dirname(path)
     rel = os.path.relpath(path, root)
@@ -313,7 +370,14 @@ def check_links(root, path, report, config):
             add(report, config, rel, "ALT-TEXT",
                 "image has no alt text  ->  " + target)
 
-        if target.startswith(("http://", "https://", "#", "mailto:")):
+        # A link to a heading in this same page. It looks fine in the source and does nothing
+        # when clicked, so nobody reports it: NDInsight had 2,600 dead ones (13 December 2026).
+        if target.startswith("#"):
+            checked += 1
+            if unquote(target[1:]).lower() not in anchors:
+                add(report, config, rel, "ANCHOR", "->  " + target)
+            continue
+        if target.startswith(("http://", "https://", "mailto:")):
             continue
         # [text](<path with spaces>) is valid Markdown; the brackets are not part of the path.
         if target.startswith("<") and target.endswith(">"):

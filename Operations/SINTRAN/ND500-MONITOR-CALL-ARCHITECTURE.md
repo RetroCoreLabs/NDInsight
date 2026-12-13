@@ -47,7 +47,7 @@
 3. [Complete Monitor Call Flow](#complete-monitor-call-flow)
 4. [MICFU and MCNO: Who Says What, and In Which Direction](#micfu-and-mcno-who-says-what-and-in-which-direction)
 5. [Memory Locations and Disassembly Guide](#memory-locations-and-disassembly-guide)
-6. [Message Buffer Structure](#message-buffer-structure)
+6. [Message Buffer Structure](#message-buffer-structure-in-5mpm)
 7. [Hardware: 3022/5015 Interface](#hardware-30225015-interface)
 8. [Detailed Examples](#detailed-examples)
 

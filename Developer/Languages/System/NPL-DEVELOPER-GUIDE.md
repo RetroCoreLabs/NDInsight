@@ -22,7 +22,7 @@
 4. [Subroutines & Memory Organization](#4-subroutines--memory-organization)
 5. [Control Flow](#5-control-flow)
 6. [Register Usage](#6-register-usage)
-7. [Global Memory Access](#7-global-memory-access)
+7. [Global Memory Access](#7-global-memory-access-b-and-x-registers)
 8. [Addressing Modes & Memory References](#8-addressing-modes--memory-references)
 9. [Arrays & Data Structures](#9-arrays--data-structures)
 10. [Compiler Directives](#10-compiler-directives)

@@ -11,15 +11,15 @@
 | Topic | Document | Key Information |
 |-------|----------|-----------------|
 | **Using SCSI storage** | [SCSI-STORAGE-UNDER-SINTRAN.md](SCSI-STORAGE-UNDER-SINTRAN.md) | Operator guide: names, IDs, sizes, setup, tapes, backup, optical, CD-ROM |
-| **Commands Overview** | [SCSI-Commands-Analysis.md](#scsi-commands-analysismd) | All 27 SCSI commands used |
-| **Optical Disks** | [SCSI-Optical-Commands-Addendum.md](#scsi-optical-commands-addendummd) | CCRWO recovery, WORM handling |
-| **Vendor Support** | [SCSI-INQUIRY-Analysis.md](#scsi-inquiry-analysismd) | No vendor restrictions! |
-| **C# Implementation** | [SCSI-C#-Implementation-Guide.md](#scsi-c-implementation-guidemd) | Interrupt handling, phase control |
-| **Driver Architecture** | [IP-P2-SCSI-DISK.md](#ip-p2-scsi-diskmd) | Complete disk driver reference |
-| **Streamer Driver** | [IP-P2-SCSI-DISK.md](#tape-streamer-section) | Tape/streamer documentation |
-| **Optical Driver** | [IP-P2-SCSI-OPDI.md](#ip-p2-scsi-opdimd) | Optical disk driver reference |
-| **Low-Level Protocol** | [IP-P2-SCSI-DRIV.md](#ip-p2-scsi-drivmd) | NCR 5386 protocol driver |
-| **Hardware Interface** | [SCSI-controller.md](#scsi-controllermd) | IOX registers, hardware specs |
+| **Commands Overview** | [SCSI-Commands-Analysis.md](SCSI-Commands-Analysis.md) | All 27 SCSI commands used |
+| **Optical Disks** | [SCSI-Optical-Commands-Addendum.md](SCSI-Optical-Commands-Addendum.md) | CCRWO recovery, WORM handling |
+| **Vendor Support** | [SCSI-INQUIRY-Analysis.md](SCSI-INQUIRY-Analysis.md) | No vendor restrictions! |
+| **C# Implementation** | [SCSI-C#-Implementation-Guide.md](SCSI-C%23-Implementation-Guide.md) | Interrupt handling, phase control |
+| **Driver Architecture** | [IP-P2-SCSI-DISK.md](IP-P2-SCSI-DISK.md) | Complete disk driver reference |
+| **Streamer Driver** | [IP-P2-SCSI-DISK.md](IP-P2-SCSI-DISK.md) | Tape/streamer documentation |
+| **Optical Driver** | [IP-P2-SCSI-OPDI.md](IP-P2-SCSI-OPDI.md) | Optical disk driver reference |
+| **Low-Level Protocol** | [IP-P2-SCSI-DRIV.md](IP-P2-SCSI-DRIV.md) | NCR 5386 protocol driver |
+| **Hardware Interface** | [SCSI-controller.md](SCSI-controller.md) | IOX registers, hardware specs |
 
 ---
 

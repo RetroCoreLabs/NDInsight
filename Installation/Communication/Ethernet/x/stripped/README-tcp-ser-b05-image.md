@@ -1,7 +1,7 @@
 # ND 211185 TCP/IP Gateway B05 - 68000 firmware image for Ghidra
 
 Built 2026-07-30. **Every source bank was checksum-verified before assembly** - see
-[verification](#verification) below. This is the DIX-2.0 image ND shipped for the ND-110063
+[verification](#provenance-and-verification) below. This is the DIX-2.0 image ND shipped for the ND-110063
 Ethernet II controller, the same board as the COSMOS ENCOS firmware.
 
 ## Files

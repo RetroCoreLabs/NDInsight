@@ -563,7 +563,7 @@ A:=100; T:=HDEV+WRTC; *EXR ST
 
 ## Content from: 01-HDLC-Hardware-Reference.md
 
-# HDLC Hardware Reference - COM5025 and X.21 Interface
+# <a name="part1-hardware"></a>HDLC Hardware Reference - COM5025 and X.21 Interface
 
 **Complete hardware specification for SINTRAN HDLC implementation**
 
@@ -647,7 +647,7 @@ FLAG | ADDRESS | CONTROL | DATA | CRC-16 | FLAG
 
 ---
 
-## X.21 Interface
+## <a name="part2-x21"></a>X.21 Interface
 
 ### X.21 Standard Overview
 
@@ -900,13 +900,13 @@ T:=HDEV+WTTC    % Set T register to register address
 
 ## Content from: 03-HDLC-DMA-Operations.md
 
-# HDLC DMA Operations
+# <a name="part1-dma"></a>HDLC DMA Operations
 
 **DMA descriptor structure and buffer management for SINTRAN HDLC**
 
 ---
 
-## DMA Descriptor LKEY Field Structure
+## <a name="part3-lkey"></a>DMA Descriptor LKEY Field Structure
 
 The LKEY field (16 bits) in DMA descriptors controls both buffer status and COM5025 chip operations:
 
@@ -995,7 +995,7 @@ Bits 7-0:   COM5025 register value (direct chip control)
 
 ## Content from: 04-HDLC-Interrupt-Handlers.md
 
-# HDLC Interrupt Handlers
+# <a name="part1-interrupts"></a>HDLC Interrupt Handlers
 
 **HIINT (Receive) and HOINT (Transmit) interrupt handler analysis**
 
@@ -1338,7 +1338,7 @@ XSSREC:
     11. Return data to caller
 ```
 
-## PAD Connection Protocol
+## <a name="part2-pad"></a>PAD Connection Protocol
 
 **PAD**: Packet Assembler/Disassembler - converts between async terminal and packet-switched network
 
@@ -1425,7 +1425,7 @@ CHECK_STATUS
 
 ## Content from: 06-HDLC-Emulator-Guide.md
 
-# HDLC Emulator Implementation Guide
+# <a name="part4-emulator"></a>HDLC Emulator Implementation Guide
 
 ## Summary: Your C# Implementation is Correct
 
@@ -1514,7 +1514,7 @@ ReceiverStatusBits enhancedRRTS =
 // This provides proper HX21S routing for X.25 protocol handling
 ```
 
-## Common Error Scenarios and Solutions
+## <a name="part5-errors"></a>Common Error Scenarios and Solutions
 
 ### Problem: Packets Being Retransmitted
 
@@ -1635,7 +1635,7 @@ public void HandleTransmitList()
 }
 ```
 
-## Testing Strategy
+## <a name="part4-testing"></a>Testing Strategy
 
 ### Validate Against SINTRAN Logic
 ```csharp
@@ -1686,7 +1686,7 @@ The SINTRAN HDLC implementation is robust and well-designed. Your emulation shou
 
 ## Deep Analysis: SINTRAN_COM5025_Interface_Deep_Analysis.md
 
-# SINTRAN to COM5025 Interface Deep Analysis
+# <a name="part3-com5025"></a>SINTRAN to COM5025 Interface Deep Analysis
 
 ## Overview
 
@@ -3133,7 +3133,7 @@ This comprehensive analysis shows that XSSDATA is the complete SINTRAN HDLC tran
 
 ## Deep Analysis: HIINT_Deep_Analysis.md
 
-# HIINT Deep Analysis - Complete Receiver Interrupt Handler Flow
+# <a name="part5-receiver"></a>HIINT Deep Analysis - Complete Receiver Interrupt Handler Flow
 
 ## Overview
 HIINT is the SINTRAN receiver interrupt handler (Line 104436) that processes all incoming HDLC frames. It performs critical status validation, buffer management, and packet processing with sophisticated error handling and state tracking.
@@ -3187,7 +3187,7 @@ Just as with transmission, the receiver DMA descriptor LKEY field contains **act
 % Full block with frame end: 001402₈ (Full block + REOM only)
 ```
 
-## WRTC Interrupt Enable Control - Critical Understanding
+## <a name="part3-interrupt-control"></a>WRTC Interrupt Enable Control - Critical Understanding
 
 ### How HIINT Gets Called - Interrupt Enable Analysis
 
@@ -4189,7 +4189,7 @@ The HIINT handler demonstrates sophisticated real-time interrupt processing with
 
 ## Deep Analysis: HOINT_Deep_Analysis.md
 
-# HOINT Deep Analysis - Complete Transmitter Interrupt Handler Flow
+# <a name="part5-transmitter"></a>HOINT Deep Analysis - Complete Transmitter Interrupt Handler Flow
 
 ## Overview
 HOINT is the SINTRAN transmitter interrupt handler (Line 104033) that processes transmission completion and error conditions. It implements sophisticated retry logic, error classification, and state management for reliable HDLC transmission.
@@ -5211,7 +5211,7 @@ INTERRUPT_ENTRY
 
 **Total Spurious Path**: ~40 CPU cycles
 
-## Debugging and Monitoring Strategies
+## <a name="part4-debugging"></a>Debugging and Monitoring Strategies
 
 ### Key Status Patterns to Monitor
 
@@ -6418,7 +6418,7 @@ These bits provide **granular completion status** allowing SINTRAN to manage com
 
 ## Deep Analysis: CRITICAL_CORRECTIONS_HX21S_and_KEY_Field.md
 
-# CRITICAL CORRECTIONS: HX21S Bit Testing and KEY Field Interpretation
+# <a name="part6-corrections"></a>CRITICAL CORRECTIONS: HX21S Bit Testing and KEY Field Interpretation
 
 ## BREAKTHROUGH DISCOVERIES
 
@@ -6505,7 +6505,7 @@ if ((rrts & 0x4000) != 0)  // Correct - tests bit 14 (X21S Clear)
 **Pattern Recognition:**
 SINTRAN constants ending in single digits are **bit position numbers**, not bitmasks!
 
-## Frame Boundary Detection (SOLVED)
+## <a name="part3-frame-boundaries"></a>Frame Boundary Detection (SOLVED)
 
 ### How SINTRAN Controls FrameEnd vs BlockEnd:
 
@@ -11103,7 +11103,7 @@ ReceiverStatusBits rrts = 0x0001;  // Only DataAvailable, no status/sync
 
 ## Technical Analysis: LAPB_vs_X25_Protocol_Handling.md
 
-# LAPB vs X.25 Protocol Handling in SINTRAN
+# <a name="part2-lapb"></a>LAPB vs X.25 Protocol Handling in SINTRAN
 
 ## Protocol Layer Analysis
 
@@ -14374,7 +14374,7 @@ For packet reception, you need to implement **RRTS (HDEV+10)** behavior, where s
 
 ## Trace/Debug Analysis: Analyzing_Traffic_100_to_102.md
 
-# Analyzing Traffic 100 to 102
+# <a name="part6-traces"></a>Analyzing Traffic 100 to 102
 
 ## Frame-by-Frame Analysis of Long Frames (>4 bytes)
 
@@ -14466,7 +14466,7 @@ For packet reception, you need to implement **RRTS (HDEV+10)** behavior, where s
 - **P/F = 0:** Poll/Final bit not set
 - **N(R) = 3:** Receive sequence number = 3
 
-## X.25 Packet Layer Analysis
+## <a name="part2-x25"></a>X.25 Packet Layer Analysis
 
 ### X.25 Header (Bytes 2-4): 21 13 00
 **Byte 2 (0x21):** GFI + Logical Channel Group
@@ -17228,7 +17228,7 @@ The SINTRAN system may be using **Permanent Virtual Circuits (PVCs)** configured
 
 ## Trace/Debug Analysis: Final_HDLC_Bug_Analysis.md
 
-# Final HDLC Bug Analysis - With Actual Constants
+# <a name="part6-bugs"></a>Final HDLC Bug Analysis - With Actual Constants
 
 ## Critical Constants (Octal → Hex → Binary)
 

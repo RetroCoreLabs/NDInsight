@@ -7,7 +7,7 @@
 >   run, with SINTRAN output distinguished from emulator artifacts).
 > - **[TOOL]** `ndtool` (the NDFS disk-image tool) for inspecting images.
 >
-> Nothing here is assumed. Open items are listed under [TODO](#todo).
+> Nothing here is assumed. Open items are listed under [TODO](#todo-validate-via-doc--npl-source--ndtool--ask).
 
 ---
 

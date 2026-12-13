@@ -41,10 +41,11 @@ def make_anchor(octal, name, short_names=None):
     anchor = f"{octal.lower()}---{name.lower()}"
     if short_names and len(short_names) > 0:
         anchor += f"-{short_names[0].lower()}"
-    # Replace spaces and special chars with hyphens
-    anchor = re.sub(r'[^a-z0-9-]', '-', anchor)
-    anchor = re.sub(r'-+', '-', anchor)  # Remove consecutive hyphens
-    return anchor.strip('-')
+    # GitHub and the docs site turn the heading '1B - InByte (INBT)' into '1b---inbyte-inbt':
+    # punctuation is dropped and every space becomes one hyphen. The three hyphens must stay;
+    # squeezing them to one made every link in the page dead (found 2026-12-13).
+    anchor = anchor.replace(' ', '-')
+    return re.sub(r'[^\w-]', '', anchor)
 
 # Build reference map for linking
 anchor_map = {}

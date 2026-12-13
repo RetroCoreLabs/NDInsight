@@ -17,7 +17,7 @@
 5. [PCR Format and Meaning](#5-pcr-format-and-meaning)
 6. [Context Switch Examples](#6-context-switch-examples)
 7. [PIT Selection Logic](#7-pit-selection-logic)
-8. [C# Implementation](#8-csharp-implementation)
+8. [C# Implementation](#8-c-implementation)
 
 ---
 

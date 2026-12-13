@@ -36,7 +36,7 @@
 - [Control Instructions](#control-instructions)
 - [Decimal Instructions](#decimal-instructions)
 - [Execute](#execute)
-- [Floating Conversion (Standard Format)](#floating-conversion-(standard-format))
+- [Floating Conversion (Standard Format)](#floating-conversion-standard-format)
 - [Input and Output](#input-and-output)
 - [Inter-level Instructions](#inter-level-instructions)
 - [Interrupt Control Instructions](#interrupt-control-instructions)
@@ -57,7 +57,7 @@
 - [Skip Instruction](#skip-instruction)
 - [Stack Operations](#stack-operations)
 - [Standard Floating Instructions](#standard-floating-instructions)
-- [System/CPU Information](#system/cpu-information)
+- [System/CPU Information](#systemcpu-information)
 - [Undocumented Instructions](#undocumented-instructions)
 - [Word Block Instructions](#word-block-instructions)
 
@@ -341,6 +341,8 @@ Shift instructions
 --------------------------------------------------------------------------------
 
 ================================================================================
+<a id="addressing-modes"></a>
+
 ## 🏠 Addressing Modes
 ================================================================================
 

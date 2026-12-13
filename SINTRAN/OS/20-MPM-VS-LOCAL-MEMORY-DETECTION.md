@@ -17,7 +17,7 @@
 6. [Can MPM and Local Memory Intermingle?](#6-can-mpm-and-local-memory-intermingle)
 7. [SINTRAN L Symbol Analysis](#7-sintran-l-symbol-analysis)
 8. [How 5MBBANK and ADRZERO Control 5MPM Location](#8-how-5mbbank-and-adrzero-control-5mpm-location)
-9. [Typical 5MPM Configuration](#9-typical-5mpm-configuration)
+9. [Typical 5MPM Configuration](#11-typical-5mpm-configuration)
 10. [Multiple MPM Sources](#10-multiple-mpm-sources)
 11. [Summary](#11-summary)
 12. [MPM5 Hardware Configuration Details](#12-mpm5-hardware-configuration-details)
@@ -25,7 +25,7 @@
     - 12.2 MFbus and Octobus (ND-5000 Communication)
     - 12.3 Bit 31 Behavior
     - 12.4-12.8 Address Translation, Windows, Defaults
-13. [References](#13-references)
+13. [References](#15-references)
 
 ---
 

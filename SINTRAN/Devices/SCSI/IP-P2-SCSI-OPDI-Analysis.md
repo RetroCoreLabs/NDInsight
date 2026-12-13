@@ -14,7 +14,7 @@
 2. [Main Subroutines](#main-subroutines)
 3. [Operation Type Control Words](#operation-type-control-words)
 4. [Status Flags and Symbols](#status-flags-and-symbols)
-5. [Write Recovery Mechanism](#write-recovery-mechanism)
+5. [Write Recovery Mechanism](#write-recovery-mechanism-4srwo)
 6. [Error Handling](#error-handling)
 7. [Differences from Magnetic Disk Driver](#differences-from-magnetic-disk-driver)
 

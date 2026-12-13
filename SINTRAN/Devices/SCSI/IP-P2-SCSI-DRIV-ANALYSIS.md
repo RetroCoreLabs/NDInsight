@@ -10,8 +10,8 @@
 
 1. [Symbol Definitions](#symbol-definitions)
 2. [Entry Points](#entry-points)
-3. [Main APIs/Subroutines](#main-apis-subroutines)
-4. [Interrupt Flow (SCINT)](#interrupt-flow-scint)
+3. [Main APIs/Subroutines](#main-apissubroutines)
+4. [Interrupt Flow (SCINT)](#interrupt-flow-summary)
 5. [Phase Handlers](#phase-handlers)
 6. [Support Routines](#support-routines)
 7. [Error Handling](#error-handling)

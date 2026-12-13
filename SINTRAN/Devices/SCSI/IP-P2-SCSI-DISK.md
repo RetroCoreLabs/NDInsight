@@ -8,14 +8,14 @@
 
 ## Table of Contents
 
-1. [Overview](#overview)
-2. [Complete Function Reference](#complete-function-reference)
-3. [Operation Type Control Words](#operation-type-control-words)
-4. [Status Mapping](#status-mapping)
-5. [Elevator Algorithm (DSORT)](#elevator-algorithm-dsort)
-6. [Data Structures](#data-structures)
-7. [Error Handling](#error-handling)
-8. [Mermaid Diagrams](#mermaid-diagrams)
+1. [Overview](#1-overview)
+2. [Complete Function Reference](#2-complete-function-reference)
+3. [Operation Type Control Words](#3-operation-type-control-words)
+4. [Status Mapping](#4-status-mapping)
+5. [Elevator Algorithm (DSORT)](#5-elevator-algorithm-dsort)
+6. [Data Structures](#6-data-structures)
+7. [Error Handling](#7-error-handling)
+8. [Mermaid Diagrams](#8-mermaid-diagrams)
 
 ---
 

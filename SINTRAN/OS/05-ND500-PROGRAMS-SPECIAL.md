@@ -18,7 +18,7 @@
 6. [Special Monitor Calls](#6-special-monitor-calls)
 7. [Memory Management](#7-memory-management)
 8. [Process States](#8-process-states)
-9. [C# Implementation](#9-csharp-implementation)
+9. [C# Implementation](#9-c-implementation)
 
 ---
 
