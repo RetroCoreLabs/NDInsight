@@ -153,8 +153,52 @@ number is stored in word 60 and in B-171 (011470-011471); another number: status
 XSGNI's status 33B with no parameter, XSNAM's and XSDRN's status 33B at their start, all mean "no local
 system defined".
 
-## 4. Open
+## 5. Routines 020246, 021111, 021150, 021216, 017663 and word 1 bit 2 [V unless marked]
 
-- [OPEN] What 020246 looks up (the clearing branch's row), and 021216, 017663, 021111, 021150.
+Same image, same disassembly (2026-12-13). Displacements are P-relative; `I ,X` is the word at P+d
+plus X.
+
+**020246 - the row with the name in parameter 1.** L kept in 020245. X := request (B-163), T := 1, call
+110217 (pool 020262). Normal return (no parameter 1): `SAA 6`, answered through 002543 (status 6, XRMMP).
+Skip return: call 017663 (pool 020263), X := 0, call 021111 (pool 020264), back through 020245 with X =
+the row or 0.
+
+**017663 - the name parameter copied to 023566.** Its pool word 017746 is 023566, the buffer 021111 and
+021150 compare and copy from. X := A on entry (017663); when the word at X is not above 0 (`SKP IF 0 LST SA`, 017672-017674) the answer is status 5 (017675-017676).
+The length handling (017677-017744) was read only far enough to see the copy loop; [OPEN] which word
+holds the length.
+
+**021111 - find a row by name.** X = 0 starts at the list head (`LDX 26` = M[021141] = 000102); a row is
+followed through word 0. For each row the words from row + 5 (`ADD 23` = M[021142] = 5, kept in 021107)
+are compared with 023566 for the count in M[M[021143]] = M[120514]; all equal: X := the row, EXIT; word
+0 = 0: X := 0, EXIT. X not 0 on entry starts after that row.
+
+**021150 - make a row.** L kept in 021144. Calls 132626 (pool 021211) with X = 115 - B; normal return:
+status 37B (021206-021207, answered through 021214 = 021677). Skip: the new row is linked at the head of
+the list at B-136 (`LDT ,B -136; STT ,X 0; STX ,B -136`), the name copied from 023566 to row + 5 for the
+count in M[120514], words 1, 2, 3, 4 := 0, back with X = the row (X = 0 when 132626 gave 0).
+
+**021216 - drop a row no longer marked.** X := B-137. Word 1 bit 0 set: back at once (021222-021223,
+021256). Bit 0 clear: D := words 3-4, call 015226 (pool 021261) [OPEN: what it checks]. Its skip return
+(021227-021231): word 2 := 5 and a jump through 021262 [OPEN]. Its normal return: the list from 000102 is
+walked for the word 0 that points at the row (021232-021244; not found: status 40B, 021241); that word 0
+:= the row's word 0 (the row unlinked), B-137 := 0, call 132661 (pool 021266) with X = 115 - B.
+
+**The list head.** 021150 links rows at B-136; 021111 and 021216 walk from address 000102 through word 0.
+Both are the same list only if B-136 is 000102 (B = 000240); B was not read [OPEN].
+
+**Word 1 bit 2.** Set by 017775 (020054-020060) on a row it makes when its entry A is not 0: XSDRN always
+(A = 1), XSCRS when its parameter 3 is given and not 0. In 017775's duplicate check (020026-020045) a row
+with the same name is status 3 (XRDDF), except a row with bit 2 clear when the entry A is 0: that one is
+passed over and the search goes on (021111 from that row). 020123's normal return starts the search again
+from the head (020034). So two rows may carry one name only when neither asked for bit 2.
+
+**XSDRN without parameter 2** (005722-005725 normal return -> 005777 -> 020246): no parameter 1, status 6;
+no row with that name, status 2 (006000-006004); a row: word 1 bit 0 := 0, 021216 called, status 0
+(006005-006012). ndmonlib answers the first two (`serve_drn`); the third stops by name until 015226 is read.
+
+## 6. Open
+
+- [OPEN] 015226 (what 021216 checks before it frees a row), B (whether B-136 is 000102), 017663's length word.
 - [OPEN] What 110217, 017616, 020123 and 017527 do (parameter read, key conversion, the retry).
 - [OPEN] What the start-up write at 001653 stores (the routines 001714-001716 before it were not read).
