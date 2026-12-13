@@ -40,10 +40,11 @@ All run in page table 12 (MPIT, image `026-S3IMPIT`), except level 11 on L07 and
    B-1 and gives up the level.
 2. At an interrupt the level wakes and reads the device's **ident code** with an `IDENT` instruction. On K05 the level 11
    code calls a separate routine for this (`151446`).
-3. The code minus 1 is the index in the level's **ident table**. The word there is the device block, and goes to B. A value of 0 means
-   that no device has the code.
-4. Codes above the table size are looked up in a list of pairs (code, block) right after the table. It ends with `177777`.
-   SCSI is found here.
+3. The code minus 1 is the index in the level's **ident table**. The word there is the device block, and goes to B. If the word is 0,
+   the code is looked up in the list of step 4.
+4. Codes above the table size are looked up in the level's own list of pairs (code, block): `ITE10`, `ITE11`, `ITE12` or
+   `ITE13`. It ends with `177777`, and pairs with code 0 are empty. SCSI is found in `ITE11`. A code that is not there
+   either goes to the error path. The lists do not always follow their own table in memory: `ITE10` lies after `ITB12`.
 5. `JMP I ,B -1` goes to the address in B-1. For a device found in the table this is the address in section 1.
    For a device found in the list it is the second address below. There A holds the code minus 1.
 
@@ -53,6 +54,10 @@ All run in page table 12 (MPIT, image `026-S3IMPIT`), except level 11 on L07 and
 | `ID11` / table `ITB11` / size | 027515 / 145513 / 22 | 032002 / 077637 / 22 | 032002 / 077425 / 22 |
 | `ID12` / table `ITB12` / size | 027561 / 145535 / 156 | 033613 / 153563 / 205 | 034021 / 156101 / 156 |
 | `ID13` / table `ITB13` / size | 027612 / 146044 / 156 | 033666 / 154075 / 205 | 034075 / 156334 / 156 |
+| List `ITE10` | 145713 | 153770 | 156257 |
+| List `ITE11` | 145727 | 077661 | 077447 |
+| List `ITE12` | 145763 | 154012 | 156275 |
+| List `ITE13` (empty on disk) | 146035 | 154066 | 156325 |
 | Second jump (list), level 10, 12, 13 | 027735 | 033774 | 034204 |
 | Second jump (list), level 11 | 027735 | 032101 | 032101 |
 
@@ -69,7 +74,7 @@ to `001655` and `001754`; on the running machine it points to `075306` and `0754
 | Terminal 5 input, `DT05R` | 12 | 44 | 024502 | 053635 | 060051 |
 | Disk (SMD), `BIGDI` | 11 | 17 | 012675 | 031550 | 036465 |
 | Floppy 1, `FDID1` | 11 | 21 | 021604 | 050615 | 055316 |
-| SCSI 1, `SCSI1` | 11 | 140440 | 034036, not in the table | 046530 | 053164 |
+| SCSI 1, `SCSI1` | 11 | 140440 | 034036 | 046530 | 053164 |
 | HDLC 1 output, `HDOF1` | 12 | 150 | 045124 | 075306 | 103054 |
 | HDLC 1 input, `HDIF1` | 13 | 150 | 045266 | 075450 | 103216 |
 | Clock, `CLCFI` | 13 | 1 | 010662 | 042400 | 046744 |
@@ -86,8 +91,8 @@ All of it is in `026-S3IMPIT`.
 |---|---|---|---|---|---|
 | Waits for a request, then picks the routine | `HDSTA` | 062066 | 103636 | 104614 | 12 or 13 |
 | Request 0 and 3: reset the card | `SMCLEAR` | 063364 | 105133 | 106111 | |
-| Request 1: data. Goes to the address in B+73 | | 062143 | 103713 | 104671 | |
-| Request 2: reset one direction. Goes to the address in B+72 | `TRASET` send | 063640 | 105406 | 106364 | 12 |
+| Request 1: data. Jumps to the address in B+73 | | 062143 | 103713 | 104671 | |
+| Request 2: reset one direction. Calls the address in B+72 | `TRASET` send | 063640 | 105406 | 106364 | 12 |
 | | `RECSET` receive | 063665 | 105433 | 106411 | 13 |
 | Request 4: **set up the card** | `HDSIN` | 063460 | 105227 | 106205 | |
 | Request 5: status | `SPSTA` | 063757 | 105525 | 106503 | |
@@ -120,7 +125,8 @@ Breakpoints for HDLC 1 on L07:
 ## 6. Finding any other device
 
 1. Find the level and the ident code of the card.
-2. Read the word at table + code - 1 on the **running** machine: `ispace:<address>@<level>`. This is the block.
+2. Read the word at table + code - 1 on the **running** machine: `ispace:<address>@<level>`. This is the block. If the code is
+   larger than the table, find it in the level's `ITE` list instead, and use the second jump address for the breakpoint.
 3. Set the breakpoint of section 1 with that block as B.
 4. At the stop, read B-1. That is the driver address. Disassemble there.
 
