@@ -179,13 +179,37 @@ the list at B-136 (`LDT ,B -136; STT ,X 0; STX ,B -136`), the name copied from 0
 count in M[120514], words 1, 2, 3, 4 := 0, back with X = the row (X = 0 when 132626 gave 0).
 
 **021216 - drop a row no longer marked.** X := B-137. Word 1 bit 0 set: back at once (021222-021223,
-021256). Bit 0 clear: D := words 3-4, call 015226 (pool 021261) [OPEN: what it checks]. Its skip return
-(021227-021231): word 2 := 5 and a jump through 021262 [OPEN]. Its normal return: the list from 000102 is
-walked for the word 0 that points at the row (021232-021244; not found: status 40B, 021241); that word 0
-:= the row's word 0 (the row unlinked), B-137 := 0, call 132661 (pool 021266) with X = 115 - B.
+021256). Bit 0 clear: A D := words 3-4 (the key), call 015226 (pool 021261). Its skip return
+(021227-021231): word 2 := 5, then `JPL I` through 021262 = 137302, a routine outside this segment (not
+read); when that comes back to its L (021232) the row is unlinked as below [what 137302 does, and whether
+it comes back there, OPEN]. Its normal return (021226 `JMP 4`): the list from 000102 is walked for the
+word 0 that points at the row (021232-021244; not found: status 40B, 021241); that word 0 := the row's
+word 0 (the row unlinked), B-137 := 0, call 132661 (pool 021266) with X = 115 - B (so `,X ,B` reaches
+000115).
 
-**The list head.** 021150 links rows at B-136; 021111 and 021216 walk from address 000102 through word 0.
-Both are the same list only if B-136 is 000102 (B = 000240); B was not read [OPEN].
+**015226 - is the key held by a record of the table at B-166 words 42-43.** [V, read 2026-12-13]
+
+| Address | What it does |
+|---|---|
+| 015226 | `STD -3`: the key (A, D) to 015223-015224 |
+| 015227-015232 | X := the word at B-166; 015225 := its word 43 (the end); X := its word 42 (the first record) |
+| 015233-015235 | X not below the end (`SKP IF DX MLST ST`): `JMP` to 015255 `EXIT`, the normal return - no record holds the key |
+| 015236-015243 | T := record word 1, A D := record words 25-26; on to the next record unless bit 17B and bit 15B of word 1 are both set (`BSKP ONE 170 DT`, `BSKP ONE 150 DT`) |
+| 015244-015251 | on to the next record unless words 25-26 equal the key (`SKP IF DA EQL ST`, `SKP IF DD EQL ST` against 015223, 015224) |
+| 015252 | `RADD AD1 CLD SL DP`: P := L + 1, the skip return - a record with both bits holds the key |
+| 015253-015254 | X := X + 76B (records of 76B words), back to 015233 |
+
+The records' meaning is not read: 014203-014206 fills one (B-132 := X, its words 25-26 := the double word at 014077-014100, `LDD -106; STD ,X 25`), and
+015676-015705 takes words 28 and 26 shifted right 7 (`LDD ,X 27; COPY SD DA; SHA ZIN SHR 7` and the
+same for 25). [OPEN]
+
+**B is 000240, so B-136 is 000102: the two lists are one.** [V] At start-up 001626-001627 `LDA 60;
+COPY SA DB` loads B from 001706 = 000240. Code that uses B-166 as its base sets B back from a word that
+holds 000240 (015462-015466 `LDA ,B -166; COPY SA DB` ... `LDT 40; COPY ST DB`, 015525 = 000240). On
+lane 2 (SINTRAN III VSX/500 L, nd-lang `tools/image/lane2-commands/DRN1.cmds`, guest MON trace) every
+MON 200B XROUT made while it served an XSDRN letter showed B=000240 (XFREA at P=002631 with L=002502,
+the dispatch, then the answer's XFWRI at P=002560). So 021150 (linking at B-136) and 021111, 021216
+(walking from 000102) use the same head.
 
 **Word 1 bit 2.** Set by 017775 (020054-020060) on a row it makes when its entry A is not 0: XSDRN always
 (A = 1), XSCRS when its parameter 3 is given and not 0. In 017775's duplicate check (020026-020045) a row
@@ -199,6 +223,7 @@ no row with that name, status 2 (006000-006004); a row: word 1 bit 0 := 0, 02121
 
 ## 6. Open
 
-- [OPEN] 015226 (what 021216 checks before it frees a row), B (whether B-136 is 000102), 017663's length word.
+- [OPEN] What the 76B-word records of B-166 words 42-43 are (015226 looks in them), what 137302 does,
+  017663's length word.
 - [OPEN] What 110217, 017616, 020123 and 017527 do (parameter read, key conversion, the retry).
 - [OPEN] What the start-up write at 001653 stores (the routines 001714-001716 before it were not read).
