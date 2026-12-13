@@ -3,7 +3,7 @@
 How SINTRAN finds the driver when a terminal, disk, floppy or HDLC card interrupts, where that code is
 in each version, and the breakpoint that stops on **one** device and nothing else.
 
-All numbers are octal unless marked otherwise. Read from the carved images and tested on running K05 and L07 systems
+All numbers are octal unless marked otherwise. Read from the carved images and tested on running systems
 (section 7). The same for monitor calls is in [document 35](35-MON-CALL-LEVEL-AND-PAGE-TABLE.md).
 
 ## 1. The short answer
@@ -152,9 +152,24 @@ The HDLC routines of section 5, caught on K05 while an XMSG link started (condit
 | `XSSND` 062562, `HOINT` 062464 | 12 | 045124 (output) |
 | `XSSDATA` 062266, `HDREC` 062622 | no stop in 120 seconds (decimal), same run | |
 
+The ident tables, the lists and the word at B-1 of every device were also read on running K05, L07 and M06 systems, at rest
+and with one HDLC card fitted. No code appeared that is not in the disk tables. Codes of cards that are not fitted were cleared.
+Only HDLC had another block than on disk: the blocks in section 4, in all three versions. Drivers found at B-1:
+
+| Device | K05 | L07 | M06 |
+|---|---|---|---|
+| Terminal 1 input (`TYENT`) | 036720 | 055011 | 055265 |
+| Terminal 1 output | 041153 | 057066 | 057321 |
+| Disk: SMD `BIGDI`, code 17, on K05 and L07; Winchester `WIGDI`, code 1, on M06 | 044665 | 056463 | 056143 |
+| Clock | 045675 | 071153 | 071766 |
+| HDLC 1 output / input | 062067 / 063067 | 103637 / 104636 | 104615 / 105614 |
+
+Terminal 1 output and the L07 disk have another address here than in the first table: those drivers wait in more than one place.
+
 Breakpoints that must **not** fire did not: the disk address on level 12, `TYENT` with the block of terminal 5 while
 terminal 1 was used, and `HIINT` on level 12 in the run that caught packets on level 13.
 
 **Not tested live:** HDLC traffic on L07, because XMSG could not be started on that disk. The L07 ident tables were read live with an HDLC card
-fitted, and B-1 of both blocks was as described. M06 is read from the carved images only, as are the SCSI entries,
+fitted, and B-1 of both blocks was as described. On M06 no breakpoint was tried, only the tables were read. Read from
+the carved images only: the SCSI entries,
 `SPSTA`, `TRASET`, `RECSET` and the body of `XSSDATA` and `HDREC`.
