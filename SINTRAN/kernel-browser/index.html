@@ -29,6 +29,7 @@ main { flex:1; min-height:0; display:flex; }
 #right { flex:1; min-width:0; display:flex; } .pane { flex:1; min-width:0; overflow:auto; padding:10px; background:var(--panel); } .pane + .pane { border-left:1px solid var(--line); }
 .note { margin:6px 0; padding:6px 8px; font:13px system-ui,sans-serif; background:var(--warn); border:1px solid var(--warnline); border-radius:4px; white-space:normal; }
 .code { font:13px/1.45 var(--mono); white-space:pre; } .ln .a,.ln .w,.skip { color:var(--dim); } .dim { color:var(--dim); margin:4px 0; } .lab { color:var(--link); font-weight:600; } .diff { background:var(--diff); }
+.two { margin-bottom:10px; } .two table { border-collapse:collapse; font-size:13px; } .two td { border-bottom:1px solid var(--line); padding:3px 8px 3px 4px; vertical-align:top; overflow-wrap:anywhere; } .two td:first-child { color:var(--dim); white-space:nowrap; }
 .lk { border:0; padding:0; background:none; color:var(--link); text-decoration:underline; font:inherit; }
 @media (max-width:800px) { body { height:auto; } main,#right { flex-direction:column; } #left { width:100%; border-right:0; } #list { max-height:40vh; } #meta { height:auto; } .pane + .pane { border-left:0; border-top:1px solid var(--line); } }
 </style>
@@ -36,7 +37,7 @@ main { flex:1; min-height:0; display:flex; }
 <body>
 <header>
   <h1>SINTRAN III kernel browser</h1>
-  <span role="group" aria-label="What to list"><button data-mode="mon">Monitor calls</button> <button data-mode="int">Device interrupts</button> <button data-mode="rt">Routines</button> <button data-mode="sym">Symbols</button></span>
+  <span role="group" aria-label="What to list"><button data-mode="mon">Monitor calls</button> <button data-mode="int">Device interrupts</button> <button data-mode="rt">Routines</button> <button data-mode="sym">Symbols</button> <button data-mode="prog">Programs</button> <button data-mode="dev">Device numbers</button> <button data-mode="cmd">Commands</button> <button data-mode="err">Error texts</button> <button data-mode="seg">Segments</button> <button data-mode="name">Field names</button></span>
   <label>Version <select id="ver"></select></label>
   <label>Compare with <select id="cmp"></select></label>
   <label><input type="checkbox" id="other"> Show words not reached</label>
@@ -70,6 +71,66 @@ function load(v) {
     return d;
   }).catch(e => { delete cache[v]; throw e; });
 }
+// The lists of programs, device numbers, commands, error texts, segments and field names are in a small file of their own, read when one of them is opened.
+const SYS = ['prog', 'dev', 'cmd', 'err', 'seg', 'name'], isSys = () => SYS.includes(st.m);
+function loadSys(v) {
+  return cache[v + 's'] ??= fetch('sintran-' + v + '-system.json').then(r => {
+    if (!r.ok) throw new Error('The system data file for ' + v + ' could not be read (' + r.status + ').');
+    return r.json();
+  }).then(s => { s.by = {}; for (const m of SYS) { const b = s.by[m] = new Map(); for (const x of entries(s, m)) { const k = x.k; for (let i = 2; b.has(x.k); i++) x.k = k + ' (' + i + ')'; b.set(x.k, x); } } return s; }).catch(e => { delete cache[v + 's']; throw e; });
+}
+const short = x => String(x ?? '').replace(/^0+(?=.)/, ''), num = (w, sh, n) => (parseInt(w, 8) >> sh & n).toString(8);
+const devName = b => { for (const n of uniq(b)) { if (DEVICES[n]) return DEVICES[n]; if (/^DT\d\d[RW]$/.test(n)) return 'Terminal'; if (/^H[DIO]/.test(n) && /^H(D[IO]F|[IO]F)\d/.test(n)) return 'HDLC'; } return ''; };
+// Keys are names or numbers that mean the same in every version, so an entry stays chosen when the version changes.
+function entries(s, m) {
+  if (m === 'prog') return s.rt_programs.map(p => ({ k:p.names?.[0] ? uniq(p.names)[0] : 'record ' + p.record, n:p.names?.[0] ? uniq(p.names).slice(0, 2).join(' ') : 'no name', t:p.words[8] === '000000' ? 'no start address' : 'start ' + p.words[8], s:'priority ' + short(p.words[2]), h:p.address, o:p }));
+  if (m === 'dev') return s.devices.map(x => ({ k:x.device, t:devName([...(x.input_block_names || []), ...(x.output_block_names || [])]), s:uniq([...(x.input_block_names || []), ...(x.output_block_names || [])]).slice(0, 3).join(' '), h:(x.input_block || '') + ' ' + (x.output_block || ''), o:x }));
+  if (m === 'cmd') return [...s.commands.map(c => ({ k:c.name || 'entry ' + c.index, n:c.name || 'no name', t:'', s:'', h:c.routine || '', o:c })), ...s.service_commands.map(c => ({ k:'service ' + (c.name || 'entry ' + c.index), n:c.name || 'no name', t:'', s:'service program', h:c.words[2], o:c, service:true }))];
+  if (m === 'err') return s.error_texts.map(x => ({ k:x.index, n:short(x.index), t:x.text, s:'', h:'', o:x }));
+  if (m === 'seg') return s.segments.map(x => ({ k:x.number, t:x.disk_name || 'no name on the disk', s:x.disk_pages + ' pages', h:(x.carved_file || '') + ' ' + x.disk_base, o:x }));
+  return [...s.field_names.map(x => ({ k:x.name, n:x.name, t:'', s:'word ' + x.offset, h:'field', o:x })), ...s.kernel_variables.map(x => ({ k:'variable ' + x.name, n:x.name, t:'', s:'kernel variable at ' + x.address, h:'', o:x, variable:true }))];
+}
+// The routine in the big file that belongs to an entry: a program's first instruction, a command's routine, a device's driver.
+function sysRoutine(d, x) {
+  if (!x) return null;
+  const at = (a, seg) => (d.byStart.get(a) || []).find(r => r.decoded && r.segment === seg) || null, o = x.o;
+  if (st.m === 'prog') { const pt = num(o.words[14], 11, 15); return at(o.words[8], { 4:'006-S3FS', 10:'025-S3IRPIT', 12:'026-S3IMPIT' }[pt]) || (o.start_routine && at(o.start_routine.start, o.start_routine.segment)); }
+  if (st.m === 'cmd') return (o.routine_targets || []).map(q => at(q.start, q.segment)).find(Boolean) || null;
+  if (st.m === 'dev') { const i = [...(o.input_interrupts || []), ...(o.output_interrupts || [])].map(q => findInt(d, q.level + '.' + q.code)).find(Boolean); return i ? driver(d, i) : null; }
+  return null;
+}
+const jump = (m, k, text) => '<button class="lk" data-m="' + m + '" data-a="' + esc(k) + '">' + esc(text) + '</button>';
+function sysMeta(d, s, v) {
+  const x = s.by[st.m].get(st.k); if (!x) return '<div class="note">This entry is not in ' + v + '.</div>';
+  const rows = [], o = x.o, add = (k, q) => { if (q != null && q !== '') rows.push('<tr><td>' + k + '</td><td>' + q + '</td></tr>'); }, names = a => esc(uniq(a).slice(0, 8).join(' '));
+  let title = x.n || x.k, tail = '';
+  if (st.m === 'prog') {
+    const w = o.words, r = sysRoutine(d, x), back = parseInt(w[1], 8) & 1;
+    title = 'Program ' + (o.names?.[0] ? uniq(o.names).join(', ') : o.address); add('Description at', esc(o.address)); add('Kind', back ? 'Background program (terminal or batch)' : 'RT program');
+    add('Start address', (r ? link(d, r.start, r.segment, w[8]) : w[8]) + ' ' + esc((d.symAt.get(w[8]) || []).slice(0, 2).join(' '))); add('Initial priority', short(w[2])); add('Initial segments', short(w[9]) + ' and ' + (back && w[10] === '000000' ? 'one that SINTRAN sets at start' : short(w[10])));
+    add('Page table', num(w[14], 11, 15) + ', data ' + num(w[14], 7, 15)); add('Ring', num(w[14], 0, 3)); add('All words', '<code>' + w.join(' ') + '</code>');
+    tail = '<p>This is the description on the disk, before the program has run. Names come from the symbol list by address, so one address can have several.</p>';
+  } else if (st.m === 'dev') {
+    title = 'Device number ' + short(o.device) + (x.t ? ': ' + x.t : ''); const b = (n, blk, nm, ints) => { add(n + ' block', blk && blk !== '000000' ? esc(blk) + ' ' + names(nm) : 'none'); if (ints?.length) add(n + ' interrupt', ints.map(q => jump('int', q.level + '.' + q.code, 'level ' + q.level + ', code ' + short(q.code))).join('<br>')); };
+    b('Input', o.input_block, o.input_block_names, o.input_interrupts); b('Output', o.output_block, o.output_block_names, o.output_interrupts);
+    tail = '<p>Read from the disk. SINTRAN changes some entries at start, for example HDLC.</p>';
+  } else if (st.m === 'cmd') {
+    const r = sysRoutine(d, x), a = o.routine || o.words[2]; title = (x.service ? 'Service command ' : 'Command ') + (o.name || '(no name)');
+    add('Routine', (r ? link(d, r.start, r.segment, a) : esc(a)) + ' ' + names(o.routine_names)); add('Table entry', esc(o.address)); add('All words', '<code>' + o.words.join(' ') + '</code>');
+  } else if (st.m === 'err') {
+    const n = parseInt(o.index, 8), known = n >= 0o21 && n <= 0o377; title = known ? 'Error code ' + short(o.index) : 'Error text ' + short(o.index);
+    add('Text', esc(o.text)); add(known ? 'Error code' : 'Place in table', short(o.index) + ' octal, ' + n + ' decimal'); add('Text at', esc(o.text_address));
+    if (!known) tail = '<div class="note">For this part of the table the error code that gives the text is not known. From 21 to 377 (octal) the place is the code: checked against the manual of monitor calls.</div>';
+  } else if (st.m === 'seg') {
+    title = 'Segment ' + short(o.number) + ' ' + (o.disk_name || ''); add('Name on the disk', esc(o.disk_name) || 'none'); add('Start address', esc(o.disk_base)); add('Length', o.disk_pages + ' pages (decimal) of 2000 words (octal)'); add('First disk page', o.disk_page + ' (decimal)'); add('Flags', esc(o.disk_flags));
+    add('File with the code', esc(o.carved_file)); if (o.carved_name && o.disk_name && o.carved_name !== o.disk_name && o.agree) tail = '<div class="note">The file has another name: ' + esc(o.carved_name) + '. The name on the disk is the right one.</div>'; if (o.note && !tail) tail += '<div class="note">' + esc(o.note) + '</div>';
+    const u = d.routines.filter(q => q.segment === o.carved_file).length; add('Routines on this page', u ? u + ' (decimal)' : 'none');
+  } else {
+    title = (x.variable ? 'Kernel variable ' : 'Field ') + o.name;
+    if (x.variable) { add('Address', esc(o.address)); add('Symbols', names(o.address_names)); } else { add('Word in the data block', esc(o.offset)); add('Type word', esc(o.type)); add('Class', esc(o.class)); tail = '<p>The place is counted from the address in the device lists. Which kinds of device have this field is not known.</p>'; }
+  }
+  return '<h2>' + esc(title) + '</h2><table>' + rows.join('') + '</table>' + tail;
+}
 // Where the interrupt code jumps to the driver: [found in the ident table, found in the list of extra codes]. Source: document 36, section 1 and 3.
 const JUMP = { K05:{ 11:['027462','027735'], x:['027462','027735'] }, L07:{ 11:['032001','032101'], x:['033535','033774'] }, M06:{ 11:['032001','032101'], x:['033743','034204'] } };
 const DEVICES = { BIGDI:'Disk (SMD)', FDID1:'Floppy 1', SCSI1:'SCSI 1', CLCFI:'Clock', '5CPU1':'ND-500' };
@@ -98,15 +159,16 @@ function routine(d, addr, seg) {
   return a.find(r => r.segment === seg) || (seg ? a.find(r => !r.decoded) : null) || a[0];
 }
 const callName = c => c.yaml?.name || c.manual || '';
-function items(d) {
+function items(d, s, o) {
+  if (isSys()) return [...s.by[st.m].values()].map(x => o && !o.by[st.m].has(x.k) ? { ...x, s:x.s + ' (not in ' + st.c + ')' } : x);
   if (st.m === 'mon') return d.calls.map(c => ({ k:c.mon, t:callName(c), s:(c.yaml?.short || []).join(' '), h:[c.handler, ...uniq(c.handler_symbols)].join(' ') }));
   if (st.m === 'int') return (d.interrupts || []).map(q => ({ k:ikey(q), n:q.level + '  ' + q.code.replace(/^0+(?=.)/, ''), t:device(d, q), s:(hdlc(d, q) ? uniq(hdlc(d, q).block_names) : inames(q)).join(' ') || 'block ' + (hdlc(d, q)?.block || q.block), h:'level ' + q.level + ' ' + q.block + ' ' + (q.continue_at || '') }));
   if (st.m === 'rt') return d.routines.map(r => ({ k:rkey(r), n:r.start, t:uniq(r.names).join(' '), s:r.decoded ? r.segment : 'not decoded', h:(r.entry_of || []).join(' ') }));
   return d.symbols.map(s => ({ k:s.addr, t:uniq(s.names).join(' '), s:'', h:'' }));
 }
-function drawList(d) {
+function drawList(d, s, o) {
   const words = $('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const hit = items(d).filter(x => { const h = (x.k + (st.m === 'mon' ? 'b ' : ' ') + x.t + ' ' + x.s + ' ' + x.h).toLowerCase(); return words.every(w => h.includes(w)); });
+  const hit = items(d, s, o).filter(x => { const h = (x.k + (st.m === 'mon' ? 'b ' : ' ') + x.t + ' ' + x.s + ' ' + x.h).toLowerCase(); return words.every(w => h.includes(w)); });
   $('count').textContent = hit.length + ' entries' + (hit.length > MAXROWS ? ', the first ' + MAXROWS + ' are shown' : '');
   $('list').innerHTML = hit.slice(0, MAXROWS).map(x => '<button class="row" data-k="' + esc(x.k) + '" aria-current="' + (x.k === st.k) + '"><b>' + esc(x.n || x.k) + (st.m === 'mon' ? 'B' : '') + '</b> ' + esc(x.t) + ' <i>' + esc(x.s) + '</i></button>').join('') || '<div class="note">Nothing matches the filter.</div>';
 }
@@ -197,6 +259,18 @@ function drawPane(el, d, v, r, diff) {
   });
   el.innerHTML = h + '</div>' + (r.end_found ? '' : '<div class="note">The end of this routine was not found. The code shown may stop too early.</div>');
 }
+const onlyTable = { err:1, seg:1, name:1 };
+function drawSys(d, s, e, o) {
+  if (st.k) { $('meta').scrollTop = 0; $('meta').innerHTML = sysMeta(d, s, st.v); }
+  else $('meta').innerHTML = 'Pick an entry in the list. Numbers are octal unless it says decimal.<h2>About these lists</h2><ul>' + s.notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>';
+  const x = s.by[st.m].get(st.k), y = o?.by[st.m].get(st.k), a = sysRoutine(d, x), b = e && sysRoutine(e, y), df = a && b ? differs(shown(a).map(l => sig(d, l, e)), shown(b).map(l => sig(e, l, d))) : null;
+  const pane = (el, dd, v, r, diff, meta) => {
+    if (!st.k) return el.innerHTML = '<h3>' + v + '</h3>The code that belongs to the chosen entry is shown here.';
+    if (r) drawPane(el, dd, v, r, diff); else el.innerHTML = '<h3>' + v + '</h3>' + (meta ? '' : '<div class="dim">' + (onlyTable[st.m] ? 'This list has no code: everything is in the box on the left.' : 'The code of this entry is not in the data of this page.') + '</div>');
+    if (meta) { const m = document.createElement('div'); m.className = 'two'; m.innerHTML = '<h3>' + v + '</h3>' + meta; if (!r) el.innerHTML = ''; el.prepend(m); }
+  };
+  pane($('p1'), d, st.v, a, df?.[0], e && st.k ? sysMeta(d, s, st.v) : ''); if (e) pane($('p2'), e, st.c, b, df?.[1], st.k ? sysMeta(e, o, st.c) : '');
+}
 let turn = 0;
 async function draw(keepList) {
   const me = ++turn, h = '#' + new URLSearchParams(Object.entries(st).filter(e => e[1])); if (location.hash !== h) history.pushState(null, '', h);
@@ -204,23 +278,25 @@ async function draw(keepList) {
   $('p2').hidden = !st.c;
   try {
     if (!cache[st.v]) $('count').textContent = 'Reading ' + st.v + ' ...';
-    const [d, e] = await Promise.all([load(st.v), st.c ? load(st.c) : null]); if (me !== turn) return;
-    if (keepList) document.querySelectorAll('.row').forEach(b => b.setAttribute('aria-current', b.dataset.k === st.k)); else drawList(d);
+    const [d, e, s, o] = await Promise.all([load(st.v), st.c ? load(st.c) : null, isSys() ? loadSys(st.v) : null, isSys() && st.c ? loadSys(st.c) : null]); if (me !== turn) return;
+    if (keepList) document.querySelectorAll('.row').forEach(b => b.setAttribute('aria-current', b.dataset.k === st.k)); else drawList(d, s, o);
+    if (s) return drawSys(d, s, e, o);
     if (st.k) drawMeta(d); else $('meta').innerHTML = 'Pick an entry in the list. Addresses, words and call numbers are octal.<h2>About this data</h2><ul>' + d.notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>';
     const a = st.k && pick(d), b = st.k && e && pick(e, st.m === 'mon' || st.m === 'int' ? null : d);
     const df = a?.decoded && b?.decoded ? differs(shown(a).map(l => sig(d, l, e)), shown(b).map(l => sig(e, l, d))) : null;
     drawPane($('p1'), d, st.v, a, df?.[0]); if (e) drawPane($('p2'), e, st.c, b, df?.[1]);
   } catch (x) { if (me === turn) { $('count').textContent = ''; $('p1').innerHTML = '<div class="note">' + esc(x.message) + '</div>'; } }
 }
-function fromHash() { const p = new URLSearchParams(location.hash.slice(1)); st.v = VERSIONS.includes(p.get('v')) ? p.get('v') : 'L07'; st.c = VERSIONS.includes(p.get('c')) ? p.get('c') : ''; st.m = ['mon','int','rt','sym'].includes(p.get('m')) ? p.get('m') : 'mon'; st.k = p.get('k') || ''; draw(); }
+function fromHash() { const p = new URLSearchParams(location.hash.slice(1)); st.v = VERSIONS.includes(p.get('v')) ? p.get('v') : 'L07'; st.c = VERSIONS.includes(p.get('c')) ? p.get('c') : ''; st.m = ['mon','int','rt','sym',...SYS].includes(p.get('m')) ? p.get('m') : 'mon'; st.k = p.get('k') || ''; draw(); }
 for (const v of VERSIONS) { $('ver').add(new Option(v)); $('cmp').add(new Option(v)); } $('cmp').add(new Option('(none)', ''), 0);
 document.addEventListener('click', e => {
   const r = e.target.closest('.row'), l = e.target.closest('.lk'), m = e.target.closest('[data-mode]');
   if (r) { st.k = r.dataset.k; draw(true); }
   else if (m) { st.m = m.dataset.mode; st.k = ''; $('search').value = ''; draw(); }
+  else if (l?.dataset.m) { if (l.closest('#p2')) [st.v, st.c] = [st.c, st.v]; st.m = l.dataset.m; st.k = l.dataset.a; draw(); }
   else if (l) { const other = l.closest('#p2'); if (other) [st.v, st.c] = [st.c, st.v]; st.m = 'rt'; st.k = l.dataset.a + (l.dataset.s ? '@' + l.dataset.s : ''); draw(); }
 });
-$('search').addEventListener('input', () => load(st.v).then(drawList));
+$('search').addEventListener('input', () => Promise.all([load(st.v), isSys() ? loadSys(st.v) : null, isSys() && st.c ? loadSys(st.c) : null]).then(x => drawList(...x)));
 // Addresses move between versions, so a routine or symbol is found again by name.
 $('ver').onchange = async e => {
   const from = st.v, k = st.k, to = e.target.value; st.v = to;
@@ -235,7 +311,7 @@ $('ver').onchange = async e => {
   }
   draw();
 };
-$('cmp').onchange = e => { st.c = e.target.value; draw(true); };
+$('cmp').onchange = e => { st.c = e.target.value; draw(!isSys()); };
 $('other').onchange = () => draw(true);
 addEventListener('popstate', fromHash); addEventListener('hashchange', fromHash);
 fromHash();
