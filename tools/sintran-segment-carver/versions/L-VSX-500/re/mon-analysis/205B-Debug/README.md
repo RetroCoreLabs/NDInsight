@@ -82,6 +82,31 @@ So, read from the run:
   (the words 104356B-104426B + CUIDX it writes, step 5-7) was not followed. The page table and the
   segment table entry before the call were not read (the DAP connection could not be opened a second time).
 
+## Why page 0 is gone: function 0 swaps the program's first segment (NPL source + L07 bytes)
+
+The NPL source has the same routine (NDInsight `SINTRAN/NPL-SOURCE/NPL/RP-P2-MONCALLS.NPL`, "SYMBOLIC DEBUGGER",
+`DEBUGGER:` with `IF ZTREG>>17 GO FAR RETU` and the switch, function 0 = `GETDSEG`, "GET DATA SEGMENT"). It is
+another SINTRAN version, so its addresses are not L07's; the order of the steps matches the L07 bytes above
+one for one:
+
+| L07 step (above) | NPL `GETDSEG` |
+|---|---|
+| 1-2 slot search 1..MXSDB, else a free slot | `DBGPROGS(X)=RTREF`, else `RTREF=:DBGPROGS(X)`; full: `GO FAR RETU` |
+| 3 `CUIDX` = X | `X=:CUIDX` |
+| 4 T = 1062B + X, call 4735B | `T:="SGNUM"+X; CALL M1MEXY` |
+| 5 104366B+X = T, 104426B+X = 0 | `T=:OLDSEG(X); 0=:DBRSEGM(X)` |
+| 6 word 3 of the segment's table entry = 200B: T 400B, else 200B | `*SEGLE@3 LDATX; IF A=200 THEN T:=400 ELSE T:=200` |
+| 7 RT word 21B to 104356B+CUIDX, T to 104416B+CUIDX | `A:=RTREF.RSEGM ... A=:DBUGSEG(CUIDX); T=:APTNO(X)` |
+| 8 `MIN ,B 7` | `MIN ZPREG; 0/\0; GO FAR RETU` |
+
+4735B (`M1MEXY` in NPL, `M1MEX` in SYMBOL-1-LIST) puts its T into word 14B of the running program's RT
+description and gives the old word back in T (bytes at 4740B-4743B: `LDX I` gives X = the word at 4007B
+(`RTREF`), 146165B copies T to A, `LDT ,X 14`, `STA ,X 14`). NPL calls the word `ACT1SEG` at another place (`T:=X.ACT1SEG; CALL M1MEXY % FORCE SEGADM TO
+UPDATE BITMAP`). So function 0 makes the debugger data segment `SGNUM` + slot (1063B for slot 1) the program's
+first active segment and keeps the old one in `OLDSEG`. A program started as DEBUGGER:PROG runs from that old
+segment: after the call its page 0 lies in no segment it has, hence ERROR 14 at the return address. Which
+pages segment 1063B covers on the lane-2 pack was not read.
+
 ## F32-MAC-1628C:BPUN does not make this call
 
 Its preamble is the same paper-tape bootstrap as MAC-1415C's (`164316/146101 ... 125001 000000 164316`, read
@@ -93,8 +118,9 @@ was DEBUGGER's image in those two runs was NOT checked.
 
 ## Open (not read, not measured)
 
-- 4735B (`MTOMA` / `M1MEX` in SYMBOL-1-LIST) is IOF, store T A D at 4732B-4734B and X at 4731B, X = (4007B)
-  RTREF, swap A with word 14B of the RT description, then IRW 20 DP with 32034B, set PID bit 2, restore, ION,
-  EXIT; what that hands over was not followed. 5003B (`MXRET`) not read past its first words.
-- How function 0 takes page 0 out of the program's reach (see above), and the words 150307B, 144400B.
-- Functions 1-17B.
+- The rest of 4735B after the swap (IRW 20 DP with 32034B, PID bit 2: what it starts on level 2, read in NPL
+  as "force SEGADM to update"); 5003B (`MXRET`) past its first words; the words 150307B, 144400B.
+- Functions 1-17B (NPL names: 1 PLACE, 2 START PROGRAM OR REENTRANT SUBSYSTEM, 3 READ LOCATION, 4 WRITE
+  LOCATION, 5 RELEASE DATA SEGMENT, 6 RT GET DATA SEGMENT, 7 CHECK LEGAL SEGMENT, 10B/11B READ/WRITE REGISTER
+  BLOCK, 12B START RT-PROGRAM, 13B/14B not used, 15B/16B SEGMENT WRITE-PERMIT/PROTECT, 17B PLACE REENTRANT
+  SUBSYSTEM - the NPL list counts in decimal; the L07 jump table matches it: 13B and 14B go to the exit).
