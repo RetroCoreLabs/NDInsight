@@ -47,8 +47,10 @@ Companion sets for this version: `210373L03-XX-01D` (XMSG L03) and
 ## The two tools for this distribution
 
 Both live in `tools\boot-floppy\tools\`. They are
-specific to this floppy set — they hard-code L07 paths — and each carries a
-full header comment, so the file itself is the reference. Summary:
+specific to this floppy set — they read the L07 files — and each carries a
+full header comment, so the file itself is the reference. The images are not
+in this repository: pass the folder that holds them as `--images FOLDER`, or set
+the environment variable `ND_IMAGES`. Summary:
 
 ### `extract_layout_params.py` — generates everything in `inputs/`
 
@@ -74,7 +76,7 @@ numbers relate to the carver's `madr` as `madr = page - 0o200`.
 
 ```
 python tools\boot-floppy\tools\extract_layout_params.py ^
-       D:\ND\extract\VSXL1\SINTRAN-L-1.DATA ^
+       %ND_IMAGES%\extract\VSXL1\SINTRAN-L-1.DATA ^
        tools\boot-floppy\versions\L-VSX-500-07\inputs
 ```
 

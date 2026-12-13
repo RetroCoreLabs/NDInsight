@@ -23,7 +23,7 @@ This is plain 7-bit ASCII with bit 6 dropped and re-derived, so both
 letters and digits round-trip.  Digits matter: the mark "BD288" is
 (2, 4, 0o62, 0o70, 0o70) and would decode as garbage under an A=1..Z=26 map.
 
-VERIFICATION ANCHORS (MACM-1718L.BPUN, D:\\ND\\BPUN copy)
+VERIFICATION ANCHORS (MACM-1718L.BPUN, the BPUN copy in the ND image folder)
     ram:8760 = 0x0020,0x5394 -> "HENT"   (command, handler ram:9913)
     ram:8763 = 0x001c,0xa14d -> "GJEM"   (command, handler ram:990b)
     ram:872a = 0x1214,0x4146 -> "REDEF"  (command, handler ram:9257)

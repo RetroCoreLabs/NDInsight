@@ -3,7 +3,7 @@
 
 WHAT THIS IS
     The tool for MACM-DIALOGUE.md's open question 7: "The floppy build.
-    Everything here is the standalone D:\\ND\\BPUN\\MACM-1718L.BPUN. The
+    Everything here is the standalone BPUN/MACM-1718L.BPUN in the ND image folder. The
     L-floppy copy is 465 words larger and was NOT examined; the MSTYP
     tables may have moved or grown."
 
@@ -50,15 +50,21 @@ MEASURED ON L07 (2026-07-25)
     extract_layout_params.py.
 
 INPUT
-    Both paths are hard-coded below and are WSL paths; there is no argument
-    handling. Extract the floppy copy WITHOUT -p:
-        ndtool -x -o D:\\ND\\extract\\VSXL1 D:\\ND\\S\\VSXL1.IMG
+    Three files, read from the ND image folder (--images FOLDER, or the
+    environment variable ND_IMAGES; see nd_images.py):
+        extract/VSXL1/MACM-1718L.BPUN      the floppy copy
+        extract/VSXL1/SINTRAN-L-1.DATA
+        BPUN/MACM-1718L.BPUN               the standalone copy
+    Extract the floppy copy WITHOUT -p, from inside the image folder:
+        ndtool -x -o extract/VSXL1 S/VSXL1.IMG
     (-p strips bit 7 and corrupts binaries, MACM-1718L:BPUN included.)
 
 USAGE
-    python3 analyze_vsxl1.py        # read-only; prints, writes nothing
+    python3 analyze_vsxl1.py [--images FOLDER]   # read-only; prints, writes nothing
 """
-import sys
+import argparse
+
+from nd_images import image_file, image_root
 
 
 def parse_bpun(path):
@@ -85,8 +91,13 @@ def parse_bpun(path):
     return base, w, chk
 
 
-A = '/mnt/d/ND/extract/VSXL1/MACM-1718L.BPUN'
-B = '/mnt/d/ND/BPUN/MACM-1718L.BPUN'
+ap = argparse.ArgumentParser(description='Compare the shipped MACM with the standalone one.')
+ap.add_argument('--images', help='the ND image folder (default: ND_IMAGES)')
+ROOT = image_root(ap.parse_args().images)
+
+A = image_file(ROOT, 'extract/VSXL1/MACM-1718L.BPUN')
+B = image_file(ROOT, 'BPUN/MACM-1718L.BPUN')
+DATA = image_file(ROOT, 'extract/VSXL1/SINTRAN-L-1.DATA')
 
 print("=== MACM: floppy copy vs standalone copy, as LOADED PROGRAMS ===")
 for tag, p in (("floppy    ", A), ("standalone", B)):
@@ -112,7 +123,7 @@ else:
 
 print()
 print("=== SINTRAN-L-1:DATA ===")
-d = open('/mnt/d/ND/extract/VSXL1/SINTRAN-L-1.DATA', 'rb').read()
+d = open(DATA, 'rb').read()
 print(f"  {len(d)} bytes = {len(d)/1024:.0f} KB = {len(d)//2} words "
       f"= {len(d)/2048:.1f} pages of 1K words")
 print(f"  first 32 bytes: {' '.join(f'{b:02X}' for b in d[:32])}")

@@ -15,12 +15,12 @@ Extracted from the base64 constant `WinchesterB64` in
 machine are byte-identical to this blob (SHA-256 of the first 2000
 bytes matches):
 
-- `D:\ND\HDD\1325.img`
-- `D:\ND\c3\1325.img`
-- `D:\ND\img-backup\1325.img`
-- `D:\ND\HDD\c3_2024_1.img`
-- `D:\ND\HDD\disk-dump-1k.img`
-- `D:\ND\c3\2024\c3-recovered.img`
+- `HDD/1325.img`
+- `c3/1325.img`
+- `img-backup/1325.img`
+- `HDD/c3_2024_1.img`
+- `HDD/disk-dump-1k.img`
+- `c3/2024/c3-recovered.img`
 
 ## Identity
 

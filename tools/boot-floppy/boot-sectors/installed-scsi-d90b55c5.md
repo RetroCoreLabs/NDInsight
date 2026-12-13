@@ -15,11 +15,11 @@ Extracted from the base64 constant `ScsiB64` in
 machine are byte-identical to this blob (SHA-256 of the first 2000
 bytes matches):
 
-- `D:\ND\HDD\scsi-1.img`
-- `D:\ND\HDD\disk.image`
-- `D:\ND\HDD\MacDisk.img`
-- `D:\ND\HDD\test.IMG`
-- `D:\ND\img-backup\scsi-k.img`
+- `HDD/scsi-1.img`
+- `HDD/disk.image`
+- `HDD/MacDisk.img`
+- `HDD/test.IMG`
+- `img-backup/scsi-k.img`
 
 ## Identity
 

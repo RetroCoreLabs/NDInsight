@@ -4,7 +4,7 @@ mstyp_swtyp_join.py -- Reproduce and re-verify the MACM MSTYP <-> SINTRAN SWTYP 
 
 Background
 ----------
-MACM (the SINTRAN system-generation program, D:\\ND\\BPUN\\MACM-1718L.BPUN) turns
+MACM (the SINTRAN system-generation program, BPUN/MACM-1718L.BPUN in the ND image folder) turns
 the operator's octal DISK TYPE menu answer into TWO numbers, via the two-word
 table at Ghidra address ram:9483 (loaded here as MACM_9483_TABLE):
 

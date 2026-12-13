@@ -47,19 +47,21 @@ LAYOUT = {
     "Floppy":     dict(partA=None, partB=None, B=None),
 }
 
+# Image names relative to the ND image folder (see nd_images.py). Labels only:
+# this script never opens these files.
 PROVENANCE = {
     "Smd": [
-        r"D:\ND\HDD\BIGDISK0-K.IMG", r"D:\ND\HDD\BIGDISK0-K2.IMG",
-        r"D:\ND\img-backup\BIGDISK0-K.IMG", r"D:\ND\cv\BIGDISK0-K.IMG",
+        r"HDD/BIGDISK0-K.IMG", r"HDD/BIGDISK0-K2.IMG",
+        r"img-backup/BIGDISK0-K.IMG", r"cv/BIGDISK0-K.IMG",
     ],
     "Winchester": [
-        r"D:\ND\HDD\1325.img", r"D:\ND\c3\1325.img", r"D:\ND\img-backup\1325.img",
-        r"D:\ND\HDD\c3_2024_1.img", r"D:\ND\HDD\disk-dump-1k.img",
-        r"D:\ND\c3\2024\c3-recovered.img",
+        r"HDD/1325.img", r"c3/1325.img", r"img-backup/1325.img",
+        r"HDD/c3_2024_1.img", r"HDD/disk-dump-1k.img",
+        r"c3/2024/c3-recovered.img",
     ],
     "Scsi": [
-        r"D:\ND\HDD\scsi-1.img", r"D:\ND\HDD\disk.image", r"D:\ND\HDD\MacDisk.img",
-        r"D:\ND\HDD\test.IMG", r"D:\ND\img-backup\scsi-k.img",
+        r"HDD/scsi-1.img", r"HDD/disk.image", r"HDD/MacDisk.img",
+        r"HDD/test.IMG", r"img-backup/scsi-k.img",
     ],
     "Floppy": [],
 }

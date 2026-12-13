@@ -15,10 +15,10 @@ Extracted from the base64 constant `SmdB64` in
 machine are byte-identical to this blob (SHA-256 of the first 2000
 bytes matches):
 
-- `D:\ND\HDD\BIGDISK0-K.IMG`
-- `D:\ND\HDD\BIGDISK0-K2.IMG`
-- `D:\ND\img-backup\BIGDISK0-K.IMG`
-- `D:\ND\cv\BIGDISK0-K.IMG`
+- `HDD/BIGDISK0-K.IMG`
+- `HDD/BIGDISK0-K2.IMG`
+- `img-backup/BIGDISK0-K.IMG`
+- `cv/BIGDISK0-K.IMG`
 
 ## Identity
 

@@ -22,14 +22,16 @@ WHY IT MATTERS
 
 INPUT
     A SINTRAN*-1:DATA stream extracted from the distribution floppy. Extract
-    it WITHOUT -p:
-        ndtool -x -o D:\\ND\\extract\\VSXL1 D:\\ND\\S\\VSXL1.IMG
+    it WITHOUT -p, from inside the ND image folder:
+        ndtool -x -o extract/VSXL1 S/VSXL1.IMG
     (-p strips bit 7 and corrupts the binary half of the file. This script
     strips ND parity itself, in memory, which is safe.)
 
 USAGE
-    python3 extract_layout_params.py [SOURCE-STREAM] [OUTPUT-DIR]
-    Defaults: /mnt/d/ND/extract/VSXL1/SINTRAN-L-1.DATA  and  the CWD.
+    python3 extract_layout_params.py [--images FOLDER] [SOURCE-STREAM] [OUTPUT-DIR]
+    Defaults: extract/VSXL1/SINTRAN-L-1.DATA in the ND image folder
+    (--images FOLDER, or the environment variable ND_IMAGES; see
+    nd_images.py)  and  the CWD.
     To regenerate the committed copies, pass
         ../versions/L-VSX-500-07/inputs  as OUTPUT-DIR.
 
@@ -51,13 +53,21 @@ MEASURED ON L07 (2026-07-25, verified against the committed copies)
     byte-identical to the committed files apart from line endings (those
     are CRLF in the repository, this writes LF).
 """
+import argparse
 import json
 import re
-import sys
 
-SRC = sys.argv[1] if len(sys.argv) > 1 \
-    else '/mnt/d/ND/extract/VSXL1/SINTRAN-L-1.DATA'
-OUTDIR = sys.argv[2] if len(sys.argv) > 2 else '.'
+from nd_images import image_file, image_root
+
+ap = argparse.ArgumentParser(description='Extract the layout parameters.')
+ap.add_argument('--images', help='the ND image folder (default: ND_IMAGES)')
+ap.add_argument('source', nargs='?', help='the SINTRAN*-1:DATA stream')
+ap.add_argument('outdir', nargs='?', default='.')
+args = ap.parse_args()
+# The image folder is only needed when no source file is named.
+SRC = args.source or image_file(image_root(args.images),
+                                'extract/VSXL1/SINTRAN-L-1.DATA')
+OUTDIR = args.outdir
 
 raw = open(SRC, 'rb').read()
 txt = bytes(b & 0x7F for b in raw).decode('latin-1')   # strip ND parity
@@ -103,7 +113,7 @@ for m in re.finditer(r'%%\s*-\s*([A-Z0-9]{3,6})\s{2,}(.+?)\s*$',
     legend[m.group(1)] = m.group(2).strip()
 
 out = {
-    'source_image': 'D:/ND/S/VSXL1.IMG',
+    'source_image': 'S/VSXL1.IMG',
     'source_volume': '250305L07-XX-01D',
     'source_file': '(SYSTEM)SINTRAN-L-1:DATA',
     'note': ('Page numbers are SEGFIL page addresses, the same quantity as '

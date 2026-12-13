@@ -84,7 +84,8 @@ MSTYP_NAMES = {0: "Drum", 1: "NCR disc", 2: "CDC disc", 3: "Large disc"}
 # DEBUG is a build-option guard, not a disk type, and is excluded.
 KNOWN_VARIANTS = ["BD288", "BDFIX", "W8INC", "REMOV", "FIXED", "SCASI"]
 
-# Where each extracted volume came from.  The keys are the directory names
+# Where each extracted volume came from, relative to the ND image folder (see
+# nd_images.py). Labels only: this script never opens these files.  The keys are the directory names
 # used when the floppies were unpacked with:
 #     ndtool -x -p -o <dir>\<key> <image>
 #
@@ -93,20 +94,20 @@ KNOWN_VARIANTS = ["BD288", "BDFIX", "W8INC", "REMOV", "FIXED", "SCASI"]
 # recipe -- `-p` clears bit 7 and destroys every :BPUN/:PROG binary and the
 # 8-bit )9READ payloads.  For binaries use `ndtool -x -o <dir> <image>`.
 VOLUME_SOURCES = {
-    "VSXL1":        r"D:\ND\S\VSXL1.IMG                       (250305L07-01D)",
-    "VSXL2":        r"D:\ND\S\VSXL2.IMG                       (250305L07-02D)",
-    "M06-01D":      r"D:\ND\S\250306M06-XX-01D.image",
-    "M06-02D":      r"D:\ND\S\250306M06-XX-02D.image",
-    "VSXK1":        r"D:\ND\S\VSXK1.img                       (N-220046K03--01D)",
-    "K05-01D":      r"D:\ND\S\N-250306K05--01D.img",
-    "N-102-292-I":  r"D:\ND\S\N-102-292-I.img",
-    "J-900-188-I":  r"D:\ND\Frode\Sintran III Version J 86-12-09\N-900-188-I.img",
-    "J-900-188-II": r"D:\ND\Frode\Sintran III Version J 86-12-09\N-900-188-II.img",
-    "COSMOS-1":     r"D:\ND\Frode\Standard Satellite-9 83.01.06 ver H\COSMOS Version Diskette 1.img",
-    "COSMOS-2":     r"D:\ND\Frode\Standard Satellite-9 83.01.06 ver H\COSMOS Version Diskette 2.img",
-    "DISK3":        r"D:\ND\S\DISK3.img                       (N-10-102-I)",
-    "DISK4":        r"D:\ND\S\DISK4.img                       (N-10-102-II)",
-    "H-10-203-I":   r"D:\ND\Frode\Sintran III Version H 85-04-17\SINTRAN III H, N-10-203-I, 85.04.17.img",
+    "VSXL1":        r"S/VSXL1.IMG                       (250305L07-01D)",
+    "VSXL2":        r"S/VSXL2.IMG                       (250305L07-02D)",
+    "M06-01D":      r"S/250306M06-XX-01D.image",
+    "M06-02D":      r"S/250306M06-XX-02D.image",
+    "VSXK1":        r"S/VSXK1.img                       (N-220046K03--01D)",
+    "K05-01D":      r"S/N-250306K05--01D.img",
+    "N-102-292-I":  r"S/N-102-292-I.img",
+    "J-900-188-I":  r"Frode/Sintran III Version J 86-12-09/N-900-188-I.img",
+    "J-900-188-II": r"Frode/Sintran III Version J 86-12-09/N-900-188-II.img",
+    "COSMOS-1":     r"Frode/Standard Satellite-9 83.01.06 ver H/COSMOS Version Diskette 1.img",
+    "COSMOS-2":     r"Frode/Standard Satellite-9 83.01.06 ver H/COSMOS Version Diskette 2.img",
+    "DISK3":        r"S/DISK3.img                       (N-10-102-I)",
+    "DISK4":        r"S/DISK4.img                       (N-10-102-II)",
+    "H-10-203-I":   r"Frode/Sintran III Version H 85-04-17/SINTRAN III H, N-10-203-I, 85.04.17.img",
 }
 
 

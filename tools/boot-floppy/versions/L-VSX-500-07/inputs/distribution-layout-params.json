@@ -1,5 +1,5 @@
 {
-  "source_image": "D:/ND/S/VSXL1.IMG",
+  "source_image": "S/VSXL1.IMG",
   "source_volume": "250305L07-XX-01D",
   "source_file": "(SYSTEM)SINTRAN-L-1:DATA",
   "note": "Page numbers are SEGFIL page addresses, the same quantity as \"madr\" in segment-facts.json. The image base is 0o200: madr = page - 0o200. A trailing \"-N\" in the raw expression is a length/offset, not part of the address.",
