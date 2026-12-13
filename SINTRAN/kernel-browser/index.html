@@ -1,60 +1,127 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="daylight">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SINTRAN III kernel browser</title>
+<script>
+// Set before the page is drawn, so it does not flash in another theme. Light is the default; "system" follows Windows.
+const THEMES = { light:[['daylight','Daylight'],['paper','Paper'],['sol-light','Solarized Light'],['hc-light','High Contrast Light']], dark:[['retro','Retro Dark'],['nord','Nord'],['sol-dark','Solarized Dark'],['hc-dark','High Contrast Dark']] };
+const look = { mode:'light', light:'daylight', dark:'retro' }, darkWindows = matchMedia('(prefers-color-scheme: dark)');
+try { const x = JSON.parse(localStorage.getItem('kernel-browser-theme') || '{}'); if (['light','dark','system'].includes(x.mode)) look.mode = x.mode; for (const k of ['light','dark']) if (THEMES[k].some(t => t[0] === x[k])) look[k] = x[k]; } catch { /* no storage: the defaults */ }
+const side = () => look.mode === 'system' ? (darkWindows.matches ? 'dark' : 'light') : look.mode;
+const applyTheme = () => document.documentElement.dataset.theme = look[side()];
+applyTheme(); darkWindows.addEventListener('change', applyTheme);
+</script>
 <style>
-:root { color-scheme: light dark;
-  --bg:light-dark(#f5f6f8,#14171b); --panel:light-dark(#fff,#1c2026); --line:light-dark(#d6dae0,#343a43);
-  --ink:light-dark(#1d2229,#e3e7ec); --dim:light-dark(#5d6672,#9aa4b1); --sel:light-dark(#dcebfb,#23405e);
-  --link:light-dark(#0b57a4,#7db8f5); --warn:light-dark(#fff2dc,#3a2d16); --warnline:light-dark(#e5b565,#80602a);
-  --diff:light-dark(#ffe3e3,#4a2226); --mono:ui-monospace,Consolas,monospace; }
-* { box-sizing:border-box; }
-body { margin:0; height:100vh; display:flex; flex-direction:column; font:14px system-ui,sans-serif; color:var(--ink); background:var(--bg); }
-header { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; padding:8px 12px; background:var(--panel); border-bottom:1px solid var(--line); }
-h1 { font-size:16px; margin:0; } h2 { font-size:15px; margin:0 0 8px; } h3 { font-size:13px; margin:0 0 6px; }
-a { color:var(--link); } button,select,input { font:inherit; color:inherit; background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:4px 8px; }
-button { cursor:pointer; } button[aria-pressed=true] { background:var(--sel); }
-:focus-visible { outline:2px solid var(--link); outline-offset:1px; }
-main { flex:1; min-height:0; display:flex; }
-#left { width:400px; min-width:0; display:flex; flex-direction:column; border-right:1px solid var(--line); background:var(--panel); }
-#search { margin:8px; } #count { margin:0 10px 6px; color:var(--dim); font-size:12px; }
-#list { flex:1; min-height:120px; overflow:auto; border-block:1px solid var(--line); }
-.row { display:block; width:100%; text-align:left; border:0; border-radius:0; padding:3px 10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; background:none; font:13px var(--mono); }
-.row:hover { background:var(--bg); } .row[aria-current=true] { background:var(--sel); } .row b { display:inline-block; min-width:58px; color:var(--dim); font-weight:400; } .row i { color:var(--dim); font-style:normal; }
-#meta { height:45%; overflow:auto; padding:10px; overflow-wrap:anywhere; }
-#meta table { border-collapse:collapse; width:100%; font-size:13px; } #meta td { border-bottom:1px solid var(--line); padding:3px 4px; vertical-align:top; } #meta td:first-child { width:120px; color:var(--dim); }
-#meta p { white-space:pre-wrap; }
-#right { flex:1; min-width:0; display:flex; } .pane { flex:1; min-width:0; overflow:auto; padding:10px; background:var(--panel); } .pane + .pane { border-left:1px solid var(--line); }
-.note { margin:6px 0; padding:6px 8px; font:13px system-ui,sans-serif; background:var(--warn); border:1px solid var(--warnline); border-radius:4px; white-space:normal; }
-.code { font:13px/1.45 var(--mono); white-space:pre; } .ln .a,.ln .w,.skip { color:var(--dim); } .dim { color:var(--dim); margin:4px 0; } .lab { color:var(--link); font-weight:600; } .diff { background:var(--diff); }
-.two { margin-bottom:10px; } .two table { border-collapse:collapse; font-size:13px; } .two td { border-bottom:1px solid var(--line); padding:3px 8px 3px 4px; vertical-align:top; overflow-wrap:anywhere; } .two td:first-child { color:var(--dim); white-space:nowrap; }
-.lk { border:0; padding:0; background:none; color:var(--link); text-decoration:underline; font:inherit; }
-@media (max-width:800px) { body { height:auto; } main,#right { flex-direction:column; } #left { width:100%; border-right:0; } #list { max-height:40vh; } #meta { height:auto; } .pane + .pane { border-left:0; border-top:1px solid var(--line); } }
+/* Roles and sizes follow the RetroCore Labs UI style guide. Every colour comes from the theme block. */
+[data-theme=daylight]  { color-scheme:light; --bg:#eaf0f7; --panel:#ffffff; --hover:#f0f5fb; --sel:#dbe9fd; --line:#d3dde9; --ink:#142033; --ink2:#3b4a60; --dim:#566479; --accent:#1a5fd0; --on:#ffffff; --warn:#fff3d6; --warnline:#e3b24c; --diff:#ffe2dd; }
+[data-theme=paper]     { color-scheme:light; --bg:#f1ecdf; --panel:#fffdf6; --hover:#f7f2e4; --sel:#dcefdc; --line:#ddd4bf; --ink:#2a2419; --ink2:#51483a; --dim:#675d4b; --accent:#146c43; --on:#ffffff; --warn:#fdeac0; --warnline:#cf9a34; --diff:#fbdcd0; }
+[data-theme=sol-light] { color-scheme:light; --bg:#eee8d5; --panel:#fdf6e3; --hover:#f5eed9; --sel:#d8e6e6; --line:#d9d2bd; --ink:#073642; --ink2:#36525b; --dim:#4d646c; --accent:#1a629c; --on:#ffffff; --warn:#f7e3ac; --warnline:#b58900; --diff:#f8d5c8; }
+[data-theme=hc-light]  { color-scheme:light; --bg:#ffffff; --panel:#ffffff; --hover:#eeeeee; --sel:#cfe3ff; --line:#000000; --ink:#000000; --ink2:#000000; --dim:#333333; --accent:#0037a6; --on:#ffffff; --warn:#fff2b8; --warnline:#000000; --diff:#ffd9d2; }
+[data-theme=retro]     { color-scheme:dark; --bg:#16181c; --panel:#1b1e23; --hover:#23272d; --sel:#2b3a35; --line:#2f343c; --ink:#e6e8eb; --ink2:#b8bec7; --dim:#9aa1ab; --accent:#5fd38d; --on:#0c1a12; --warn:#352c18; --warnline:#e8b04a; --diff:#4a2a28; }
+[data-theme=nord]      { color-scheme:dark; --bg:#2e3440; --panel:#353c4a; --hover:#3d4555; --sel:#46536a; --line:#4c566a; --ink:#eceff4; --ink2:#d8dee9; --dim:#bfc9d8; --accent:#8fd0df; --on:#1f2530; --warn:#4b4632; --warnline:#ebcb8b; --diff:#5c3f49; }
+[data-theme=sol-dark]  { color-scheme:dark; --bg:#00232c; --panel:#073642; --hover:#0c404d; --sel:#12505f; --line:#1c5361; --ink:#f3ecd8; --ink2:#cfd6cc; --dim:#adbdbd; --accent:#6cc4ff; --on:#00212b; --warn:#3c3c1c; --warnline:#d0a215; --diff:#5a3236; }
+[data-theme=hc-dark]   { color-scheme:dark; --bg:#000000; --panel:#000000; --hover:#222222; --sel:#003a70; --line:#ffffff; --ink:#ffffff; --ink2:#ffffff; --dim:#dddddd; --accent:#ffe14d; --on:#000000; --warn:#3a3000; --warnline:#ffe14d; --diff:#6b1420; }
+[data-theme] { --blue:light-dark(#1d5cc4,#9cc2ff); --indigo:light-dark(#4a45c4,#c0bcff); --violet:light-dark(#7a35b8,#dcb4ff); --pink:light-dark(#a82470,#ffaed8); --teal:light-dark(#0b6672,#84dcea);
+  --ui:Inter,system-ui,"Segoe UI",sans-serif; --mono:"JetBrains Mono",Consolas,Menlo,ui-monospace,monospace; }
+* { box-sizing:border-box; min-width:0; } [hidden] { display:none !important; }
+html,body { height:100%; } body { margin:0; display:flex; flex-direction:column; font:13px/1.5 var(--ui); color:var(--ink); background:var(--bg); }
+h1 { font-size:15px; font-weight:600; margin:0; white-space:nowrap; } h2 { font-size:20px; line-height:1.25; font-weight:600; margin:0 0 12px; overflow-wrap:anywhere; } h3 { font-size:15px; font-weight:600; margin:0; }
+a,.lk { color:var(--accent); text-underline-offset:2px; } button,input { font:inherit; color:inherit; } button { cursor:pointer; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+svg.i { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.btn { display:inline-flex; align-items:center; gap:6px; min-height:28px; padding:3px 10px; border:1px solid var(--line); border-radius:6px; background:var(--panel); } .btn:hover,.seg button:hover { background:var(--hover); } .btn[aria-expanded=true] { background:var(--sel); }
+.seg { display:inline-flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; } .seg button { display:inline-flex; align-items:center; gap:6px; border:0; border-left:1px solid var(--line); background:var(--panel); padding:4px 11px; } .seg button:first-child { border-left:0; } .seg button[aria-pressed=true] { background:var(--accent); color:var(--on); font-weight:600; } .seg button:disabled { color:var(--dim); opacity:.55; cursor:default; }
+.top { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; padding:8px 12px; background:var(--panel); border-bottom:1px solid var(--line); position:relative; z-index:5; }
+.logo { display:flex; align-items:center; gap:8px; color:inherit; text-decoration:none; } .logo span { width:28px; height:28px; border-radius:6px; background:var(--accent); color:var(--on); display:grid; place-items:center; }
+.field { display:flex; align-items:center; gap:8px; color:var(--ink2); } .docs { display:flex; flex-wrap:wrap; gap:4px 14px; margin-left:auto; }
+main { flex:1; min-height:0; display:grid; grid-template-columns:200px 330px minmax(0,1fr); gap:12px; padding:12px; }
+nav { overflow:auto; padding:8px; } nav h4 { margin:12px 8px 4px; font-size:11px; font-weight:600; color:var(--dim); } nav h4:first-child { margin-top:2px; }
+nav button { display:flex; align-items:center; gap:8px; width:100%; padding:4px 8px 4px 6px; border:0; border-left:2px solid transparent; border-radius:6px; background:none; text-align:left; } nav button:hover { background:var(--hover); } nav button[aria-pressed=true] { background:var(--sel); border-left-color:var(--accent); font-weight:600; }
+nav button em { margin-left:auto; font:11px var(--mono); color:var(--dim); } nav button.none { color:var(--dim); } nav button.hit em { color:var(--on); background:var(--accent); border-radius:8px; padding:1px 6px; }
+.tile { width:24px; height:24px; border-radius:6px; display:grid; place-items:center; flex:none; color:var(--k); background:color-mix(in srgb,var(--k) 15%,transparent); }
+[data-kind=mon],[data-kind=dev] { --k:var(--blue); } [data-kind=cmd],[data-kind=seg] { --k:var(--indigo); } [data-kind=err],[data-kind=rt] { --k:var(--pink); } [data-kind=int],[data-kind=sym] { --k:var(--teal); } [data-kind=prog],[data-kind=name] { --k:var(--violet); }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:8px; } #left { display:flex; flex-direction:column; overflow:hidden; }
+.find { position:relative; padding:10px 10px 6px; } .find svg { position:absolute; left:19px; top:18px; color:var(--dim); } #search { width:100%; height:32px; padding:4px 8px 4px 32px; border:1px solid var(--line); border-radius:6px; background:var(--bg); }
+#count { padding:0 12px 6px; color:var(--dim); font-size:11px; } #list { flex:1; overflow:auto; border-top:1px solid var(--line); padding:4px; }
+.row { display:grid; grid-template-columns:62px minmax(0,1fr); gap:0 8px; width:100%; padding:2px 8px 2px 6px; border:0; border-left:2px solid transparent; border-radius:6px; background:none; text-align:left; line-height:1.4; } .row.wide { grid-template-columns:minmax(0,auto) minmax(40px,1fr); } .row>* { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.row b { font:12px/1.55 var(--mono); color:var(--ink2); white-space:pre; } .row.wide b { color:var(--ink); } .row i { color:var(--dim); font-style:normal; } #list[data-of=int] .row { grid-template-columns:86px minmax(0,1fr); } .row:hover { background:var(--hover); } .row[aria-current=true] { background:var(--sel); border-left-color:var(--accent); } .row[aria-current=true] b { color:var(--ink); font-weight:600; }
+#work { display:grid; grid-template-columns:minmax(290px,36%) minmax(0,1fr); gap:12px; min-height:0; } #meta { overflow:auto; padding:16px; overflow-wrap:anywhere; } #right { display:flex; gap:12px; min-height:0; } .pane { flex:1; overflow:auto; padding:0 0 12px; }
+#work.two { display:flex; flex-direction:column; } #work.two #meta { flex:0 1 auto; max-height:40%; } #work.two #right { flex:1; min-height:200px; } #work.two #meta dl { columns:2 320px; column-gap:24px; } #work.two #meta dl div { break-inside:avoid; }
+#work.one { display:block; overflow:auto; } #work.one #right { display:none; } #work.one dl { max-width:760px; } #work.each #meta .bp { display:none; }
+#work.start { display:block; overflow:auto; } #work.start #right,#work.start #meta { display:none; }
+dl { margin:0; } dl div { display:grid; grid-template-columns:118px minmax(0,1fr); gap:8px; padding:5px 0; border-bottom:1px solid var(--line); } dt { color:var(--dim); } dd { margin:0; } code { font-family:var(--mono); font-size:12px; } #meta p { white-space:pre-wrap; } ul { padding-left:18px; }
+.lk { border:0; padding:0; background:none; text-decoration:underline; } .code .lk,dd .lk { font-family:var(--mono); } dd .lk { font-size:12px; text-align:left; }
+.note { margin:12px 0 0; padding:8px 10px; background:var(--warn); border:1px solid var(--warnline); border-radius:6px; white-space:normal; } .pane>.note,.pane>.dim { margin:12px 12px 0; } #list .note { margin:8px; } .dim { color:var(--dim); }
+.bp { margin:0 0 14px; padding:10px 12px; border:1px solid var(--accent); border-radius:8px; background:color-mix(in srgb,var(--accent) 7%,var(--panel)); } .bp h3 { display:flex; align-items:center; gap:8px; margin-bottom:6px; } .bp div { display:grid; grid-template-columns:62px minmax(0,1fr) auto; gap:8px; align-items:center; padding:2px 0; } .bp p { margin:6px 0 0; color:var(--ink2); } .bp dt { color:var(--ink2); }
+.copy { width:28px; height:28px; display:grid; place-items:center; border:1px solid var(--line); border-radius:6px; background:var(--panel); padding:0; } .copy:hover { background:var(--hover); }
+.ph { position:sticky; top:0; left:0; z-index:2; display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:8px 12px; background:var(--panel); border-bottom:1px solid var(--line); border-radius:8px 8px 0 0; } .chip { font-size:11px; padding:1px 8px; border-radius:9px; border:1px solid var(--line); color:var(--ink2); white-space:nowrap; } .chip.v { background:var(--accent); border-color:var(--accent); color:var(--on); font-weight:600; } .ph .btn { margin-left:auto; min-height:24px; padding:1px 8px; }
+.code { font:12.5px/1.6 var(--mono); white-space:pre; padding:8px 0; min-width:max-content; } .ln,.lab,.skip { padding:0 12px; } .ln:hover { background:var(--hover); } .ln .a { color:var(--ink2); cursor:copy; } .ln .a:hover { color:var(--accent); text-decoration:underline; } .ln .w,.skip,.off { color:var(--dim); } .lab { color:var(--teal); font-weight:600; padding-top:4px; } .ln.diff { background:var(--diff); } .ln.here { outline:2px solid var(--accent); outline-offset:-2px; } .flow { color:var(--violet); } .sys { color:var(--pink); } .store { color:var(--blue); }
+.pane .m2 { padding:12px; border-bottom:1px solid var(--line); overflow-wrap:anywhere; } .pane .m2 h2 { font-size:15px; } .pane .m2 .bp:last-child { margin:0; } details { margin:12px 12px 0; } summary { cursor:pointer; font-weight:600; } pre { overflow-x:auto; font:12px/1.5 var(--mono); }
+.info { padding:24px; } .tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:12px; margin:16px 0 24px; } .tiles button { display:grid; grid-template-columns:auto 1fr; gap:0 12px; align-items:center; padding:12px; text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:8px; } .tiles button:hover { background:var(--hover); border-color:var(--accent); } .tiles .tile { grid-row:span 2; width:36px; height:36px; } .tiles strong { font-size:24px; line-height:1.2; font-weight:600; } .tiles span:last-child { color:var(--ink2); } .info details { margin:16px 0 0; } .info p { max-width:75ch; margin:4px 0; } kbd { font:11px var(--mono); border:1px solid var(--line); border-radius:4px; padding:1px 5px; }
+#picker { position:absolute; right:12px; top:calc(100% + 6px); width:min(420px,calc(100vw - 24px)); padding:14px; background:var(--panel); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgb(0 0 0/.28); } #picker h3 { margin:12px 0 8px; font-size:13px; } #picker h3:first-child { margin-top:0; } .pics { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; } .pics button { border:1px solid var(--line); border-radius:8px; padding:4px; background:none; font-size:11px; line-height:1.3; } .pics button[aria-pressed=true] { border:2px solid var(--accent); padding:3px; font-weight:600; }
+.pic { display:grid; grid-template-columns:30% 1fr; height:46px; border-radius:5px; overflow:hidden; background:var(--bg); border:1px solid var(--line); margin-bottom:4px; } .pic u { background:var(--panel); border-right:1px solid var(--line); } .pic s { margin:9px 6px; height:26px; background:linear-gradient(var(--ink) 4px,transparent 4px 9px,var(--dim) 9px 13px,transparent 13px 19px,var(--accent) 19px); }
+#toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); max-width:calc(100vw - 32px); padding:8px 16px; border-radius:8px; background:var(--ink); color:var(--panel); z-index:9; overflow-wrap:anywhere; }
+@media (max-width:1350px) { main { grid-template-columns:88px 290px minmax(0,1fr); } nav { padding:4px; } nav h4 { display:none; } nav button { flex-direction:column; gap:2px; padding:5px 2px; text-align:center; font-size:11px; line-height:1.2; } nav button em { margin:0; } }
+@media (max-width:1100px) { #work:not(.start) { display:block; overflow:auto; } #work #right { margin-top:12px; } #work #meta,#work.two #meta { max-height:none; } .docs { margin-left:0; } }
+@media (max-width:800px) { html,body { height:auto; } main { display:block; } main>* { margin-bottom:12px; } nav { display:flex; overflow-x:auto; } nav button { min-width:84px; min-height:44px; } #list { max-height:42vh; } #work,#work:not(.start) { overflow:visible; } #right { flex-direction:column; } #search { font-size:16px; } .pics { grid-template-columns:repeat(2,1fr); } }
 </style>
 </head>
 <body>
-<header>
-  <h1>SINTRAN III kernel browser</h1>
-  <span role="group" aria-label="What to list"><button data-mode="mon">Monitor calls</button> <button data-mode="int">Device interrupts</button> <button data-mode="rt">Routines</button> <button data-mode="sym">Symbols</button> <button data-mode="prog">Programs</button> <button data-mode="dev">Device numbers</button> <button data-mode="cmd">Commands</button> <button data-mode="err">Error texts</button> <button data-mode="seg">Segments</button> <button data-mode="name">Field names</button></span>
-  <label>Version <select id="ver"></select></label>
-  <label>Compare with <select id="cmp"></select></label>
-  <label><input type="checkbox" id="other"> Show words not reached</label>
-  <a href="../OS/35-MON-CALL-LEVEL-AND-PAGE-TABLE/">How calls reach their code</a> <a href="../OS/36-DEVICE-INTERRUPTS-AND-BREAKPOINTS/">How interrupts reach their driver</a> <a href="../../">NDInsight</a>
+<svg hidden><defs>
+<g id="i-mon"><path d="M2 4l4 4-4 4M8 12h6"/></g>
+<g id="i-cmd"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M4 6l2 2-2 2M8 10h4"/></g>
+<g id="i-err"><path d="M8 2l6.5 11.5h-13zM8 6.5v3.5M8 12v.1"/></g>
+<g id="i-int"><path d="M9 1.5L3 9h4.5L7 14.5 13 7H8.5z"/></g>
+<g id="i-dev"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="M1.5 9h13M11.5 11h.1M4 11h4"/></g>
+<g id="i-prog"><circle cx="8" cy="8" r="6.5"/><path d="M6.5 5.5l4 2.5-4 2.5z"/></g>
+<g id="i-seg"><path d="M8 1.5l6.5 3.2L8 8 1.5 4.7zM1.5 8L8 11.2 14.5 8M1.5 11.3L8 14.5l6.5-3.2"/></g>
+<g id="i-rt"><path d="M5 4L1.5 8 5 12M11 4l3.5 4L11 12M9 3L7 13"/></g>
+<g id="i-sym"><path d="M2 2h5.5l6.5 6.5-5.5 5.5L2 7.5zM5 5v.1"/></g>
+<g id="i-name"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M1.5 6.5h13M6 6.5v7"/></g>
+<g id="i-find"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></g>
+<g id="i-copy"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="1.5"/><path d="M10.5 5.5v-2A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h2"/></g>
+<g id="i-pal"><path d="M8 1.5a6.5 6.5 0 1 0 0 13c1.5 0 1.5-1.5 1-2.3-.6-1 .1-2.2 1.3-2.2H12c1.6 0 2.5-1 2.5-2.5C14.5 4 11.6 1.5 8 1.5zM5 6v.1M8 4.5v.1M11 6v.1M4.5 9v.1"/></g>
+<g id="i-stop"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="8" r="2.5" fill="currentColor"/></g>
+<g id="i-sun"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M13 3l-1 1M4 12l-1 1"/></g>
+<g id="i-moon"><path d="M13.5 10A6 6 0 0 1 6 2.5 6 6 0 1 0 13.5 10z"/></g>
+<g id="i-pc"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 14h5M8 11v3"/></g>
+<g id="i-down"><path d="M8 3v10M4 9l4 4 4-4"/></g>
+</defs></svg>
+<header class="top">
+  <a class="logo" href="#" title="Start page"><span><svg class="i"><use href="#i-seg"/></svg></span><h1>SINTRAN III kernel browser</h1></a>
+  <div class="field">Version <span class="seg" id="ver" role="group" aria-label="Version"></span></div>
+  <div class="field">Compare with <span class="seg" id="cmp" role="group" aria-label="Compare with"></span></div>
+  <label class="field"><input type="checkbox" id="other"> Show words not reached</label>
+  <div class="docs"><a href="../OS/35-MON-CALL-LEVEL-AND-PAGE-TABLE/">How calls reach their code</a><a href="../OS/36-DEVICE-INTERRUPTS-AND-BREAKPOINTS/">How interrupts reach their driver</a><a href="../../">NDInsight</a></div>
+  <button class="btn" id="theme" aria-expanded="false" aria-controls="picker"><svg class="i"><use href="#i-pal"/></svg> Theme</button>
+  <div id="picker" hidden></div>
 </header>
 <main>
-  <section id="left" aria-label="List">
-    <input id="search" type="search" aria-label="Filter" placeholder="Filter: number, name, symbol, address">
-    <div id="count"></div><div id="list"></div><div id="meta">Pick an entry in the list. All numbers are octal.</div>
+  <nav class="card" id="nav" aria-label="What to list"></nav>
+  <section id="left" class="card" aria-label="List">
+    <div class="find"><svg class="i"><use href="#i-find"/></svg><input id="search" type="search" aria-label="Filter" placeholder="Number, name, symbol or address" title="Press / to come here, arrow keys to walk through the list"></div>
+    <div id="count" role="status"></div><div id="list"></div>
   </section>
-  <section id="right" aria-label="Code"><div class="pane" id="p1"></div><div class="pane" id="p2" hidden></div></section>
+  <section id="work" aria-label="Entry and code"><div id="start" class="card info" hidden></div><div id="meta" class="card"></div><div id="right"><div class="pane card" id="p1"></div><div class="pane card" id="p2" hidden></div></div></section>
 </main>
+<div id="toast" role="status" hidden></div>
 <script>
 const VERSIONS = ['K05', 'L07', 'M06'], MAXROWS = 1500;
 const $ = id => document.getElementById(id), cache = {};
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const st = { v:'L07', c:'', m:'mon', k:'' };
+// The ten lists: key, name, group.
+const LISTS = [['mon','Monitor calls','Calls and messages'],['cmd','Commands'],['err','Error texts'],['int','Device interrupts','Hardware'],['dev','Device numbers'],['prog','Programs','Programs and memory'],['seg','Segments'],['rt','Routines','Code and data'],['sym','Symbols'],['name','Field names']];
+const icon = n => '<svg class="i" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
+const row = (k, v) => '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>', hex = a => '0x' + parseInt(a, 8).toString(16).toUpperCase();
+// The condition that keeps a breakpoint to one interrupt level and one page table (number in octal).
+const cond = (level, table) => 'PIL == ' + level + (table == null ? '' : ' && (PCR & 074000) == 0' + (parseInt(table, 8) * 2048).toString(8));
+const copyBtn = (t, what) => '<button class="copy" data-copy="' + esc(t) + '" title="Copy ' + what + '" aria-label="Copy ' + what + '">' + icon('copy') + '</button>';
+const bpBox = (a, c, text) => '<div class="bp"><h3>' + icon('stop') + 'Breakpoint</h3><div><dt>Address</dt><code>' + hex(a) + ' <span class="dim">(' + a + ' octal)</span></code>' + copyBtn(hex(a), 'address') + '</div><div><dt>Condition</dt><code>' + esc(c) + '</code>' + copyBtn(c, 'condition') + '</div>' + (text ? '<p>' + text + '</p>' : '') + '</div>';
+// The dispatcher calls a command in page table 11; a file system command (word 1 = 177777) runs in page table 4. Level 1. Measured on running K05, L07 and M06, 2026-12-13.
+const cmdTable = o => o.words[1] === '177777' ? '4' : '11';
 const uniq = a => [...new Set((a || []).map(n => n.name || n))];
 const rt = x => x && (x.addr + ' ' + uniq(x.names).join(' ') + (x.illegal ? ' (call not allowed)' : ''));
 
@@ -68,7 +135,7 @@ function load(v) {
     d.symAt = new Map(d.symbols.map(s => [s.addr, uniq(s.names)]));
     d.names = new Set(d.symbols.flatMap(s => uniq(s.names)));
     d.routines.sort((a, b) => a.start < b.start ? -1 : a.start > b.start ? 1 : 0);
-    return d;
+    cache[v].ready = d; return d;
   }).catch(e => { delete cache[v]; throw e; });
 }
 // The lists of programs, device numbers, commands, error texts, segments and field names are in a small file of their own, read when one of them is opened.
@@ -94,7 +161,7 @@ function entries(s, m) {
 function sysRoutine(d, x) {
   if (!x) return null;
   const at = (a, seg) => (d.byStart.get(a) || []).find(r => r.decoded && r.segment === seg) || null, o = x.o;
-  if (st.m === 'prog') { const pt = num(o.words[14], 11, 15); return at(o.words[8], { 4:'006-S3FS', 10:'025-S3IRPIT', 12:'026-S3IMPIT' }[pt]) || (o.start_routine && at(o.start_routine.start, o.start_routine.segment)); }
+  if (st.m === 'prog') { const pt = num(o.words[14], 11, 15); return at(o.words[8], { 4:'006-S3FS', 10:'025-S3IRPIT', 12:'026-S3IMPIT' }[pt]) || [].concat(o.start_routine || []).map(q => at(q.start, q.segment)).find(Boolean) || null; }
   if (st.m === 'cmd') return (o.routine_targets || []).map(q => at(q.start, q.segment)).find(Boolean) || null;
   if (st.m === 'dev') { const i = [...(o.input_interrupts || []), ...(o.output_interrupts || [])].map(q => findInt(d, q.level + '.' + q.code)).find(Boolean); return i ? driver(d, i) : null; }
   return null;
@@ -102,12 +169,13 @@ function sysRoutine(d, x) {
 const jump = (m, k, text) => '<button class="lk" data-m="' + m + '" data-a="' + esc(k) + '">' + esc(text) + '</button>';
 function sysMeta(d, s, v) {
   const x = s.by[st.m].get(st.k); if (!x) return '<div class="note">This entry is not in ' + v + '.</div>';
-  const rows = [], o = x.o, add = (k, q) => { if (q != null && q !== '') rows.push('<tr><td>' + k + '</td><td>' + q + '</td></tr>'); }, names = a => esc(uniq(a).slice(0, 8).join(' '));
-  let title = x.n || x.k, tail = '';
+  const rows = [], o = x.o, add = (k, q) => { if (q != null && q !== '') rows.push(row(k, q)); }, names = a => esc(uniq(a).slice(0, 8).join(' '));
+  let title = x.n || x.k, tail = '', box = '';
   if (st.m === 'prog') {
     const w = o.words, r = sysRoutine(d, x), back = parseInt(w[1], 8) & 1;
     title = 'Program ' + (o.names?.[0] ? uniq(o.names).join(', ') : o.address); add('Description at', esc(o.address)); add('Kind', back ? 'Background program (terminal or batch)' : 'RT program');
     add('Start address', (r ? link(d, r.start, r.segment, w[8]) : w[8]) + ' ' + esc((d.symAt.get(w[8]) || []).slice(0, 2).join(' '))); add('Initial priority', short(w[2])); add('Initial segments', short(w[9]) + ' and ' + (back && w[10] === '000000' ? 'one that SINTRAN sets at start' : short(w[10])));
+    if (!r && o.start_routine_why_null) add('Code', 'Not shown: ' + esc(o.start_routine_why_null));
     add('Page table', num(w[14], 11, 15) + ', data ' + num(w[14], 7, 15)); add('Ring', num(w[14], 0, 3)); add('All words', '<code>' + w.join(' ') + '</code>');
     tail = '<p>This is the description on the disk, before the program has run. Names come from the symbol list by address, so one address can have several.</p>';
   } else if (st.m === 'dev') {
@@ -116,7 +184,11 @@ function sysMeta(d, s, v) {
     tail = '<p>Read from the disk. SINTRAN changes some entries at start, for example HDLC.</p>';
   } else if (st.m === 'cmd') {
     const r = sysRoutine(d, x), a = o.routine || o.words[2]; title = (x.service ? 'Service command ' : 'Command ') + (o.name || '(no name)');
-    add('Routine', (r ? link(d, r.start, r.segment, a) : esc(a)) + ' ' + names(o.routine_names)); add('Table entry', esc(o.address)); add('All words', '<code>' + o.words.join(' ') + '</code>');
+    if (o.mon) add('Monitor call', jump('mon', short(o.mon), 'MON ' + short(o.mon) + 'B') + ' ' + esc(callName(d.calls.find(c => c.mon === short(o.mon)) || {})));
+    else { add('Routine', (r ? link(d, r.start, r.segment, a) : esc(a)) + ' ' + names(o.routine_names)); if (r) add('Code read from', esc(r.segment)); }
+    if (!r && !o.mon && o.routine_why_null) add('Code', 'Not shown: ' + esc(o.routine_why_null));
+    if (r) box = bpBox(a, cond(1, cmdTable(o)), 'Stops when the command starts.');
+    add('Table entry', esc(o.address)); add('All words', '<code>' + o.words.join(' ') + '</code>');
   } else if (st.m === 'err') {
     const n = parseInt(o.index, 8), known = n >= 0o21 && n <= 0o377; title = known ? 'Error code ' + short(o.index) : 'Error text ' + short(o.index);
     add('Text', esc(o.text)); add(known ? 'Error code' : 'Place in table', short(o.index) + ' octal, ' + n + ' decimal'); add('Text at', esc(o.text_address));
@@ -124,12 +196,13 @@ function sysMeta(d, s, v) {
   } else if (st.m === 'seg') {
     title = 'Segment ' + short(o.number) + ' ' + (o.disk_name || ''); add('Name on the disk', esc(o.disk_name) || 'none'); add('Start address', esc(o.disk_base)); add('Length', o.disk_pages + ' pages (decimal) of 2000 words (octal)'); add('First disk page', o.disk_page + ' (decimal)'); add('Flags', esc(o.disk_flags));
     add('File with the code', esc(o.carved_file)); if (o.carved_name && o.disk_name && o.carved_name !== o.disk_name && o.agree) tail = '<div class="note">The file has another name: ' + esc(o.carved_name) + '. The name on the disk is the right one.</div>'; if (o.note && !tail) tail += '<div class="note">' + esc(o.note) + '</div>';
-    const u = d.routines.filter(q => q.segment === o.carved_file).length; add('Routines on this page', u ? u + ' (decimal)' : 'none');
+    const g = o.disk_sgsta_fields; if (g) { const y = [g.read_permit && 'read', g.write_permit && 'write', g.fetch_permit && 'run as code'].filter(Boolean); add('Access allowed', y.join(', ') || 'none set on the disk'); if (y.length) add('Ring', g.ring); if (g.fixed_5FIX || g.fixed_in_page_table_5SPTFIXED) add('Fixed', g.fixed_in_page_table_5SPTFIXED ? 'Fixed in the page table' : 'Fixed in memory'); }
+    add('Status word', esc(o.disk_sgsta)); const u = d.routines.filter(q => q.segment === o.carved_file).length; add('Routines on this page', u ? '<button class="lk" data-m="rt" data-a="" data-find="' + esc(o.carved_file) + '">' + u + ' (decimal)</button>' : 'none');
   } else {
     title = (x.variable ? 'Kernel variable ' : 'Field ') + o.name;
     if (x.variable) { add('Address', esc(o.address)); add('Symbols', names(o.address_names)); } else { add('Word in the data block', esc(o.offset)); add('Type word', esc(o.type)); add('Class', esc(o.class)); tail = '<p>The place is counted from the address in the device lists. Which kinds of device have this field is not known.</p>'; }
   }
-  return '<h2>' + esc(title) + '</h2><table>' + rows.join('') + '</table>' + tail;
+  return '<h2>' + esc(title) + '</h2>' + box + '<dl>' + rows.join('') + '</dl>' + tail;
 }
 // Where the interrupt code jumps to the driver: [found in the ident table, found in the list of extra codes]. Source: document 36, section 1 and 3.
 const JUMP = { K05:{ 11:['027462','027735'], x:['027462','027735'] }, L07:{ 11:['032001','032101'], x:['033535','033774'] }, M06:{ 11:['032001','032101'], x:['033743','034204'] } };
@@ -159,61 +232,81 @@ function routine(d, addr, seg) {
   return a.find(r => r.segment === seg) || (seg ? a.find(r => !r.decoded) : null) || a[0];
 }
 const callName = c => c.yaml?.name || c.manual || '';
-function items(d, s, o) {
-  if (isSys()) return [...s.by[st.m].values()].map(x => o && !o.by[st.m].has(x.k) ? { ...x, s:x.s + ' (not in ' + st.c + ')' } : x);
-  if (st.m === 'mon') return d.calls.map(c => ({ k:c.mon, t:callName(c), s:(c.yaml?.short || []).join(' '), h:[c.handler, ...uniq(c.handler_symbols)].join(' ') }));
-  if (st.m === 'int') return (d.interrupts || []).map(q => ({ k:ikey(q), n:q.level + '  ' + q.code.replace(/^0+(?=.)/, ''), t:device(d, q), s:(hdlc(d, q) ? uniq(hdlc(d, q).block_names) : inames(q)).join(' ') || 'block ' + (hdlc(d, q)?.block || q.block), h:'level ' + q.level + ' ' + q.block + ' ' + (q.continue_at || '') }));
-  if (st.m === 'rt') return d.routines.map(r => ({ k:rkey(r), n:r.start, t:uniq(r.names).join(' '), s:r.decoded ? r.segment : 'not decoded', h:(r.entry_of || []).join(' ') }));
+function items(d, s, m) {
+  if (SYS.includes(m)) return [...s.by[m].values()];
+  if (m === 'mon') return d.calls.map(c => ({ k:c.mon, n:c.mon + 'B', t:callName(c), s:(c.yaml?.short || []).join(' '), h:[c.handler, ...uniq(c.handler_symbols)].join(' ') }));
+  if (m === 'int') return (d.interrupts || []).map(q => ({ k:ikey(q), n:q.level + '  ' + q.code.replace(/^0+(?=.)/, ''), t:device(d, q), s:(hdlc(d, q) ? uniq(hdlc(d, q).block_names) : inames(q)).join(' ') || 'block ' + (hdlc(d, q)?.block || q.block), h:'level ' + q.level + ' ' + q.block + ' ' + (q.continue_at || '') }));
+  if (m === 'rt') return d.routines.map(r => ({ k:rkey(r), n:r.start, t:uniq(r.names).join(' '), s:r.decoded ? r.segment : 'not decoded', h:(r.entry_of || []).join(' ') }));
   return d.symbols.map(s => ({ k:s.addr, t:uniq(s.names).join(' '), s:'', h:'' }));
 }
+// Every list with its search text, made once per version, so one filter can count its hits in all the lists.
+function lists(d, s) {
+  if (!d.lists) { d.lists = {}; for (const [m] of LISTS) { const a = d.lists[m] = items(d, s, m); for (const x of a) x.find = (x.k + ' ' + (x.n || '') + ' ' + x.t + ' ' + x.s + ' ' + x.h).toLowerCase(); } }
+  return d.lists;
+}
+const words = () => $('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+const hits = (a, w) => w.length ? a.filter(x => w.every(q => x.find.includes(q))) : a;
 function drawList(d, s, o) {
-  const words = $('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const hit = items(d, s, o).filter(x => { const h = (x.k + (st.m === 'mon' ? 'b ' : ' ') + x.t + ' ' + x.s + ' ' + x.h).toLowerCase(); return words.every(w => h.includes(w)); });
-  $('count').textContent = hit.length + ' entries' + (hit.length > MAXROWS ? ', the first ' + MAXROWS + ' are shown' : '');
-  $('list').innerHTML = hit.slice(0, MAXROWS).map(x => '<button class="row" data-k="' + esc(x.k) + '" aria-current="' + (x.k === st.k) + '"><b>' + esc(x.n || x.k) + (st.m === 'mon' ? 'B' : '') + '</b> ' + esc(x.t) + ' <i>' + esc(x.s) + '</i></button>').join('') || '<div class="note">Nothing matches the filter.</div>';
+  const w = words(), all = lists(d, s), count = {}; let hit;
+  for (const [m] of LISTS) {
+    const h = hits(all[m], w), b = document.querySelector('#nav [data-mode=' + m + ']'); if (m === st.m) hit = h; count[m] = h.length;
+    b.querySelector('em').textContent = h.length; b.classList.toggle('hit', w.length > 0 && h.length > 0); b.classList.toggle('none', !h.length);
+  }
+  // Entries with exactly the number, name or address that was typed come first.
+  if (w.length) {
+    const ex = new RegExp('(^|[ ./@])0*' + w.join(' ').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + 'b?($|[ ./@])'), yes = [], no = [];
+    for (const x of hit) (ex.test(((x.n || x.k) + ' ' + x.t + ' ' + x.s).toLowerCase()) ? yes : no).push(x); hit = yes.concat(no);
+  }
+  $('list').dataset.of = st.m; const out = o && isSys() ? x => !o.by[st.m].has(x.k) : () => false, wide = ['cmd','name','prog'].includes(st.m), other = w.length ? LISTS.filter(([m]) => m !== st.m && count[m]) : [];
+  $('count').textContent = (w.length ? hit.length + ' of ' + all[st.m].length : hit.length) + ' entries' + (hit.length > MAXROWS ? ', the first ' + MAXROWS + ' are shown' : '') + (other.length ? '. The numbers on the left show hits in the other lists.' : '');
+  $('list').innerHTML = hit.slice(0, MAXROWS).map(x => '<button class="row' + (wide ? ' wide' : '') + '" data-k="' + esc(x.k) + '" aria-current="' + (x.k === st.k) + '" title="' + esc((x.n || x.k) + ' ' + x.t + ' ' + x.s) + '"><b>' + esc(x.n || x.k) + '</b><span>' + esc(x.t) + ' <i>' + esc(x.s) + (out(x) ? ' (not in ' + st.c + ')' : '') + '</i></span></button>').join('')
+    || '<div class="note">Nothing in this list matches the filter.' + other.map(([m, n]) => '<br><button class="lk" data-mode="' + m + '">' + n + ': ' + count[m] + '</button>').join('') + '</div>';
 }
 const link = (d, addr, seg, text) => '<button class="lk" data-a="' + esc(addr) + '" data-s="' + esc(seg || '') + '">' + esc(text || addr) + '</button>' + (text ? '' : ' ' + esc((d.symAt.get(addr) || []).slice(0, 2).join(' ')));
-function drawMeta(d) {
-  const rows = [], add = (k, v) => { if (v != null && v !== '') rows.push('<tr><td>' + k + '</td><td>' + v + '</td></tr>'); };
-  let title, tail = '';
+function drawMeta(d, v) {
+  const rows = [], add = (k, q) => { if (q != null && q !== '') rows.push(row(k, q)); };
+  let title, tail = '', box = '';
   if (st.m === 'mon') {
-    const c = d.calls.find(c => c.mon === st.k); if (!c) return $('meta').innerHTML = '<div class="note">MON ' + esc(st.k) + 'B is not in ' + st.v + '.</div>';
+    const c = d.calls.find(c => c.mon === st.k); if (!c) return '<div class="note">MON ' + esc(st.k) + 'B is not in ' + v + '.</div>';
     const y = c.yaml || {}; title = 'MON ' + c.mon + 'B ' + callName(c);
     add('Short name', esc((y.short || []).join(', '))); add('Handler', c.handler && link(d, c.handler, c.code_segment));
     add('Handler names', esc(uniq(c.handler_symbols).join(', '))); add('Level', esc(c.level)); add('Page table', esc(c.page_table));
     add('Code read from', esc(c.code_segment)); add('Class', esc(c.class)); add('Routine for RT programs', esc(rt(c.rt_routine))); add('Routine for background programs', esc(rt(c.background_routine)));
     add('GOTAB / MCTAB', c.route && esc(c.route.gotab + ' / ' + c.route.mctab));
-    if (c.level != null && c.handler) { const p = c.page_table_number == null ? null : parseInt(c.page_table_number, 8); add('Breakpoint', '<code>0x' + parseInt(c.handler, 8).toString(16).toUpperCase() + '</code>, condition <code>PIL == ' + c.level + (p == null ? '' : ' &amp;&amp; (PCR &amp; 074000) == 0' + (p * 2048).toString(8)) + '</code>'); }
+    if (c.level != null && c.handler) box = bpBox(c.handler, cond(c.level, c.page_table_number), 'Stops at the first instruction of the call.');
     for (const p of y.parameters || []) add('Parameter ' + esc(p.name), esc(p.io + ' ' + p.type) + '<br>' + esc(p.description));
     if (y.description) tail = '<p>' + esc(y.description) + '</p>';
     if (y.file) tail += '<a href="https://github.com/RetroCoreLabs/NDInsight/blob/main/Developer/MON/calls/' + encodeURIComponent(y.file) + '">Full description of the call</a>';
     if (c.warning) tail += '<div class="note">' + esc(c.warning) + '</div>';
   } else if (st.m === 'int') {
-    const q = findInt(d, st.k); if (!q) return $('meta').innerHTML = '<div class="note">Level and code ' + esc(st.k) + ' are not in ' + st.v + '.</div>';
+    const q = findInt(d, st.k); if (!q) return '<div class="note">Level and code ' + esc(st.k) + ' are not in ' + v + '.</div>';
     const b = hdlc(d, q), blk = b?.block || q.block, go = goesOn(d, q), seen = go && !b && !q.continue_at, r = driver(d, q), list = !/ident table/.test(q.found_in);
     title = 'Interrupt level ' + q.level + ', code ' + q.code.replace(/^0+(?=.)/, '') + (device(d, q) ? ': ' + device(d, q) : '');
     add('Level (decimal)', q.level); add('Ident code', esc(q.code)); add('Device block', esc(blk) + ' ' + esc((b ? uniq(b.block_names) : inames(q)).join(' ')));
     if (b) add('Block on disk', esc(q.block) + ', a placeholder. SINTRAN puts in the real block at start when the card is fitted.');
     add('Found in', list ? 'The list of extra codes, ITE' + q.level : 'The ident table, ITB' + q.level); add('Page table', esc(q.page_table_number));
-    add('Driver goes on at', go ? (r ? link(d, r.start, r.segment, go) + (r.start === go ? ' ' + esc(uniq(r.names).join(' ')) : ', in ' + esc(uniq(r.names).join(' ') || r.start)) : esc(go)) + (seen ? '<br>Seen on a running ' + st.v + ', not on the disk. A driver that waits in more than one place can go on elsewhere next time: the word before the block, ' + (parseInt(blk, 8) - 1).toString(8).padStart(6, '0') + ', holds it.' : '') : 'Not known from the disk. Read the word before the block, ' + (parseInt(blk, 8) - 1).toString(8).padStart(6, '0') + ', on a running system.');
-    const at = SEEN[st.v]?.[ikey(q)]; if (seen && at && at !== go) { const x = (d.byStart.get(at) || []).find(r => r.decoded && r.segment === (q.page_table_number === '15' ? '066-S3IIPIT' : '026-S3IMPIT')); add('Also seen at', x ? link(d, at, x.segment, at) : at); }
-    if (q.running === null) add('Card', 'Not fitted on the ' + st.v + ' system that was read while running.');
-    const j = (JUMP[st.v][q.level] || JUMP[st.v].x)[list ? 1 : 0];
-    add('Breakpoint', '<code>0x' + parseInt(j, 8).toString(16).toUpperCase() + '</code>, condition <code>PIL == ' + q.level + ' &amp;&amp; B == 0' + blk.replace(/^0+/, '') + '</code><br>Stops at ' + j + ', where the interrupt code jumps to the driver of this device.');
+    add('Driver goes on at', go ? (r ? link(d, r.start, r.segment, go) + (r.start === go ? ' ' + esc(uniq(r.names).join(' ')) : ', in ' + esc(uniq(r.names).join(' ') || r.start)) : esc(go)) + (seen ? '<br>Seen on a running ' + v + ', not on the disk. A driver that waits in more than one place can go on elsewhere next time: the word before the block, ' + (parseInt(blk, 8) - 1).toString(8).padStart(6, '0') + ', holds it.' : '') : 'Not known from the disk. Read the word before the block, ' + (parseInt(blk, 8) - 1).toString(8).padStart(6, '0') + ', on a running system.');
+    const at = SEEN[v]?.[ikey(q)]; if (seen && at && at !== go) { const x = (d.byStart.get(at) || []).find(r => r.decoded && r.segment === (q.page_table_number === '15' ? '066-S3IIPIT' : '026-S3IMPIT')); add('Also seen at', x ? link(d, at, x.segment, at) : at); }
+    if (q.running === null) add('Card', 'Not fitted on the ' + v + ' system that was read while running.');
+    const j = (JUMP[v][q.level] || JUMP[v].x)[list ? 1 : 0];
+    box = bpBox(j, 'PIL == ' + q.level + ' && B == 0' + blk.replace(/^0+/, ''), 'Stops where the interrupt code jumps to the driver of this device.');
     if (b) for (const x of d.hdlc.requests) add('Request ' + x.request, esc(x.what) + ': ' + (x.goes_through ? link(d, x.request === 1 ? b['B+73'] : b['B+72']) : link(d, x.address)));
     if (q.note && !b && !seen) tail = '<div class="note">' + esc(q.note) + '</div>';
   } else {
-    const [a, seg] = st.k.split('@'), r = routine(d, a, seg); title = (d.symAt.get(a) || [a]).slice(0, 4).join(' ');
+    const [a, seg] = st.k.split('@'), r = routine(d, a, seg); title = (d.symAt.get(a) || []).slice(0, 4).join(' ') || 'Address ' + a;
     add('Address', a + ' (0x' + parseInt(a, 8).toString(16).toUpperCase() + ')');
     const s = d.symbols.find(s => s.addr === a); if (s) add('Symbols', s.names.map(n => esc(n.name + ' (' + n.file + ')')).join('<br>'));
     if (r) {
+      if (r.decoded && bpCond(r)) box = bpBox(a, bpCond(r), '');
       add('Used as', esc((r.entry_of || []).join(', '))); add('Code read from', esc(r.segment)); add('Page table', esc(r.page_table)); add('Level', esc(r.level));
       add('Ends at', r.decoded ? (r.end_found ? r.end : 'end not found') : null);
       const l = (t, a) => (t ? t.map(x => link(d, x.start, x.segment)) : (a || []).map(x => link(d, x, r.segment))).join('<br>'); add('Calls', l(r.call_targets, r.calls)); add('Jumps to', l(r.jumps_to_targets, r.jumps_to)); add('Called by', l(r.called_by_targets, r.called_by));
     }
   }
-  $('meta').scrollTop = 0; $('meta').innerHTML = '<h2>' + esc(title) + '</h2><table>' + rows.join('') + '</table>' + tail;
+  return '<h2>' + esc(title) + '</h2>' + box + '<dl>' + rows.join('') + '</dl>' + tail;
 }
+// Level and page table of a routine, when the data has both. A level can also be a text ("caller level"): then there is no condition.
+const bpCond = r => /^\d+$/.test(r.level ?? '') && r.page_table_number != null ? cond(r.level, r.page_table_number) : '';
 // The routine shown for the current choice in version d. Between versions a routine is found by name, because addresses move.
 function pick(d, from) {
   if (st.m === 'mon') { const c = d.calls.find(c => c.mon === st.k); return c?.handler ? routine(d, c.handler, c.code_segment) : null; }
@@ -239,67 +332,120 @@ function differs(a, b) {                          // longest common run of equal
   for (let i = 0, j = 0; i < n && j < m;) { if (a[i] === b[j]) { x.delete(i++); y.delete(j++); } else if (t[i+1][j] >= t[i][j+1]) i++; else j++; }
   return [x, y];
 }
-function drawPane(el, d, v, r, diff) {
-  if (!st.k) { el.innerHTML = '<h3>' + v + '</h3>The disassembly of the chosen entry is shown here.'; return; }
-  if (!r) { el.innerHTML = '<h3>' + v + '</h3><div class="note">' + (st.m === 'int' && findInt(d, st.k) && goesOn(d, findInt(d, st.k)) ? 'The driver goes on at ' + goesOn(d, findInt(d, st.k)) + ', but that code is not in the data of this page.' : st.m === 'int' && findInt(d, st.k) ? 'The driver address of this device is not on the disk of ' + v + ': SINTRAN fills it in while it runs. The box on the left shows where to read it, and the breakpoint that finds it.' : 'No routine is known for this entry in ' + v + '.') + '</div>'; return; }
-  let h = '<h3>' + v + ' ' + esc(uniq(r.names).join(' ')) + ' ' + r.start + (r.segment ? ', from ' + esc(r.segment) : '') + '</h3>';
+const FLOW = /^(J[A-Z]{2}|EXIT|SKP|BSKP|WAIT)$/, SYSI = /^(MON|IOXT?|IDENT|ION|IOF|TR[AR]|IR[RW]|PI?ON|PI?OF|M(ST|CL)|REXO|EXR|[LS]RB)$/, STORE = /^(ST|SBYT|MIN|BSTA)/;
+const paint = t => { const m = t.split(' ')[0], c = FLOW.test(m) ? 'flow' : SYSI.test(m) ? 'sys' : STORE.test(m) ? 'store' : ''; return c ? '<span class="' + c + '">' + m + '</span>' + esc(t.slice(m.length)) : esc(t); };
+const ph = (v, r, more) => '<div class="ph"><span class="chip v">' + v + '</span>' + (r ? '<h3>' + esc(uniq(r.names).slice(0, 4).join(' ') || r.start) + '</h3><span class="chip">' + r.start + '</span>' + (r.segment ? '<span class="chip">' + esc(r.segment) + '</span>' : '') : '') + (more || '') + '</div>';
+// when: the condition that fits a breakpoint on any line of this code, or nothing if it is not known.
+function drawPane(el, d, v, r, diff, when) {
+  if (!st.k) return;
+  if (!r) { el.innerHTML = ph(v) + '<div class="note">' + (st.m === 'int' && findInt(d, st.k) && goesOn(d, findInt(d, st.k)) ? 'The driver goes on at ' + goesOn(d, findInt(d, st.k)) + ', but that code is not in the data of this page.' : st.m === 'int' && findInt(d, st.k) ? 'The driver address of this device is not on the disk of ' + v + ': SINTRAN fills it in while it runs. The word before the device block holds it, and the breakpoint of this device finds it.' : 'No routine is known for this entry in ' + v + '.') + '</div>'; return; }
+  let h = ph(v, r, diff?.size ? '<button class="btn" data-next title="Go to the next line that differs">' + icon('down') + diff.size + ' lines differ</button>' : '');
   if (r.warning) h += '<div class="note">' + esc(r.warning) + '</div>';
   if (!r.decoded) { el.innerHTML = h + '<div class="note">Not decoded: ' + esc(r.why_not_decoded || 'no reason given') + '</div>'; return; }
   const seg = new Map([...(r.call_targets || []), ...(r.jumps_to_targets || [])].map(x => [x.start, x.segment])), note = new Map(); for (const n of r.notes || []) note.set(n.at, n.what);
   if (r.npl) h += '<details open><summary>NPL</summary><pre>' + esc(r.npl) + '</pre></details>';
   if (diff) h += '<div class="dim">' + (diff.size ? 'Marked lines differ between the versions. Moved addresses are not counted, except data words without a name.' : 'No difference found, apart from moved addresses.') + '</div>';
-  h += '<div class="code">'; let last = null;
+  h += '<div class="code" data-cond="' + esc(when || bpCond(r)) + '">'; let last = null;
   shown(r).forEach((l, i) => {
-    const a = parseInt(l.addr, 8); if (last != null && a !== last + 1) h += '<div class="skip">        ' + (a - last - 1) + ' words (decimal) not shown</div>'; last = a;
+    const a = parseInt(l.addr, 8); if (last != null && a !== last + 1) h += '<div class="skip">        ' + (a - last - 1) + (a - last === 2 ? ' word' : ' words (decimal)') + ' not shown</div>'; last = a;
     if (l.label) h += '<div class="lab">' + esc([...new Set(l.label.split(' '))].join(' ')) + ':</div>';
     const t = esc(l.target).replace(/[0-7]{6}(?!.*[0-7]{6})/, x => d.byStart.has(x) ? '<button class="lk" data-a="' + x + '" data-s="' + esc(seg.get(x) || r.segment) + '">' + x + '</button>' : x);
     const tn = (l.target.match(/[0-7]{6}(?!.*[0-7]{6})/) || [])[0];
-    h += '<div class="ln' + (diff?.has(i) ? ' diff' : '') + '"' + (note.has(l.addr) ? ' title="' + esc(note.get(l.addr)) + '"' : '') + '><span class="a">' + l.addr + '</span>  <span class="w">' + l.word + '</span>  '
-      + esc(l.kind === 'code' ? l.text : l.kind === 'data' ? '(data)' : '(not reached)').padEnd(22) + ' ' + t + (tn && l.kind === 'code' && /JPL|JMP|=/.test(l.text + l.target) ? ' ' + esc((d.symAt.get(tn) || []).slice(0, 2).join(' ')) : '') + '</div>';
+    h += '<div class="ln' + (diff?.has(i) ? ' diff' : '') + '"' + (note.has(l.addr) ? ' title="' + esc(note.get(l.addr)) + '"' : '') + '><span class="a" title="Copy as a breakpoint">' + l.addr + '</span>  <span class="w">' + l.word + '</span>  '
+      + (l.kind === 'code' ? paint(l.text) + ' '.repeat(Math.max(0, 22 - l.text.length)) : '<span class="off">' + (l.kind === 'data' ? '(data)' : '(not reached)').padEnd(22) + '</span>') + ' ' + t + (tn && l.kind === 'code' && /JPL|JMP|=/.test(l.text + l.target) ? ' ' + esc((d.symAt.get(tn) || []).slice(0, 2).join(' ')) : '') + '</div>';
   });
   el.innerHTML = h + '</div>' + (r.end_found ? '' : '<div class="note">The end of this routine was not found. The code shown may stop too early.</div>');
 }
 const onlyTable = { err:1, seg:1, name:1 };
 function drawSys(d, s, e, o) {
-  if (st.k) { $('meta').scrollTop = 0; $('meta').innerHTML = sysMeta(d, s, st.v); }
-  else $('meta').innerHTML = 'Pick an entry in the list. Numbers are octal unless it says decimal.<h2>About these lists</h2><ul>' + s.notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>';
+  $('meta').hidden = !!e; $('meta').scrollTop = 0; $('meta').innerHTML = sysMeta(d, s, st.v);   // when comparing, each side shows its own box
   const x = s.by[st.m].get(st.k), y = o?.by[st.m].get(st.k), a = sysRoutine(d, x), b = e && sysRoutine(e, y), df = a && b ? differs(shown(a).map(l => sig(d, l, e)), shown(b).map(l => sig(e, l, d))) : null;
   const pane = (el, dd, v, r, diff, meta) => {
-    if (!st.k) return el.innerHTML = '<h3>' + v + '</h3>The code that belongs to the chosen entry is shown here.';
-    if (r) drawPane(el, dd, v, r, diff); else el.innerHTML = '<h3>' + v + '</h3>' + (meta ? '' : '<div class="dim">' + (onlyTable[st.m] ? 'This list has no code: everything is in the box on the left.' : 'The code of this entry is not in the data of this page.') + '</div>');
-    if (meta) { const m = document.createElement('div'); m.className = 'two'; m.innerHTML = '<h3>' + v + '</h3>' + meta; if (!r) el.innerHTML = ''; el.prepend(m); }
+    if (r) drawPane(el, dd, v, r, diff, st.m === 'cmd' ? cond(1, cmdTable((v === st.v ? x : y).o)) : '');
+    else el.innerHTML = ph(v) + (meta ? '' : '<div class="dim">' + (onlyTable[st.m] ? 'This list has no code. Everything is in the box on the left.' : 'The code of this entry is not in the data of this page.') + '</div>');
+    if (meta) { const m = document.createElement('div'); m.className = 'm2'; m.innerHTML = meta; el.querySelector('.ph').after(m); }
   };
-  pane($('p1'), d, st.v, a, df?.[0], e && st.k ? sysMeta(d, s, st.v) : ''); if (e) pane($('p2'), e, st.c, b, df?.[1], st.k ? sysMeta(e, o, st.c) : '');
+  pane($('p1'), d, st.v, a, df?.[0], e ? sysMeta(d, s, st.v) : ''); if (e) pane($('p2'), e, st.c, b, df?.[1], sysMeta(e, o, st.c));
+}
+function drawStart(d, s) {
+  const all = lists(d, s);
+  $('start').innerHTML = '<h2>SINTRAN III VSX-500, version ' + st.v + '</h2><p>Pick a list, or type a number, a name or an address in the filter. The numbers beside the lists then show where it is found. An entry shows what it is, where its code runs, the code itself, and the breakpoint that stops there. Numbers are octal unless it says decimal.</p><div class="tiles">'
+    + LISTS.map(([m, n]) => '<button data-mode="' + m + '" data-kind="' + m + '"><span class="tile">' + icon(m) + '</span><strong>' + all[m].length + '</strong><span>' + n + '</span></button>').join('') + '</div>'
+    + '<p><kbd>/</kbd> goes to the filter. <kbd>Up</kbd> and <kbd>Down</kbd> walk through the list. A click on an address in the code copies it as a breakpoint.</p>'
+    + '<details><summary>About this data</summary><ul>' + [...d.notes, ...s.notes].map(n => '<li>' + esc(n) + '</li>').join('') + '</ul></details>';
 }
 let turn = 0;
 async function draw(keepList) {
   const me = ++turn, h = '#' + new URLSearchParams(Object.entries(st).filter(e => e[1])); if (location.hash !== h) history.pushState(null, '', h);
-  $('ver').value = st.v; $('cmp').value = st.c; document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === st.m));
-  $('p2').hidden = !st.c;
+  document.querySelectorAll('#nav [data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === st.m));
+  document.querySelectorAll('#ver button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st.v)); document.querySelectorAll('#cmp button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.v === st.c); b.disabled = b.dataset.v === st.v; });
+  $('p2').hidden = !st.c; $('work').className = !st.k ? 'start' : st.c ? 'two' : onlyTable[st.m] ? 'one' : ''; $('start').hidden = !!st.k; $('meta').hidden = false;
   try {
-    if (!cache[st.v]) $('count').textContent = 'Reading ' + st.v + ' ...';
-    const [d, e, s, o] = await Promise.all([load(st.v), st.c ? load(st.c) : null, isSys() ? loadSys(st.v) : null, isSys() && st.c ? loadSys(st.c) : null]); if (me !== turn) return;
-    if (keepList) document.querySelectorAll('.row').forEach(b => b.setAttribute('aria-current', b.dataset.k === st.k)); else drawList(d, s, o);
-    if (s) return drawSys(d, s, e, o);
-    if (st.k) drawMeta(d); else $('meta').innerHTML = 'Pick an entry in the list. Addresses, words and call numbers are octal.<h2>About this data</h2><ul>' + d.notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>';
-    const a = st.k && pick(d), b = st.k && e && pick(e, st.m === 'mon' || st.m === 'int' ? null : d);
+    if (!cache[st.v]) { $('count').textContent = 'Reading the data of ' + st.v + ' ...'; if (!st.k) $('start').innerHTML = '<p>Reading the data of ' + st.v + ' ...</p>'; }
+    const [d, e, s, o] = await Promise.all([load(st.v), st.c ? load(st.c) : null, loadSys(st.v), st.c ? loadSys(st.c) : null]); if (me !== turn) return;
+    if (keepList) document.querySelectorAll('.row').forEach(b => b.setAttribute('aria-current', b.dataset.k === st.k)); else { drawList(d, s, o); document.querySelector('.row[aria-current=true]')?.scrollIntoView({ block:'nearest' }); }
+    if (!st.k) return drawStart(d, s);
+    if (isSys()) return drawSys(d, s, e, o);
+    $('meta').scrollTop = 0; $('meta').innerHTML = drawMeta(d, st.v);
+    const a = pick(d), b = e && pick(e, st.m === 'mon' || st.m === 'int' ? null : d);
     const df = a?.decoded && b?.decoded ? differs(shown(a).map(l => sig(d, l, e)), shown(b).map(l => sig(e, l, d))) : null;
-    drawPane($('p1'), d, st.v, a, df?.[0]); if (e) drawPane($('p2'), e, st.c, b, df?.[1]);
-  } catch (x) { if (me === turn) { $('count').textContent = ''; $('p1').innerHTML = '<div class="note">' + esc(x.message) + '</div>'; } }
+    const when = dd => { const c = st.m === 'mon' && dd.calls.find(c => c.mon === st.k); return c && c.level != null && c.page_table_number != null ? cond(c.level, c.page_table_number) : ''; };
+    drawPane($('p1'), d, st.v, a, df?.[0], when(d)); if (!e) return;
+    drawPane($('p2'), e, st.c, b, df?.[1], when(e));
+    // The addresses differ between the versions, so each side gets its own breakpoint.
+    const both = st.m === 'mon' || st.m === 'int', own = (el, dd, v, r) => {
+      const x = document.createElement('div'); x.innerHTML = both ? drawMeta(dd, v) : r && bpCond(r) ? bpBox(r.start, bpCond(r), '') : ''; const box = x.querySelector('.bp');
+      if (box) { x.className = 'm2'; x.replaceChildren(box); el.querySelector('.ph').after(x); }
+    };
+    $('work').classList.add('each'); own($('p1'), d, st.v, a); own($('p2'), e, st.c, b);
+  } catch (x) { if (me === turn) { $('count').textContent = ''; (st.k ? $('p1') : $('start')).innerHTML = '<div class="note">' + esc(x.message) + '</div>'; } }
 }
-function fromHash() { const p = new URLSearchParams(location.hash.slice(1)); st.v = VERSIONS.includes(p.get('v')) ? p.get('v') : 'L07'; st.c = VERSIONS.includes(p.get('c')) ? p.get('c') : ''; st.m = ['mon','int','rt','sym',...SYS].includes(p.get('m')) ? p.get('m') : 'mon'; st.k = p.get('k') || ''; draw(); }
-for (const v of VERSIONS) { $('ver').add(new Option(v)); $('cmp').add(new Option(v)); } $('cmp').add(new Option('(none)', ''), 0);
+function fromHash() { const p = new URLSearchParams(location.hash.slice(1)); st.v = VERSIONS.includes(p.get('v')) ? p.get('v') : 'L07'; st.c = VERSIONS.includes(p.get('c')) && p.get('c') !== st.v ? p.get('c') : ''; st.m = LISTS.some(x => x[0] === p.get('m')) ? p.get('m') : 'mon'; st.k = p.get('k') || ''; draw(); }
+$('nav').innerHTML = LISTS.map(([m, n, g]) => (g ? '<h4>' + g + '</h4>' : '') + '<button data-mode="' + m + '" data-kind="' + m + '"><span class="tile">' + icon(m) + '</span>' + n + '<em></em></button>').join('');
+$('ver').innerHTML = VERSIONS.map(v => '<button data-v="' + v + '">' + v + '</button>').join(''); $('cmp').innerHTML = '<button data-v="">None</button>' + $('ver').innerHTML;
+let toastTimer;
+function toast(t) { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, 3000); }
+// The old way works on every page after a real click, also without https. If both ways fail, or the browser does not answer, the text is shown instead.
+async function copy(t, say) {
+  const f = document.activeElement, x = document.createElement('textarea'); x.value = t; x.style.cssText = 'position:fixed;opacity:0'; document.body.append(x); x.select(); let ok = document.execCommand('copy'); x.remove(); f?.focus({ preventScroll:true });
+  if (!ok && navigator.clipboard) ok = await Promise.race([navigator.clipboard.writeText(t).then(() => true, () => false), new Promise(r => setTimeout(r, 800, false))]);
+  toast(ok ? say || 'Copied: ' + t : 'The browser did not let the page copy. The text is: ' + t);
+}
 document.addEventListener('click', e => {
-  const r = e.target.closest('.row'), l = e.target.closest('.lk'), m = e.target.closest('[data-mode]');
-  if (r) { st.k = r.dataset.k; draw(true); }
-  else if (m) { st.m = m.dataset.mode; st.k = ''; $('search').value = ''; draw(); }
-  else if (l?.dataset.m) { if (l.closest('#p2')) [st.v, st.c] = [st.c, st.v]; st.m = l.dataset.m; st.k = l.dataset.a; draw(); }
-  else if (l) { const other = l.closest('#p2'); if (other) [st.v, st.c] = [st.c, st.v]; st.m = 'rt'; st.k = l.dataset.a + (l.dataset.s ? '@' + l.dataset.s : ''); draw(); }
+  const q = s => e.target.closest(s), r = q('.row'), l = q('.lk'), m = q('[data-mode]'), c = q('[data-copy]'), a = q('.ln .a'), n = q('[data-next]');
+  if (q('.logo')) { e.preventDefault(); st.k = ''; $('search').value = ''; draw(); }
+  else if (c) copy(c.dataset.copy);
+  else if (a && getSelection().isCollapsed) { const w = a.closest('.code').dataset.cond, t = hex(a.textContent) + (w ? '  ' + w : ''); copy(t, w ? 'Copied: ' + t : 'Copied: ' + t + '. No condition: the level and page table of this code are not known.'); }
+  else if (n) { const x = [...n.closest('.pane').querySelectorAll('.ln.diff')], i = x.findIndex(y => y.classList.contains('here')); x[i]?.classList.remove('here'); const g = x[(i + 1) % x.length]; g.classList.add('here'); g.scrollIntoView({ block:'center', inline:'nearest' }); }
+  else if (r) { st.k = r.dataset.k; draw(true); }
+  else if (m) { const w = words(), d = cache[st.v]?.ready; st.m = m.dataset.mode; st.k = ''; if (w.length && d?.lists && !hits(d.lists[st.m], w).length) $('search').value = ''; draw(); }   // the filter stays when the other list has hits for it
+  else if (l) { if (l.closest('#p2')) [st.v, st.c] = [st.c, st.v]; st.m = l.dataset.m || 'rt'; st.k = l.dataset.a + (!l.dataset.m && l.dataset.s ? '@' + l.dataset.s : ''); $('search').value = l.dataset.find || ''; draw(); }
 });
-$('search').addEventListener('input', () => Promise.all([load(st.v), isSys() ? loadSys(st.v) : null, isSys() && st.c ? loadSys(st.c) : null]).then(x => drawList(...x)));
+const relist = () => Promise.all([load(st.v), loadSys(st.v), st.c ? loadSys(st.c) : null]).then(x => drawList(...x));
+let typing; $('search').addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(relist, 80); });
+document.addEventListener('keydown', e => {
+  const t = e.target; if (e.key === 'Escape' && !$('picker').hidden) return showPicker(false);
+  if (e.key === '/' && t.tagName !== 'INPUT') { e.preventDefault(); $('search').focus(); $('search').select(); }
+  if (t === $('search') && (e.key === 'ArrowDown' || e.key === 'Enter')) { const f = document.querySelector('.row'); if (f) { e.preventDefault(); f.focus(); f.click(); } }
+  else if (t.matches?.('.row') && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); const n = e.key === 'ArrowDown' ? t.nextElementSibling : t.previousElementSibling; if (n) { n.focus(); n.click(); } else if (e.key === 'ArrowUp') $('search').focus(); }
+});
+// The theme picker. A click applies and is remembered at once.
+function showPicker(on) { $('picker').hidden = !on; $('theme').setAttribute('aria-expanded', on); if (on) drawPicker(); }
+function drawPicker() {
+  const pics = k => '<h3>' + (k === 'light' ? 'Light' : 'Dark') + ' themes</h3><div class="pics">' + THEMES[k].map(([id, n]) => '<button data-side="' + k + '" data-pick="' + id + '" aria-pressed="' + (look[k] === id && (look.mode === 'system' || look.mode === k)) + '"><span class="pic" data-theme="' + id + '"><u></u><s></s></span>' + n + '</button>').join('') + '</div>';
+  $('picker').innerHTML = '<h3>Appearance</h3><span class="seg">' + [['light','sun','Light'],['dark','moon','Dark'],['system','pc','Follow Windows']].map(([m, i, n]) => '<button data-look="' + m + '" aria-pressed="' + (look.mode === m) + '">' + icon(i) + n + '</button>').join('') + '</span>' + pics('light') + pics('dark');
+}
+$('theme').onclick = () => showPicker($('picker').hidden);
+$('picker').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; e.stopPropagation();
+  if (b.dataset.look) look.mode = b.dataset.look; else { look[b.dataset.side] = b.dataset.pick; if (look.mode !== 'system') look.mode = b.dataset.side; }
+  applyTheme(); try { localStorage.setItem('kernel-browser-theme', JSON.stringify(look)); } catch { /* no storage: only for this visit */ }
+  const key = b.dataset.look ? '[data-look=' + b.dataset.look + ']' : '[data-pick=' + b.dataset.pick + ']'; drawPicker(); $('picker').querySelector(key).focus();
+});
+document.addEventListener('pointerdown', e => { if (!$('picker').hidden && !e.target.closest('#picker,#theme')) showPicker(false); });
 // Addresses move between versions, so a routine or symbol is found again by name.
-$('ver').onchange = async e => {
-  const from = st.v, k = st.k, to = e.target.value; st.v = to;
+$('ver').onclick = async e => {
+  const to = e.target.closest('button')?.dataset.v, from = st.v, k = st.k; if (!to || to === from) return; st.v = to; if (st.c === to) st.c = from;   // choosing the compared version swaps the two
   if (k && (st.m === 'rt' || st.m === 'sym')) {
     st.k = '';
     try {
@@ -311,7 +457,7 @@ $('ver').onchange = async e => {
   }
   draw();
 };
-$('cmp').onchange = e => { st.c = e.target.value; draw(!isSys()); };
+$('cmp').onclick = e => { const b = e.target.closest('button'); if (b) { st.c = b.dataset.v; draw(!isSys()); } };
 $('other').onchange = () => draw(true);
 addEventListener('popstate', fromHash); addEventListener('hashchange', fromHash);
 fromHash();
