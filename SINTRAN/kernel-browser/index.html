@@ -36,11 +36,11 @@ main { flex:1; min-height:0; display:flex; }
 <body>
 <header>
   <h1>SINTRAN III kernel browser</h1>
-  <span role="group" aria-label="What to list"><button data-mode="mon">Monitor calls</button> <button data-mode="rt">Routines</button> <button data-mode="sym">Symbols</button></span>
+  <span role="group" aria-label="What to list"><button data-mode="mon">Monitor calls</button> <button data-mode="int">Device interrupts</button> <button data-mode="rt">Routines</button> <button data-mode="sym">Symbols</button></span>
   <label>Version <select id="ver"></select></label>
   <label>Compare with <select id="cmp"></select></label>
   <label><input type="checkbox" id="other"> Show words not reached</label>
-  <a href="../OS/35-MON-CALL-LEVEL-AND-PAGE-TABLE/">How calls reach their code</a> <a href="../../">NDInsight</a>
+  <a href="../OS/35-MON-CALL-LEVEL-AND-PAGE-TABLE/">How calls reach their code</a> <a href="../OS/36-DEVICE-INTERRUPTS-AND-BREAKPOINTS/">How interrupts reach their driver</a> <a href="../../">NDInsight</a>
 </header>
 <main>
   <section id="left" aria-label="List">
@@ -70,6 +70,28 @@ function load(v) {
     return d;
   }).catch(e => { delete cache[v]; throw e; });
 }
+// Where the interrupt code jumps to the driver: [found in the ident table, found in the list of extra codes]. Source: document 36, section 1 and 3.
+const JUMP = { K05:{ 11:['027462','027735'], x:['027462','027735'] }, L07:{ 11:['032001','032101'], x:['033535','033774'] }, M06:{ 11:['032001','032101'], x:['033743','034204'] } };
+const DEVICES = { BIGDI:'Disk (SMD)', FDID1:'Floppy 1', SCSI1:'SCSI 1', CLCFI:'Clock', '5CPU1':'ND-500' };
+// Driver addresses read at a real interrupt on a running system (document 36, section 7). A driver that waits in several places can go on elsewhere next time.
+const SEEN = { L07:{ '10.000001':'056726', '11.000017':'056125', '11.000021':'047535', '12.000001':'055011' } };
+const ikey = q => q.level + '.' + q.code;
+const inames = q => uniq((q.block_names || []).filter(n => /^SYMBOL-/.test(n.file)));
+// On disk the HDLC codes hold a placeholder. SINTRAN puts in the real block at start, so the page shows that one.
+const hdlc = (d, q) => +q.code === 150 ? (d.hdlc?.blocks || []).find(b => b.level === q.level) : null;
+function device(d, q) {
+  const b = hdlc(d, q); if (b) return b.device;
+  for (const n of inames(q)) { if (DEVICES[n]) return DEVICES[n]; const m = /^DT\d\d([RW])$/.exec(n); if (m) return m[1] === 'R' ? 'Terminal input' : 'Terminal output'; }
+  return '';
+}
+const goesOn = (d, q) => hdlc(d, q)?.['B-1'] || q.continue_at || SEEN[d.version]?.[ikey(q)];
+// The routine the driver goes on in. The address is often inside a routine, right after its wait.
+function driver(d, q) {
+  const a = goesOn(d, q), seg = q.segment || (q.page_table_number === '15' ? '066-S3IIPIT' : '026-S3IMPIT'); if (!a) return null;
+  const at = (d.byStart.get(a) || []).find(r => r.segment === seg); if (at) return at;
+  return d.routines.find(r => r.decoded && r.segment === seg && r.lines.some(l => l.addr === a && l.kind === 'code')) || null;
+}
+const findInt = (d, k) => (d.interrupts || []).find(q => ikey(q) === k);
 const rkey = r => r.start + (r.segment ? '@' + r.segment : '');
 function routine(d, addr, seg) {
   const a = d.byStart.get(addr); if (!a) return null;
@@ -78,6 +100,7 @@ function routine(d, addr, seg) {
 const callName = c => c.yaml?.name || c.manual || '';
 function items(d) {
   if (st.m === 'mon') return d.calls.map(c => ({ k:c.mon, t:callName(c), s:(c.yaml?.short || []).join(' '), h:[c.handler, ...uniq(c.handler_symbols)].join(' ') }));
+  if (st.m === 'int') return (d.interrupts || []).map(q => ({ k:ikey(q), n:q.level + '  ' + q.code.replace(/^0+(?=.)/, ''), t:device(d, q), s:(hdlc(d, q) ? uniq(hdlc(d, q).block_names) : inames(q)).join(' ') || 'block ' + (hdlc(d, q)?.block || q.block), h:'level ' + q.level + ' ' + q.block + ' ' + (q.continue_at || '') }));
   if (st.m === 'rt') return d.routines.map(r => ({ k:rkey(r), n:r.start, t:uniq(r.names).join(' '), s:r.decoded ? r.segment : 'not decoded', h:(r.entry_of || []).join(' ') }));
   return d.symbols.map(s => ({ k:s.addr, t:uniq(s.names).join(' '), s:'', h:'' }));
 }
@@ -103,6 +126,18 @@ function drawMeta(d) {
     if (y.description) tail = '<p>' + esc(y.description) + '</p>';
     if (y.file) tail += '<a href="https://github.com/RetroCoreLabs/NDInsight/blob/main/Developer/MON/calls/' + encodeURIComponent(y.file) + '">Full description of the call</a>';
     if (c.warning) tail += '<div class="note">' + esc(c.warning) + '</div>';
+  } else if (st.m === 'int') {
+    const q = findInt(d, st.k); if (!q) return $('meta').innerHTML = '<div class="note">Level and code ' + esc(st.k) + ' are not in ' + st.v + '.</div>';
+    const b = hdlc(d, q), blk = b?.block || q.block, go = goesOn(d, q), seen = go && !b && !q.continue_at, r = driver(d, q), list = !/ident table/.test(q.found_in);
+    title = 'Interrupt level ' + q.level + ', code ' + q.code.replace(/^0+(?=.)/, '') + (device(d, q) ? ': ' + device(d, q) : '');
+    add('Level (decimal)', q.level); add('Ident code', esc(q.code)); add('Device block', esc(blk) + ' ' + esc((b ? uniq(b.block_names) : inames(q)).join(' ')));
+    if (b) add('Block on disk', esc(q.block) + ', a placeholder. SINTRAN puts in the real block at start when the card is fitted.');
+    add('Found in', list ? 'The list of extra codes, ITE' + q.level : 'The ident table, ITB' + q.level); add('Page table', esc(q.page_table_number));
+    add('Driver goes on at', go ? (r ? link(d, r.start, r.segment, go) + (r.start === go ? ' ' + esc(uniq(r.names).join(' ')) : ', in ' + esc(uniq(r.names).join(' ') || r.start)) : esc(go)) + (seen ? '<br>Seen on a running ' + st.v + ', not on the disk. It can be another address next time: the word before the block, ' + (parseInt(blk, 8) - 1).toString(8).padStart(6, '0') + ', holds it.' : '') : 'Not known from the disk. Read the word before the block, ' + (parseInt(blk, 8) - 1).toString(8).padStart(6, '0') + ', on a running system.');
+    const j = (JUMP[st.v][q.level] || JUMP[st.v].x)[list ? 1 : 0];
+    add('Breakpoint', '<code>0x' + parseInt(j, 8).toString(16).toUpperCase() + '</code>, condition <code>PIL == ' + q.level + ' &amp;&amp; B == 0' + blk.replace(/^0+/, '') + '</code><br>Stops at ' + j + ', where the interrupt code jumps to the driver of this device.');
+    if (b) for (const x of d.hdlc.requests) add('Request ' + x.request, esc(x.what) + ': ' + (x.goes_through ? link(d, x.request === 1 ? b['B+73'] : b['B+72']) : link(d, x.address)));
+    if (q.note && !b && !seen) tail = '<div class="note">' + esc(q.note) + '</div>';
   } else {
     const [a, seg] = st.k.split('@'), r = routine(d, a, seg); title = (d.symAt.get(a) || [a]).slice(0, 4).join(' ');
     add('Address', a + ' (0x' + parseInt(a, 8).toString(16).toUpperCase() + ')');
@@ -113,11 +148,12 @@ function drawMeta(d) {
       const l = (t, a) => (t ? t.map(x => link(d, x.start, x.segment)) : (a || []).map(x => link(d, x, r.segment))).join('<br>'); add('Calls', l(r.call_targets, r.calls)); add('Jumps to', l(r.jumps_to_targets, r.jumps_to)); add('Called by', l(r.called_by_targets, r.called_by));
     }
   }
-  $('meta').innerHTML = '<h2>' + esc(title) + '</h2><table>' + rows.join('') + '</table>' + tail;
+  $('meta').scrollTop = 0; $('meta').innerHTML = '<h2>' + esc(title) + '</h2><table>' + rows.join('') + '</table>' + tail;
 }
 // The routine shown for the current choice in version d. Between versions a routine is found by name, because addresses move.
 function pick(d, from) {
   if (st.m === 'mon') { const c = d.calls.find(c => c.mon === st.k); return c?.handler ? routine(d, c.handler, c.code_segment) : null; }
+  if (st.m === 'int') { const q = findInt(d, st.k); return q ? driver(d, q) : null; }
   const [a, seg] = st.k.split('@'); if (!from) return routine(d, a, seg);
   const names = uniq(routine(from, a, seg)?.names); if (!names.length) return null;
   return d.routines.find(r => uniq(r.names).some(n => names.includes(n))) || null;
@@ -141,7 +177,7 @@ function differs(a, b) {                          // longest common run of equal
 }
 function drawPane(el, d, v, r, diff) {
   if (!st.k) { el.innerHTML = '<h3>' + v + '</h3>The disassembly of the chosen entry is shown here.'; return; }
-  if (!r) { el.innerHTML = '<h3>' + v + '</h3><div class="note">No routine is known for this entry in ' + v + '.</div>'; return; }
+  if (!r) { el.innerHTML = '<h3>' + v + '</h3><div class="note">' + (st.m === 'int' && findInt(d, st.k) && goesOn(d, findInt(d, st.k)) ? 'The driver goes on at ' + goesOn(d, findInt(d, st.k)) + ', but that code is not in the data of this page.' : st.m === 'int' && findInt(d, st.k) ? 'The driver address of this device is not on the disk of ' + v + ': SINTRAN fills it in while it runs. The box on the left shows where to read it, and the breakpoint that finds it.' : 'No routine is known for this entry in ' + v + '.') + '</div>'; return; }
   let h = '<h3>' + v + ' ' + esc(uniq(r.names).join(' ')) + ' ' + r.start + (r.segment ? ', from ' + esc(r.segment) : '') + '</h3>';
   if (r.warning) h += '<div class="note">' + esc(r.warning) + '</div>';
   if (!r.decoded) { el.innerHTML = h + '<div class="note">Not decoded: ' + esc(r.why_not_decoded || 'no reason given') + '</div>'; return; }
@@ -169,12 +205,12 @@ async function draw(keepList) {
     const [d, e] = await Promise.all([load(st.v), st.c ? load(st.c) : null]); if (me !== turn) return;
     if (keepList) document.querySelectorAll('.row').forEach(b => b.setAttribute('aria-current', b.dataset.k === st.k)); else drawList(d);
     if (st.k) drawMeta(d); else $('meta').innerHTML = 'Pick an entry in the list. Addresses, words and call numbers are octal.<h2>About this data</h2><ul>' + d.notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>';
-    const a = st.k && pick(d), b = st.k && e && pick(e, st.m === 'mon' ? null : d);
+    const a = st.k && pick(d), b = st.k && e && pick(e, st.m === 'mon' || st.m === 'int' ? null : d);
     const df = a?.decoded && b?.decoded ? differs(shown(a).map(l => sig(d, l, e)), shown(b).map(l => sig(e, l, d))) : null;
     drawPane($('p1'), d, st.v, a, df?.[0]); if (e) drawPane($('p2'), e, st.c, b, df?.[1]);
   } catch (x) { if (me === turn) { $('count').textContent = ''; $('p1').innerHTML = '<div class="note">' + esc(x.message) + '</div>'; } }
 }
-function fromHash() { const p = new URLSearchParams(location.hash.slice(1)); st.v = VERSIONS.includes(p.get('v')) ? p.get('v') : 'L07'; st.c = VERSIONS.includes(p.get('c')) ? p.get('c') : ''; st.m = ['mon','rt','sym'].includes(p.get('m')) ? p.get('m') : 'mon'; st.k = p.get('k') || ''; draw(); }
+function fromHash() { const p = new URLSearchParams(location.hash.slice(1)); st.v = VERSIONS.includes(p.get('v')) ? p.get('v') : 'L07'; st.c = VERSIONS.includes(p.get('c')) ? p.get('c') : ''; st.m = ['mon','int','rt','sym'].includes(p.get('m')) ? p.get('m') : 'mon'; st.k = p.get('k') || ''; draw(); }
 for (const v of VERSIONS) { $('ver').add(new Option(v)); $('cmp').add(new Option(v)); } $('cmp').add(new Option('(none)', ''), 0);
 document.addEventListener('click', e => {
   const r = e.target.closest('.row'), l = e.target.closest('.lk'), m = e.target.closest('[data-mode]');
@@ -183,7 +219,7 @@ document.addEventListener('click', e => {
   else if (l) { const other = l.closest('#p2'); if (other) [st.v, st.c] = [st.c, st.v]; st.m = 'rt'; st.k = l.dataset.a + (l.dataset.s ? '@' + l.dataset.s : ''); draw(); }
 });
 $('search').addEventListener('input', () => load(st.v).then(drawList));
-$('ver').onchange = e => { st.v = e.target.value; if (st.m !== 'mon') st.k = ''; draw(); };
+$('ver').onchange = e => { st.v = e.target.value; if (st.m !== 'mon' && st.m !== 'int') st.k = ''; draw(); };
 $('cmp').onchange = e => { st.c = e.target.value; draw(true); };
 $('other').onchange = () => draw(true);
 addEventListener('popstate', fromHash); addEventListener('hashchange', fromHash);
