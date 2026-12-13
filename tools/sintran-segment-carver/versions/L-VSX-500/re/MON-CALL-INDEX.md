@@ -179,7 +179,7 @@ MON N -> ENT14 072167B      level-14 entry (017-S3SMPIT / 026-S3IMPIT, NOT commo
 | 230B | GetEscLocalChars | `006050B` | **`MGDAE=047072`** | 025-S3IRPIT | [347B-GetEscLocalChars/](mon-analysis/347B-GetEscLocalChars/) | worker body VERIFIED (RPIT, 2026-12-12) |
 | 231B | ExpandFile | `006051B` | **`EXPFI=105555`** | 006-S3FS | [231B-ExpandFile/](mon-analysis/231B-ExpandFile/) | worker VERIFIED; dispatch needs rewrite |
 | 232B | RenameFile | `006052B` | **`MRNFI=106060`** | 006-S3FS | [232B-RenameFile/](mon-analysis/232B-RenameFile/) | worker VERIFIED; dispatch needs rewrite |
-| 233B | SetTemporaryFile | `006053B` | **`STEFI=106052`** | 006-S3FS | [233B-SetTemporaryFile/](mon-analysis/233B-SetTemporaryFile/) | **WORKER CHANGED** (folder said `SETTF=106043 (FILSYS; presets mode 4, joins MDLF`) |
+| 233B | SetTemporaryFile | `006053B` | **`STEFI=106052`** | 006-S3FS | [233B-SetTemporaryFile/](mon-analysis/233B-SetTemporaryFile/) | folder rebuilt on the byte-verified model 2026-12-13 (STEFI -> MSTMP 120236; the mark is file type bit 8) |
 | 234B | SetPeripheralName | `006054B` | **`SPEFI=106055`** | 006-S3FS | [234B-SetPeripheralName/](mon-analysis/234B-SetPeripheralName/) | worker VERIFIED; dispatch needs rewrite |
 | 235B | ScratchOpen | `006055B` | **`SCROP=103031`** | 006-S3FS | [235B-ScratchOpen/](mon-analysis/235B-ScratchOpen/) | worker VERIFIED; dispatch needs rewrite |
 | 236B | SetPermanentOpen | `006056B` | **`SPERM=103353`** | 006-S3FS | [236B-SetPermanentOpen/](mon-analysis/236B-SetPermanentOpen/) | **WORKER CHANGED** (folder said `F1725 stub=066202 (SYMBOL-2, 025); SETPO=72465 (`) |

@@ -750,6 +750,18 @@ SINTRAN rewrites them at start, so read them from a running machine.
 Caught live: disk, terminal and floppy on L07; clock and HDLC (set up, XMSG send and receive) on K05.
 Open: HDLC traffic on L07, anything live on M06, and the ordinary HDLC data request (`XSSDATA`, `HDREC`), which XMSG does not use.
 
+### 4b6. MON 233B SetTemporaryFile and the terminal ESCAPE routine, 2026-12-13
+
+- MON 233B: rebuilt on the byte-verified model in
+  [mon-analysis/233B-SetTemporaryFile/README.md](../tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/233B-SetTemporaryFile/README.md).
+  `MCTAB[233B]` = `STEFI` 106052B (not `SETTF`, which is MON 275B's). STEFI -> mode 3 -> `MSTMP` 120236B, a body
+  shared with the terminal-file entries. The mark is bit 8 of the object entry's file type word, set with the indexed
+  bit (word OR 000410B); any of bits 0-11 already set gives 103B. Lane 2 agrees (nd-lang
+  `docs/measurements/set-temporary-file-lane2-2026-12-13.md`). Open: the close path that empties the file.
+- ESCAPE, the terminal driver's break-or-byte routine: [re/kernel-carving/TERMINAL-ESCAPE/README.md](../tools/sintran-segment-carver/versions/L-VSX-500/re/kernel-carving/TERMINAL-ESCAPE/README.md).
+  `ESCAP` 007050B in commoncode, called from `026-S3IMPIT` 055134B. It keeps the byte when DFLAG bit 13 (5IESC) is set at
+  that moment; otherwise the escape character activates `MESCA` (or `USESC`). Open: the B+1/B+24 test before it.
+
 ### 4c. DEFERRED (explicitly not now)
 
 - The 87 stale-dispatch ND-100 folders; the 34 `WORKER CHANGED` folders; the 94 missing folders.

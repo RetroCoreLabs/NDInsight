@@ -1,169 +1,77 @@
-# MON 233B (octal) - SetTemporaryFile (SETTF)
+# MON 233B (octal) - SetTemporaryFile (STEFI)
 
-> **CORRECTED 2026-07-15 (byte-verified).** The worker + dispatch described below are on the
-> DEBUNKED model and are WRONG. Byte truth from the carved L07 image:
-> `MCTAB[233B] = 006053B = STEFI=106052B` in segment 006-S3FS, reached by the real dispatch
-> `MON 233B -> ENT14(072167B) -> GOTAB[233B]=MFELL(072114B) -> CALLP(032201B) -> MCTAB[233B]=STEFI`.
-> Any "GOTAB from commoncode" / "uncarved CALLPROC bridge" / "F16xx stub" / old worker name below
-> is an artefact of the wrong table. Verified: `dd if=044-S3IDPIT.bin bs=1 skip=2134 count=2`
-> -> `8c 2a`. Cross-ref ../317B-ExecuteCommand/README.md and SINTRAN/CARVING-HANDOFF.md sec 3a.
+Rebuilt 2026-12-13 on the byte-verified dispatch model (see `../317B-ExecuteCommand/README.md` and
+`SINTRAN/CARVING-HANDOFF.md` section 3a). All addresses and values octal. Image: `006-S3FS` (load 026000,
+symbols `FILSYS-SYMBOLS`, L07). Tags: **[V]** read in the bytes, **[S]** symbol name, **[M]** measured on
+lane 2, **[OPEN]** not read.
 
-Defines a file to store information temporarily: the file can be read once, and
-when it is closed its contents are deleted (the empty file still exists). SETTF is
-a dedicated entry that presets the operation mode directly and jumps into the
-shared directory-entry dispatcher (the same `MDLFI` body used by MON 54B
-DeleteFile and MON 232B RenameFile).
+The earlier text of this folder described `SETTF` (106043) as the 233B worker and a "fall-through GOTAB"
+bridge. Both were wrong: `SETTF` is the entry that MON 275B SetTerminalName uses (MCTAB[275B]). The files
+`233B-SetTemporaryFile.ASM` and `.pseudo.c` beside this README still show the SETTF path and belong to 275B.
 
-**Status:** GOTAB dispatch head byte-proven as **fall-through** (`GOTAB[233B] = 000000`,
-no per-call stub); the SETTF entry body is real SINTRAN L bytes; it presets mode 4
-and dispatches to the tail worker `MSTRM`; the exact `MON 233 -> worker` link
-crosses an uncarved kernel bridge (see [Honest caveats](#honest-caveats)). All
-addresses/values are **octal**.
+## 1. Dispatch [V]
 
-- **Full disassembly:** [`233B-SetTemporaryFile.ASM`](233B-SetTemporaryFile.ASM) - the actual code (the SETTF entry + shared MDLFI dispatcher body; there is no entry stub because the GOTAB slot is zero).
-- **Bytes live once in** the canonical segment layer: [`../../segments-ref/`](../../segments-ref/).
-
----
-
-## Dispatch path
-
-```mermaid
-flowchart LR
-    A["User program<br/>MON 233B"] --> B["ENT14 level-14<br/>T = MON number"]
-    B --> C["GOTAB[233B] = 000000<br/>(byte-proven: fall-through)"]
-    C -.uncarved MFELL / CALLPROC.-> E["SETTF set-temporary entry<br/>006-S3FS :106043B"]
-    E --> F["mode 4 -> MSTRM tail worker<br/>006-S3FS :120233B"]
-    class A blue
-    class B,C blue
-    class E,F green
-    classDef blue fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1
-    classDef teal fill:#E0F7FA,stroke:#00838F,color:#00838F
-    classDef green fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
+```
+MON 233B -> ENT14 -> GOTAB[233B] = MFELL -> CALLP -> MCTAB[233B] = 106052 STEFI
 ```
 
-The GOTAB slot is zero, so there is **no per-call entry stub**. The dashed hop
-(`C -> E`) is the resident `MFELL`/`CALLPROC` fall-through second-level dispatch -
-it is **not present in any carved segment**, so it is the one link that cannot be
-followed statically.
+`dd if=../../../segments/044-S3IDPIT.bin bs=1 skip=2134 count=2 | od -An -tx1` -> `8c 2a` = 106052.
 
----
+## 2. The chain in 006-S3FS [V]
 
-## Code location (dispatch path)
+| Address | What | Evidence |
+|---|---|---|
+| 106052 `STEFI` | `BSET ONE SSM`, `BSET ONE SSK`, `JMP 106065` | dd skip=49236: `174270 174220 124011` |
+| 106065-106107 | SSM=1, SSK=1 -> mode 3, stored at B+123 | `SAA 3` at 106076 |
+| 106110-106115 | `JPL I` -> `USCPS` 031075 [S] with A = B+21, T = 203, X = B+0; error -> status at B+2 | link cell 106202 |
+| 106160-106164 | mode 3 -> `JPL I` link 106207 = **120236 `MSTMP`** [S] | link cell 106207 = 120236 |
+| 120236 `MSTMP` | `BSET ONE SSK`, `BSET ZRO SSM`, join 120246 | |
 
-Every row is a real region you can open. Byte offset = `(addr - loadbase)` in octal words x 2.
+The body at 120246 is shared by four entries: `MSTRM` 120233, `MSTMP` 120236, `STERF` 120241, `STMPF`
+120244 [S]. Two of them (one from MON 275B via `SETTF`) make a TERMINAL file, two a TEMPORARY file. Which
+side a call takes is held at B+110 (0 = terminal file, not 0 = temporary file), read from the two writes
+below. How SSK/SSM become B+110 (`RADD CLD 0 DA`, `SHA LIN 2`, `STA ,B 110`, `BSET BAC 0 DA`) was not
+decoded bit by bit [OPEN]; the four entry names say which is which.
 
-| Role | Segment (full disasm) | Addr range (octal) | Byte offset | Symbol | Verdict |
-|------|------------------------|--------------------|-------------|--------|---------|
-| GOTAB[233] dispatch word | [commoncode.asm](../../segments-ref/SINTRAN-DATA_commoncode/SINTRAN-DATA_commoncode.asm) - [.hex](../../segments-ref/SINTRAN-DATA_commoncode/SINTRAN-DATA_commoncode.hex) | `071466B` (1 word) | 58988 | `GOTAB+233` = `000000` | **VERIFIED** (fall-through) |
-| resident MFELL/CALLPROC bridge | - (uncarved) | - | - | `CALLPROC` | **UNVERIFIED** |
-| SETTF entry body | [006-S3FS.asm](../../segments-ref/006-S3FS/006-S3FS.asm) - [.hex](../../segments-ref/006-S3FS/006-S3FS.hex) | `106043B-106051B` (7w) | 49222 | `SETTF` | real bytes; link **MISATTRIBUTED** |
-| shared MDLFI dispatcher body | [006-S3FS.asm](../../segments-ref/006-S3FS/006-S3FS.asm) - [.hex](../../segments-ref/006-S3FS/006-S3FS.hex) | `106065B-106211B` (joined at `106107`) | 49258 | `MDLFI` | real bytes (shared) |
-| MSTRM tail worker | [006-S3FS.asm](../../segments-ref/006-S3FS/006-S3FS.asm) - [.hex](../../segments-ref/006-S3FS/006-S3FS.hex) | `120233B` (link cell `106210`) | - | `MSTRM` | link-cell **VERIFIED**; meaning inferred |
+### The shared body, 120246-120440 [V]
 
-**Verify by hand:** `grep '^106043 ' ../../segments-ref/006-S3FS/006-S3FS.hex` -> byte offset `49222`;
-then `dd if=../../../segments/006-S3FS.bin bs=1 skip=49222 count=8 | od -An -tx1` -> `22 5b cc 65 cc 59 f0 55`
-(the stored words = octal `021133 146145 146131 170125` = `STD I 133` / `RADD CLD SL DA` / `RADD CLD SB DD` / `SAB 125`, the SETTF entry).
+Link cells 120442-120467 resolved with `SYMBOL-1-LIST` / `FILSYS-SYMBOLS` [S]:
 
-The GOTAB slot itself:
-`dd if=../../../resident/SINTRAN-DATA_commoncode.bin bs=1 skip=58988 count=2 | od -An -tx1` -> `00 00` (= `000000`, fall-through).
+1. `SPUSH` (frame). Bit 1 of the entry bits set -> `TUSSY` 053047 first.
+2. The file name: from a MON call (bit 0 set) `FLPAR` 046231 reads the caller's string (A = caller's A
+   as the D word), else `CLPAR` 044777 takes it from the command line; both with the default type
+   `DFNAM` 043465 (`:DATA` per the manual), the name into B+6, T = 203.
+3. `CPTYP` 030205 with A = 010000 (temporary) or 007772 (terminal); then `REMCH` 061451, and for the
+   path at 120314 `FILUS` 020274 with X = 32 or 40.
+4. `GCFIL` 064670, then `GFIAC` 057771 (the file's access); its answer with bit 4 set -> **error 70B**
+   (56, no directory access) [V] `SAA 70` at 120360.
+5. `ROBJE` 055566 reads the object entry; X then points so that X+44 is the entry's **word 14 (the
+   file type flags, bytes 28-29)** and X+45 its **word 15 (the device number)** [V for the offsets;
+   that X+30 is the start of the entry is read from these two uses and the ndmonlib/RetroIO byte layout,
+   not from `ROBJE`'s own code - OPEN].
+6. Word 14 shifted left 4 not 0 (any of bits 0-11 set) -> `ROBJB` 056307 and **error 103B** (67, FILE
+   TYPE ALREADY DEFINED in ND-60.128.5 error table) [V] 120366-120373.
+7. **Temporary file: word 14 := word 14 OR 000410 (bit 8 and bit 3, bit 3 = indexed)** [V] 120376-120401
+   (`BSET ONE 100 DA` bit 8, `BSET ONE 30 DA` bit 3; dd skip=59708+ gives `046044 174305 174235 006044`).
+   Terminal file: word 14 bit 0 set and word 15 := 1 [V] 120403-120407.
+8. `WOBJE` 055750 writes the entry back. While B+116 is not B+112, `GNEXV` 057567 takes the next version
+   and the loop goes again from 120351 [V]; what B+112 and B+116 hold (whether all versions are marked)
+   is [OPEN].
+9. Skip return (`MIN ,B 4`), `UNLOC` 010506, `SPOP` 003776.
 
----
+So the mark is **bit 8 of the file type word**, set together with the indexed bit, and only on a file
+whose type word has none of bits 0-11 set. A file that has pages has its indexed bit (3) set, which is
+why the manual says the file must not have been written to.
 
-## Instruction walkthrough
+## 3. When are the contents deleted?
 
-Full listing: [`233B-SetTemporaryFile.ASM`](233B-SetTemporaryFile.ASM). There is no
-F16xx/F17xx stub because `GOTAB[233] = 0`. Calls to shared file-system workers are
-**indirect** (`JPL I` / `JMP I`) through the pointer table (link cells) at
-`106176-106211`; nd100-dis renders those pointer words as bogus instructions
-(`STZ`, `MPY`, `FDV`, ...) - they are **data (link cells)**, not code.
+The manual (ND-60.128.5, SET-TEMPORARY-FILE): at the close after an open for read; the object entry
+stays. Where the close tests bit 8 (`CLOFI` 103355 -> `FCLOS` 067612 ...) was not read [OPEN]. What lane 2
+does: nd-lang `docs/measurements/set-temporary-file-lane2-2026-12-13.md` [M].
 
-**SETTF entry (`106043-106051`)** - `106043 STD I 133` stashes the caller's D;
-`106044-106045` build `A = L`, `D = B` (the `RADD CLD` COPY idiom); `106046 SAB 125`
-builds the frame `B`; `106047 JPL I 130` -> `003752` is the prologue worker.
-`106050 SAA 4` sets the operation mode to `4`, and `106051 JMP -> 106107` joins the
-shared `MDLFI` dispatcher directly at the mode-store, **bypassing** the SSK/SSM fold
-(`106065-106106`) that the DeleteFile-family entries use.
+## 4. Not read
 
-**Shared mode-store + directory lookup (`106107-106115`)** - `106107 STA ,B 123`
-stores mode `4` at `B+123`; `106114 JPL I 66` -> `031075` locates the file's
-directory entry; a failure returns via `106115 JMP 57` -> `106174` (store status +
-return).
-
-**Mode dispatch (`106116-106170`)** - the ladder tests `B+123` against `1`, then
-`0`, `1`, `2`, `3` (`SAT n` / `SKP IF DA EQL ST` / `JAF`). Mode `4` matches **none**
-of the `0..3` cases, so control falls through to the tail worker:
-`106167 JPL I 21` -> `106210` = `MSTRM` (`120233`).
-
-**Exit (`106171-106211`)** - `106171 MIN ,B 4` bumps the status, `106172 SAA -125`,
-`106173 JMP I 16` -> `106211` (= `003776`, resident return). The error path
-`106174 STA ,B 2` stores the status into the caller's slot then falls to `106172`.
-`106176-106211` are the link cells (`003752`, `031075`, `120067` MODLF, `117352`
-MRENF, `120470` MSPER, `120236` MSTMP, `120233` MSTRM, `003776`).
-
----
-
-## Parameter / register contract
-
-Contract from [`Developer/MON/calls/233B_SetTemporaryFile.yaml`](../../../../../../../Developer/MON/calls/233B_SetTemporaryFile.yaml).
-
-| Reg / field | Dir | Meaning | Verdict |
-|-------------|-----|---------|---------|
-| entry point | in | `106043B` = SETTF; presets mode `4` and joins the shared `MDLFI` dispatcher at `106107` | VERIFIED (bytes) |
-| `B+123` | internal | operation mode (SETTF => `4`) | VERIFIED (bytes) |
-| `B+0` (`X`) | in | directory-entry context passed to the lookup worker (`106113 LDX ,B 0`) | VERIFIED (bytes); meaning inferred |
-| `B+2` | out | returned status word (`STA ,B 2` at `106174`) | VERIFIED (bytes) |
-| FileName (user `X`) | in | address of file-name string | inferred (manual/yaml) |
-| skip / error | out | normal return skips; error return has error number in A | inferred (manual/yaml) |
-
-The mode-`4`-to-`MSTRM` mapping is byte-proven at the link-cell level (`106210` =
-`120233` = `MSTRM`); the *meaning* (set-temporary) is **inferred** from the symbol
-name and the manual. The user-visible `X = file-name` convention lives in the
-caller-side `MON 233` wrapper and the uncarved `MFELL`/`CALLPROC` frame, so it is
-**inferred** from the manual, not byte-proven here.
-
----
-
-## Pseudo-code (for an emulator)
-
-See **[`233B-SetTemporaryFile.pseudo.c`](233B-SetTemporaryFile.pseudo.c)** - a
-pseudo-C model of the handler for emulator authors. Control flow (SETTF presets
-mode 4, joins the shared dispatcher, falls through to the tail worker) is
-byte-verified; the worker semantics and error-number meanings are inferred from the
-FILSYS symbol table and the call structure. Every instruction is translated per the
-canonical [`ND100-INSTRUCTION-SEMANTICS.md`](../../instruction-semantics/ND100-INSTRUCTION-SEMANTICS.md)
-(note the `RADD CLD` COPY idiom and `SAA` sign-extended argument load).
-
----
-
-## Honest caveats
-
-**What is byte-proven:** `GOTAB[233B] = 000000` (level-14 dispatch, a fall-through
-with no per-call vector); the `SETTF` entry at `106043B` in `006-S3FS` is real code
-(entry bytes `021133 146145 146131 170125` match the disassembly); SETTF sets
-mode `4` (`SAA 4`) and jumps into the shared `MDLFI` dispatcher at `106107`; and
-mode `4` falls through the `0..3` ladder to the tail worker `MSTRM = 120233`
-(link cell `106210`).
-
-**What is NOT proven:** the link from the zero GOTAB slot to the `SETTF` entry.
-Because the vector is zero there is no stub to disassemble and no pointer to
-dereference; dispatch drops into the resident `MFELL`/`CALLPROC` second-level path,
-which lives in an **uncarved overlay**. So the `MON 233 -> SETTF` attribution rests
-on the `SETTF` symbol name + the matching set-temporary behaviour, not a followed
-pointer - hence **MISATTRIBUTED** in the strict sense. Confirming the link needs a
-live trace: issue a real `MON 233`, single-step the level-14 fall-through into the
-resident `CALLPROC` dispatch, and confirm P lands on `SETTF = 106043`.
-
-**Name ambiguity (honest):** the FILSYS symbol table also carries `STEFI`
-(`106052B`), a DeleteFile-family sibling entry (SSM=1/SSK=1 -> mode 3 -> `MSTMP`)
-whose name equally reads "set temporary file". This folder documents the `SETTF`
-entry (`106043B`) as specified for MON 233B; because `GOTAB[233] = 0`, neither
-`SETTF` nor `STEFI` is reached through a followed pointer here, so which entry the
-resident `CALLPROC` selects for MON 233 is not statically provable and both remain
-candidates until a live trace resolves it.
-
-The prologue link cell `003752`, the lookup cell `031075`, and the return cell
-`003776` match no `FILSYS-SYMBOLS` entry; their addresses suggest resident-monitor /
-directory-scan routines outside the resolvable symbol set, and are not resolved here.
-
-Method: [../../../../../EXTRACTING-RESIDENT-CODE.md](../../../../../EXTRACTING-RESIDENT-CODE.md) - dispatch reality:
-[../../TASK-05-mismatches.md](../../TASK-05-mismatches.md) - master map: [../../MON-CALL-INDEX.md](../../MON-CALL-INDEX.md).
+- The SSK/SSM -> B+110 bit steps (see section 2).
+- `USCPS`, `CPTYP`, `REMCH`, `FILUS`, `GCFIL`, `GFIAC`, `ROBJE` bodies.
+- The version loop's limits (B+112, B+116).
+- The close path that deletes the pages.
