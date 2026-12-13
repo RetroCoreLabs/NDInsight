@@ -101,7 +101,7 @@ Same image, same disassembly. Every reference to `,B -136` in the segment (`grep
 | 005705-005706 | `LDA ,B -171; JAZ` - B-171 zero: status 33B, as XSGNI with no parameter |
 | 005741-005745 | the system half of the key := parameter 1's high word, or B-171 when that is 0 (`JAF 2; LDA ,B -171`); the low half starts at 1 (`RADD AD1 CLD 0 DD`); kept in B-143 |
 | 005746-005756 | call M[006021] = 020271 (walk B-136 for a row with words 3-4 = the key); found: the low half + 1, masked 177B (`SAT 177; RAND SD DT`), again; all 127 taken: status 34B |
-| 005757-005765 | free key: `SAA 1`, call M[006022] = 017775; then X := B-137 and, when A is not 0 on return (`JAF 4`), **word 1 bit 0 := 1** (`LDT ,X 1; BSET ONE 0 DT; STT ,X 1`) |
+| 005757-005765 | free key: `SAA 1`, call M[006022] = 017775; then X := B-137 and, when A is 0 on return (`JAF 4` jumps over the set when A is not 0), **word 1 bit 0 := 1** (`LDT ,X 1; BSET ONE 0 DT; STT ,X 1`) |
 | 006000-006007 | the other branch (a row found through M[006024] = 020246): **word 1 bit 0 := 0** (`LDA ,X 1; BSET ZRO 0 DA; STA ,X 1`); the row stays in the list |
 
 So the key (words 3-4) is (system, sequence 1..127): the system is XSDRN's parameter 1 (0 = B-171),
@@ -117,11 +117,44 @@ the command's first number is XSDRN's parameter 1 is [OPEN]: the command process
 
 017756-017771 is a second walk: the row whose word 3 = B-171 and whose bit 0 is set goes to B-137. [V]
 
+## 4. Routine 017775, word 1 bit 1 and B-171 [V]
+
+Same image, same disassembly (2026-12-13).
+
+**017775 - find or make the row for key B-143.** Entry: A is kept in 017774, L in 017773. XSDRN passes
+A = 1 (`SAA 1`); XSCRS passes 1 when its parameter 3 is given and not 0, else 0 (005561-005573:
+`STZ 005547`, T=3, `MIN 005547`, `LDA 005547`).
+
+| Address | What it does |
+|---|---|
+| 020000-020021 | walk B-136; a row matches when word 3 = the high word of B-143 and word 4 AND 177600 = the low word AND 177600 (`SAT -200`, `RAND SL DD`, `RAND SL DT`): the low 7 bits are not compared. Found: B-137 := row, `JPL I` 021216 (not read) |
+| 020022-020025 | not found: X := request, T := 1, call 110217; normal return: status 6, answered through 002543 (does not come back) |
+| 020026-020045 | call 017663, then a loop over 021111 / 020123 (not read); a row found there gives status 3, back to the caller, except a row with word 1 bit 2 clear when the entry A is 0 (`BSKP ZRO 20 DA`, `LDA 017774`, `JAZ`), which is passed over |
+| 020046-020053 | call 021150 (not read); X := the new row, B-137 := X; no row: status 4, back to the caller |
+| 020054-020060 | when the entry A (017774) is not 0: **word 1 bit 2 := 1** (meaning not read) |
+| 020061-020064 | words 3-4 := B-143 (the key), A := 0, back to the caller |
+
+So 017775 comes back with A = 0 when it made the row, 3 or 4 when it could not; XSDRN sets bit 0 only on
+A = 0 (005762 `JAF 4`).
+
+**Word 1 bit 1 - the row is a service.** It is set in one handler that makes a row through 017775 with
+a parameter count: XSCRS (80, "create service (name, init no of SP's)", slot 16, handler 005550):
+005600-005604 word 2 := 0, word 1 bit 1 := 1 (`BSET ONE 10 DA`), then 005605-005616 word 2 := parameter
+2 when it is given and not negative. XSNSP (81, "new service point(s)", slot 17, handler 005633) answers
+status 37B when bit 1 is clear (005644-005650 `BSKP ZRO 10 DA`) and otherwise adds parameter 1 to word 2,
+status 15B when the sum is negative (005665-005671). So word 2 is the number of service points, and
+XSGNI's parameter 3 (word 2, only with bit 1) is that number.
+
+**B-171 - the local system number.** Written at 001653 (start-up) and at 011471 in XSDLO (83, "define
+local system", slot 19, handler 011444): parameter 1 (T=1, 110217), made 16 bits by 010260 (high word
+0, or -1 with bit 15 of the low word set; otherwise status 13B), a 0 replaced by B-171 (011456-011457
+`JAF 2; LDA ,B -171`); equal to the number already in word 60 of B-166: status 0; that word 0: the
+number is stored in word 60 and in B-171 (011470-011471); another number: status 32B (XRSYD). So
+XSGNI's status 33B with no parameter, XSNAM's and XSDRN's status 33B at their start, all mean "no local
+system defined".
+
 ## 4. Open
 
-- [OPEN] What A holds on return from 017775 (it decides whether bit 0 is set at 005762), and what
-  020246 looks up (the clearing branch's row).
-- [OPEN] What word 1 bit 1 means (XSGNI answers parameter 3 = word 2 only with it set).
+- [OPEN] What 020246 looks up (the clearing branch's row), and 021216, 017663, 021111, 021150.
 - [OPEN] What 110217, 017616, 020123 and 017527 do (parameter read, key conversion, the retry).
-- [OPEN] What B-171 is. Written once, at 001653 (`STD ,B -171` with `STT ,B -167`); the routine
-  before it was not read.
+- [OPEN] What the start-up write at 001653 stores (the routines 001714-001716 before it were not read).
