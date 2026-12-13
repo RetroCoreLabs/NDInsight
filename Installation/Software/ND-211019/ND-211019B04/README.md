@@ -47,10 +47,24 @@ All 11 product files are byte for byte the same as on the installed SCSI pack im
 are installed on the D102 test pack `BIGDISK0-K-102.IMG`, also byte for byte the same.
 
 Not on any pack (named by the PD sheet): `DRAW-TXT-EN-B04:D100`, `DRAW-SETLNG-1-B:PROG`,
-`WP-100-M07-PATCH:MODE`, `UE-ERMSG-EN-C06:ERR`. Whether NOTIS-DRAW runs without
-`DRAW-TXT-EN-B04:D100` is NOT VERIFIED. `(SYSTEM)NOTIS-DRAW-001:BATC` (on scsi-1 only) is a
+`WP-100-M07-PATCH:MODE`, `UE-ERMSG-EN-C06:ERR`. NOTIS-DRAW starts and draws without them (below). `(SYSTEM)NOTIS-DRAW-001:BATC` (on scsi-1 only) is a
 one-time job left by ND's installer: it sets the printer driver up for printer "HERMES" and
 deletes itself.
+
+## Run on a pack where it is already installed — TESTED 2026-12-13
+
+On a copy of the D102 pack `BIGDISK0-K-102.IMG` (SINTRAN K, nd100x, `--fpp=48`), terminal ndtermx:
+
+1. NOTIS-DRAW is on that pack but not loaded after the boot (`@LIST-REENTRANT` does not show it).
+   As SYSTEM: `@MODE (NOTIS)DUMP-DRAW-B-100:MODE,,`. It loads without errors; "SEGMENT NAME NOT
+   DEFINED" the first time is only the clean-up of segments that are not there. SINTRAN takes
+   `DRAW0-B` as `DRAW0-B04`.
+2. As NOTIS: `@NOTIS-DRAW-B`. "What is your terminal type?": `93` (Tandberg TDV 2200/9S ND-NOTIS).
+   It needs a terminal with the graphics board that answers `ESC " 17 h`.
+3. D B (Draw, Box), then a click on two corners. E goes back to the menu. Text: D T, type it,
+   RETURN, the HOME key, then a click. Without a mouse: arrow keys and SPACE.
+
+Box, frame, ring, wedge, text and marking an object were tried. Storing and printing were not.
 
 ## Installation (rebuilt floppy) — NOT TESTED
 
@@ -67,8 +81,7 @@ deletes itself.
 5. Printer and plotter set-up: PD sheet chapters 6-7.
 
 Open points: the program files are installed under NOTIS (the original asks for a "program
-user"); `DUMP-DRAW-B-100:MODE` names `(NOTIS)DRAW0-B` without the revision `04` — how SINTRAN
-matches that is NOT VERIFIED; whether these B04 files are the 32-bit (211019) or the 48-bit
+user"); whether these B04 files are the 32-bit (211019) or the 48-bit
 (210116) build is NOT VERIFIED (D102 runs FPP48).
 
 ---
