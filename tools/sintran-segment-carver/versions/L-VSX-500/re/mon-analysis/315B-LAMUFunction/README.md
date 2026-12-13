@@ -108,13 +108,26 @@ Function 12B calls it with B+21 the LAMU number, B+22 0, B+23 the given Para4 (t
 ```
 
 So connecting writes one two-word entry {LAMU number, first logical page} into the calling RT program's access
-table. RCOL itself does not touch a page table. Where SINTRAN III enters the LAMU's physical pages into the
-program's page tables (at once elsewhere, at a page fault, or when the program is started) was not found in this
-round: the access table base word 004246 and the size words 004250 / 004020 are resident; their readers were not
-searched.
+table. RCOL itself does not touch a page table.
 
-Reading, NOT VALIDATED: the logical page numbers 100B-277B are page tables 1 and 2 (100B-177B table 1, 200B-277B
-table 2), so 272B would be page table 2 pages 72B-77B (logical 164000B-177777B for 6 pages).
+## Who fills the page table: SLAMU (NPL source, IP-P2-SEGADM.NPL 035072B-035231B)
 
-Open: 065044, MON 61 function 5 (FIXC5 076540B, function table 077557B), who fills the page table from the access
-table, and which LAMUs -2 and -3 are on lane 2.
+From the NPL source (NDInsight `SINTRAN/NPL-SOURCE/NPL/IP-P2-SEGADM.NPL`; the addresses are the source's, not
+checked against the L07 carve here). SLAMU is called at the end of setting up a program's segments (034307B,
+after `RTREF=:SEGPROG`), CLAMU when the segments are cleared (036105B, 036245B), 1CLAM "started from MON LAMU".
+For the program SEGPROG (RT number (SEGPROG - RTSTART) / 5RTSIZE; skipped when LAMIH says LAMU inhibited) it walks
+the GNLPRT access entries at LAMACT + number * GNLPRT * ALMSZ (bank LAMBANK); for each with a LAMU number: the
+LAMU's entry (positive: LAMDT + n * LDTSZ; negative: SYLDT with SDTSZ, written `A- *SDTSZ+SYLDT`; the carve's GAPP gives (-n-1) * 4 + the word 004377), LMNP pages, first physical page LMPP,
+protection LMPR, and for logical pages D (the connect's first logical page) to D + LMNP - 1 writes the page table
+double word {LMPR, LMPP + i} into PTBG0 (174000B, the page tables seen as one array, so a logical page number
+indexes across tables: 100B-177B is table 1, 200B-277B table 2). CLAMU writes 0 there instead (only if LAPRF says
+the previous program set them).
+
+So the pages are entered every time the program's segments are set up, not by the connect itself; a connect
+becomes visible when the program next has its segments set up. Not read: the offsets LMNP / LMPP / LMPR in the
+entry (RCRS writes word 0 MON 61's answer, word 1 the pages, word 2 140000B, word 3 B+34; that word 0 is LMPP,
+making 500B the first physical page, is a reading, NOT VALIDATED), and whether the path from MON 315B back to the
+program sets the segments up again.
+
+Open: 065044, MON 61 function 5 (FIXC5 076540B, function table 077557B), the field offsets above, and which LAMUs
+-2 and -3 are on lane 2.
