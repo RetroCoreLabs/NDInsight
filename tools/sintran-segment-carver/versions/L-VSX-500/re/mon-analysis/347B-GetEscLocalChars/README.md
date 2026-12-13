@@ -36,6 +36,11 @@ word 3 bit 13B set follows from it working; it was not read from a live machine.
 
 ## Open
 
-- 347B on lane 2: not measured. The prediction from the bytes: the same answer as 230B.
+- **Measured 2026-12-13, and it disagrees with this folder:** on lane 2 347B gave A 101025B (NNOTI) at P+1 for T 1,
+  44B, 2 and 100B, where 230B in the same run gave the escape character (nd-lang probe R21B,
+  `docs/measurements/moncall-321b-other-terminal-lane2-2026-12-13.md`). 047072B is symbol `SERVE`, the NUCLEUS
+  door (`../../domino-nucleus-io/NUCLEUS-PRIMITIVES-CARVE.md` section 6, listing `a-snucl-enkic.txt`): with no
+  NUCLEUS server (word 1 of datafield 125153B 0) it loads NNOTI. Which of the two listings of 047072B is the code that runs for
+  347B was not traced; the lane-2 answer fits SERVE, not MGDAE.
 - `XSETB` was read only as far as the listing; that it maps the datafield into a window is INFERRED.
 - 347B in K05 or M06 was not checked.
