@@ -72,3 +72,27 @@ caller takes `GO NXCHR`, the byte is not stored.
 The symbol lists keep 5 characters, and an offset value like 177766 carries ten names. The names above are
 the ones the NPL call site uses for the same offsets (`DFLAG`, `CESCP`, `LAST`, `FLAGB`); the others were
 not checked against a second table.
+
+## 5. The address in USER BREAK AT (carved 2026-12-14, for ndmonlib BUGS M136)
+
+Question: ESCAPE typed at a question of a 70B command (HOLD's `TIME UNIT:`, OPERATOR's `MESSAGE:`) prints
+`USER BREAK AT    2176B` on lane 2, whatever the program's own address. Where does 2176B come from?
+
+| Address | What it does | Tag |
+|---|---|---|
+| S3CP 047137 | the text `$USER BREAK AT '` (pointer to it at 050204) | [V] |
+| S3CP 050131-050134 | `LDA ,B -33`, compare with 10; not 10 -> 050143, the `*** ND-500 USER BREAK ***` text (pointer at 050207) | [V] |
+| S3CP 050135-050141 | `LDA 47` (-> 047137) and print; `LDX 46` takes the literal 144330 at 050205; `LDA ,X 0`; `JPL I 45` (-> 040325, the octal print) | [V] for the words, [S] `ESCBL=144330` |
+| commoncode 002170 `ESCOP` | `STX I 35`; ...; `LDX 34` takes the literal 144330 at 002230; **002175 `SRB 10`** stores the level's registers into ESCBL; 002176 `LDA I 27`, 002177 `STA ,X 1` put the saved X back in word 1; `JMP I 26` -> 042314 | [V] |
+| S3CP 042314 `ESCER` | ... 042335 `LDA I 62` (-> 144326, [S] `CMDFF`) not 0 -> clear it, `JMP` 042360 (no copy). 042341 `LDA I 50` (-> 144324, [S] `COBST`) not 0 -> 042353. 0: `LDX I -63` (-> 144032, TTIFIELD) `LDA ,X 22`; 1 or 12 -> 042360 (no copy), else 042353. 042353 `JPL I 32` (-> 013244, not read); **042354-042357: `LDX I -74` (TTIFIELD), `LDA ,X 25`, `LDX 31` (literal 144330), `STA ,X 0`**: ESCBL word 0 := word 25 of the terminal input datafield | [V] for the words, [S] for the names |
+
+So [V]: the printed address is word 0 (P) of the escape block ESCBL. ESCOP's `SRB 10` on the program's own
+level writes 002176 there (the address after the SRB; ND-100 SRB on its own level). ESCER puts the program's
+P (input datafield word 25; the System Documentation ND-60.062.01 calls the field DBABDR, saved by MESCAPE)
+over it, **except** when CMDFF is not 0, or when COBST is 0 and input datafield word 22 is 1 or 12. Then
+ESCOP's own 002176 stays and is printed. The lane-2 measurements (2176B at TIME UNIT:, MESSAGE: and NO. OF
+UNITS:, with the 70B at different addresses) show that at a 70B question the copy is not made.
+
+[OPEN] which of the two exceptions holds at a 70B question (CMDFF or the word-22 test). The NPL has two
+callers that set `CMDFFIELD` after saving the user's registers in ESCBLOCK themselves (RP-P2-MONCALLS UDMA
+111113-111115 and C3OUTX 112230-112232). That CMDFF therefore means "ESCBL already holds the user's registers" is NOT VALIDATED.
