@@ -22,6 +22,9 @@ The card's KiCad project is in LOKI too, under `hardware/kicad/controller/`.
 - [ND-100-BUS-C-CONNECTOR.md](ND-100-BUS-C-CONNECTOR.md) - complete C connector (ND-BUS) signal
   reference: DIN 41612 pinout, all 60 logic signals, ND-120 driver/receiver ICs, bus cycle
   protocols, daisy chains, 5V/3.3V level shifting
+- [ND-120-CPU-A-PLUG.md](ND-120-CPU-A-PLUG.md) - the ND-120 CPU card's own A connector (not a bus): operator
+  panel buttons and key, panel lamps, console RS-232 / current loop and supplies, read pin by pin from
+  ND print 3202N sheet 2; every statement marked READ / INFERRED / OPEN
 - [ND-100-BUS-TERMINATION.md](ND-100-BUS-TERMINATION.md) - ND's 1988 sheet on how every bus line
   is terminated on the backplane: values, supply, resting voltage, full C connector pin table
 - [ND-100-BUS-CYCLES.md](ND-100-BUS-CYCLES.md) - every ND-100 bus cycle (allocation, IOX in/out, IDENT,
