@@ -35,7 +35,7 @@ In: T = directory, A = user. Out (+1) success; +0 error (A). The buffer is unloc
   by these callers, not by `ALPAG`/`RLPAG`.
 - `WOBJE` calls the same set (`RSPAG`, `WINDX`, `CL1DB`, `RLPAG`, `WDIRE`, `TSTWP`), so object-file
   pages follow the same rule on the machine: lane 2 run OBG9 (nd-lang
-  `tools/image/lane2-commands/OBG9.cmds`, written up in `docs/measurements/s3fs-vs-ndfs-c-2026-12-19.md`)
+  `tools/image/lane2-commands/OBG9.cmds` as committed in 3c0f95da8, later replaced by another OBG9; written up in `docs/measurements/s3fs-vs-ndfs-c-2026-12-19.md`)
   saw DELETE-FILE of the only file in an object-file page clear its index slot and free its bit.
   `WOBJE` (055750B) is read: its steps 5 do it.
 

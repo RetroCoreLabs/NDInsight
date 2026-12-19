@@ -15,7 +15,7 @@ counting in the middle is NOT VALIDATED.
 6. The version walk, as the bytes go (n = `,B47`, k = `,B50` from 0, cur = the found version):
    - while k <= n-2: `GNEXV` gives the next version; if it is cur itself (cur is the last), go
      to the second branch (if n = 1000B, k := n first); else cur := next, k + 1 (064534B-064562B);
-   - **first branch**, the walk got past n-2 steps: `CNEWV` cur once (a new version after it),
+   - **first branch**, the walk got past n-2 steps: `CNEWV` cur once (a new version before it),
      success (064563B-064574B);
    - **second branch**, the list ended first: `CHIGV` cur, then k + 2, and while k <= n-1
      `CHIGV` the newest again, k + 1 (064575B-064623B); success.
@@ -24,5 +24,8 @@ counting in the middle is NOT VALIDATED.
    `routines/056326-GOBJI/README.md`.
 7. Errors: `GDIRA`, `XUNLO` of the directory lock, A to the caller (064643B-064650B).
 
-NOT VALIDATED: what `,B47` means to the user (versions wanted, by the name `GVERS`), so what the
-two branches of step 6 achieve in user terms; and what the two words returned in A and D at 064624B-064631B are.
+Lane 2 (run S3SP1, see `routines/063315-CHIGV/README.md`): `CREATE-NEW-VERSION S3-PRINT:;3` on a
+file with one version made two new versions after it, so n is the number of versions wanted in
+all and the second branch is the one that fills up to n.
+
+NOT VALIDATED: what the first branch is for (the list already long enough); and what the two words returned in A and D at 064624B-064631B are.
