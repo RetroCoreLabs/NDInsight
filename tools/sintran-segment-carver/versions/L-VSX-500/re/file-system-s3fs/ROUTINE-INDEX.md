@@ -271,7 +271,7 @@ Do not edit by hand: run the tool again.
 | 051353 | [TESTB](routines/051353-TESTB/) | 2 | code or table | asm only | - | RSPAG |
 | 051355 | [TESTP](routines/051355-TESTP/) | 60 | code or table | asm only | - | RSPAG |
 | 051451 | [GP5IX](routines/051451-GP5IX/) | 2 | code or table | asm only | - | GPADR |
-| 051453 | [RINDX](routines/051453-RINDX/) | 267 | code or table | asm only | JPL I resident:EMCOM/SPUSH, JMP I RINDX+407, JMP I RINDX+171, JPL I SETBL, JMP I resident:SPOP, JPL I RBLOC, JPL I RELBU, JPL I RSPAG, JPL I WBFBU, JPL I WBLOC, JMP I RINDX+72, JPL I GDEVB, JMP I RINDX+77 | DLPAG, DPAGA, GOBJI, GPADR, GUSEI, ROBJE, RUSER |
+| 051453 | [RINDX](routines/051453-RINDX/) | 267 | code or table | read | JPL I resident:EMCOM/SPUSH, JMP I RINDX+407, JMP I RINDX+171, JPL I SETBL, JMP I resident:SPOP, JPL I RBLOC, JPL I RELBU, JPL I RSPAG, JPL I WBFBU, JPL I WBLOC, JMP I RINDX+72, JPL I GDEVB, JMP I RINDX+77 | DLPAG, DPAGA, GOBJI, GPADR, GUSEI, ROBJE, RUSER |
 | 052066 | [FINDX](routines/052066-FINDX/) | 61 | code or table | read | JPL I resident:EMCOM/SPUSH, JPL I SETBL, JMP I PRKEY+123, JMP I resident:SPOP | DLPAG, GIOBL, GPADR, GPAGA |
 | 052163 | [PRKEY](routines/052163-PRKEY/) | 206 | code or table | read | JPL I RBLOC, JMP I PRKEY+301, JPL I RELBU, JMP I FINDX+62, JMP I FINDX+63 | - |
 | 052501 | [WINDX](routines/052501-WINDX/) | 230 | code or table | read | JPL I resident:EMCOM/SPUSH, JMP I WINDX+162, JPL I RSPAG, JMP I WINDX+327, JPL I GDEVB, JPL I SETBL, JPL I WBLOC, JPL I RBLOC, JPL I resident:COPYB, JMP I resident:SPOP, JPL I RELBU, JMP I WINDX+137, JMP I WINDX+140 | DLPAG, DPAGA, GPADR, MASKE, WBACK, WOBJE, WUSER |
@@ -317,7 +317,7 @@ Do not edit by hand: run the tool again.
 | 057771 | [GFIAC](routines/057771-GFIAC/) | 7 | code or table | asm only | JPL I resident:EMCOM/SPUSH | DEABB, DLFIL, DROBJ, DWOBJ, EXFIL, FFILE, FFMCH, FILST, MFFSC, RNFIL, SFLAC, SPERF, STMPF |
 | 060000 | [NS5DP](routines/060000-NS5DP/) | 103 | code or table | asm only | JPL I ROBJE, JPL I ROBJB, JPL I GNFLA, JPL I GMAIN, JPL I TUSEN, JPL I GUSEN, JPL I GUSEI, JPL I RUSER, JPL I RUSEB, JMP I resident:SPOP | - |
 | 060147 | [DLSPA](routines/060147-DLSPA/) | 2 | code or table | asm only | - | FCL2, SHRIN |
-| 060151 | [DLPAG](routines/060151-DLPAG/) | 279 | code or table | asm only | JPL I resident:EMCOM/SPUSH, JMP I DLPAG+357, JPL I FINDX, JMP I DLPAG+375, JMP I DLPAG+407, JPL I RLPAG, JPL I GDEVB, JPL I SETBL, JPL I WBLOC, JPL I WINDX, JPL I WBFBU, JPL I RINDX, JMP I DLPAG+24, JMP I resident:SPOP, JMP I DLPAG+214 | DLOBJ, VERSI |
+| 060151 | [DLPAG](routines/060151-DLPAG/) | 279 | code or table | read | JPL I resident:EMCOM/SPUSH, JMP I DLPAG+357, JPL I FINDX, JMP I DLPAG+375, JMP I DLPAG+407, JPL I RLPAG, JPL I GDEVB, JPL I SETBL, JPL I WBLOC, JPL I WINDX, JPL I WBFBU, JPL I RINDX, JMP I DLPAG+24, JMP I resident:SPOP, JMP I DLPAG+214 | DLOBJ, VERSI |
 | 060600 | [GFILN](routines/060600-GFILN/) | 150 | code or table | asm only | JPL I resident:EMCOM/SPUSH, JPL I GDIRT, JMP I GFILN+214, JPL I ROBJE, JPL I ROBJB, JPL I GETCH, JPL I PUTCH, JPL I GPREV, JMP I resident:SPOP | DEABB, DEABF, FFMCH, FILST, INSQB, WHEFI |
 | 061026 | [XDEAB](routines/061026-XDEAB/) | 14 | code or table | asm only | JPL I resident:EMCOM/SPUSH | MGFNA |
 | 061044 | [MDEAB](routines/061044-MDEAB/) | 11 | code or table | asm only | JPL I resident:EMCOM/SPUSH | APPES, DEABF |

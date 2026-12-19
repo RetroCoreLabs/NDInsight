@@ -138,6 +138,8 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 | WOBJE | 055750B | write the object entry back; first entry in a page takes a zeroed page charged to the user (`CUSED`), last one gone gives it back | [routines/055750-WOBJE](routines/055750-WOBJE/README.md) |
 | CUSED | 055206B | add to a user's pages-in-use count (entry words 20B-21B), error 75B over the limit (words 16B-17B) | [routines/055206-CUSED](routines/055206-CUSED/README.md) |
 | WINDX | 052501B | write 8 page pointers into a file's index; makes the index, or turns it sub-indexed, as needed; returns the index pages taken | [routines/052501-WINDX](routines/052501-WINDX/README.md) |
+| RINDX | 051453B | read 8 page pointers of a file; holes and pages past an index read as 0; error 22B past page 2^24 | [routines/051453-RINDX](routines/051453-RINDX/README.md) |
+| DLPAG | 060151B | give back a file's pages from page K on (K = 0: index pages and top page too); nothing for a contiguous file | [routines/060151-DLPAG](routines/060151-DLPAG/README.md) |
 | CROBJ | 063726B | create a file name or version: checks, GOBJI, COBJE, CNEWV | [routines/063726-CROBJ](routines/063726-CROBJ/README.md) |
 | RSPAG (+ TESTB, TESTP) | 051120B | take a free page: 256-page groups, outward from the last group used, highest free page in a group | [routines/051120-RSPAG](routines/051120-RSPAG/README.md) |
 
@@ -150,6 +152,6 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 
 ## Plan (outstanding)
 
-Next: `RINDX`, `GPADR`, `DLPAG`, `GOBJI`, `CNEWV`, open/close (`FOPEN`, `FCLOS`, `FCL1`, `FCL2`),
+Next: `GPADR`, `GOBJI`, `CNEWV`, open/close (`FOPEN`, `FCLOS`, `FCL1`, `FCL2`),
 create/delete/rename (`CRNVE`, `ALNVE`, `EXFIL`, `DLOBJ`, `RNFIL`), access (`GFIAC`, friends
 `CRFRI`/`DLFRI`), directories (`ENTER`, `LEAVE`, `CRDIR`, `RESDI`/`RELDI`), checksums.
