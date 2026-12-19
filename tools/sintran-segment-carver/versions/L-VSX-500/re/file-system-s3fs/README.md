@@ -151,6 +151,8 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 | FCON / SOFT | 067002B / 066123B | open a file; SOFT fills the open-file block from the object entry (block word 6 = the file-type flags) | [routines/067002-FCON](routines/067002-FCON/README.md) |
 | DLOBJ | 064146B | delete one file: refused (105B) while open; entry zeroed; version list re-linked; pages given back (DLPAG, or page by page for contiguous) and refunded to the owner | [routines/064146-DLOBJ](routines/064146-DLOBJ/README.md) |
 | FFILE | 065144B | pick the version to open: open mode 0-10B or 104B, version loop, errors 102B, 105B/155B, 106B, 110B-116B, 156B | [routines/065144-FFILE](routines/065144-FFILE/README.md) |
+| SEPFS | 042622B | split a name string into name, type, version; `'` kept as "keep the old part"; errors 21B, 44B | [routines/042622-SEPFS](routines/042622-SEPFS/README.md) |
+| GFIAC | 057771B | a user's access to one file: own, friend (8 friend slots) or public tier | [routines/057771-GFIAC](routines/057771-GFIAC/README.md) |
 | CRNVE | 115436B | create with a page count: contiguous run searched from the top of the pack down, flag bit 4; errors 67B | [routines/115436-CRNVE](routines/115436-CRNVE/README.md) |
 | ALNVE | 116136B | create on pages the caller names: flag bit 5; errors 72B (page in use), 100B (outside the pack) | [routines/116136-ALNVE](routines/116136-ALNVE/README.md) |
 | EXFIL | 116625B | add pages to a contiguous or allocated file; errors 120B, 105B, 102B, 67B, 72B, 100B | [routines/116625-EXFIL](routines/116625-EXFIL/README.md) |
@@ -170,5 +172,5 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 ## Plan (outstanding)
 
 Next:
-CHNAM, SEPFS, the callers of CRNVE/ALNVE/EXFIL (which commands enter where), access (`GFIAC`, friends
+the open points of GFIAC (`GNFLA`, the owner test), the MON-call entries of CRNVE/ALNVE/EXFIL, access (`GFIAC`, friends
 `CRFRI`/`DLFRI`), directories (`ENTER`, `LEAVE`, `CRDIR`, `RESDI`/`RELDI`), checksums.

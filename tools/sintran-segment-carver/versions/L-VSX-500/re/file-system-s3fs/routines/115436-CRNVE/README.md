@@ -24,6 +24,24 @@ double word `,B121:B122`.
 So a file made with a page count is always contiguous, placed as high on the pack as a free run
 allows, and every other flag bit of word 16B is cleared.
 
-NOT VALIDATED: which command names enter at which mode (flags at entry not traced to the callers);
+NOT VALIDATED:
 whether "pack size - 1 - count" is off by one against the last page (the carry steps at 115651B
 were not worked through to a number).
+
+## Who enters here (read in the bytes)
+The command table of segment 003 (S3CP, 053256B-053311B) holds, for each command, a pointer to its
+name string and its entry address. Decoded:
+
+| Command | Name string | Entry |
+|---|---|---|
+| CREATE-FILE | 054627B | 115425B (CRFIL, SSK=0 SSM=0, same body as CRNVE) |
+| CREATE-NEW-VERSION | 054644B | 115436B CRNVE (SSK=1 SSM=0) |
+| ALLOCATE-FILE | 054233B | 116125B (same body as ALNVE) |
+| ALLOCATE-NEW-VERSION | 054242B | 116136B ALNVE |
+| EXPAND-FILE | 055511B | 116625B EXFIL (SSK=1) |
+| DELETE-FILE | 055135B | 120071B DLFIL (SSK=1) |
+| RENAME-FILE | 056653B | 117354B RNFIL (SSK=1) |
+
+The other entry words before each body (115430B, 115433B in CRNVE; 116131B, 116133B in ALNVE; the
+`JMP 2` words before EXFIL, RNFIL and DLFIL) enter with other SSK/SSM settings; `mon-analysis/221B-CreateFile`
+names 115425B as the MON 221B entry. Which MON calls use the other entries is NOT VALIDATED here.

@@ -25,5 +25,27 @@ version the old name covers.
    together under the new name.
 6. Unlock the directory; success.
 
-NOT VALIDATED: what `CHNAM` writes besides the name (not read); `SEPFS`/`DLPAR` details.
+`CHNAM` (120037B-120061B, read) copies only the name (20B characters to entry byte 2) and the type
+(4 characters to entry byte 18), the same places ndfs-c `object_entry.c` reads them; nothing else in
+the entry changes. The version range is the one measured for DELETE-FILE (nd-lang run S3GV1): `;v` is
+one version, no version is all of them. `SEPFS`: see `routines/042622-SEPFS/README.md`.
 
+NOT VALIDATED: `DLPAR` details.
+
+## Who enters here (read in the bytes)
+The command table of segment 003 (S3CP, 053256B-053311B) holds, for each command, a pointer to its
+name string and its entry address. Decoded:
+
+| Command | Name string | Entry |
+|---|---|---|
+| CREATE-FILE | 054627B | 115425B (CRFIL, SSK=0 SSM=0, same body as CRNVE) |
+| CREATE-NEW-VERSION | 054644B | 115436B CRNVE (SSK=1 SSM=0) |
+| ALLOCATE-FILE | 054233B | 116125B (same body as ALNVE) |
+| ALLOCATE-NEW-VERSION | 054242B | 116136B ALNVE |
+| EXPAND-FILE | 055511B | 116625B EXFIL (SSK=1) |
+| DELETE-FILE | 055135B | 120071B DLFIL (SSK=1) |
+| RENAME-FILE | 056653B | 117354B RNFIL (SSK=1) |
+
+The other entry words before each body (115430B, 115433B in CRNVE; 116131B, 116133B in ALNVE; the
+`JMP 2` words before EXFIL, RNFIL and DLFIL) enter with other SSK/SSM settings; `mon-analysis/221B-CreateFile`
+names 115425B as the MON 221B entry. Which MON calls use the other entries is NOT VALIDATED here.

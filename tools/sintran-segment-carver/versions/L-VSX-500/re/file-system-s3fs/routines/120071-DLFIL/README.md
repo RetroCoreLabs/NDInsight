@@ -22,3 +22,21 @@ error stops the loop with the earlier versions already gone.
 Measured on lane 2 (nd-lang run S3GV1, `docs/measurements/s3fs-vs-ndfs-c-2026-12-19.md`): with `;v`
 only version v is deleted; with no version all of them. The version number is the place in the version
 list: after deleting `;2` of three, the old `;3` is shown as `;2`.
+
+## Who enters here (read in the bytes)
+The command table of segment 003 (S3CP, 053256B-053311B) holds, for each command, a pointer to its
+name string and its entry address. Decoded:
+
+| Command | Name string | Entry |
+|---|---|---|
+| CREATE-FILE | 054627B | 115425B (CRFIL, SSK=0 SSM=0, same body as CRNVE) |
+| CREATE-NEW-VERSION | 054644B | 115436B CRNVE (SSK=1 SSM=0) |
+| ALLOCATE-FILE | 054233B | 116125B (same body as ALNVE) |
+| ALLOCATE-NEW-VERSION | 054242B | 116136B ALNVE |
+| EXPAND-FILE | 055511B | 116625B EXFIL (SSK=1) |
+| DELETE-FILE | 055135B | 120071B DLFIL (SSK=1) |
+| RENAME-FILE | 056653B | 117354B RNFIL (SSK=1) |
+
+The other entry words before each body (115430B, 115433B in CRNVE; 116131B, 116133B in ALNVE; the
+`JMP 2` words before EXFIL, RNFIL and DLFIL) enter with other SSK/SSM settings; `mon-analysis/221B-CreateFile`
+names 115425B as the MON 221B entry. Which MON calls use the other entries is NOT VALIDATED here.
