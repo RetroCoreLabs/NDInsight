@@ -20,7 +20,33 @@ bits (bit 0 read, 1 write, 2 append, 3 common, 4 directory - the names in ndfs-c
 5. No friend slot: the public tier (`,B23` >> 10 AND 37B, 060114B-060117B).
 6. Errors from `ROBJE`, `GNFLA`, `GMAIN` and the user routines are passed back.
 
-NOT VALIDATED: what `GNFLA` answers (by the name "get flags"; bit 3 may be "pack writable" or a
-user flag); what the word at 060134B (146274B) is - the owner match for the own tier was not traced to
-a named field; where in steps 3-4 the owner (`,B6`) is compared, so the rule "owner gets the own
-tier" is not yet proved from the bytes.
+## Callees, read in the bytes
+- `GNFLA` (050323B) calls `GDIRT` (050124B) with X = 2, takes A AND 377B, then `GNAMT` (050223B) with
+  X = 13B: it reads field 13B of a directory-table entry. Its bit 3 decides step 2.
+- The word read at step 3 is resident 146274B, named `CUSER` in the L07 symbol list
+  (`segments-ref/003-S3CP/003-S3CP.symbols.txt`).
+- `TUSEN` (053174B) reads `CUSER`: negative is **error 62B** ("No user entered" in the ND-60.128.5 error
+  table); otherwise it answers `CUSER` AND 377B, the user index.
+- `GMAIN` (047653B) also reads `CUSER`, and when it is -1 takes another path through `GNEXM`; its
+  error 147B comes from a bit 11 test.
+
+## The rules, written plainly (bytes + manual + lane 2)
+1. A file has three access groups of five bits (read, write, append, common, directory): public, friend,
+   owner.
+2. A user who is a friend of the file owner gets **the file's friend group combined (AND) with that
+   friend's own setting** (SET-FRIEND-ACCESS). Manual: SET-FRIEND-ACCESS rule 2.
+3. **A friend never falls back to the public group**, even when public gives more. Manual: CREATE-FRIEND
+   rule 4. Bytes: a matching friend slot returns at 060110B, the public group is only read when no slot
+   matches.
+4. Anyone else gets the public group.
+5. An owner has at most eight friends, all in the same main directory (CREATE-FRIEND rule 2; eight slots
+   in the bytes). A new friend gets RWA (CREATE-FRIEND rule 3, not measured).
+6. When bit 3 of directory-table field 13B is clear, every group is cut to read and common.
+
+Measured on lane 2 (nd-lang runs S3AC1-S3AC3, `docs/measurements/s3fs-vs-ndfs-c-2026-12-19.md`): file
+access public RW, friend RW, owner RWACD; S3B a friend with setting R. S3B could read but writing gave
+**NOT WRITE ACCESS** (rules 2 and 3); S3C, not a friend, could read and write (rule 4).
+
+NOT VALIDATED: what directory-table field 13B bit 3 is (the meaning of rule 6); the exact owner test:
+which caller words make step 3 (equal to `CUSER`) and the `GMAIN` comparison at 060032B pick the
+owner group; that the owner group applies to the owner was not measured on lane 2.
