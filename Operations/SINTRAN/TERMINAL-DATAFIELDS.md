@@ -63,11 +63,19 @@ numbers are plain arithmetic on the octal values (166135B = 60509; 60509 - 65536
 The attribute part `166000B` = bits 15, 14, 13, 11, 10 set: ND, VDU, BS, CPOS, ESC - and FF
 **not** set.
 
-**Not measured yet:** that VTM on Ronny's ND-110 writes exactly these values. The real ND did
-not answer on telnet (192.168.1.201:23, connection refused) when this was written, so nothing
-here is measured on it. To check: on a terminal set to 93, run PED once, leave it, then
-`@GET-TERMINAL-TYPE`. If it prints `-5027`, the table is right for this machine. If it prints
-something else, use the number it prints.
+**Measured 2026-12-19** on an emulated SINTRAN III VSX/500 M machine: a copy of the same
+SINTRAN M disk the real ND-110 runs, on an emulated ND-100CX. Terminal 8, logged in as SYSTEM:
+
+| Typed | `@GET-TERMINAL-TYPE` prints |
+|---|---|
+| (nothing set yet) | `0` |
+| `@SET-TERMINAL-TYPE ,93` | `93` |
+| then `@PED`, leave with SLUTT | `- 5027` |
+| `@SET-TERMINAL-TYPE ,-5017` | `- 5017` (a negative number is accepted as it is) |
+| `@SET-TERMINAL-TYPE ,103`, then `@PED`, leave | `- 5017` |
+
+So VTM on version M writes exactly the values in the table above, and the M version's VTM
+table has both 93 and 103. Not yet measured on the real ND-110 hardware itself.
 
 **Why the BS bit matters for Backspace / rubout.** The manual's meaning of bit 13 is "Back
 Space is handled correctly" (SUPERVISOR page 279). Ronny sees Backspace start to really delete
@@ -442,8 +450,8 @@ From MONCALLS pages 638-639 and SUPERVISOR table 18 (page 270):
 Type 0 means "not set"; VTM programs then ask the user for a type (SUPERVISOR p270).
 Type 103 is the 25-line variant (an extra status line) of type 93.
 
-Whether `DDBTABLES:VTM` on Ronny's ND-110 contains 93 and 103: **not measured** (the machine
-did not answer). The VTM tables install guide lists 53, 83, 93 and 103 as ND examples
+`DDBTABLES:VTM` on SINTRAN M contains 93 and 103: **measured 2026-12-19** on the emulated M
+machine (PED completed both types, section 2). The VTM tables install guide lists 53, 83, 93 and 103 as ND examples
 (`Installation/Software/VTM-TERMINAL-TABLES-INSTALL-GUIDE.md` line 31). If a VTM program on the
 machine accepts 93 at its "terminal type?" prompt, the table has it.
 
@@ -549,11 +557,11 @@ log-in mode file, with `@SET-TERMINAL-TYPE,,-5027` (empty first parameter = own 
 
 ## 7. Open questions
 
-1. Measure on the ND-110: after PED on a type-93 terminal, does `@GET-TERMINAL-TYPE` print
-   `-5027`? (Machine did not answer on telnet when this was written.)
+1. Answered on emulated SINTRAN M (2026-12-19): PED on type 93 gives `-5027`, on 103 `-5017`.
 2. Where SINTRAN reads CTTYP bit 13 (BS) to choose BS-space-BS over `^` - not in the terminal
    driver source; search the command processor.
-3. Does `@SET-TERMINAL-TYPE` accept a negative number in a batch/mode job on this version?
+3. `@SET-TERMINAL-TYPE ,-5017` typed at the terminal is accepted on M (measured 2026-12-19);
+   inside a batch/mode job not yet tried.
 4. When exactly do DRIVER lines 1865 and 2054 clear CTTYP (log-out, network connect)?
 5. FLAGB bit 0 / 5NOSLICE (manual bit 0, symbol 7) and TYPRING bit 11/13 for 5SPLTDF.
 6. The TSPEED example values `260T` / `TSPEED/270` in SUPERVISOR pages 279 and 420.
