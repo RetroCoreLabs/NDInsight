@@ -721,6 +721,15 @@ and `41285655`.
 - `.../re/command-processor/LIST-RT/README.md` section 4a: LSSRV's table at `106660B` is S3CP's server
   table (six RT descriptions, matches lane 2), not XMSG's name table; the old "all 0" line was wrong.
 
+### 4b3a. The time manager, 2026-12-19
+
+- `tools/sintran-segment-carver/versions/L-VSX-500/re/time-manager/README.md` and `listings/`: ENT13
+  (level 13: `ATIME`, CPUTI), ICLK (monitor level: KALDR, the time queue), KALDR/KALNX/MONTH/MNTH1 in
+  **`061-S3IECOM`** (not in the resident image, which reads 0 there), the workers of 11B, 101B-104B,
+  111B-114B, 267B on RPIT, TTIMQ/FTIMQ/RTENT/RTACT in the resident code. CLADJ moves only clock-time
+  (ABSET, status bit 11) waits. DUMMY's code at 040441B is `WAIT`. Byte-read; open items in the README.
+  Used by nd-lang `docs/time-manager-host-time-2026-12-19.md`.
+
 ### 4b4. Monitor-call workers on RPIT: 52B, 306B, 16B/17B, 2026-12-12
 
 Resident monitor-call workers at `044xxxB-047xxxB` (index column "(resident / 003-S3CP)") are
