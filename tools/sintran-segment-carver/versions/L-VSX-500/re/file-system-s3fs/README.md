@@ -93,6 +93,12 @@ index pages.
 
 Object block b of user u = pages `b*2048 + u*8` .. `+7` of the object file. Block 0 is page u*8.
 
+### Bit file (read in RLPAG, TPAGF, RSPAG)
+
+Page p = bit (p AND 17B) of bit-file word p/16, bit 0 = least significant. Handled through a
+per-directory buffer of 16 words (256 pages): word 1 = group held, word 2 = lock, word 3 = group
+of the last page taken, words 4-23B = the bits.
+
 ### Directory table (read in GDDRT)
 
 24 words per entered directory at 130143B (mapped from another page table at run time, NOT
@@ -111,6 +117,9 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 | FINDX (and the code under PRKEY) | 052066B | 8 page addresses of a file from page K; contiguous, indexed, sub-indexed | [routines/052066-FINDX](routines/052066-FINDX/README.md) |
 | GDDRT / GDIRT / PDDRT / PDIRT | 050121B-050132B | get / put a field of the directory table (24 words per directory at 130143B) | [routines/050121-GDDRT](routines/050121-GDDRT/README.md) |
 | SETBL | 030164B | fill T words from X with A | (in this table only) |
+| ALPAG / XRLPA / RLPAG | 050627B-050635B | one page used / free in the bit file; RLPAG may zero the page (EXSEC bit 3) | [routines/050635-RLPAG](routines/050635-RLPAG/README.md) |
+| TPAGF | 051025B | is a page used? | [routines/051025-TPAGF](routines/051025-TPAGF/README.md) |
+| RSPAG (+ TESTB, TESTP) | 051120B | take a free page: 256-page groups, outward from the last group used, highest free page in a group | [routines/051120-RSPAG](routines/051120-RSPAG/README.md) |
 
 ## Which routines touch which structure (so far)
 
@@ -121,8 +130,7 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 
 ## Plan (outstanding)
 
-Next: `WUSER`, `RINDX`/`WINDX`, then page allocation
-(`ALPAG`, `RLPAG`, `TPAGF`, `RSPAG`, `FBFBU`/`RBFBL`/`WBFBL`, `GPADR`, `DLPAG`), then the object
+Next: `WUSER`, `RINDX`/`WINDX`, `FBFBU`/`RBFBL`/`WBFBL`, `GSIZE`, `GPADR`, `DLPAG`, then the object
 entry (`ROBJE`, `WOBJE`, `CROBJ`, `GOBJI`), open/close (`FOPEN`, `FCLOS`, `FCL1`, `FCL2`),
 create/delete/rename (`CRNVE`, `ALNVE`, `EXFIL`, `DLOBJ`, `RNFIL`), access (`GFIAC`, friends
 `CRFRI`/`DLFRI`), directories (`ENTER`, `LEAVE`, `CRDIR`, `RESDI`/`RELDI`), checksums.
