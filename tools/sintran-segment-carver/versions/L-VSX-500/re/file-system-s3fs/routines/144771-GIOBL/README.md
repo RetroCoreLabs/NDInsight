@@ -19,10 +19,12 @@ number of object blocks (256 files each) a user may hold.
    minus 1.
 4. Give: new maximum-minus-1 = old + count. Over `17B` (16 blocks) gives error `210B`.
 5. Take: new maximum-minus-1 = old - count. Below 0 gives error `174B`. Then, while the allocated
-   number is above the new maximum, it looks at the top allocated block: it builds the 32-bit
-   value `block * 2^13 + user * 2^3`, hands it to `FINDX`, and if `FINDX` returns 8 double
-   words, all 8 must be zero, else error `52B`. Then the allocated number is lowered by one.
-   **So TAKE lowers the allocated count too**, as long as the dropped blocks are empty.
+   number is above the new maximum, it looks at the top allocated block: the block's first page
+   in the object file is `block * 2^11 + user * 2^3` (the shift `SAD ZIN 13` is 13 OCTAL), and
+   `FINDX` is asked whether any of its 8 pages exists. If one does: error `52B`. If none does,
+   the allocated number is lowered by one and the next block down is checked.
+   **So TAKE lowers the allocated count too**, as long as the dropped blocks have no object-file
+   pages. It gives no page back; it only refuses while pages exist.
 6. Both write the word back with `WUSER`. Errors after `RUSER` call `RUSEB` first (releases the
    user buffer).
 
@@ -38,14 +40,25 @@ number of object blocks (256 files each) a user may hold.
 - The calling convention (frame layout, error return at link+0, success at link+1): read in
   `SPUSH` 003752B and `SPOP` 003776B in `resident/SINTRAN-DATA_commoncode.bin`.
 
+## Checked on lane 2
+
+nd-lang `docs/measurements/object-blocks-on-disc-2026-12-19.md` (runs OBG1-OBG6):
+- GIVE and TAKE changed only byte 47. Agrees: byte 46 is written too, but with 0, the value it
+  already had, whenever the 16-block limit holds.
+- TAKE of more than was given beyond the first printed ILLEGAL PARAMETER and wrote nothing: that
+  is error `174B` here.
+- TAKE while block 1 held a file printed USER HAS FILES: that is error `52B` here. After the file
+  was deleted TAKE worked and byte 47 was 00 again (the allocated nibble lowered, as read here).
+  For FINDX to answer "no pages", DELETE-FILE must have freed block 1's object-file page(s);
+  not yet measured.
+- The object file's new index page went into sub-index entry 4 = page 2048 = block 1 of user 0
+  by the formula above.
+
 ## NOT VALIDATED
 
-- What `FINDX` returns, what unit the value `block*2^13 + user*2^3` is in, and what the 8 double
-  words are (index entries of the object file are the obvious guess). `FINDX` runs into code
-  under the label `PRKEY`; it is the next routine to read.
-- The texts of the error numbers. Which right `TUSSY` tests. What `GNFLA` bits 3 and 13 mean.
+- The texts of `210B` and `3212B`. Which right `TUSSY` tests. What `GNFLA` bits 3 and 13 mean.
 - How the command processor reaches `GIOBL` (no caller inside S3FS).
-- Not yet checked on the running machine (lane 2).
+
 
 ## Calls
 

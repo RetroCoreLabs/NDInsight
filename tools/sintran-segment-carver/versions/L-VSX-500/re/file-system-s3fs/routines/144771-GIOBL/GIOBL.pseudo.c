@@ -63,15 +63,17 @@ int GIOBL_TAOBL(int take /* status bit K: TAOBL sets it 144767, GIOBL clears it 
         if (m < 0) { RUSEB(); return ERROR(0174); }/* 145065-145067 */
         /* Every block ABOVE the new maximum must be empty; then it is dropped. */
         while (m < alloc0) {                       /* 145075-145100 SKP IF newmax < alloc */
-            /* 145101-145110: 32-bit value  alloc0 * 2^13  +  user * 2^3  -> ,B13/,B14 */
-            unsigned long key = ((unsigned long)alloc0 << 13) + ((unsigned long)user_a << 3);
-            if (!GDDRT(dir_t, 015))                /* 145111-145113, X = 15 */
+            /* 145101-145110: page number in the object file of the block:
+             * alloc0 * 2^11 + user * 2^3 (SAD ZIN 13 and SHT ZIN 3: shift counts are OCTAL) */
+            unsigned long key = ((unsigned long)alloc0 << 11) + ((unsigned long)user_a << 3);
+            if (!GDDRT(dir_t, 015))                /* 145111-145113: A,D := the object file pointer (directory field 15B) */
                 { RUSEB(); return ERROR(A); }
             switch (FINDX(&key, /*out*/ &frame_B15[0]))   /* 145115-145121, X = B+13 */
             {
             case 0: RUSEB(); return ERROR(A);      /* 145120 */
-            case 1: break;                         /* 145121 -> 145144: nothing there */
-            case 2:                                /* 145122: FINDX gave 8 double words at ,B15 */
+            case 1: break;                         /* 145121 -> 145144: none of the 8 pages exists: block empty */
+            case 2:                                /* 145122: FINDX gave the 8 page addresses at ,B15; FINDX
+                                                    * only answers +2 when one is not 0, so this always ends in 52B */
                 for (int k = 0; k <= 7; k++)       /* 145124-145143 */
                     if (dword(frame_B15, k) != 0)
                         { RUSEB(); return ERROR(052); }   /* 145135 SAA 52: block not empty */

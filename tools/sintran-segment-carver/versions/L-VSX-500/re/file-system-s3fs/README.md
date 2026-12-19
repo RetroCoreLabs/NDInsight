@@ -82,6 +82,22 @@ See the table in [RUSER](routines/053246-RUSER/README.md): lock word, cached dir
 user, two words from `RINDX`, 8 page addresses of the user file (32 users per page, so at most
 256 users), then the entry.
 
+### File pointers (read in FINDX)
+
+A file pointer is a 32-bit word pair. Bit 15 of the high word set = sub-indexed, bit 14 set =
+indexed, neither = contiguous; the disc address is the rest (FINDX masks the high word with 377B
+before reading). An index page holds 512 two-word pointers; a sub-index page holds 512 pointers to
+index pages.
+
+### Object file layout (read in TAOBL + FINDX, matches lane 2)
+
+Object block b of user u = pages `b*2048 + u*8` .. `+7` of the object file. Block 0 is page u*8.
+
+### Directory table (read in GDDRT)
+
+24 words per entered directory at 130143B (mapped from another page table at run time, NOT
+VALIDATED which). Field 15B-16B = the object file pointer.
+
 ### Still to read
 Master block, object entry, object blocks, index and sub-index blocks, the free-page map
 (bit file), directory entries, page 0 checksum. See the plan at the end.
@@ -92,6 +108,9 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 |---|---|---|---|
 | GIOBL / TAOBL | 144771B / 144767B | @GIVE- / @TAKE-OBJECT-BLOCKS | [routines/144771-GIOBL](routines/144771-GIOBL/README.md) |
 | RUSER | 053246B | read a user entry into the user buffer | [routines/053246-RUSER](routines/053246-RUSER/README.md) |
+| FINDX (and the code under PRKEY) | 052066B | 8 page addresses of a file from page K; contiguous, indexed, sub-indexed | [routines/052066-FINDX](routines/052066-FINDX/README.md) |
+| GDDRT / GDIRT / PDDRT / PDIRT | 050121B-050132B | get / put a field of the directory table (24 words per directory at 130143B) | [routines/050121-GDDRT](routines/050121-GDDRT/README.md) |
+| SETBL | 030164B | fill T words from X with A | (in this table only) |
 
 ## Which routines touch which structure (so far)
 
@@ -102,7 +121,7 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 
 ## Plan (outstanding)
 
-Next: `FINDX` (and the code under `PRKEY`), `WUSER`, `RINDX`/`WINDX`, then page allocation
+Next: `WUSER`, `RINDX`/`WINDX`, then page allocation
 (`ALPAG`, `RLPAG`, `TPAGF`, `RSPAG`, `FBFBU`/`RBFBL`/`WBFBL`, `GPADR`, `DLPAG`), then the object
 entry (`ROBJE`, `WOBJE`, `CROBJ`, `GOBJI`), open/close (`FOPEN`, `FCLOS`, `FCL1`, `FCL2`),
 create/delete/rename (`CRNVE`, `ALNVE`, `EXFIL`, `DLOBJ`, `RNFIL`), access (`GFIAC`, friends
