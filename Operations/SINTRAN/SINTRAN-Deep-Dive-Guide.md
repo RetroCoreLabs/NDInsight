@@ -65,6 +65,11 @@ graph TB
     PT0 -.Memory Mapping.-> R2
     PT1 -.Memory Mapping.-> R1
     PT2 -.Memory Mapping.-> R0
+
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    class PT0,PT1,PT2 mem
+    class L15,L14,L13,L12,L11,L10,L5,L4,L3,L2,L1,L0 crit
 ```
 
 ### System Components Interaction
@@ -111,6 +116,13 @@ graph LR
     RWRT --> INPUT
     RWRT --> OUTPUT
     CLOCK --> TIMER
+
+    classDef hw fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    classDef sw fill:#3F51B5,stroke:#283593,stroke-width:2px,color:#fff
+    classDef net fill:#E91E63,stroke:#AD1457,stroke-width:2px,color:#fff
+    class DISK,INPUT,OUTPUT,CLOCK hw
+    class U1,U2,CUSTOM,KERNEL,SEGMENT,FILESYS,TIMER,BAK,BCH,RWRT sw
+    class TAD net
 ```
 
 ---
@@ -143,6 +155,11 @@ graph TD
     IIE -.Controls Level 14.-> PID
 
     HIGHEST --> ACTIVE[Active Interrupt Level]
+
+    classDef hw fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    class PIE,PID,IIE hw
+    class ACTIVE crit
 ```
 
 ### Interrupt Level Allocation
@@ -192,6 +209,13 @@ graph TB
     PTY --> RTERR
     MOR --> RTERR
     POW --> PWRFAIL[Power Fail Handler<br/>Save state, Battery mode]
+
+    classDef hw fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    classDef sw fill:#3F51B5,stroke:#283593,stroke-width:2px,color:#fff
+    class IIC hw
+    class L14,MC,MPV,PF,II,Z,PI,IOX,PTY,MOR,POW,PWRFAIL crit
+    class L3A,RTERR sw
 ```
 
 ---
@@ -245,27 +269,34 @@ graph TB
     BAK -.Higher Priority.-> DUMMY
     BCH -.Same/Lower Priority.-> BAK
     RWRT -.Higher Priority.-> SIBAS
+
+    classDef hw fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    classDef sw fill:#3F51B5,stroke:#283593,stroke-width:2px,color:#fff
+    classDef net fill:#E91E63,stroke:#AD1457,stroke-width:2px,color:#fff
+    class CLK hw
+    class DUMMY,STSIN,RWRT,TIMRT,RTERR,FIXRT,BAK,BCH,SIBAS,RTSLI sw
+    class TAD,XROUT,XTRACE net
 ```
 
 ### Priority Levels in RT Programs
 
-```mermaid
-graph LR
-    subgraph "Priority Hierarchy"
-        P0["Priority 0<br/>DUMMY<br/>(Idle)"]
-        P1["Priority 1-10<br/>Background BAKxx<br/>Time-sliced"]
-        P2["Priority 11-50<br/>Batch BCHxx<br/>Lower than interactive"]
-        P3["Priority 51-100<br/>User RT<br/>Database, Custom"]
-        P4["Priority 101-150<br/>System RT<br/>I/O, Timing"]
-        P5["Priority 151-200<br/>Critical RT<br/>Emergency only"]
-    end
+A higher priority always takes the CPU from a lower one. ND's manuals give priorities 0-255, highest 255, and write them in octal (B), as below.
 
-    P0 --> |Preempted by| P1
-    P1 --> |Preempted by| P2
-    P2 --> |Preempted by| P3
-    P3 --> |Preempted by| P4
-    P4 --> |Preempted by| P5
-```
+| Priority (octal) | Who runs there | Notes |
+|---|---|---|
+| up to 377B (255) | Any RT program | Range 0-255, 255 highest: System Documentation ND-60062, RT description word STATUS (page 289). ND-100 RT programs keep a fixed priority and are not time-sliced (Tuning Guide ND-30.049.1, page 53). |
+| 71B | ND-500 job handling a message to/from the ND-100 | Only for a very short time (Tuning Guide, page 55). |
+| 67B | Job holding up a queue at a system semaphore ("anti-jamming") | Only for a very short time (Tuning Guide, page 55). |
+| 55B | Interactive user who just typed break | "Break priority"; set only if the job was below 44B (Tuning Guide, pages 36 and 55). |
+| 44B | Interactive users | "Break limit"; very interactive users sit mostly at 55B and 44B (Tuning Guide, page 36). |
+| 41B, 40B | SIBAS and its servers | Tuning Guide, page 36. |
+| 20B-30B | Heavy interactive jobs and MODE jobs | Tuning Guide, page 37. |
+| 16B, 20B | Batch jobs | Where they spend most of their time (Tuning Guide, page 37). |
+| 0 | DUMMY | The idle program, current when nothing else is ready (Tuning Guide, page 19). |
+
+Background and batch jobs are time-sliced: the RTSLI program moves them down through these levels as they use CPU time (Tuning Guide, chapter 10, page 53).
+
+The bands this section used to show (BAKxx 1-10, BCHxx 11-50, user RT 51-100, system RT 101-150, critical RT 151-200) are **not found in ND's manuals** and have been removed.
 
 ### Background Process Time-Slicing
 
@@ -337,6 +368,11 @@ stateDiagram-v2
         execution queue
         Not consuming CPU
     end note
+
+    classDef ok fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    classDef act fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    class READY ok
+    class EXECUTING,RTWAIT act
 ```
 
 ---
@@ -409,6 +445,13 @@ graph TB
 
     SWAP100 <--> DISK
     SWAP500 <--> DISK
+
+    classDef hw fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    classDef sw fill:#3F51B5,stroke:#283593,stroke-width:2px,color:#fff
+    class IO,DISK,TERM,TAPE,NET hw
+    class MEM100,MEM500,SHARED mem
+    class SINT,N500MON,SWAP100,SWAP500,FORTRAN,PROC sw
 ```
 
 ### Process Execution Flow
@@ -499,6 +542,11 @@ graph TB
 
     GIVE -.Moves Memory.-> PROC500
     TAKE -.Moves Memory.-> SEG100
+
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    classDef cmd fill:#9C27B0,stroke:#7B1FA2,stroke-width:2px,color:#fff
+    class TOTALMEM,SINTRAN,SEG100,RTPROG,BUFFER,SWAP500,PROC500 mem
+    class GIVE,TAKE cmd
 ```
 
 ### Key Differences: ND-100 vs ND-500 Execution
@@ -556,6 +604,9 @@ graph TB
     TOP -.Contains.-> PT1_0
     TOP -.Contains.-> PT2_0
     TOP -.Contains.-> PT3
+
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    class TOP,USER,PT0_0,PT0_1,PT0_2,PT0_3,PT1_0,PT1_1,PT1_2,PT1_3,PT2_0,PT2_1,PT2_2,PT3 mem
 ```
 
 ### Page Index Table Entry Format
@@ -569,7 +620,7 @@ graph LR
         B13[Bit 13<br/>RPM<br/>Read Permitted]
         B12[Bit 12<br/>WIP<br/>Written In Page]
         B11[Bit 11<br/>AIP<br/>Accessed In Page]
-        B10_0[Bits 10-0<br/>Physical Page<br/>Address<br/>(0-2047)]
+        B10_0["Bits 10-0<br/>Physical Page<br/>Address<br/>(0-2047)"]
     end
 
     B15 --> FETCH{Fetch?}
@@ -584,6 +635,11 @@ graph LR
     B11 --> USED[Page Referenced<br/>For LRU algorithm]
 
     B10_0 --> PHYS[Physical<br/>Page 0-2047]
+
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    class B15,B14,B13,B12,B11,B10_0,DIRTY,USED,PHYS mem
+    class MPV1,MPV2,MPV3 crit
 ```
 
 ### Segment vs Page Management
@@ -613,6 +669,9 @@ graph TB
 
         D1 --> DEMAND[Demand Paging<br/>Load page on reference<br/>Slower, Less memory<br/>For background programs]
     end
+
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    class SEG,PSEG,DSEG,BOTH,P1,P2,P3,PN,D1,D2,NON,DEMAND mem
 ```
 
 ---
@@ -634,19 +693,19 @@ flowchart TD
 
     NODIR --> CREATEDIR[CREATE-DIRECTORY<br/>• Name: PACK-ONE<br/>• Device: DISC-70MB-1<br/>• Unit: 0<br/>• Bit-file: default]
 
-    CREATEDIR --> ENTERDIR[@ENTER-DIRECTORY<br/>PACK-ONE]
+    CREATEDIR --> ENTERDIR["@ENTER-DIRECTORY<br/>PACK-ONE"]
 
-    ENTERDIR --> CREATESYS[@CREATE-USER SYSTEM]
+    ENTERDIR --> CREATESYS["@CREATE-USER SYSTEM"]
 
-    CREATESYS --> LOGOUT1[@LOGOUT<br/>Exit to re-login]
+    CREATESYS --> LOGOUT1["@LOGOUT<br/>Exit to re-login"]
 
     LOGOUT1 --> LOGIN1[ENTER SYSTEM:<br/>PASSWORD: <blank>]
 
-    LOGIN1 --> PASSWD[@CHANGE-PASSWORD<br/>Set SYSTEM password]
+    LOGIN1 --> PASSWD["@CHANGE-PASSWORD<br/>Set SYSTEM password"]
 
-    PASSWD --> SPACE[@GIVE-USER-SPACE<br/>SYSTEM 15000<br/>~29MB for install]
+    PASSWD --> SPACE["@GIVE-USER-SPACE<br/>SYSTEM 15000<br/>~29MB for install"]
 
-    SPACE --> FILEACCESS[@SET-INITIAL-FILE-ACCESS<br/>R,RWA,RWAD<br/>@SET-DEFAULT-FILE-ACCESS]
+    SPACE --> FILEACCESS["@SET-INITIAL-FILE-ACCESS<br/>R,RWA,RWAD<br/>@SET-DEFAULT-FILE-ACCESS"]
 
     FILEACCESS --> USERS[Create Standard Users<br/>• RT<br/>• SCRATCH<br/>• UTILITY<br/>• PROGRAM-FILES<br/>• BPUN-FILES<br/>• FLOPPY-USER]
 
@@ -659,7 +718,7 @@ flowchart TD
 
     SYSFILES --> INSTALL[Install Software<br/>• Copy from floppies<br/>• Compilers<br/>• Utilities<br/>• Applications]
 
-    INSTALL --> CONFIGURE[Configure SINTRAN<br/>• S3-CONFIGURATION<br/>• Terminals<br/>• Devices<br/>• Network (if applicable)]
+    INSTALL --> CONFIGURE["Configure SINTRAN<br/>• S3-CONFIGURATION<br/>• Terminals<br/>• Devices<br/>• Network (if applicable)"]
 
     CONFIGURE --> LOADMODE[Edit LOAD-MODE<br/>• Auto-start programs<br/>• Set defaults<br/>• Configure hardware]
 
@@ -675,6 +734,17 @@ flowchart TD
     VERIFY -->|Yes| COMPLETE([System Ready<br/>for Production])
 
     WARMSTART --> TEST
+
+    classDef hw fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    classDef ok fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    classDef act fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    classDef cmd fill:#9C27B0,stroke:#7B1FA2,stroke-width:2px,color:#fff
+    class HARDWARE,BOOTFLOPPY hw
+    class DEBUG crit
+    class COMPLETE ok
+    class START,NODIR,WARMSTART,INSTALL,COLDSTART,TEST act
+    class CREATEDIR,ENTERDIR,CREATESYS,LOGOUT1,LOGIN1,PASSWD,SPACE,FILEACCESS,USERS,ADD500,SYSFILES,CONFIGURE,LOADMODE cmd
 ```
 
 ### Configuration File Structure
@@ -711,6 +781,13 @@ graph TB
     S3PROG -.Modifies.-> S3CNFG
     LOADMODE -.Executes at.-> BOOT[System Boot]
     DOMAINS -.Loaded by.-> LOADMODE
+
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    classDef act fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    classDef net fill:#E91E63,stroke:#AD1457,stroke-width:2px,color:#fff
+    class S3CNFG,S3PROG,LOADMODE,DUMP,DOMAINS,USERDIR,PASSWORDS mem
+    class BOOT act
+    class COSMOS,XMSG,HDLC net
 ```
 
 ### LOAD-MODE File Example
@@ -831,12 +908,15 @@ graph TB
     end
 
     subgraph "Real-Time Monitoring"
-        TERMSTAT[@TERMINAL-STATUS<br/>• Active users<br/>• CPU minutes<br/>• Current command]
+        TERMSTAT["@TERMINAL-STATUS<br/>• Active users<br/>• CPU minutes<br/>• Current command"]
 
-        RTPROG[@LIST-RT-PROGRAMS<br/>• All RT programs<br/>• Status<br/>• RT descriptors]
+        RTPROG["@LIST-RT-PROGRAMS<br/>• All RT programs<br/>• Status<br/>• RT descriptors"]
 
-        WHOIS[@WHO-IS-ON<br/>• Logged-in users<br/>• Login time<br/>• Terminal numbers]
+        WHOIS["@WHO-IS-ON<br/>• Logged-in users<br/>• Login time<br/>• Terminal numbers"]
     end
+
+    classDef cmd fill:#9C27B0,stroke:#7B1FA2,stroke-width:2px,color:#fff
+    class RTLOG,PROGLOG,HIST,SYSHIST,TIMEUSED,PROCLOG,MCLOG,SWAPLOG,EXECQ,TERMSTAT,RTPROG,WHOIS cmd
 ```
 
 ### RT-PROGRAM-LOG Output Analysis
@@ -870,6 +950,11 @@ graph LR
         DISKBOUND -->|Yes| IOISSUE[I/O Bound<br/>Need faster disk<br/>or more controllers]
         DISKBOUND -->|No| IOOK[I/O OK]
     end
+
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    classDef ok fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    class CPUISSUE,MEMISSUE,IOISSUE crit
+    class CPUOK,MEMOK,IOOK ok
 ```
 
 ### Example Monitoring Session
@@ -964,6 +1049,15 @@ flowchart TD
     BETTER -->|No| START
 
     IDLE --> DONE
+
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    classDef ok fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    classDef act fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    classDef cmd fill:#9C27B0,stroke:#7B1FA2,stroke-width:2px,color:#fff
+    class START,CPU100,CPU500,MEM100,MEM500,DISKIO crit
+    class IDLE,DONE ok
+    class WHICH,IMPLEMENT,RETEST act
+    class RTLOG,SWAPLOG cmd
 ```
 
 ---
@@ -986,7 +1080,7 @@ graph TB
 
         CT[Connect-To Service<br/>Remote login<br/>Session management]
 
-        FS[File Server<br/>FSART (Administrator)<br/>RTRFA (Access)]
+        FS["File Server<br/>FSART (Administrator)<br/>RTRFA (Access)"]
     end
 
     subgraph "XMSG Layer (Message Passing)"
@@ -1025,6 +1119,13 @@ graph TB
     HDLC --> DRIVER
     DRIVER --> SERIAL
     SERIAL --> MODEM
+
+    classDef hw fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    classDef sw fill:#3F51B5,stroke:#283593,stroke-width:2px,color:#fff
+    classDef net fill:#E91E63,stroke:#AD1457,stroke-width:2px,color:#fff
+    class DRIVER,SERIAL,MODEM hw
+    class APP1,APP2,APP3,APP4 sw
+    class COSMOS,CT,FS,XROUT,XTRACE,XMSG,HDLC net
 ```
 
 ### XMSG Port and Message Architecture
@@ -1080,6 +1181,13 @@ graph LR
 
     B_XROUT -.Also serves.-> B_PORT
     B_PORT -.Local.-> B_APP
+
+    classDef hw fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    classDef sw fill:#3F51B5,stroke:#283593,stroke-width:2px,color:#fff
+    classDef net fill:#E91E63,stroke:#AD1457,stroke-width:2px,color:#fff
+    class LINE1,LINE2 hw
+    class A_APP,B_APP,C_APP sw
+    class A_PORT1,A_PORT2,A_XROUT,A_HDLC,B_HDLC1,B_HDLC2,B_XROUT,B_PORT,C_HDLC,C_XROUT,C_PORT1,C_PORT2 net
 ```
 
 ### XMSG Message Flow
@@ -1156,6 +1264,9 @@ graph TB
     CABLE <--> MODEM_B
     MODEM_B <-->|TXD, RXD<br/>RTS, CTS<br/>DTR, DSR| COMM_B
     COMM_B <--> CPU_B
+
+    classDef hw fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    class CPU_A,COMM_A,MODEM_A,CABLE,MODEM_B,COMM_B,CPU_B hw
 ```
 
 ### HDLC Configuration Commands
@@ -1288,6 +1399,13 @@ stateDiagram-v2
         - REJ (Reject)
         - SABM (reset)
     end note
+
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    classDef ok fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    classDef act fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    class ERROR crit
+    class CONNECTED ok
+    class SETUP,INFORMATION,BUSY,DISCONNECT,RETRY act
 ```
 
 ### HDLC Frame Structure
@@ -1308,6 +1426,9 @@ graph LR
     CTRL --> INFO
     INFO --> FCS
     FCS --> FLAG2
+
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    class FLAG1,ADDR,CTRL,INFO,FCS,FLAG2 mem
 ```
 
 **Frame Types:**
@@ -1329,6 +1450,13 @@ graph TB
     UFRAME --> SABM[SABM<br/>Set Async Balanced<br/>Initialize link]
     UFRAME --> DISC[DISC<br/>Disconnect<br/>Terminate link]
     UFRAME --> UA[UA<br/>Unnumbered ACK<br/>Acknowledge U-frame]
+
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    classDef act fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    classDef net fill:#E91E63,stroke:#AD1457,stroke-width:2px,color:#fff
+    class REJ crit
+    class RNR act
+    class FRAME,IFRAME,SFRAME,UFRAME,RR,SABM,DISC,UA net
 ```
 
 ---
@@ -1520,6 +1648,15 @@ flowchart TD
     TADOK -->|Yes| DONE
 
     CREATETAD --> DONE
+
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    classDef ok fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    classDef act fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    classDef cmd fill:#9C27B0,stroke:#7B1FA2,stroke-width:2px,color:#fff
+    class START,NOLINK,BADLINE,TIMING,BUFFER,ESCALATE crit
+    class DONE ok
+    class CHECK,FIXCABLE,CHECKMODEM,MONITOR,FIXAPP act
+    class SINTSTATUS,XMSG,FIXROUTE,TRACE,COSMOSCHECK,RETRY,CREATETAD cmd
 ```
 
 ### Common HDLC Error Messages and Solutions
@@ -1554,6 +1691,13 @@ graph TB
         E6 --> T6[Port Busy Causes:<br/>• Application crash<br/>• Port not released<br/>• Duplicate allocation]
         T6 --> S6[Solutions:<br/>• Restart application<br/>• Check RT programs<br/>• Use different port]
     end
+
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    classDef ok fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    classDef act fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    class E1,E2,E3,E4,E5,E6 crit
+    class S1,S2,S3,S4,S5,S6 ok
+    class T1,T2,T3,T4,T5,T6 act
 ```
 
 ### COSMOS Debugging Session Example
@@ -1758,6 +1902,15 @@ graph TB
 
     SEGMENT --> MEM
     FILESYS --> DISKDRV
+
+    classDef hw fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    classDef sw fill:#3F51B5,stroke:#283593,stroke-width:2px,color:#fff
+    classDef net fill:#E91E63,stroke:#AD1457,stroke-width:2px,color:#fff
+    class CPU,DEVICES hw
+    class MEM mem
+    class USERAPP,SIBAS,NOTIS,BAK,RTCUSTOM,KERNEL,FILESYS,SEGMENT,DISKDRV,TERMDRV,NETDRV sw
+    class COSMOS,XROUT net
 ```
 
 ---

@@ -78,7 +78,7 @@ graph TB
     end
 
     subgraph "ND-500 Trap Mechanism"
-        SEG31[Segment 31 Trap<br/>"Other CPU" bit=1]
+        SEG31["Segment 31 Trap<br/>#quot;Other CPU#quot; bit=1"]
         TRAP[Trap Handler<br/>Saves CPU State]
     end
 
@@ -115,6 +115,15 @@ graph TB
     DRIVERS -.Result.-> BUFFER
     BUFFER -.Resume.-> TRAP
     TRAP -.Continue.-> USER
+
+    classDef hw fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    classDef sw fill:#3F51B5,stroke:#283593,stroke-width:2px,color:#fff
+    class INTERFACE,DEVICES hw
+    class BUFFER mem
+    class SEG31,TRAP,INT12 crit
+    class USER,DVIO,RFILE,WFILE,SINTRAN,DRIVERS sw
 ```
 
 ---
@@ -245,7 +254,7 @@ sequenceDiagram
 
     TRAP->>MPM: N500A (+7)  := saved P
     TRAP->>MPM: STOPR (+11) := MOCALL<br/>MCNO (+13) := low halfword of<br/>the CALLG target (600 oct)
-    TRAP->>MPM: NUMPA (+12) := argc;<br/>copy args into ADDRESS slots (+40+2k)<br/>and VALUE slots (+100+2k)
+    TRAP->>MPM: NUMPA (+12) := argc#59;<br/>copy args into ADDRESS slots (+40+2k)<br/>and VALUE slots (+100+2k)
     TRAP->>MPM: N5STA (+2) := 3 (ANSWER)
     TRAP->>CPU500: Microcode enters IDLE loop
     deactivate TRAP
@@ -515,6 +524,11 @@ graph LR
     CARD5015 <-->|Memory access| MPM
     ND500 <-->|Memory access| MPM
     CARD3022 <-->|DMA| MPM
+
+    classDef hw fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    class ND100,CARD3022,IOX,CARD5015,ND500 hw
+    class MPM mem
 ```
 
 ### TAG Registers (CORRECTED — register strobes, not inter-CPU messaging)

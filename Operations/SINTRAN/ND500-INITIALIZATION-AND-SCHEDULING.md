@@ -89,10 +89,12 @@ graph TB
     MPM --> PROCDES
     MPM --> PAGES
 
-    style ND100 fill:#e1f5ff
-    style ND500 fill:#ffe1f5
-    style MPM fill:#fff4e1
-    style N500MON fill:#c8e6c9
+    classDef hw fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    classDef sw fill:#3F51B5,stroke:#283593,stroke-width:2px,color:#fff
+    class ND100,ND500,IO,I3022,I5015,TAG hw
+    class MPM,MSGBUF,PROCDES,PAGES,DMA mem
+    class SINT3,N500MON,SWAPPER,USERPROC,FS sw
 ```
 
 ---
@@ -1296,6 +1298,11 @@ stateDiagram-v2
         ND-500 CPU idle or
         runs other process
     end note
+
+    classDef ok fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    classDef act fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    class READY ok
+    class RUNNING,WAITING,PAGE_WAIT,SUSPENDED act
 ```
 
 ### Execution Queue
@@ -1679,6 +1686,11 @@ stateDiagram-v2
         ND-100 processing
         State saved in 5MPM
     end note
+
+    classDef ok fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    classDef act fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    class READY ok
+    class ALLOCATING,LOADING,RUNNING,WAITING,PAGE_WAIT,SUSPENDED,CLEANUP act
 ```
 
 ### Process State Values

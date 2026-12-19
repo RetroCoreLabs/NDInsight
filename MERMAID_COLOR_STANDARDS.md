@@ -212,7 +212,7 @@ stateDiagram-v2
 ### Text Color Guidelines
 
 **Light Backgrounds (Our Primary Colors):**
-- Use **white text** (#FFFFFF) on all primary colors for maximum contrast
+- Use **white text** (#FFFFFF) on every palette color except Amber; Amber (`#FFA726`) takes **black text** (`#000`)
 - Example: `fill:#2196F3,color:#fff`
 
 **Dark Text Alternative:**
@@ -225,7 +225,7 @@ For extremely light backgrounds (not our standard palette):
 **Recommended Stroke Strategy:**
 - Use a **darker shade** of the fill color for borders
 - Stroke width: `2px` for emphasis, `1px` for subtle
-- Example: If fill is `#2196F3`, stroke should be `#1976D2` (darker blue)
+- Example: If fill is `#2196F3`, stroke should be `#1565C0` (Blue 700, from the table below)
 
 **Stroke Color Reference:**
 
@@ -242,7 +242,9 @@ For extremely light backgrounds (not our standard palette):
 
 ### VS Code Mermaid 9.x Compatibility
 
-**CRITICAL**: VS Code uses Mermaid 9.x which has stricter parsing rules than newer versions.
+**Applies only to old VS Code previews** that still bundle Mermaid 9.x. GitHub and current Mermaid (10 and later) accept `<br/>`, hyphens and slashes in labels: do not strip them from diagrams for that reason. What current Mermaid does need: put a label in double quotes (`A["..."]`) when it contains `(`, `)`, `[`, `]`, `;` or starts with `@`.
+
+The rules below are only for diagrams that must also render in such an old preview.
 
 **Rules to Avoid "Unsupported markdown: list" Errors:**
 
@@ -340,9 +342,9 @@ graph LR
     B{Diamond: Decision}
     C((Circle: Process))
 
-    style A fill:#4CAF50
-    style B fill:#FFA726
-    style C fill:#2196F3
+    style A fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    style B fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    style C fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
 ```
 
 **Pattern 2: Use Labels + Color**
@@ -412,7 +414,7 @@ graph TD
 ```mermaid
 graph TD
     A[Node]
-    style A fill:#2196F3,color:#fff
+    style A fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
 ```
 
 ---
@@ -431,9 +433,9 @@ graph LR
     E --> F[cc2<br/>Back-End]
     F --> G[Assembly]
 
-    style B fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#fff
-    style D fill:#2196F3,stroke:#1976D2,stroke-width:2px,color:#fff
-    style F fill:#E91E63,stroke:#C2185B,stroke-width:2px,color:#fff
+    style B fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    style D fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    style F fill:#E91E63,stroke:#AD1457,stroke-width:2px,color:#fff
 ```
 
 **Rationale:**
@@ -454,9 +456,9 @@ graph TD
     D --> E[NAME: b]:::name
     D --> F[NAME: c]:::name
 
-    classDef assign fill:#F44336,stroke:#D32F2F,stroke-width:2px,color:#fff
-    classDef operation fill:#4CAF50,stroke:#388E3C,stroke-width:2px,color:#fff
-    classDef name fill:#3F51B5,stroke:#303F9F,stroke-width:2px,color:#fff
+    classDef assign fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    classDef operation fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    classDef name fill:#3F51B5,stroke:#283593,stroke-width:2px,color:#fff
 ```
 
 **Rationale:**
@@ -481,9 +483,9 @@ stateDiagram-v2
     InUse --> Free: Release
     Free --> [*]
 
-    style Allocate fill:#4CAF50,stroke:#388E3C,stroke-width:2px,color:#fff
-    style Busy fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#fff
-    style Spill fill:#F44336,stroke:#D32F2F,stroke-width:2px,color:#fff
+    style Allocate fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    style Busy fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    style Spill fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
 ```
 
 **Rationale:**
@@ -534,7 +536,7 @@ graph TD
 ```mermaid
 graph TD
     A[Frontend]
-    style A fill:#2196F3,stroke:#1976D2,stroke-width:2px,color:#fff
+    style A fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
 ```
 
 ---

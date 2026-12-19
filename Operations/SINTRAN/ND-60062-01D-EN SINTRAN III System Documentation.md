@@ -983,6 +983,11 @@ graph TD;
     C --> G[Process interrupt];
     C --> H[Transport terminated];
     E & F & G & H --> I[MONITOR];
+
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    classDef sw fill:#3F51B5,stroke:#283593,stroke-width:2px,color:#fff
+    class C,G crit
+    class A,I sw
 ```
 
 *Figure 3.1: Survey of the Monitor's Internal Structure.*

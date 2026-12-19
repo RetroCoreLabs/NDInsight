@@ -108,6 +108,15 @@ graph TB
     DISPATCH --> FILESYS
     DISPATCH --> DEVMGR
     DISPATCH --> SEGMGR
+
+    classDef hw fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    classDef sw fill:#3F51B5,stroke:#283593,stroke-width:2px,color:#fff
+    class PC500,REG500,STATUS500,CAP500,TOS500,TAG_OUT,STATUS_5015,TAG_IN,STATUS_3022,CONTROL_3022,MAR,DATA_3022,PC100,REG100,PIE,PID hw
+    class SEG500,PTABLE500,CACHE500,MPM_PROC,MPM_MSG,MPM_DATA,MPM_PAGE,PTABLE100,DMA_5015,DMA_3022 mem
+    class INT_5015,INT12 crit
+    class DISPATCH,FILESYS,DEVMGR,SEGMGR sw
 ```
 
 ---
@@ -135,6 +144,9 @@ graph LR
     B12 --> WR{Write<br/>Allowed?}
     B11 --> EX{Execute<br/>Allowed?}
     B10 --> RD{Read<br/>Allowed?}
+
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    class B15,B14,B13,B12,B11,B10,B9_0 mem
 ```
 
 ### Segment 31 Initialization During PLACE-DOMAIN
@@ -209,12 +221,12 @@ flowchart TD
 
     CALLG_PROC --> EXTRACT[Extract Target Address<br/>32-bit operand]
 
-    EXTRACT --> SEGMENT[Extract Segment Number<br/>Top 5 bits: (addr >> 27) & 0x1F]
+    EXTRACT --> SEGMENT["Extract Segment Number<br/>Top 5 bits: (addr >> 27) & 0x1F"]
 
     SEGMENT --> CHECK31{Segment == 31<br/>0x1F?}
 
     CHECK31 -->|No| NORM_CALL[Normal CALLG<br/>Fetch from segment]
-    CHECK31 -->|Yes| READ_CAP[Read ProgramCapabilities[31]]
+    CHECK31 -->|Yes| READ_CAP["Read ProgramCapabilities[31]"]
 
     READ_CAP --> CAP_VAL[Capability Value]
 
@@ -229,6 +241,15 @@ flowchart TD
 
     NORM_CALL --> END2([Continue Execution])
     NORMAL --> END2
+
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    classDef ok fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    classDef act fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    class READ_CAP,CAP_VAL mem
+    class TRAP,CALL_HANDLER crit
+    class END2 ok
+    class END act
 ```
 
 ---
@@ -267,6 +288,9 @@ graph TB
         PROC_NUM --> DESC_ADDR
         PROC_NUM --> MSG_ADDR
     end
+
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    class BASE,PROC_DESC,MSG_BUF,SHARED,PAGE_SWAP,DESC_ADDR,MSG_ADDR mem
 ```
 
 ### Message Buffer Structure - Every Byte
@@ -378,6 +402,9 @@ graph TB
         OFF48 --> OFF80
         OFF80 --> OFFA0
     end
+
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    class OFF00,OFF40,OFF48,OFF80,OFFA0 mem
 ```
 
 ### Detailed ITMQUEUE Flag Bits
@@ -396,6 +423,11 @@ graph LR
     B1 --> PRIORITY_Q[Priority Queue<br/>Selection]
     B2 --> RETRY_LOGIC[Retry Handler]
     B3 --> INT_MODE[Interrupt vs<br/>Polling Mode]
+
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    classDef sw fill:#3F51B5,stroke:#283593,stroke-width:2px,color:#fff
+    class B0,B1,B2,B3,B4_15 mem
+    class PRIORITY_Q,RETRY_LOGIC,INT_MODE sw
 ```
 
 ---
@@ -435,6 +467,11 @@ graph TB
     RANGE2 --> FREE_SEG[0x0032: FREE SEGMENT]
     RANGE2 --> ATTACH[0x0040: ATTACH SEGMENT]
     RANGE2 --> DETACH[0x0041: DETACH SEGMENT]
+
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    class MICFU,RANGE0,RANGE1,RANGE2,RANGE3,RANGE4,RANGE5,RANGE6,RANGE7,DVIO_IN,DVIO_OUT,DVIO_CTRL,DVIO_STAT,RFILE,WFILE,OPEN,CLOSE,DELETE,RENAME,FSTAT,ALLOC_SEG,FREE_SEG,ATTACH,DETACH mem
+    class PGFAULT crit
 ```
 
 ### Complete MICFU Code Table
@@ -574,6 +611,13 @@ stateDiagram-v2
     state "Error States" as ERROR
     PROC_100 --> ERROR: Timeout or<br/>error condition
     ERROR --> IDLE: Write TAG = 0x0004<br/>(ERROR_OCCURRED)
+
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    classDef ok fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    classDef act fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    class ERROR crit
+    class RESUME_500 ok
+    class REQ_500,PROC_100,RESP_100 act
 ```
 
 ### Complete TAG Value Table
@@ -685,6 +729,15 @@ graph LR
         B8[Bit 8<br/>Reserved]
         B7_0[Bits 7-0<br/>PROC_NUM<br/>Process that<br/>triggered interrupt]
     end
+
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    classDef ok fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    classDef act fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    class B11,B8,B7_0 mem
+    class B14,B13,B12,B10 crit
+    class B15 ok
+    class B9 act
 ```
 
 **C Structure:**
@@ -718,6 +771,11 @@ graph LR
         B11_8[Bits 11-8<br/>Reserved]
         B7_0[Bits 7-0<br/>PROC_MASK<br/>Process<br/>interrupt mask]
     end
+
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    class B13,B11_8 mem
+    class B15,B14,B12,B7_0 crit
 ```
 
 **C Structure:**
@@ -812,6 +870,11 @@ graph TB
 
     CPU100 -.Programmed I/O.-> IOX100
     IOX100 -.Single word.-> MPM
+
+    classDef hw fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    class CPU100,IOX100,CPU500 hw
+    class DMA100,DMA500,MEM100,MPM,MEM500 mem
 ```
 
 ### DMA Transfer Modes
@@ -892,6 +955,13 @@ stateDiagram-v2
 
     GRANTED --> ERROR: Bus error or<br/>timeout
     ERROR --> IDLE: Set DMAER bit<br/>Generate interrupt
+
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    classDef ok fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    classDef act fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    class INT,ERROR crit
+    class COMPLETE ok
+    class SETUP,REQUESTING,GRANTED,TRANSFER act
 ```
 
 ### Programmed I/O vs DMA Performance
@@ -944,24 +1014,33 @@ flowchart TD
 
     SAVE_STATUS --> GET_PROC[Get Current Process Number<br/>from TOS or internal register]
 
-    GET_PROC --> CALC_MSG[Calculate Message Buffer Address<br/>MSG_ADDR = 0x80000400 + (PROC_NUM × 0x100)]
+    GET_PROC --> CALC_MSG["Calculate Message Buffer Address<br/>MSG_ADDR = 0x80000400 + (PROC_NUM × 0x100)"]
 
     CALC_MSG --> SAVE_STATE[Save Complete CPU State]
 
-    SAVE_STATE --> READ_MICFU[Read MICFU Code<br/>from message buffer<br/>(already written by library)]
+    SAVE_STATE --> READ_MICFU["Read MICFU Code<br/>from message buffer<br/>(already written by library)"]
 
     READ_MICFU --> VALIDATE{MICFU<br/>Valid?}
 
     VALIDATE -->|No| ERROR_TRAP[Raise Invalid MICFU Error]
-    VALIDATE -->|Yes| SET_FLAGS[Set ITMQUEUE Flag<br/>flags |= 0x0001]
+    VALIDATE -->|Yes| SET_FLAGS["Set ITMQUEUE Flag<br/>flags #124;= 0x0001"]
 
-    SET_FLAGS --> WRITE_TAG[Write TAG-OUT Register<br/>TAG = 0x0001<br/>(MON_CALL_REQUEST)]
+    SET_FLAGS --> WRITE_TAG["Write TAG-OUT Register<br/>TAG = 0x0001<br/>(MON_CALL_REQUEST)"]
 
     WRITE_TAG --> TRIGGER_INT[Hardware triggers<br/>ND-100 Interrupt Level 12]
 
     TRIGGER_INT --> SET_WAIT[Set CPU.IsWaiting = true<br/>Process blocked]
 
     SET_WAIT --> SUSPEND([ND-500 Process SUSPENDED<br/>Execution halts])
+
+    classDef hw fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    classDef act fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    class WRITE_TAG hw
+    class SET_FLAGS mem
+    class START,DETECT,ERROR_TRAP,TRIGGER_INT crit
+    class SAVE_PC,SAVE_STATUS,GET_PROC,CALC_MSG,SAVE_STATE,READ_MICFU,SET_WAIT,SUSPEND act
 ```
 
 ### Complete Trap Handler Code Flow
@@ -1078,13 +1157,18 @@ graph TB
         SAVE_R0[+0x08: R0<br/>0x00000001]
         SAVE_R1[+0x0C: R1<br/>0x80001000]
         DOTS[...]
-        FLAGS[+0x46: Flags<br/>0x0001 (ITMQUEUE)]
+        FLAGS["+0x46: Flags<br/>0x0001 (ITMQUEUE)"]
     end
 
     PC --> SAVE_PC
     STATUS --> SAVE_STATUS
     R0 --> SAVE_R0
     R1 --> SAVE_R1
+
+    classDef hw fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    class PC,R0,R1,STATUS hw
+    class SAVE_PC,SAVE_STATUS,SAVE_R0,SAVE_R1,FLAGS mem
 ```
 
 ---
@@ -1110,7 +1194,7 @@ flowchart TD
 
     MON_CALL --> READ_STATUS[Read Status Register<br/>Get process number]
 
-    READ_STATUS --> CALC_MSG[Calculate Message Buffer<br/>ND-100 sees 5MPM at 0x00040000<br/>MSG = 0x00040400 + (PROC × 0x100)]
+    READ_STATUS --> CALC_MSG["Calculate Message Buffer<br/>ND-100 sees 5MPM at 0x00040000<br/>MSG = 0x00040400 + (PROC × 0x100)"]
 
     CALC_MSG --> READ_MICFU[Read MICFU from Message Buffer<br/>Offset +0x42]
 
@@ -1128,7 +1212,7 @@ flowchart TD
 
     WRITE_RESULT --> CLEAR_FLAG[Clear ITMQUEUE Flag<br/>+0x46 &= ~0x0001]
 
-    CLEAR_FLAG --> SIGNAL_COMPLETE[Write TAG-OUT = 0x0002<br/>(OPERATION_COMPLETE)]
+    CLEAR_FLAG --> SIGNAL_COMPLETE["Write TAG-OUT = 0x0002<br/>(OPERATION_COMPLETE)"]
 
     SIGNAL_COMPLETE --> WAKE_500[Trigger ND-500 Resume<br/>via interface]
 
@@ -1137,6 +1221,19 @@ flowchart TD
     RESTORE_CONTEXT --> CLEAR_INT[Clear PID bit 12<br/>Acknowledge interrupt]
 
     CLEAR_INT --> RETURN([Return from Interrupt])
+
+    classDef hw fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    classDef ok fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    classDef act fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    classDef sw fill:#3F51B5,stroke:#283593,stroke-width:2px,color:#fff
+    class CHECK_PID,READ_TAG,READ_STATUS,SIGNAL_COMPLETE hw
+    class CALC_MSG,READ_MICFU,WRITE_RESULT,CLEAR_FLAG mem
+    class START,SPURIOUS,PAGE_FAULT,UNKNOWN,CLEAR_INT crit
+    class WAKE_500,RETURN ok
+    class SAVE_CONTEXT,RESTORE_CONTEXT act
+    class MON_CALL,DVIO_OUT,RFILE,PG_FAULT,GENERIC sw
 ```
 
 ### Complete Interrupt Handler Code
@@ -1367,6 +1464,19 @@ flowchart TD
     SINTRAN_RET --> WRITE_ERROR[Write Error Code<br/>to Message Buffer]
 
     WRITE_ERROR --> SIGNAL[Signal ND-500<br/>via TAG]
+
+    classDef hw fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    classDef crit fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    classDef ok fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    classDef act fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    classDef sw fill:#3F51B5,stroke:#283593,stroke-width:2px,color:#fff
+    class CHECK_READY,SEND_BYTES,SIGNAL hw
+    class LOOKUP,GET_DRIVER mem
+    class INT12,WRITE_ERROR crit
+    class RETURN_STATUS,SINTRAN_RET ok
+    class WAIT_DONE act
+    class DVIO_HAND,SINTRAN,CALL_DRIVER,DRIVER_CODE sw
 ```
 
 ### SINTRAN Device Table Structure
@@ -1945,6 +2055,11 @@ graph TB
         IOX100 -->|Via interface| ACCESS
         DMA100 -->|DMA cycle steal| ACCESS
     end
+
+    classDef hw fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    classDef mem fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    class CPU500,IOX100 hw
+    class ACCESS,DMA500,DMA100 mem
 ```
 
 ### Access Method Comparison
@@ -2108,6 +2223,11 @@ stateDiagram-v2
         ND-100 loads page from disk
         Then signals completion
     end note
+
+    classDef ok fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
+    classDef act fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    class READY ok
+    class RUNNING,WAITING,PAGE_WAIT,SUSPENDED act
 ```
 
 ---
