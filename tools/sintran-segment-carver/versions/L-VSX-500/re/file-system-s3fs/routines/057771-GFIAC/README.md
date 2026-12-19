@@ -39,7 +39,8 @@ bits (bit 0 read, 1 write, 2 append, 3 common, 4 directory - the names in ndfs-c
    rule 4. Bytes: a matching friend slot returns at 060110B, the public group is only read when no slot
    matches.
 4. **The owner gets the owner group only**, with no fall back to public either (measured, runs S3OW1-S3OW2).
-4b. Anyone else gets the public group.
+4b. Anyone else gets the public group. **SYSTEM included**: with public N, SYSTEM got NOT READ ACCESS
+   and NOT WRITE ACCESS on another user's file (runs S3SY1-S3SY2).
 5. An owner has at most eight friends, all in the same main directory (CREATE-FRIEND rule 2; eight slots
    in the bytes). A new friend gets RWA (CREATE-FRIEND rule 3, not measured).
 6. When bit 3 of directory-table field 13B is clear, every group is cut to read and common.
@@ -57,5 +58,9 @@ in the NAME table (resident, base 127510B, 16B words per entry, read at 050254B-
 is ENTER-DIRECTORY (`ICHRE` 140303B, through `PNAMT`), which also reads the field and tests bit 3
 (140275B-140304B) after a `GNFLA` and a `MON 124` (ForceReserve) call.
 
-NOT VALIDATED: what field 13B bit 3 means and when it is clear (rule 6); whether SYSTEM gets more than
-its group; the exact owner comparison in the bytes (step 3 against `CUSER`, `GMAIN` at 060032B).
+Around field 13B in ENTER-DIRECTORY (140243B-140304B, read): after `MON 124`, error **147B** ("Device
+unit reserved for special use") and **145B** ("Illegal on tape device") exits; bit 8 of the `GNFLA` answer
+leads to `TUSSY` (053047B); field 13B bit 3 set makes it write the field back (`PNAMT`); bit 10 leads to the
+tape path (`GDEVB`, `WTAPE`). Error names from the ND-60.128.5 error table.
+
+NOT VALIDATED: what field 13B bit 3 means and when it is clear (rule 6); what `TUSSY` tests; the exact owner comparison in the bytes (step 3 against `CUSER`, `GMAIN` at 060032B).
