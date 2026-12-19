@@ -25,6 +25,25 @@ is a list of calls (see `FCL2.ASM`). X (`,B15`) = the open-file block (as in `GP
   `,B42` = 2 taking a separate branch. With `SPACI` in this path, the page give-back above reads
   like the close of a **spooled** file, NOT VALIDATED.
 
+## The end of a normal close (071235B-071365B, read)
+- object entry words 36B-37B (bytes 60-63, the file pointer) := block words 25B-26B;
+- entry words 32B-33B (bytes 52-55, pages in file) := block words 23B-24B when the flags (entry
+  word 16B) have bit 4 or bit 5 set; otherwise a sum with the old value, or (when `,B6` = -1) a
+  value built from `,B6` (071253B-071304B; NOT VALIDATED in detail);
+- entry words 34B-35B (bytes 56-59, bytes in file - 1) := block words 21B-22B;
+- open count (entry word 22B) - 1, not below 0; at 0 entry word 0 is ANDed with 130000B (only
+  bits 15, 13, 12 kept), and bit 12 is cleared too when `,B7` is set or (`,B42` = 1 and the
+  caller's A is not 0);
+- `STDUO` + `WOBJE`, then **directory table word 0, bits 0-9, is lowered by one** (a count of
+  open files in that directory, by its use), `XUNLO`, `RBUF`.
+
+## 071015B-071225B (read, meaning open)
+- `SHRIN` when block word 7 bit 10 is set and (flags bit 3 clear or bit 2 set); the pages it
+  reports are taken off the owner (`CUSED` minus them).
+- If flags bit 6 is clear, `,B42` is not 0 and the access code is 0 or 2: the version list is
+  walked with `GPREV`/`GNEXV` and this version is moved within it (several `ROBJE`/`WOBJE` of the
+  neighbours). NOT VALIDATED what this achieves.
+
 ## Calls in the rest, in order (not read)
 `WRBUF`, `WBACK` x2, `RBUF`; `INSQB`, `USCPS`, `COPYS`, `SPACI`, `FINDQ`, `APPEQ` (queues);
 `SHRIN` + `CUSED`; `GPREV`/`GNEXV` and several `ROBJE`/`WOBJE` pairs (version links);

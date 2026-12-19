@@ -26,5 +26,6 @@ If `RSPAG` fails after step 2, the error goes straight back (076675B -> 076741B)
 Under a lock it reads the user entry (`RUSER`), works out limit - used - 1 (entry words 16B-17B
 minus 20B-21B), and compares with 1, 2 or 3 pages and a global count. When there is not enough
 room it does not fail: it queues the open file (`INSQB`, `FINDQ`, `APPEQ`), gives up the locks
-and waits (`RESST`, monitor calls 140B and 125B), then starts again at 076224B. NOT VALIDATED:
-what block word 6 bit 2 marks, and what the global count is.
+and waits (`RESST`, monitor calls 140B and 125B), then starts again at 076224B. Block word 6 is the object entry's file-type flags (copied by `SOFT`, see
+`routines/*-FCON/README.md`); bit 2 is the bit ndfs-c calls "spooling". NOT VALIDATED: what the
+global count is.

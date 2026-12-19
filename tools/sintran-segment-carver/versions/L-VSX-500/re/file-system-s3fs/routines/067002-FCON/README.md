@@ -1,0 +1,35 @@
+# FCON 067002B - open a file (outline) and SOFT 066123B - fill the open-file block (start)
+
+S3FS (segment 006, L07). FCON 067002B-067415B, frame 27B words; SOFT 066123B on, 254 words.
+
+## FCON, read in the bytes (outline)
+- T: bit 15 / bit 14 give a kind kept in `,B16` (2 / 1 / 0), then cleared; the rest is the
+  access code, over 30B = error 104B (067007B-067037B).
+- `REMCH` first (a remote name, by the name); else `FFILE` finds the file (067234B-067241B).
+- The file number must lie from 100B up to a count read through 067254B, else error 127B; an
+  empty slot for it = error 130B (067251B-067311B).
+- A disc file is opened by **`SOFT`** (067312B-067327B); others take the `FILUS` path.
+- `GDIRA`, `XUNLO` at the end.
+
+## SOFT: the open-file block is built from the object entry (066132B-066241B, read)
+`FOFT` gives a free open-file block (X), `ROBJE` reads the entry (buffer in `,B12`). Then:
+
+| Open-file block word | From |
+|---|---|
+| 14B | the word at 066252B (000400B) |
+| 15B | T (directory) |
+| 16B | `,B11` (the object index, low word) |
+| 5 | caller's D AND 77B (the access code) |
+| 25B-26B | entry words 36B-37B (bytes 60-63, the file pointer) |
+| 27B-30B, 51B-52B, 17B-20B | -1 (both cache groups empty) |
+| 21B-22B | entry words 34B-35B (bytes 56-59, bytes in file - 1) |
+| **6** | **entry word 16B (bytes 28-29, the file-type flags)**; if entry word 16B AND 7777B is not 0, bit 3 is set in it first (in the entry buffer too) |
+| 7 | caller's D >> 11 |
+| 3 | bit 14 set |
+| 23B-24B | entry words 32B-33B (bytes 52-55, pages in file), only when flag bit 4, 5 or 6 is set (066227B-066241B); otherwise left as it was |
+
+So "block word 6 bit 2" used in `GPAGE`, `GPADR` and `FCL2` is bit 2 of the entry's file-type
+flags. ndfs-c names that bit `NDFS_FT_SPOOLING` (`include/ndfs/object_entry.h` line 37, flag
+letters "L M A C I B P T"); that name is ndfs-c's, not checked against an ND manual.
+
+NOT VALIDATED: `REMCH`, `FFILE`, `FOFT`; the rest of `SOFT` from 066262B;.

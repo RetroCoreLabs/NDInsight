@@ -148,6 +148,7 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 | FCL2 | 070132B | close a file (first parts): open count (entry word 22B) - 1, at 0 entry word 0 bits 14 and 12 cleared; DLSPA (DLPAG on the open file) under conditions not yet understood | [routines/070132-FCL2](routines/070132-FCL2/README.md) |
 | FCL1 | 067772B | close one file-number slot; disc files go to `FCL2` (outline) | [routines/067772-FCL1](routines/067772-FCL1/README.md) |
 | FOPEN | 067432B | give an opened file a number from 100B up, error 122B when none is free; the opening itself is `FCON` (outline) | [routines/067432-FOPEN](routines/067432-FOPEN/README.md) |
+| FCON / SOFT | 067002B / 066123B | open a file; SOFT fills the open-file block from the object entry (block word 6 = the file-type flags) | [routines/067002-FCON](routines/067002-FCON/README.md) |
 | CROBJ | 063726B | create a file name or version: checks, GOBJI, COBJE, CNEWV | [routines/063726-CROBJ](routines/063726-CROBJ/README.md) |
 | RSPAG (+ TESTB, TESTP) | 051120B | take a free page: 256-page groups, outward from the last group used, highest free page in a group | [routines/051120-RSPAG](routines/051120-RSPAG/README.md) |
 
@@ -160,6 +161,6 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 
 ## Plan (outstanding)
 
-Next: `FCON` (open), the rest of `FCL2` from 071015B, the ndfs-c side of gap rows 35-37, 46, 47, 49, 52,
+Next: the rest of `SOFT`, `SHRIN`, `FFILE`, the delete command path (who frees contiguous files),
 create/delete/rename (`CRNVE`, `ALNVE`, `EXFIL`, `DLOBJ`, `RNFIL`), access (`GFIAC`, friends
 `CRFRI`/`DLFRI`), directories (`ENTER`, `LEAVE`, `CRDIR`, `RESDI`/`RELDI`), checksums.
