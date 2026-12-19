@@ -63,4 +63,10 @@ unit reserved for special use") and **145B** ("Illegal on tape device") exits; b
 leads to `TUSSY` (053047B); field 13B bit 3 set makes it write the field back (`PNAMT`); bit 10 leads to the
 tape path (`GDEVB`, `WTAPE`). Error names from the ND-60.128.5 error table.
 
+Who writes the NAME table: `PNAMT` only from ENTER-DIRECTORY (`ICHRE` 140303B), which writes field 13B
+back with the value it just read; `PDNMT` from `NRPIT` (040000B) and `SMSSI` (160070B), both with X = 10B, so
+field 10B, not 13B (the constants at 040153B and 160167B). No S3FS code was found that changes field 13B, so
+its bits are most likely set when the system is built (the table is resident, base 127510B) - NOT
+VALIDATED; it would need the running machine's memory to read.
+
 NOT VALIDATED: what field 13B bit 3 means and when it is clear (rule 6); what `TUSSY` tests; the exact owner comparison in the bytes (step 3 against `CUSER`, `GMAIN` at 060032B).

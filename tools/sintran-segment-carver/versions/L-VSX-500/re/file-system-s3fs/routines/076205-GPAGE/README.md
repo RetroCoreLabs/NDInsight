@@ -20,7 +20,10 @@ disc page; +0 error, A = number.
    is already inside that user's reservation).
 
 If `RSPAG` fails after step 2, the error goes straight back (076675B -> 076741B): the +1 from
-`CUSED` is **not** undone here. Whether a caller undoes it is NOT VALIDATED.
+`CUSED` is **not** undone here. Nor by the only caller, `GPADR`: its error exit at 075557B-075562B
+(reached from the `GPAGE` call at 075315B-075316B) stores the error, unlocks (`XUNLO`) and returns, with no
+`CUSED`. So when the disc has no free page the owner stays charged one page more than the file holds
+(read in the bytes; not measured - it needs a full disc).
 
 ## The other path (block word 6 bit 2 set, 076224B-076650B)
 Under a lock it reads the user entry (`RUSER`), works out limit - used - 1 (entry words 16B-17B
