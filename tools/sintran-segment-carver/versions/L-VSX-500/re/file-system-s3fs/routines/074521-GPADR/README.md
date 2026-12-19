@@ -48,5 +48,10 @@ disc page; +0 error, A = number.
    `CUSED` +1 (075601B-075632B), and error 75B goes to the caller. That the +1 undoes the -1
    that DFPAG makes on its way (075200B) is a reading, NOT VALIDATED.
 
-NOT VALIDATED: what `GPAGE` charges for the data page itself (not read); `GP5IX`; block words 5,
+`GPAGE` (read) charges the data page itself to the owner (`CUSED` +1) and adds one to block words
+23B-24B. `GP5IX` is `RINDX` in its creating mode. `STDUO` (071413B) loads T = block word 15B
+(directory), A = block word 6 >> 12, D = block word 16B: the arguments of `ROBJE`/`WOBJE` for
+the file's own object entry.
+
+NOT VALIDATED: block words 5,
 21B-22B, 60B-65B; the word reached through 075635B.

@@ -14,8 +14,9 @@ Out: +1 success; +0 error, A = number. Error **22B** when the first page * 2 has
 ## Two entries (read in the bytes)
 051453B clears the SSK flag and falls into 051454B (`STD I`, the usual start). At 051461B, SSK set
 gives `,B17` = 1, a mode that **creates missing index pages** (step 4); clear gives `,B17` = 0.
-Every S3FS caller found holds 051453B, so they all read without creating. No pointer word holding
-051454B was found in S3FS (a search, so it is not proof that nothing calls it).
+Every caller found through a pointer word holds 051453B and reads without creating. The creating
+mode is reached through `GP5IX` (051451B: `BSET ONE SSK`, `JMP` 051454B), called by `GPADR` when
+it fills its cache for a write.
 
 ## Steps
 1. **Pointer 0**: all 8 pointers := 0 (`SETBL` 16 words), success (051510B-051516B).
@@ -37,5 +38,5 @@ Every S3FS caller found holds 051453B, so they all read without creating. No poi
      the walk leaves it.
 5. On success in creating mode T = `,B16`, the index pages made (051545B-051551B).
 
-NOT VALIDATED: who sets SSK and calls 051454B (another segment, or nobody); what each caller does
+NOT VALIDATED: what each caller does
 with a 0 pointer (a hole, or "no such page").

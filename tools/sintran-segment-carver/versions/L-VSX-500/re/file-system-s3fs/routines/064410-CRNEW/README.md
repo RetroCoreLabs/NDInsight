@@ -12,10 +12,17 @@ counting in the middle is NOT VALIDATED.
 4. `GOBJI` finds the file's object index -> `,B43:B44` (064507B-064515B).
 5. `GUSAC` on the user: word bit 4 clear = error 70B. `GNFLA`: bit 3 set = error 70B
    (064517B-064533B; the same test as `CROBJ`).
-6. Walk the versions with `GNEXV`, counting in `,B50` (064534B-064562B). Then either
-   `CNEWV` once (064563B), or `CHIGV` in a loop (064575B-064623B). See
-   `routines/063315-CHIGV/README.md`.
+6. The version walk, as the bytes go (n = `,B47`, k = `,B50` from 0, cur = the found version):
+   - while k <= n-2: `GNEXV` gives the next version; if it is cur itself (cur is the last), go
+     to the second branch (if n = 1000B, k := n first); else cur := next, k + 1 (064534B-064562B);
+   - **first branch**, the walk got past n-2 steps: `CNEWV` cur once (a new version after it),
+     success (064563B-064574B);
+   - **second branch**, the list ended first: `CHIGV` cur, then k + 2, and while k <= n-1
+     `CHIGV` the newest again, k + 1 (064575B-064623B); success.
+   See `routines/063315-CHIGV/README.md` for what CNEWV and CHIGV do.
+   `GOBJI` (step 4) returns T = 1 for an exact name; its abbreviation rules are in
+   `routines/056326-GOBJI/README.md`.
 7. Errors: `GDIRA`, `XUNLO` of the directory lock, A to the caller (064643B-064650B).
 
-NOT VALIDATED: what `,B47` counts (versions wanted, by the name `GVERS`), how the walk in step 6
-chooses CNEWV or CHIGV, and what the two words returned in A and D at 064624B-064631B are.
+NOT VALIDATED: what `,B47` means to the user (versions wanted, by the name `GVERS`), so what the
+two branches of step 6 achieve in user terms; and what the two words returned in A and D at 064624B-064631B are.
