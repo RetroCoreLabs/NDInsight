@@ -146,6 +146,8 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 | GPAGE | 076205B | take a new data page for an open file: charged to the owner first (75B), then `RSPAG`; waits for room when block word 6 bit 2 is set | [routines/076205-GPAGE](routines/076205-GPAGE/README.md) |
 | GOBJI | 056326B | find a file of a user by name or by a start of its name that fits one file (56B none, 57B several; T = 1 exact) | [routines/056326-GOBJI](routines/056326-GOBJI/README.md) |
 | FCL2 | 070132B | close a file (first parts): open count (entry word 22B) - 1, at 0 entry word 0 bits 14 and 12 cleared; DLSPA (DLPAG on the open file) under conditions not yet understood | [routines/070132-FCL2](routines/070132-FCL2/README.md) |
+| FCL1 | 067772B | close one file-number slot; disc files go to `FCL2` (outline) | [routines/067772-FCL1](routines/067772-FCL1/README.md) |
+| FOPEN | 067432B | give an opened file a number from 100B up, error 122B when none is free; the opening itself is `FCON` (outline) | [routines/067432-FOPEN](routines/067432-FOPEN/README.md) |
 | CROBJ | 063726B | create a file name or version: checks, GOBJI, COBJE, CNEWV | [routines/063726-CROBJ](routines/063726-CROBJ/README.md) |
 | RSPAG (+ TESTB, TESTP) | 051120B | take a free page: 256-page groups, outward from the last group used, highest free page in a group | [routines/051120-RSPAG](routines/051120-RSPAG/README.md) |
 
@@ -158,6 +160,6 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 
 ## Plan (outstanding)
 
-Next: the rest of `FCL2`, `FCL1`, `FOPEN`/`FCON` (open), the ndfs-c side of the open gap rows,
+Next: `FCON` (open), the rest of `FCL2` from 071015B, the ndfs-c side of gap rows 35-37, 46, 47, 49, 52,
 create/delete/rename (`CRNVE`, `ALNVE`, `EXFIL`, `DLOBJ`, `RNFIL`), access (`GFIAC`, friends
 `CRFRI`/`DLFRI`), directories (`ENTER`, `LEAVE`, `CRDIR`, `RESDI`/`RELDI`), checksums.

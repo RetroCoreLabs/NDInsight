@@ -15,6 +15,16 @@ is a list of calls (see `FCL2.ASM`). X (`,B15`) = the open-file block (as in `GP
   (`CUSED` with minus that number). It runs only when block word 6 bit 2 is clear (or bit 6 is
   set), `,B42` is not 1, and block word 7 bit 13 is clear (070411B-070425B).
 
+## Also read (round 5b)
+- 070132B-070152B: `GDIRT` of the directory (block word 15B); if block word 6 bit 0 is clear,
+  or bit 1 is set, the object entry is read first (`STDUO`, `ROBJE`).
+- After `DLSPA` (070511B-070525B): the file pointer, if sub-indexed, is turned into an indexed
+  pointer on the same page, block words 21B-22B := -1, and the walk goes on at 071235B; while
+  words 21B-22B are not -1 the `DLSPA` step is repeated (070604B-070612B).
+- 070615B-070741B: `INSQB`, `USCPS`, `SPACI` (by its name: append to a spooling queue), with
+  `,B42` = 2 taking a separate branch. With `SPACI` in this path, the page give-back above reads
+  like the close of a **spooled** file, NOT VALIDATED.
+
 ## Calls in the rest, in order (not read)
 `WRBUF`, `WBACK` x2, `RBUF`; `INSQB`, `USCPS`, `COPYS`, `SPACI`, `FINDQ`, `APPEQ` (queues);
 `SHRIN` + `CUSED`; `GPREV`/`GNEXV` and several `ROBJE`/`WOBJE` pairs (version links);

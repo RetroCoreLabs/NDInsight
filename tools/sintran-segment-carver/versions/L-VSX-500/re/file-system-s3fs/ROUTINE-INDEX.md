@@ -347,12 +347,12 @@ Do not edit by hand: run the tool again.
 | 066735 | [OFRND](routines/066735-OFRND/) | 37 | code or table | asm only | JPL I resident:EMCOM/SPUSH, JPL I SOFT, JMP I resident:SPOP | RETDI |
 | 067002 | [FCON](routines/067002-FCON/) | 268 | code or table | asm only | JPL I resident:EMCOM/SPUSH, JMP I FCON+352, JPL I REMCH, JPL I FOFT, JPL I RBUF, JPL I COPYS, JPL I PUTCH, JPL I resident:FILUS, JMP I FCON+412, JPL I GBUFS, JMP I TST22+4, JPL I REBUF, JPL I TST22, JMP I FCON+333, JPL I FFILE, JMP I FCON+410, JPL I ROBJE, JPL I ROBJB, JPL I SOFT, JPL I GDIRA, JPL I resident:UNLOC/XUNLO, JMP I resident:SPOP, JMP I FCON+46 | CONNF, FOPEN, XFCNN |
 | 067416 | [TST22](routines/067416-TST22/) | 12 | code or table | asm only | JPL I FCLOS | FCON |
-| 067432 | [FOPEN](routines/067432-FOPEN/) | 96 | code or table | asm only | JPL I resident:EMCOM/SPUSH, JPL I FCON, JMP I resident:SPOP | COLFI, COPFI, OLDOP, OPENF, OPSCR, XFPEN |
+| 067432 | [FOPEN](routines/067432-FOPEN/) | 96 | code or table | read | JPL I resident:EMCOM/SPUSH, JPL I FCON, JMP I resident:SPOP | COLFI, COPFI, OLDOP, OPENF, OPSCR, XFPEN |
 | 067572 | [SPCLO](routines/067572-SPCLO/) | 8 | code or table | asm only | JPL I resident:EMCOM/SPUSH | - |
 | 067602 | [XFCLO](routines/067602-XFCLO/) | 8 | code or table | asm only | JPL I resident:EMCOM/SPUSH | CLOFI |
 | 067612 | [FCLOS](routines/067612-FCLOS/) | 84 | code or table | asm only | JPL I resident:EMCOM/SPUSH, JPL I CHECP, JPL I FCL1, JMP I FCL2+1244, JMP I resident:SPOP | CLOFI, CLOSF, CLOUT, CLRTF, COPFI, OPSCR, RETDI, RLUSE, TST22 |
 | 067736 | [CHECP](routines/067736-CHECP/) | 28 | code or table | asm only | JPL I resident:LOGPH | FCLOS |
-| 067772 | [FCL1](routines/067772-FCL1/) | 96 | code or table | asm only | JPL I WRBUF, JPL I resident:FILUS, JPL I RBUF, JPL I FCL2 | FCLOS |
+| 067772 | [FCL1](routines/067772-FCL1/) | 96 | code or table | read | JPL I WRBUF, JPL I resident:FILUS, JPL I RBUF, JPL I FCL2 | FCLOS |
 | 070132 | [FCL2](routines/070132-FCL2/) | 689 | code or table | read | JPL I GDIRT, JMP I FCL2+1244, JMP I FCL2+211, JPL I STDUO, JPL I ROBJE, JPL I resident:LOCK/XLOCK, JMP I FCL2+1207, JPL I ROBJB, JMP I FCL2+1240, JPL I CDATF, JPL I WRBUF, JPL I WBACK, JPL I RBUF, JMP I FCL2+1103, JPL I DLSPA, JPL I CUSED, JPL I resident:UNLOC/XUNLO, JMP I FCL2+663, JPL I INSQB, JMP I FCL2+1234, JPL I USCPS, JPL I COPYS, JPL I SPACI, JPL I FINDQ, JPL I APPEQ, JPL I SHRIN, JPL I GPREV, JPL I GNEXV, JPL I WOBJE, JPL I GDIRA, JMP I FCLOS+77 | FCL1 |
 | 071413 | [STDUO](routines/071413-STDUO/) | 6 | code or table | asm only | - | CPFIL, DROBJ, FCL2, GPADR, GPAGE, GTYPR, INSQB, MGFNA, SETPO |
 | 071421 | [GBUF](routines/071421-GBUF/) | 2 | code or table | asm only | - | FOFT, SSPR1 |
