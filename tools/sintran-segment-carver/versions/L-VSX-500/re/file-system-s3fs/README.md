@@ -163,6 +163,6 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 
 ## Plan (outstanding)
 
-Next: the rest of `SOFT`, `SHRIN`, `FFILE`, `DLFIL` (the delete command around `DLOBJ`),
+Next: the rest of `SOFT`, `FFILE`, `DLFIL` (the delete command around `DLOBJ`),
 create/delete/rename (`CRNVE`, `ALNVE`, `EXFIL`, `DLOBJ`, `RNFIL`), access (`GFIAC`, friends
 `CRFRI`/`DLFRI`), directories (`ENTER`, `LEAVE`, `CRDIR`, `RESDI`/`RELDI`), checksums.
