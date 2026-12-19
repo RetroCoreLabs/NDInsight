@@ -134,6 +134,7 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 | GSIZE | 037101B | disc size in pages, from the device-name table | [routines/037101-GSIZE](routines/037101-GSIZE/README.md) |
 | ROBJE | 055566B | read object entry (block, user*256+entry) from page block*2048+user*8+entry/32 | [routines/055566-ROBJE](routines/055566-ROBJE/README.md) |
 | COBJE | 061502B | pick the first free entry (block 0 up, entry 0 up) and fill it | [routines/061502-COBJE](routines/061502-COBJE/README.md) |
+| WUSER | 053410B | write the user entry back; takes a zeroed user-file page for the first user, gives it back after the last; keeps the free-page count (directory field 23B) | [routines/053410-WUSER](routines/053410-WUSER/README.md) |
 | CROBJ | 063726B | create a file name or version: checks, GOBJI, COBJE, CNEWV | [routines/063726-CROBJ](routines/063726-CROBJ/README.md) |
 | RSPAG (+ TESTB, TESTP) | 051120B | take a free page: 256-page groups, outward from the last group used, highest free page in a group | [routines/051120-RSPAG](routines/051120-RSPAG/README.md) |
 
@@ -146,6 +147,6 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 
 ## Plan (outstanding)
 
-Next: `WUSER`, `RINDX`/`WINDX`, `WOBJE`, `GPADR`, `DLPAG`, `GOBJI`, `CNEWV`, open/close (`FOPEN`, `FCLOS`, `FCL1`, `FCL2`),
+Next: `RINDX`/`WINDX`, `WOBJE`, `GPADR`, `DLPAG`, `GOBJI`, `CNEWV`, open/close (`FOPEN`, `FCLOS`, `FCL1`, `FCL2`),
 create/delete/rename (`CRNVE`, `ALNVE`, `EXFIL`, `DLOBJ`, `RNFIL`), access (`GFIAC`, friends
 `CRFRI`/`DLFRI`), directories (`ENTER`, `LEAVE`, `CRDIR`, `RESDI`/`RELDI`), checksums.
