@@ -19,5 +19,6 @@ S3FS (segment 006, L07), 120071B-120232B. Frame 120B words.
 So one DELETE-FILE can delete several versions, one by one, each checked for access first; an
 error stops the loop with the earlier versions already gone.
 
-NOT VALIDATED: which first and last versions `GFILI` gives for a name with and without a version
-number (not read).
+Measured on lane 2 (nd-lang run S3GV1, `docs/measurements/s3fs-vs-ndfs-c-2026-12-19.md`): with `;v`
+only version v is deleted; with no version all of them. The version number is the place in the version
+list: after deleting `;2` of three, the old `;3` is shown as `;2`.
