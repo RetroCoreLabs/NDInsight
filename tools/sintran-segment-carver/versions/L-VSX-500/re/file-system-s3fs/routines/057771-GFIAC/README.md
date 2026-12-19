@@ -38,7 +38,8 @@ bits (bit 0 read, 1 write, 2 append, 3 common, 4 directory - the names in ndfs-c
 3. **A friend never falls back to the public group**, even when public gives more. Manual: CREATE-FRIEND
    rule 4. Bytes: a matching friend slot returns at 060110B, the public group is only read when no slot
    matches.
-4. Anyone else gets the public group.
+4. **The owner gets the owner group only**, with no fall back to public either (measured, runs S3OW1-S3OW2).
+4b. Anyone else gets the public group.
 5. An owner has at most eight friends, all in the same main directory (CREATE-FRIEND rule 2; eight slots
    in the bytes). A new friend gets RWA (CREATE-FRIEND rule 3, not measured).
 6. When bit 3 of directory-table field 13B is clear, every group is cut to read and common.
@@ -47,6 +48,14 @@ Measured on lane 2 (nd-lang runs S3AC1-S3AC3, `docs/measurements/s3fs-vs-ndfs-c-
 access public RW, friend RW, owner RWACD; S3B a friend with setting R. S3B could read but writing gave
 **NOT WRITE ACCESS** (rules 2 and 3); S3C, not a friend, could read and write (rule 4).
 
-NOT VALIDATED: what directory-table field 13B bit 3 is (the meaning of rule 6); the exact owner test:
-which caller words make step 3 (equal to `CUSER`) and the `GMAIN` comparison at 060032B pick the
-owner group; that the owner group applies to the owner was not measured on lane 2.
+Owner test measured on lane 2 (nd-lang runs S3OW1-S3OW2): file access public RWA, friend RWA, owner R. The
+owner S3A could read but writing gave **NOT WRITE ACCESS** (rule 4). SYSTEM could read and write the same
+file, but public allowed that too, so whether SYSTEM is treated specially is not shown.
+
+Field 13B (rule 6): `GNFLA` takes the user index from `GDIRT` field 2 and reads field 13B of that entry
+in the NAME table (resident, base 127510B, 16B words per entry, read at 050254B-050260B). The only writer
+is ENTER-DIRECTORY (`ICHRE` 140303B, through `PNAMT`), which also reads the field and tests bit 3
+(140275B-140304B) after a `GNFLA` and a `MON 124` (ForceReserve) call.
+
+NOT VALIDATED: what field 13B bit 3 means and when it is clear (rule 6); whether SYSTEM gets more than
+its group; the exact owner comparison in the bytes (step 3 against `CUSER`, `GMAIN` at 060032B).
