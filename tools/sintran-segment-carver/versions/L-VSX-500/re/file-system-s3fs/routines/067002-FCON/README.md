@@ -34,4 +34,14 @@ letters "L M A C I B P T"); that name is ndfs-c's, not checked against an ND man
 flag bit 2 set (302 entries read: flag words 0 x200, 1 x1, 2 x2, 10B x91, 20B x2, 40B x3, 410B x2,
 10000B x1), so the waiting path in `GPAGE` cannot be seen there without first making such a file.
 
-NOT VALIDATED: `REMCH`, `FFILE`, `FOFT`; the rest of `SOFT` from 066262B;.
+## The rest of SOFT, first part (066262B-066342B, read in the bytes)
+- Flag bit 1 set and bit 0 clear (a peripheral file): the device path at 066355B (not read).
+- Otherwise, if entry word 17B (bytes 30-31, the device number) is 0: `RBUF`, `WOBJE`, done
+  (066267B-066300B). If it is not 0: `LOGPH` (logical to physical device); a result that is not
+  0 is error **33B**, else the result goes into block words 23B-24B (066301B-066310B).
+- `SDATF` is called with entry word 17B and the access code AND 37B; its answer goes into block
+  word 11B (066311B-066322B).
+- Access code 0, 1, 4 or 5: block word 3 bit 15 is set (066323B-066341B).
+
+NOT VALIDATED: `REMCH`, `FFILE`, `FOFT`; what `SDATF` does (the name suggests "set date",
+not read); the device path from 066355B; what block word 3 bit 15 means.
