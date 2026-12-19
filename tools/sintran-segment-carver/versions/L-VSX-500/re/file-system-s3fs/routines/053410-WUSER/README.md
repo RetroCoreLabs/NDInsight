@@ -30,13 +30,14 @@ In: T = directory, A = user. Out (+1) success; +0 error (A). The buffer is unloc
 ## What follows
 - A user-file page exists only while one of its 32 users exists: the last user removed gives the
   page back, and the first user in an empty page takes a new one (zeroed first).
-- The free-page count lives in directory field 23B-24B and is kept by these callers, not by
-  `ALPAG`/`RLPAG`.
+- Directory field 23B-24B is the master block's unreserved-pages count (see `WOBJE`, checked on
+  disc); WUSER lowers it by every user-file page it takes and raises it on give-back. It is kept
+  by these callers, not by `ALPAG`/`RLPAG`.
 - `WOBJE` calls the same set (`RSPAG`, `WINDX`, `CL1DB`, `RLPAG`, `WDIRE`, `TSTWP`), so object-file
   pages follow the same rule on the machine: lane 2 run OBG9 (nd-lang
   `tools/image/lane2-commands/OBG9.cmds`, written up in `docs/measurements/s3fs-vs-ndfs-c-2026-12-19.md`)
   saw DELETE-FILE of the only file in an object-file page clear its index slot and free its bit.
-  Which code in `WOBJE` does it is not read yet.
+  `WOBJE` (055750B) is read: its steps 5 do it.
 
 NOT VALIDATED: what `WINDX` returns in T exactly (index pages taken, by its use here); `WDIRE`
 (write the directory entry: the master block, by its name).
