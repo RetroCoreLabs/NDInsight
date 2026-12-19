@@ -30,6 +30,8 @@ S3FS (segment 006, L07). FCON 067002B-067415B, frame 27B words; SOFT 066123B on,
 
 So "block word 6 bit 2" used in `GPAGE`, `GPADR` and `FCL2` is bit 2 of the entry's file-type
 flags. ndfs-c names that bit `NDFS_FT_SPOOLING` (`include/ndfs/object_entry.h` line 37, flag
-letters "L M A C I B P T"); that name is ndfs-c's, not checked against an ND manual.
+letters "L M A C I B P T"); that name is ndfs-c's, not checked against an ND manual. On the test lane's OBG7 pack no file has
+flag bit 2 set (302 entries read: flag words 0 x200, 1 x1, 2 x2, 10B x91, 20B x2, 40B x3, 410B x2,
+10000B x1), so the waiting path in `GPAGE` cannot be seen there without first making such a file.
 
 NOT VALIDATED: `REMCH`, `FFILE`, `FOFT`; the rest of `SOFT` from 066262B;.

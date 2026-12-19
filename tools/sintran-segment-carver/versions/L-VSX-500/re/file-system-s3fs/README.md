@@ -149,6 +149,8 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 | FCL1 | 067772B | close one file-number slot; disc files go to `FCL2` (outline) | [routines/067772-FCL1](routines/067772-FCL1/README.md) |
 | FOPEN | 067432B | give an opened file a number from 100B up, error 122B when none is free; the opening itself is `FCON` (outline) | [routines/067432-FOPEN](routines/067432-FOPEN/README.md) |
 | FCON / SOFT | 067002B / 066123B | open a file; SOFT fills the open-file block from the object entry (block word 6 = the file-type flags) | [routines/067002-FCON](routines/067002-FCON/README.md) |
+| DLOBJ | 064146B | delete one file: refused (105B) while open; entry zeroed; version list re-linked; pages given back (DLPAG, or page by page for contiguous) and refunded to the owner | [routines/064146-DLOBJ](routines/064146-DLOBJ/README.md) |
+| SHRIN | 061735B | at close, give back an open file's pages past a computed page K (DLSPA) | [routines/061735-SHRIN](routines/061735-SHRIN/README.md) |
 | CROBJ | 063726B | create a file name or version: checks, GOBJI, COBJE, CNEWV | [routines/063726-CROBJ](routines/063726-CROBJ/README.md) |
 | RSPAG (+ TESTB, TESTP) | 051120B | take a free page: 256-page groups, outward from the last group used, highest free page in a group | [routines/051120-RSPAG](routines/051120-RSPAG/README.md) |
 
@@ -161,6 +163,6 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 
 ## Plan (outstanding)
 
-Next: the rest of `SOFT`, `SHRIN`, `FFILE`, the delete command path (who frees contiguous files),
+Next: the rest of `SOFT`, `SHRIN`, `FFILE`, `DLFIL` (the delete command around `DLOBJ`),
 create/delete/rename (`CRNVE`, `ALNVE`, `EXFIL`, `DLOBJ`, `RNFIL`), access (`GFIAC`, friends
 `CRFRI`/`DLFRI`), directories (`ENTER`, `LEAVE`, `CRDIR`, `RESDI`/`RELDI`), checksums.
