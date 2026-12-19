@@ -99,10 +99,21 @@ Page p = bit (p AND 17B) of bit-file word p/16, bit 0 = least significant. Handl
 per-directory buffer of 16 words (256 pages): word 1 = group held, word 2 = lock, word 3 = group
 of the last page taken, words 4-23B = the bits.
 
+### Object entry (read in COBJE, ROBJE)
+
+Entry e of user u in block b: object-file page b*2048 + u*8 + e/32, at word (e AND 37B)*32, 32
+words. Word 0 bit 15 = in use; name from word 1; words 13B/14B = next/previous version (object
+index); word 15B = access; word 16B bits 12-15 = block; words 24B-25B = a date set at creation;
+word 21B = the object index; words 34B-35B set to -1 at creation. The object buffer is resident at
+007635B with the entry at +26B.
+
 ### Directory table (read in GDDRT)
 
 24 words per entered directory at 130143B (mapped from another page table at run time, NOT
-VALIDATED which). Field 15B-16B = the object file pointer.
+VALIDATED which). Field 2 = device-name-table index (low byte) and a size multiplier (bits 8-11); field 15B-16B =
+the object file pointer; field 17B-20B = read before the user file (user-file pointer, NOT
+VALIDATED); field 21B-22B = the bit file's first page. 46 records, then the 46 bit-file buffers at
+132263B.
 
 ### Still to read
 Master block, object entry, object blocks, index and sub-index blocks, the free-page map
@@ -119,6 +130,11 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 | SETBL | 030164B | fill T words from X with A | (in this table only) |
 | ALPAG / XRLPA / RLPAG | 050627B-050635B | one page used / free in the bit file; RLPAG may zero the page (EXSEC bit 3) | [routines/050635-RLPAG](routines/050635-RLPAG/README.md) |
 | TPAGF | 051025B | is a page used? | [routines/051025-TPAGF](routines/051025-TPAGF/README.md) |
+| FBFBU / RBFBL / WBFBL | 050354B-050476B | find / read / write the bit-file buffer of a directory; the bit file is contiguous from directory field 21B | [routines/050354-FBFBU](routines/050354-FBFBU/README.md) |
+| GSIZE | 037101B | disc size in pages, from the device-name table | [routines/037101-GSIZE](routines/037101-GSIZE/README.md) |
+| ROBJE | 055566B | read object entry (block, user*256+entry) from page block*2048+user*8+entry/32 | [routines/055566-ROBJE](routines/055566-ROBJE/README.md) |
+| COBJE | 061502B | pick the first free entry (block 0 up, entry 0 up) and fill it | [routines/061502-COBJE](routines/061502-COBJE/README.md) |
+| CROBJ | 063726B | create a file name or version: checks, GOBJI, COBJE, CNEWV | [routines/063726-CROBJ](routines/063726-CROBJ/README.md) |
 | RSPAG (+ TESTB, TESTP) | 051120B | take a free page: 256-page groups, outward from the last group used, highest free page in a group | [routines/051120-RSPAG](routines/051120-RSPAG/README.md) |
 
 ## Which routines touch which structure (so far)
@@ -130,7 +146,6 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 
 ## Plan (outstanding)
 
-Next: `WUSER`, `RINDX`/`WINDX`, `FBFBU`/`RBFBL`/`WBFBL`, `GSIZE`, `GPADR`, `DLPAG`, then the object
-entry (`ROBJE`, `WOBJE`, `CROBJ`, `GOBJI`), open/close (`FOPEN`, `FCLOS`, `FCL1`, `FCL2`),
+Next: `WUSER`, `RINDX`/`WINDX`, `WOBJE`, `GPADR`, `DLPAG`, `GOBJI`, `CNEWV`, open/close (`FOPEN`, `FCLOS`, `FCL1`, `FCL2`),
 create/delete/rename (`CRNVE`, `ALNVE`, `EXFIL`, `DLOBJ`, `RNFIL`), access (`GFIAC`, friends
 `CRFRI`/`DLFRI`), directories (`ENTER`, `LEAVE`, `CRDIR`, `RESDI`/`RELDI`), checksums.
