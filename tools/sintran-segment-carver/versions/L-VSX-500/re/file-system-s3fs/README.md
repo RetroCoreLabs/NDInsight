@@ -142,6 +142,7 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 | DLPAG | 060151B | give back a file's pages from page K on (K = 0: index pages and top page too); nothing for a contiguous file | [routines/060151-DLPAG](routines/060151-DLPAG/README.md) |
 | CNEWV / CHIGV | 063313B / 063315B | make a new version: lowest free entry of the same user in the same block (error 345B), linked after (CNEWV) or before (CHIGV) the old one | [routines/063315-CHIGV](routines/063315-CHIGV/README.md) |
 | CRNEW | 064410B | create versions of an existing file (outline only) | [routines/064410-CRNEW](routines/064410-CRNEW/README.md) |
+| GPADR / GPREA / GPCOP / DFPAG | 074521B / 074516B / 074513B / 074510B | disc address of a page of an open file: take a page (GPADR), error 22B (GPREA), next existing page (GPCOP), give it back (DFPAG); a two-group cache of pointers in the open-file block (outline) | [routines/074521-GPADR](routines/074521-GPADR/README.md) |
 | CROBJ | 063726B | create a file name or version: checks, GOBJI, COBJE, CNEWV | [routines/063726-CROBJ](routines/063726-CROBJ/README.md) |
 | RSPAG (+ TESTB, TESTP) | 051120B | take a free page: 256-page groups, outward from the last group used, highest free page in a group | [routines/051120-RSPAG](routines/051120-RSPAG/README.md) |
 
@@ -154,6 +155,6 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 
 ## Plan (outstanding)
 
-Next: `GPADR`, `GOBJI`, the middle of `CRNEW`, open/close (`FOPEN`, `FCLOS`, `FCL1`, `FCL2`),
+Next: `GPAGE`, `GP5IX`, `STDUO`, `GOBJI`, the middle of `CRNEW`, open/close (`FOPEN`, `FCLOS`, `FCL1`, `FCL2`),
 create/delete/rename (`CRNVE`, `ALNVE`, `EXFIL`, `DLOBJ`, `RNFIL`), access (`GFIAC`, friends
 `CRFRI`/`DLFRI`), directories (`ENTER`, `LEAVE`, `CRDIR`, `RESDI`/`RELDI`), checksums.
