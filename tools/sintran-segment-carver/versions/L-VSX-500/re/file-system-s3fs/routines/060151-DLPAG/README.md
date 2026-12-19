@@ -7,7 +7,9 @@ file). Out: +1 with A:D = how many pages were given back (`,B6:B7`); +0 error, A
 
 Like `RINDX`, 060151B clears SSK and falls into 060152B; SSK set gives `,B41` = 1, a second mode
 that takes the pointer from X+25B and T from X+15B (an entry buffer) and returns T = pages kept.
-Only the SSK-clear mode is described here.
+That mode is entered through `DLSPA` (060147B: `BSET ONE SSK`, `JMP` 060152B), called by `FCL2`
+when a file is closed (see `routines/070132-FCL2/README.md`). Only the SSK-clear mode is described
+here.
 
 ## Steps (read in the bytes)
 1. **Contiguous** (neither bit 15 nor 14): A:D := 0, nothing is given back (060176B-060204B).
