@@ -1,0 +1,14 @@
+; DOPAS at 043405B, 9 words (to the next FILSYS label 043416B)
+; cut from segments-ref/006-S3FS/006-S3FS.asm (nd100-dis, base 26000B).
+; "ptr X holds Y = NAME": the JPL I / JMP I pointer word resolved one level, read from 006-S3FS.bin.
+; A label does NOT prove a routine entry: some labels are tables or mid-routine entries.
+
+043405  050040  	LDT 40
+043406  047514  	LDA I ,B ,X 114
+043407  042040  	MIN ,X 40
+043410  050101  	LDT 101
+043411  051523  	LDT I ,B 123
+043412  053517  	LDT I ,B ,X 117
+043413  051104  	LDT I 104
+043414  035040  	LDF I 40
+043415  023400  	STD I ,B ,X 0

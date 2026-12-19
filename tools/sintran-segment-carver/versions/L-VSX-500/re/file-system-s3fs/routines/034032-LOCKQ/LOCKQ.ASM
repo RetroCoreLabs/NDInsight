@@ -1,0 +1,29 @@
+; LOCKQ at 034032B, 24 words (to the next FILSYS label 034062B)
+; cut from segments-ref/006-S3FS/006-S3FS.asm (nd100-dis, base 26000B).
+; "ptr X holds Y = NAME": the JPL I / JMP I pointer word resolved one level, read from 006-S3FS.bin.
+; A label does NOT prove a routine entry: some labels are tables or mid-routine entries.
+
+034032  021021  	STD I 21
+034033  146145  	RADD CLD SL DA
+034034  146131  	RADD CLD SB DD
+034035  170011  	SAB 11
+034036  135016  	JPL I 16		; -> 034054   ; ptr 034054 holds 003752 = resident:EMCOM/SPUSH
+034037  135016  	JPL I 16		; -> 034055   ; ptr 034055 holds 004735 = resident:M1MEX/MTOMA
+034040  135016  	JPL I 16		; -> 034056   ; ptr 034056 holds 026116 = LOCQ
+034041  124007  	JMP 7		; -> 034050
+034042  040404  	MIN ,B 4
+034043  004402  	STA ,B 2
+034044  055013  	LDX I 13
+034045  002014  	STZ ,X 14
+034046  170767  	SAA -11
+034047  125011  	JMP I 11		; -> 034060   ; ptr 034060 holds 003776 = resident:SPOP
+034050  044011  	LDA 11
+034051  004402  	STA ,B 2
+034052  124372  	JMP -6		; -> 034044
+034053  147417  	ROP NOOP
+034054  003752  	STZ I ,B ,X -26
+034055  004735  	STA ,B -43
+034056  026116  	LDD ,X 116
+034057  004007  	STA 7
+034060  003776  	STZ I ,B ,X -2
+034061  000212  	STZ -166

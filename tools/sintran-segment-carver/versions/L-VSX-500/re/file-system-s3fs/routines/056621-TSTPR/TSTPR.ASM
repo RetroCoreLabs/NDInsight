@@ -1,0 +1,25 @@
+; TSTPR at 056621B, 20 words (to the next FILSYS label 056645B)
+; cut from segments-ref/006-S3FS/006-S3FS.asm (nd100-dis, base 26000B).
+; "ptr X holds Y = NAME": the JPL I / JMP I pointer word resolved one level, read from 006-S3FS.bin.
+; A label does NOT prove a routine entry: some labels are tables or mid-routine entries.
+
+056621  146146  	RADD CLD SL DT
+056622  010407  	STT ,B 7
+056623  144017  	SWAP SD DX
+056624  171047  	SAT 47
+056625  140065  	SKP IF DA EQL ST
+056626  124003  	JMP 3		; -> 056631
+056627  124010  	JMP 10		; -> 056637
+056630  124002  	JMP 2		; -> 056632
+056631  146115  	RADD CLD SD DA
+056632  054403  	LDX ,B 3
+056633  171004  	SAT 4
+056634  135010  	JPL I 10		; -> 056644   ; ptr 056644 holds 041552 = COMPS
+056635  124004  	JMP 4		; -> 056641
+056636  124002  	JMP 2		; -> 056640
+056637  040407  	MIN ,B 7
+056640  040407  	MIN ,B 7
+056641  044407  	LDA ,B 7
+056642  146152  	RADD CLD SA DP
+056643  003776  	STZ I ,B ,X -2
+056644  041552  	MIN I ,B 152

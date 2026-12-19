@@ -1,0 +1,27 @@
+; MOCTA at 040310B, 22 words (to the next FILSYS label 040336B)
+; cut from segments-ref/006-S3FS/006-S3FS.asm (nd100-dis, base 26000B).
+; "ptr X holds Y = NAME": the JPL I / JMP I pointer word resolved one level, read from 006-S3FS.bin.
+; A label does NOT prove a routine entry: some labels are tables or mid-routine entries.
+
+040310  021042  	STD I 42
+040311  146145  	RADD CLD SL DA
+040312  146131  	RADD CLD SB DD
+040313  170007  	SAB 7
+040314  135037  	JPL I 37		; -> 040353   ; ptr 040353 holds 003752 = resident:EMCOM/SPUSH
+040315  144151  	SWAP CLD SA DD
+040316  156601  	SAD ZIN 1
+040317  172460  	AAA 60
+040320  135034  	JPL I 34		; -> 040354   ; ptr 040354 holds 030100 = PUTCH
+040321  170773  	SAA -5
+040322  004406  	STA ,B 6
+040323  146105  	RADD CLD 0 DA
+040324  156603  	SAD ZIN 3
+040325  172460  	AAA 60
+040326  173001  	AAT 1
+040327  135025  	JPL I 25		; -> 040354   ; ptr 040354 holds 030100 = PUTCH
+040330  040406  	MIN ,B 6
+040331  124372  	JMP -6		; -> 040323
+040332  173001  	AAT 1
+040333  010401  	STT ,B 1
+040334  170771  	SAA -7
+040335  125020  	JMP I 20		; -> 040355   ; ptr 040355 holds 003776 = resident:SPOP

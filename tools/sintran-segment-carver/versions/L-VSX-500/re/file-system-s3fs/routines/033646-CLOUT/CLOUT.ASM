@@ -1,0 +1,29 @@
+; CLOUT at 033646B, 24 words (to the next FILSYS label 033676B)
+; cut from segments-ref/006-S3FS/006-S3FS.asm (nd100-dis, base 26000B).
+; "ptr X holds Y = NAME": the JPL I / JMP I pointer word resolved one level, read from 006-S3FS.bin.
+; A label does NOT prove a routine entry: some labels are tables or mid-routine entries.
+
+033646  021020  	STD I 20
+033647  146145  	RADD CLD SL DA
+033650  146131  	RADD CLD SB DD
+033651  170006  	SAB 6
+033652  135015  	JPL I 15		; -> 033667   ; ptr 033667 holds 003752 = resident:EMCOM/SPUSH
+033653  045015  	LDA I 15
+033654  135015  	JPL I 15		; -> 033671   ; ptr 033671 holds 010500 = resident:LOCK/XLOCK
+033655  051015  	LDT I 15
+033656  135015  	JPL I 15		; -> 033673   ; ptr 033673 holds 067612 = FCLOS
+033657  124001  	JMP 1		; -> 033660
+033660  170401  	SAA 1
+033661  005011  	STA I 11
+033662  045006  	LDA I 6
+033663  135011  	JPL I 11		; -> 033674   ; ptr 033674 holds 010506 = resident:UNLOC/XUNLO
+033664  170772  	SAA -6
+033665  125010  	JMP I 10		; -> 033675   ; ptr 033675 holds 003776 = resident:SPOP
+033666  147417  	ROP NOOP
+033667  003752  	STZ I ,B ,X -26
+033670  146302  	RADD CM1 CLD 0 DP
+033671  010500  	STT ,B 100
+033672  146273  	RADD CM1 SX DB
+033673  067612  	SUB I ,B ,X -166
+033674  010506  	STT ,B 106
+033675  003776  	STZ I ,B ,X -2

@@ -1,0 +1,26 @@
+; RELRT at 035451B, 21 words (to the next FILSYS label 035476B)
+; cut from segments-ref/006-S3FS/006-S3FS.asm (nd100-dis, base 26000B).
+; "ptr X holds Y = NAME": the JPL I / JMP I pointer word resolved one level, read from 006-S3FS.bin.
+; A label does NOT prove a routine entry: some labels are tables or mid-routine entries.
+
+035451  021053  	STD I 53
+035452  146145  	RADD CLD SL DA
+035453  146131  	RADD CLD SB DD
+035454  170011  	SAB 11
+035455  135050  	JPL I 50		; -> 035525   ; ptr 035525 holds 003752 = resident:EMCOM/SPUSH
+035456  045041  	LDA I 41
+035457  135042  	JPL I 42		; -> 035521   ; ptr 035521 holds 010500 = resident:LOCK/XLOCK
+035460  054046  	LDX 46
+035461  051046  	LDT I 46
+035462  142067  	SKP IF DX UEQ ST
+035463  124012  	JMP 12		; -> 035475
+035464  046001  	LDA ,X 1
+035465  051031  	LDT I 31
+035466  140065  	SKP IF DA EQL ST
+035467  124003  	JMP 3		; -> 035472
+035470  046007  	LDA ,X 7
+035471  135027  	JPL I 27		; -> 035520   ; ptr 035520 holds 010506 = resident:UNLOC/XUNLO
+035472  170425  	SAA 25
+035473  146057  	RADD SA DX
+035474  124365  	JMP -13		; -> 035461
+035475  124015  	JMP 15		; -> 035512

@@ -1,0 +1,25 @@
+; FINRS at 044267B, 20 words (to the next FILSYS label 044313B)
+; cut from segments-ref/006-S3FS/006-S3FS.asm (nd100-dis, base 26000B).
+; "ptr X holds Y = NAME": the JPL I / JMP I pointer word resolved one level, read from 006-S3FS.bin.
+; A label does NOT prove a routine entry: some labels are tables or mid-routine entries.
+
+044267  044504  	LDA ,B 104
+044270  051517  	LDT I ,B 117
+044271  052522  	LDT ,X ,B 122
+044272  041505  	MIN I ,B 105
+044273  020124  	STD 124
+044274  040520  	MIN ,B 120
+044275  042440  	MIN ,X ,B 40
+044276  043111  	MIN I ,X 111
+044277  046105  	LDA ,X 105
+044300  020116  	STD 116
+044301  052515  	LDT ,X ,B 115
+044302  041105  	MIN I 105
+044303  051050  	LDT I 50
+044304  030454  	STF ,B 54
+044305  031054  	STF I 54
+044306  031454  	STF I ,B 54
+044307  027056  	LDD I ,X 56
+044310  027051  	LDD I ,X 51
+044311  035040  	LDF I 40
+044312  023400  	STD I ,B ,X 0

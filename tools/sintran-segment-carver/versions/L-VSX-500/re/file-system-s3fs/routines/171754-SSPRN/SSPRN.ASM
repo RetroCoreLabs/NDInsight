@@ -1,0 +1,25 @@
+; SSPRN at 171754B, 20 words (to the next FILSYS label 172000B)
+; cut from segments-ref/006-S3FS/006-S3FS.asm (nd100-dis, base 26000B).
+; "ptr X holds Y = NAME": the JPL I / JMP I pointer word resolved one level, read from 006-S3FS.bin.
+; A label does NOT prove a routine entry: some labels are tables or mid-routine entries.
+
+171754  044107  	LDA 107
+171755  146035  	RADD SB DA
+171756  004455  	STA ,B 55
+171757  044105  	LDA 105
+171760  146035  	RADD SB DA
+171761  004456  	STA ,B 56
+171762  044103  	LDA 103
+171763  146035  	RADD SB DA
+171764  004457  	STA ,B 57
+171765  044423  	LDA ,B 23
+171766  146151  	RADD CLD SA DD
+171767  044420  	LDA ,B 20
+171770  143050  	SKP IF 0 LST SA
+171771  124064  	JMP 64		; -> 172055
+171772  054467  	LDX ,B 67
+171773  046007  	LDA ,X 7
+171774  171001  	SAT 1
+171775  142065  	SKP IF DA UEQ ST
+171776  124057  	JMP 57		; -> 172055
+171777  171002  	SAT 2

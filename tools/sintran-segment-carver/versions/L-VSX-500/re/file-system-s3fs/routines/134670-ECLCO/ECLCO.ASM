@@ -1,0 +1,30 @@
+; ECLCO at 134670B, 25 words (to the next FILSYS label 134721B)
+; cut from segments-ref/006-S3FS/006-S3FS.asm (nd100-dis, base 26000B).
+; "ptr X holds Y = NAME": the JPL I / JMP I pointer word resolved one level, read from 006-S3FS.bin.
+; A label does NOT prove a routine entry: some labels are tables or mid-routine entries.
+
+134670  021020  	STD I 20
+134671  146145  	RADD CLD SL DA
+134672  146131  	RADD CLD SB DD
+134673  170006  	SAB 6
+134674  135015  	JPL I 15		; -> 134711   ; ptr 134711 holds 003752 = resident:EMCOM/SPUSH
+134675  044402  	LDA ,B 2
+134676  135022  	JPL I 22		; -> 134720   ; ptr 134720 holds 136506 = CLPRT
+134677  124001  	JMP 1		; -> 134700
+134700  044403  	LDA ,B 3
+134701  135017  	JPL I 17		; -> 134720   ; ptr 134720 holds 136506 = CLPRT
+134702  124001  	JMP 1		; -> 134703
+134703  044401  	LDA ,B 1
+134704  135014  	JPL I 14		; -> 134720   ; ptr 134720 holds 136506 = CLPRT
+134705  124001  	JMP 1		; -> 134706
+134706  170400  	SAA 0
+134707  125007  	JMP I 7		; -> 134716   ; ptr 134716 holds 003776 = resident:SPOP
+134710  147417  	ROP NOOP
+134711  003752  	STZ I ,B ,X -26
+134712  136123  	JPL ,X 123		; -> 135035
+134713  136162  	JPL ,X 162		; -> 135075
+134714  000330  	STZ -50
+134715  136252  	JPL ,X -126		; -> 134567
+134716  003776  	STZ I ,B ,X -2
+134717  134721  	JPL ,B -57		; -> 134640
+134720  136506  	JPL ,X ,B 106		; -> 135026

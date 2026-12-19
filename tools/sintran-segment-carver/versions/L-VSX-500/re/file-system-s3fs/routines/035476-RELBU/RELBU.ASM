@@ -1,0 +1,32 @@
+; RELBU at 035476B, 27 words (to the next FILSYS label 035531B)
+; cut from segments-ref/006-S3FS/006-S3FS.asm (nd100-dis, base 26000B).
+; "ptr X holds Y = NAME": the JPL I / JMP I pointer word resolved one level, read from 006-S3FS.bin.
+; A label does NOT prove a routine entry: some labels are tables or mid-routine entries.
+
+035476  021026  	STD I 26
+035477  146145  	RADD CLD SL DA
+035500  146131  	RADD CLD SB DD
+035501  170011  	SAB 11
+035502  135023  	JPL I 23		; -> 035525   ; ptr 035525 holds 003752 = resident:EMCOM/SPUSH
+035503  045014  	LDA I 14
+035504  135015  	JPL I 15		; -> 035521   ; ptr 035521 holds 010500 = resident:LOCK/XLOCK
+035505  046004  	LDA ,X 4
+035506  174375  	BSET ONE 170 DA
+035507  006004  	STA ,X 4
+035510  046007  	LDA ,X 7
+035511  135007  	JPL I 7		; -> 035520   ; ptr 035520 holds 010506 = resident:UNLOC/XUNLO
+035512  045005  	LDA I 5
+035513  135005  	JPL I 5		; -> 035520   ; ptr 035520 holds 010506 = resident:UNLOC/XUNLO
+035514  170767  	SAA -11
+035515  125013  	JMP I 13		; -> 035530   ; ptr 035530 holds 003776 = resident:SPOP
+035516  004007  	STA 7
+035517  120031  	MPY 31
+035520  010506  	STT ,B 106
+035521  010500  	STT ,B 100
+035522  007725  	STA I ,B ,X -53
+035523  007724  	STA I ,B ,X -54
+035524  147417  	ROP NOOP
+035525  003752  	STZ I ,B ,X -26
+035526  120060  	MPY 60
+035527  120032  	MPY 32
+035530  003776  	STZ I ,B ,X -2

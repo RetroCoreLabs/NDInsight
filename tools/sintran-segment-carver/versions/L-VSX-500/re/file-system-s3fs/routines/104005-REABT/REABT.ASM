@@ -1,0 +1,29 @@
+; REABT at 104005B, 24 words (to the next FILSYS label 104035B)
+; cut from segments-ref/006-S3FS/006-S3FS.asm (nd100-dis, base 26000B).
+; "ptr X holds Y = NAME": the JPL I / JMP I pointer word resolved one level, read from 006-S3FS.bin.
+; A label does NOT prove a routine entry: some labels are tables or mid-routine entries.
+
+104005  021016  	STD I 16
+104006  146145  	RADD CLD SL DA
+104007  146131  	RADD CLD SB DD
+104010  170006  	SAB 6
+104011  135013  	JPL I 13		; -> 104024   ; ptr 104024 holds 003752 = resident:EMCOM/SPUSH
+104012  011013  	STT I 13
+104013  135021  	JPL I 21		; -> 104034   ; ptr 104034 holds 072014 = RBYTE
+104014  124005  	JMP 5		; -> 104021
+104015  020402  	STD ,B 2
+104016  040404  	MIN ,B 4
+104017  170772  	SAA -6
+104020  125010  	JMP I 10		; -> 104030   ; ptr 104030 holds 003776 = resident:SPOP
+104021  004402  	STA ,B 2
+104022  124375  	JMP -3		; -> 104017
+104023  147417  	ROP NOOP
+104024  003752  	STZ I ,B ,X -26
+104025  147505  	ROP NOOP
+104026  072620  	AND ,X ,B -160
+104027  072622  	AND ,X ,B -156
+104030  003776  	STZ I ,B ,X -2
+104031  072072  	AND ,X 72
+104032  072351  	AND ,X -27
+104033  072016  	AND ,X 16
+104034  072014  	AND ,X 14

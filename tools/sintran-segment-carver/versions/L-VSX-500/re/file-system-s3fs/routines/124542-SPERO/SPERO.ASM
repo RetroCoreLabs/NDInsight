@@ -1,0 +1,27 @@
+; SPERO at 124542B, 22 words (to the next FILSYS label 124570B)
+; cut from segments-ref/006-S3FS/006-S3FS.asm (nd100-dis, base 26000B).
+; "ptr X holds Y = NAME": the JPL I / JMP I pointer word resolved one level, read from 006-S3FS.bin.
+; A label does NOT prove a routine entry: some labels are tables or mid-routine entries.
+
+124542  021020  	STD I 20
+124543  146145  	RADD CLD SL DA
+124544  146131  	RADD CLD SB DD
+124545  170006  	SAB 6
+124546  135015  	JPL I 15		; -> 124563   ; ptr 124563 holds 003752 = resident:EMCOM/SPUSH
+124547  044015  	LDA 15
+124550  135015  	JPL I 15		; -> 124565   ; ptr 124565 holds 044777 = CLPAR
+124551  124007  	JMP 7		; -> 124560
+124552  146115  	RADD CLD SD DA
+124553  135013  	JPL I 13		; -> 124566   ; ptr 124566 holds 072465 = SETPO
+124554  124004  	JMP 4		; -> 124560
+124555  040404  	MIN ,B 4
+124556  170772  	SAA -6
+124557  125010  	JMP I 10		; -> 124567   ; ptr 124567 holds 003776 = resident:SPOP
+124560  004402  	STA ,B 2
+124561  124375  	JMP -3		; -> 124556
+124562  147417  	ROP NOOP
+124563  003752  	STZ I ,B ,X -26
+124564  043722  	MIN I ,B ,X -56
+124565  044777  	LDA ,B -1
+124566  072465  	AND ,X ,B 65
+124567  003776  	STZ I ,B ,X -2

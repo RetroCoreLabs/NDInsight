@@ -1,0 +1,30 @@
+; RELDI at 107403B, 25 words (to the next FILSYS label 107434B)
+; cut from segments-ref/006-S3FS/006-S3FS.asm (nd100-dis, base 26000B).
+; "ptr X holds Y = NAME": the JPL I / JMP I pointer word resolved one level, read from 006-S3FS.bin.
+; A label does NOT prove a routine entry: some labels are tables or mid-routine entries.
+
+107403  174220  	BSET ONE SSK
+107404  021023  	STD I 23
+107405  146145  	RADD CLD SL DA
+107406  146131  	RADD CLD SB DD
+107407  170006  	SAB 6
+107410  135020  	JPL I 20		; -> 107430   ; ptr 107430 holds 003752 = resident:EMCOM/SPUSH
+107411  054405  	LDX ,B 5
+107412  056031  	LDX ,X 31
+107413  175220  	BSKP ONE SSK
+107414  124004  	JMP 4		; -> 107420
+107415  135014  	JPL I 14		; -> 107431   ; ptr 107431 holds 131260 = SRELD
+107416  124007  	JMP 7		; -> 107425
+107417  124003  	JMP 3		; -> 107422
+107420  135012  	JPL I 12		; -> 107432   ; ptr 107432 holds 131256 = SRESD
+107421  124004  	JMP 4		; -> 107425
+107422  040404  	MIN ,B 4
+107423  170772  	SAA -6
+107424  125007  	JMP I 7		; -> 107433   ; ptr 107433 holds 003776 = resident:SPOP
+107425  004402  	STA ,B 2
+107426  124375  	JMP -3		; -> 107423
+107427  147417  	ROP NOOP
+107430  003752  	STZ I ,B ,X -26
+107431  131260  	JAZ -120		; -> 107311
+107432  131256  	JAZ -122		; -> 107310
+107433  003776  	STZ I ,B ,X -2

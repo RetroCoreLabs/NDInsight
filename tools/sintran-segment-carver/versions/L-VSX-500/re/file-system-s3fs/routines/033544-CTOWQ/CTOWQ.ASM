@@ -1,0 +1,26 @@
+; CTOWQ at 033544B, 21 words (to the next FILSYS label 033571B)
+; cut from segments-ref/006-S3FS/006-S3FS.asm (nd100-dis, base 26000B).
+; "ptr X holds Y = NAME": the JPL I / JMP I pointer word resolved one level, read from 006-S3FS.bin.
+; A label does NOT prove a routine entry: some labels are tables or mid-routine entries.
+
+033544  170404  	SAA 4
+033545  150207  	MCL PIE
+033546  146145  	RADD CLD SL DA
+033547  005374  	STA I -4
+033550  055016  	LDX I 16
+033551  135016  	JPL I 16		; -> 033567   ; ptr 033567 holds 011016 = resident:FREXQ
+033552  135016  	JPL I 16		; -> 033570   ; ptr 033570 holds 010760 = resident:TOWQU
+033553  146106  	RADD CLD 0 DT
+033554  055012  	LDX I 12
+033555  056025  	LDX ,X 25
+033556  143300  	LDATX
+033557  172777  	AAA -1
+033560  143304  	STATX
+033561  045362  	LDA I -16
+033562  146154  	RADD CLD SA DL
+033563  170404  	SAA 4
+033564  150307  	MST PIE
+033565  146142  	EXIT
+033566  146301  	RADD CM1 CLD 0 DD
+033567  011016  	STT I 16
+033570  010760  	STT ,B -20

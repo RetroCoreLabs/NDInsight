@@ -1,0 +1,109 @@
+# S3FS - the SINTRAN III file system, carved from L07
+
+The whole file-system segment, `006-S3FS`, read routine by routine. Goal (2026-12-19): every
+routine understood at least at pseudo-code level, to see what the ndfs C library (repository
+`norskdata-ndfs`, folder `ndfs-c`) lacks. The comparison is kept in nd-lang,
+`docs/measurements/s3fs-vs-ndfs-c-2026-12-19.md`.
+
+There is no NPL source for S3FS (the NPL tree in `SINTRAN/NPL-SOURCE/NPL/` is the s3vs-4 P2 build
+without it), so everything here comes from the bytes.
+
+## Files
+
+| File | What |
+|---|---|
+| [ROUTINE-INDEX.md](ROUTINE-INDEX.md) | Every one of the 894 labels: address, span, callees, callers, and whether it has been read. Generated. |
+| `routines/<address>-<label>/` | One folder per label. `<label>.ASM` is always there (generated). `README.md` and `<label>.pseudo.c` are written by hand when the routine has been read. |
+| `tools/s3fs_gen.py` | Makes `ROUTINE-INDEX.md` and the `.ASM` files. Run from `re/`: `python file-system-s3fs/tools/s3fs_gen.py . file-system-s3fs`. It never touches a README or .pseudo.c. |
+
+## The segment
+
+| Fact | Value | Source |
+|---|---|---|
+| Image | `segments/006-S3FS.bin`, big-endian, sha256 `b4a563d0...0585` | `segments-ref/006-S3FS/006-S3FS.meta.md` |
+| Load address | 26000B | segment table (LOGAD), `006-S3FS.meta.json` |
+| Size | 54272 words = 53 pages, so it covers 26000B-177777B | same |
+| Labels | 894 from `FILSYS-SYMBOLS` (L07) | `segments-ref/006-S3FS/006-S3FS.symbols.txt` |
+| Disassembly | `segments-ref/006-S3FS/006-S3FS.asm` (nd100-dis, whole segment) | |
+
+What the labels are (count from the index):
+- 177622B-177777B: single data cells (names like `DRIVE`, `ERROR`, `SCSSR`). Not routines.
+- Labels on every 4000B boundary named like page tables: `NXPIT` 30000B, `NDPIT` 34000B,
+  `NRPIT` 40000B, `NSPIT` 44000B, `NMPIT` 50000B, `NX5DP` 54000B, `NS5DP` 60000B, `NIPIT` 64000B,
+  `NDTPI` 74000B. Their meaning is NOT VALIDATED. In the bytes the code runs straight across
+  them, so their "span" in the index is the tail of the routine before.
+- Everything else is code or a table. A label is NOT proof of a routine start: `PRKEY` 052163B,
+  for example, lies inside `FINDX`'s code (FINDX jumps to PRKEY+123B).
+
+## How the code works (validated in the bytes)
+
+Compiled NPL, re-entrant, one stack frame per call.
+
+- Entry: `STD I <cell>` (saves A,D to the resident cell 147417B), `COPY SL DA`, `COPY SB DD`,
+  `SAB <frame size>`, `JPL I -> SPUSH` (003752B, resident).
+- `SPUSH` (read at 003752B-003771B in `resident/SINTRAN-DATA_commoncode.bin`) builds the frame:
+  `,B0` = caller X, `,B1` = caller T, `,B2` = caller A, `,B3` = caller D, `,B4` = return link,
+  `,B5` = caller B. Locals from `,B6` up. The registers still hold the caller's values after it.
+- Exit: `SAA -<frame size>`, `JMP I -> SPOP` (003776B). `SPOP` (003776B-004006B) frees the frame,
+  reloads T,A,D,X from `,B1..,B3` and `,B0`, and returns to `,B4`.
+- So a routine returns values by storing into `,B0..,B3`, and picks the return point with
+  `MIN ,B 4`: link+0 is the error return (A = error number), link+1 success, link+2 a second
+  success, and so on. A call site therefore reads `JPL I f` / `JMP <error>` / success code.
+- Calls go through pointer words next to the code (`JPL I d` names a pointer; the index and the
+  `.ASM` files show the routine the pointer holds).
+- Calls to `resident:` addresses (`XLOCK` 010500B, `XUNLO` 010506B, `COPYB` 001224B, `ERRFATAL`
+  000215B, ...) go to resident common code, named from SYMBOL-1/2-LIST.
+
+## Ways in
+
+1. MON calls. `MON-CALL-INDEX.md` gives 72 MON calls whose worker is in S3FS (for example
+   `MON 1B` `YFGET` 026576B, `MON 50B` `OPFIL` 103034B, `MON 221B` `CRALF` 105562B,
+   `MON 54B` `MDLFI` 106063B). The full list is in that file.
+2. Commands. Routines with no caller inside the segment, such as `GIOBL` (give object blocks),
+   are reached from the command processor. How is NOT VALIDATED yet.
+
+## Data structures
+
+Only what has been read in the bytes is written as fact. `FILSYS-SYMBOLS` also holds hundreds of
+small values that look like field offsets (`U...` user entry, `O...` object entry, `D...`
+directory). Those names are candidates until a routine is seen using them.
+
+### User entry (32 words on the disc)
+
+- Read by `RUSER` into the user buffer at buffer+25B, 32 words ([RUSER](routines/053246-RUSER/README.md)).
+- Word 27B (disc bytes 46-47): bits 4-15 = maximum object blocks minus 1, bits 0-3 = allocated
+  object blocks minus 1. Read and written by `GIOBL`/`TAOBL`. FILSYS name `UXOBL=54B` (= 25B + 27B).
+- FILSYS `UNAME=26B` and `UPASS=36B` fall on disc bytes 2 and 18, where ndfs-c reads the name and
+  the password. That agreement is the check that the entry starts at buffer+25B.
+
+### User buffer (one per directory in use; from `FUSEB`)
+
+See the table in [RUSER](routines/053246-RUSER/README.md): lock word, cached directory, cached
+user, two words from `RINDX`, 8 page addresses of the user file (32 users per page, so at most
+256 users), then the entry.
+
+### Still to read
+Master block, object entry, object blocks, index and sub-index blocks, the free-page map
+(bit file), directory entries, page 0 checksum. See the plan at the end.
+
+## Routines read so far
+
+| Routine | Address | What | Folder |
+|---|---|---|---|
+| GIOBL / TAOBL | 144771B / 144767B | @GIVE- / @TAKE-OBJECT-BLOCKS | [routines/144771-GIOBL](routines/144771-GIOBL/README.md) |
+| RUSER | 053246B | read a user entry into the user buffer | [routines/053246-RUSER](routines/053246-RUSER/README.md) |
+
+## Which routines touch which structure (so far)
+
+| Structure | Reads | Changes |
+|---|---|---|
+| user entry word 27B (object blocks) | GIOBL, TAOBL | GIOBL, TAOBL (written back by WUSER) |
+| user entry (whole) | RUSER | WUSER (not read yet) |
+
+## Plan (outstanding)
+
+Next: `FINDX` (and the code under `PRKEY`), `WUSER`, `RINDX`/`WINDX`, then page allocation
+(`ALPAG`, `RLPAG`, `TPAGF`, `RSPAG`, `FBFBU`/`RBFBL`/`WBFBL`, `GPADR`, `DLPAG`), then the object
+entry (`ROBJE`, `WOBJE`, `CROBJ`, `GOBJI`), open/close (`FOPEN`, `FCLOS`, `FCL1`, `FCL2`),
+create/delete/rename (`CRNVE`, `ALNVE`, `EXFIL`, `DLOBJ`, `RNFIL`), access (`GFIAC`, friends
+`CRFRI`/`DLFRI`), directories (`ENTER`, `LEAVE`, `CRDIR`, `RESDI`/`RELDI`), checksums.

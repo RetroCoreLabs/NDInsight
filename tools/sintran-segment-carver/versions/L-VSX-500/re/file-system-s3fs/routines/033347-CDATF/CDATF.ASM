@@ -1,0 +1,26 @@
+; CDATF at 033347B, 21 words (to the next FILSYS label 033374B)
+; cut from segments-ref/006-S3FS/006-S3FS.asm (nd100-dis, base 26000B).
+; "ptr X holds Y = NAME": the JPL I / JMP I pointer word resolved one level, read from 006-S3FS.bin.
+; A label does NOT prove a routine entry: some labels are tables or mid-routine entries.
+
+033347  021017  	STD I 17
+033350  146145  	RADD CLD SL DA
+033351  146131  	RADD CLD SB DD
+033352  170006  	SAB 6
+033353  135014  	JPL I 14		; -> 033367   ; ptr 033367 holds 003752 = resident:EMCOM/SPUSH
+033354  135014  	JPL I 14		; -> 033370   ; ptr 033370 holds 010376 = resident:LOGPH
+033355  055014  	LDX I 14
+033356  146136  	RADD CLD SB DT
+033357  146153  	RADD CLD SA DB
+033360  135012  	JPL I 12		; -> 033372   ; ptr 033372 holds 033311 = FBREL
+033361  146113  	RADD CLD SD DB
+033362  135010  	JPL I 10		; -> 033372   ; ptr 033372 holds 033311 = FBREL
+033363  146163  	RADD CLD ST DB
+033364  170772  	SAA -6
+033365  125006  	JMP I 6		; -> 033373   ; ptr 033373 holds 003776 = resident:SPOP
+033366  147417  	ROP NOOP
+033367  003752  	STZ I ,B ,X -26
+033370  010376  	STT -2
+033371  146301  	RADD CM1 CLD 0 DD
+033372  033311  	STF I ,X -67
+033373  003776  	STZ I ,B ,X -2

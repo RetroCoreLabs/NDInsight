@@ -1,0 +1,26 @@
+; NMPIT at 050000B, 21 words (to the next FILSYS label 050025B)
+; cut from segments-ref/006-S3FS/006-S3FS.asm (nd100-dis, base 26000B).
+; "ptr X holds Y = NAME": the JPL I / JMP I pointer word resolved one level, read from 006-S3FS.bin.
+; A label does NOT prove a routine entry: some labels are tables or mid-routine entries.
+
+050000  170440  	SAA 40
+050001  004402  	STA ,B 2
+050002  054407  	LDX ,B 7
+050003  135021  	JPL I 21		; -> 050024   ; ptr 050024 holds 035476 = RELBU
+050004  124366  	JMP -12		; -> 047772
+050005  147417  	ROP NOOP
+050006  003752  	STZ I ,B ,X -26
+050007  000000  	STZ 0
+050010  050124  	LDT 124
+050011  035240  	LDF I -140
+050012  035766  	LDF I ,B -12
+050013  030225  	STF -153
+050014  002000  	STZ ,X 0
+050015  000005  	STZ 5
+050016  041552  	MIN I ,B 152
+050017  001224  	STZ I -154
+050020  053117  	LDT I ,X 117
+050021  036357  	LDF ,X -21
+050022  003776  	STZ I ,B ,X -2
+050023  047365  	LDA I ,X -13
+050024  035476  	LDF I ,B 76

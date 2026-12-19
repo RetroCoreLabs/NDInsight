@@ -1,0 +1,25 @@
+; DACCM at 043676B, 20 words (to the next FILSYS label 043722B)
+; cut from segments-ref/006-S3FS/006-S3FS.asm (nd100-dis, base 26000B).
+; "ptr X holds Y = NAME": the JPL I / JMP I pointer word resolved one level, read from 006-S3FS.bin.
+; A label does NOT prove a routine entry: some labels are tables or mid-routine entries.
+
+043676  040517  	MIN ,B 117
+043677  040503  	MIN ,B 103
+043700  041505  	MIN I ,B 105
+043701  051523  	LDT I ,B 123
+043702  020115  	STD 115
+043703  047504  	LDA I ,B ,X 104
+043704  042440  	MIN ,X ,B 40
+043705  024122  	LDD 122
+043706  026127  	LDD ,X 127
+043707  026122  	LDD ,X 122
+043710  053454  	LDT I ,B ,X 54
+043711  051130  	LDT I 130
+043712  026127  	LDD ,X 127
+043713  054054  	LDX 54
+043714  053501  	LDT I ,B ,X 101
+043715  026122  	LDD ,X 122
+043716  041454  	MIN I ,B 54
+043717  053503  	LDT I ,B ,X 103
+043720  024472  	LDD ,B 72
+043721  020047  	STD 47

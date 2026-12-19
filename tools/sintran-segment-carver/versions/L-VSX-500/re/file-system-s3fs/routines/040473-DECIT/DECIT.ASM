@@ -1,0 +1,27 @@
+; DECIT at 040473B, 22 words (to the next FILSYS label 040521B)
+; cut from segments-ref/006-S3FS/006-S3FS.asm (nd100-dis, base 26000B).
+; "ptr X holds Y = NAME": the JPL I / JMP I pointer word resolved one level, read from 006-S3FS.bin.
+; A label does NOT prove a routine entry: some labels are tables or mid-routine entries.
+
+040473  021015  	STD I 15
+040474  146145  	RADD CLD SL DA
+040475  146131  	RADD CLD SB DD
+040476  170012  	SAB 12
+040477  135012  	JPL I 12		; -> 040511   ; ptr 040511 holds 003752 = resident:EMCOM/SPUSH
+040500  054015  	LDX 15
+040501  146037  	RADD SB DX
+040502  146106  	RADD CLD 0 DT
+040503  135013  	JPL I 13		; -> 040516   ; ptr 040516 holds 040361 = MDECI
+040504  135013  	JPL I 13		; -> 040517   ; ptr 040517 holds 041013 = OUTST
+040505  010401  	STT ,B 1
+040506  170766  	SAA -12
+040507  125005  	JMP I 5		; -> 040514   ; ptr 040514 holds 003776 = resident:SPOP
+040510  147417  	ROP NOOP
+040511  003752  	STZ I ,B ,X -26
+040512  010027  	STT 27
+040513  030100  	STF 100
+040514  003776  	STZ I ,B ,X -2
+040515  000006  	STZ 6
+040516  040361  	MIN -17
+040517  041013  	MIN I 13
+040520  041022  	MIN I 22
