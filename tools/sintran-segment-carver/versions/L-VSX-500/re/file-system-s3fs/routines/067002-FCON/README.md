@@ -35,7 +35,7 @@ flag bit 2 set (302 entries read: flag words 0 x200, 1 x1, 2 x2, 10B x91, 20B x2
 10000B x1), so the waiting path in `GPAGE` cannot be seen there without first making such a file.
 
 ## The rest of SOFT, first part (066262B-066342B, read in the bytes)
-- Flag bit 1 set and bit 0 clear (a peripheral file): the device path at 066355B (not read).
+- Flag bit 1 set and bit 0 clear (a peripheral file): the path at 066355B (next section).
 - Otherwise, if entry word 17B (bytes 30-31, the device number) is 0: `RBUF`, `WOBJE`, done
   (066267B-066300B). If it is not 0: `LOGPH` (logical to physical device); a result that is not
   0 is error **33B**, else the result goes into block words 23B-24B (066301B-066310B).
@@ -43,5 +43,20 @@ flag bit 2 set (302 entries read: flag words 0 x200, 1 x1, 2 x2, 10B x91, 20B x2
   word 11B (066311B-066322B).
 - Access code 0, 1, 4 or 5: block word 3 bit 15 is set (066323B-066341B).
 
-NOT VALIDATED: `REMCH`, `FFILE`, `FOFT`; what `SDATF` does (the name suggests "set date",
-not read); the device path from 066355B; what block word 3 bit 15 means.
+## SOFT, the peripheral-file path (066355B-066513B, read in the bytes)
+Reached from 066266B when block word 6 (the entry flags) has bit 1 set and bit 0 clear. It
+branches on the access code (`,B3` AND 3777B):
+- **0**: `GBUFS` (get a buffer; its error leaves through 066670B); buffer address into block
+  words 10B and 13B, block word 3 bit 15 set, block words 21B-22B (bytes-1) = -1, so the file
+  starts empty.
+- **1** and **4**: the same, without emptying.
+- **5**: the same buffer steps; then the entry words 34B-35B (bytes-1) go into block words
+  17B-20B and 21B-22B, the entry is written (`WOBJE`), `REBUF`, read again (`ROBJE`), and block
+  word 12B is found by walking a chain from block word 10B in steps of 200B (066464B-066501B).
+- **11B**: only the bytes-1 copy into block words 17B and 21B, no buffer.
+- Any other code: nothing more.
+All roads go on at 066531B, where entry word 22B (the open count) and word 23B are raised by
+one, then `GDATE`.
+
+NOT VALIDATED: `REMCH`, `FOFT`; what `SDATF` does (the name suggests "set date", not read);
+what block word 3 bit 15 and words 12B/13B mean; the names of access codes 0, 1, 4, 5 and 11B.

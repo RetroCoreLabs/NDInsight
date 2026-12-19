@@ -150,6 +150,7 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 | FOPEN | 067432B | give an opened file a number from 100B up, error 122B when none is free; the opening itself is `FCON` (outline) | [routines/067432-FOPEN](routines/067432-FOPEN/README.md) |
 | FCON / SOFT | 067002B / 066123B | open a file; SOFT fills the open-file block from the object entry (block word 6 = the file-type flags) | [routines/067002-FCON](routines/067002-FCON/README.md) |
 | DLOBJ | 064146B | delete one file: refused (105B) while open; entry zeroed; version list re-linked; pages given back (DLPAG, or page by page for contiguous) and refunded to the owner | [routines/064146-DLOBJ](routines/064146-DLOBJ/README.md) |
+| FFILE | 065144B | pick the version to open: open mode 0-10B or 104B, version loop, errors 102B, 105B/155B, 106B, 110B-116B, 156B | [routines/065144-FFILE](routines/065144-FFILE/README.md) |
 | DLFIL | 120071B | the delete command: for each version from first to last, access bit 4 or error 70B, then DLOBJ | [routines/120071-DLFIL](routines/120071-DLFIL/README.md) |
 | SHRIN | 061735B | at close, give back an open file's pages past a computed page K (DLSPA) | [routines/061735-SHRIN](routines/061735-SHRIN/README.md) |
 | CROBJ | 063726B | create a file name or version: checks, GOBJI, COBJE, CNEWV | [routines/063726-CROBJ](routines/063726-CROBJ/README.md) |
@@ -164,6 +165,6 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 
 ## Plan (outstanding)
 
-Next: `FFILE`, the device path of `SOFT` (066355B),
+Next:
 create/delete/rename (`CRNVE`, `ALNVE`, `EXFIL`, `DLOBJ`, `RNFIL`), access (`GFIAC`, friends
 `CRFRI`/`DLFRI`), directories (`ENTER`, `LEAVE`, `CRDIR`, `RESDI`/`RELDI`), checksums.
