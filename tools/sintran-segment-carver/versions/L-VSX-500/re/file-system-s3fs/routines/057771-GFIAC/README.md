@@ -185,12 +185,35 @@ in GNFLA (050336B, level 1, S3FS mapped), the data page table gives `SYSTEM'` at
 The S3CP command table (053723B-053731B) gives RESERVE-DIRECTORY (name 056701B) the routine 131654B `CREDI`
 and UNRESERVE-DIRECTORY (name 060152B) 131656B `CRLDI`. Both set `,B16` (0 reserve, 1 unreserve) and call
 `SRESD` 131256B or `SRELD` 131260B through 131727B/131730B. That routine takes the directory entry (X, `,B12`):
-- reserve (`,B16` = 0): bit 11 already set gives error 326B (the word at 131441B); word 0 AND 1777B not 0 gives
-  error 41B (Files open on this directory); further checks on words 25B/26B give error 53B; then 131443B-131460B
-  writes entry words 26B and 25B and sets **bit 11** (`BSET ONE 130`, 131457B) in word 0;
+- reserve (`,B16` = 0): bit 11 already set gives error **326B** "Directory already reserved for special use";
+  word 0 AND 1777B not 0 gives **41B** "Files open on this directory"; the checks on words 25B/26B give **53B**
+  "User is entered" (names from the ND-60.128.5 error table); then 131443B-131460B writes entry words 26B and
+  25B and sets **bit 11** (`BSET ONE 130`, 131457B) in word 0;
 - unreserve (131462B on): recounts words 25B/26B and clears bit 11 (`BSET ZRO 130`, 131537B).
 Only one other `BSET ONE 130` on a loaded word was found in S3FS (150133B, on a frame word, not traced). So in
-TUSSY step 5 a user whose own directory is reserved is allowed. The names of errors 326B and 53B here, and what
-words 25B/26B hold: not looked up.
+TUSSY step 5 a user whose own directory is reserved is allowed. 
+Directory words 25B and 26B (read, 131345B-131421B and 131462B-131535B): when word 0 bit 14 is set, the
+routine counts how many of two words have this directory index in their high byte - `CUSER` (146274B, through
+131440B) and `,B10` - and gives 53B if word 25B is larger than that count. When word 0 bit 12 is set it does
+the same for word 26B with `USDI` (146275B, through 131437B; name from the L07 symbol list) and `,B11`. After
+reserving, and again on unreserve, the counts are stored into 25B and 26B. So 25B and 26B count users entered
+with this directory (25B checked against `CUSER`, the user's main directory; 26B against `USDI`); reserving is
+refused while anyone else is entered. `,B10`/`,B11` come from two calls of the resident routine at 004762B
+(131322B, 131326B), not read; the manual's rules 4-5 suggest they are users SYSTEM and RT - GUESS. That bit 14 /
+bit 12 mean "used as main" / "used as default directory": GUESS, not read.
 
-NOT VALIDATED: what field 13B bit 3 means; who first fills field 13B at start-up.
+## Where field 13B comes from: the generated device-name segment (read 2026-12-20)
+`GNNAM` 133205B (used by ENTER-DIRECTORY for the device name) walks the device-name segment 101-S3DNAM (load base
+164000B, entries of 21B words up to 177623B), compares names with `COMPS` (errors 30B no such device name, 31B
+ambiguous), then takes the first NAME-table entry (127510B, 16B words) whose word 13B is 0 and copies the first
+16B words of the device entry into it (`T` = 16B, the copy routine at 001224B, 133311B-133314B). So the NAME
+table, field 13B included, is a copy of the generated device entry. Checked: the S3DNAM entries `DISC-75MB-1'`
+(13B = 002001B) and `FLOPPY-DISC-1'` (020401B) are word for word what the running machine showed.
+
+Field 13B over all named entries of 101-S3DNAM (100-S3SDNAM is the same file byte for byte): **no device has bit
+3 set** (the only hit is in the junk after the last entry). The low bits follow the controller number in the
+name: DISC-2-..., DISC-4-..., DISC-6-... give 002002B/002004B/002006B; DISC-SCSI-n ... DISC-8-SCSI-n give
+002021B ... 002027B, 002020B (8 wraps to 0, so bit 3 is not part of that number). Other values seen: 000101B
+(DISC-14MB, 21MB), 024001B (MAG-TAPE), 020041B (STREAMER), 102202B-102206B (DISC-30/60/90MB), 020401B (FLOPPY).
+On this generated system, then, the GFIAC cut never happens. What bit 3 means, and which generation option would
+set it: NOT VALIDATED (the SINTRAN-GENERATION manuals were not searched for the device-name table layout).
