@@ -8,8 +8,9 @@ bits (bit 0 read, 1 write, 2 append, 3 common, 4 directory - the names in ndfs-c
 ## Steps (read in the bytes)
 1. `ROBJE`; `,B23` = entry word 15B (byte 26, the access word: own bits 0-4, friend 5-9, public
    10-14). `ROBJB`, then `GNFLA`.
-2. If bit 3 of the `GNFLA` answer is clear, the access word is cut to read + common in all three
-   tiers (AND 022451B, 060014B-060020B).
+2. If bit 3 of the `GNFLA` answer is **set**, the access word is cut to read + common in all three
+   tiers (AND 022451B, 060014B-060020B: `BSKP ONE 30` skips the jump past the cut when bit 3 is set). Corrected
+   2026-12-20: earlier text here said "clear", which was the wrong way round.
 3. If the asking user equals the word that `LDA I` at 060021B reads through 060134B, the answer is the
    own tier (AND 37B, 060021B-060027B).
 4. Otherwise (060030B-060112B), `GMAIN`, `TUSEN`/`GUSEN`/`GUSEI` and `RUSER` find the owner's user
@@ -43,7 +44,7 @@ bits (bit 0 read, 1 write, 2 append, 3 common, 4 directory - the names in ndfs-c
    and NOT WRITE ACCESS on another user's file (runs S3SY1-S3SY2).
 5. An owner has at most eight friends, all in the same main directory (CREATE-FRIEND rule 2; eight slots
    in the bytes). A new friend gets RWA (CREATE-FRIEND rule 3, not measured).
-6. When bit 3 of directory-table field 13B is clear, every group is cut to read and common.
+6. When bit 3 of the device's field 13B (see below) is **set**, every group is cut to read and common.
 
 Measured on lane 2 (nd-lang runs S3AC1-S3AC3, `docs/measurements/s3fs-vs-ndfs-c-2026-12-19.md`): file
 access public RW, friend RW, owner RWACD; S3B a friend with setting R. S3B could read but writing gave
@@ -69,4 +70,17 @@ field 10B, not 13B (the constants at 040153B and 160167B). No S3FS code was foun
 its bits are most likely set when the system is built (the table is resident, base 127510B) - NOT
 VALIDATED; it would need the running machine's memory to read.
 
-NOT VALIDATED: what field 13B bit 3 means and when it is clear (rule 6); what `TUSSY` tests; the exact owner comparison in the bytes (step 3 against `CUSER`, `GMAIN` at 060032B).
+## Field 13B read on a running machine (2026-12-20)
+Private copy of the lane-2 disc, nd100x started by hand with its debugger. Breakpoint at 050336B (GNFLA's
+call of `GNAMT` with X = 13B) on the condition that the words at 050335B/050333B match the carve; it stopped
+at log-in on level 1. There: T = 0, the word at 050336B = 135014B, its pointer = 050223B (`GNAMT`), the
+table base word = 127510B, the entry size word = 16B, all as carved. Through the data page table, entry 0
+at 127510B begins with the name `DISC-75MB-1'`; so the NAME table names the **device** the directory is on.
+Word 13B of that entry = **002001B** (bits 0 and 10 set, bit 3 clear): no cut, which fits every write that
+worked on lane 2. (The instruction page table does not map 127510B there; only the data one does.)
+
+So rule 6 most likely means "the device is write-protected / read-only": a set bit 3 leaves read and common
+only. That meaning is a GUESS from the effect; not measured with bit 3 set. Bit 10 is set on this disc, so
+the earlier label "bit 10 leads to the tape path" for ENTER-DIRECTORY 140306B is also unproved.
+
+NOT VALIDATED: what field 13B bit 3 is called and what sets it; what `TUSSY` tests; the exact owner comparison in the bytes (step 3 against `CUSER`, `GMAIN` at 060032B).
