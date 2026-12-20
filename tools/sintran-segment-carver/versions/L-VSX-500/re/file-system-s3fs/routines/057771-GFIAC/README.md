@@ -1,8 +1,9 @@
 # GFIAC 057771B - the access a user has to one file
 
 S3FS (segment 006, L07), 057771B-060146B. The routine file holds only the first seven words; the rest
-was read from `006-S3FS.dis`. In: caller X low byte = the asking user (`,B10`, X AND 377B), caller A
-high byte = the file owner's user index (`,B6`), A:D = the object index. Out (link+1): A = five access
+was read from `006-S3FS.dis`. In: caller X low byte = the asking user (`,B10`, X AND 377B), caller A:D =
+the object index (A = directory index in the high byte, user index in the low byte; `,B6` = A >> 8, the file's
+directory index - corrected 2026-12-20, earlier text called `,B6` the owner's user index). Out (link+1): A = five access
 bits (bit 0 read, 1 write, 2 append, 3 common, 4 directory - the names in ndfs-c `object_entry.h`).
 
 ## Steps (read in the bytes)
@@ -11,8 +12,11 @@ bits (bit 0 read, 1 write, 2 append, 3 common, 4 directory - the names in ndfs-c
 2. If bit 3 of the `GNFLA` answer is **set**, the access word is cut to read + common in all three
    tiers (AND 022451B, 060014B-060020B: `BSKP ONE 30` skips the jump past the cut when bit 3 is set). Corrected
    2026-12-20: earlier text here said "clear", which was the wrong way round.
-3. If the asking user equals the word that `LDA I` at 060021B reads through 060134B, the answer is the
-   own tier (AND 37B, 060021B-060027B).
+3. Owner test (060021B-060027B, read): `LDA I` through 060134B loads `CUSER` (resident 146274B), `LDT ,B0`
+   loads the caller's A, and `SKP IF DA EQL ST` compares the **whole word**. `CUSER` holds the logged-in
+   user's directory index in its high byte (`GMAIN` 047670B shifts it right 8 and hands it to `GDIRT` as a
+   directory index) and the user index in its low byte (`TUSEN` ANDs it with 377B). So the owner is
+   "same directory AND same user index"; then the answer is the own tier (AND 37B).
 4. Otherwise (060030B-060112B), `GMAIN`, `TUSEN`/`GUSEN`/`GUSEI` and `RUSER` find the owner's user
    entry; its eight friend slots (from word 55B of the buffer `RUSER` returns in X - the constant at 060144B
    that `LDA 64` at 060060B reads) are searched for one whose user index
@@ -83,4 +87,37 @@ So rule 6 most likely means "the device is write-protected / read-only": a set b
 only. That meaning is a GUESS from the effect; not measured with bit 3 set. Bit 10 is set on this disc, so
 the earlier label "bit 10 leads to the tape path" for ENTER-DIRECTORY 140306B is also unproved.
 
-NOT VALIDATED: what field 13B bit 3 is called and what sets it; what `TUSSY` tests; the exact owner comparison in the bytes (step 3 against `CUSER`, `GMAIN` at 060032B).
+## A write-protected disc does NOT set field 13B bit 3 (measured 2026-12-20)
+The manuals have no software write-protect command: `HELP PROT` and `HELP WRITE` list nothing on lane 2, and
+the ND-60.128.5 ENTER-DIRECTORY format has only directory, device, unit, F/R and subunit. So a write-protected
+drive was tried: two private lane-2 copies, each with archive floppy ND-disk-00178 in floppy unit 0, one copy
+read-only on the host (nd100x then marks the drive write-protected), one writable. As SYSTEM:
+`ENTER-DIRECTORY ,FLOPPY-DISC-1,0` worked on both. Then the same breakpoint as above, stopped with T = 1, read
+NAME-table entry 1 (`FLOPPY-DISC-1'`) through the data page table:
+
+| Floppy | Field 13B of `FLOPPY-DISC-1'` | RELEASE-DIRECTORY |
+|---|---|---|
+| write-protected | **020401B** (bits 0, 8, 13) | MASTER BLOCK TRANSFER ERROR |
+| writable | **020401B** | worked |
+
+The value was the same again after the failed release. So bit 3 is not the drive's write protection, and
+SINTRAN does not set it when a write fails. The main disc has 002001B (bits 0, 10), the floppy 020401B (bits
+0, 8, 13): they differ between these two devices. What bit 3 means and what sets it: still NOT VALIDATED. Since
+nothing in S3FS or the commands tried writes it (see "Who writes the NAME table"), it is most likely fixed
+when the system is generated - a GUESS, not checked against SINTRAN-GENERATION.
+
+## TUSSY 053047B (read 2026-12-20)
+ENTER-DIRECTORY calls it when field 13B bit 8 is set; the floppy above has bit 8 set and the main disc not,
+GUESS: this is how rule 1 of ENTER-DIRECTORY in ND-60.128.5 is made ("floppy directories: permitted for all users"). Steps:
+1. Calls 055540B, which calls 054527B with X = 17B and returns a word in T (that routine is not carved here).
+2. If that call fails with error 147B (Device unit reserved for special use) or 47B (No such user name in main
+   directory), or `CUSER` is negative (nobody logged in): **allowed** (053075B-053105B).
+3. Any other error from it: passed back.
+4. If `CUSER` equals T: **allowed** (053056B-053063B).
+5. Otherwise word 0 of the directory entry of the user's own directory (`CUSER` >> 8, through 030225B):
+   bit 11 set means **allowed**; clear gives error **25B** ("You are not authorised to do this", 053064B-053074B).
+`GMAIN` gives error 147B for the same bit 11 (047676B), so bit 11 of directory word 0 is most likely "reserved
+for special use" - GUESS. What 055540B/054527B look up (which user T is): NOT VALIDATED.
+
+NOT VALIDATED: what field 13B bit 3 means and what sets it; steps 4 onward (060032B-060047B: the directory
+compare against `GMAIN`'s answer and the `TUSEN`/`GUSEN`/`GUSEI` path for a file in another directory).
