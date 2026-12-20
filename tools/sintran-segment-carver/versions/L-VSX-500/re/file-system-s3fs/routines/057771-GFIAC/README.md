@@ -109,7 +109,7 @@ when the system is generated - a GUESS, not checked against SINTRAN-GENERATION.
 ## TUSSY 053047B (read 2026-12-20)
 ENTER-DIRECTORY calls it when field 13B bit 8 is set; the floppy above has bit 8 set and the main disc not,
 GUESS: this is how rule 1 of ENTER-DIRECTORY in ND-60.128.5 is made ("floppy directories: permitted for all users"). Steps:
-1. Calls 055540B, which calls 054527B with X = 17B and returns a word in T (that routine is not carved here).
+1. Calls `GSYSI` 055540B, which calls `GMUSI` 054527B with X = 17B and returns a word in T.
 2. If that call fails with error 147B (Device unit reserved for special use) or 47B (No such user name in main
    directory), or `CUSER` is negative (nobody logged in): **allowed** (053075B-053105B).
 3. Any other error from it: passed back.
@@ -119,5 +119,43 @@ GUESS: this is how rule 1 of ENTER-DIRECTORY in ND-60.128.5 is made ("floppy dir
 `GMAIN` gives error 147B for the same bit 11 (047676B), so bit 11 of directory word 0 is most likely "reserved
 for special use" - GUESS. What 055540B/054527B look up (which user T is): NOT VALIDATED.
 
-NOT VALIDATED: what field 13B bit 3 means and what sets it; steps 4 onward (060032B-060047B: the directory
-compare against `GMAIN`'s answer and the `TUSEN`/`GUSEN`/`GUSEI` path for a file in another directory).
+## A file in another directory (060030B-060053B, read 2026-12-20)
+Names from the L07 FILSYS-SYMBOLS list (`segments-ref/006-S3FS/006-S3FS.symbols.txt`): 047653B `GMAIN`,
+053174B `TUSEN`, 055111B `GUSEN`, 053740B `GUSEI`, 053246B `RUSER`, 055540B `GSYSI`, 054527B `GMUSI`,
+030225B `GDIRA`, 030235B `GNAMA`. What each name stands for is not written anywhere found; the meanings below
+come from the code read, not from the names.
+1. `GMAIN` (error passed back). It loads `CUSER` >> 8 (the user's directory) into T before its own calls; that
+   T still holds that value at 060033B is NOT VALIDATED (`GDIRT` is called in between).
+2. If the file's directory (`,B6`) equals T: `TUSEN` gives the user index (`CUSER` AND 377B) and that is the
+   asking user's index in the file's directory (`,B7`, 060050B-060053B).
+3. If not: `TUSEN`, then `GUSEN` with X = B + 11B (a buffer in the frame), then `GUSEI` with T = the file's
+   directory. `GUSEI` failing, or answering 0, gives the **public** tier (060044B-060046B, jump to 060114B);
+   otherwise its answer is the asking user's index in the file's directory (`,B7`). Reading of the code
+   suggests "take the user's name, look it up in the file's directory" - GUESS, the bodies of `GUSEN` and
+   `GUSEI` are not read.
+4. `RUSER` reads the owner's user entry (owner index `,B10` in the file's directory); the friend slots are then
+   compared with `,B7` (060065B-060112B).
+So a friend in another directory is matched through the user's index in the FILE's directory; a user with no
+entry there gets public.
+
+## Who writes field 13B: search of all 71 carved L07 segments (2026-12-20)
+- Every `JPL I` call of `PNAMT` (050231B) or `PDNMT` (050226B), in every `segments-ref/*/*.asm`: three call
+  sites, each in both 006-S3FS and its copy 012-S3SFS. `PDNMT` at 040060B (X = 10B) and 160146B (X = 10B);
+  `PNAMT` at 140304B in ENTER-DIRECTORY, with X = 13B (the word at 140414B) and A = the value `GNAMT` read at
+  140277B, written back only when bit 3 is set (140301B).
+- Every code word that refers to a word holding the table base 127510B, and 60 words after it, for a store with
+  `,X 13`: only 030275B (`STZ ,X 13`), which is in `CABST` on another structure, not this table.
+- Every `JPL I` call of `GNAMA` (030235B, which gives X = the NAME-table entry address: T * 16B + 127510B):
+  18 sites; none stores with `,X 13` in the 40 words after.
+- Readers seen: `GNNAM` (133274B) and `GDINA` (134035B) walk the table and stop at an entry whose word 13B is
+  0, so 0 in field 13B marks an unused entry - read in the loops, the meaning is a GUESS.
+- The carved resident image `SINTRAN-DATA_commoncode` holds zeros at 127510B, so that carve is not the
+  running table (another mapping).
+So no carved code changes field 13B. A write watch on 127523B from power-on (nd100x `-W 0127523:w`, virtual)
+stopped many times in the bootstrap's copy loops (001432B, 001505B, 002040B, 147705B) before SINTRAN ran, and
+was not followed to the end. Who first fills the table (the bootstrap image, or start-up code in a part not
+carved): NOT VALIDATED.
+
+NOT VALIDATED: what field 13B bit 3 means and what sets it; which user `GSYSI` returns (it calls `GMUSI` with
+X = 17B; the error 47B "No such user name in main directory" it can pass back suggests it looks a user up by
+name - GUESS).
