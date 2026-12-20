@@ -116,8 +116,8 @@ GUESS: this is how rule 1 of ENTER-DIRECTORY in ND-60.128.5 is made ("floppy dir
 4. If `CUSER` equals T: **allowed** (053056B-053063B).
 5. Otherwise word 0 of the directory entry of the user's own directory (`CUSER` >> 8, through 030225B):
    bit 11 set means **allowed**; clear gives error **25B** ("You are not authorised to do this", 053064B-053074B).
-`GMAIN` gives error 147B for the same bit 11 (047676B), so bit 11 of directory word 0 is most likely "reserved
-for special use" - GUESS. T is user SYSTEM's word (GSYSI, section below).
+Bit 11 of directory word 0 is the RESERVE-DIRECTORY flag (read, section "Directory word 0 bit 11" below);
+`GMAIN` gives error 147B (Device unit reserved for special use) for it (047676B). T is user SYSTEM's word (GSYSI, section below).
 
 ## A file in another directory (060030B-060053B, read 2026-12-20)
 Names from the L07 FILSYS-SYMBOLS list (`segments-ref/006-S3FS/006-S3FS.symbols.txt`): 047653B `GMAIN`,
@@ -178,7 +178,19 @@ found by his exact name**; an abbreviation-only match counts as "not found".
 023400B = `SYSTEM'`. `GMUSI` 054527B parses that name, walks the entered directories (`GUSEI` in each; 46B goes
 on to the next, 45B counts as ambiguous) and returns directory index * 400B + user index (054611B-054614B), the
 same layout as `CUSER`; error 47B when no main directory holds the name. So **GSYSI returns user SYSTEM's word**,
-and step 4 of `TUSSY` means "the logged-in user is SYSTEM". (The image is the carve's copy; that the running
-machine maps 010017B the same way was not read live.)
+and step 4 of `TUSSY` means "the logged-in user is SYSTEM". Read live 2026-12-20 on a private lane-2 copy: stopped
+in GNFLA (050336B, level 1, S3FS mapped), the data page table gives `SYSTEM'` at 010017B (53 59 53 54 45 4D 27 00).
+
+## Directory word 0 bit 11 = reserved by RESERVE-DIRECTORY (read 2026-12-20)
+The S3CP command table (053723B-053731B) gives RESERVE-DIRECTORY (name 056701B) the routine 131654B `CREDI`
+and UNRESERVE-DIRECTORY (name 060152B) 131656B `CRLDI`. Both set `,B16` (0 reserve, 1 unreserve) and call
+`SRESD` 131256B or `SRELD` 131260B through 131727B/131730B. That routine takes the directory entry (X, `,B12`):
+- reserve (`,B16` = 0): bit 11 already set gives error 326B (the word at 131441B); word 0 AND 1777B not 0 gives
+  error 41B (Files open on this directory); further checks on words 25B/26B give error 53B; then 131443B-131460B
+  writes entry words 26B and 25B and sets **bit 11** (`BSET ONE 130`, 131457B) in word 0;
+- unreserve (131462B on): recounts words 25B/26B and clears bit 11 (`BSET ZRO 130`, 131537B).
+Only one other `BSET ONE 130` on a loaded word was found in S3FS (150133B, on a frame word, not traced). So in
+TUSSY step 5 a user whose own directory is reserved is allowed. The names of errors 326B and 53B here, and what
+words 25B/26B hold: not looked up.
 
 NOT VALIDATED: what field 13B bit 3 means; who first fills field 13B at start-up.
