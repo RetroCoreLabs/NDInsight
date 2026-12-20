@@ -109,7 +109,7 @@ when the system is generated - a GUESS, not checked against SINTRAN-GENERATION.
 ## TUSSY 053047B (read 2026-12-20)
 ENTER-DIRECTORY calls it when field 13B bit 8 is set; the floppy above has bit 8 set and the main disc not,
 GUESS: this is how rule 1 of ENTER-DIRECTORY in ND-60.128.5 is made ("floppy directories: permitted for all users"). Steps:
-1. Calls `GSYSI` 055540B, which calls `GMUSI` 054527B with X = 17B and returns a word in T.
+1. Calls `GSYSI` 055540B, which returns user SYSTEM's word (directory index * 400B + user index; see below).
 2. If that call fails with error 147B (Device unit reserved for special use) or 47B (No such user name in main
    directory), or `CUSER` is negative (nobody logged in): **allowed** (053075B-053105B).
 3. Any other error from it: passed back.
@@ -117,7 +117,7 @@ GUESS: this is how rule 1 of ENTER-DIRECTORY in ND-60.128.5 is made ("floppy dir
 5. Otherwise word 0 of the directory entry of the user's own directory (`CUSER` >> 8, through 030225B):
    bit 11 set means **allowed**; clear gives error **25B** ("You are not authorised to do this", 053064B-053074B).
 `GMAIN` gives error 147B for the same bit 11 (047676B), so bit 11 of directory word 0 is most likely "reserved
-for special use" - GUESS. What 055540B/054527B look up (which user T is): NOT VALIDATED.
+for special use" - GUESS. T is user SYSTEM's word (GSYSI, section below).
 
 ## A file in another directory (060030B-060053B, read 2026-12-20)
 Names from the L07 FILSYS-SYMBOLS list (`segments-ref/006-S3FS/006-S3FS.symbols.txt`): 047653B `GMAIN`,
@@ -131,8 +131,7 @@ come from the code read, not from the names.
 3. If not: `TUSEN`, then `GUSEN` with X = B + 11B (a buffer in the frame), then `GUSEI` with T = the file's
    directory. `GUSEI` failing, or answering 0, gives the **public** tier (060044B-060046B, jump to 060114B);
    otherwise its answer is the asking user's index in the file's directory (`,B7`). Reading of the code
-   suggests "take the user's name, look it up in the file's directory" - GUESS, the bodies of `GUSEN` and
-   `GUSEI` are not read.
+   takes the user's name and looks it up in the file's directory (settled in "GUSEN, GUSEI and GSYSI read" below).
 4. `RUSER` reads the owner's user entry (owner index `,B10` in the file's directory); the friend slots are then
    compared with `,B7` (060065B-060112B).
 So a friend in another directory is matched through the user's index in the FILE's directory; a user with no
@@ -156,6 +155,30 @@ stopped many times in the bootstrap's copy loops (001432B, 001505B, 002040B, 147
 was not followed to the end. Who first fills the table (the bootstrap image, or start-up code in a part not
 carved): NOT VALIDATED.
 
-NOT VALIDATED: what field 13B bit 3 means and what sets it; which user `GSYSI` returns (it calls `GMUSI` with
-X = 17B; the error 47B "No such user name in main directory" it can pass back suggests it looks a user up by
-name - GUESS).
+## GUSEN, GUSEI and GSYSI read (2026-12-20)
+`GUSEN` 055111B (in: T = directory, A = user index, X = a buffer): `GDIRT` field 0 of the directory - bit 15
+clear gives error 26B (Directory not entered), bit 11 set gives 147B (the `NGUSN` entry 055113B skips that
+test). Then `RUSER`; if the entry is in use (buffer word 25B bit 15) it copies 20B words (the 32-character user
+name) from the user entry (buffer word 26B on) into the caller's buffer with `COPYS` 030104B; `RUSEB` gives the
+buffer back. So GUSEN = "the user's NAME".
+
+`GUSEI` 053740B (in: X = a name, T = a directory): the same two directory tests, then it walks every in-use
+user entry of that directory (user-file pages through `GDDRT` field 17B and `RINDX`, 40B words a user, 40B users
+a page) and compares the names with `COMPS` 041552B. `COMPS` compares character by character, a `-` in the
+pattern lets it stop at a word end, and it has three exits: no match, abbreviation, exact (both names reach
+the `'` together).
+- Exact match: answer T = that user's index, A = 1 (054042B-054047B).
+- No exact match, one abbreviation match: T = that index, A = 0 (054100B-054102B).
+- No match: error 46B (No such user name); more than one abbreviation: error 45B (Ambiguous user name).
+In GFIAC (060043B-060047B) an error or A = 0 both give the public tier. So **a user in another directory is
+found by his exact name**; an abbreviation-only match counts as "not found".
+
+`GSYSI` 055540B: `LDX` at 055545B loads X = 010017B and calls `GMUSI`. In the carved data page images
+`044-S3IDPIT` and `053-S3SDPIT` (load base 4000B) the words at 010017B-010022B are 051531B 051524B 042515B
+023400B = `SYSTEM'`. `GMUSI` 054527B parses that name, walks the entered directories (`GUSEI` in each; 46B goes
+on to the next, 45B counts as ambiguous) and returns directory index * 400B + user index (054611B-054614B), the
+same layout as `CUSER`; error 47B when no main directory holds the name. So **GSYSI returns user SYSTEM's word**,
+and step 4 of `TUSSY` means "the logged-in user is SYSTEM". (The image is the carve's copy; that the running
+machine maps 010017B the same way was not read live.)
+
+NOT VALIDATED: what field 13B bit 3 means; who first fills field 13B at start-up.
