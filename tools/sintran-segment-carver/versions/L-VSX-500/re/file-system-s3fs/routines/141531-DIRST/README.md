@@ -55,23 +55,39 @@ CRDIR, WUSER, WOBJE, ALPOF, GIUSE, TAUSE, DEPO. CRUSE (CREATE-USER) and DLUSE (D
 what WINDX returned, PDDRT; 053632B-053637B plus one (after RLPAG gives a page back); 053672B-053702B
 minus (T + 1) again. **WOBJE 055750B** (write an object entry): 056101B-056120B, when WINDX's T > 0,
 GDDRT field 23B minus T, PDDRT. WINDX's T is the number of index or sub-index pages it took
-([../052501-WINDX/README.md](../052501-WINDX/README.md)). NOT VALIDATED: what the "+ 1" in WUSER
-is (the user file's data page is the obvious reading, not read).
+([../052501-WINDX/README.md](../052501-WINDX/README.md)). The "+ 1" is read below.
 
 **GIVE-USER-SPACE** (GIUSE 144662B-144707B): field 23B minus n; below 0 gives error 54B (144673B);
 PDDRT; then the user entry's double word 43B (reserved pages) plus n, WUSER (144715B-144725B).
-**TAKE-USER-SPACE** (TAUSE 145300B-145327B): the user's word 43B set from B14 (error 55B from a
-subtraction at 145300B-145305B whose operands were not traced), WUSER, then field 23B plus n, PDDRT. **ALPOF** 144503B-144516B (inside
+**TAKE-USER-SPACE** (TAUSE 145300B-145327B): the user's word 43B set from B14 (error 55B, see
+"TAKE-USER-SPACE's checks" below), WUSER, then field 23B plus n, PDDRT. **ALPOF** 144503B-144516B (inside
 DELETE-USER's span) adds the user's word 43B to field 23B. Not read: DEPO 152350B-152366B.
 
 Measured on lane 2 (nd-lang `tools/image/lane2-commands/DST4.cmds`, DIRECTORY-STATISTICS after each
 step): CREATE-USER 4986 -> 4986, GIVE-USER-SPACE 10 -> 4976, TAKE-USER-SPACE 5 -> 4981,
 DELETE-USER -> 4986.
 
+**Page 0.** In CRDIR's loop, 137173B-137176B: when the page number B32/B33 is 0 (both words 0)
+it jumps to 137322B, so ALPAG takes page 0 (the master block page) and one comes off field 23B.
+CREATE-DIRECTORY therefore takes page 0 and the bit-file pages: 1 + 3 = 4 on this pack.
+
+**The "+1" in WUSER** (053444B-053524B): when the user-file page slot is 0, RSPAG takes a new page
+(053451B), it is zeroed (SETBL, WBLOC), WINDX puts it into the user file's index (T = index pages
+taken), and field 23B goes down by T + 1: the index pages and this new data page.
+
+**WOBJE's data page is charged to the user** (056033B-056053B): when the object-file page slot is
+0, CUSED is called with A:D = 1 and the user (B3 shifted right 8) - it adds 1 to the user's pages
+used ([../055206-CUSED/README.md](../055206-CUSED/README.md)) - and then RSPAG takes the page. Only
+WINDX's index pages (T) come off field 23B.
+
+**TAKE-USER-SPACE's checks** (145233B-145305B): n from CLPAR, negative gives 174B; the new
+reserved count = user words 43B-44B minus n (B14); if that minus the pages used (words 45B-46B, B12)
+is below 0: RUSEB, error 55B.
+
 **The 7 pages on the lane-2 pack:** 36945 - 31952 (the users' reserved pages) = 4993, SINTRAN 4986.
-By the code: the bit file 3 (CRDIR), the object file's 1 index page (WOBJE, T = 1), the user file
-1 index page + 1 (WUSER) = 6. NOT VALIDATED: the seventh page. The pack's history (which tool made
-which page) is not known.
+By the code: page 0 and the bit file 3 (CRDIR), the user file's index page and data page (WUSER,
+T + 1 = 2), the object file's index page (WOBJE, T = 1) = 7. ndfs-py's `_persist_master_block`
+states the same seven, measured on SINTRAN M; here it is read in the L07 code.
 
 ## Pages unused and the largest area (141700B-142036B)
 
