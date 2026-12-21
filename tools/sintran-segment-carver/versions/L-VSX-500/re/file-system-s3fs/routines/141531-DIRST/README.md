@@ -34,26 +34,44 @@ the unreserved count word 16B, so the record has the master block's words 5 plac
 23B is the master block's unreserved count. On lane 2 the printed 4986 equals ndfs-py's
 `unreserved_pages` of the pack (measured, DST2 and DST3).
 
-Where field 23B is set, read in [../../routines/136741-CRDIR/CRDIR.ASM](../136741-CRDIR/CRDIR.ASM)
-(CREATE-DIRECTORY):
+Every GDDRT/PDDRT call in S3FS whose field number resolves to 23B (the X literal read in the code):
+CRDIR, WUSER, WOBJE, ALPOF, GIUSE, TAUSE, DEPO. CRUSE (CREATE-USER) and DLUSE (DELETE-USER) have none.
 
-- 137153B-137161B: GSIZE gives the directory's size; PDDRT stores it in field 23B (X = the word at
-  137237B = 23B). So a new directory starts with unreserved = its size.
-- 137322B-137336B: for each page CREATE-DIRECTORY takes for itself, ALPAG marks it used, then GDDRT
-  field 23B (X = the word at 137425B = 23B), minus one (`RADD CM1 0 DD`, `AAA -1` on a borrow),
-  PDDRT back. So every page the directory's own structures take at creation is one less unreserved.
+**CREATE-DIRECTORY** ([../136741-CRDIR/CRDIR.ASM](../136741-CRDIR/CRDIR.ASM)):
 
-On the lane-2 pack: 36945 (size) - 31952 (the nine users' reserved pages) = 4993, and SINTRAN has
-4986, 7 less. A new directory's own pages, read with ndfs-py on the pack: the bit file 3 pages
-(contiguous, 18468B on), the object file's index block and one page, the user file's index block and
-its one page = 7. NOT VALIDATED: that CREATE-DIRECTORY's loop takes exactly these 7 (the trip count
-of the loop 137171B-137352B was not traced). The object file has 8 pages now; the 7 pages it got
-after creation did not lower field 23B (else the count would be 4979).
+- 137137B-137152B: PDDRT fields 15B (object file pointer) and 17B (user file pointer) with 0, and
+  21B with the bit file's start from ALBIT. So a new directory has no object file and no user file.
+- 137153B-137161B: GSIZE gives the size; PDDRT stores it in field 23B (X = the word at 137237B =
+  23B). A new directory starts with unreserved = its size.
+- 137162B-137166B: B25 = (size shifted left 2).high word, less one when the low word is 0 = the
+  number of bit-file pages less one (2 for 36945).
+- 137171B-137352B, a loop over every page B32 = 0 .. size-1: when B32 equals B26 (the next
+  bit-file page), 137340B-137352B take one off B25 and add one to B26 while B25 > 0, then
+  137322B-137336B: ALPAG marks page B32 used, GDDRT field 23B (X = the word at 137425B = 23B), minus
+  one, PDDRT. So unreserved goes down by the bit-file pages only: B25 + 1 = 3 on this pack. The
+  other branch (137207B-137246B, bit 120B/60B of B7 set) reads bad-page blocks (RCBLO): not read.
 
-NOT VALIDATED, not read yet: CREATE-USER (CRUSE 143423B), GIVE-USER-SPACE (GIUSE 144612B),
-TAKE-USER-SPACE (TAUSE 145214B) and DELETE-USER (DLUSE 144265B) change field 23B by the quota they
-move; the lane-2 numbers agree with that, the code was not read. GPADR also changes a field 23B
-(075166B-075172B, minus one) of a record whose kind was not read.
+**WUSER 053246B** (write a user entry): 053512B-053523B GDDRT field 23B, minus (T + 1) where T is
+what WINDX returned, PDDRT; 053632B-053637B plus one (after RLPAG gives a page back); 053672B-053702B
+minus (T + 1) again. **WOBJE 055750B** (write an object entry): 056101B-056120B, when WINDX's T > 0,
+GDDRT field 23B minus T, PDDRT. WINDX's T is the number of index or sub-index pages it took
+([../052501-WINDX/README.md](../052501-WINDX/README.md)). NOT VALIDATED: what the "+ 1" in WUSER
+is (the user file's data page is the obvious reading, not read).
+
+**GIVE-USER-SPACE** (GIUSE 144662B-144707B): field 23B minus n; below 0 gives error 54B (144673B);
+PDDRT; then the user entry's double word 43B (reserved pages) plus n, WUSER (144715B-144725B).
+**TAKE-USER-SPACE** (TAUSE 145300B-145327B): the user's word 43B set from B14 (error 55B from a
+subtraction at 145300B-145305B whose operands were not traced), WUSER, then field 23B plus n, PDDRT. **ALPOF** 144503B-144516B (inside
+DELETE-USER's span) adds the user's word 43B to field 23B. Not read: DEPO 152350B-152366B.
+
+Measured on lane 2 (nd-lang `tools/image/lane2-commands/DST4.cmds`, DIRECTORY-STATISTICS after each
+step): CREATE-USER 4986 -> 4986, GIVE-USER-SPACE 10 -> 4976, TAKE-USER-SPACE 5 -> 4981,
+DELETE-USER -> 4986.
+
+**The 7 pages on the lane-2 pack:** 36945 - 31952 (the users' reserved pages) = 4993, SINTRAN 4986.
+By the code: the bit file 3 (CRDIR), the object file's 1 index page (WOBJE, T = 1), the user file
+1 index page + 1 (WUSER) = 6. NOT VALIDATED: the seventh page. The pack's history (which tool made
+which page) is not known.
 
 ## Pages unused and the largest area (141700B-142036B)
 

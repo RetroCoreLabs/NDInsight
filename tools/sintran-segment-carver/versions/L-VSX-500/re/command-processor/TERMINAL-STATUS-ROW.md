@@ -21,9 +21,24 @@ So the two blanks and the LAST COMMAND are printed only when the datafield's INL
 That fits every lane-2 row: process 1 (670) started by the boot's initial commands had them, a
 process started with a typed BATCH (672) never did and its OUT OF stayed 0.
 
+INLOG (145461B, SYMBOL-1-LIST) is a word in the terminal's own memory: TERMS reads another
+terminal's copy with GET1L. Places in S3CP that store into it through a pointer word holding
+145461B (found by the literal, the routines around them not read; the name is the nearest symbol
+before the address):
+
+| Address | Store | Nearest symbol |
+|---|---|---|
+| 047652B | 1 (`SAA 1`, `STA I`) | RBACK |
+| 065302B | 1 | UEPRE |
+| 065357B | 0 (`STZ I`) | YOUHA |
+| 067375B | 0 | WMESS |
+| 102740B | -1 (`SAA -1`) | EXHEN |
+
+Read (not stored) at 050024B (NMPIT) and 067542B (MBZME).
+
 NOT VALIDATED (not read yet):
-- what INLOG holds, and who sets it: why the boot's batch process 1 has it not 0 and a typed
-  BATCH does not;
+- which of these runs at a log-in, at a batch job's start and at the boot's initial commands, so
+  why the boot's batch process 1 has INLOG not 0 and a typed BATCH does not;
 - what DTDEC prints in the A = 0 branch (which value is in D there; lane 2 printed 0);
 - where the double word at B-61 is computed (OUT OF counted 0, 1, 4 for 670 over 4 minutes);
 - what the flag word at 115166B is, and the branch at 115171B-115203B.
