@@ -901,8 +901,8 @@ WARNING * 1170B.6B * ERS3WD.40751B
 ```
 
 `(SYSTEM)ER-S3WD-LOG:DATA` exists (70 bytes, 11 pages) but its access bits do not give the
-watchdog RT program read, write and common access. Candidate fix, untested:
-`@SET-FILE-ACCESS ER-S3WD-LOG:DATA,RWACD,RWACD,RWACD` as SYSTEM, then reboot.
+watchdog RT program read, write and common access. Fix, proved 2026-12-21 (the warning was gone
+at the next boot): `@SET-FILE-ACCESS ER-S3WD-LOG:DATA,RWACD,RWACD,RWACD` as SYSTEM, then reboot.
 
 **`TCPP0-TCP Error in checksum`**, a steady trickle, only on a real adapter (section 7):
 the host that runs RetroCore offloads checksums to its NIC and npcap captures its frames

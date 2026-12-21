@@ -11,6 +11,41 @@ interesting it is.
 
 ---
 
+## OPEN 2026-12-21: XROUT boot reports 413B.5B (XXSTA) and 413B.10B (XXLUP)
+
+Seen on the console at every SINTRAN M start, once XMSG is started from the boot files:
+
+```
+ERROR   * 413B.5B * <date> * XROUT.22141B
+          Product unknown
+          Error code unknown
+          Parameter list is dumped:
+             0B 117B  60B  60B
+
+ERROR   * 413B.10B * <date> * XROUT.22141B * D210.210
+          Product unknown
+          Error code unknown
+          Parameter list is dumped:
+             2B 360B
+```
+
+What is known:
+
+- The first number is the reporting product, the second its event code (ERS watchdog manual,
+  `Installation/Installation-Description/ND-895230-1A-EN.md`, "Central Concepts"). Product 413B
+  is not in the watchdog's list of known reporters (same file), which is why it prints
+  "Product unknown". The watchdog lacks the TEXT; XROUT really reports these events.
+- In `SINTRAN/NPL-SOURCE/SYMBOLS/M06/XMSG-SYMBOL-LIST.SYMB.TXT` the full values have names:
+  041305B = `XXSTA`, 041310B = `XXLUP` (base `XCXXX` = 041300B).
+- They are NOT the XMSG crash codes in `xmsg-constants.json` (a different numbering).
+- XMSG and TCP/IP start and work after both.
+
+Not known: what either event means, or what the parameters (`0 117 60 60`, and `2 360` with
+`D210.210`) are. GUESS, NOT VALIDATED: "XMSG started" and "link up to system 210", from the names
+only. Answering it needs the XROUT code that issues these reports carved from the M06 image.
+
+---
+
 ## CLOSED 2026-08-27: may a routine take ADDR of a buffer it was HANDED? YES
 
 **Answer: yes.** `ADDR` of a `BYTES` parameter is the caller's own array, so a shared routine may
