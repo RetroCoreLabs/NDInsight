@@ -57,7 +57,8 @@ dl { margin:0; } dl div { display:grid; grid-template-columns:118px minmax(0,1fr
 .bp { margin:0 0 14px; padding:10px 12px; border:1px solid var(--accent); border-radius:8px; background:color-mix(in srgb,var(--accent) 7%,var(--panel)); } .bp h3 { display:flex; align-items:center; gap:8px; margin-bottom:6px; } .bp div { display:grid; grid-template-columns:62px minmax(0,1fr) auto; gap:8px; align-items:center; padding:2px 0; } .bp p { margin:6px 0 0; color:var(--ink2); } .bp dt { color:var(--ink2); }
 .copy { width:28px; height:28px; display:grid; place-items:center; border:1px solid var(--line); border-radius:6px; background:var(--panel); padding:0; } .copy:hover { background:var(--hover); }
 .ph { position:sticky; top:0; left:0; z-index:2; display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:8px 12px; background:var(--panel); border-bottom:1px solid var(--line); border-radius:8px 8px 0 0; } .chip { font-size:11px; padding:1px 8px; border-radius:9px; border:1px solid var(--line); color:var(--ink2); white-space:nowrap; } .chip.v { background:var(--accent); border-color:var(--accent); color:var(--on); font-weight:600; } .ph .btn { margin-left:auto; min-height:24px; padding:1px 8px; }
-.code { font:12.5px/1.6 var(--mono); white-space:pre; padding:8px 0; min-width:max-content; } .ln,.lab,.skip { padding:0 12px; } .ln:hover { background:var(--hover); } .ln .a { color:var(--ink2); cursor:copy; } .ln .a:hover { color:var(--accent); text-decoration:underline; } .ln .w,.skip,.off { color:var(--dim); } .lab { color:var(--teal); font-weight:600; padding-top:4px; } .ln.diff { background:var(--diff); } .ln.here { outline:2px solid var(--accent); outline-offset:-2px; } .flow { color:var(--violet); } .sys { color:var(--pink); } .store { color:var(--blue); }
+.code { font:12.5px/1.6 var(--mono); white-space:pre; padding:8px 0; min-width:max-content; } .ln,.lab,.skip { padding:0 12px; } .ln:hover { background:var(--hover); } .ln .a { color:var(--ink2); cursor:copy; } .ln .a:hover { color:var(--accent); text-decoration:underline; } .ln .w,.skip,.off { color:var(--dim); } .lab { color:var(--teal); font-weight:600; padding-top:4px; } .ln.diff { background:var(--diff); } .ln.here { outline:2px solid var(--accent); outline-offset:-2px; } .flow { color:var(--violet); } .npl { margin:8px 12px; border:1px solid var(--line); border-radius:8px; } .npl.gen summary{color:#b26a00}
+.npl summary { padding:6px 10px; font-weight:600; cursor:pointer; } .npl .dim { padding:0 10px 6px; } .npl .code { border-top:1px solid var(--line); overflow-x:auto; min-width:0; } .npl .ln { white-space:pre; } .sys { color:var(--pink); } .store { color:var(--blue); }
 .pane .m2 { padding:12px; border-bottom:1px solid var(--line); overflow-wrap:anywhere; } .pane .m2 h2 { font-size:15px; } .pane .m2 .bp:last-child { margin:0; } details { margin:12px 12px 0; } summary { cursor:pointer; font-weight:600; } pre { overflow-x:auto; font:12px/1.5 var(--mono); }
 .info { padding:24px; } .tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:12px; margin:16px 0 24px; } .tiles button { display:grid; grid-template-columns:auto 1fr; gap:0 12px; align-items:center; padding:12px; text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:8px; } .tiles button:hover { background:var(--hover); border-color:var(--accent); } .tiles .tile { grid-row:span 2; width:36px; height:36px; } .tiles strong { font-size:24px; line-height:1.2; font-weight:600; } .tiles span:last-child { color:var(--ink2); } .info details { margin:16px 0 0; } .info p { max-width:75ch; margin:4px 0; } kbd { font:11px var(--mono); border:1px solid var(--line); border-radius:4px; padding:1px 5px; }
 #picker { position:absolute; right:12px; top:calc(100% + 6px); width:min(420px,calc(100vw - 24px)); padding:14px; background:var(--panel); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgb(0 0 0/.28); } #picker h3 { margin:12px 0 8px; font-size:13px; } #picker h3:first-child { margin-top:0; } .pics { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; } .pics button { border:1px solid var(--line); border-radius:8px; padding:4px; background:none; font-size:11px; line-height:1.3; } .pics button[aria-pressed=true] { border:2px solid var(--accent); padding:3px; font-weight:600; }
@@ -140,6 +141,22 @@ function load(v) {
 }
 // The lists of programs, device numbers, commands, error texts, segments and field names are in a small file of their own, read when one of them is opened.
 const SYS = ['prog', 'dev', 'cmd', 'err', 'seg', 'name'], isSys = () => SYS.includes(st.m);
+// NPL source linked to a routine by nd-lang: only where the label and every word of our compile equal the disk.
+function loadNpl(v) { return cache[v + 'n'] ??= fetch('npl-' + v + '.json').then(r => r.ok ? r.json() : { routines:{} }, () => ({ routines:{} })).then(j => (cache[v + 'n'].ready = j, j)); }
+function nplBlock(v, r, when) {
+  const n = cache[v + 'n']?.ready?.routines[r.segment + '|' + r.start]; if (!n) return '';
+  if (n.kind === 'generated') { setTimeout(() => showSeg(v, n), 0); return '<details open class="npl gen"><summary>NPL made back from the disk words: the whole segment ' + esc(n.seg) + ' (not the original source)</summary><div class="dim">Made by nd-lang from the ' + v + ' disk; ' + esc(n.how) + '. The whole segment is shown in address order; this routine is marked. Scroll anywhere, or jump: <input id="segjump" size="8" placeholder="address"> Lines starting with * are machine instructions NPL cannot write. A click on an address copies its breakpoint.</div><div class="code segall" id="segall" style="max-height:75vh;overflow:auto" data-cond="' + esc(when || bpCond(r)) + '">loading...</div></details>'; }
+  return '<details open class="npl"><summary>NPL source: ' + esc(n.file) + ', lines ' + n.from + '-' + n.to + '</summary><div class="dim">From the version ' + esc(n.src) + ' source in NDInsight. Shown because ' + esc(n.how) + ' with the disk of ' + v + '. Comments are the original ones. A click on a line number copies the breakpoint of its first word.</div><div class="code" data-cond="' + esc(when || bpCond(r)) + '">'
+    + n.lines.map(([no, t, at]) => '<div class="ln" title="' + esc(at.join(' ')) + '"><span class="a" data-at="' + (at[0] || '') + '">' + String(no).padStart(5) + '</span>  ' + esc(t) + '</div>').join('') + '</div></details>';
+}
+// One folder of whole-segment listings per SINTRAN version: npl/<version>/<segment>.json (2026-12-23)
+function loadSeg(v, s) { return cache['seg' + v + '|' + s] ??= fetch('npl/' + v + '/' + s + '.json').then(r => r.json()); }
+async function showSeg(v, n) {
+  const box = document.getElementById('segall'); if (!box) { if ((n.tries = (n.tries || 0) + 1) < 50) setTimeout(() => showSeg(v, n), 100); return; } n.tries = 0; const j = await loadSeg(v, n.seg);
+  box.innerHTML = '<div class="dim">' + j.lines.length + ' lines, ' + j.stars + ' of them * lines</div>' + j.lines.map(([t, at], i) => '<div class="ln" id="sl' + (i + 1) + '"' + (i + 1 >= n.from && i + 1 <= n.to ? ' style="background:var(--hover)"' : '') + '>' + (at ? '<span class="a" data-at="' + at + '">' + at + '</span>' : '<span>      </span>') + '  ' + esc(t) + '</div>').join('');
+  const go = k => { const e = document.getElementById('sl' + k); if (e) box.scrollTop = e.offsetTop - box.offsetTop; }; go(n.from);
+  const inp = document.getElementById('segjump'); if (inp) inp.onchange = () => { const w = parseInt(inp.value, 8); let best = 0; j.lines.forEach(([t, at], i) => { if (at && parseInt(at, 8) <= w) best = i + 1; }); if (best) go(best); };
+}
 function loadSys(v) {
   return cache[v + 's'] ??= fetch('sintran-' + v + '-system.json').then(r => {
     if (!r.ok) throw new Error('The system data file for ' + v + ' could not be read (' + r.status + ').');
@@ -344,6 +361,7 @@ function drawPane(el, d, v, r, diff, when) {
   if (!r.decoded) { el.innerHTML = h + '<div class="note">Not decoded: ' + esc(r.why_not_decoded || 'no reason given') + '</div>'; return; }
   const seg = new Map([...(r.call_targets || []), ...(r.jumps_to_targets || [])].map(x => [x.start, x.segment])), note = new Map(); for (const n of r.notes || []) note.set(n.at, n.what);
   if (r.npl) h += '<details open><summary>NPL</summary><pre>' + esc(r.npl) + '</pre></details>';
+  h += nplBlock(v, r, when);
   if (diff) h += '<div class="dim">' + (diff.size ? 'Marked lines differ between the versions. Moved addresses are not counted, except data words without a name.' : 'No difference found, apart from moved addresses.') + '</div>';
   h += '<div class="code" data-cond="' + esc(when || bpCond(r)) + '">'; let last = null;
   shown(r).forEach((l, i) => {
@@ -382,7 +400,7 @@ async function draw(keepList) {
   $('p2').hidden = !st.c; $('work').className = !st.k ? 'start' : st.c ? 'two' : onlyTable[st.m] ? 'one' : ''; $('start').hidden = !!st.k; $('meta').hidden = false;
   try {
     if (!cache[st.v]) { $('count').textContent = 'Reading the data of ' + st.v + ' ...'; if (!st.k) $('start').innerHTML = '<p>Reading the data of ' + st.v + ' ...</p>'; }
-    const [d, e, s, o] = await Promise.all([load(st.v), st.c ? load(st.c) : null, loadSys(st.v), st.c ? loadSys(st.c) : null]); if (me !== turn) return;
+    const [d, e, s, o] = await Promise.all([load(st.v), st.c ? load(st.c) : null, loadSys(st.v), st.c ? loadSys(st.c) : null, loadNpl(st.v), st.c ? loadNpl(st.c) : null]); if (me !== turn) return;
     if (keepList) document.querySelectorAll('.row').forEach(b => b.setAttribute('aria-current', b.dataset.k === st.k)); else { drawList(d, s, o); document.querySelector('.row[aria-current=true]')?.scrollIntoView({ block:'nearest' }); }
     if (!st.k) return drawStart(d, s);
     if (isSys()) return drawSys(d, s, e, o);
@@ -415,7 +433,7 @@ document.addEventListener('click', e => {
   const q = s => e.target.closest(s), r = q('.row'), l = q('.lk'), m = q('[data-mode]'), c = q('[data-copy]'), a = q('.ln .a'), n = q('[data-next]');
   if (q('.logo')) { e.preventDefault(); st.k = ''; $('search').value = ''; draw(); }
   else if (c) copy(c.dataset.copy);
-  else if (a && getSelection().isCollapsed) { const w = a.closest('.code').dataset.cond, t = hex(a.textContent) + (w ? '  ' + w : ''); copy(t, w ? 'Copied: ' + t : 'Copied: ' + t + '. No condition: the level and page table of this code are not known.'); }
+  else if (a && getSelection().isCollapsed) { const w = a.closest('.code').dataset.cond, t = hex(a.dataset.at || a.textContent) + (w ? '  ' + w : ''); copy(t, w ? 'Copied: ' + t : 'Copied: ' + t + '. No condition: the level and page table of this code are not known.'); }
   else if (n) { const x = [...n.closest('.pane').querySelectorAll('.ln.diff')], i = x.findIndex(y => y.classList.contains('here')); x[i]?.classList.remove('here'); const g = x[(i + 1) % x.length]; g.classList.add('here'); g.scrollIntoView({ block:'center', inline:'nearest' }); }
   else if (r) { st.k = r.dataset.k; draw(true); }
   else if (m) { const w = words(), d = cache[st.v]?.ready; st.m = m.dataset.mode; st.k = ''; if (w.length && d?.lists && !hits(d.lists[st.m], w).length) $('search').value = ''; draw(); }   // the filter stays when the other list has hits for it
