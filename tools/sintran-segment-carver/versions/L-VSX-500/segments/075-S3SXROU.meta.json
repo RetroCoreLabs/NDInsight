@@ -18,18 +18,19 @@
   "segfil": 0
  },
  "load_address": {
-  "oct": "120000",
-  "dec": 40960,
-  "hex": "0xA000"
+  "oct": "0",
+  "dec": 0,
+  "hex": "0x0000"
  },
  "symbol_file": "SYMBOL-1-LIST",
- "confidence": "medium",
+ "confidence": "high",
+ "load_address_note": "load address 0 from the pack segment table (S3ISGT record: base 000000, 40 pages, MADR 567); 120000 came from the manual row of S3SXMK and runs past 177777; the .bin equals 077-S3XROU byte for byte (corrected 2026-12-23)",
  "file": "075-S3SXROU.bin",
  "ghidra": {
   "processor": "ND-100 big-endian 16-bit (word-addressed)",
   "format": "Raw Binary",
-  "base_address_hex": "0xA000",
-  "base_address_oct": "120000",
+  "base_address_hex": "0x0000",
+  "base_address_oct": "0",
   "note": "Load the .bin as-is (big-endian) - do NOT byte-swap for Ghidra. ND-100 is word-addressed: set the base in the word address space. Byte-swap to little-endian ONLY for nd100-dis."
  }
 }

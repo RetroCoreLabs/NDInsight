@@ -922,17 +922,18 @@
    "segnum": 61,
    "segnum_oct": "0075",
    "name": "S3SXROU",
-   "load_address": 40960,
-   "load_address_oct": "120000",
-   "address_range": "120000:177777",
+   "load_address": 0,
+   "load_address_oct": "0",
+   "address_range": "0:117777",
    "pit": 1,
    "description": "Save of XMSG xrouter segment",
    "madr": 567,
    "segle": 40,
    "flag_oct": "000111",
-   "confidence": "medium",
+   "confidence": "high",
    "notes": [
-    "manual#75 name=S3SXMK (used live name)"
+    "manual#75 name=S3SXMK (used live name)",
+    "load address 0 from the pack segment table (S3ISGT record: base 000000, 40 pages, MADR 567); 120000 came from the manual row of S3SXMK and runs past 177777; the .bin equals 077-S3XROU byte for byte (corrected 2026-12-23)"
    ]
   },
   {

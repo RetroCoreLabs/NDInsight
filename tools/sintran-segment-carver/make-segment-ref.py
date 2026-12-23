@@ -24,7 +24,7 @@ import json, os, re, subprocess, struct, hashlib, sys, glob, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SYMROOT = os.path.normpath(os.path.join(HERE, "..", "..", "SINTRAN", "NPL-SOURCE", "SYMBOLS"))
-VER2SYM = {"K-VSX-500": "K03", "L-VSX-500": "L07", "M-VSX-500": "M06"}
+VER2SYM = {"K-VSX-500": "K05", "L-VSX-500": "L07", "M-VSX-500": "M06"}
 
 
 def load_symbols(symdir, wanted):

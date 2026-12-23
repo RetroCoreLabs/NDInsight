@@ -33,6 +33,16 @@ This effort is **separate** from the live SCSI-mount debugging, which lives in
 
 ## 0a. Tooling / regeneration log
 
+**2026-12-23 - 075-S3SXROU load address corrected from 120000 to 0; its segments-ref regenerated.**
+POISONED PRIOR: the carve gave 075 the load address 120000. It came from the manual row of
+S3SXMK (note "manual#75 name=S3SXMK (used live name)" in `segment-facts.json`), and with 40 pages
+it runs past 177777. The pack's own segment table (S3ISGT record) gives base 000000, 40 pages,
+MADR 567. `075-S3SXROU.bin` equals `077-S3XROU.bin` byte for byte (077 base 0), and at base 0 the
+new-planc NPL decompiler reproduces all 40,960 words. Changed: `segments/075-S3SXROU.meta.json`,
+`segments/manifest.json`, `segments/README.md`, `segment-facts.json`; then
+`python3 make-segment-ref.py L-VSX-500 075-S3SXROU` (the .asm body now equals 077's).
+Not checked here: the 074/076 rows also moved from 102000 to 120000 in `json-discrepancies.txt`.
+
 **2026-07-31 - nd100-dis missing-offset bug fixed; ALL L07 segments-ref regenerated.**
 `nd100-dis` was dropping the displacement operand of the post-indexed load/store forms
 `LDATX / LDXTX / LDDTX / LDBTX / STATX / STZTX / STDTX` (e.g. word `143330` printed as bare

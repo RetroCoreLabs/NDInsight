@@ -107,7 +107,7 @@ generation** (segment 30 = the ND-500 monitor), not detected from the code.
 | 072 | S3SDMWD | nd100-data | 2000 | 4 | 8192 | 667 | 0 | 1 | high | [bin](072-S3SDMWD.bin) | — | Save of disk mirroring WD segment |
 | 073 | S3IDMWD | nd100-data | 2000 | 4 | 8192 | 1620 | 0 | 1 | medium | [bin](073-S3IDMWD.bin) | — | Image of disk mirroring WD segment |
 | 074 | S3SXMK | nd100-data | 120000 | 24 | 49152 | 543 | 0 | 1 | medium | [bin](074-S3SXMK.bin) | — | Save of XMSG kernel |
-| 075 | S3SXROU | nd100-data | 120000 | 40 | 81920 | 567 | 0 | 1 | medium | [bin](075-S3SXROU.bin) | — | Save of XMSG kernel |
+| 075 | S3SXROU | nd100-data | 0 | 40 | 81920 | 567 | 0 | 1 | high | [bin](075-S3SXROU.bin) | — | Save of XMSG kernel |
 | 076 | S3XMK | nd100-code | 120000 | 24 | 49152 | 1496 | 0 | 2 | high | [bin](076-S3XMK.bin) | — | XMSG kernel |
 | 077 | S3XROU | nd100-code | 0 | 40 | 81920 | 1520 | 0 | 2 | high | [bin](077-S3XROU.bin) | — | XMSG xrouter segment |
 | 100 | S3SDNAM | nd100-data | 164000 | 6 | 12288 | 661 | 0 | 1 | high | [bin](100-S3SDNAM.bin) | — | Save of device name table |
