@@ -61,17 +61,10 @@ All [I]:
   segment is one 128 Kbyte area, 200B if it is two (one for instructions, one for data), plus
   any high flag bits of SEGLE [OPEN].
 - The same A for every call, and the same for SIMULA on the same terminal.
-- D and T changed (from the words at ,B 13 and ,B 11); X changed (it held the segment-table
-  address on the way, then swapped with A: X ends with the value A had before, the segment-table
-  address +3 is lost) [V for X's last value: X := old A at 051465].
-  - X: A had BC1SE*8+SEGST before the swap at 051461; after LDXTX and the second swap X holds
-    the address word that LDXTX loaded over: so X = the loaded word's former X, i.e. the
-    segment-table word address (BC1SE*8+SEGST) is NOT what ends in X. X ends equal to A's value
-    just before 051465, which is the work-area constant 144200B? No: see the note below.
-
-Note on X, worked through: at 051461 A and X swap (X = table address, A = caller's X). LDXTX
-loads X with SEGLE. At 051465 X and A swap again: A = SEGLE, X = the caller's X. So X comes back
-as it was loaded [V]. The prediction is: X unchanged, A = SEGLE, D = ,B 13, T = ,B 11.
+- X comes back as it was loaded: at 051461 A and X swap (X = table address, A = the caller's X),
+  LDXTX loads X with SEGLE, and at 051465 they swap again (A = SEGLE, X = the caller's X) [V, by
+  the code].
+- D = the word at ,B 13 and T = the word at ,B 11 of the caller's B; what those are is [OPEN].
 
 ## For ndmonlib (not changed here)
 
