@@ -1,0 +1,31 @@
+# COPY-FILE (S3FS 126312): which files stay open on a failure
+
+COPY-FILE is run by S3FS at 126312. That address comes from the L07 command table, by way of FILSYS 016561. The pointer words at 126470-126513 resolve, with FILSYS-SYMBOLS and SYMBOL-1-LIST, to SPUSH, CLPAR, XLOCK, REMCH, FOPEN, XUNLO, SBLSZ, CPFIL, FCLOS, SPOP, OUTRC and OUTST. All addresses are octal.
+
+## The main path [V]
+
+1. 126317-126335: CLPAR reads parameter 1 (the destination) and then parameter 2 (the source).
+2. 126336: XLOCK on the open-file lock (OFLCK).
+3. 126340-126351: REMCH on the destination name, then FOPEN with T=1. T=23B is used on REMCH's other return. The destination file number goes to ,B103.
+4. 126352-126363: REMCH on the source name, then FOPEN with T=0. T=22B is used on REMCH's other return. The source file number goes to ,B102.
+5. 126364: XUNLO, which releases the lock.
+6. 126366-126375: SBLSZ on the source (,B102), then SBLSZ on the destination (,B103).
+7. 126376: CPFIL (A = source, T = destination), which does the copy.
+8. 126402-126416: XLOCK, FCLOS of the source, FCLOS of the destination, XUNLO, skip return, then SPOP.
+
+## The failure paths [V]
+
+| Fails at | Goes to | Closes |
+|---|---|---|
+| CLPAR of either parameter | 126417 / 126421 | nothing is open yet |
+| FOPEN of the destination | 126436: XUNLO, then the error report | nothing is open |
+| FOPEN of the source | 126457: FCLOS of the destination, then 126436 | the destination |
+| SBLSZ of the source | 126417: the error report | **nothing: both files stay open** |
+| SBLSZ of the destination | 126421: the error report | **nothing: both files stay open** |
+| CPFIL | 126443: XLOCK, FCLOS of both, XUNLO | both |
+
+## Applied to `COPY-FILE TERMINAL,<file>` (boot 16)
+
+- [V] The destination TERMINAL is opened with T=1, and the source file is opened with T=0, that is for read.
+- [I] TERMINAL is not a mass-storage file, so SBLSZ of the destination fails. The code takes 126421, and neither file is closed. This fits boot 16: after the COPY-FILE, FILE-STATISTICS shows the TEMP file "OPENED FOR READ" and the next LIST-USERS says FILE ALREADY OPEN. NOT VALIDATED: that SBLSZ is the routine that gives "NOT MASS STORAGE FILE" (its body was not read here), and that the 126421 report prints the destination name ("TERMINAL").
+- Prediction for the lane-2 check: after `COPY-FILE TERMINAL,QLU:TEMP`, LIST-OPEN-FILES shows QLU:TEMP open for read. [OPEN] Whether a second entry for TERMINAL appears, open for write, depends on what FOPEN of TERMINAL returns. That was not read.
