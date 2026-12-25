@@ -113,3 +113,18 @@ All addresses are in 006-S3FS. The names come from FILSYS-SYMBOLS.
 3. [I, from 1 and 2] So function 1 **returns the same way as the measured function 0**, since the return comes from the shared path. Function 0's measured form, which sintranx already gives: P+1, A = 0, and READWORDS := the word count. For function 1 that means: write MAXWORDS words from CORAD to the file at its current position, P+1, A = 0, and very probably READWORDS := MAXWORDS. Errors come back at P+1 with A = the code: 132B (no such open file), 133B, 125B or 126B (access), 174B.
 4. [OPEN] Where READWORDS is written, and the write position after a SetStartByte on the scratch file. The rest of WFILE (102207-102312, the transfer and the position update) is not followed. MON lane low's lane-2 measurement of SORT-MERGE #177 (READWORDS at 214B, then the scratch file's first block) decides 3 and 4. Build only after that.
 5. For SORT-MERGE: 100B is the scratch file, opened for read and write at login, so none of the access errors apply. Expected: the 11 words "PEAR APPLE FIG BANANA" land at byte 0 of the scratch file (after #175 SetStartByte 100B to 0).
+
+## Lane 2, boot 28: probe M144S on the scratch file 100B (MON lane low; transcript WSL `~/mlow-keep/b28-transcript.txt` lines 120-124, read by lane 7)
+
+```
+000001:N 000000 052525S 000000 000026S 000000 000026
+000002:N 000000 000013S 000000 000026 040502 041504 042506 043510 023400 000000 000000 000000
+```
+
+READWORDS (PARA2) was set to 052525 before each 144B call.
+
+- [V] Row 1. 74B sets the pointer to 0. Then **144B FUNC 1 with 13B words returns P+1 with A = 0, and READWORDS keeps 052525**: a write does not write READWORDS. After it, 75B gives skip with A = 0 and D = 26 (the byte pointer is 22, which is 11 words), and 62B gives skip with A = 0 and D = 26.
+- [V] Row 2. 74B sets the pointer to 0. Then **144B FUNC 0 with 13B words returns P+1 with A = 0 and READWORDS = 13B**. After it, 75B gives D = 26. The buffer holds the written words ("ABCDEFGH'" and zeros).
+- **Correction:** step 3 of "Function 1 carved further" said READWORDS is "very probably" set to MAXWORDS. That was wrong. Function 1 leaves READWORDS alone. The P+1 / A = 0 return and the write at the current byte pointer, which moves on by 2 * MAXWORDS bytes, are as predicted.
+- To build function 1 on an open file: write MAXWORDS words from CORAD at the current byte pointer, move the pointer on by 2 * MAXWORDS, grow the byte count if the write goes past it, return P+1 with A = 0, and do not write READWORDS.
+- [OPEN] Error codes on refusal, a write that ends past the file's pages, and READWORDS on an error, were not measured.
