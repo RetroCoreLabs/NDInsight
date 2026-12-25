@@ -91,3 +91,13 @@ M123A, already queued, checks these.
 - [V] Both calls take the normal return with **A = -1**. This confirms the prediction above: a normal return, and the program goes on (the 71B and 3B calls follow).
 - [OPEN] Which A = -1 case it is. It could be an unknown device, a number in 100B-177B, the ring test, or BRESE refusing. The device number (list word 0, at 327B) is not in the trace. A lane-2 row that reads 327B-331B at the call would settle it.
 - [I] 71B is entered with A = 177777, which is the second 122B's answer. So the code from 0432 to 0433 does not load A. That stretch was not read.
+
+## Lane 2, boot 29: SERVER-ADM's list (MON lane low's dump; read by lane 7 from WSL `~/mlow-keep/b29-dump122.bin`, D space, and `b29-emulator.err` lines 13017-13020)
+
+- [V] At the first 122B (P=000424) the list at 327B holds **{000001, 000000, 000000}**: device 1, the input part, and do not wait. The next words, 332B-333B, are 000000 and 000014. The second call (P=000431) uses the same list with word 1 set to 1, the output part, per the code at 0424 above (not dumped there).
+- [V] Both calls again return P+1 with A = 177777.
+- So the -1 is not the "100B-177B" case and not "no such device": device 1 is the program's own terminal (logical device 1), and it ran from the console in this boot. Of the cases in the carve above, two are left:
+  - (a) the privilege test at 037111-037124, where data field word 3 AND 3 is compared with the caller's frame word 17 AND 3;
+  - (b) BRESE 010563 giving a result below 0 with the wait flag 0, which makes A = that result.
+- [I] (b) fits best. The terminal is already reserved, by the terminal's own background program, so a reserve with no wait gives -1. NOT VALIDATED: BRESE's body and the data field words were not read.
+- For sintranx: 122B on device 1 with wait 0, for the input and for the output part, returns P+1 with A = -1 on real SINTRAN.
