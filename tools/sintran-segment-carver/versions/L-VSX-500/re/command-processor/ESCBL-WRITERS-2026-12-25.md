@@ -306,6 +306,28 @@ Block order is P X T A D L STS B, so L is ESCBL+5 (144335) and B is ESCBL+7 (144
 Reading [I]: the L and B that GRAFS sets out with on lane 2 are a leftover from whatever last saved the block
 on the pack, not a value SINTRAN sets at the start.
 
+## Side carve: what the :PROG loader does with a page-index hole (KALENDER, 2026-12-25)
+
+KALENDER.PROG (user NO-GA, on `SMD0-L.IMG` and in the test root) has zero page-index entries (holes) at file pages
+3, 5, 12, 14; its entry code (137650) is in hole page 5 [V, ndfs-py `get_file_blocks`].
+
+Resident L07 code read:
+- READ, 013667-013672: the bank-1 check (`LDD ,X 2`, `SKP IF DD MGRE SA`, else `JMP` 013766, `LDA` 014027 = 325B
+  WRONG FORMAT).
+- READ, 013673 `JPL I` through 014016 = **002063**, and 013732 the same: the loader's transfer routine.
+- READ, 002063-002146 (symbols `EPWDE=002063`, `EPWUP=002064`): it sets PCR, switches the alternative page table on
+  around `EXR SD` (002116 and 002134) and off after, and takes the error exit on `JAF`. `EXR SD` runs the instruction
+  in D. The pool words at 013625/013626 are `MON 117` (RFILE, read from file) and `MON 120` (WFILE) [V].
+  So the pages come in with a **MON 117 read** into the program's page table [I for "D holds the MON 117 word"].
+- READ, 013767-013774: after the transfer, `SAT 22` / `SKP IF DA EQL ST`: if the error is 22B (NO SUCH PAGE), A :=
+  word 014030 = 000310, and it goes to `MON 64` (013721) to print the message. Other errors go to 013775.
+- NOT READ: what MON 117 returns for a hole page (that is in the file system, S3FS); what message 310B is.
+
+Prediction for the SMD0-L row [I, NOT VALIDATED]: if RFILE answers a hole page with error 22B, SINTRAN does not
+start KALENDER and prints the message for 310B; sintranx loads the hole as zeros and starts it (ERROR 24 AT
+140351). nd100x's own note for an empty :PROG says lane 2 printed NO SUCH PAGE (22B), which does not fit the 22B to
+310B swap above, so that branch may be on another path. The SMD0-L boot decides.
+
 ## Related pages
 
 - `../CARVE-ANSWER-LOAD-BINARY-START-STATE-2026-12-25.md` (the reader: LOAD, RCOM, the start)
