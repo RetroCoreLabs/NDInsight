@@ -91,3 +91,25 @@ Log: WSL `~/mlow-keep/SORT-MERGE-20261225-142125-T37-1.LOG` (md5 469eaed94f7b77e
 - [V bytes, above] On L07, 100B is inside 100B-177B and FUNC 1 is allowed, so this call goes to **WFILE** (102132). It does not give 201B.
 - [I] Expected on real SINTRAN: 11 words are written to the scratch file at its current position (after the SetStartByte call #175 on 100B, byte 0). A = 0, and READWORDS is probably set to 13B, as function 0 does here.
 - [OPEN] Still not followed: the return (P+1 or a skip), whether READWORDS is written for a write, and what the scratch file holds afterwards. To settle it, MON lane low runs the same SORT on lane 2, then reads 214B and the first block of the scratch file after #177. See COBOL-WRITE-PREDICTION.md for the same open points.
+
+## Function 1 carved further, for building it (lane 7, 2026-12-25)
+
+All addresses are in 006-S3FS. The names come from FILSYS-SYMBOLS.
+
+1. [V] **Functions 0 and 1 share every step up to the file routine.** 026455-026465 stores RFILE (102130) or WFILE (102132) in ,B 30 and nothing else differs. From 026607 on the code is the same for both:
+   - the open-file lookup through LOGPH 010376;
+   - the checks on file words 7 and 3, with errors 132B and 133B going to 026555 `STA ,B 12`;
+   - the queue and message code from 026716 (MOVEW at 026750 and 027031, COMEN 027056).
+2. [V] **RFILE and WFILE are one routine with two entry points:**
+   - 102130 `BSET ZRO SSK` (K := 0, read);
+   - 102132 `BSET ONE SSK` (K := 1, write).
+
+   Both go on at 102133. Inside, K changes only:
+   - which register gives the file entry (102152-102156);
+   - the code pair for "no such file": 125B, 126B or 132B at 102162-102171;
+   - the code at 102202-102206 when file word 3 bit 15 is set. A write gets 125B there and a read gets 126B; the meaning of that bit is [I].
+
+   The checks with no K test: word 3 bit 14 set gives 133B (102173-102177).
+3. [I, from 1 and 2] So function 1 **returns the same way as the measured function 0**, since the return comes from the shared path. Function 0's measured form, which sintranx already gives: P+1, A = 0, and READWORDS := the word count. For function 1 that means: write MAXWORDS words from CORAD to the file at its current position, P+1, A = 0, and very probably READWORDS := MAXWORDS. Errors come back at P+1 with A = the code: 132B (no such open file), 133B, 125B or 126B (access), 174B.
+4. [OPEN] Where READWORDS is written, and the write position after a SetStartByte on the scratch file. The rest of WFILE (102207-102312, the transfer and the position update) is not followed. MON lane low's lane-2 measurement of SORT-MERGE #177 (READWORDS at 214B, then the scratch file's first block) decides 3 and 4. Build only after that.
+5. For SORT-MERGE: 100B is the scratch file, opened for read and write at login, so none of the access errors apply. Expected: the 11 words "PEAR APPLE FIG BANANA" land at byte 0 of the scratch file (after #175 SetStartByte 100B to 0).
