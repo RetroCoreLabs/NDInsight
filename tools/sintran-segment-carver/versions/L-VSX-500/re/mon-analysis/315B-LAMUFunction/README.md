@@ -145,3 +145,16 @@ Built from the reading above. Nothing new was measured.
   2. RCOL with logical page 100B: the last page is 100B + 1 - 1 = 100B, which is inside 100B-277B. One access-table entry of the calling RT program gets {LAMU number, 100B}, in the first free slot. If that LAMU is already connected, nothing is written and A = 0.
   3. No page table is written by the call. Per the NPL source of SLAMU, logical page 100B (page table 1, page 0) gets {protection, physical page} the next time the program's segments are set up. NOT VALIDATED: whether the way back from MON 315B does that.
 - Errors to expect if the prediction fails: 272B (the entry is in use), 275B (no free access slot), 302B (overlap with an LAMU already connected at page 100B), and 12B/26B/25B from the MON 61 error path.
+
+## MON 61 function 5: which physical pages it gives (S3IRPIT 100652, added 2026-12-25)
+
+[V] The path: FIXC5 076540 checks the function code (,B 20) and then goes on through 076603 to 077557. At 077575 `RADD SA DP` adds the function number (,B 26) to P, so function 5 lands on 077603, `JMP I` 077660 = **100652**.
+
+The parameters are the four cells RCRS fills: ,B 21 the pages (Para3, here 1), ,B 22 the lowest page (100B), ,B 23 the highest (177777B).
+
+- [V] Pages 0 gives error 3. If lowest + pages - 1 is above the highest, error 3. There is a call at 101034 that was not read.
+- [V] 100670-100701: it finds a free two-word slot in a table (word 0 = 0). With none free, error 2. The slot goes to ,B 40.
+- [V] A lowest page of 0 is treated as 1. The top is min(highest, the word the pointer at 101040 names, 004162) [I: the last physical page of memory]. If the run does not fit below the top, error 1.
+- [V] 100740-101002: first fit. It walks physical pages from the lowest page upward, 4 words per page in a table read with LDATX (T from the pointer at 101042). A page is in use when word 2 AND 76B is not 0. It counts free pages in a row and starts again after each page in use. When the count reaches the number of pages asked for, it records the run in the slot (101015-101024) and returns the **first page of the run** in A (,B 12 := ,B 32), with a skip return. Running past the top gives A = 0 [I: an error of 0, not checked].
+- So for 1 page it returns **the lowest physical page at or above 100B whose word 2 AND 76B is 0**.
+- [I] Lane 2's MPAR asked for 6 pages and got 500B. That is the first run of 6 free pages, so a single free page can sit lower. If MPAR's run is still held, pages 500B-505B are not free. NOT VALIDATED: the memory state in boot 21, so the exact page cannot be given from the code. It will be 500B or lower, unless the pages below 500B are all in use and 500B itself is taken.
