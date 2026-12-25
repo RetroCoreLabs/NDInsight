@@ -54,3 +54,11 @@ DEUFI 155466, LIFIL 155476 (LIST-FILES) and FILST 155500 (FILE-STATISTICS) share
     a user other than SYSTEM.
 - **Why the :TEMP file was not listed:** [OPEN]. The loop tests word 26 bit 15 (155762) and compares the name
   (155772), but these tests were not decoded.
+
+## TUSSY 053047: who is asked "MANUAL CHECK?" (added 2026-12-25)
+
+- [V] TUSSY calls GSYSI 055540. On success it compares GSYSI's answer (in T) with the word at CUSER (146274). If they are equal it takes the skip return (053061), so DEUFI asks no question and checks each file.
+- [V] If they differ, it calls GDIRA 030225 and tests bit 11 (`BSKP ZRO 130`) of word 0 of the entry GDIRA returns. Bit clear: skip return. Bit set: A=25B and a normal return, so DEUFI reads the "MANUAL CHECK?" answer.
+- [V] If GSYSI fails, A=147B or A=47B goes to the 053061 skip return. Any other error goes back through GDIRA (053064).
+- [I] GSYSI gives the user index of SYSTEM, so a caller logged in as SYSTEM gets no "MANUAL CHECK?" question. NOT VALIDATED: what GSYSI and the bit-11 word stand for.
+- Prediction for M317D as SYSTEM [I]: no MANUAL CHECK? question, and every file is asked about one at a time ("FILE nnn" and the name, then Y or N).

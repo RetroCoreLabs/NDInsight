@@ -29,3 +29,9 @@ COPY-FILE is run by S3FS at 126312. That address comes from the L07 command tabl
 - [V] The destination TERMINAL is opened with T=1, and the source file is opened with T=0, that is for read.
 - [I] TERMINAL is not a mass-storage file, so SBLSZ of the destination fails. The code takes 126421, and neither file is closed. This fits boot 16: after the COPY-FILE, FILE-STATISTICS shows the TEMP file "OPENED FOR READ" and the next LIST-USERS says FILE ALREADY OPEN. NOT VALIDATED: that SBLSZ is the routine that gives "NOT MASS STORAGE FILE" (its body was not read here), and that the 126421 report prints the destination name ("TERMINAL").
 - Prediction for the lane-2 check: after `COPY-FILE TERMINAL,QLU:TEMP`, LIST-OPEN-FILES shows QLU:TEMP open for read. [OPEN] Whether a second entry for TERMINAL appears, open for write, depends on what FOPEN of TERMINAL returns. That was not read.
+
+## SBLSZ gives the NOT MASS STORAGE FILE error (added 2026-12-25)
+
+- [V] SBLSZ (S3FS 072351) looks up the open-file entry. With no open file it sets A=132B (072363). It then tests word 3 of the entry (072370 `BSKP ZRO 160`), and when that test fails it sets **A=133B** (072373) and takes the error exit.
+- [V] The manual's error table (Monitor Calls, ND-860228) lists 133B as "Not mass storage file".
+- [I] For TERMINAL, word 3 is the one that fails the mass-storage test. The bit itself was not decoded.
