@@ -182,6 +182,36 @@ has different words [I]. [OPEN]
 - Next: at `LOAD`'s 071036, read level 1's page-50 frame, then watch that physical frame from boot,
   checking first that it is the same frame in the new boot.
 
+## The set is on the base pack's disc (2026-12-25)
+
+[V], read in `ND5000.IMG` (read only), word-aligned, both byte orders:
+- Only one copy, big-endian, at byte 5BF1B0 hex = disc page 2942, words 330-337:
+  `105151 000024 000001 000000 000124 001027 000044 000201`. That is the whole block, P to B, at ESCBL's own offset in
+  its page. Word 327 of the same page is `144000`. P `105151` is the P word seen at `LOAD`'s 071036 in run 5.
+- NDFS object: `(SYSTEM)SEGFIL0:DATA`, page 2814 of its 10000 (the file starts at disc page 128).
+- No segment in the pack's table (`ndtool --segments -v`, 87 entries, MADR to MADR+pages) covers SEGFIL0
+  page 2814. S3ERRS, the only one loaded at 144000, has zeros at word 330. So the page lies outside every
+  listed segment; that it is swap space is [I], not checked against SINTRAN's swap table.
+- GRAFS.BPUN, DB-GRAFS.BPUN, MAIN-GRAFS.BPUN: no copy of the set.
+
+## How a :BPUN start sets level 1's registers: what is read
+
+| Step | Code | Mark |
+|---|---|---|
+| `LOAD` writes ESCBL+0 (P) | S3CP 071035-071036 | READ (`../CARVE-ANSWER-LOAD-BINARY-START-STATE-2026-12-25.md`) |
+| `LOAD` clears ESCBL+6 bit 0 (PTM) | 071037-071041 | READ (same page) |
+| `RCOM` writes ESCBL+0 and STS bit 0 from `BACTP` | 014220 on | READ, but `LOAD` does not go through it (measurement 1) |
+| `STUSE`, `MSTUS`: `XSETU` sets PCR from `BACTP`, `LDX ESCBL`, `LRB` loads all 8 words | 014121, 032640-032643, 013571 | READ |
+| X, T, A, D, L, B | none on this path | READ: nothing on the path above writes them |
+| ESCAPE / log-in save: `ESCOP` `SRB` of its own registers | 002175 | READ, and measured at PIL 1 |
+| `XJABO` 002210/002216, `EDINB` 013116, `MENTR` 017061, copier 027104-027106 | | READ as writers; none ran between `SET-TERMINAL-TYPE` and 071036 (run 5) |
+| What brings the page with the old set into memory after log-in (swap-in, `IOX 1545` at 075706 seen in run 7) | | NOT READ |
+| Whether log-in or ESCAPE clears X..B on another path | | NOT READ beyond the writers above; none found that clears |
+
+So a :BPUN start writes only P and the PTM bit, sets PCR from `BACTP`, and takes X, T, A, D, L, status and B from
+whatever ESCBL holds in the page in memory. On lane 2 that was the copy that came from the disc [V for the
+words; that it came by a swap-in is I, NOT VALIDATED].
+
 ## Related pages
 
 - `../CARVE-ANSWER-LOAD-BINARY-START-STATE-2026-12-25.md` (the reader: LOAD, RCOM, the start)
