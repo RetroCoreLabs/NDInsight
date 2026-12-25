@@ -73,3 +73,30 @@ If lane 2 moves on, the answers that matter, in order:
 3. what 1B answers on 101B after its last byte.
 With the debugger: a breakpoint at 137522 (the MON 1) with T=101B. Count the calls and record
 A and the return of the first one after the end of the file.
+
+## Correction, 2026-12-25: the loop builds a page index of the file
+
+The application lane counted 308 LF bytes in the file, so "fewer than 25 LF in the file" was
+wrong. Read again in SPILL-48:PROG [V bytes; the meaning is I]:
+
+- **Outer loop** (133712-133763): for page i = 0, 1, ... while i is below the word at ,B -162
+  (loaded through ,B -163 at 133705):
+  - first it calls the 75B (GetStartByte) wrapper at 137446 and keeps the byte pointer in a table
+    entry at ,B -160 = 2*i + base;
+  - then it runs the inner loop.
+- **Inner loop** (133723-133755): it reads bytes with 1B until it has counted 30B (24) LF bytes;
+  the counter starts at 1 and stops at 31B.
+
+So each pass records where one 24-line page starts and skips 24 lines.
+
+The log has 13 75B calls [V, counted]. 308 LF bytes make 12 full pages of 24 lines plus 20
+lines. The 13th inner loop (the 13th page) reaches the end of the file before its 24th LF, and from
+then on it gets 3B for ever.
+
+What the program would need to move on is one of these [OPEN]:
+- the page count at ,B -162 being 13 or less: where that number comes from was not read;
+- the call mechanism stepping in on the error. Calls go through a run-time routine (pointer
+  133767 = 137650), and whether it tests the error word ,B -172 after a call and jumps to an
+  end-of-file label was not read.
+
+If neither holds, real SINTRAN loops in the same place.
