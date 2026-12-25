@@ -57,3 +57,11 @@ OUTRC "USER "   DECIM <user index>   OUTRC " : "   OUTST <directory name>   OUTR
 ## (4) Program or @ prompt
 
 LIUSE makes no test of how it was called [V]. Any difference comes from the 317B/70B path in front of it [OPEN].
+
+## Why boot 16 said FILE ALREADY OPEN and boot 20 did not (added 2026-12-25)
+
+These are the MON lane low transcripts of boots 16 and 20.
+
+- [V] Boot 16: the first LIST-USERS wrote 26 bytes to TEMP-FILE-1D:TEMP, and FILE-STATISTICS then showed "OPENED 1 TIME" with no read date. Next came `COPY-FILE TERMINAL,(SYSTEM)TEMP-FILE-1D:TEMP`, which failed with "NOT MASS STORAGE FILE". The second LIST-USERS gave FILE ALREADY OPEN. FILE-STATISTICS straight after it showed "OPENED 2 TIMES" and "OPENED FOR READ 09.34.50", with the bytes unchanged.
+- [V] Boot 20 has no COPY-FILE between its two LIST-USERS runs. There the second run opened LU1:SYMB again and emptied it (0 bytes).
+- [I] The read open belongs to the failed COPY-FILE. COPY-FILE takes the destination first and the source second, so it opened the TEMP file (the source) for read and failed on TERMINAL (the destination) without closing it. LIST-USERS' write open (COLFI, FOPEN T=0) then found the file open on this terminal. So the difference comes from the session state, not from the file type (:TEMP or :SYMB) and not from CLOUT. NOT VALIDATED: the COPY-FILE code path that leaves the source open, and whether the file was still open, rather than only counted, when LIST-USERS ran.
