@@ -176,3 +176,13 @@ The parameters are the four cells RCRS fills: ,B 21 the pages (Para3, here 1), ,
   
   A lane-2 check: run the same call with Para4 = 200B (page table 2) or 272B, as MPAR did, which came back normally.
 - What this means for XBU0001R [I]: Para4 100B is only safe when the caller's code is not on logical page 100B (its page table 1, page 0). So the outcome depends on where the caller runs, not on who it is.
+
+### SLAMU's fields and the protection (added 2026-12-25, after MON lane high's trace)
+
+- [V] Boot 21 trace (MON lane high, `b21-emulator.err` 63715-63718): 315B took the skip with A = 0. MON 61 gave A = 577B, which is RCRS's physical page, and T = 11B. Right after that came ERROR 31 at P = 13, the return address.
+- [V] SYMBOL-1-LIST: LMPP = 0, LMNP = 10B, LMPR = 20B. These are the displacement codes of LDATX/LDXTX (bits 3-5 hold the displacement), so the fields are **word 0 = first physical page, word 1 = pages, word 2 = protection**. That matches RCRS's words exactly. The protection is the 140000B that RCRS writes, with bit 0 then set by function 12B (065561): **140001B**.
+- [V] ND-100 manual: bits 15/14/13 = WPM/RPM/FPM. So 140001B gives write and read, **no fetch**, and ring 0 (bits 9-10). As SLAMU writes it, it is the high word of the page-table double word, with the physical page as the low word.
+- [V NPL source] SLAMU writes `AD=:PTBG0(X)` in steps of 2 from X = D + X up to L. That is, from the access slot's first logical page D, one double word per page. The way the index is formed (`X:=D+X` just after X held the protection word) is not clear from the source. **Which page-table slot logical page 100B lands on is [OPEN].** The earlier reading "100B-177B is table 1" was from the source comment on PTBG0, not proven.
+- [V] In 025-S3IRPIT the only pointer to these routines is a pointer to 1CLAM (035077) at 064767. The NPL comment calls 1CLAM "started from MON LAMU", and it runs with K = 1, which clears pages. No JPL to that pointer was found. No pointer to SLAMU (035103) is in the 315B code. So **315B itself does not set the pages** [V for the pointer search]. SLAMU runs when a program's segments are set up (034307).
+- [I] The fault at the return address fits these facts: the program's segments are set up again on the way back (SLAMU runs), the new LAMU page with no fetch permit is entered over the page the program executes from, and the next fetch faults. NOT VALIDATED: what sets the segments up again after 315B, and the slot index.
+- A lane-2 test that separates the cases: the same call with Para4 = 200B, then 272B (MPAR's value, which came back). If 200B also faults, logical page numbers do not map as the source comment says.
