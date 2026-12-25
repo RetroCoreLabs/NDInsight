@@ -54,3 +54,44 @@ All class words are 0. LIST-SYSTEMS 2 3 on CONNECT-TO's segment matches the Syst
 - The writers (DUMP-REENTRANT 046114 REEDU, DEFINE-REENTRANT-PROGRAM 046104 CTRTI, DELETE-REENTRANT) and how
   segment 3 is written back to SEGFIL0 after a change.
 - The ND-500 standard-domain records (word 1 = 177777): none on this pack.
+
+## The table's two pointers [V]
+
+- Word 044000 = the next free record (on this pack 044062, which holds the end marker 177777).
+- Word 044001 = the next free name address (on this pack 044571). The name area ends at 045503, where the class
+  table starts: the space check at 046316-046325 compares the name's length in words with 045503 - M[044001].
+
+## The commands that change it (S3CP, carve 2026-12-25)
+
+DUMP-REENTRANT (046114), DUMP-PROGRAM-REENTRANT (046110) and DEFINE-REENTRANT-PROGRAM (046104) share one body.
+Each sets a kind in B-173: 0, 1 and 2. Kind 3 also exists, tested at 046122; who sets it is [OPEN]. [V]
+
+| Step | Code | What happens |
+|---|---|---|
+| name | 046127-046175 | the name is read from the command line until `'` |
+| duplicate | 046306-046315 | ABLOO looks the name up in 044002; found -> an error message (046537), nothing changes [V code; I which text] |
+| space | 046316-046325 | too little name space -> error [V] |
+| name copy | 046326-046350 | the name is copied to M[044001] on, and B-171 := its address [V] |
+| record | 046405-046467, X := M[044000] | by kind [V]: |
+| | kind 0 (DUMP-REENTRANT) | word 2 := start, word 3 := restart (both from the command); word 1 := the segment the routine at 046546 gives back; 0 -> error |
+| | kind 1 (DUMP-PROGRAM-REENTRANT) | the routine at 046547 gives A, T, D: word 1 := A (the segment), word 2 := T, word 3 := D (start and restart; I: from the :PROG header, as lane 2 measured) |
+| | kind 2 (DEFINE-REENTRANT-PROGRAM) | word 1 := the named segment (B-172), word 2 := start, word 3 := restart, no loading |
+| | kind 3 | word 1 := 177777, word 2 := B-170 (I: an ND-500 standard domain) |
+| class | 046470-046474 | the class word 045503 + entry number := 0 [V] |
+| close | 046476-046510 | word 0 := the name address; 177777 at the next record (the new end marker); M[044000] += 4; M[044001] := the next free name address [V] |
+| write back | 046511-046512 | **`MON 164` (WSEG, SaveSegment)**: "all pages in physical memory which have been changed are written back to the disk" (manual). A = 145703 is its parameter address [V]; that the word holds 3 at run time is [I]: the pack copy holds 0 |
+
+DELETE-REENTRANT (046615, DLREE) [V code; meaning I where marked]:
+- MON 167 first, then ABLOO finds the record. Not found, or word 1 = 177777 (an ND-500 domain) -> an error message.
+- 045617 counts the records that use the same segment. 045647 removes the record by moving every later record
+  down 4 words, up to the end marker. So the table stays packed, with no empty slots left behind.
+- If no other record uses the segment, the routine at 071332 is called with the segment [I: this clears the
+  segment, as the manual says DELETE-REENTRANT does].
+- Then `MON 164` with the same parameter 145703, as in the dump.
+- Whether the name text is also packed down: [OPEN]. The copy after 046766 moves bytes up to a `'`.
+
+### For sintranx [I from the above]
+
+Changing the table = editing words 014000-014001 and the records from 014002 of segment 3, then writing the
+changed pages back to that segment's place on SEGFIL0 (page 1408 on this pack). A new entry goes where the end
+marker was; a deletion packs the records down.
