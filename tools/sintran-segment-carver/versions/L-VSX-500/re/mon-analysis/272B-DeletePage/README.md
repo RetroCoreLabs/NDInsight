@@ -124,3 +124,12 @@ fall-through, and confirm P lands on `DELPG = 110472B`.
 
 Method: [../../../../../EXTRACTING-RESIDENT-CODE.md](../../../../../EXTRACTING-RESIDENT-CODE.md) §9 · dispatch reality:
 [../../TASK-05-mismatches.md](../../TASK-05-mismatches.md) §G · master map: [../../MON-CALL-INDEX.md](../../MON-CALL-INDEX.md).
+
+## D = 1 on return, read from the bytes, against lane-2 boot 23 probe CPDLB (lane 7, 2026-12-25)
+
+Lane 2 (`b23-emulator.err` lines 22269 and 22272): `[GMON 272B] P=000226 T=102 A=X=234` (the double word 0,1, page 1), then `[GRET 272B] skip A=000000 D=000001`.
+
+- [V] Normal end, 110723-110760: `MIN ,B 4` (the skip), `LDD ,B 15; STD ,B 2`, so frame B+2:B+3, which is the caller's **A:D, gets the count B+15:B+16**. This is the same frame layout as 251B, where B+2 is A and B+3 is D, as matched in boot 23. Then the code subtracts the count from the file entry's double word 23 (110727-110737), and the call at 110755 follows.
+- [V] B+15:B+16 is cleared at 110605-110606. It goes up by one for each page deleted at 110702-110705, and the loop runs until the page passes the last page (110712-110722).
+- So **A:D = 0:1 means one page was deleted** (page 1 alone).
+- The other exits: 110761 (skip, the count in A:D), 110765 (`STA ,B 2`, the error return with the code in A). Codes in the prelude: 132B, 125B, 133B, 174B.

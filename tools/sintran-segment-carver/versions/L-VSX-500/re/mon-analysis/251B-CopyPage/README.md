@@ -122,3 +122,16 @@ fall-through, and confirm P lands on `COPAG = 110050B`.
 
 Method: [../../../../../EXTRACTING-RESIDENT-CODE.md](../../../../../EXTRACTING-RESIDENT-CODE.md) §9 · dispatch reality:
 [../../TASK-05-mismatches.md](../../TASK-05-mismatches.md) §G · master map: [../../MON-CALL-INDEX.md](../../MON-CALL-INDEX.md).
+
+## Exit read from the bytes, against lane-2 boot 23 probe CPDLB (lane 7, 2026-12-25)
+
+Lane 2 (`b23-emulator.err` lines 21387 and 21412): `[GMON 251B] P=000157 A=102 D=1677 T=101 X=170`, then `[GRET 251B] skip A=000003 D=001677 T=000000 X=000003`. The source has 3 pages (blocks 0-13B) and the copy starts at page 0.
+
+- [V] Frame words, matched against the trace: B+0 goes to X, B+1 to T, B+2 to A, and B+3 to D. B+4 is the return address. Each `MIN ,B 4` moves the return on by one.
+- [V] There are three exits, all ending `SAA -30; JMP I` through 110375 (003776):
+  - 110341-110356: `MIN ,B 4` twice gives the double skip. T:X and A:D are the page numbers (FirstPageMiss/LastPageMiss in the manual).
+  - 110417-110423, then 110354: one `MIN ,B 4` gives the **skip**. B+2 := A (the status), B+1 := B+16 and B+0 := B+17, so **T:X = the page counter B+16:B+17**, and D is not written.
+  - 110424-110431, then 110355: no MIN, so the error return. B+2 = the error code, and T:X = the page counter.
+- [V] Every status path goes through 110376 `STA ,B 2`. A = 3 is set at 110127 (from the test on the source entry's double word 23 against the page counter) and at 110150 (when the count in B+20 is 0). A = 3 takes the skip exit at 110417, whatever the destination tests at 110402-110415 decide (that path only adds a call to 110463 first).
+- [V] The page counter B+16:B+17 starts at the page given in the X double word. It goes up by one per page at 110321-110323.
+- So boot 23's result reads: **skip return, A = 3 (the source has no more pages), T:X = 0:3, the page where the copy stopped**. That is 3 pages copied, 0-2. [I] That word 23 of the file entry is the file's page count: DELPG lowers that word by the count deleted (110727-110737). The exact edge of the 110120-110130 comparison is not worked out.
