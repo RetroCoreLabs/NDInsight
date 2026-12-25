@@ -101,3 +101,41 @@ M123A, already queued, checks these.
   - (b) BRESE 010563 giving a result below 0 with the wait flag 0, which makes A = that result.
 - [I] (b) fits best. The terminal is already reserved, by the terminal's own background program, so a reserve with no wait gives -1. NOT VALIDATED: BRESE's body and the data field words were not read.
 - For sintranx: 122B on device 1 with wait 0, for the input and for the output part, returns P+1 with A = -1 on real SINTRAN.
+
+## The two refusal cases, read in full (lane 7, 2026-12-25)
+
+### The privilege test, 037106-037124 (025-S3IRPIT) [V bytes]
+
+```
+037106 SWAP SB DA ; STA 037055      B := the data field, and the caller's frame pointer goes into 037055
+037110 SAT 3 ; LDA ,B 3 ; AND T     A := data field word 3 AND 3
+037113 if A = 3 then A := 2         (3 is treated as 2)
+037116 D := X ; X := (037055)       X := the caller's frame
+037120 T := A ; A := frame word 17 AND (037233) = AND 3
+037123 SKP IF DA GRE ST             caller's value >= required -> go on to 037125
+037124 JMP 037221                   otherwise: 037221 restores B, then 037223 A := -1, stored in ,B 12 (the caller's A)
+```
+
+- [V] So the call is refused with A = -1 when (caller's frame word 17 AND 3) < min(data field word 3 AND 3, 2). [I] Both 2-bit values are rings, which is why a device can never ask for more than ring 2.
+
+### BRESE, 010563 (resident) [V bytes; the pointer at 037234 holds 010563]
+
+```
+010563 LDA ,B 0 ; JAF 010574        data field word 0 not 0 -> taken
+010565 free:  link the field into the caller's list (X+20), ,B 1 := X (owner), A := 0, EXIT
+010574 taken: T := ,B 1 (owner); X = T -> A := 0 ; else A := -1 ; EXIT
+```
+
+- [V] BRESE gives -1 **only when the device is reserved by another program**. If the caller already holds it, the answer is 0.
+- [V] 037126-037134: with A >= 0, or with the wait flag (,X 22) equal to 0, BRESE's answer goes to the caller's A. With A < 0 and a wait flag set, the program is queued (037137 onward).
+
+### Which one refused SERVER-ADM
+
+- [V] Both refusals give the same thing to the caller: P+1 and A = -1, with no other register changed. The boot 26 and 29 traces cannot tell them apart.
+- [OPEN] Deciding needs the console data field's words 0, 1 and 3 and the caller's frame word 17 at the call. They are system memory, so they are not in the program dump `b29-dump122.bin`.
+  - BRESE refusing would need the console reserved by another program, not by SERVER-ADM itself.
+  - The privilege test refusing would need the console's word 3 to ask for a higher ring than SERVER-ADM runs on.
+- **Rule for sintranx: either way the result is the same.** On real SINTRAN, 122B on the own terminal (device 1) with no wait returns P+1 with A = -1 in this set-up. In general:
+  - A = -1 when (caller ring) < min(device ring, 2), or when another program holds the device and the wait flag is 0;
+  - A = 0 when the device is free (it is then reserved for the caller) or the caller already holds it;
+  - with a wait flag set, the caller is queued instead of refused.
