@@ -148,8 +148,9 @@ condition `X == 144334` (the D word), started after `SET-TERMINAL-TYPE`.
 
 [V] unless marked:
 - A data watch given as `dspace:144334@2` never stopped, not even on ESCOP's known write. Given as
-  `dspace:144334` (no `@`), it stopped on that write at 002175. So, on this nd100x, adding `@N` to a watch
-  drops these stops.
+  `dspace:144334` (no `@`), it stopped on that write at 002175. This is how nd100x defines `@N` on a watch: it
+  stops only while the CPU runs at level N (`src/cpu/cpu_bkpt.c` line 787), and ESCOP writes at level 1. So
+  `@N` names the writer's level, not the page table.
 - With `dspace:144334` armed after the log-in, the stops were, in order:
   - 147705, PCR 026606 (data page table 11), a `BFILL` in a user page: not ESCBL;
   - **027107**, PIL 1, PCR 021606 (data page table 7), X 144330, B 144401: a copier at 027104-027106,
