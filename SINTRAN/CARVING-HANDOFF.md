@@ -554,6 +554,11 @@ MCTAB[200B] = 000000 in 044-S3IDPIT [V] (coherent: MON 200B XMSG is a
 GOTAB level-14 fast call, its slot in MCTAB is empty, as section 1.7
 already noted). Validation slots are now 005B/144B/317B/347B.
 
+**2026-12-25, LOAD-BINARY start state [V, bytes]:** `LOAD` (S3CP `071001`) sets `BACTP := 004214` (page
+tables 1/1) and clears PTM in the saved block `ESCBL`; the start (`RCOM` -> `MSTUS` -> `XSETU`) loads
+`PCR := BACTP` and all registers from `ESCBL` (only P rewritten). Page:
+`tools/sintran-segment-carver/versions/L-VSX-500/re/CARVE-ANSWER-LOAD-BINARY-START-STATE-2026-12-25.md`.
+
 ---
 
 ## 1a. Index discrepancy (resolved 2026-07-15 — do not re-panic)
