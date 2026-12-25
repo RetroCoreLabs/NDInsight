@@ -1,0 +1,83 @@
+# 323B (SPLRE) - what makes a call wait and run again (L07)
+
+Carve of the path lane-2 call n90 took (ndmonlib BUGS M129, plan item P2-2), 2026-12-25.
+Code: segment 025-S3IRPIT (`re/segments-ref/025-S3IRPIT/025-S3IRPIT.asm`) and the resident common code.
+The executed path and register values come from the lane-2 trace ring `ring.1` of the
+PG-BATCH-2-K66 boot (silent-lane evidence folder `.m2`), entries 56954-57149.
+The trace ring shows A only, so X, T, D and B values below are read from the code, not measured,
+unless marked "ring".
+
+## Path of call n90
+
+| Address | Code | What it does |
+|---|---|---|
+| 071066-071076 | SPLRE entry | keeps the old DFLAG at 071042, sets 5IESC (escape off) |
+| 071105-071136 | | normal set-up; 071115 exit not taken; `JPL I 45` to 071607 |
+| 071607-071612 | STA I 6; COPY SL DA; STA -54; JMP -40 | keeps A and the return address, goes to 071552 |
+| 071552-071553 | STX I 46; JPL I 46 | calls 071633 |
+| 071633-071637 | | keeps L, B, X |
+| 071640 | LDX I 123 | X := (RTREF 004007), the running program's RT description |
+| 071641-071642 | LDA 123; COPY SA DB | B := 042373 (pool 071764), the resource record |
+| 071643 | JPL I 122 | call BRESE 010563 (reserve) |
+| 071644 | JAP 7 | A >= 0 (got it): go on at 071653 |
+| 071645 | JPL I 121 | A = -1 (busy, ring: A=177777): call 071717 |
+| 071646-071651 | LDA ,X 1; BSET ONE 170; BSET ONE 100; STA ,X 1 | word 1 of the record in X: bits 15 and 8 set (ring: 000007 -> 100407) |
+| 071701-071705 | B := (071627); LDA ,B 7; AAA -1; STA ,B 7 | saved P of the program 000304 -> 000303 (ring), so MON 323 runs again |
+| 071706 | JMP I 66 | to 010335 (M61RE), never back to the restore at 071043 |
+
+## BRESE 010563 - the resource test (resident, read in the code)
+
+```
+010563 LDA ,B 0        word 0 of the resource
+010564 JAF 10          not 0 -> already reserved, go to 010574
+010565-010573          free: link it into the program's reservation chain (RT word 20),
+                       word 1 := X (owner), A := 0, return
+010574 LDT ,B 1        owner
+010575 SKP IF DX EQL ST
+010576 JMP 3           owner is someone else -> 010601
+010577 A := 0          owner is this program -> return 0
+010601 SAA -1          busy -> return -1
+```
+
+So the 323B call waits when resource record 042373 is reserved by another RT program.
+In call n90 the ring shows word 0 = 014541 and word 1 (the owner) = 014541 (A after `LDA ,B 1` at
+071753). So the holder is the RT description at 014541B. Its program name was NOT read.
+
+## 071717 - called when the resource is busy
+
+- Keeps A := (address in pool 071763) at 071707 (ring: 023337) and X at 071712.
+- Loops X = 0..7 over the table pointed to by pool 071767 (`MASSN` 004441), each non-zero entry a
+  logical unit number (ring: 001100). LOGPH 010376 turns it into its datafield (ring: 031550). Word 1 of
+  that datafield (its owner, ring: 014541) is compared with the word kept at 071707. In n90 no entry matched.
+- After the loop: B := 042373, X := the word kept at 071712, and if word 1 of the resource equals X it
+  goes to 071775 (pool; not followed). In n90 it did not, and it returned to 071646.
+- GUESS, NOT VALIDATED: this is a deadlock check (does the holder wait for a device the caller holds).
+
+## Bits 170 and 100 in ",X 1"
+
+`BSET ONE 170 DA` sets bit 15, `BSET ONE 100 DA` sets bit 8, in word 1 of the record X points at when
+071646 runs. Which record that is (the caller's RT description, or the resource) is NOT VALIDATED: the
+ring has no X. If it is the RT description, word 1 is its status word, and the two bits mark it as
+waiting (GUESS, NOT VALIDATED; the RT description layout was not read for these bits).
+
+## Why escape stays off afterwards
+
+The call leaves through M61RE with the program's P moved back onto the MON 323. The restore at 071043 is
+never reached, so DFLAG keeps 5IESC set. The new call keeps "already off" at 071042 and its restore
+leaves it off. That is the measured "295 sets, 45 clears".
+
+## What a lane-2 watch must show to confirm this
+
+1. An instruction breakpoint at 010563 with B = 042373: read words 0 and 1 of 042373 and X at every
+   hit; at call n90 word 1 must be a different RT description from X (expected 014541).
+2. Read the RT description at 014541 (its name words) to say which program holds the resource.
+3. A physical write watch on word 1 of 042373, from the program's start: who reserves it (the write at
+   010571 from BRESE, with that program's X) and who frees it.
+4. At 071646 read X, to say which record gets bits 15 and 8.
+5. After the M61RE exit: the stop when the program next runs at 000303, and the time the holder frees
+   042373 (expected: the re-run call succeeds only after that).
+
+## Not resolved
+
+- What resource 042373 is (no symbol in the L07 list), and which program 014541 is.
+- 071775 (deadlock found?) and M61RE 010335 beyond its first lines.
