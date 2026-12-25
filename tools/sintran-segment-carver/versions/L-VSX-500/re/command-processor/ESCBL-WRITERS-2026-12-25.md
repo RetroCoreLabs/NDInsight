@@ -166,6 +166,22 @@ So the set's writer is none of the five known writers [V for this run]. One of t
 data page table 7 through the alternative page table is possible, but the fill stores one value and the set
 has different words [I]. [OPEN]
 
+## Measured on lane 2, 2026-12-25, runs 6 to 8: no CPU store to 144334 writes the set
+
+[V] unless marked:
+- A watch on virtual 144334 stops on a write to that address through any page table. Armed from log-in, it
+  stopped only at ESCOP (002176), the copier (027106), the fill loop (002040) and 002440. The last two
+  write through level 1's alternative page table (PCR 034206 is page table 7, alternative table 1), not
+  ESCBL. The earlier reading "data page tables 2 and 3" for the fill loop was a misreading of that field.
+- After `SET-TERMINAL-TYPE`, ESCBL's physical copy (page table 7 page 50 was frame 755 hex, so the block was at
+  physical word 1D54D8 hex) already held X 24, T 1, A 0, D 124, L 1027, status 44, B 201. So no CPU store
+  to virtual 144334 put the set there. It comes by a load of the frame (disc or DMA) or by a store through
+  another virtual address of the same frame [I]. [OPEN]
+- The frame is not the same in every boot: in run 8 that frame was zero after log-in. A stop at 075706
+  (`IOX 1545`) into it in run 7 is therefore not shown to be ESCBL. [OPEN]
+- Next: at `LOAD`'s 071036, read level 1's page-50 frame, then watch that physical frame from boot,
+  checking first that it is the same frame in the new boot.
+
 ## Related pages
 
 - `../CARVE-ANSWER-LOAD-BINARY-START-STATE-2026-12-25.md` (the reader: LOAD, RCOM, the start)
