@@ -179,3 +179,13 @@ Method: [../../../../../EXTRACTING-RESIDENT-CODE.md](../../../../../EXTRACTING-R
 5. [V] There is no PACK-ONE case in MUIDI. Any directory name GDIRI knows is used.
 
 [I] For M223: "211093A00-EN-01D:FLOPPY-USER'" after ENTER-DIRECTORY of that floppy gives GDIRI the floppy's directory index. Lane 2's T 024000B is index 050B with user 0. GUSEI then looks up FLOPPY-USER in that directory's own user file, and FLOPPY-USER being user 0 there fits. NOT VALIDATED: GDIRI's and GUSEI's error codes (for example 026B, and the 046B lane 2 gave) were not read here.
+
+### GDIRI and GUSEI errors, and the name ":SYSTEM" (added 2026-12-25)
+
+- [V] GDIRI 047402 walks the directory table with GDIRT and compares each entered directory's name with the caller's using COMPS (T=20B). COMPS has three returns: different (the next directory), an abbreviation (count it in ,B 7 and remember it), and an exact match (taken at once).
+  - After the walk, no match gives **026B**.
+  - More than one abbreviation match with no exact match gives **027B** (047466-047471).
+  - Then the found entry is read again with GDIRT, and if its bit test (047502 `BSKP ONE 130`) fails the answer is **147B**.
+- [V] GUSEI 053740 gives **026B** when its first bit test fails (053750, the directory is not entered) and **147B** when its second one fails (053754). The later part of GUSEI was not read here.
+- [V] In MUIDI the empty-directory case does not call GDIRI at all. When the first character of the directory part is `'`, it calls GMUSI (054527).
+- [I] So ":SYSTEM'", with an empty directory part, takes the GMUSI path: the user is looked up without a directory name. It does not give 026B. That is what the FORTRAN-500 installer needs. NOT VALIDATED: that SEPST leaves the directory part as "'" for ":SYSTEM", and what GMUSI returns. The lane-2 row for ":SYSTEM'" in the second FORTRAN500 boot settles it.

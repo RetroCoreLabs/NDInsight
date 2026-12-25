@@ -178,3 +178,4 @@ Method: [../../../../../EXTRACTING-RESIDENT-CODE.md](../../../../../EXTRACTING-R
 - [V] 117532: ROBJE reads the old file's object entry. **If word 50B of the entry is not 0 (the file is open), A = 105B**, which matches the measured 105B.
 - [V] 117541: GETCH reads the first character of the new name. If it is `'` (an empty new name), the code takes a path that does not rename, which fits the measured skip with nothing renamed. Otherwise COPYS, ROBJB and GOBJI follow (117557-117641) and were not followed further.
 - [OPEN] The answers past 117560: the duplicate-name 076B path and anything that is not measured. The rest of MRENF was not read.
+- [V] Further error codes in MRENF (117560-120036, before CHNAM 120037): **076B** at 117616 (the new name exists) and **070B** at 117656 and 117760 (no access). Which tests lead to them was not followed.
