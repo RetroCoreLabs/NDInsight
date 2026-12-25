@@ -79,3 +79,15 @@ For an ND-100 program on an open file:
 - every other function answers 201B.
 Function 1 should do the ND-500's measured write with a word count. That PARA1 counts words on
 the ND-100 comes from version J's comment and is [I] until boot 8b measures it.
+
+## SORT-MERGE's stop (sintranx m12, docs lane's run, 2026-12-25)
+
+Log: WSL `~/mlow-keep/SORT-MERGE-20261225-142125-T37-1.LOG` (md5 469eaed94f7b77e48c83caffd0464505), SYSTEM, terminal 37. Typed: `SORT SORTIN:SYMB,"SORTOUT:SYMB"` with `RECORD-DESCRIPTION 80,1,TEXT` and `KEY-DESCRIPTION 1,10,ASCENDING,ASCII`.
+
+- [V log] #171 MON 50B opens SORTIN:SYMB and gets file **101B**. No other MON 50B is in the run.
+- [V log] #176 MON 144B, list at 216B = {206B, 122530B, 212B, 213B, 214B}. The values are FUNC = 0, CORAD = 122530B, LOG.DEV = 101B, MAXWORDS = 13B and READWORDS at 214B. sintranx reads the 11 words "PEAR APPLE FIG BANANA" and writes 13B to 214B, then returns at P+1 with A = 0.
+- [V log] #177, the same list: **FUNC = 1, LOG.DEV = 100B**, the same buffer, MAXWORDS = 13B. sintranx stops here at P = 036073, because only function 0 is measured.
+- [V manual, Developer/MON/Monitor Calls.md: RandomReadScratch, RandomWriteScratch, and the file-number section] File 100B is the **terminal's scratch file**. It is opened for random read and write when the user logs in. So SORT-MERGE writes its 11 words of records to the scratch file without opening it.
+- [V bytes, above] On L07, 100B is inside 100B-177B and FUNC 1 is allowed, so this call goes to **WFILE** (102132). It does not give 201B.
+- [I] Expected on real SINTRAN: 11 words are written to the scratch file at its current position (after the SetStartByte call #175 on 100B, byte 0). A = 0, and READWORDS is probably set to 13B, as function 0 does here.
+- [OPEN] Still not followed: the return (P+1 or a skip), whether READWORDS is written for a write, and what the scratch file holds afterwards. To settle it, MON lane low runs the same SORT on lane 2, then reads 214B and the first block of the scratch file after #177. See COBOL-WRITE-PREDICTION.md for the same open points.
