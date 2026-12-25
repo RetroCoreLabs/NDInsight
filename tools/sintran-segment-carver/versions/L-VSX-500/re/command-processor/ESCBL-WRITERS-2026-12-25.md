@@ -212,6 +212,30 @@ So a :BPUN start writes only P and the PTM bit, sets PCR from `BACTP`, and takes
 whatever ESCBL holds in the page in memory. On lane 2 that was the copy that came from the disc [V for the
 words; that it came by a swap-in is I, NOT VALIDATED].
 
+## GRAFS's own stack check (static read, 2026-12-25)
+
+Source: `GRAFS.BPUN` from the test root's BPUN-FILES. Its preamble is a 37-word loader at 0 that reads
+paper-tape words: X = load address (0), T = count (0, so 65536 words), the data, a checksum. The memory image
+is therefore the 65536 words after the `!` + 4 bytes, loaded at 0. Disassembled with `nd100-dis`.
+
+- READ: the text `" - STACK OVERFLOW -      L="` is in the image three times, at 064140, 065270 and 114706
+  (three copies of the same run-time part [I]). The copy at 064140 is named by pool word 064366.
+- READ: the code after it, 064206-064361, is a procedure-entry routine that builds a frame on a B-relative stack
+  (`STX ,B -177`, `STA ,B -176`, `STX ,B -174`, `LDX ,X -175` and so on).
+- READ: the test is at 064300 `SKP IF DL MLST SX`. If L is below X (unsigned), it returns normally through
+  `JMP I ,B -174`. Otherwise it goes on to 064302 `T := L` and prints the message through `MON 2`/`MON 65`
+  (064321-064354). So the number after `L=` is the L register at the test.
+- READ: the first instruction, 064206 `SKP IF DX EQL 0`. With X = 0 on entry it takes 064210-064211
+  (`LDX` of a pool address, `B := 0`). With X not 0 it skips that and builds the frame from the B it was given.
+- [I], NOT VALIDATED: that this is the routine GRAFS's first procedure call enters; that X = 0 means "first
+  call, set the stack up" and X not 0 means "a frame exists"; and what L and X hold at 064300 (the limit
+  word B-175 and the new frame end, by my reading of the operands).
+- NOT READ: GRAFS's own start code from its start address; the other two copies (065270, 114706); which
+  copy the printed L=057327 comes from.
+
+Prediction for the mirror test [I]: the entry routine reads X and B as they were at the start, so X and B (not
+T, A, D) are the registers that feed the stack check. Lane 2 starts GRAFS with X 24 and B 201.
+
 ## Related pages
 
 - `../CARVE-ANSWER-LOAD-BINARY-START-STATE-2026-12-25.md` (the reader: LOAD, RCOM, the start)
