@@ -233,8 +233,34 @@ is therefore the 65536 words after the `!` + 4 bytes, loaded at 0. Disassembled 
 - NOT READ: GRAFS's own start code from its start address; the other two copies (065270, 114706); which
   copy the printed L=057327 comes from.
 
-Prediction for the mirror test [I]: the entry routine reads X and B as they were at the start, so X and B (not
-T, A, D) are the registers that feed the stack check. Lane 2 starts GRAFS with X 24 and B 201.
+First prediction (X and B feed the check) is withdrawn; see the start trace below.
+
+### GRAFS's first instructions (static)
+
+- [I], NOT VALIDATED: GRAFS starts at 0. The tape has no start word after its checksum, the number before `!` is
+  0, and the loader's own `JMP I` goes through word 043.
+- READ, from 0: `LDX 12` (X := 070000), `LDT 12` (T := 002000), then a loop 002-006 that reads and writes one word
+  per page and adds T to X until X = 0. So **X from the start is overwritten, and X is 0 when the loop ends**.
+  Then `LDA I 5` / `STA I 5` copies the word at 167000 to 167127, and `JMP I 5` goes to **167136**.
+- READ, 167136: `STA I 135` stores **A as the program got it**, then 167137-167140 store **L** (`A := L`, `STA I 134`).
+  The words after that set up pointers with `,X` stores and sums (167141-167205). B is not read in the first
+  40 instructions.
+- NOT READ: the path from 167136 to the first call of 064206. Nine pool words hold 064206 (047111, 047147,
+  047224, 047257, 047344, 047373, 047462, 047530, 047576); which call comes first is not traced.
+
+Prediction for the mirror test [I]: X from the start does not reach 064206, because the loop at 000 sets it to
+0. The registers GRAFS keeps from the start are **A and L** (167136-167140). Lane 2 gives A 0 and L 1027.
+
+### What nd100x and sintranx give a :BPUN start (m11's pinned sources)
+
+- READ, nd100x a05b838 `src/ndmon/nd100_run.c:452` `nd100_run_start_at`: sets the page-table setting and PTM
+  (`machine_prog_set_start_map(false)`), sets P, starts the CPU. X, T, A, D, L, status (other bits) and B are not written.
+- READ, sintranx d778446 `src/subsys/nd100/nd100.c:122-135`: LOAD-BINARY does no load and no reset, and
+  calls `nd100_run_start_at`. The registers "stay as the last run left them".
+- READ, nd100x a05b838 `src/ndmon/nd100_run.c:408` `nd100_run_load_empty`: a new terminal memory runs `cpu_reset()`,
+  which sets the registers to 0 [I for "to 0": cpu_reset not read].
+- So on sintranx, A and L at GRAFS's start are what the CPU held after the last program run in that session,
+  or 0 if none ran [I]. Not measured: the values in the GRAFS row.
 
 ## Related pages
 
