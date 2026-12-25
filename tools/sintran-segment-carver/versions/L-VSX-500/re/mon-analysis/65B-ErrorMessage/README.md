@@ -180,3 +180,8 @@ Method: [../../../../../EXTRACTING-RESIDENT-CODE.md](../../../../../EXTRACTING-R
 - [I] So the box goes to **the device number in TDVN, the calling terminal program's own terminal**, not to a fixed console device.
 - [V] The 5BACK branch at 060036 does not choose the device. The bit-set path stores A into word 30B of the block at B-146 and into B-74. The bit-clear path reads RT-description word 25B, then DF2 (042777) word 31B, and calls 9ERR (012210) [OPEN what 9ERR does; I: it is the path for RT programs, the error device].
 - Prediction for the terminal-2 rerun [I]: M65X run from terminal 2 shows the box on **terminal 2**, after its own `@`, and nothing on the console. NOT VALIDATED: that TDVN holds the program's own terminal at that moment.
+
+### Measured: boot 24 on terminal 2 (MON lane low, added 2026-12-25)
+
+- [V] M65X run on terminal 2 (logical 39, SYSTEM) printed `@PM65X`, three CR LF, then `@`. **No error box came on terminal 2, or on the console**, in the rest of the boot. In boots 15 and 18, run on the console, the box came after the `@`.
+- So the prediction above (the box on the program's own terminal) is **wrong as it stands**, or the box is printed only on the console terminal and only from a console program. The TDVN reading does not explain this result. [OPEN] What decides whether ERLIS prints at all. MON lane low found no 65B line in the boot 24 trace, but has not checked how the trace names that call.
