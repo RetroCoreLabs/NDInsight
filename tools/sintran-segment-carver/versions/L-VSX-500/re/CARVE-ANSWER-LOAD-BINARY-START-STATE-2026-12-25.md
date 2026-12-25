@@ -50,6 +50,12 @@ previous program used. The registers other than P are kept.
 The same pair of constants appears in the resident code before `RCOM` (`014213`/`014215`: `004414` or
 `004214` into `BACTP`), so `004414` is the two-bank setting and `004214` the one-bank setting.
 
+## Related page
+
+`command-processor/PROGRAM-START-REGISTERS-2026-12-25.md` reads `STUSE` (`014121`) onward, including
+`XBMRE` (`001135`), which switches PCR to `035616` only while it calls `144163` and then puts the old
+setting back. That switch is temporary; the program's own PCR is the one `XSETU` loads from `BACTP` (step 5).
+
 ## Not checked [OPEN]
 
 - The path from `LOAD` to `070555` was not traced instruction by instruction; the value of A at
