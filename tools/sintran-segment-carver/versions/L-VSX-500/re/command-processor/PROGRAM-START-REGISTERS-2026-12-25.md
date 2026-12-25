@@ -75,3 +75,60 @@ result in REENTRANT-START/README.md section 5 (the start sets no register of its
 - What 010000 (NUPIA) and 001135 (XBMRE, which loads PCR with TRR) change before the hand-over.
 - What fills MOINF 032600-032610 and the chain MSTUS walks.
 - Record 004007 word 14 and the call to 004735.
+
+## Second pass: 010000, 001135 and the MOINF cells
+
+### 010000 (RESES), called from STUSE 014135
+
+| Address | Code | What it does |
+|---|---|---|
+| 010000 | LDX I -2 | X := (TTIFI 144032), the own terminal datafield (pool 007776 = 144032) |
+| 010001-010005 | LDA ,X 3; BSKP ZRO 50; BSKP ONE 40; JMP 22 | if word 3 has field 40 set and field 50 clear, go to 010027 (EXIT) |
+| 010006 | LDX ,X 0 | X := word 0 of the datafield |
+| 010007-010011 | IOF; COPY SL DA; STA -12 | L saved in 007777 |
+| 010012-010016 | LDT 16 (42B); call XGTDF; AND 170076B; LDT 13 (42B); call XSTDF | datafield word 42B: bits 0, 6-11 cleared (mask 170076B kept) |
+| 010017-010023 | LDT 15 (-45B); call XGTDF; BSET ZRO 60 DA; call XSTDF | datafield word -45B: bit 6 cleared |
+| 010024-010027 | LDA -25; COPY SA DL; ION; EXIT | L restored from 007777, return |
+
+It changes two datafield words and leaves A, T, X as whatever XGTDF/XSTDF left. Bit names NOT resolved.
+
+### 001135 (XBMRE), called from STUSE 014136
+
+| Address | Code | What it does |
+|---|---|---|
+| 001135 | COPY SX DD | D := X (X saved in D) |
+| 001136-001137 | LDX I 20; LDT ,X 17 | X := RTREF (004007); T := RT description word 17 |
+| 001140-001144 | IOF; LDA 16; STA ,X 17; TRR PCR; ION | word 17 and PCR := 035616B (pool 001157) |
+| 001145-001146 | COPY SL DX; JPL I 12 | X := L; call the address in pool 001160 = 144163B |
+| 001147-001151 | COPY SX DL; COPY ST DA; TRR PCR | L back from X; PCR := the old word 17 |
+| 001152-001155 | LDX I 4; STA ,X 17; COPY SD DX; EXIT | word 17 restored; X restored from D |
+
+So 001135 runs the code at 144163B under page table setting 035616B and then puts the old setting back.
+Leaves A = T = the old word 17, X and L as on entry, D = X. What runs at 144163B was NOT read
+(144163B is in the S3CP frame page; GUESS, NOT VALIDATED: it is code placed there, not a frame cell).
+
+### MOINF 032607 and 032610 - who writes them
+
+The two cells are written by the code just before MSTUS:
+
+| Address | Code | What it does |
+|---|---|---|
+| 032631 | STA -21 | 032610 := A (0 or bit 140 set, from the test at 032621-032630) |
+| 032632-032633 | COPY SB DA; STA -24 | **032607 := B of the code running here** |
+| 032634 | LDT I 71; LDXTX 7 | T := (GLOBP/SEGTB 004320); X := word 7 of that |
+| 032636-032637 | LDT I 70; POF | T := (CORMB 004322); paging off |
+| 032640 | MSTUS | the chain loop, with that X and T |
+
+Entries into this code: pool words 033536 = 032611 and 033542 = 032616 (symbols ID10 = 033537 and
+WT10 = 033542 lie on this table; what the table is was NOT read).
+
+So the B a program gets at the EXIT in MSTUS is the B that was live when 032611/032616 last ran and
+stored it in 032607. The X loop walks the chain that starts at word 7 of the block in GLOBP (004320),
+with T = (CORMB 004322); each step writes through B (STD ,B 0) and ends at X = 0.
+GUESS, NOT VALIDATED: the loop moves page table entries for a segment list (POF, PCR-like words).
+
+### What this adds to the measured sets
+
+Still no set is explained. The B that the program gets now has a named source (032607, stored at
+032633), but which code last passed 032633 before each measured start is not known from the static
+reading. The breakpoint at 032656 (MON lane low, boot 8b) is the measurement that answers it.
