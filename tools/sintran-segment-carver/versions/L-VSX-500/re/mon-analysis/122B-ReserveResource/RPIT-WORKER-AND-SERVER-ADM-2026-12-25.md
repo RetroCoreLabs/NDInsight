@@ -174,3 +174,10 @@ LOGPH 010376 [V bytes; layout confirmed by SINTRAN's own copy of the lookup, XLO
 - [I] So the -1 does not depend on whether a program has a terminal. Device 1 is not in the logical-device table of this generated system. Each program's terminal is reached in other ways, not through 122B's lookup.
 - **Rule for ndmonlib:** 122B looks up the device number in the system's logical-device table. A number with no data field there (on base8, device 1) gives P+1 with A = -1. Do not map device 1 to the caller's terminal for 122B.
 - [OPEN] Which other numbers of group 0 have fields on base8. A dump of CNVRT(0) onward in bank LOGDB would give the whole table.
+
+## Correction: the device was 0, not 1 (2026-12-25)
+
+- MON lane low: "device 1" in the boot 49 notes came from D = 1. D is the part (input/output), not the device. ndmonlib's lane-2 probes MRSV, MRSW and MRSX measured device 0 giving -1, and devices 1 and 44B reserving with A = 0.
+- [V dump] `b29-dump122.bin` D space: the list at 327B is {000001, 000000, 000000}, and **D[1] = 000000**, D[0] = 113004. [I] The parameter list holds the **addresses** of the values. The parameter fetch ER231/GET3 000366 has not been read; the probes' results fit this reading. So SERVER-ADM's device number is the word at address 1, which is **0**.
+- So the sections above that say "device 1" are wrong about the number. Read them as device 0. What holds: the -1 comes from LOGPH finding no data field, and for group 0 the table words are CNVRT(0) + 2*n + 1 and + 2. On base8, device 0 has no entry, while devices 1 and 44B do (MON lane low's probes).
+- **Rule for ndmonlib:** a device number with no data field in the system's logical-device table gives P+1 with A = -1. On base8 that includes device 0. The caller's terminal plays no part.
