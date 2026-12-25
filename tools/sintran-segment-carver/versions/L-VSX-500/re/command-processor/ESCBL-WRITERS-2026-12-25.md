@@ -259,8 +259,31 @@ Prediction for the mirror test [I]: X from the start does not reach 064206, beca
   calls `nd100_run_start_at`. The registers "stay as the last run left them".
 - READ, nd100x a05b838 `src/ndmon/nd100_run.c:408` `nd100_run_load_empty`: a new terminal memory runs `cpu_reset()`,
   which sets the registers to 0 [I for "to 0": cpu_reset not read].
+- READ, nd100x a05b838 `src/cpu/cpu.c:1725` `cpu_reset` = `clear_memory()` + `cpu_reset_keep_memory()`
+  (1734): `memset(g_reg, 0, ...)` sets every register of every level to 0, then status gets the ND-100 indicator bit
+  and CSR bit 2. So after a new terminal memory, A = 0 and L = 0.
 - So on sintranx, A and L at GRAFS's start are what the CPU held after the last program run in that session,
-  or 0 if none ran [I]. Not measured: the values in the GRAFS row.
+  or 0 if none ran. Not measured: the values in the GRAFS row.
+
+### Where GRAFS uses the start L (static)
+
+- READ, pool from 167273: start A is kept in 167134, start L in 167006.
+- READ, 167206-167215 copy loop; 167221 and 167266 `MON 167` (AttachSegment).
+- READ, 167240-167243: `A := (167307)`, `T := (167312)`; if equal it goes to 167244, else to 167250.
+  - 167244-167246: `L := start L` (from 167006), then `JMP I ,B -175`: an indirect jump through the word at B-175,
+    with B as the program got it.
+  - 167250-167272: `P := (167312)` path, then the second `MON 167`, then `L := start L` again (167267-167270),
+    `LDF`, and `EXIT`: a jump to the start L.
+- So GRAFS's set-up ends with a jump to **the L it was started with** (167272 `EXIT`) or through **B-175**
+  (167246). Which branch runs depends on the two words compared at 167242. NOT READ: their values at run time.
+- READ: 001027 (lane 2's L) disassembles as `AAA -1`, `STA I ,B -162`, `JMP 14`, then words that look like data. That
+  it is a real entry is [I], NOT VALIDATED.
+
+Prediction for the mirror test [I]: the start **L** (and, on the other branch, **B**) decide where GRAFS goes after
+its set-up. On lane 2 they are 1027 and 201. On sintranx after a fresh memory they are 0 and 0, so the `EXIT` at
+167272 would jump to 0 and run the start code again. That GRAFS really depends on a leftover L is unlikely for a
+program that works on real machines, so the open question becomes whether SINTRAN gives L a value at a :BPUN
+start that this carve has not found yet.
 
 ## Related pages
 
