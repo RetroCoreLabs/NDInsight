@@ -107,3 +107,36 @@ GPAGE alone updates only the file pointer. So for M215W:
 - **After the close:** all current, and the open count is 1 lower.
 
 The earlier "pages grow live" in this page is withdrawn: GPAGE does not touch OPAGE.
+
+## When bit 11 of open-file word 7 is set [V bytes, I meaning]
+
+Every place in S3FS that sets bit 11 of open-file word 7 (`BSET ONE 130 DT; STT ,X 7`):
+
+| Address | Routine | When |
+|---|---|---|
+| 076712-076715 | GPAGE | after a page is allocated, on the branch where the new page's index slot is at or past a limit (otherwise bit 12 is set, at 076710) |
+| 075144-075147 | GPADR | after an index entry is cleared (STZ ,X 0/1), on one of two branches (the other sets bit 12) |
+| 110672-110675 | DELPG | after a page is deleted (its index words zeroed) |
+
+It is cleared at 075431 (GPADR, just before the write-back at 075441-075471) and at 075030, 075574,
+076423, 076765 and 111745.
+
+So bit 11 means [I]: the file's pages or index changed since the object entry was last written.
+GPADR, the page-address lookup that every page access goes through, writes the entry back
+(pointer, bytes so far, pages added) the next time it runs with the bit set.
+
+### Refined prediction for M215W [I]
+
+The write-back lags by one page lookup. A write first looks up its page (GPADR: writes back, if
+the bit is set from before), then allocates one if needed (GPAGE: sets the bit). So:
+
+| Point | Expected 215B answer |
+|---|---|
+| after the open, no write | the open-time values |
+| after 3 bytes | still the open-time values; the first page is allocated and the bit is now set |
+| at 2048 bytes | the next write's lookup wrote back before this write: bytes = 3, pages = 1 (the count before this write) |
+| at 2049 bytes | bytes = 2048 at the last write-back; a second page is allocated and the bit is set again |
+| after the close | all current, open count lower |
+
+The exact count per step depends on how the probe splits its writes. The rule to test is "215B
+shows the values as of the last page lookup after a page change".

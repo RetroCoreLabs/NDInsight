@@ -122,3 +122,22 @@ pool words at 123035, 123133 and 123247 all hold 145513. [V]
 - The inputs of words 10 and 11 (which counters) are not traced to symbols.
 - Live check: a breakpoint at 123155 (after GET1L) on lane 2 would show the words read from 144744, and a read
   of 004266 would show EXSEC.
+
+## Prediction for boot 8a's MONUS, A=37B, 22-word buffer (2026-12-25) [I from the carve above]
+
+| Words | Expected |
+|---|---|
+| 0-7 | the target terminal's user name from WORKA, an apostrophe, then WORKA's left-over bytes |
+| 8 | mode: 1 for a plain logged-in terminal (3 or 4 if target word 13 is set) |
+| 9 | state: 1 |
+| 10 | CPU minutes used |
+| 11 | minutes logged on |
+| 12-21 (bytes 24-43) | the text at 144744 in the target's space, word for word, up to the first CR, which becomes `'`; at most 10 words (20 bytes, and then no apostrophe) |
+
+- The text is shown only if EXSEC bit 0 is off, or the target's current user is the caller's,
+  or the caller's PASST is 2. Otherwise bytes 24-25 are `'` and 0.
+- Words after the apostrophe keep what the buffer held, unless CPYTU copies more [OPEN].
+- That 144744 holds the last command line as typed is [I]. A breakpoint at 123155 on lane 2
+  shows the words read.
+- **For the build:** words 10-11 need the CPU-time and logon-time counters. Their inputs are not
+  traced to symbols [OPEN]. Use MONUS's measured values.
