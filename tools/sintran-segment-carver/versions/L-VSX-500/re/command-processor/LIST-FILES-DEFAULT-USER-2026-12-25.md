@@ -47,7 +47,7 @@ Log: WSL `~/app-keep/sys-u5-m10/UE-INSTALL-C-20261225-074038-T36-5.LOG` (user SY
 
 | # | Call | What |
 |---|---|---|
-| 25, 33, 39, 47 | 242B OldUser | back to the user it started as |
+| 25, 33, 39, 47 | 242B OldUser | each one just before a 241B (what it restores was not read) |
 | 27, 35, 41, 49 | 241B NewUser | SYSTEM |
 | 138 | 242B OldUser | |
 | 140 | 241B NewUser | **USER-ENVIRONMENT** (skip return, A = 0) |
