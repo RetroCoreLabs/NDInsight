@@ -171,3 +171,10 @@ confirm P lands on `GUSEN = 055111`.
 
 Method: [../../../../../EXTRACTING-RESIDENT-CODE.md](../../../../../EXTRACTING-RESIDENT-CODE.md) - dispatch reality:
 [../../TASK-05-mismatches.md](../../TASK-05-mismatches.md) - master map: [../../MON-CALL-INDEX.md](../../MON-CALL-INDEX.md).
+
+## Is there a "free object entries" word? (added 2026-12-25)
+
+- [V] The System Supervisor manual (ND-30.003.7, appendix F.4, figure 54, and the DUMP-USER-ENTRY example) lists all 32 words. Word 27B (bytes 46-47) is "MXOBL (bits 7-4) and ACOBL (bits 3-0)", the user's extra object blocks. A user area may have 256 files to start with; MXOBL says how many extra object blocks it has. The manual's example SYSTEM entry has 000042 there.
+- [V] No word in the entry holds the number of free object entries, or the number of files the user has. The 32 words are: 0 enter count etc., 1-10B name, 11B password, 12B-13B date created, 14B-15B last entered, 16B-17B pages reserved, 20B-21B pages used, 22B user index, 23B mail and broadcast flag, 24B default file access, 25B previous, 26B next user entry, 27B MXOBL/ACOBL, 30B-37B friend table.
+- [V] Lane 2 (2026-12-07 MONUS measurement, YAML 44B) read bytes 46-47 as 0 for LANE2.
+- [OPEN] How the FORTRAN-500 installer gets "SYSTEM has 0 free object entries": from word 27B, from a count of files, or from another call. That was not read here.

@@ -26,3 +26,11 @@ Carve 2026-12-25. [V] read in the bytes, [I] inferred, [OPEN] not read.
   - Nothing in ISIZE itself counts bytes.
   - A device without the bit-5 routine gets the fixed 240B.
 - That a terminal data field has bit 5 set is [I]. It must have, or 66B could not count typed keys at all.
+
+## PISIZ found (added 2026-12-25)
+
+- [V] `PISIZ` and `BISIZ` are SYMBOL-2-LIST names (121035, 121033). The carved resident image holds only zero words at 121024-121041, so the L07 bytes of this routine are not in the carve.
+- [V] The NPL source is `SINTRAN/NPL-SOURCE/NPL/RP-P2-TAD.NPL`, section "B I S I Z  P I S I Z" (its listing addresses are 120675-121043, not the L07 ones, so it is a different build). It is the **TAD** routine: a terminal reached over the network (XMSG/COSMOS remote terminal), not the local terminal driver. Header comment: "ROUTINE CALLED FROM IBRSIZ/ISIZE ... TO FIND NUMBER OF CHARACTERS LEFT TO READ IN A TAD. IF TAD INPUT-BUFFER IS EMPTY, A REQUEST FOR ISIZE IS SENT TO PARTNER."
+- [V] What it does (source): if an input buffer is present and the current message is a data message, it returns the remaining byte count (REMBYT); otherwise it fetches the next message (GETMES), skips empty data messages, and returns the byte count of the first non-empty one. With no data, it sends an ISIZE request to the partner over the output datafield. Skip return: A = the count. Error: A = the error code.
+- [V] `BOSIZ` (OSIZE for a TAD): A = REMSIZ of the output datafield if a buffer is present.
+- [I] So in ISIZE (044203) the `XISWT` + `PISIZ` branch is taken only for a TAD datafield (word 3 bit 5). A local terminal takes the other branches (word 3 bit 15 set: `DFXER` with T=16B; otherwise 240B). Which branch boot 21's M66T terminal takes was NOT VALIDATED here; it is decided by word 3 of that terminal's input datafield.
