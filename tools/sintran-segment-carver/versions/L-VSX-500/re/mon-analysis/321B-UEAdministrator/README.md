@@ -146,3 +146,14 @@ tension is noted, not resolved.
 
 Method: [../../../../../EXTRACTING-RESIDENT-CODE.md](../../../../../EXTRACTING-RESIDENT-CODE.md) ·
 master map: [../../MON-CALL-INDEX.md](../../MON-CALL-INDEX.md).
+
+## Function 7 (065747, read 2026-12-25)
+
+- [V] The dispatch at 065601 (`RADD SA DP` on the function number) sends function 7 to 065611, `JMP 136`, which is **065747**.
+- [V] 065747: the user selector B-172 must be 1, the own terminal (from step "user" above). Anything else goes to 066111, not read.
+- [V] It builds an answer list (pointer B-171):
+  1. **Word 0** is B-74, the last error code. ERLIS in S3ERRP writes B-74 too, see 65B.
+  2. **Word 1** is a kind, taken from a flag word through the pointer at 066103 (`LDA I 122`), checking bit 10, then 7, then 9, then 8. These give kind 7, 4, 6 or 5, and the bit is cleared. With none set: kind 0 if B-74 = 0. Otherwise, if the word through `LDA I 66` is 1, seven more words from a table go out (066042-066061). Otherwise the kind is 2 or 3, by the sign of B-74 AND the mask at 066105.
+  3. **Then B-73.**
+- [V] It copies the list to the caller (the routine through the pointer at 066107, X = the caller's X, T = the length). It then clears B-74, B-73 and the word through the pointer at 066072, and bits 10, 9, 8 and 7 of the flag word (066070-066100).
+- [V] **No test for a network terminal (MTAD) is in 065747-066100.** The common prelude for functions other than 10B jumps to 066552 (065513-065514), and that was not read. Whether it treats an MTAD line differently is [OPEN].

@@ -155,3 +155,35 @@ and confirm P lands on `GDEVT = 107104`.
 
 Method: [../../../../../EXTRACTING-RESIDENT-CODE.md](../../../../../EXTRACTING-RESIDENT-CODE.md) - dispatch reality:
 [../../TASK-05-mismatches.md](../../TASK-05-mismatches.md) - master map: [../../MON-CALL-INDEX.md](../../MON-CALL-INDEX.md).
+
+## GDEVT 107104 read through, and the network-terminal (MTAD) case (2026-12-25)
+
+Read from `segments-ref/025-S3IRPIT/025-S3IRPIT.asm`. The pointer words were resolved with SYMBOL-1/2-LIST: VDCSE, BACKG, LOGPH, CHNOT, CHMTA, RET, BCHFL, TTIFI.
+
+1. [V] **Device 1 is special only for a terminal program.** If M[BACKG] is not 0 and A = 1:
+   - not in batch (M[BCHFL] = 0): A := M[TTIFI], the terminal's own device;
+   - in batch: X := M[TTIFI], then A := X word 26B (T = 0) or (X word 12B) word 23B (T not 0) [I: the batch job's input or output device].
+   
+   Otherwise A is used as given.
+2. [V] LOGPH gives the data fields. T not 0 takes the output field. No field gives **A = 33B, return at P+1**.
+3. [V] **The type** comes from word 3 of the field, by the first bit found:
+
+   | Bit | Type |
+   |---|---|
+   | 5 | 1 |
+   | 4 | 2 |
+   | 6 | 4 |
+   | 8 | 5 |
+   | 9 | 6 |
+   | 14 | 7 |
+   | none | 0 |
+
+   It is returned in T.
+4. [V] **The attribute word** is returned in X (B+13). It is built from word 3 (bits 14, 9, 8; 15, 11, 12, 10, 3) and word 7 (bits 8, 9), mapped to bits 6, 7, 0, 1, 2, 3 and 5 of the answer (107174-107226).
+5. [V] **Only for word 3 bit 5 set (type 1):**
+   - CHNOT is called; its skip return sets answer bit 8.
+   - Then **CHMTA** is called; its skip return sets **answer bit 9**, and the code reads word 5 of a block found from the field's words -4 and -3 (LDATX). If bit 4 of that word is set, **answer bit 10** is set too.
+   - When word 3 bit 5 is clear, word 3 bit 4 instead gives answer bit 4, and CHNOT and CHMTA are not called.
+6. [V] Success: A := 0, skip return, T = the type, X = the attribute word.
+
+- **MTAD versus an ordinary terminal [I]:** CHMTA is "check MTAD" by its name, not read. So on an MTAD line the type is still 1 (if its field has word 3 bit 5, as a terminal's does) and the attribute word has **bit 9 set**, plus bit 10 when the remote block's word 5 bit 4 is set. An ordinary terminal has neither. NOT VALIDATED: the bodies of CHNOT (016077) and CHMTA (016063), and the meaning of bits 8-10. M2MT measures the ordinary case: bits 8-10 should be 0 there.
