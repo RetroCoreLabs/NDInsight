@@ -95,3 +95,16 @@ DELETE-REENTRANT (046615, DLREE) [V code; meaning I where marked]:
 Changing the table = editing words 014000-014001 and the records from 014002 of segment 3, then writing the
 changed pages back to that segment's place on SEGFIL0 (page 1408 on this pack). A new entry goes where the end
 marker was; a deletion packs the records down.
+
+## LIST-REENTRANT and the ND-500 standard domains (LIREE 043037, added 2026-12-25)
+
+All of this comes from `../segments/003-S3CP.bin` and `003-S3CP.asm`. The texts were read as bytes, and the routines named through SYMBOL-1-LIST.
+
+- [V] **The same table.** There is no separate standard-domain table and no second pass. One loop walks the records at 044002, 4 words each (043047-043151), until word 0 = 177777. A record whose word 1 = 177777 is printed as an ND-500 standard domain, in table order, mixed in with the ND-100 lines.
+- [V] **The name parameter.** It is read with KGPAR (the prompt word X110S 032747). Each record's name goes through ABL1 035457 (see ITEM2-NAME-COMPARE-COMAB.md). A result of 2 (no match) skips the record. 0 (exact) and 1 (shortened) both list it, so abbreviations by hyphen part and `*` work, and several records can be listed. [I] An empty parameter shortens every name, so it lists all. That follows from ABL1's rule and was not run.
+- [V] **The class test** (043066-043102) runs before the branch, so it applies to ND-500 records too.
+- [V] **The header** is printed once, before the first record that passes, of either kind (flag B-200). It is the text at 043027, 8 spaces, then the text at 042756, `   START RESTART SEGMENT   NAME$`. That `$` is the new line of the message printer is [I].
+- [V] **An ND-500 line** (043117-043124, then 043144-043146): the text at 042777, exactly `ND-500 STANDARD DOMAIN:    ` (27 characters, 4 spaces after the colon), then the name from word 0 through the name printer, then CRLF 026750. Words 2 and 3 are not printed.
+- [V] **An ND-100 line** (043126-043146): OCTU for word 2 (start), OCTU for word 3 (restart), OCTU for word 1 (segment), three TCO spaces, the name, CRLF. The field widths come from OCTU 040325, not read here.
+- [I] With a name that matches nothing, nothing is printed, not even the header. This follows from the flag and was not run.
+- [OPEN] What writes a word-1 = 177777 record (the ND-500 side of DEFINE-STANDARD-DOMAIN). Lane 2's boot 17 line "ND-500 STANDARD DOMAIN: LINKAGE-LOADER" fits this layout, with the 4 spaces to be checked against the bytes.
