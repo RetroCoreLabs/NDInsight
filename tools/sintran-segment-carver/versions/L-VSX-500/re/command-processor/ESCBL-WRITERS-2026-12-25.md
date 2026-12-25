@@ -144,6 +144,27 @@ table bit set (`BSET ONE SSPTM` at 002036). That is a copy loop through the alte
 of those stores is the writer, or they go to another page, is [OPEN]. Next: a breakpoint at 002037 with the
 condition `X == 144334` (the D word), started after `SET-TERMINAL-TYPE`.
 
+## Measured on lane 2, 2026-12-25, runs 4 and 5: one more copier, the set's writer still open
+
+[V] unless marked:
+- A data watch given as `dspace:144334@2` never stopped, not even on ESCOP's known write. Given as
+  `dspace:144334` (no `@`), it stopped on that write at 002175. So, on this nd100x, adding `@N` to a watch
+  drops these stops.
+- With `dspace:144334` armed after the log-in, the stops were, in order:
+  - 147705, PCR 026606 (data page table 11), a `BFILL` in a user page: not ESCBL;
+  - **027107**, PIL 1, PCR 021606 (data page table 7), X 144330, B 144401: a copier at 027104-027106,
+    `AAX 7` / `LRB 4` / `LDX` / `SRB 40`, which copies the eight words at B+7 = 144410 into ESCBL (the same form
+    as `EDINB` and `MENTR`). Block after: P 176274, X 307, T 1, A 56, D 7, L 016556, status 5, B 473;
+  - 002176 (`ESCOP`'s `SRB`, data page table 7): P 002176, X 144330, T 1, A 1, D 0, L 001133, status 5, B 000560;
+  - many stops at 002040 (the fill loop), PCR 034406 and 034206 (data page tables 2 and 3): not ESCBL.
+- Then code breakpoints on 027106, 013116, 017061, 002175, 002210 and 071036: none of the five writers stopped
+  between `SET-TERMINAL-TYPE` and `LOAD`'s 071036, where the block already held X 24, T 1, A 0, D 124, L 1027,
+  status 44, B 201.
+
+So the set's writer is none of the five known writers [V for this run]. One of the fill-loop stores reaching
+data page table 7 through the alternative page table is possible, but the fill stores one value and the set
+has different words [I]. [OPEN]
+
 ## Related pages
 
 - `../CARVE-ANSWER-LOAD-BINARY-START-STATE-2026-12-25.md` (the reader: LOAD, RCOM, the start)
