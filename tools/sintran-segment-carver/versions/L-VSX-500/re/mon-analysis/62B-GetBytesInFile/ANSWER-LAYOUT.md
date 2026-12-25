@@ -36,3 +36,11 @@ copied the byte count into them [I].
 The MON 62 wrapper 050011 stores A and D as a double word into the argument (050022-050032; with bit 12 of the
 argument word set, D only). The caller (027475-027546) then works out the last block and the bytes in it from that
 double word.
+
+## Correction, same day [V]
+
+Words 17B-20B are not only set at open. More than 25 other places in S3FS store into block word 17B, or into the
+pair 17B-20B, and a few store into 20B alone (for example 037231, 066166, 072145, 073011, 076147, 101015, 102562,
+133410, 135425). So "0 unless the open was access code 5 or 11B" above is NOT VALIDATED. What these stores
+do, and which ones a sequential open with access code 3 passes through before 62B, was not read. The value after
+an access-3 open is [OPEN].
