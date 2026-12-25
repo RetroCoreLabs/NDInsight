@@ -35,3 +35,11 @@ COPY-FILE is run by S3FS at 126312. That address comes from the L07 command tabl
 - [V] SBLSZ (S3FS 072351) looks up the open-file entry. With no open file it sets A=132B (072363). It then tests word 3 of the entry (072370 `BSKP ZRO 160`), and when that test fails it sets **A=133B** (072373) and takes the error exit.
 - [V] The manual's error table (Monitor Calls, ND-860228) lists 133B as "Not mass storage file".
 - [I] For TERMINAL, word 3 is the one that fails the mass-storage test. The bit itself was not decoded.
+
+## Measured on lane 2 (MON lane low, boot 23, as SYSTEM)
+
+- [V] `COPY-FILE TERMINAL,QLU:TEMP` printed `"TERMINAL"` and NOT MASS STORAGE FILE.
+- [V] LIST-OPEN-FILES then showed `FILE NUMBER 000101 : (PACK-ONE:SYSTEM)QLU:TEMP;1`, still open, and **no TERMINAL entry**.
+- [V] The next LIST-USERS into it gave FILE ALREADY OPEN, and FILE-STATISTICS showed OPENED 3 TIMES, with a new OPENED FOR READ time.
+- [V] Two LIST-USERS runs before the COPY-FILE each reopened and wrote the file, with no error.
+- This confirms the SBLSZ path that closes neither file. The open question above, whether TERMINAL shows as an open file, is answered: it does not.
