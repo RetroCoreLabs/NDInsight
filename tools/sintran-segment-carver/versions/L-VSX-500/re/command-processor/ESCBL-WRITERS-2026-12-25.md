@@ -78,6 +78,29 @@ can be caught there. The LOAD-BINARY carve's step "RCOM ... LRB 10 from ESCBL" i
 :BPUN start. Next: a breakpoint at GRAFS's own first instruction, and the CPU trace ring, to see which code
 jumps there.
 
+### LOAD's own last jump (static, `../003-S3CP.dis`) [V]
+
+`LOAD` (071001) does not reach `RCOM` itself. After `MON 50` (071016) it reads the file in a loop (071051-071107,
+the `!` test at 071053 `SAT 41`), closes it with `MON 43` (071111), then:
+
+- 071113 `LDA ,B -200`, 071114 `SKP IF DA EQL 0`, 071115 `JMP I 33` through pool 071150 = **014121**
+  (`STUSE`, resident), when the word at B-200 is not 0;
+- otherwise 071116 `JMP I ,B -36` (back to the caller).
+
+So the start of a program loaded by `LOAD` goes straight to 014121 with the command processor's registers as
+they are after `MON 43`, and only A is loaded on the way (071113). That matches `RCOM` (014220) not stopping in
+the lane-2 run. The jump to `RCOM` through pool 070566 at 070556 is another path [OPEN: which command uses it].
+From 014121 the carve has `SAA 0`, `MON 4`, `MON 3`, `IRW 20 DP` (level 2's P := `MSTUS` 032640), then
+`XSETU` (013571), `LDX` ESCBL, `LRB 10` (`PROGRAM-START-REGISTERS-2026-12-25.md`). If that `LRB 10` ran in the
+GRAFS start, D would be 0 as ESCBL held it; lane 2 has D 124. Whether `XSETU`'s `LRB` runs for this start is
+[OPEN].
+
+S3CP's symbol list has `BPUNL` at 030233; the pool words naming it are at 077127, 077614 and 115475, used by
+`JPL I` at 077106, 077115, 077567, 077576, 115427 and 115456. None of them is in `LOAD`'s path above [V].
+
+Expected path for the next lane-2 run, to check with breakpoints: 071115 -> 014121 -> 032640 -> 013571 -> the
+`LRB` in `XSETU` -> GRAFS's first instruction; read D, L and B at each stop.
+
 ## Related pages
 
 - `../CARVE-ANSWER-LOAD-BINARY-START-STATE-2026-12-25.md` (the reader: LOAD, RCOM, the start)
