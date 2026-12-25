@@ -91,3 +91,63 @@ leaves it off. That is the measured "295 sets, 45 clears".
 
 So in call n90 the resource 042373B was owned by NKNAME. What NKNAME does with 042373B, and why
 it was running at that moment, was NOT read. The watch steps above (2 and 3) confirm or refute it.
+
+## From the NPL source (RP-P2-SEGADM.NPL, IP-P2-SEGADM.NPL) - resolves the open points
+
+The NPL listing carries the same addresses as the carve (`SINTRAN/NPL-SOURCE/NPL/RP-P2-SEGADM.NPL`
+lines 1027-1076, 071627-071763), so the reading above can be checked line by line.
+
+**042373B is CLFIE, the swapping semaphore** (`CLFIE=042373` in SYMBOL-2-LIST; `s3vs-4.symb`:
+`CLFIE, 0;0;*-2;2 % SWAPPING SEMAPHORE`).
+
+The 323B path is SRESER, "reserve all swapping resources":
+
+```
+071633 SRESER: A:=L=:"CLR":=B=:BRG; X=:XREGG
+071640        X:=RTREF; "CLFIE"=:B
+071643        CALL BRESERVE
+071644        IF A<0 THEN
+071645           CALL SRELES
+071646           X.STATUS BONE 5WAIT BONE 5SWWAIT=:X.STATUS
+071652           GO VENT
+071653        FI
+071653        ... reserve the disc datafield of every MASSNO(0..7) the same way ...
+071701 VENT:  BRG=:B; ZPREG-1=:ZPREG; GO M61RET
+```
+
+Corrections to the reading above:
+- **071717 is SRELES**, "release": it frees every swapping disc and CLFIE that the caller holds.
+  It is NOT a deadlock check; that guess was wrong.
+- **Bits 15 and 8 of ",X 1" are 5WAIT and 5SWWAIT in STATUS** (word 1 of the RT description), and X is
+  RTREF, the calling program. The program is put in swap wait.
+- The P step is `ZPREG-1=:ZPREG`: the saved P goes back one word so MON 323 runs again when the program
+  is restarted.
+
+## NKNAME and the swapping semaphore
+
+- **What NKNAME is:** the NUCLEUS name server, segment 107 (107-S3INKNA), compiled PLANC, version
+  "C02 September 22, 1988" (`re/domino-nucleus-io/NUCLEUS-SEGMENTS-RECON.md` section 3). Its RT
+  description is 014541B (NKNAM).
+- **NKNAME does not reserve CLFIE in its own code.** CLFIE is reserved for any program by the segment
+  fetch routine SEGIN (IP-P2-SEGADM.NPL 036651-036662: `5CLOAD; X:=RTREF; CALL CALLMLEV(MLRESERVE)`)
+  when that program needs a segment page brought in from the swap disc. It is freed at END1
+  (037307-037311, `X:=SRTREF; 5CLOAD; CALL CALLMLEV(MLRELEASE) % RELEASE SWAPPING SEMAPHORE`) when the
+  transfer is done, or at 041013 when the disc is busy, or at 040002 on the error path.
+  (GUESS, NOT VALIDATED: `5CLOAD` loads the address of CLFIE; its value was not looked up.)
+- **So in call n90:** NKNAME was in the middle of a page or segment fetch from disc, and held the
+  swapping semaphore for it. PG-BATCH-2-K66's 323B wanted the same semaphore, was put in swap wait, and
+  was restarted on the MON 323 once the transfer had finished.
+- **When it runs relative to 323B:** at any moment a page fault or segment load of another program
+  is under way. That depends on paging activity of the whole machine, not on the 323B caller. Why
+  NKNAME faulted then was NOT read.
+
+## What "resources busy" (P2-2 option b) would have to model
+
+From the code, a 323B (SPLREE) call goes into the wait-and-run-again path exactly when one of these is
+held by another RT program at that moment:
+1. CLFIE, the swapping semaphore, held while any program's segment transfer to or from the swap disc runs;
+2. the datafield of any swap disc in MASSNO(0..7), held by whoever uses that disc.
+
+The interface would have to say "a swap transfer is in progress for another program" at the moment of
+the call. sintranx has no swapping and no swap disc, so nothing in it would ever set that state.
+GUESS, NOT VALIDATED: the only faithful source for such a signal would be a model of SINTRAN swapping.
