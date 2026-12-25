@@ -81,3 +81,13 @@ leaves it off. That is the measured "295 sets, 45 clears".
 
 - What resource 042373 is (no symbol in the L07 list), and which program 014541 is.
 - 071775 (deadlock found?) and M61RE 010335 beyond its first lines.
+
+## Who 014541B is (from the carve, no run)
+
+014541B is the RT description of **NKNAME**:
+- symbol `NKNAM=014541` in `SYMBOLS/L07/SYMBOL-2-LIST.SYMB.TXT` (see `re/domino-nucleus-io/NUCLEUS-SEGMENTS-RECON.md`);
+- entry 106662B of the server table in the S3CP image, `014541 000000 NKNAME` (`re/command-processor/LIST-RT/README.md` section 4a);
+- lane 2's LIST-RT-PROGRAMS printed `NKNAME 14541B 30 PASSIVE` (`re/domino-nucleus-io/PROMAN-AUTORUN-RECON.md`).
+
+So in call n90 the resource 042373B was owned by NKNAME. What NKNAME does with 042373B, and why
+it was running at that moment, was NOT read. The watch steps above (2 and 3) confirm or refute it.
