@@ -119,8 +119,9 @@ of ndmonlib BUGS M99 exactly, with P 0, the start of GRAFS. Then `JMP I` (032643
 
 So the start path for a :BPUN is `LOAD` 071115 -> 014121 -> `MSTUS` 032640 -> `XSETU` 013571 -> back in `MSTUS`,
 `LDX` ESCBL, `LRB` (032642) -> `PITEX`. The `LRB` loads level 1 from ESCBL as level 2's data page table maps it.
-The earlier reads of 144330 in level 1's view (first lane-2 run above) were of a different page, so they do not
-contradict this. **The D, L and B a program starts with ARE the ESCBL block's**, the copy level 2 sees.
+The earlier reads of 144330 (first lane-2 run above) were plain virtual reads, not `dspace:` reads, and do not
+match this. Why is [OPEN]. The PCRs read (045606 at 071115, 051606 at 032642, 035606 at 002175) all have data page
+table field 7 [V: bits 10-7], so a different data page for level 1 and level 2 is not what the bits say [I]. **The D, L and B a program starts with ARE the ESCBL block's**, the copy level 2 sees.
 Who wrote 000124, 001027 and 000201 into that copy is [OPEN]: the next measurement is a write watch on
 `dspace:144330..144337@2` from the log-in on.
 
