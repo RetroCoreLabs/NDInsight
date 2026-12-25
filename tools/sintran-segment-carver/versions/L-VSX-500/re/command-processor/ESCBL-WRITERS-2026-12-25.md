@@ -333,3 +333,29 @@ start KALENDER and prints the message for 310B; sintranx loads the hole as zeros
 - `../CARVE-ANSWER-LOAD-BINARY-START-STATE-2026-12-25.md` (the reader: LOAD, RCOM, the start)
 - `PROGRAM-START-REGISTERS-2026-12-25.md`
 - `../kernel-carving/TERMINAL-ESCAPE/README.md` (the escape path)
+
+## Follow-up: which read gives warning 310B, and does KALENDER's hole reach it (resident L07)
+
+Read in `../../resident/SINTRAN-DATA_commoncode.dis` and SYMBOL-1-LIST (L07). [V] read, [I] inferred.
+
+- Text of 310B [V, System Supervisor ND-30.003.7, see `PROG-LOADER-2BANK-WARNING.md`]: "NO SUCH PAGE IN DATA BANK,
+  PROGRAM STARTS AS 1-BANK". A warning, printed with MON 64.
+- Pool cells [V]: 014016 = 002063 (EPWDE, the transfer), 014025 = 004116 (ALTOF/SINAL), 014030 = 000310.
+- 004116-004133 (ALTOF) [V]: IOF, saves A and X, sets PCR, restores A and X, ION, EXIT. It keeps A, so after it A is
+  still the error number from the transfer.
+- **Bank-1 read** [V]: 013673 `JPL I` EPWDE; error return 013674 `JMP 013775`. No 22B test on this path.
+- **Bank-2 read** [V]: 013730-013732 (X := header, D := word 4, `JPL I` EPWDE); error return 013733 `JMP 013767`:
+  ALTOF, then `SAT 22`, `SKP IF DA EQL ST`: if the error is 22B, A := 310 and `JMP 013721` = `MON 64`, then
+  013722 `JMP 013742`: the program goes on without bank 2. Any other error goes to 013775.
+- **So INST-ENCRYPT-A01 on lane 2** (`~/mlow-keep/b9b-transcript.txt` lines 129-135: the 310B text, then it ran until
+  ESCAPE, "USER BREAK AT 1742B") **is the bank-2 path**: its bank-2 read answered 22B [I: 22B is the only error
+  that gives this text].
+- **KALENDER is NOT on that path** [V for the hole place]: the hole that matters (page 5, 136231-140230) is in bank 1
+  (file offset 512 onward). A bank-1 read error goes to 013775, never to the 310B swap. This withdraws my earlier
+  prediction that KALENDER would print 310B.
+- NOT READ: what 013775 onward does with a bank-1 error (prints which message, or stops the start); what MON 117
+  (RFILE, in S3FS) answers for a hole page (22B, another error, or zeros). The SMD0-L boot of MON lane low decides
+  the second one.
+
+For sintranx [I]: the 310B warning belongs only to a failed bank-2 read with error 22B; a failed bank-1 read must not
+start the program at all.
