@@ -29,3 +29,12 @@ GOBJI (056326) is the per-user look-up: exact name wins, else one unique abbrevi
 - With `(USER)` or `()` given, only that user is searched.
 
 NOT VALIDATED: the error texts of 56B/57B; GSYSI's exact result (by its use, SYSTEM's directory and user).
+
+## How 50B reaches GFILI [V, added 2026-12-25]
+
+ND-100 MON 50: OPFIL 103034 -> OLDOP -> FOPEN 067432 (pointer 103341) -> FCON 067002 (pointer 067565) -> FFILE 065144
+(pointer 067340) -> GCFIL 064670 (pointer 065273) -> GFILI (pointer 065134, call at 065064).
+GCFIL sends a name in double quotes (`"`) to the create path (CROBJ / CRNEW). Any other name goes to GFILI
+(065062-065064), whether it ends in `'` or has a `;` part.
+The ND-500 monitor call 50B does its open with the same ND-100 MON 50 (S3SM5 103027), so it uses the same search
+order. See `../../../mon-analysis/50B-OpenFile/FILE-NUMBER.md`.
