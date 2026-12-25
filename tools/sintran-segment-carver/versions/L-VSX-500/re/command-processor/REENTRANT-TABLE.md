@@ -108,3 +108,17 @@ All of this comes from `../segments/003-S3CP.bin` and `003-S3CP.asm`. The texts 
 - [V] **An ND-100 line** (043126-043146): OCTU for word 2 (start), OCTU for word 3 (restart), OCTU for word 1 (segment), three TCO spaces, the name, CRLF. The field widths come from OCTU 040325, not read here.
 - [I] With a name that matches nothing, nothing is printed, not even the header. This follows from the flag and was not run.
 - [OPEN] What writes a word-1 = 177777 record (the ND-500 side of DEFINE-STANDARD-DOMAIN). Lane 2's boot 17 line "ND-500 STANDARD DOMAIN: LINKAGE-LOADER" fits this layout, with the 4 spaces to be checked against the bytes.
+
+## Who writes the ND-500 standard-domain records (5DFRE / 5DLRE, added 2026-12-25)
+
+- [V] The records are written through two S3CP entries named in SYMBOL-1-LIST: **5DFRE 046050** (define) and **5DLRE 046052** (delete). Each sets B to its own frame (M[046072] = 144200). Define then calls **55DFR 046075** (046064 → the pointer at 046074); delete calls **55DLR 046001** (the pointer at 046073).
+- [V] Both names are in the table of ND-100 routines the ND-500 monitor may call: s3vs-4.symb line 054402 lists `RSGMO;1INSE;CPNT;TS3CO;CLADB;5DFRE;5DLRE;CT500`. Counting from 054335 (5GNSE = 0), 5DFRE is entry 42 and 5DLRE entry 43 [I: the counting and the addresses are from that older symbol listing, not from the L07 image]. So the caller is the ND-500 system monitor, as part of MON 60 function 127B (define) and 131B (delete). See `../ND500-SYSTEM-MONITOR/STANDARD-DOMAIN-127B-131B.md`. The ND-500 side's call was not read; it is ND-500 code.
+- [V] **55DFR** (define): T goes to B-170, A to B-142, B-144 := 0, and kind := 3 in the shared DUMP/DEFINE-REENTRANT body (046117).
+  - Kind 3 skips reading the name from the command line (046121-046126; the other kinds call GPAR). It checks that the table is not full: M[044000] against the limit 044456, otherwise the error at 046202. It then copies the name with the character reader 027227 into a local buffer until `'` (046141-046175).
+  - [I] The name comes from the address in A. That 027227 reads from B-142 was not followed.
+  - It then runs the common steps: a duplicate check with ABLOO (a name already there gives the error message and no change), the space check, and the name copy to M[044001].
+  - The record is written as **word 0 = the name address, word 1 = 177777, word 2 = T** (046462-046467). Word 3 is not written by kind 3 [V: no store on that path; I: it keeps what the slot held, which is the old end marker or 0].
+  - Then class word := 0, a new end marker, M[044000] += 4, M[044001] advanced, and MON 164 writes the segment back to the disc.
+- [V] **55DLR** (delete, 046001-046041): A goes to D. It walks the records until the end marker and finds the first record with word 1 = 177777 and **word 2 = D**, then removes it with 045647 (moves the later records down) and runs MON 164. The match is on word 2, not on the name. With no match it returns with A = M[046043]... [OPEN which code].
+- [I] So word 2 is a number the ND-500 monitor uses for the domain (its standard-domain index or record address). LIST-REENTRANT does not print it.
+- For sintranx [I]: to fill the table from STANDARD-DOMAINS.json, add one record per domain at M[044000]: the name text with `'` in the name area from M[044001], word 1 = 177777, word 2 = the ND-500 monitor's number for that domain, then the class word 0 and the new end marker. Which number real SINTRAN puts in word 2 needs either the ND-500 side or a lane-2 dump of 044002 after DEFINE-STANDARD-DOMAIN.
