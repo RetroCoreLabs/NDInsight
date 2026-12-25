@@ -158,3 +158,21 @@ The parameters are the four cells RCRS fills: ,B 21 the pages (Para3, here 1), ,
 - [V] 100740-101002: first fit. It walks physical pages from the lowest page upward, 4 words per page in a table read with LDATX (T from the pointer at 101042). A page is in use when word 2 AND 76B is not 0. It counts free pages in a row and starts again after each page in use. When the count reaches the number of pages asked for, it records the run in the slot (101015-101024) and returns the **first page of the run** in A (,B 12 := ,B 32), with a skip return. Running past the top gives A = 0 [I: an error of 0, not checked].
 - So for 1 page it returns **the lowest physical page at or above 100B whose word 2 AND 76B is 0**.
 - [I] Lane 2's MPAR asked for 6 pages and got 500B. That is the first run of 6 free pages, so a single free page can sit lower. If MPAR's run is still held, pages 500B-505B are not free. NOT VALIDATED: the memory state in boot 21, so the exact page cannot be given from the code. It will be 500B or lower, unless the pages below 500B are all in use and 500B itself is taken.
+
+## Why M2LB stopped with ERROR 31 PERMIT VIOLATION (boot 21, added 2026-12-25)
+
+- [V] Lane 2's M2LB, a background program run as SYSTEM, printed `<`, then `ERROR 31 AT 13; PERMIT VIOLATION`, and ended. The ERLIS box then said "Permit violation" (15B:37B). The `>` that the probe prints after the call never came.
+- [V code, from the 315B reading above] Function 12B has no user, ring or RT-bit check. The checks it does make give their own codes: 277B (pages), 271B/272B (number), 300B-302B and 275B (connect), and 12B/26B/25B (MON 61). None of them is 31.
+- [V, ND-100 Reference Manual ND-06.014.2A, page-table entry] Bits 15/14/13 are WPM/RPM/FPM (write/read/fetch permitted).
+- [I] So the stop is a **hardware permit fault, not a test in 315B**:
+  - RCRS writes 140000B into word 2 of the new LAMU entry. That word is taken here to be the protection that SLAMU writes into the page table: WPM and RPM set, **FPM clear**, ring 0.
+  - The call connects the LAMU at logical page 100B. SLAMU enters logical pages 100B-177B into page table 1. So page 100B is page 0 of page table 1.
+  - The probe's code lies in logical page 0 (P 0-171B). If the background program runs on page table 1, its page 0 is replaced by the LAMU page.
+  - The next instruction fetch, at P = 13 (just after the MON 315 at 11 and its return), has no fetch permit, and so ERROR 31 follows.
+- NOT VALIDATED:
+  - that this program runs on page table 1;
+  - that word 2 is the protection SLAMU uses (the offset LMPR was not read);
+  - that the pages are entered before the program goes on.
+  
+  A lane-2 check: run the same call with Para4 = 200B (page table 2) or 272B, as MPAR did, which came back normally.
+- What this means for XBU0001R [I]: Para4 100B is only safe when the caller's code is not on logical page 100B (its page table 1, page 0). So the outcome depends on where the caller runs, not on who it is.
