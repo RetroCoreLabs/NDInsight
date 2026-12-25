@@ -168,3 +168,13 @@ directory-scan routines outside the resolvable symbol set, and are not resolved 
 
 Method: [../../../../../EXTRACTING-RESIDENT-CODE.md](../../../../../EXTRACTING-RESIDENT-CODE.md) - dispatch reality:
 [../../TASK-05-mismatches.md](../../TASK-05-mismatches.md) - master map: [../../MON-CALL-INDEX.md](../../MON-CALL-INDEX.md).
+
+## MRENF 117352 (S3FS), the first part, read 2026-12-25, for ndmonlib M137
+
+[V] The pointer words at 117443-117462 and 117621-117641 resolve to USCPS/CLPAR-type copy-in, GFILI, SEPFS, ROBJE, GETCH, COPYS, ROBJB and GOBJI.
+- [V] Both names are copied in: the ND-100 path at 117364-117377, the ND-500 path (two descriptors) at 117401-117420. Copy errors go to 117450.
+- [V] 117463: GFILI on the old name. Its errors are passed back, which fits the measured 056B and 070B.
+- [V] 117526: SEPFS splits the new name. Its errors are passed back, which fits the measured 021B and 044B.
+- [V] 117532: ROBJE reads the old file's object entry. **If word 50B of the entry is not 0 (the file is open), A = 105B**, which matches the measured 105B.
+- [V] 117541: GETCH reads the first character of the new name. If it is `'` (an empty new name), the code takes a path that does not rename, which fits the measured skip with nothing renamed. Otherwise COPYS, ROBJB and GOBJI follow (117557-117641) and were not followed further.
+- [OPEN] The answers past 117560: the duplicate-name 076B path and anything that is not measured. The rest of MRENF was not read.

@@ -165,3 +165,17 @@ routines outside the file-system segment and are not resolved here.
 
 Method: [../../../../../EXTRACTING-RESIDENT-CODE.md](../../../../../EXTRACTING-RESIDENT-CODE.md) - dispatch reality:
 [../../TASK-05-mismatches.md](../../TASK-05-mismatches.md) - master map: [../../MON-CALL-INDEX.md](../../MON-CALL-INDEX.md).
+
+## The worker MUIDI 105012 (S3FS), read 2026-12-25, for ndmonlib M223
+
+[V] MCTAB[213B] = 105012, which is MUIDI in S3FS (FILSYS-SYMBOLS). The pointer words at 105065-105077 and 105250-105277 resolve to USCPS, REMCH, FLPAR, SEPST, GETCH, GMUSI, GDIRI, GUSEI, GNFLA, GUSEN and GMFKN.
+
+1. [V] 105012: SSK set (the ND-100 entry), so ,B 156 := 1. The name address in X is copied in with USCPS (T=146B). On an error the code goes to 105243: A stored in the caller's A, return at P+1.
+2. [V] 105100: SEPST (T=44B) splits the name. An error goes to 105243.
+3. [V] 105124: GETCH reads the first character of the part examined.
+   - If it is `'` (the name ends there, so there is no directory part), GMUSI gives T. Directory = T>>8, user = T AND 377B.
+   - Otherwise GDIRI (047402) finds the directory index from the directory part, then GUSEI (053740) finds the user index in that directory. Either error goes to 105243 with GDIRI's or GUSEI's code in A.
+4. [V] 105155: on the ND-100 path (,B 156 = 1) the result is **T := directory*400B + user**, with the skip return. The ND-500 path (,B 156 = 0) goes through GNFLA and others, not read.
+5. [V] There is no PACK-ONE case in MUIDI. Any directory name GDIRI knows is used.
+
+[I] For M223: "211093A00-EN-01D:FLOPPY-USER'" after ENTER-DIRECTORY of that floppy gives GDIRI the floppy's directory index. Lane 2's T 024000B is index 050B with user 0. GUSEI then looks up FLOPPY-USER in that directory's own user file, and FLOPPY-USER being user 0 there fits. NOT VALIDATED: GDIRI's and GUSEI's error codes (for example 026B, and the 046B lane 2 gave) were not read here.
