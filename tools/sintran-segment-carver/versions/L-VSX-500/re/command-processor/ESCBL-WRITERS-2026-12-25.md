@@ -285,6 +285,27 @@ its set-up. On lane 2 they are 1027 and 201. On sintranx after a fresh memory th
 program that works on real machines, so the open question becomes whether SINTRAN gives L a value at a :BPUN
 start that this carve has not found yet.
 
+## Who sets level 1's L and B on the way in (static, 2026-12-25)
+
+Block order is P X T A D L STS B, so L is ESCBL+5 (144335) and B is ESCBL+7 (144337).
+- READ, MSTUS (S3IMPIT 032640-032643): `JPL I` to XSETU, `LDX` ESCBL, `LRB 1`, `JMP I` to PITEX (032000). The `JPL`
+  sets level 2's own L. Level 1's L and B come only from ESCBL+5 and ESCBL+7 through the `LRB`.
+- READ, XSETU (resident 013571-013601): `A := BACTP`, `D := X`, `X :=` (013603), `STA ,X 17`, `AND 077777`,
+  `TRR PCR`, `X := D`, `STZ I -10`, `EXIT`. It does not write level 1's registers or ESCBL.
+- READ, PITEX (032000-032047, the first 40 words): level-2 code (`ION`/`IOF`, queue walk, `MST`/`MCL PID`). No
+  write to level 1's registers or ESCBL there. NOT READ: PITEX after 032047.
+- So nothing on the path from LOAD to P sets L or B. [V for the code read]
+- READ, what is at 001027 in level 1's context: page 0 of page table 7 is frame 0 (the resident area), so
+  001027 is resident common code: `LDD I ,B 0` in a copy loop at 001024-001037 that switches the alternative page
+  table on and off around each read (`BSET ONE SSPTM` / `BSET ZRO SSPTM`). 001026 is a `BSET`, not a `JPL`, so
+  L = 001027 is not the return address of a call made from 001026. Nearest symbol: `GND5P=001016`; no routine name
+  found in SYMBOL-1-LIST.
+- NOT READ: which code first saved a block with P 105151 and L 001027 (the copy on the pack). No writer of ESCBL+5
+  on its own was searched for.
+
+Reading [I]: the L and B that GRAFS sets out with on lane 2 are a leftover from whatever last saved the block
+on the pack, not a value SINTRAN sets at the start.
+
 ## Related pages
 
 - `../CARVE-ANSWER-LOAD-BINARY-START-STATE-2026-12-25.md` (the reader: LOAD, RCOM, the start)
