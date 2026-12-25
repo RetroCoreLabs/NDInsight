@@ -185,3 +185,11 @@ Method: [../../../../../EXTRACTING-RESIDENT-CODE.md](../../../../../EXTRACTING-R
 
 - [V] M65X run on terminal 2 (logical 39, SYSTEM) printed `@PM65X`, three CR LF, then `@`. **No error box came on terminal 2, or on the console**, in the rest of the boot. In boots 15 and 18, run on the console, the box came after the `@`.
 - So the prediction above (the box on the program's own terminal) is **wrong as it stands**, or the box is printed only on the console terminal and only from a console program. The TDVN reading does not explain this result. [OPEN] What decides whether ERLIS prints at all. MON lane low found no 65B line in the boot 24 trace, but has not checked how the trace names that call.
+
+### Why terminal 2 got no box: the lane-2 trace and the UEFLG test (added 2026-12-25)
+
+- [V] **65B was reached.** In the boot 24 trace (`b24-emulator.err` line 111515) the entry reads `[GMON 65B] P=000002 A=010041 T=000001`. Next comes ERLIS's `MON 261` from P=060070 (A=14B, T=1), which returns at P+1 with A=240B. Then four `MON 2` calls from 060572 (the byte routine) with T=1, sending only **215B 012B 215B 012B (two CR LF)**. Then S3CP runs 122B, 122B, 123B (A=177777B), 43B, 200B, and the prompt (`MON 2` 215 012 300 from 027011). No character of the box text went out.
+- [V] **The test that skips the box** is at 060071-060073: `LDA I` through the pointer at 060240 = **UEFLG (145462)**, then `BSKP ZRO 20 DA`. When **bit 2 of UEFLG is 1**, the code goes `JMP 144` to 060237 and `JMP I` to 060273, and the box text is not printed. The CR LF come from ECRLF (060546, the pointer at 060241). When bit 2 is 0, it goes on to 060074 and prints the box.
+- [V] The device is not what decides it. The box would go to device 1 (T = 1 in the trace), the own terminal.
+- [I] UEFLG is the User Environment flag. A terminal that runs under the User Environment (terminal 2 in boot 24) gets no box. The error stays in the error words that 321B function 7 hands back (B-74, B-73, see the 321B page). The console in boots 15 and 18 had bit 2 clear. NOT VALIDATED: what sets UEFLG bit 2 for terminal 2, and that UEFLG is per terminal.
+- This replaces the TDVN prediction above. The device is the own terminal, and the box is printed only when UEFLG bit 2 is 0.
