@@ -79,3 +79,15 @@ The call sits at P=000423, and a second one follows at 000430:
   - always a normal return.
 
 M123A, already queued, checks these.
+
+## Lane 2, boot 26: SERVER-ADM's two calls (MON lane low; read by lane 7 in `~/mlow-keep/b26-emulator.err` lines 64338-64341)
+
+```
+[GMON 122B] P=000424 A=000327 D=000001 T=000200 X=000002   ->  [GRET 122B] P+1 A=177777
+[GMON 122B] P=000431 A=000327 D=000001 T=000200 X=000001   ->  [GRET 122B] P+1 A=177777
+[GMON 71B]  P=000434 A=177777 D=000001 T=000001 X=000001   ->  [GRET 71B]  P+1 A=177777
+```
+
+- [V] Both calls take the normal return with **A = -1**. This confirms the prediction above: a normal return, and the program goes on (the 71B and 3B calls follow).
+- [OPEN] Which A = -1 case it is. It could be an unknown device, a number in 100B-177B, the ring test, or BRESE refusing. The device number (list word 0, at 327B) is not in the trace. A lane-2 row that reads 327B-331B at the call would settle it.
+- [I] 71B is entered with A = 177777, which is the second 122B's answer. So the code from 0432 to 0433 does not load A. That stretch was not read.
