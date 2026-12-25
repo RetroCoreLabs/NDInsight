@@ -133,7 +133,7 @@ Corrections to the reading above:
   when that program needs a segment page brought in from the swap disc. It is freed at END1
   (037307-037311, `X:=SRTREF; 5CLOAD; CALL CALLMLEV(MLRELEASE) % RELEASE SWAPPING SEMAPHORE`) when the
   transfer is done, or at 041013 when the disc is busy, or at 040002 on the error path.
-  (GUESS, NOT VALIDATED: `5CLOAD` loads the address of CLFIE; its value was not looked up.)
+  (GUESS, NOT VALIDATED: `5CLOAD` puts the address of CLFIE in B. Its symbol value is 000501B (SYMBOL-1-LIST `5CLOA`), used as an inline instruction word; how that word reaches CLFIE was not decoded.)
 - **So in call n90:** NKNAME was in the middle of a page or segment fetch from disc, and held the
   swapping semaphore for it. PG-BATCH-2-K66's 323B wanted the same semaphore, was put in swap wait, and
   was restarted on the MON 323 once the transfer had finished.
