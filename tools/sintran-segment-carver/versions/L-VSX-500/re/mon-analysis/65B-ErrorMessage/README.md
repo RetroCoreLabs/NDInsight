@@ -172,3 +172,11 @@ Method: [../../../../../EXTRACTING-RESIDENT-CODE.md](../../../../../EXTRACTING-R
 - [OPEN] Which of the two paths ends on the program's own terminal and which on the error device (the console). The manual says a terminal program writes to its terminal and an RT program to the error device. That 5BACK set means a terminal (background) program is [I].
 - [V from the lane-2 transcripts, MON lane low boots 15 and 18] The box comes after the `@` prompt. In boot 15 its lines are mixed into the echo of the next typed command (`SET-TEMPORARY-F` / `10041B` / `ILE-1D:TEMP`). So it is written by something that runs after the program has ended, at the same time as the command processor [I: the S3ERRP code running for the error, not the program]. Those runs used the console terminal, so they cannot tell "own terminal" from "console".
 - Prediction for the terminal-2 rerun: NOT VALIDATED either way from the code read so far. The rerun decides it: watch both terminal 1 and terminal 2.
+
+### The device (added 2026-12-25, second pass)
+
+- [V] The box's characters go out through S3ERRP's byte routine at 060566: `LDT I` through the pointer at 060604 = **146273, TDVN** (SYMBOL-1-LIST), then **MON 2 (OutByte)** with T = M[TDVN]. CR (15B) and LF (12B) are sent through the same routine (060546-060553). No other MON 2 is in ERLIS's part of S3ERRP (060033-062000).
+- [V] TDVN sits next to CUSER (146274) in the 146xxx block, the block that holds the current terminal program's own values (CUSER is the logged-in user of that terminal).
+- [I] So the box goes to **the device number in TDVN, the calling terminal program's own terminal**, not to a fixed console device.
+- [V] The 5BACK branch at 060036 does not choose the device. The bit-set path stores A into word 30B of the block at B-146 and into B-74. The bit-clear path reads RT-description word 25B, then DF2 (042777) word 31B, and calls 9ERR (012210) [OPEN what 9ERR does; I: it is the path for RT programs, the error device].
+- Prediction for the terminal-2 rerun [I]: M65X run from terminal 2 shows the box on **terminal 2**, after its own `@`, and nothing on the console. NOT VALIDATED: that TDVN holds the program's own terminal at that moment.
