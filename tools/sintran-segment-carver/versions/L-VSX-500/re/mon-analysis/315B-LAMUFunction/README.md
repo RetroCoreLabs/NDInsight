@@ -186,3 +186,22 @@ The parameters are the four cells RCRS fills: ,B 21 the pages (Para3, here 1), ,
 - [V] In 025-S3IRPIT the only pointer to these routines is a pointer to 1CLAM (035077) at 064767. The NPL comment calls 1CLAM "started from MON LAMU", and it runs with K = 1, which clears pages. No JPL to that pointer was found. No pointer to SLAMU (035103) is in the 315B code. So **315B itself does not set the pages** [V for the pointer search]. SLAMU runs when a program's segments are set up (034307).
 - [I] The fault at the return address fits these facts: the program's segments are set up again on the way back (SLAMU runs), the new LAMU page with no fetch permit is entered over the page the program executes from, and the next fetch faults. NOT VALIDATED: what sets the segments up again after 315B, and the slot index.
 - A lane-2 test that separates the cases: the same call with Para4 = 200B, then 272B (MPAR's value, which came back). If 200B also faults, logical page numbers do not map as the source comment says.
+
+## Lane 2, 2026-12-25: function 12B with Para4 100B, 200B and 272B (MON lane high)
+
+Measured on the reference machine (MON lane low's boots 21 and 23, base8 pack, as SYSTEM, background programs; nd-lang
+probes M2LB, M2LC and M2LD in new-planc tools/image/nd100-probes; emulator trace in WSL ~/mlow-keep/b21-emulator.err
+lines 63715-63718 and b23-emulator.err). All three calls: Func 12B, Para2 0, Para3 1, MON at P=000012.
+
+| Probe | Para4 in | MON 61 | 315B return | After the call |
+|---|---|---|---|---|
+| M2LB | 100B | skip, A 000577 | skip, A 0, D T X as loaded | `ERROR 31 AT     13; PERMIT VIOLATION`, program ended |
+| M2LC | 200B | skip, A 000577 | skip, A 0, D T X as loaded | ran on: Para2 177774B, Para3 1, Para4 000577 |
+| M2LD | 272B | skip, A 000577 | skip, A 0, D T X as loaded | the same as M2LC |
+
+- [V] The call itself never refuses here: the 315B return is the skip with A 0 for all three values.
+- [V] Para2 comes back as 177774B (the system LAMU number, -4) and Para4 as the first physical page MON 61 gave
+  (577B), as MPAR showed with 500B. Para3 is not written.
+- [V] Only Para4 100B ends with ERROR 31, at 13, the call's return address. So the fault depends on where logical page
+  100B lands, not on the caller. This fits the reading above (the new page, no fetch permit, put over the page the
+  program runs from); which page-table slot 100B names is still not read.
