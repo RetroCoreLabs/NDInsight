@@ -56,6 +56,28 @@ the boot's page tables) and the MON trace, then read for each write: P, the leve
 The last writer before `LOAD-BINARY GRAFS` is the answer. Nothing should be built in sintranx before that
 (M99 stays open).
 
+## Measured on lane 2, 2026-12-25: the GRAFS start does not take D, L, B from ESCBL
+
+One lane-2 boot of the GRAFS row (user BPUN-FILES: log in, `SET-TERMINAL-TYPE 1,93`, `LOAD-BINARY GRAFS`,
+ESCAPE), with code breakpoints at any level set after the log-in on 002175, 002210, 002216, 013116, 017061
+and on `RCOM` 014220 [V]:
+
+- 002175 (`ESCOP`'s `SRB`) stopped twice, both at PIL 1 with PCR 035606: `ESCOP` runs on level 1 itself, so
+  its `SRB` of level 1 saves its own registers.
+  - after the log-in, before `SET-TERMINAL-TYPE`: ESCBL after the `SRB` = P 002176, X 144330, T 1, A 1, D 0,
+    L 001133, status 5, B 000560;
+  - at the ESCAPE after GRAFS: P 002176, X 144330, T 1, A 102, D 0, L 064362, status 044, B 044315.
+- 002210, 002216, 013116, 017061 and `RCOM` 014220 never stopped, the GRAFS start included.
+- GRAFS's first monitor call (167B) still had D 000124, L 001027, B 000201.
+
+So the last write into ESCBL before the GRAFS start left D 0, L 001133, B 000560, and the start did not go
+through `RCOM` at 014220. **The reading above ("the three values are whatever was last stored in ESCBL") is
+contradicted for this case.** Either LOAD-BINARY starts a :BPUN by another path than `RCOM`, or `RCOM` runs
+under a page table the breakpoint did not match [OPEN: which]. `ESCOP` was caught at PIL 1, so resident code
+can be caught there. The LOAD-BINARY carve's step "RCOM ... LRB 10 from ESCBL" is now unconfirmed for a
+:BPUN start. Next: a breakpoint at GRAFS's own first instruction, and the CPU trace ring, to see which code
+jumps there.
+
 ## Related pages
 
 - `../CARVE-ANSWER-LOAD-BINARY-START-STATE-2026-12-25.md` (the reader: LOAD, RCOM, the start)
