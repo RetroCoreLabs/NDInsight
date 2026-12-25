@@ -157,3 +157,20 @@ master map: [../../MON-CALL-INDEX.md](../../MON-CALL-INDEX.md).
   3. **Then B-73.**
 - [V] It copies the list to the caller (the routine through the pointer at 066107, X = the caller's X, T = the length). It then clears B-74, B-73 and the word through the pointer at 066072, and bits 10, 9, 8 and 7 of the flag word (066070-066100).
 - [V] **No test for a network terminal (MTAD) is in 065747-066100.** The common prelude for functions other than 10B jumps to 066552 (065513-065514), and that was not read. Whether it treats an MTAD line differently is [OPEN].
+
+### Correction: 066552 is function 10B, and the real common part (2026-12-25)
+
+- [V] **Correction:** at 065513 `SKP IF DA UEQ ST` skips the `JMP I` (to 066552) when the function is **not** 10B. So 066552 is the body of **function 10B** only, not a prelude for every function. Function 10B:
+  - copies 45B words of the caller's registers;
+  - gives A = 25B when the saved T is not 0 or 1, and 174B when B-103 = 2;
+  - closes the caller's input file (word 26B of the B-146 block) and its output file (word 12B, then word 23B) with MON 43;
+  - closes each pair in the list at B-52 with MON 43;
+  - then takes the skip return.
+  
+  It does not test for a network terminal.
+- [V] **The part every other function runs** (065515-065545):
+  1. B-173 := word 17B of the caller's frame, bits 7-12 (`SHR 7`, AND the mask at 065623); B-172 := the same word shifted right 13 (AND 77B).
+  2. B-177 := B-200, which is word 44B of the caller's frame.
+  3. It reads word 3 of entry B-200 of a table (entry size and base through 065625-065626) with LDATX. If that word = **200B** and B-173 is not B-172, bit 15 of B-177 is set.
+  4. After that comes the user-selector step and the function dispatch.
+- [OPEN] What the table, word 44B and the 200B value are. That this is a terminal-kind test (MTAD or not) is NOT VALIDATED; nothing in 321B reads the MTAD bit that 263B gets from CHMTA. Function 7 itself reads none of B-177.
