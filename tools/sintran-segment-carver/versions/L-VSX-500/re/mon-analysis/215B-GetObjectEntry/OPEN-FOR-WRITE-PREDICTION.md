@@ -56,3 +56,54 @@ below each call):
 - **[OPEN]** I did not decode which object-entry words GPAGE and FCL2 store, beyond the
   calls. The FILSYS field symbols (OPAGE=60, OBYTE=62, ODATW=56, OOPEN=51, OCOUN=50) are offsets
   in a larger record, not checked against the 32-word entry.
+
+## Which words the writers store, read 2026-12-25 [V bytes, S3FS]
+
+### The two records
+
+The routines work on two records [I, from the store offsets and the FILSYS symbols]:
+- the **open-file entry**, held in ,B 0 or ,B 15;
+- an in-memory **copy of the object entry**, which is what WOBJE writes back.
+
+| Open-file entry | What it holds |
+|---|---|
+| words 21-22 | the byte count so far |
+| words 23-24 | the pages added since the last write-back |
+| words 25-26 | the file pointer |
+
+| Object-entry copy | Symbol | What it holds |
+|---|---|---|
+| ,X 50 | OCOUN | open count |
+| ,X 51 | OOPEN | |
+| ,X 56 | ODATW | last-written date |
+| ,X 60-61 | OPAGE | pages |
+| ,X 62-63 | OBYTE | max byte pointer |
+| ,X 64-65 | OPOIN | file pointer |
+
+The object entry starts at ,X 26 (OFLAG). Its word n is therefore ,X 26+n: OPAGE is entry
+words 32-33B, OBYTE 34-35B, OPOIN 36-37B [I].
+
+### What each routine stores
+
+| Routine | What it stores before WOBJE |
+|---|---|
+| GPAGE 076430-076437 | OPOIN := open-file 25-26 only (the file pointer when a page is allocated). Not pages, not bytes |
+| GPADR 075441-075471 | OPOIN := open 25-26; OBYTE := open 21-22; OPAGE += open 23-24, then open 23-24 := 0; then WOBJE |
+| FCL2 (close) 071241-071325 | OPOIN := open 25-26; OPAGE := open 23-24 or OPAGE + open 23-24 (chosen by bits of ,X 44); OBYTE := open 21-22; OCOUN -= 1 (not below 0); ,X 26 masked; then WOBJE |
+| TER20 066610 | stores ODATW (the write date). That it runs at the close or terminate is [I] |
+
+### The prediction, corrected [I]
+
+Bytes and pages written since the open reach the disc entry, and so 215B, only when:
+- GPADR runs its write-back path (075441, reached when bit 11 of open-file word 7 is set at
+  075412: the condition is [OPEN]); or
+- at the close.
+
+GPAGE alone updates only the file pointer. So for M215W:
+- **After 3 bytes:** the byte count and pages most likely still show the open-time values. The
+  file pointer may already be set.
+- **At 2048 and 2049 bytes:** the values are current only if GPADR's write-back ran. Otherwise
+  they are the open-time values.
+- **After the close:** all current, and the open count is 1 lower.
+
+The earlier "pages grow live" in this page is withdrawn: GPAGE does not touch OPAGE.
