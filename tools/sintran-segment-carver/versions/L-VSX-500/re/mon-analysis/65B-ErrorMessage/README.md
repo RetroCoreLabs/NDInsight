@@ -160,3 +160,15 @@ segment switch, and confirm P lands on `QERMS=16716`.
 
 Method: [../../../../../EXTRACTING-RESIDENT-CODE.md](../../../../../EXTRACTING-RESIDENT-CODE.md) · dispatch reality:
 [../../TASK-05-mismatches.md](../../TASK-05-mismatches.md) · master map: [../../MON-CALL-INDEX.md](../../MON-CALL-INDEX.md).
+
+## Who prints the error box, and where (carve 2026-12-25, for M65X)
+
+- [V] MCTAB[65B] = 016716, which is QERMS in the resident part (SYMBOL-1-LIST). QERMS calls M1MEX (017033, "change segment 1", per the RP-P2-MSYSU NPL comment) with T = 14B, which maps segment 14B, **S3ERRP**. It then calls **ERLIS 060033** in S3ERRP (the pointer at 017035). QERMS also goes to OPCAL (017037) on one branch, which was not followed.
+- [V] ERLIS 060033 first reads the current RT description (M[CRTRE 146301]) and tests **bit 0 of its STATUS word (5BACK)**:
+  - bit set: EENTR (060613) is called, and the result goes to word 30B of a block and to B-74;
+  - bit clear: word 25B of the RT description is followed (LDATX).
+  
+  After that, both paths set A = 14B, T = 1 and do MON 261 (SYNCT) at 060067.
+- [OPEN] Which of the two paths ends on the program's own terminal and which on the error device (the console). The manual says a terminal program writes to its terminal and an RT program to the error device. That 5BACK set means a terminal (background) program is [I].
+- [V from the lane-2 transcripts, MON lane low boots 15 and 18] The box comes after the `@` prompt. In boot 15 its lines are mixed into the echo of the next typed command (`SET-TEMPORARY-F` / `10041B` / `ILE-1D:TEMP`). So it is written by something that runs after the program has ended, at the same time as the command processor [I: the S3ERRP code running for the error, not the program]. Those runs used the console terminal, so they cannot tell "own terminal" from "console".
+- Prediction for the terminal-2 rerun: NOT VALIDATED either way from the code read so far. The rerun decides it: watch both terminal 1 and terminal 2.
