@@ -359,3 +359,24 @@ Read in `../../resident/SINTRAN-DATA_commoncode.dis` and SYMBOL-1-LIST (L07). [V
 
 For sintranx [I]: the 310B warning belongs only to a failed bank-2 read with error 22B; a failed bank-1 read must not
 start the program at all.
+
+### What a first-bank read error does (013775 onward) [V code, symbols from SYMBOL-1-LIST L07]
+
+- 013775 `JPL I` ALTOF (page table back); 013776 D := A (the error number); 013777 A := M[145572]; `JMP 013756`.
+- 013756-013762: if A = 2, T := M[145570] (`2BOLD`, the segment number saved at 013653) and `JPL I` 004735: the old
+  segment number goes back into the RT description.
+- 013763-013765: T := M[145566] (`2BLRE`), A := D, P := T. So the loader **returns to the address saved in 2BLRE
+  with the error number in A**. It does not print anything itself and does not start the program.
+- NOT READ: the caller behind 2BLRE, which prints the error (with MON 64 or the command processor's own message).
+- What M[145572] = 2 means is NOT READ (no symbol for 145572 in SYMBOL-1-LIST; [I] a "segment swapped" flag).
+
+### What the file system answers for a missing page (S3FS) [V in `../file-system-s3fs/routines/074521-GPADR`]
+
+- GPREA (074516B, the read entry of GPADR) answers **error 22B** for a page that is not in the file's index. RINDX
+  (051453B) reads a hole's pointer as 0.
+- GPREA's callers listed in `../file-system-s3fs/ROUTINE-INDEX.md` are CPFIL, PCRMA and RSSPG. RFILE (102130B) and
+  XRFIL (026405B) are 2-word entries there; the path from MON 117 to GPREA is **NOT FOLLOWED** here. So "RFILE
+  answers 22B for a hole" is [I], not read.
+- If it holds, the order on lane 2 for KALENDER is [I]: the first-bank read fails with 22B, the loader returns 22B
+  through 2BLRE, and SINTRAN refuses the start with error 22B (NO SUCH PAGE). That matches what an empty :PROG gave
+  on lane 2 (NO SUCH PAGE). MON lane low's SMD0-L boot decides it.
