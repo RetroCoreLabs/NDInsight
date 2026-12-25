@@ -125,6 +125,25 @@ table field 7 [V: bits 10-7], so a different data page for level 1 and level 2 i
 Who wrote 000124, 001027 and 000201 into that copy is [OPEN]: the next measurement is a write watch on
 `dspace:144330..144337@2` from the log-in on.
 
+## Measured on lane 2, 2026-12-25, third run: the set is in ESCBL before LOAD-BINARY starts
+
+Same row; all reads of 144330 through the data page table (`dspace:`) [V]:
+
+- After the log-in, ESCOP's `SRB` (002175, PIL 1, PCR 035606) left P 002176, X 144330, T 1, A 1, D 0, L 001133,
+  status 5, B 000560. Read the same through level 1's and level 2's data mapping, so it is one block.
+- A store at 042357 (PIL 1, PCR 045606, `STA ,X 0` with X 144330) then put 176262 in word 0 only.
+- At `LOAD`'s 071036 for `LOAD-BINARY GRAFS` (PIL 1, PCR 045606, X 144330), before `LOAD` writes anything,
+  the block already held X 000024, T 1, A 0, D 000124, L 001027, status 044, B 000201 (word 0 105151).
+- 032642 (`MSTUS`'s `LRB`) also runs for other starts (twice before `SET-TERMINAL-TYPE`, with the block as
+  ESCOP left it), so it is the common start of level 1, not only of a :BPUN.
+
+So M99's set is written into ESCBL after the ESCOP save and before `LOAD-BINARY` begins: during
+`SET-TERMINAL-TYPE 1,93` or the command reading around it. The writer is [OPEN]. A write watch on 144330
+(any page table) also stopped many times at 002040, after a `STA ,X 0` at 002037 with the alternative page
+table bit set (`BSET ONE SSPTM` at 002036). That is a copy loop through the alternative page table. Whether one
+of those stores is the writer, or they go to another page, is [OPEN]. Next: a breakpoint at 002037 with the
+condition `X == 144334` (the D word), started after `SET-TERMINAL-TYPE`.
+
 ## Related pages
 
 - `../CARVE-ANSWER-LOAD-BINARY-START-STATE-2026-12-25.md` (the reader: LOAD, RCOM, the start)
