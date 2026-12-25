@@ -1,0 +1,81 @@
+# 144B DeviceFunction on an open file: which functions exist, and what function 1 does
+
+Why: COBOL's first WRITE on a SELECT/FD file stops sintranx at 144B. ndmonlib has only
+function 0 (read) on an open file measured for the ND-100. The stop seen is from
+`~/app-keep/sys-kbig2-m8/PAPPKB-20261225-055505-T36-3.LOG` (m8): call #6, P=017044, A=002342
+(the list). List word 0 is 002332, and the word there holds 1: function 1.
+
+[V] = read in the bytes or the source. [I] = read from the code, not measured. [OPEN] = not known.
+
+## The L07 split between an open file and a device (006-S3FS, XMRW 026446)
+
+```
+026446 LDA ,B 20 ; SAT 100 ; SKP IF DA GRE ST ; JMP 026470   word ,B 20 < 100B -> device path
+026452 SAT 177   ; SKP IF DT GRE SA ; JMP 026470              word ,B 20 > 177B -> device path
+026455 LDA ,B 25 ; JAF 026461                                  word ,B 25 not 0 -> 026461
+026457 LDA (026557)=102130 RFILE ; JMP 026465                  word ,B 25 = 0: read
+026461 SAT 1 ; SKP IF DA EQL ST ; JMP 026554                   word ,B 25 not 1 -> error
+026464 LDA (026560)=102132 WFILE
+026465 STA ,B 30 ; LDA ,B 20 ; JMP 026607                      the file routine to use goes in ,B 30
+026554 LDA (026570)=000201 ; STA ,B 12                         the error: 201B
+```
+
+The bytes are [V]. The symbol names come from FILSYS-SYMBOLS: MAGTP=026354, XMRW=026446,
+RFILE=102130, WFILE=102132.
+
+What follows [I]:
+- Word ,B 20 is the device number. 100B-177B is the range of open-file numbers, so a number in
+  that range is taken as an open file. Version J's source makes the same test on an open-file
+  number (`IF A.OFNBR<100 OR >177 THEN A:=201`, NPL-SOURCE-2 24-SYMBOLIC-DEBUGGER.NPL, PT3MC144).
+- Word ,B 25 is the function code.
+
+**Functions on an open file:** only 0 and 1. Function 0 sends the call to RFILE (the read-file
+routine) and function 1 to WFILE (the write-file routine). Every other function gives error
+201B, which is "Illegal function code" in Developer/MON/Monitor Calls.md, the error table.
+
+## The device path (not a file), from the version-J source
+
+Source: NPL-SOURCE-2/NPL-CLEAN/24-SYMBOLIC-DEBUGGER.NPL, PT3MC144 and M144X. This is version J,
+not L07, so for L07 all of it is [I].
+
+| Function | What it is |
+|---|---|
+| 0, 2, 4, 25B, 26B, 36B, 43B | read (26B: a byte record, the count in bytes) |
+| 1, 3, 27B, 44B, 52B, 55B | write (27B: a byte record) |
+| 20B, 24B, 57B, 64B, 65B, 70B | handed to the device driver with no data move (status and similar) |
+| 42B, 46B, 56B, 63B | read format or disc address; the answer is a word at READWORDS |
+| other codes above 4 | a device control with no data (21B clears an internal block device) |
+
+The list, in version J's own comment: `CALL MAGTP(FUNC,CORAD,LOG.DEV,MAXWORDS,READWORDS)`.
+- FUNC is the function.
+- CORAD is the buffer.
+- LOG.DEV is the device or open-file number.
+- MAXWORDS is the number of words (bytes for 26B and 27B).
+- READWORDS is set to the number of words read.
+
+Reads and writes are at most 2000B words a page. The return is A=0 when it worked, or an error
+number: 153B bad buffer address, 172B no device buffer, 201B illegal function, 205B the device
+is reserved by another program, 174B not a device for 144B.
+
+## What this predicts for COBOL's call (function 1)
+
+All [I]:
+- If list word 2 (the device number) is an open-file number (100B-177B), the call goes to WFILE.
+  It writes PARA1 words from the buffer to the file.
+- That WFILE here is the same routine as MON 120B (WriteToFile) is a guess from the name
+  [OPEN].
+- If the device number is not an open file, it goes the device way. Function 1 is a write
+  there too.
+- The words at 002336 (behind list word 2) and behind list words 3 and 4 were not in the log
+  [OPEN]. MON lane low reads them in boot 8b.
+- What 144B returns after WFILE (A and the skip) was not followed [OPEN]. On the ND-500, function
+  1 on a disc file was measured (nd-lang moncall-144b-write-2026-12-02.md, probe G144W): it wrote
+  PARA1 bytes at the byte pointer and did not write PARA2.
+
+## For ndmonlib (not changed here)
+
+For an ND-100 program on an open file:
+- functions 0 and 1 are valid;
+- every other function answers 201B.
+Function 1 should do the ND-500's measured write with a word count. That PARA1 counts words on
+the ND-100 comes from version J's comment and is [I] until boot 8b measures it.
