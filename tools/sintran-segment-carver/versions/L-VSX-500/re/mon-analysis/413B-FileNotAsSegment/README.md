@@ -17,6 +17,12 @@ byte-addressed).
 
 ---
 
+> **SUPERSEDED 2026-12-25 (see [the aligned carve](#aligned-carve-2026-12-25) at the end).** The routing below
+> is wrong: `030-S3SM5` is ND-100 code (word base `040000B`), and the vector table starts at word `040041B`, not at
+> byte `0x60`. The slot this page calls 413B (`040473B` = `0xbb73` = `135563B`) is **MO432**'s. The real 413B worker
+> is **MO413 = `133020B`**. The ND-500 decode, the region `0xbb73..0xbb9e` and the pseudo-code are of the wrong
+> routine. Kept below unchanged as the record of what was believed.
+
 ## Dispatch path
 
 ```mermaid
@@ -141,3 +147,51 @@ semantics* as provisional.
 
 Method: [../../../../../EXTRACTING-RESIDENT-CODE.md](../../../../../EXTRACTING-RESIDENT-CODE.md) · dispatch reality:
 [../../TASK-05-mismatches.md](../../TASK-05-mismatches.md) · master map: [../../MON-CALL-INDEX.md](../../MON-CALL-INDEX.md).
+
+---
+
+## Aligned carve 2026-12-25
+
+By MON lane high, 2026-12-25, for the lane-2 probe M2G4X (new-planc `tools/image/nd500-probes/M2G4X.PLNC`) and the
+ND-500 LINKAGE-LOADER H.02 stop in sintranx (413B with one word, the file number, given as both parameters).
+READ = read in the bytes here; INFERRED = my reading, not proven.
+
+### The table and the worker (READ)
+
+- `030-S3SM5.bin` byte-swapped, `nd100-dis -a -o -b 040000` (ND-100 code, word-addressed, base `040000B`).
+- N500-SYMBOLS (L07) has the labels `MO400`..`MO440`. Each sits in the table word `040041B + N`:
+  `MO400 131327` in `040441B`, `MO427 135341` in `040470B`, `MO432 135563` in `040473B`, `MO440 137717` in `040501B`.
+  So the ND-500 MON table is indexed `040041B + MON number`, and `MO413` is the 413B worker.
+- Word `040454B` (= `040041B + 413B`, file byte 600) holds `b6 10` = `133020B` = `MO413`
+  (`dd if=030-S3SM5.bin bs=1 skip=600 count=2 | od -An -tx1`). Its first words, file byte 60448:
+  `49 cf b2 03 48 40 aa 40` = `044717 131003 044100 125100`, the listing below.
+- Word `040060B` (the old page's table base) holds `0`.
+
+### How the two parameters are taken (READ, the register roles INFERRED)
+
+```
+133024  LDX ,B -67        X := the argument area                      (INFERRED: as in MO432 and MO412)
+133025  LDD ,X 100        A,D := parameter 1, 32 bits (file number)
+133026  SKP IF DA EQL 0 / JMP I 75 -> error   the high half must be 0
+133030  COPY SD DA ; STA ,B -176               B-176 := file number
+133032  LDA ,B -35 ; SAT 1 ; SKP IF DA EQL ST  one parameter given?  (B-35 = parameter count: INFERRED)
+133036    yes: A := 0 -> 133074                 no segment named: "whichever segment"
+133040  SAT 2 ; SKP IF DA EQL ST / JMP I 33     other than 1 or 2 parameters -> error
+133043  LDD ,X 102        A,D := parameter 2, 32 bits (segment)
+133045  A = 177777 and D = 177777 (-1)  -> A := 0 -> 133074   -1: "whichever segment"
+133054  A = 0 and D <= 37B              -> A := D -> 133074   segment 0..37B: that segment
+133062  A = 0 and D = B-176 (the file number) -> A := 0 -> 133074   THE FILE NUMBER AGAIN: "whichever segment"
+133070  otherwise: A := 2 ; JMP I 34 -> error exit             (what the error code becomes: INFERRED)
+133074  STA ,B -200       B-200 := the segment (0 = whichever), then the file-number range check at 133075 on
+```
+
+### The answer for M2G4X (INFERRED from the READ branches above; lane 2 decides)
+
+- 413B with the file number as its second parameter is taken as if the segment were left out: the file is
+  disconnected from whatever segment it is on. Cases 1 and 2 of M2G4X should give the normal return, and the
+  next 412B should get the freed segment again.
+- So the linker's `413B (105B, 105B)` is a legal call on SINTRAN L07, not an error.
+- Also read here: a second parameter of -1 is the same as none; 0..37B names that segment; anything else is an error.
+  What follows `133074` (the file range check against `MAXFI`-like constants at `133076`, the walk at `133103`) was not
+  carved here.
+
