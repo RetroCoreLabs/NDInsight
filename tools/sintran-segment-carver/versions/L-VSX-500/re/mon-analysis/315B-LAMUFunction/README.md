@@ -205,3 +205,24 @@ lines 63715-63718 and b23-emulator.err). All three calls: Func 12B, Para2 0, Par
 - [V] Only Para4 100B ends with ERROR 31, at 13, the call's return address. So the fault depends on where logical page
   100B lands, not on the caller. This fits the reading above (the new page, no fetch permit, put over the page the
   program runs from); which page-table slot 100B names is still not read.
+
+## Q97: how Para4 picks the page-table entry, and why only 100B faults (lane 7, 2026-12-25)
+
+SLAMU's L07 code is in `segments-ref/066-S3IIPIT/066-S3IIPIT.asm`, 035072-035231. It is word for word the same in `065-S3SIPIT`. The address 035103 matches SYMBOL-2-LIST (SLAMU=035103) and the NPL source. The resident code at 035103 is something else (IOX code).
+
+1. [V code, read above] Function 12B hands the given Para4 to the connect (RCOL). It is stored as the access slot's first logical page. MON 61 does not see it.
+2. [V L07] 035151-035152: `LDT I 64; LDDTX`, so A = the LAMU number and D = the first logical page (Para4) from the access slot.
+3. [V L07] 035164-035171: X = the LAMU entry; `LDATX 1` gives A = LMNP (pages); then L := D, L := L+A, L := L-1, L := L+L. So **L = 2 * (Para4 + pages - 1)**.
+4. [V L07] 035172-035200: `LDATX` gives A = LMPP (first physical page); `LDXTX 2` gives X = LMPR (protection); T := X; **X := D; X := X+X**; D := A; A := T. So **X = 2 * Para4**. The NPL text `X:=D+X` is assembled as X := D followed by X := X+X. It is not D + protection.
+5. [V L07] 035212-035217: while X <= L, it does `STD I ,X -122` and then D+1 and X+2. The pointer at 035072 holds **174000B** (PTBG0). So the double word {protection, physical page} goes to **174000B + 2 * logical page**, one entry per page.
+6. [V manual ND-06.014.2A section 2.3.4, figure 2.11] In extended mode each page table takes 200B shadow words (64 pages of 2 words each). [I] With the base at 174000B (16 tables; the manual's table shows only 4 tables, from 177000B), table n starts at 174000B + n*200B. So **logical page p is page p MOD 100B of page table p / 100B**:
+
+| Para4 | Shadow word | Page table, page | Boot 21/23 result |
+|---|---|---|---|
+| 100B | 174200B | table 1, page 0 (addresses 000000-001777) | ERROR 31 at 13 |
+| 200B | 174400B | table 2, page 0 | ran on |
+| 272B | 174564B | table 2, page 72B | ran on |
+
+7. [V lane 2] The fault is at P = 13, which is inside page 0. The protection written is 140001B: read and write, no fetch.
+8. [I] M2LB runs its code through **page table 1**, so with Para4 = 100B its own code page 0 gets the LAMU page with no fetch permit, and the next instruction fetch faults. With 200B and 272B the entries go into table 2, which the program does not fetch from. That is why they run on. NOT VALIDATED: the program's page-table number (the PCR), because the boot 21 trace has no PCR or page-table lines. Also not validated: that the segments are set up again (SLAMU runs) between the 315B return and the fetch at 13.
+9. A check that would settle step 8: on lane 2, read the PCR level of M2LB (or the shadow word 174200B) just after the 315B return.
