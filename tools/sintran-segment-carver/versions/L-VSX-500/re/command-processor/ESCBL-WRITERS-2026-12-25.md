@@ -1,0 +1,63 @@
+# Who writes ESCBL, the level-1 register block that a program start loads - L07
+
+Carve 2026-12-25. All numbers octal. [V] read in the bytes or the symbol list, [I] inferred, [OPEN] not done.
+Files read: `../../resident/SINTRAN-DATA_commoncode.bin` and `.dis` (the resident code, word address = file word),
+the L07 symbol list `SINTRAN/NPL-SOURCE/SYMBOLS/L07/l07-kallsyms.txt` (names; its addresses are hex).
+
+Question (ndmonlib BUGS M99): at a program's first start after log-in, lane 2 has D 000124, B 000201 and
+L 001027 going into the program's first monitor call (GRAFS by LOAD-BINARY, BPUN-FILES; the command processor's
+log-in register set M99 records). The LOAD-BINARY carve (`../CARVE-ANSWER-LOAD-BINARY-START-STATE-2026-12-25.md`)
+has the start load every level-1 register from `ESCBL` (144330) with `LRB` and rewrite only P. So the three
+values are whatever was last stored in `ESCBL`. Which code stores them?
+
+## Every instruction in the resident code that addresses ESCBL [V]
+
+The resident code holds the constant 144330 in four pool words: 002230, 013225, 014257, 017130. These are the
+instructions that load it into X (P-relative `LDX` to those pool words), and what follows:
+
+| Load of X | Routine (symbol at or just before) | What follows | Kind |
+|---|---|---|---|
+| 002174 | `ESCOP` 002170 (entered also from `XEROP` 002165, which jumps to 002174) | `SRB 10` at 002175: level 1's registers -> ESCBL; then ESCBL+1 := a word through pool 002225 | writer |
+| 002207 | `XJABO` 002206 | `SRB 10` at 002210: level 1's registers -> ESCBL; then ESCBL+1 := a word through pool 002225; ESCBL+0 := word 25 of the block X points at (from pool 002200-1) | writer |
+| 002215 | `XJABO`, after the above | `STA ,X 0`: ESCBL+0 (P) | writer of P only |
+| 002425 | (B-relative, `LDX ,B -175`) | not read | [OPEN] |
+| 013115 | `EDINB` 013075 | `LRB 4` at 013114 from X = B+7, then `SRB 40` at 013116 into ESCBL: an 8-word copy of a block at B+7 into ESCBL, through level 4's registers | copier |
+| 017060 | `MENTR` 017045 (just after `MMLE` 017043, which is `MON 0`) | `LRB 4` at 017057 from X = B+7, then `SRB 40` at 017061 into ESCBL: the same copy | copier |
+| 014220 | `RCOM` | ESCBL+0 := A, then the start (`LRB` of level 1 from ESCBL) | reader |
+
+`SRB 10` / `SRB 40`: the level field is bits 3-6, so 152412 is level 1 and 152442 is level 4 [V arithmetic];
+the disassembler's own text writes these as `SRB 10`, `SRB 40`, `LRB 1`, `LRB 4`.
+
+So ESCBL gets the level-1 registers in two ways:
+- **directly** (`ESCOP`/`XEROP`, `XJABO`): the registers level 1 holds at that moment, with word 1 (X) replaced
+  [V for the instructions; I that these run when level 1 is interrupted: escape, error, job abort, as the
+  names say];
+- **by copy** (`EDINB`, `MENTR`): 8 words from B+7 [V]. If B there is the RT description + 1, B+7 is DPREG..DBREG,
+  the RT program's saved registers (RT description words 10-17, `SINTRAN/OS/02-QUEUE-STRUCTURES-DETAILED.md`)
+  [I: what B holds there was not traced]. Both copiers test word 22 of an X block against 2 before copying
+  (013107-013111, 017051-017054) [V]; what that word is [OPEN].
+
+## What this says about D 124, L 1027, B 201 [I]
+
+The three values are not written as constants by any of these paths: they are register contents taken
+from level 1 (directly) or from a saved register block (by copy). So they are the command processor's own
+registers at the last of these events before LOAD-BINARY: most likely the copy in `MENTR` or `EDINB` of the
+background program's saved registers, since no program and no escape ran between the log-in and the load in
+the GRAFS row (only `SET-TERMINAL-TYPE 1,93`, a command). Which of the four paths ran last is [OPEN]; so is
+where the command processor's registers get D 124, L 1027 and B 201 (L is a return address, 001027 in the
+command processor's own code [I]).
+
+## How to settle it on lane 2
+
+A data watch is safer than a code breakpoint here: the 8b breakpoint at 032656 (PIL 2) never fired, so a
+code address with a guessed level is not to be trusted. Proposed: one lane-2 boot of the GRAFS row with
+nd100x's write watch on ESCBL's eight words (physical address of 144330 in the resident area, to be read from
+the boot's page tables) and the MON trace, then read for each write: P, the level, and the words written.
+The last writer before `LOAD-BINARY GRAFS` is the answer. Nothing should be built in sintranx before that
+(M99 stays open).
+
+## Related pages
+
+- `../CARVE-ANSWER-LOAD-BINARY-START-STATE-2026-12-25.md` (the reader: LOAD, RCOM, the start)
+- `PROGRAM-START-REGISTERS-2026-12-25.md`
+- `../kernel-carving/TERMINAL-ESCAPE/README.md` (the escape path)
