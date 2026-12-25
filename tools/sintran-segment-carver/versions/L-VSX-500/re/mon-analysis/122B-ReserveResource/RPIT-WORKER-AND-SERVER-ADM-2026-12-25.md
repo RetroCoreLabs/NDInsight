@@ -147,3 +147,30 @@ M123A, already queued, checks these.
 - [I] So SERVER-ADM's -1 most likely comes from the device lookup, through 037074 to 037223, with LOGPH giving no data field for device 1 (A = 0 and D = 0).
   - LOGPH 010376 has its own branch for device 1 (010413-010426). It reads the field through the caller's RT description in X, which is M[004007], loaded at 037104.
   - NOT VALIDATED. The next check: breakpoints at RPIT 037067 (A and D just after LOGPH) and 037223 (the -1 store).
+
+## Lane 2, boot 49: the -1 is the device lookup. What LOGPH reads (lane 7, 2026-12-25)
+
+[V, MON lane low] With the right page-table condition (RPIT, PCR & 074000 = 040000):
+- 037103 stopped: PCR 041606, B = 327B, T = 200B.
+- At 037067, just after LOGPH: **A = 0 and D = 0**.
+- Next, 037223 stored the -1. 037123 (the ring test) and BRESE were not reached.
+
+**Correction to the boot 47 section:** the branch at 010413-010426 is not a special case for device 1. It is the branch for **group 1**, the numbers 100B-177B. LOGPH does not use the caller's RT description for device 1.
+
+LOGPH 010376 [V bytes; layout confirmed by SINTRAN's own copy of the lookup, XLOGPH in NPL-SOURCE-2/NPL/12-EX-MRES-SINA.NPL (`A+A+CNVRT(X)+1=:D`, then the double word at D)]:
+
+```
+010376-010401  group := device >> 6 ; index := device AND 77B (kept as 2*index in D)
+010402-010404  group > 37B -> A = D = 0 (no device)
+010405-010410  group 32B is treated as group 1
+010413-010415  group 1 (100B-177B) -> its own branch at 010416
+010427-010430  X := CNVRT(group), the table at CNVRT 004327 ; X = 0 -> A = D = 0
+010431-010436  X := X + 2*index ; T := LOGDB (006620, the bank) ; A := word X+1 ; D := word X+2
+               A = the input data field, D = the output data field
+```
+
+- For **device 1**: group 0, index 1. The pair is read at **CNVRT(0) + 3 and CNVRT(0) + 4** in bank LOGDB. That is the system's logical-device table, the same for every program. No word of the program or of its terminal is read.
+- [V boot 49] On lane 2's base8 system, that pair is 0 and 0. Logical device 1 has no data field in the table, so RESRV gives **P+1 and A = -1 for device 1, for any caller**.
+- [I] So the -1 does not depend on whether a program has a terminal. Device 1 is not in the logical-device table of this generated system. Each program's terminal is reached in other ways, not through 122B's lookup.
+- **Rule for ndmonlib:** 122B looks up the device number in the system's logical-device table. A number with no data field there (on base8, device 1) gives P+1 with A = -1. Do not map device 1 to the caller's terminal for 122B.
+- [OPEN] Which other numbers of group 0 have fields on base8. A dump of CNVRT(0) onward in bank LOGDB would give the whole table.
