@@ -55,3 +55,19 @@ Most likely, by the table [I, not read in OEA]:
 
 decides "no areas". Giving lane 2's words 0-4 and 13-18 would test that. A breakpoint on reads of
 032066-032112 in OEA under sintranx gives the exact word.
+
+## OEA trace, second try, 2026-12-25 [V bytes, I meaning]
+
+The call site and the reader were not reached by static reading:
+- The program bank (file word 400B on) holds no word equal to any buffer address 032066-032112.
+  So the code reaches the buffer only through pointers.
+- The data bank holds two descriptor-like records that point at 032066:
+  - 031460-031464: 000013 032066 000000 000035 000001;
+  - 032617-032622: 000012 000011 032066 000012 000011.
+  These look like PLANC array or record descriptors for DirEntry [I].
+- Nothing in the program bank names 031460 or 032617 directly either. The descriptors are
+  reached through the frame (B-relative).
+
+**Still [OPEN]:** the accept word. A read watch on 032066-032112 (or on the descriptors
+031460-031464 and 032617-032622) after call #151, under sintranx with the debugger, names the
+instruction and the word.
