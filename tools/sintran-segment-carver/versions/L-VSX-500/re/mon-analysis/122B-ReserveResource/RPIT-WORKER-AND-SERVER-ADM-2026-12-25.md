@@ -139,3 +139,11 @@ M123A, already queued, checks these.
   - A = -1 when (caller ring) < min(device ring, 2), or when another program holds the device and the wait flag is 0;
   - A = 0 when the device is free (it is then reserved for the caller) or the caller already holds it;
   - with a wait flag set, the caller is queued instead of refused.
+
+## Lane 2, boot 47 (debugger, MON lane low): the ring test was not reached
+
+- [V, MON lane low] BRESE 010563 stopped three times, with X = 014671 and B = 042373. On the stop that was stepped, ,B 0 was 0 and the free path ran (A = 0), which agrees with the reading above. **037123 never stopped**, and both of SERVER-ADM's 122B calls still returned A = -1.
+- [V symbols] X = 014671 is outside the RT description table (RTSTA 004020 to RTEND 004323, 26B words each). [I] Those BRESE stops came from another caller. From 122B, BRESE is called at 037126, so L = 037127.
+- [I] So SERVER-ADM's -1 most likely comes from the device lookup, through 037074 to 037223, with LOGPH giving no data field for device 1 (A = 0 and D = 0).
+  - LOGPH 010376 has its own branch for device 1 (010413-010426). It reads the field through the caller's RT description in X, which is M[004007], loaded at 037104.
+  - NOT VALIDATED. The next check: breakpoints at RPIT 037067 (A and D just after LOGPH) and 037223 (the -1 store).
