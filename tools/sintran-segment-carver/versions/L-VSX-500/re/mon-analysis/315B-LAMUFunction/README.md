@@ -131,3 +131,17 @@ program sets the segments up again.
 
 Open: 065044, MON 61 function 5 (FIXC5 076540B, function table 077557B), the field offsets above, and which LAMUs
 -2 and -3 are on lane 2.
+
+## Prediction: XBU0001R's call, function 12B with Para2 0, Para3 1, Para4 100B (P=027526), boot 21 M2LB (added 2026-12-25)
+
+Built from the reading above. Nothing new was measured.
+
+- [V code] Para3 = 1 passes the range check (above 0, below 200B). Function 12B clears B+23 before RCRS, so MON 61 function 5 gets the cells {5, 1, 100B, 177777B}, whatever Para4 is.
+- [I] LAMU number: the first free system LAMU, counting down from -2. On lane 2 MPAR got -4, with -2 and -3 in use. If boot 21 has the same LAMUs in use and nothing created earlier in the boot is left, the answer is Para2 = 177774B (-4). A LAMU left behind by an earlier row moves it to -5 and below.
+- [I] Physical page: RCRS stores MON 61's answer in word 0 of the entry and in B+23. Function 12B passes it back as Para4, through the swap at 065564 and B+23 := B+37 at 065572. MPAR (6 pages) got 500B. [OPEN] What MON 61 function 5 gives for 1 page: its function table (077557B) was not read, so the page number cannot be predicted from the code.
+- [V code] Para3 is not written back; it stays 1. A = 0, skip return.
+- [V code] Table changes:
+  1. The system LAMU entry ((-n-1)*4 + the word 004377): word 0 the MON 61 answer, word 1 = 1 (pages), word 2 = 140000B, then bit 0 set by 065561, giving 140001B [I: the X there is the GLAPP entry of the new LAMU, from the 066065 call just before]. Word 3 is the T that ALTOF leaves.
+  2. RCOL with logical page 100B: the last page is 100B + 1 - 1 = 100B, which is inside 100B-277B. One access-table entry of the calling RT program gets {LAMU number, 100B}, in the first free slot. If that LAMU is already connected, nothing is written and A = 0.
+  3. No page table is written by the call. Per the NPL source of SLAMU, logical page 100B (page table 1, page 0) gets {protection, physical page} the next time the program's segments are set up. NOT VALIDATED: whether the way back from MON 315B does that.
+- Errors to expect if the prediction fails: 272B (the entry is in use), 275B (no free access slot), 302B (overlap with an LAMU already connected at page 100B), and 12B/26B/25B from the MON 61 error path.
