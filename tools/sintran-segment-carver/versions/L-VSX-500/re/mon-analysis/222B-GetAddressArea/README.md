@@ -71,3 +71,45 @@ All [I]:
 The handler would read the SEGLE word of the program's background segment from the segment
 model and return it whole in A. ndmonlib has no segment table, so where that number comes from is
 a question for the core lane; the M222A answer gives the value lane 2 has.
+
+## The open points, read 2026-12-25
+
+**D and T: given back as the caller loaded them.** ZDREG=000013 and ZTREG=000011 (L07
+SYMBOL-1-LIST). These are the caller's saved D and T in the register block that B points at. So
+`T:=,B 13; D:=T; T:=,B 11` puts the caller's own D and T back [V symbols; I that B is the register
+block here]. With X unchanged (two swaps), only A changes.
+
+**The return: P+1.** 222B is in the same class as 35B, 143B, 321B, 325B and 330B. All have
+entry type 30 (143B is 25), RT entry ILMER and background entry MOFIA (doc 35). For 325B
+(BatchModeEcho, worker 051476, right after GBGSZ) lane 2 measured "back at P+1 always, D T X as
+loaded" (ndmonlib mon_325B_BatchModeEcho.c, nd-lang probe MONLA,
+moncall-217b-67b-325b-nd100-2026-12-10.md). The same for 222B is [I], by the shared class.
+
+**BC1SE: the background program's own segment.** The version-L source writes the field by
+name:
+
+```
+RP-P2-MON-ADP.NPL 124010   "BFIELD".BC1SEGM=:CURPROG.ACT1SEG % USING BACKGROUND SEGMENT.
+```
+
+So BC1SEGM in the background field (BFIELD; L07 BFIEL=144200, the work area GBGSZ loads into B)
+is the segment the background program runs on. Each terminal's background program has its own
+BFIELD, so this is the calling terminal's own segment [V source line; I that the 144200 window
+holds the caller's own BFIELD while its MON call runs].
+
+**SEGLE above the page count:** nothing seen.
+- Every use of SEGLE in the version-L source treats the whole word as the length in pages
+  [V source, searched]. Examples:
+  - `A-=:NUMBER` (IP-P2-SEGADM 036763);
+  - `A:=LOGADR, D:=SEGLENGTH` then `A+D` (MP-P2-2 071544);
+  - "A=SEGMENT SIZE" (RP-P2-MONCALLS 076237, 077227, 100226).
+- At start-up it is written straight from a size: `SISYSEG; *SEGLE@3 STATX % SYSTEM SEGMENT
+  SIZE` for all system and background segments (PH-P2-OPPSTART 051313-051325).
+- Only the segment viewer masks it with 1777B (doc 22, section 3.5).
+
+So the code expects no flag bits there, and A should be the plain page count: 100B or 200B
+[I]. No raw SEGLE word of a background segment has been read on lane 2 [OPEN]; M222A will show
+it.
+
+**Prediction for M222A, updated** [I]: back at P+1. A = the page count of the terminal's
+background segment, 100B or 200B. D, T and X as loaded.
