@@ -49,3 +49,30 @@ not come from a real start of a 2-bank :PROG on lane 2, whatever the file holds.
 
 sintranx should print warning 307 only when the background segment it models has SEGLE 200B. If it gives every
 background program a 2-bank segment with another SEGLE, the warning never shows.
+
+## Follow-up 2026-12-25: what SEGLE is, and what writes it
+
+- **SEGLE is the segment's length in pages** [V in the NPL sources]. MON FIXC reads it as "A=SEGMENT SIZE" and uses it
+  as the page count (RP-P2-MONCALLS.NPL 076237-076243, `A=:NPAG`). OPPSTART stores a page count into it
+  (PH-P2-OPPSTART.NPL 041741-041764, `NPAGES` -> `*SEGLE@3 STATX`).
+- **200B is the default length of a background segment** [V, the text of the source]: `LOADR=200 % LENGTH OF
+  BACKGROUND SEGMENT`, next to `FLBPA=100 % FIRST LOGICAL PAGE IN BACKGROUND SEGMENT`. These are in
+  NPL-SOURCE/NPL/0.SIN-GEN.NPL lines 346-347, in its default-values list (176002 `LOADR;`). That this generation
+  source is the one used for the L07 image is NOT VALIDATED.
+- **At start-up, OPPSTART does not write a background segment's SEGLE** [V for PH-P2-OPPSTART.NPL]. It sets SEGLE
+  for the system segments (051313, and every second entry in the loop at 051321-051332), the spooling segments
+  (050464) and the ND-500 data segments. For the first background segment it sets only the disc address (051315).
+  These are the only `SEGLE ... STATX` stores in NPL-SOURCE/NPL. So the background segment's SEGLE comes from the
+  segment table as the system was generated [I]. The resident loader code is not in these NPL files, so a store
+  there cannot be ruled out [OPEN].
+- So **on a system generated with the default, every background segment has SEGLE 200B, and every 2-bank :PROG
+  gets warning 307B** [I, from the test at 013714-013716 plus the default]. The test itself is checked again here:
+  `SKP IF DD UEQ ST` skips when D (SEGLE) is not equal to 200B, so the warning path 013720 is taken only when
+  SEGLE = 200B [V].
+- **Why exactly 200B counts as "only 1-bank":** [OPEN]. When SEGLE is not 200B, the loader puts the data bank at
+  (LOGAD AND 1700B) + 100B pages (013723-013726). One reading, NOT VALIDATED: a segment generated with the default
+  200B pages, starting at logical page FLBPA = 100B, is the 1-bank layout. A 2-bank background segment would then
+  be generated with another length. No manual text found says this.
+
+To settle it, the same lane-2 read as above: SEGLE of BC1SE's entry, on a system where a 2-bank program starts
+without warning 307B.
