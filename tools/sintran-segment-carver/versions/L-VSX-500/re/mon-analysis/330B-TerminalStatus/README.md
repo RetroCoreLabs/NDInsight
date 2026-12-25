@@ -76,9 +76,49 @@ The call was T=1 (own terminal), with the line `(211226B02-XX-01D:FLOPPY-USER)IN
 characters. If the carve's reading holds, bytes 24-43 are its first 20 characters, `(211226B02-XX-01D:FL`, with no
 apostrophe. [I, wait for the probe]
 
+## Words 0-11 and the check before the text (added 2026-12-25)
+
+The words are built in a work area and then copied out. Every store goes through one pool word, `145513`, which is
+`UESCR` in SYMBOL-1-LIST. The pool word is reached as `STA I ,X <d>`; X is the word index in `,B -176`, and the
+pool words at 123035, 123133 and 123247 all hold 145513. [V]
+
+| Words | Code | What is stored |
+|---|---|---|
+| 0-7 | 122760-122766 `LDX 50` / `JPL I 50` (pointer 123034 -> `016561` = `FILSY`), then 122767-122776 a loop of `LDA I ,X 40` (pointer 123033 = 145116 = `WORKA`) / `STA I ,X 41` (pointer 123035 = `UESCR`) while X < 8 | the user name: a file-system call (FILSY) fills WORKA, and 8 words are copied from it. [V code; I that FILSY gives the name of the target's user. Lane 2 measured the name, an apostrophe, then left-over bytes: the left-over bytes are WORKA's old contents.] |
+| index set | 122777-123000 `SAA 10` / `STA ,B -176` | the next word written is word 8. [V] |
+| 8 | 123001-123021: X = target block; if its word 13 is non-zero: 3 when its word 0 is non-zero, else 4; if word 13 is 0: 2 when `,B -170` is 2, else 1 (`SAT 2` / `SKP IF DA UEQ ST` / `JMP 2` / `SAA 1`) | the terminal's mode. Measured 1 on lane 2. [V code; meaning I] |
+| 9 | 123036-123044: `,B -167`, made 1 when it is more than 1 (`SAT 1` / `SKP IF DT LST SA` / `JMP 2` / `SAA 1`) | the state. Measured 1. `,B -167` is set at 122736-122747 from two calls through pointers 123025/123030; 1 when neither path applies. [V code; meaning I] |
+| 10 | 123046-123064: (`,B -171` minus the word at pointer 123133's base ...), `RDIV` by 26B, then a scale through 123134-123136 | CPU minutes (measured: 1 after 60 s of CPU). The arithmetic is read; the inputs are [I]. |
+| 11 | 123066-123110: two calls through pointers 123142/123143 (`GET1L` / its error exit), a double subtract, `RDIV` by the word at pointer 123133 + 33 | minutes logged on (measured 5). [I] |
+
+### The check at 123114-123132: whose text may be shown
+
+```
+123112 LDA 33 / STA ,B -173      ; text address := 144744
+123114 LDA I 32                  ; A := word 004266 = EXSEC (SYMBOL-1-LIST)
+123115 BSKP ONE 0 DA             ; bit 0 of EXSEC set?
+123116 JMP 32  -> 123150         ;   no: copy the text
+123117 LDX 30  (word 123147 = 144111 = CURUS)
+123120 LDT ,B -175 / JPL I 21    ; A := GET1L(target's space, 144111): the target terminal's CURUS
+123123 LDT ,B -67                ; T := own 144111 (B = 144200, so ,B -67 = 144111 = CURUS)
+123124 SKP IF DA UEQ ST / JMP 5  ; same user as the caller -> 123132 -> copy the text
+123126 LDA ,B -141 / SAT 2       ; own 144037 = PASST (SYMBOL-1-LIST)
+123130 SKP IF DA EQL ST / JMP 34 ;   not 2 -> 123165: text := "'" only
+123132 JMP 16  -> 123150         ;   2 -> copy the text
+```
+
+[V for the code and the symbol names; I for their meaning:]
+
+- When EXSEC bit 0 is off, every terminal's text is shown.
+- When it is on, another terminal's text is shown only if that terminal's current user (CURUS) is the caller's own,
+  or the caller's PASST word is 2. Otherwise bytes 24-25 become `'` and 0, and nothing more is written.
+- This may explain an earlier lane-2 case where the text was only `'`. That is [OPEN]: the console idle at @ may
+  simply have had an empty line.
+- For the probe: EXSEC on the lane-2 pack is [OPEN]. If key Q (another terminal, another user) gives only `'`,
+  this check is the reason. Log in as the same user, or as SYSTEM, to compare.
+
 ## Not done
 
-- The name words 0-7 and words 8-11 (1, 1, CPU minutes, minutes logged on; measured on lane 2) were not traced in
-  this carve.
-- The block at 123114-123132 (`LDA I 32`, bit test, compares with `,B -67`, `,B -141`) is [OPEN].
-- Live check: a breakpoint at 123155 (after GET1L) on lane 2 would show the words read from 144744.
+- The inputs of words 10 and 11 (which counters) are not traced to symbols.
+- Live check: a breakpoint at 123155 (after GET1L) on lane 2 would show the words read from 144744, and a read
+  of 004266 would show EXSEC.
