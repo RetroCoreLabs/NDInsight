@@ -101,6 +101,29 @@ S3CP's symbol list has `BPUNL` at 030233; the pool words naming it are at 077127
 Expected path for the next lane-2 run, to check with breakpoints: 071115 -> 014121 -> 032640 -> 013571 -> the
 `LRB` in `XSETU` -> GRAFS's first instruction; read D, L and B at each stop.
 
+## Measured on lane 2, 2026-12-25, second run: the start path, and D 124 / L 1027 / B 201 in ESCBL
+
+Same GRAFS row, code breakpoints set after `SET-TERMINAL-TYPE` [V]:
+
+| Stop | PIL | What was read |
+|---|---|---|
+| 071115 (`LOAD`'s `JMP I` to 014121) | 1 (PVL 2), PCR 045606 | A 1, D 071077, T 101, X 0, L 071110, B 144200 |
+| 014121 (`STUSE`) | - | reached next |
+| 032640 (`MSTUS`) | - | reached next |
+| 013571 (`XSETU`) | 2 | `LDA I`, `STA ,X 17`, `TRR PCR`, ..., `EXIT` back to `MSTUS` |
+| 032642 (`MSTUS`: `LRB` of level 1, after `LDX` 144330) | 2, PCR 051606 | X 144330 |
+
+At the `LRB` (032642), the eight words at 144330 read through level 2's DATA page table (`dspace:`) are
+**P 000000, X 000024, T 000001, A 000000, D 000124, L 001027, status 000044, B 000201**: the log-in register set
+of ndmonlib BUGS M99 exactly, with P 0, the start of GRAFS. Then `JMP I` (032643) to `PITEX` 032000.
+
+So the start path for a :BPUN is `LOAD` 071115 -> 014121 -> `MSTUS` 032640 -> `XSETU` 013571 -> back in `MSTUS`,
+`LDX` ESCBL, `LRB` (032642) -> `PITEX`. The `LRB` loads level 1 from ESCBL as level 2's data page table maps it.
+The earlier reads of 144330 in level 1's view (first lane-2 run above) were of a different page, so they do not
+contradict this. **The D, L and B a program starts with ARE the ESCBL block's**, the copy level 2 sees.
+Who wrote 000124, 001027 and 000201 into that copy is [OPEN]: the next measurement is a write watch on
+`dspace:144330..144337@2` from the log-in on.
+
 ## Related pages
 
 - `../CARVE-ANSWER-LOAD-BINARY-START-STATE-2026-12-25.md` (the reader: LOAD, RCOM, the start)
