@@ -65,3 +65,31 @@ From the code above, all [I]:
 By the code, dropping every 0 byte on every terminal is not what SINTRAN does. The current rule
 should stay until the BACKGAMMON row is measured, because the lane-2 trace is the only
 measurement. Clearing bit 7 when the terminal is not in 8-bit mode is SINTRAN behaviour [V source].
+
+## Why the lane-2 trace saw no 0 byte (read 2026-12-25)
+
+nd100x itself drops it, before the trace. In nd100x `src/devices/terminal/device_terminal.c`,
+the write-data case of the terminal card is [V, read]:
+
+```
+case TERMINAL_WRITE_DATA:
+    if (value == 0)
+    {
+        break;
+    }
+    char c = (char)(value);
+    terminal_input_trace('W', self, (uint8_t)value);
+```
+
+So a 0 byte that SINTRAN writes to any terminal card is thrown away by the emulator and never
+reaches `ND100X_INPUT_TRACE`. The lane-2 trace on terminal 1 (sintranx 430e82b) therefore measured
+nd100x, not SINTRAN. It cannot show whether SINTRAN writes the 0 byte. By the code above, SINTRAN
+does write it [V source, I for L07].
+
+Consequences:
+- The BACKGAMMON row on lane 2 will show no 0 byte on any terminal, whatever SINTRAN does. It
+  cannot settle the question as it is. A breakpoint or count on the IOX write to the card (before
+  nd100x's test), or the level-10 driver's IOX in the debugger, would.
+- A 200B byte is not 0, so it is traced; that part of the row still measures SINTRAN.
+- Whether a real terminal card passes a 0 byte to the line is a hardware question; nd100x's drop
+  has no comment giving a source [OPEN].
