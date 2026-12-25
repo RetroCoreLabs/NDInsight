@@ -178,3 +178,14 @@ Method: [../../../../../EXTRACTING-RESIDENT-CODE.md](../../../../../EXTRACTING-R
 - [V] No word in the entry holds the number of free object entries, or the number of files the user has. The 32 words are: 0 enter count etc., 1-10B name, 11B password, 12B-13B date created, 14B-15B last entered, 16B-17B pages reserved, 20B-21B pages used, 22B user index, 23B mail and broadcast flag, 24B default file access, 25B previous, 26B next user entry, 27B MXOBL/ACOBL, 30B-37B friend table.
 - [V] Lane 2 (2026-12-07 MONUS measurement, YAML 44B) read bytes 46-47 as 0 for LANE2.
 - [OPEN] How the FORTRAN-500 installer gets "SYSTEM has 0 free object entries": from word 27B, from a count of files, or from another call. That was not read here.
+
+## How the FORTRAN-500 installer counts free object entries (carved 2026-12-25)
+
+The installer program is `IN-FORT-XX-K02:PROG`. Its script calls the built-in function `_files_left(dir:user)`, and that name sits in the program's table of built-in names. The code was read from the PROG file: P = file word index - 400B. The MON calls in the code match the MON call log, which shows 44B returning to 104046 and 215B returning to 074250.
+
+- [V] The buffer is the local array at B-144B. It is passed to the 44B and 215B wrappers (053666 `AAT -144`). Word 27B of the user entry is therefore B-115B.
+- [V] 053672-053730: `n = ((word27 AND 360B)/16 + 1 - ((word27 AND 17B) + 1)) * 256`, that is (MXOBL - ACOBL) * 256.
+- [V] 053745-054005: it loops over the object index i = 0 .. 256*(ACOBL+1) - 1 and calls 215B GetObjectEntry for each. An error 247B ("object entry not used") adds 1 to n. Any other error leaves through the error exit at 054024.
+- [V] 054006: the result is n, as a double word.
+- So: files left = (MXOBL - ACOBL) * 256 + the number of unused object entries among the first (ACOBL+1) blocks.
+- [I] From the sintranx MON log m12, T36-1: 44B gave word 27B = 0, and 215B gave 247B for 42 of the 256 objects. By the formula that is 42, not 0. What `_files_left` actually returned in that run was NOT VALIDATED.
