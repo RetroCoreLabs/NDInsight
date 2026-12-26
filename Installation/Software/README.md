@@ -71,7 +71,8 @@ against sintranx, bugs, and what is not measured yet.
 | User Environment (ND-210518) | C02 | 210518C02-EN-01D | not run yet | m19: stops at MON 244B on the entered floppy | [record](ND-210518/ND-210518C02/INSTALL-FROM-FLOPPY.md) |
 | ND-Ada (ND-10745) | A00 | 10745A00-XX-01D, -XX-02D | installed, compiles | m19: stops before copying | [record](ND-10745/ND-10745A00/INSTALL-FROM-FLOPPY.md) |
 | ND Linker (ND-211224) | B01 | 211224B01-XX-01D | not run yet | stops at MON 215B | [record](ND-211224/ND-211224B01/INSTALL-FROM-FLOPPY.md) |
-| Backup-System (ND-210337) | I05 | 210337I05-XX-01D | not run yet | stops at MON 317B | [record](ND-210337/ND-210337I05/INSTALL-FROM-FLOPPY.md) |
+| Linkage-Loader (ND-210319) | H02 | 210319H02-XX-01D | installed earlier (walkthrough page) | m19: stops at MON 215B in module 3 | [record](ND-210319/ND-210319H02/INSTALL-FROM-FLOPPY.md) |
+| Backup-System (ND-210337) | I05 | 210337I05-XX-01D | not run yet | m19: stops at MON 317B (DIRECTORY-STATISTICS of the floppy) | [record](ND-210337/ND-210337I05/INSTALL-FROM-FLOPPY.md) |
 | COBOL (ND-210177) | J02 | 210177J02-XX-01D | not run yet | does not start | [record](ND-210177/ND-210177J02/INSTALL-FROM-FLOPPY.md) |
 
 Installs done earlier and written up in other shapes: COBOL-85 K01 in
