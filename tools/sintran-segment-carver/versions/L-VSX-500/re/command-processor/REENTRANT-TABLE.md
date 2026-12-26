@@ -73,10 +73,11 @@ Each sets a kind in B-173: 0, 1 and 2. Kind 3 also exists, tested at 046122; who
 | space | 046316-046325 | too little name space -> error [V] |
 | name copy | 046326-046350 | the name is copied to M[044001] on, and B-171 := its address [V] |
 | record | 046405-046467, X := M[044000] | by kind [V]: |
-| | kind 0 (DUMP-REENTRANT) | word 2 := start, word 3 := restart (both from the command); word 1 := the segment the routine at 046546 gives back; 0 -> error |
-| | kind 1 (DUMP-PROGRAM-REENTRANT) | the routine at 046547 gives A, T, D: word 1 := A (the segment), word 2 := T, word 3 := D (start and restart; I: from the :PROG header, as lane 2 measured) |
+| | kind 0 (DUMP-REENTRANT) | word 2 := start, word 3 := restart (both from the command); word 1 := the segment the call through 046546 gives back; 0 -> error (046421 JAF to 046533, the "ERROR DETECTED BY RT-LOADER IN BUILDING SEGMENT" text) |
+| | kind 1 (DUMP-PROGRAM-REENTRANT) | the call through 046547 gives A, T, D: word 1 := A (the segment), word 2 := T, word 3 := D (start and restart; I: from the :PROG header, as lane 2 measured) |
 | | kind 2 (DEFINE-REENTRANT-PROGRAM) | word 1 := the named segment (B-172), word 2 := start, word 3 := restart, no loading |
 | | kind 3 | word 1 := 177777, word 2 := B-170 (I: an ND-500 standard domain) |
+| note | 046546, 046547 | these are pointer words, not routines: 046546 holds 071356 and 046547 holds 071344; the calls are JPL I through them (046420: 135126 JPL I 126 reaches 046546). Corrected 2026-12-26, words read from 003-S3CP.bin [V] |
 | class | 046470-046474 | the class word 045503 + entry number := 0 [V] |
 | close | 046476-046510 | word 0 := the name address; 177777 at the next record (the new end marker); M[044000] += 4; M[044001] := the next free name address [V] |
 | write back | 046511-046512 | **`MON 164` (WSEG, SaveSegment)**: "all pages in physical memory which have been changed are written back to the disk" (manual). A = 145703 is its parameter address [V]; that the word holds 3 at run time is [I]: the pack copy holds 0 |
