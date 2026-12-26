@@ -84,6 +84,25 @@ md5 of each file: not measured yet.
 | Installer with the floppy entered | as in 3 | starts ND-500-MONITOR, its opens of LINKAGE-LOADER:DOM and DESCRIPTION-FILE:DESC give 56B, `DESCRIPTION FILE ERROR: DESCRIPTION-FILE`, exits (sintranx m18) | DIFFERS |
 | The same on sintranx m19, users ADA-COMMON (5000 pages) and ADA-TEST (2000) put in the root copy's USERS.JSON | goes on to `Copying compiler and linker loader domains` | `INSTALLATION OF ND-ADA VERSION A00`, `Checking ADA-COMMON is correctly set up`, `Initialising.....`, `Deleting unwanted files (if any) in ADA-COMMON`, then @ with no other text; XX-02D is never asked for | DIFFERS |
 
+**How real SINTRAN finds the installer with the floppy entered** (boot 171 of MON lane low,
+2026-12-26: base8 md5 `76b596e9e24c9029ed741b1387aa7eae`, floppy XX-01D md5 `fa0a2c6f...`,
+SYSTEM; `ENTER-DIRECTORY,,FLOPPY-DISC-1,0` enters it as DIR INDEX 40). The install itself did
+not run in this boot, and it made no files (only SYSTEM-OUTPUT-1:SYMB and PMA-ERS-BUFFER:DATA grew).
+
+| Typed at @ | Real SINTRAN answer |
+|---|---|
+| `INSTALL-ADA-A00` | `NO SUCH FILE NAME` |
+| `IN-ADA-A00` | `NO SUCH FILE NAME` |
+| `(FLOPPY-USER)INSTALL-ADA-A00` | `NO SPACE IN DEFAULT DIRECTORIES` |
+| `LIST-FILES INSTALL-,,` | nothing listed |
+| `LIST-FILES (FLOPPY-USER)INSTALL-,,` | `NO SPACE IN DEFAULT DIRECTORIES` |
+| `LIST-FILES (10745A00-XX-01D:FLOPPY-USER)INSTALL-,,` | `FILE 0 : (10745A00-XX-01D:FLOPPY-USER)INSTALL-ADA-A00:PROG;1` |
+| `FILE-STATISTICS (FLOPPY-USER)DESCRIPTION-FILE:DESC,TERMINAL` | `NO SPACE IN DEFAULT DIRECTORIES` |
+| `ND`, then `LIST-DOMAINS` | `ND-500/5000 MONITOR Version J04 88. 6.16 / 88. 8.17`, then `NO SUCH COMMAND OR DOMAIN` |
+
+So on real SINTRAN the installer must be named with the volume, as in section 3. The run with
+the full name on this base is still to do.
+
 **The sintranx m19 run** (sintranx 22e5102, ndmonlib 4a34b1c, 2026-12-26, a fresh private copy of
 the test root, SYSTEM; WSL `~/app-keep/sys-ada19-m19`). Typed:
 `ENTER-DIRECTORY 10745A00-XX-01D,FLOPPY-DISC-1,0`, `(10745A00-XX-01D:FLOPPY-USER)INSTALL-ADA-A00`,
@@ -118,9 +137,9 @@ USERS.JSON changed; nothing removed; no compiler files made.
 
 - The user each file was made on, and every md5.
 - The full question list word for word.
-- A real-SINTRAN rerun with the before/after file diff kept: boot 171 (ND-Ada A00) of MON lane
-  low, WSL `~/mlow-keep/b171-*`. Row MLA-ADA (where real SINTRAN finds DESCRIPTION-FILE with the
-  floppy entered) is waiting to run.
+- A real-SINTRAN run with the full installer name `(10745A00-XX-01D:FLOPPY-USER)INSTALL-ADA-A00`
+  and the before/after file diff kept. Boot 171 used the short names only (table in section 6).
+- Where real SINTRAN finds DESCRIPTION-FILE when the installer runs the ND-500 monitor.
 
 ## 9. Sources
 
@@ -128,4 +147,5 @@ USERS.JSON changed; nothing removed; no compiler files made.
   Ada installers" (2026-12-23), runs A and B.
 - new-planc repository, `docs/measurements/ada-install-2026-12-01.md` sections 2-3 (measured by the nd-lang session).
 - new-planc repository, `tools/image/lane2-commands/MLA-ADA.cmds`.
+- WSL `~/mlow-keep/b171-transcript.txt`, `b171-session.log`, `b171-files-diff.txt`, `b171-images.txt` (boot 171, read for this page).
 - WSL `~/app-keep/sys-ada19-m19` (sintranx m19 run: n.txt, out.txt, before.txt, after.txt, MON logs).
