@@ -71,8 +71,10 @@ sintranx run sue7 of the NOTIS lane (WSL `~/notis-lane/sx/sue7`), the same volum
 
 ## 7. Known problems
 
-- sintranx does not print the installer's "Undefined variable referenced" lines. Whether the
-  file it copies is the same: not measured yet. No bug id yet.
+- ndmonlib docs/BUGS.md M236 (open, cause NOT VALIDATED): the installer's `<floppyrev>` is
+  undefined on real SINTRAN and has a value in sintranx, where MON 256B names
+  `(210079N08-SW-02D:FLOPPY-USER)UE-ERMSG-SW-C06:ERR`. The two runs first differ at the MON 66B
+  calls that return to 103357B. Which file sintranx makes: not measured yet.
 
 ## 8. Not measured yet
 
