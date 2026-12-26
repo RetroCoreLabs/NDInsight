@@ -1,6 +1,6 @@
 # Installing COBOL-500 J02 from floppy
 
-> Status: PARTIAL. sintranx: does not start. Real SINTRAN: row MLA-C5J waiting (boot 182).
+> Status: PARTIAL. sintranx: does not start. Real SINTRAN: boot 182 did not enter the floppy; rerun is boot 225.
 > Version page: [README.md](README.md) - Product: [../README.md](../README.md) - Tool data: [../TOOLCHAIN.md](../TOOLCHAIN.md)
 
 ## 1. The floppy
@@ -47,15 +47,24 @@ Not measured yet.
 | LIST-DOMAINS with the floppy entered | not run yet | `DESCRIPTION FILE ERROR: DESCRIPTION-FILE` / NO SUCH FILE NAME | - |
 | `ND (210177J02-XX-01D:FLOPPY-USER)COBOL-500-J02` | not run yet | NO SPACE IN DEFAULT DIRECTORIES | - |
 
+**Real SINTRAN, boot 182 of MON lane low** (2026-12-26; base8 md5
+`76b596e9e24c9029ed741b1387aa7eae`, floppy md5 `7ac060f5...`; WSL `~/mlow-keep/b182-*`): the
+first line, `ENTER-DIRECTORY 210177J02-XX-01D,FLOPPY-DISC-1,0,`, answered `OUTSIDE DEVICE
+LIMITS`, so the floppy was never entered (LIST-DIRECTORIES-ENTERED shows only PACK-ONE). After
+that `ND (210177J02-XX-01D:FLOPPY-USER)COBOL-500-J02` gave `DIRECTORY NOT ENTERED`, and
+`ND-500-MONITOR` gave `NO SUCH FILE NAME`. Nothing was installed and no file was made. The rerun
+with a corrected first line is boot 225.
+
 ## 7. Known problems
 
 - ndmonlib BUGS M230: `ND (vol:FLOPPY-USER)...` gives 73B on sintranx.
 
 ## 8. Not measured yet
 
-- Everything on real SINTRAN: row MLA-C5J, boot 182 of MON lane low (WSL `~/mlow-keep/b182-*`).
+- Everything on real SINTRAN: boot 182 did not enter the floppy (section 6); the rerun is boot 225.
 
 ## 9. Sources
 
 - new-planc repository, `tools/image/lane2-commands/MLA-C5J.cmds` (header).
+- WSL `~/mlow-keep/b182-transcript.txt`, `b182-images.txt`, `b182-files-diff.txt` (boot 182, read for this page).
 - new-planc repository, `docs/measurements/compilers-m19-2026-12-26.md` (COBOL-500 J02 row).

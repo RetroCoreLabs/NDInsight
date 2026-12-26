@@ -73,8 +73,10 @@ sintranx run sue7 of the NOTIS lane (WSL `~/notis-lane/sx/sue7`), the same volum
 
 - ndmonlib docs/BUGS.md M236 (open, cause NOT VALIDATED): the installer's `<floppyrev>` is
   undefined on real SINTRAN and has a value in sintranx, where MON 256B names
-  `(210079N08-SW-02D:FLOPPY-USER)UE-ERMSG-SW-C06:ERR`. The two runs first differ at the MON 66B
-  calls that return to 103357B. Which file sintranx makes: not measured yet.
+  `(210079N08-SW-02D:FLOPPY-USER)UE-ERMSG-SW-C06:ERR` as the source file on the floppy. The MON
+  66B calls that return to 103357B are not the difference: they give the same answer on both
+  machines (M236 as corrected in ndmonlib b630205). Where the value comes from is open. Which
+  file sintranx makes: not measured yet.
 
 ## 8. Not measured yet
 
