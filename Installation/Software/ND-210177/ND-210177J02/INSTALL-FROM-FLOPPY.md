@@ -1,6 +1,6 @@
 # Installing COBOL-500 J02 from floppy
 
-> Status: PARTIAL. sintranx: does not start. Real SINTRAN: boot 182 did not enter the floppy; rerun is boot 225.
+> Status: PARTIAL. sintranx: does not start. Real SINTRAN: boots 182 and 225 did not enter the floppy; rerun is boot 250.
 > Version page: [README.md](README.md) - Product: [../README.md](../README.md) - Tool data: [../TOOLCHAIN.md](../TOOLCHAIN.md)
 
 ## 1. The floppy
@@ -55,16 +55,22 @@ that `ND (210177J02-XX-01D:FLOPPY-USER)COBOL-500-J02` gave `DIRECTORY NOT ENTERE
 `ND-500-MONITOR` gave `NO SUCH FILE NAME`. Nothing was installed and no file was made. The rerun
 with a corrected first line is boot 225.
 
+**Real SINTRAN, boot 225** (WSL `~/mlow-keep/b225-*`): the same thing again. `ENTER-DIRECTORY
+210177J02-XX-01D,F-D-1,,,` gave `OUTSIDE DEVICE LIMITS`, `LIST-DIRECTORIES-ENTERED` showed only PACK-ONE,
+and `ND (210177J02-XX-01D:FLOPPY-USER)COBOL-500-J02` gave `DIRECTORY NOT ENTERED`. Nothing was
+installed. The next rerun is boot 250 (row MLA-C5J3).
+
 ## 7. Known problems
 
 - ndmonlib BUGS M230: `ND (vol:FLOPPY-USER)...` gives 73B on sintranx.
 
 ## 8. Not measured yet
 
-- Everything on real SINTRAN: boot 182 did not enter the floppy (section 6); the rerun is boot 225.
+- Everything on real SINTRAN: boots 182 and 225 did not enter the floppy (section 6); the rerun is boot 250.
 
 ## 9. Sources
 
 - new-planc repository, `tools/image/lane2-commands/MLA-C5J.cmds` (header).
 - WSL `~/mlow-keep/b182-transcript.txt`, `b182-images.txt`, `b182-files-diff.txt` (boot 182, read for this page).
+- WSL `~/mlow-keep/b225-transcript.txt` (boot 225, read for this page).
 - new-planc repository, `docs/measurements/compilers-m19-2026-12-26.md` (COBOL-500 J02 row).

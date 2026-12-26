@@ -115,6 +115,48 @@ installation procedure?`. No install. Unlike the full run in section 3, this boo
 UE-INSTALL-C:COM (90017 bytes, 44 pages), X-COM-001:MODE (0 bytes), X-COM-001:SAVE (33 pages),
 TEMP-FILE-1D:TEMP (0 bytes).
 
+**Real SINTRAN, boot 243 of MON lane low** (2026-12-26; its own base pack, md5
+`db22cda7c92bd294a5f6ccf5eb93722b`, with user USER-ENVIRONMENT added beforehand with a quota of 0
+pages; floppy SW-01D md5 `a1fe302f...`, SYSTEM; WSL `~/mlow-keep/b243-*`). Boot 233 was the first
+try of this row; its rerun is 243. Typed: `ENTER-DIRECTORY,,FLOPPY-DISC-1,0`, then
+`(210518C03-SW-01D:FLOPPY-USER)UE-INSTALL-C01`. No terminal type question came (how the terminal
+type was set in this pack: not read for this page). The questions came as in section 3 ("Language:
+Swedish", "on ND computer no: 100"), every answer RETURN except `N` at the reconfiguration question.
+At "1230 more pages must be given" the row typed `@GIVE-USER-SPACE PACK-ONE:USER-ENVIRONMENT 1230`.
+The installer then copied the whole first floppy, every file ending `-- OK.`, and printed
+`-- Directory 210518C03-SW released.` It then asked `Insert floppy 210518C03-XX-01 in floppy station
+1 unit 0 and type "CR".`; the row changed no floppy, so each RETURN gave `DIRECTORY NOT ON SPECIFIED
+UNIT` and `Wrong floppy inserted !!!`, and after an ESC it looped on `Do you really want to escape
+the installation procedure?`. The install is not finished. Boot 248 runs it with both floppy changes.
+New files, from the pack's file list before and after:
+
+| User | File | Bytes | Pages |
+|---|---|---|---|
+| SYSTEM | X-COM-001:MODE | 113 | 1 |
+| SYSTEM | X-COM-001:SAVE | 67280 | 33 |
+| SYSTEM | UE-INSTALL-C:PROG | 151062 | 45 |
+| SYSTEM | UE-INSTALL-C:COM | 90017 | 44 |
+| SYSTEM | UE-TEMP:SYMB | 121 | 2 |
+| SYSTEM | UE-ERMSG-EN-D00:ERR | 260096 | 127 |
+| SYSTEM | UE-ERMSG-SW-D00:ERR | 324352 | 159 |
+| SYSTEM | UEER-RENAME-D00:PROG | 40960 | 20 |
+| USER-ENVIRONMENT | UE-LOG-FILE:DATA, UE-USER-PROFILE:DATA, BE-USER-PROFILE:DATA, UE-TERM-PROFILE:DATA, BE-TERM-PROFILE:DATA | 0 each | 0 each |
+| USER-ENVIRONMENT | UE-PMAN-SW-C03:CONF | 188664 | 30 |
+| USER-ENVIRONMENT | UE-LOGIN-SW-C03:CONF | 143292 | 7 |
+| USER-ENVIRONMENT | UE-FUNC-SW-C03:CONF | 159778 | 16 |
+| USER-ENVIRONMENT | UE-ME-SW-C03:NDPF | 63488 | 31 |
+| USER-ENVIRONMENT | UE-ME-SW-C03:CONF | 158720 | 15 |
+| USER-ENVIRONMENT | UE-RSTAT-SW-C03:TEXT | 10278 | 6 |
+| USER-ENVIRONMENT | UE-HIERAR-SW-C03:MENU | 37380 | 19 |
+| USER-ENVIRONMENT | UE-STDHIE-SW-C03:CONF | 144462 | 8 |
+| USER-ENVIRONMENT | UE-STDHIE-SW-C03:NDPF | 20480 | 10 |
+| USER-ENVIRONMENT | UE-ACTIV-SW-C02:RPRT (the floppy carries a C02 file here) | 22528 | 11 |
+
+The byte counts of the :CONF files are larger than their page counts times 2048; the list prints
+them as they are, the reason was not read for this page. md5 of each file: not measured yet (pack
+kept as `b243-pack/`). These are the files of the first floppy only; the full run in section 4
+made 38.
+
 ## 7. Known problems
 
 - sintranx before m19: MON 317B (run a command line) did not carry out LIST-FILE and
@@ -123,11 +165,10 @@ TEMP-FILE-1D:TEMP (0 bytes).
 
 ## 8. Not measured yet
 
-- The names, sizes and md5 of the 32 USER-ENVIRONMENT files.
+- The names, sizes and md5 of the USER-ENVIRONMENT files from the two XX floppies. Boot 243
+  (section 6) lists the first floppy's files; boot 248, with both floppy changes, is to come.
+- md5 of every file made.
 - The whole run on sintranx.
-- A real-SINTRAN rerun with the before/after file diff kept. Boot 169 stopped at the terminal
-  type question (section 6); a rerun needs the terminal type set and the user USER-ENVIRONMENT
-  made first.
 
 ## 9. Sources
 
@@ -137,4 +178,6 @@ TEMP-FILE-1D:TEMP (0 bytes).
   `emulator.err` (guest MON trace).
 - new-planc repository, `docs/measurements/ue-installer-commands-lane2-2026-12-21.md`.
 - WSL `~/mlow-keep/b169-session.log`, `b169-images.txt`, `b169-files-diff.txt` (boot 169, read for this page).
+- WSL `~/mlow-keep/b243-transcript.txt`, `b243-images.txt`, `b243-files-before.txt`, `b243-files-after.txt`,
+  `b243-users.txt` (boot 243, read for this page).
 - WSL `~/notis-lane/sx/sue3`..`sue7` (sintranx runs; drive.txt and the transcript ends read, monlog/ not read).
