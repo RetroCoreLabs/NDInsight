@@ -50,8 +50,9 @@ row in section 1). Typed: `ENTER-DIRECTORY ,FLOPPY-DISC-1,0`,
 first question was taken as a command. Afterwards the old BACKUP-SYSTEM still answers
 `BACKUP-SYSTEM / VERSION: B.`. Files made in SYSTEM (from the root's file list before and after):
 TEMP-FILE-36D:TEMP, X-COM-036:MODE, X-COM-036:SAVE, all 0 bytes; USERS.JSON changed; nothing removed.
-The application lane reads ndmonlib 4a34b1c `src/support/mon_command_line.c` line 2037 as
-building DIRECTORY-STATISTICS only for the main default directory (not read for this page).
+In ndmonlib 4a34b1c `src/support/mon_command_line.c` (about lines 2025 to 2045), DIRECTORY-STATISTICS
+is refused for a directory index or unit above 7 (the floppy here is entered as index 40), and
+then for any directory that is not the main and default one.
 
 ## 7. Known problems
 

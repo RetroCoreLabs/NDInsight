@@ -95,9 +95,9 @@ the test root, SYSTEM). Set-up to match the real pack: floppy `210511D02-XX-01D`
 `COPY-FILE (SYSTEM)EXCEPT-LIB-D02:NRF,(210511D02-XX-01D:FLOPPY-USER)EXCEPT-LIB-D02:NRF`, then the
 FORTRAN floppy. The installer checks the environment by writing a mode file with
 `@LIST-REENTRANT LINKAGE-LOADER` (and BACKUP-SYSTEM) and reading the answer (reported by the
-application lane from the MON log; not read for this page). The test root has no reentrant
-segment of either name (the application lane checked SEGMENTS.JSON; not read for this page), so
-the answer is right for that root (plan question 117).
+application lane from the MON log; not read for this page). The test root's SEGMENTS.JSON has no
+segment named BACKUP-SYSTEM or LINKAGE-LOADER (checked 2026-12-26: the only name with either word
+is DS-BACKUP), so the answer is right for that root (plan question 117).
 
 Files the sintranx run made in SYSTEM (from the root's file list before and after; host side
 files `.xat` left out):

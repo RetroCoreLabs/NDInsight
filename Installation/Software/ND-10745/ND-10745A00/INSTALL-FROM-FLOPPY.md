@@ -106,11 +106,13 @@ the full name on this base is still to do.
 **The sintranx m19 run** (sintranx 22e5102, ndmonlib 4a34b1c, 2026-12-26, a fresh private copy of
 the test root, SYSTEM; WSL `~/app-keep/sys-ada19-m19`). Typed:
 `ENTER-DIRECTORY 10745A00-XX-01D,FLOPPY-DISC-1,0`, `(10745A00-XX-01D:FLOPPY-USER)INSTALL-ADA-A00`,
-RETURN at the IMPORTANT NOTE. The lines above are from its `n.txt`. Reported by the application
-lane and NOT VALIDATED for this page (the text was not found in the kept files): inside, the
-installer runs ND-500-MONITOR, which prints `ND-500/5000 MONITOR Version J04` and
-`DESCRIPTION FILE ERROR: DESCRIPTION-FILE` and exits, its opens of LINKAGE-LOADER:DOM and
-DESCRIPTION-FILE:DESC both giving 56B (no such file). Which files real SINTRAN finds for those two
+RETURN at the IMPORTANT NOTE. The lines above are from its `n.txt`. Inside, the installer runs
+ND-500-MONITOR, which prints `ND-500/5000 MONITOR Version J04 88. 6.16 / 88. 8.17`, then
+`DESCRIPTION FILE ERROR: DESCRIPTION-FILE`, and exits (text rebuilt from the A register of each
+2B OutByte call in that run's ND-500-MONITOR log, bit 7 cleared). In the same log two 50B
+OpenFile calls end with error 56B (no such file); the application lane reads their names, two
+bytes at a time, as LINKAGE-LOADER:DOM and DESCRIPTION-FILE:DESC (the names were not rebuilt for
+this page). Which files real SINTRAN finds for those two
 names is row MLA-ADA / boot 171.
 
 Files the sintranx run made (from the root's file list before and after):
