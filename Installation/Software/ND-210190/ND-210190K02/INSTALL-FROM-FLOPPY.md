@@ -156,7 +156,7 @@ existing SYSTEM file (147); why is not known yet.
 - The sintranx run past module 3 (needs the test root to hold the Linkage-Loader and Backup-System, plan question 117).
 - A real-SINTRAN rerun to the end with the before/after file diff kept (boot 177 stopped early, see 6) (install module 4, BACKUP-SYSTEM COPY). Boot 227, meant as
   the rerun of boot 205, never started (the emulator ran 0 instructions, WSL `~/mlow-keep/b227-session.log`);
-  no rerun of module 4 is planned yet.
+  a rerun is queued as boot 254 (row MLA-F5K4: modules 1 to 4, no debugger).
 
 ## 9. Sources
 
