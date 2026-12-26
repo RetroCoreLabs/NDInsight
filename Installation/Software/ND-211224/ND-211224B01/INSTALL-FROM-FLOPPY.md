@@ -46,9 +46,13 @@ Not measured yet.
 ## 7. Known problems
 
 - The 215B stop above is sintranx's own: ndmonlib does not know the open count of a :LINK file
-  it did not make itself (ndmonlib docs/BUGS.md M48: open counts of hand-placed files). Reported
-  from the SINTRAN carve that 215B itself checks no open count: NOT VALIDATED for this page (the
-  carve was not read here). Boot 195 measures what real SINTRAN gives back.
+  it did not make itself (ndmonlib docs/BUGS.md M48: open counts of hand-placed files). On real
+  SINTRAN L, 215B's worker DROBJ (segment 006-S3FS, 104037B to 104407B) checks only the
+  directory, user and object indices, then reads the stored 64-byte entry with ROBJE and hands it
+  back; it does not look at the open-file table, so it does not test the open count
+  ([carve page](../../../../tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/215B-GetObjectEntry/README.md),
+  "Index resolve" and "Read the object entry"; and its OPEN-FOR-WRITE-PREDICTION.md). Boot 195
+  measures the words real SINTRAN gives back.
 
 ## 8. Not measured yet
 

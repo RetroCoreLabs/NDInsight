@@ -1,7 +1,7 @@
 # Installing User Environment C03 from floppy
 
 > Status: COMPLETE on real SINTRAN (ran to "installation is complete", profile server started).
-> sintranx: PARTIAL (on m19 stops at MON 244B on the entered floppy, see 6).
+> sintranx: PARTIAL (stops early, see 6; the m19 run used the C02 floppy).
 > Product: [../README.md](../README.md)
 
 ## 1. The floppies
@@ -101,21 +101,14 @@ Later sintranx runs:
   with `FATAL-ERROR TERMINATION DISABLED` and a "not measured" line about termination commands;
   sue6 leaves a dump UE-INSTALL-001:DUMP; sue7 ends after the text about UE-INST-ERMSG-C:TEMP.
   Where each of sue4, sue6, sue7 stopped and why was not read for this page.
-- **Application lane, sintranx m19, 2026-12-26** (WSL `~/app-keep/sys-ue19-m19-m19`). Note: this
-  run used the **C02** floppy `210518C02-EN-01D` (catalogue `nd-210518-c02-d1-c339bde8`, md5
-  `c339bde88a55217fd71d5cf62e744eb5`), not C03. Typed: `GIVE-USER-SPACE PACK-ONE:USER-ENVIRONMENT 340`,
-  `ENTER-DIRECTORY ,FLOPPY-DISC-1,0`, `(210518C02-EN-01D:FLOPPY-USER)UE-INSTALL-C01`; answers
-  RETURN, A, Y, Y, then RETURN at each prompt except N at the 6th. It gets past the 317B stops,
-  prints "This installation requires approx. 1230 pages on user USER-ENVIRONMENT.", then stops:
-  `GetDirEntry (244B) from the ND-100, directory 50B (210518C02-EN-01D on FLOPPY-DISC-1 unit 0):
-  the host gives no directory record for an entered directory`, at P=074101 (from `screen.txt`).
+- The sintranx m19 run of 2026-12-26 used the C02 floppy, not C03: see
+  [../ND-210518C02/INSTALL-FROM-FLOPPY.md](../ND-210518C02/INSTALL-FROM-FLOPPY.md).
 
 ## 7. Known problems
 
 - sintranx before m19: MON 317B (run a command line) did not carry out LIST-FILE and
-  USER-STATISTICS for the installer. Passed on m19.
-- sintranx m19: MON 244B GetDirEntry gives no directory record for the entered floppy
-  (plan question 67, new-planc test-system-layout page).
+  USER-STATISTICS for the installer (this C03 floppy, sue runs above). Whether m19 gets past them
+  with C03: not measured yet.
 
 ## 8. Not measured yet
 
@@ -132,4 +125,3 @@ Later sintranx runs:
   `emulator.err` (guest MON trace).
 - new-planc repository, `docs/measurements/ue-installer-commands-lane2-2026-12-21.md`.
 - WSL `~/notis-lane/sx/sue3`..`sue7` (sintranx runs; drive.txt and the transcript ends read, monlog/ not read).
-- WSL `~/app-keep/sys-ue19-m19-m19` (sintranx m19 run, `screen.txt`).

@@ -14,6 +14,7 @@
 
 | Version | Subfolder | Status | Notes |
 |---------|-----------|--------|-------|
+| C02 | [ND-210518C02](ND-210518C02/INSTALL-FROM-FLOPPY.md) | sintranx only, stops | floppy 210518C02-EN-01D |
 | C03 | [ND-210518C03](ND-210518C03/INSTALL-FROM-FLOPPY.md) | installed on real SINTRAN | floppies 210518C03-SW-01D, -XX-01D, -XX-02D |
 
 ## Provenance
