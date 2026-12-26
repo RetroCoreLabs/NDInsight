@@ -1,6 +1,6 @@
 # Installing ND Linker B01 from floppy
 
-> Status: PARTIAL. sintranx: stops in module 3. Real SINTRAN: not run yet (boot 195 waiting).
+> Status: PARTIAL. sintranx: stops in module 3. Real SINTRAN: boot 195 did not start the installer; rerun is boot 229.
 > Version page: [README.md](README.md) - Product: [../README.md](../README.md) - Tool data: [../TOOLCHAIN.md](../TOOLCHAIN.md)
 
 ## 1. The floppy
@@ -43,6 +43,14 @@ Not measured yet.
 |---|---|---|---|
 | Module 3 | not run yet | prints "BACKUP-SYSTEM is not found", the page and object-entry checks, then stops at MON 215B (directory/user 000006B, object 5B, `(DOMAIN-USER)LINKAGE-LOAD-H02:LINK`, P=074261): the open-count word of a :LINK file is not measured | - |
 
+**Real SINTRAN, boot 195 of MON lane low** (2026-12-26; base8 md5
+`76b596e9e24c9029ed741b1387aa7eae`, floppy md5 `1097cc3b...`; WSL `~/mlow-keep/b195-*`): the
+floppy entered as DIR INDEX 40, but the installer was never started. The row's
+`FILE-STATISTICS (DOMAIN-USER)LINKAGE-LOAD-H02:LINK`, typed with no second parameter, asked
+`OUTPUT FILE:`, took the next line `IN-LINK-XX-B01` as that answer and printed `NO SUCH FILE
+NAME`; the answers meant for the installer then went to the @ prompt. No files were made (only
+the system's own log files grew). The fixed rerun is boot 229.
+
 ## 7. Known problems
 
 - The 215B stop above is sintranx's own: ndmonlib does not know the open count of a :LINK file
@@ -51,14 +59,15 @@ Not measured yet.
   directory, user and object indices, then reads the stored 64-byte entry with ROBJE and hands it
   back; it does not look at the open-file table, so it does not test the open count
   ([carve page](../../../../tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/215B-GetObjectEntry/README.md),
-  "Index resolve" and "Read the object entry"; and its OPEN-FOR-WRITE-PREDICTION.md). Boot 195
+  "Index resolve" and "Read the object entry"; and its OPEN-FOR-WRITE-PREDICTION.md). Boot 229
   measures the words real SINTRAN gives back.
 
 ## 8. Not measured yet
 
-- Everything on real SINTRAN: row MLA-ILK and boot 195 of MON lane low (WSL `~/mlow-keep/b195-*`).
+- Everything on real SINTRAN: boot 195 did not start the installer (section 6); the rerun is boot 229.
 
 ## 9. Sources
 
 - new-planc repository, `tools/image/lane2-commands/MLA-ILK.cmds` (header, sintranx m19 result).
 - WSL `~/app-keep/sys-inl3-m19` (sintranx run).
+- WSL `~/mlow-keep/b195-session.log`, `b195-images.txt`, `b195-files-diff.txt` (boot 195, read for this page).
