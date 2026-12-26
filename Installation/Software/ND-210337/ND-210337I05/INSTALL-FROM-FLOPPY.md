@@ -2,7 +2,8 @@
 
 > Status: PARTIAL. sintranx m21 installs it and `@BACKUP-SYSTEM` starts (`Ba-sy:`). The installer's last mode job
 > stops inside RT-LOADER, so the DMA-Server segment is not made and the installer's last two questions never come.
-> Real SINTRAN: row MLA-BS5 waiting.
+> Real SINTRAN: COMPLETE (boot 244): installed, the DMA-Server segment made, `Installation finished`, and
+> `@BACKUP-SYSTEM` prints `BACKUP-SYSTEM ver I05 881107` (section 6).
 > Version page: [README.md](README.md) - Product: [../README.md](../README.md)
 
 ## 1. The floppy
@@ -88,6 +89,20 @@ sintranx m21, from the root's file list before and after (md5 of each file; the 
 
 UE-ERMSG-EN-C05:ERR from the floppy was not copied anywhere in this run.
 
+Real SINTRAN, boot 244 (from the pack's file list before and after; the system's own output and error-log
+files left out):
+
+| Change | File | Bytes | Pages |
+|---|---|---|---|
+| new | (UTILITY)BACKUP-SERV-I05:PROG | 118574 | 58 |
+| new | (UTILITY)BACKUP-SYS-I05:PROG | 245156 | 120 |
+| new | (SYSTEM)BACKUP-LOAD-I:OUT (the mode job's output; md5 of the copy taken off the pack `0ebb6e289ed4fea7f2fb223f13f26f9f`) | 2827 | 2 |
+| date changed | (SYSTEM)TEMP-FILE-1D:TEMP | 0 | 0 |
+| already there, unchanged (same date and size) | (SYSTEM)BACKUP-LOAD-I:MODE | 2450 | 2 |
+| new | reentrant segment 130B, BACKUP-SYSTEM-I | - | - |
+
+md5 of the two :PROG files on the real pack: not measured yet.
+
 ## 5. How to check it worked
 
 ```
@@ -105,10 +120,16 @@ NOT made (section 7), so anything in BACKUP-SYSTEM that needs the DMA-Server is 
 
 | Step | Real SINTRAN (lane 2) | sintranx | Same? |
 |---|---|---|---|
-| Up to the reentrant dump | not run yet (row MLA-BS5) | m21: as in section 3 | - |
-| The mode job BACKUP-LOAD-I:MODE | not run yet | m21: stops at the RT-LOADER line `set-seg-file 0` (section 7) | - |
-| `Remove floppy`, `Press "RETURN"`, `Installation finished` | not run yet | m21: none of them came | - |
-| `@BACKUP-SYSTEM` after the install | the I04 install done live printed `Ba-sy:` ([../../../INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md](../../../INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md), G11a) | m21: `BACKUP-SYSTEM ver I05 881107`, `Ba-sy:` | not compared for I05 |
+| Up to the reentrant dump | boot 244: the same questions and answers as section 3; it does not print the two `Copying RESERVE-SYSTEM` lines; it echoes `@ENABLE-TERM-HANDL,B,,,,` with `USER-BREAK TERMINATION ENABLED` / `FATAL-ERROR TERMINATION ENABLED`; after the reentrant question it prints `>> The message: NO SUCH FILE NAME is ok !` and the NO FREE SPACE note | m21: as in section 3 | DIFFERS in the RESERVE-SYSTEM lines (cause not looked at) |
+| The mode job BACKUP-LOAD-I:MODE | boot 244: runs to its end; RT-LOADER `clear-segment,dmaseg` lists DMASRV, DMAFR, DMATO, DMASL and `DELETING THIS RT-PROGRAM(S)? yes`; `set-seg-file 0` with no message; `new-segment,dmaseg,2,,,,,` gives `NEW SEGMENT NO: 131`; `read-progfile (UTILITY)BACKUP-SERV-I,dmaseg,,,`, the four `declare-program` lines, then the LOOK-AT SEGMENT DMASEG patch (`READY:`, `-END`) | m21: stops at the RT-LOADER line `set-seg-file 0` (section 7) | DIFFERS |
+| `Remove floppy`, `Press "RETURN"`, `Installation finished` | boot 244: `--> Directory 210337I05-XX-01D released.`, `Remove floppy 210337I05-XX-01D from station 1 unit 0 and type "CR"`, the termination-handling note, `>> Press "RETURN" to continue.`, two IMPORTANT boxes (append `@DUMP-PROGRAM-REENTRANT BACKUP-SYSTEM-I, (UTILITY)BACKUP-SYS-I05:PROG` to the DUMP-REENTRANT file; append (SYSTEM)BACKUP-LOAD-I:MODE to HENT-MODE), `<< Installation finished >>` | m21: none of them came | DIFFERS |
+| `LIST-REENTRANT` after | boot 244: `0B 1B 130B BACKUP-SYSTEM-I` | m21: `0B 1B 213B BACKUP-SYSTEM-I` | SAME line, other segment number |
+| `@BACKUP-SYSTEM` after the install | boot 244: `BACKUP-SYSTEM ver I05 881107` (no `@` came back within 60 s; the prompt line was not captured) | m21: `BACKUP-SYSTEM ver I05 881107`, `Ba-sy:` | SAME banner |
+
+**Real SINTRAN, boot 244 of MON lane low** (2026-12-26; base8 md5 `76b596e9e24c9029ed741b1387aa7eae`, floppy md5
+`39598299...`, SYSTEM; WSL `~/mlow-keep/b244-*`). Typed: `ENTER-DIRECTORY,,FLOPPY-DISC-1,0`,
+`(210337I05-XX-01D:FLOPPY-USER)INST-BASY-I05`, then Y, RETURN, Y, and RETURN at the floppy and continue prompts.
+The terminal type was not set first.
 | Earlier builds | - | m19: stops before the first question, at 317B DIRECTORY-STATISTICS of the floppy. m17 (no floppy): stops at 317B on `SET-FIL-ACC (BPUN)BACKUP-E:BPUN RWD,RWD,RWD` | - |
 
 **The sintranx m21 runs:** sintranx a5404df, Release build md5 `c12c35de8d86ffdbbf2c9080eaa2041a`, 2026-12-26.
@@ -133,18 +154,20 @@ alone, to keep the installer's working files.
   The RT-LOADER command list is in ndmonlib `src/support/mon_rt_loader.c`.
 - **Lane 2 has run SET-SEGMENT-FILE once**, as `SET-SEGMENT-FILE 1` after defining segment file 1, with no message
   (new-planc repository, `docs/measurements/ue-installer-commands-lane2-2026-12-21.md`, section 5.38).
-  `SET-SEGMENT-FILE 0` has not been measured.
+  Boot 244 now shows `set-seg-file 0` inside RT-LOADER answered with no message (section 6).
 - sintranx m19: MON 317B did not run DIRECTORY-STATISTICS for a floppy directory. m21 gets past it.
 
 ## 8. Not measured yet
 
-- Everything on real SINTRAN for I05 (row MLA-BS5, which also keeps BACKUP-LOAD-I:OUT from the real pack).
-  The I04 install that was done live is in
-  [../../../INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md](../../../INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md).
-- Whether `Remove floppy` and `Press "RETURN" to continue.` come after a mode job that runs to its end.
+- md5 of the two :PROG files on the real pack; the `Ba-sy:` prompt on real SINTRAN for I05.
+- Why sintranx m21 prints the two `Copying RESERVE-SYSTEM` lines and real SINTRAN does not.
+- (Answered by boot 244: after a mode job that runs to its end, `Remove floppy` and `Press "RETURN" to continue.`
+  do come.)
 
 ## 9. Sources
 
+- WSL `~/mlow-keep/b244-transcript.txt`, `b244-images.txt`, `b244-files-before.txt`, `b244-files-after.txt`,
+  `b244-extract/BACKUP-LOAD-I.OUT`, pack `b244-pack/` (boot 244, real SINTRAN; read for this page).
 - WSL `~/app-keep/sys-chbs-m21` (chain run: transcript n.txt, root file lists before.txt and after.txt, MON logs).
 - WSL `~/app-keep/sys-bs21-m21` (the second run: n.txt, MON logs, and in `f/` the installer's files
   BACKUP-LOAD-I:MODE, BACKUP-LOAD-I:OUT, X-COM-036:MODE, X-COM-036:SAVE, TERM-HANDLING:SAVE).
