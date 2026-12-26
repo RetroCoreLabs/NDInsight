@@ -7,7 +7,13 @@ the file by **directory index**, **user index** and **object index** (one object
 entry per file version), and passes a 32-word (64-byte) receive buffer. Files on a
 remote system reachable through a COSMOS network can be accessed too.
 
-**Status:** GOTAB dispatch head byte-proven as **fall-through** (`GOTAB[215B] =
+**Status:** the link `MON 215B -> DROBJ` is **byte-proven through MCTAB** (see
+[MON 215B to DROBJ through MCTAB](#mon-215b-to-drobj-through-mctab)): `MCTAB[215B]` = `104037B` = `DROBJ`, in
+page table 4 (`006-S3FS`). The older status below said the link could not be followed because `GOTAB[215B]` is
+0. GOTAB is not the table that names the handler; MCTAB is (`SINTRAN/OS/35-MON-CALL-LEVEL-AND-PAGE-TABLE.md`). The
+old text is kept, marked **superseded**.
+
+**Old status (superseded):** GOTAB dispatch head byte-proven as **fall-through** (`GOTAB[215B] =
 000000`, no per-call stub); the `DROBJ` worker body is real SINTRAN L bytes and
 calls the `ROBJE` (Read OBJect Entry) primitive - the SAME primitive MON 41B
 ReadObjectEntry drives - together with `GDIRA` (Get DIRectory Address) and the
@@ -25,7 +31,8 @@ bridge (see [Honest caveats](#honest-caveats)). All addresses/values are **octal
 flowchart LR
     A["User program<br/>MON 215B"] --> B["ENT14 level-14<br/>T = MON number"]
     B --> C["GOTAB[215B] = 000000<br/>(byte-proven: fall-through)"]
-    C -.uncarved MFELL / CALLPROC.-> E["DROBJ get-object-entry worker<br/>006-S3FS :104037B"]
+    C --> M["MCTAB[215B] = 104037B<br/>MPPTA: page table 4, TMCTA: class 12B<br/>(byte-proven)"]
+    M --> E["DROBJ get-object-entry worker<br/>006-S3FS :104037B"]
     E --> F["ROBJE read-object-entry primitive<br/>006-S3FS :55566B (shared with MON 41B)"]
     E --> G["GDIRA get-directory-address<br/>006-S3FS :30225B"]
     class A blue
@@ -36,7 +43,8 @@ flowchart LR
     classDef green fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
 ```
 
-The GOTAB slot is zero, so there is **no per-call entry stub**. The dashed hop
+The GOTAB slot is zero, so there is **no per-call entry stub**. The handler comes from MCTAB (row above).
+**Superseded:** the next sentences said the hop could not be followed; it can, through MCTAB. The dashed hop
 (`C -> E`) is the resident `MFELL`/`CALLPROC` fall-through second-level dispatch - it
 is **not present in any carved segment**, so it is the one link that cannot be
 followed statically.
@@ -50,8 +58,11 @@ Every row is a real region you can open. Byte offset = `(addr - loadbase)` in oc
 | Role | Segment (full disasm) | Addr range (octal) | Byte offset | Symbol | Verdict |
 |------|------------------------|--------------------|-------------|--------|---------|
 | GOTAB[215] dispatch word | [commoncode.asm](../../segments-ref/SINTRAN-DATA_commoncode/SINTRAN-DATA_commoncode.asm) - [.hex](../../segments-ref/SINTRAN-DATA_commoncode/SINTRAN-DATA_commoncode.hex) | `071450B` (1 word) | 58960 | `GOTAB+215` = `000000` | **VERIFIED** (fall-through) |
-| resident MFELL/CALLPROC bridge | - (uncarved) | - | - | `CALLPROC` | **UNVERIFIED** |
-| DROBJ get-object-entry worker | [006-S3FS.asm](../../segments-ref/006-S3FS/006-S3FS.asm) - [.hex](../../segments-ref/006-S3FS/006-S3FS.hex) | `104037B-104407B` (to `DWOBJ`) | 47166 | `DROBJ` | real bytes; link **MISATTRIBUTED** |
+| MCTAB[215B] handler word | `044-S3IDPIT` (base `004000B`) | `006035B` | - | `MCTAB+215` = `104037B` | **VERIFIED** |
+| MPPTA[215B] page table byte | `044-S3IDPIT` | `006326B`, right byte | - | `MPPTA` = `002004B`, right byte `004` | **VERIFIED** (page table 4 = `006-S3FS`) |
+| TMCTA[215B] class byte | `044-S3IDPIT` | `005526B`, right byte | - | `TMCTA` = `005012B`, right byte `012` | **VERIFIED** |
+| resident MFELL/CALLPROC bridge | - (uncarved) | - | - | `CALLPROC` | **superseded**: the handler is named by MCTAB above |
+| DROBJ get-object-entry worker | [006-S3FS.asm](../../segments-ref/006-S3FS/006-S3FS.asm) - [.hex](../../segments-ref/006-S3FS/006-S3FS.hex) | `104037B-104407B` (to `DWOBJ`) | 47166 | `DROBJ` | real bytes; link **VERIFIED** through MCTAB (was "MISATTRIBUTED", superseded) |
 | ROBJE read-object-entry primitive | [006-S3FS.asm](../../segments-ref/006-S3FS/006-S3FS.asm) - [.hex](../../segments-ref/006-S3FS/006-S3FS.hex) | `55566B` (call target) | - | `ROBJE` | called by DROBJ (link cell `104244`) - **VERIFIED** |
 | GDIRA get-directory-address | [006-S3FS.asm](../../segments-ref/006-S3FS/006-S3FS.asm) - [.hex](../../segments-ref/006-S3FS/006-S3FS.hex) | `30225B` (call target) | - | `GDIRA` | called by DROBJ (link cell `104402`) - **VERIFIED** |
 
@@ -63,6 +74,26 @@ The GOTAB slot itself:
 `dd if=../../../resident/SINTRAN-DATA_commoncode.bin bs=1 skip=58960 count=2 | od -An -tx1` -> `00 00` (= `000000`, fall-through).
 
 The ROBJE link cell: `dd if=../../../segments/006-S3FS.bin bs=1 skip=47432 count=2 | od -An -tx1` -> `5b 76` (= octal `055566`, the word at `104244B` = the resolved `ROBJE` worker address).
+
+---
+
+## MON 215B to DROBJ through MCTAB
+
+Words read from `044-S3IDPIT.bin` (base `004000B`) and `006-S3FS.bin` (base `026000B`). The table addresses are
+from SYMBOL-1-LIST L07 (`MCTAB=005620`, `MPPTA=006220`, `TMCTA=005420`). MPPTA and TMCTA hold one byte per call,
+so call `215B` is word `106B`, right byte.
+
+| Table | Word | Contents | Means |
+|---|---|---|---|
+| MCTAB | `005620B + 215B = 006035B` | `104037B` | the handler is `104037B` |
+| MCTAB, next call (216B) | `006036B` | `104410B` | `DWOBJ`, so DROBJ ends at `104407B` |
+| MPPTA | `006220B + 106B = 006326B` | `002004B`, right byte `004` | page table 4, which is `006-S3FS` |
+| TMCTA | `005420B + 106B = 005526B` | `005012B`, right byte `012` | class `12B` (`MOFIL`) |
+| `006-S3FS` | `104037B` | `174020B` `BSET ZRO SSK` | DROBJ's first instruction |
+
+The FILSYS symbols name `104037B` DROBJ and `104410B` DWOBJ. Row 215 of
+`SINTRAN/OS/35-MON-CALL-LEVEL-AND-PAGE-TABLE.md` gives the same: `104037`, class 12 `MOFIL`, level 1, page table
+4. The level-2 path that hands every call to level 1 was measured there for other calls, not stepped for 215B.
 
 ---
 
@@ -152,7 +183,13 @@ vector); the `DROBJ` worker body at `104037B` in `006-S3FS` is real code (entry 
 link cell `104244`, the same primitive MON 41B uses) and `GDIRA` (`030225B`, link cell
 `104402`).
 
-**What is NOT proven:** the link from the zero GOTAB slot to the `DROBJ` worker.
+**Now byte-proven too:** `MCTAB[215B] = 104037B` (DROBJ), `MPPTA` gives page table 4 (`006-S3FS`), `TMCTA`
+gives class `12B`. See [MON 215B to DROBJ through MCTAB](#mon-215b-to-drobj-through-mctab).
+
+**What is NOT proven:** the level-2 to level-1 hand-over was not single-stepped for MON 215B (it is the same path
+for every call). What each record word that DROBJ tests means.
+
+**Superseded (the old text, kept):** the link from the zero GOTAB slot to the `DROBJ` worker.
 Because the vector is zero there is no stub to disassemble and no pointer to
 dereference; dispatch drops into the resident `MFELL`/`CALLPROC` second-level path,
 which lives in an **uncarved overlay**. So the `MON 215 -> DROBJ` attribution rests on
