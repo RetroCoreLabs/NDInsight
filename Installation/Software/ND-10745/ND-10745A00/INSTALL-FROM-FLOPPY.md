@@ -79,6 +79,7 @@ md5 of each file: not measured yet.
 | Step | Real SINTRAN (lane 2) | sintranx | Same? |
 |---|---|---|---|
 | Installer without ADA-COMMON | `There is no user ADA-COMMON`, @ | the same | SAME |
+| The same on m23: `INSTALL-ADA-A00`, RETURN at `Type "CR" to continue` | the IMPORTANT NOTE and the question (boot 214, started from the floppy by its full name) | m23, installer on SYSTEM: the note and question the same to the byte, the INSTALLATION banner, `Checking ADA-COMMON is correctly set up`, `There is no user ADA-COMMON`, @ | SAME up to the user check (boot 214 had ADA-COMMON, so it went on) |
 | `GIVE-USER-SPACE ADA-COMMON 750` | pages given | NOT SO MUCH SPACE UNRESERVED IN DIRECTORY | DIFFERS (the test root has too few free pages) |
 | Installer with ADA-COMMON, no floppy | `DIRECTORY NOT ENTERED`, NO SUCH PAGE | `There are only 0 pages instead of 70` | DIFFERS |
 | Installer with the floppy entered | as in 3 | starts ND-500-MONITOR, its opens of LINKAGE-LOADER:DOM and DESCRIPTION-FILE:DESC give 56B, `DESCRIPTION FILE ERROR: DESCRIPTION-FILE`, exits (sintranx m18) | DIFFERS |

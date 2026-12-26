@@ -148,6 +148,11 @@ convention: each field position is marked with a `°` character when designing t
 (vs. this catalog's other example's `A` placeholder character) — again, likely just two different
 scans/eras of the same underlying convention, not confirmed which is authoritative.
 
+## The C06 installer
+
+The start of `INSTALL-UNIQ` (floppies 210729C06-XX-01D and 211245C06-XX-01D) is recorded in
+[ND-210729C06/INSTALL-UNIQ.md](ND-210729C06/INSTALL-UNIQ.md).
+
 ## Documentation
 - Program Description (PD-sheet): not located for any of the 8 article numbers
 - Product Information (PI-sheet): [../../Product-Info/ND-210729-A1-EN.md](../../Product-Info/ND-210729-A1-EN.md), [../../Product-Info/ND-211202-A1-EN.md](../../Product-Info/ND-211202-A1-EN.md)

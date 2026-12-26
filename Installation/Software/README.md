@@ -411,7 +411,7 @@ Documented products link from the **Doc** column below.
 | [ND-10166 SIBAS-II (older article no.)](ND-10166/README.md) | [ND-10166E](ND-10166/ND-10166E/README.md) — floppies verified, install adapted from the F-revision sheet |
 | [ND-210166 SIBAS-II (later article no.)](ND-210166/README.md) | [ND-210166F02](ND-210166/ND-210166F02/README.md) — verified, complete 17-page PD sheet |
 | [ND-211005 UNIQUE Text System](ND-211005/README.md) | [ND-211005C](ND-211005/ND-211005C/README.md) — verified, complete PD sheet |
-| [ND-210729 UNIQUE II (SIBAS, ND-100)](ND-210729/README.md) | PI-sheet only, no PD sheet/floppy located; covers the whole DIALOGUE-1/UNIQUE family |
+| [ND-210729 UNIQUE II (SIBAS, ND-100)](ND-210729/README.md) | PI-sheet only, no PD sheet/floppy located; covers the whole DIALOGUE-1/UNIQUE family start of the C06 installer: [INSTALL-UNIQ](ND-210729/ND-210729C06/INSTALL-UNIQ.md) |
 | [ND-211250 UNIQUE DOCUMENTATION](ND-211250/README.md) | [ND-211250C13](ND-211250/ND-211250C13/README.md) — identity confirmed via decoded scripts, real MODE files decoded |
 | [ND-210336 ND-100 Symbolic Debugger](ND-210336/README.md) | [ND-210336F01](ND-210336/ND-210336F01/README.md) — install + real worked debugging session, both manual-sourced |
 | [ND-211226 Backup Manager for ND-500/5000](ND-211226/README.md) | [ND-211226B02](ND-211226/ND-211226B02/README.md) — real decoded MODE scripts, installer not run live |

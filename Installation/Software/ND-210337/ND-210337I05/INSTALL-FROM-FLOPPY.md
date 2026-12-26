@@ -131,6 +131,9 @@ NOT made (section 7), so anything in BACKUP-SYSTEM that needs the DMA-Server is 
 `(210337I05-XX-01D:FLOPPY-USER)INST-BASY-I05`, then Y, RETURN, Y, and RETURN at the floppy and continue prompts.
 The terminal type was not set first.
 | Earlier builds | - | m19: stops before the first question, at 317B DIRECTORY-STATISTICS of the floppy. m17 (no floppy): stops at 317B on `SET-FIL-ACC (BPUN)BACKUP-E:BPUN RWD,RWD,RWD` | - |
+| No floppy, the installer on SYSTEM, `N` at the first question, ESC at the second | boot 98: the `Undefined variable referenced` lines, both questions, the ESCAPE text ending `>> with the command: @(210337:FLOPPY-USER)INST-BASY-`, @ | m23: the same | SAME (every byte from `<< Installation` to the end of the ESCAPE text) |
+| No floppy, `Y` at the first question, ESC at the second | boot 136: `--> Wait approx. 1 - 2 min.`, then the second question and the ESCAPE text | m23: the same | SAME (every byte) |
+| `SET-FIL-ACC (BPUN)BACKUP-E:BPUN RWD,RWD,RWD` and `LIST-FILES (BPUN)BACKUP,TERMINAL` after that | boot 136: `NO SUCH FILE NAME`, and an empty list | m23: `NO SPACE IN DEFAULT DIRECTORIES` for both | DIFFERS. base8 has no user BPUN (only BPUN-FILES); the test root has a user BPUN with 0 pages. Whether that is the cause is NOT VALIDATED |
 
 **The sintranx m21 runs:** sintranx a5404df, Release build md5 `c12c35de8d86ffdbbf2c9080eaa2041a`, 2026-12-26.
 Each on a private copy of the test root, SYSTEM. The first was the first step of a chain of three installs

@@ -68,6 +68,7 @@ sintranx run sue7 of the NOTIS lane (WSL `~/notis-lane/sx/sue7`), the same volum
 | The two `Undefined variable referenced` lines with the COPY-FILE and SET-FILE-ACCESS templates | printed | not printed | DIFFERS |
 | `Copying the UE-ERMSG-SW-C file.....` and the closing text | printed | printed | SAME |
 | Files made | as in 4 | not measured yet | - |
+| m23, installer on SYSTEM, NO floppy entered, RETURN three times | boot 161 had the floppy entered | the banner and warning text the same to the byte, then `The correct directory is not entered.`, an `Undefined variable referenced` line for `@RELEASE-DIRECTORY <cpu>`, `DIRECTORY NAME: `, @ | Not like for like: real SINTRAN without the floppy is not measured |
 
 ## 7. Known problems
 
