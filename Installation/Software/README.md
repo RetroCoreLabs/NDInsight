@@ -72,9 +72,11 @@ against sintranx, bugs, and what is not measured yet.
 | ND-Ada (ND-10745) | A00 | 10745A00-XX-01D, -XX-02D | installed, compiles | m19: stops before copying | [record](ND-10745/ND-10745A00/INSTALL-FROM-FLOPPY.md) |
 | ND Linker (ND-211224) | B01 | 211224B01-XX-01D | not run yet | stops at MON 215B | [record](ND-211224/ND-211224B01/INSTALL-FROM-FLOPPY.md) |
 | Linkage-Loader (ND-210319) | H02 | 210319H02-XX-01D | installed earlier (walkthrough page) | m19: stops at MON 215B in module 3 | [record](ND-210319/ND-210319H02/INSTALL-FROM-FLOPPY.md) |
-| Backup-System (ND-210337) | I05 | 210337I05-XX-01D | not run yet | m19: stops at MON 317B (DIRECTORY-STATISTICS of the floppy) | [record](ND-210337/ND-210337I05/INSTALL-FROM-FLOPPY.md) |
+| Backup-System (ND-210337) | I05 | 210337I05-XX-01D | not run yet | m21: installs; its mode job stops in RT-LOADER (SET-SEGMENT-FILE) | [record](ND-210337/ND-210337I05/INSTALL-FROM-FLOPPY.md) |
 | NOTIS-WP UE error messages (ND-210079) | N08 | 210079N08-SW-02D | installed (UE-ERMSG-SW-C:ERR) | runs; two error lines missing | [record](ND-10079/ND-210079N08/INSTALL-FROM-FLOPPY.md) |
 | COBOL (ND-210177) | J02 | 210177J02-XX-01D | not run yet | does not start | [record](ND-210177/ND-210177J02/INSTALL-FROM-FLOPPY.md) |
+| COBOL for ND-100 (ND-10176) | A | ND-10176A-PART1, -PART3 | not run yet | m21: copied, compiles, links, runs | [record](ND-10176/ND-10176A/INSTALL-FROM-FLOPPY.md) |
+| FORTRAN-100 (ND-10191) | A | ND-10191A-PART1, -PART3 | not run yet | m21: copied, compiles, links, runs | [record](ND-10191/ND-10191A/INSTALL-FROM-FLOPPY.md) |
 
 Installs done earlier and written up in other shapes: COBOL-85 K01 in
 [ND-210177/TOOLCHAIN.md](ND-210177/TOOLCHAIN.md), Linkage-Loader H02 and Backup-System I04 in
