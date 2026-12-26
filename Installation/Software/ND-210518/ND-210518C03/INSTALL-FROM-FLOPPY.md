@@ -1,6 +1,6 @@
 # Installing User Environment C03 from floppy
 
-> Status: COMPLETE on real SINTRAN (ran to "installation is complete", profile server started).
+> Status: COMPLETE on real SINTRAN (ran to "installation is complete", profile server started; boot 248 again ran all three floppies to "UE P.server is started", see 6).
 > sintranx: PARTIAL (stops early, see 6; the m19 run used the C02 floppy).
 > Product: [../README.md](../README.md)
 
@@ -157,6 +157,110 @@ them as they are, the reason was not read for this page. md5 of each file: not m
 kept as `b243-pack/`). These are the files of the first floppy only; the full run in section 4
 made 38.
 
+**Real SINTRAN, boot 248 of MON lane low: the whole install, all three floppies** (2026-12-26;
+the same base pack as boot 243, md5 `db22cda7c92bd294a5f6ccf5eb93722b`, user USER-ENVIRONMENT
+there with a quota of 0 pages; SYSTEM; WSL `~/mlow-keep/b248-transcript.txt`,
+`b248-files-diff.txt`, pack `b248-pack/`, read for this page).
+
+Typed first: `SET-TERMINAL-TYPE ,93`, `ENTER-DIRECTORY,,FLOPPY-DISC-1,0`, then
+`(210518C03-SW-01D:FLOPPY-USER)UE-INSTALL-C01`. The questions and answers were those of section 3
+up to the pages question: RETURN at each, `N` at "Do you want to stop and do the reconfiguration",
+and `@GIVE-USER-SPACE PACK-ONE:USER-ENVIRONMENT 1230` at "1230 more pages must be given". There
+was no directory-name question in this run.
+
+Each floppy, in the order the installer asked for them (the floppies were changed through
+nd100x's pipe control line):
+
+| Floppy (md5) | What the installer printed | Files copied |
+|---|---|---|
+| 210518C03-SW-01D (`a1fe302f...`) | "The UE files will now be copied from the discettes. -- 1.2 Mbyte discette", then `-- Directory 210518C03-SW released.` and `Type "CR" and remove floppy 210518C03-SW` | 13: UE-PMAN-SW-C03:CONF, UE-LOGIN-SW-C03:CONF, UE-FUNC-SW-C03:CONF, UE-ME-SW-C03:NDPF, UE-ME-SW-C03:CONF, UE-RSTAT-SW-C03:TEXT, UE-HIERAR-SW-C03:MENU, UE-STDHIE-SW-C03:CONF, UE-STDHIE-SW-C03:NDPF, UE-ACTIV-SW-C02:RPRT to USER-ENVIRONMENT; UE-ERMSG-EN-D00:ERR, UE-ERMSG-SW-D00:ERR, UEER-RENAME-D00:PROG to SYSTEM |
+| 210518C03-XX-01D (`5099fea7...`) | `Insert floppy 210518C03-XX-01 ... and type "CR".` -> RETURN; `-- Directory 210518C03-XX-01D is entered.` ... `released.` | 7: UE-MENU-C00, UE-RUN-C03, UE-LOGIN-C03, UE-PMAN-MAIN-C03, UE-PMAN-EXT-C03, UE-MEUTIL-C03, UE-MEMAIN-C03 (all :PROG) |
+| 210518C03-XX-02D (`405c37ac...`) | `Insert floppy 210518C03-XX-02 ...` -> RETURN; `-- Directory 210518C03-XX-02D is entered.`; `-- The file DDBTABLES-E:VTM is not copied (a more recent revision present)`; `released.`; `-- The discettes are copied  -  OK` | 11: NDP-COMPILER-E:PROG, UE-PLIB-P1-C03:BRF, UE-PLIB-D1-C03:BRF, UE-PLIB-P2-C03:BRF, UE-PLIB-D2-C03:BRF, UE-PLIB-P5-C03:NRF, UE-PLIB-D5-C03:NRF, UE-PLIB-C00:IMPT, UE-PLIB-C02:DEFS, UE-PSERVER-C03:PROG, UE-FUNC-C03:PROG |
+
+After the floppies:
+
+```
+-- The Swedish texts will now be loaded into the program files.
+Type "return" to continue. @:                                            -> RETURN
+The Swedish UE files are loaded into the programs and then deleted.
+-- The MODE file (USER-ENVIRONMENT)UE-LOAD:MODE contains commands which load and dump the UE system.
+-- This is terminal number: 1D.
+Do you want to enable UE on all of the terminals (default: Yes)? @:      (no key shown in the transcript; the installer went on)
+-- The MODE file (USER-ENVIRONMENT)UE-ENABLE:MODE contains commands which enable the terminals.
+-- You may edit this file later on (see the UE Reference Manual, ND-60.194.03, chapter 5.2).
+               ** All files are now installed. **
+-- If an error occurs later on, then correct the error and execute:
+--    @MODE (user-environment)ue-load:mode,,,
+--    @UE-FUNC-C START
+Type "return" when you have read this. @:                                -> RETURN
+      ** The UE system will now be loaded and dumped reentrant. **
+@UE-FUNC-C START    The UE Profile server (RT-program) will be started.
+1988-12-16 10:00:27 UE P.server is started
+-- The specified terminals will now be enabled for the User-Environment.
+USER-BREAK TERMINATION DISABLED
+FATAL-ERROR TERMINATION DISABLED
+-- You must update your HENT-MODE and LOAD-MODE job files.
+-- Insert in the HENT-MODE file:
+--      @MODE (USER-ENVIRONMENT)UE-LOAD:MODE,,
+--      @MODE (USER-ENVIRONMENT)UE-ENABLE:MODE,,
+-- Insert in the LOAD-MODE file (behind the point where you start XMSG):
+--      @UE-FUNC-C START       (NOT @RT UEXPS !!)
+Type "return" when you have read this @:
+```
+
+The run's script pressed ESC right after "dumped reentrant" showed. The lines below that were read from the screen after the
+ESC, and from then on every line typed (EXIT, LIST-TERMINATION-HANDLING, LIST-FILES, WHO-IS-ON,
+LOGOUT) only brought back `Do you really want to escape the installation procedure? @:`. So the
+screen after the dump could not be used, and nothing was checked on the running system in this
+boot. Whether the ESC changed what the dump did: not measured yet.
+
+Files on the pack afterwards, from the file list before and after (the system's own segment, RT,
+output and error-log files left out). SYSTEM, 7: X-COM-001:MODE (45 bytes, 1 page),
+X-COM-001:SAVE (67280, 33), UE-INSTALL-C:COM (90017, 44), UE-TEMP:SYMB (81, 2),
+UE-ERMSG-EN-D00:ERR (260096, 127), UE-ERMSG-SW-D00:ERR (324352, 159), UEER-RENAME-D00:PROG (40960, 20).
+TEMP-FILE-1D:TEMP was removed. USER-ENVIRONMENT, 32:
+
+| File | Bytes | Pages |
+|---|---|---|
+| UE-LOG-FILE:DATA | 0 | 0 |
+| UE-USER-PROFILE:DATA | 208128 | 3 |
+| BE-USER-PROFILE:DATA | 208896 | 3 |
+| UE-TERM-PROFILE:DATA | 207104 | 2 |
+| BE-TERM-PROFILE:DATA | 208896 | 2 |
+| UE-LOAD:MODE | 1353 | 1 |
+| UE-ENABLE:MODE | 25 | 1 |
+| UE-IS75B-POOL:DATA | 20480 | 10 |
+| UE-ME-SW-C03:NDPF | 63488 | 31 |
+| UE-RSTAT-SW-C03:TEXT | 10278 | 6 |
+| UE-HIERAR-SW-C03:MENU | 37380 | 19 |
+| UE-STDHIE-SW-C03:CONF | 144462 | 8 |
+| UE-STDHIE-SW-C03:NDPF | 20480 | 10 |
+| UE-MENU-C00:PROG | 738 | 1 |
+| UE-ACTIV-SW-C02:RPRT | 22528 | 11 |
+| UE-RUN-C03:PROG | 264192 | 126 |
+| UE-LOGIN-C03:PROG | 167936 | 71 |
+| UE-PMAN-MAIN-C03:PROG | 399360 | 111 |
+| UE-PMAN-EXT-C03:PROG | 407552 | 50 |
+| UE-MEUTIL-C03:PROG | 411648 | 79 |
+| UE-MEMAIN-C03:PROG | 401408 | 124 |
+| NDP-COMPILER-E:PROG | 151552 | 35 |
+| UE-PLIB-P1-C03:BRF | 69373 | 34 |
+| UE-PLIB-D1-C03:BRF | 753 | 1 |
+| UE-PLIB-P2-C03:BRF | 72571 | 36 |
+| UE-PLIB-D2-C03:BRF | 777 | 1 |
+| UE-PLIB-P5-C03:NRF | 64840 | 32 |
+| UE-PLIB-D5-C03:NRF | 972 | 1 |
+| UE-PLIB-C00:IMPT | 2578 | 2 |
+| UE-PLIB-C02:DEFS | 3171 | 2 |
+| UE-PSERVER-C03:PROG | 196608 | 87 |
+| UE-FUNC-C03:PROG | 264192 | 122 |
+
+Four files copied from the SW floppy are gone afterwards: UE-PMAN-SW-C03:CONF, UE-LOGIN-SW-C03:CONF,
+UE-FUNC-SW-C03:CONF and UE-ME-SW-C03:CONF. That fits the line "The Swedish UE files are loaded into
+the programs and then deleted". Which program each was loaded into was not read for this page.
+UE-INSTALL-C:PROG, present after boot 243, is not on SYSTEM after this run. md5 of each file: not
+measured yet (pack kept).
+
 ## 7. Known problems
 
 - sintranx before m19: MON 317B (run a command line) did not carry out LIST-FILE and
@@ -165,9 +269,9 @@ made 38.
 
 ## 8. Not measured yet
 
-- The names, sizes and md5 of the USER-ENVIRONMENT files from the two XX floppies. Boot 243
-  (section 6) lists the first floppy's files; boot 248, with both floppy changes, is to come.
-- md5 of every file made.
+- md5 of every file made (boot 248 lists names and sizes, section 6).
+- A check on a running system after a clean install with no ESC: boot 248's screen after the
+  dump could not be used (section 6).
 - The whole run on sintranx.
 
 ## 9. Sources
@@ -180,4 +284,5 @@ made 38.
 - WSL `~/mlow-keep/b169-session.log`, `b169-images.txt`, `b169-files-diff.txt` (boot 169, read for this page).
 - WSL `~/mlow-keep/b243-transcript.txt`, `b243-images.txt`, `b243-files-before.txt`, `b243-files-after.txt`,
   `b243-users.txt` (boot 243, read for this page).
+- WSL `~/mlow-keep/b248-transcript.txt`, `b248-images.txt`, `b248-files-diff.txt` (boot 248, read for this page).
 - WSL `~/notis-lane/sx/sue3`..`sue7` (sintranx runs; drive.txt and the transcript ends read, monlog/ not read).
