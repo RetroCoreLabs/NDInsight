@@ -89,6 +89,30 @@ ND500-HENT file on user SYSTEM: @ND-500-MONITOR / DEFINE-STANDARD-DOMAIN FORTRAN
 | Module 3, check environment | passes (the pack has both) | `The subsystem BACKUP-SYSTEM is not found.` / `The subsystem LINKAGE-LOADER is not found.` / `The environment is NOT OK. You cannot COPY before environment is ok!` | DIFFERS in set-up, not in sintranx |
 | Modules 4 and 5, save question | as in 3 | not reached | - |
 
+**Real SINTRAN, boot 177 of MON lane low** (2026-12-26; base8 md5
+`76b596e9e24c9029ed741b1387aa7eae`, floppy md5 `7cde7e41...`; WSL `~/mlow-keep/b177-*`).
+Typed: `ENTER-DIRECTORY 210190K02-XX-01D,F-D-1,,,`, then
+`(210190K02-XX-01D:FLOPPY-USER)IN-FORT-XX-K02`. The short form `(FLOPPY-USER)IN-FORT-XX-K02`
+answers `NO SPACE IN DEFAULT DIRECTORIES`. The install did not finish: the run's script answers
+were out of step. The questions shown, in order: `>> Press "CR" to continue`, `>>Select module
+(default:'1'):`, `>>On which user do want to place the files of the product (default:'SYSTEM'):`,
+`>>Give your choice (1, 2 or 3) (default:'1'):`, `>>Select module (default:'2'):`, then
+`>>Do you want to save the installation parameters :`, where the later commands typed by the
+script were refused (`ERROR`). Files made in SYSTEM (from the pack's file list before and after):
+
+| File | Bytes | Pages |
+|---|---|---|
+| IN-FORT-XX-K02:PROG | 193658 | 66 |
+| IN-FORT-XX-K02:RSRC | 21910 | 11 |
+| IN-FORT-XX-K02:INST | 0 | 0 |
+| IN-FORT-XX-K02:LOGG | 0 | 1 |
+| X-COM-001:MODE | 109 | 1 |
+| X-COM-001:SAVE | 67282 | 33 |
+| TEMP-FILE-1D:TEMP | 0 | 0 (already there; its date changed) |
+
+The PROG, RSRC and SAVE sizes are the same as on sintranx m19 below; md5 of the real files: not
+measured yet.
+
 **The sintranx m19 run** (sintranx 22e5102, ndmonlib 4a34b1c, 2026-12-26, a fresh private copy of
 the test root, SYSTEM). Set-up to match the real pack: floppy `210511D02-XX-01D` (md5
 `a1ffea6503f22440d06217873f3c0039`) entered, then `CREATE-FILE (SYSTEM)EXCEPT-LIB-D02:NRF,0`,
@@ -130,7 +154,7 @@ existing SYSTEM file (147); why is not known yet.
 - md5 and size of each file made.
 - The answer to "save the installation parameters" and what it writes.
 - The sintranx run past module 3 (needs the test root to hold the Linkage-Loader and Backup-System, plan question 117).
-- A real-SINTRAN rerun with the before/after file diff kept: boot 177 (FORTRAN K02) and boot 205
+- A real-SINTRAN rerun to the end with the before/after file diff kept (boot 177 stopped early, see 6) and boot 205
   (install module 4, BACKUP-SYSTEM COPY) of MON lane low, WSL `~/mlow-keep/b177-*`, `~/mlow-keep/b205-*`.
 
 ## 9. Sources
@@ -140,4 +164,5 @@ existing SYSTEM file (147); why is not known yet.
 - WSL `~/app-keep/f5-nll/drv-answers.txt` (questions and answers, read for this page),
   `transcript.txt`; `~/app-keep/f5-nd5000` (the refused check); `~/app-keep/f5hi`, `f5hi-b` (compile).
 - new-planc repository, `tools/image/lane2-commands/MLA-F5K.cmds` and `MLB109.cmds`.
+- WSL `~/mlow-keep/b177-session.log`, `b177-images.txt`, `b177-files-diff.txt` (boot 177, read for this page).
 - WSL `~/app-keep/sys-f5k19-m19` (sintranx m19 run: n.txt, before.txt, after.txt, MON logs).
