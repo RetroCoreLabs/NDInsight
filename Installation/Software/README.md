@@ -66,10 +66,10 @@ against sintranx, bugs, and what is not measured yet.
 
 | Product | Version | Floppy | Real SINTRAN | sintranx | Record |
 |---|---|---|---|---|---|
-| FORTRAN-500 (ND-210190) | K02 | 210190K02-XX-01D | installed, compiles | not run yet | [record](ND-210190/ND-210190K02/INSTALL-FROM-FLOPPY.md) |
+| FORTRAN-500 (ND-210190) | K02 | 210190K02-XX-01D | installed, compiles | m19: stops at the environment check | [record](ND-210190/ND-210190K02/INSTALL-FROM-FLOPPY.md) |
 | User Environment (ND-210518) | C03 | 210518C03-SW-01D, -XX-01D, -XX-02D | installed, profile server runs | stops at MON 317B (before m19) | [record](ND-210518/ND-210518C03/INSTALL-FROM-FLOPPY.md) |
 | User Environment (ND-210518) | C02 | 210518C02-EN-01D | not run yet | m19: stops at MON 244B on the entered floppy | [record](ND-210518/ND-210518C02/INSTALL-FROM-FLOPPY.md) |
-| ND-Ada (ND-10745) | A00 | 10745A00-XX-01D, -XX-02D | installed, compiles | stops before copying | [record](ND-10745/ND-10745A00/INSTALL-FROM-FLOPPY.md) |
+| ND-Ada (ND-10745) | A00 | 10745A00-XX-01D, -XX-02D | installed, compiles | m19: stops before copying | [record](ND-10745/ND-10745A00/INSTALL-FROM-FLOPPY.md) |
 | ND Linker (ND-211224) | B01 | 211224B01-XX-01D | not run yet | stops at MON 215B | [record](ND-211224/ND-211224B01/INSTALL-FROM-FLOPPY.md) |
 | Backup-System (ND-210337) | I05 | 210337I05-XX-01D | not run yet | stops at MON 317B | [record](ND-210337/ND-210337I05/INSTALL-FROM-FLOPPY.md) |
 | COBOL (ND-210177) | J02 | 210177J02-XX-01D | not run yet | does not start | [record](ND-210177/ND-210177J02/INSTALL-FROM-FLOPPY.md) |

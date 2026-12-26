@@ -1,6 +1,6 @@
 # Installing ND-Ada A00 from floppy
 
-> Status: COMPLETE on real SINTRAN (installed, a small program compiled). sintranx: PARTIAL (stops before copying).
+> Status: COMPLETE on real SINTRAN (installed, a small program compiled). sintranx m19: PARTIAL (stops before copying, in the ND-500 monitor).
 > Version page: [README.md](README.md) - Product: [../README.md](../README.md) - Tool data: [../TOOLCHAIN.md](../TOOLCHAIN.md)
 
 ## 1. The floppies
@@ -82,6 +82,30 @@ md5 of each file: not measured yet.
 | `GIVE-USER-SPACE ADA-COMMON 750` | pages given | NOT SO MUCH SPACE UNRESERVED IN DIRECTORY | DIFFERS (the test root has too few free pages) |
 | Installer with ADA-COMMON, no floppy | `DIRECTORY NOT ENTERED`, NO SUCH PAGE | `There are only 0 pages instead of 70` | DIFFERS |
 | Installer with the floppy entered | as in 3 | starts ND-500-MONITOR, its opens of LINKAGE-LOADER:DOM and DESCRIPTION-FILE:DESC give 56B, `DESCRIPTION FILE ERROR: DESCRIPTION-FILE`, exits (sintranx m18) | DIFFERS |
+| The same on sintranx m19, users ADA-COMMON (5000 pages) and ADA-TEST (2000) put in the root copy's USERS.JSON | goes on to `Copying compiler and linker loader domains` | `INSTALLATION OF ND-ADA VERSION A00`, `Checking ADA-COMMON is correctly set up`, `Initialising.....`, `Deleting unwanted files (if any) in ADA-COMMON`, then @ with no other text; XX-02D is never asked for | DIFFERS |
+
+**The sintranx m19 run** (sintranx 22e5102, ndmonlib 4a34b1c, 2026-12-26, a fresh private copy of
+the test root, SYSTEM; WSL `~/app-keep/sys-ada19-m19`). Typed:
+`ENTER-DIRECTORY 10745A00-XX-01D,FLOPPY-DISC-1,0`, `(10745A00-XX-01D:FLOPPY-USER)INSTALL-ADA-A00`,
+RETURN at the IMPORTANT NOTE. The lines above are from its `n.txt`. Reported by the application
+lane and NOT VALIDATED for this page (the text was not found in the kept files): inside, the
+installer runs ND-500-MONITOR, which prints `ND-500/5000 MONITOR Version J04` and
+`DESCRIPTION FILE ERROR: DESCRIPTION-FILE` and exits, its opens of LINKAGE-LOADER:DOM and
+DESCRIPTION-FILE:DESC both giving 56B (no such file). Which files real SINTRAN finds for those two
+names is row MLA-ADA / boot 171.
+
+Files the sintranx run made (from the root's file list before and after):
+
+| User | File | Bytes | md5 |
+|---|---|---|---|
+| ADA-COMMON | ADA-INST-DD-A00:PROG | 219856 | `62d9d691a9e272735c0ed9586f57cd8e` |
+| ADA-COMMON | X-COM-SCRATCH--X:0123 | 0 | - |
+| SYSTEM | INSTALL-ADA:TEMP | 286 | `6a955cab93319b0b40dcfc6fa90cecb8` |
+| SYSTEM | TERM-HANDLING:SAVE | 29 | `ecd065aa4f22b25905ed09d604ee2a7e` |
+| SYSTEM | X-COM-36:MODE | 73 | not read for this page |
+| SYSTEM | X-COM-36:SAVE | 66814 | `19736d8ef32f8ea4cae232ceab865842` |
+
+USERS.JSON changed; nothing removed; no compiler files made.
 
 ## 7. Known problems
 
@@ -104,3 +128,4 @@ md5 of each file: not measured yet.
   Ada installers" (2026-12-23), runs A and B.
 - new-planc repository, `docs/measurements/ada-install-2026-12-01.md` sections 2-3 (measured by the nd-lang session).
 - new-planc repository, `tools/image/lane2-commands/MLA-ADA.cmds`.
+- WSL `~/app-keep/sys-ada19-m19` (sintranx m19 run: n.txt, out.txt, before.txt, after.txt, MON logs).

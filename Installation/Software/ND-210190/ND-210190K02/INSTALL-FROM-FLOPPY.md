@@ -1,6 +1,6 @@
 # Installing FORTRAN-500 K02 from floppy
 
-> Status: COMPLETE on real SINTRAN (installed, compiled; link needs more, see 7). sintranx: not run yet.
+> Status: COMPLETE on real SINTRAN (installed, compiled; link needs more, see 7). sintranx m19: stops at the environment check (test root has no Linkage-Loader or Backup-System).
 > Version page: [README.md](README.md) - Product: [../README.md](../README.md) - Tool data: [../TOOLCHAIN.md](../TOOLCHAIN.md)
 
 ## 1. The floppy
@@ -84,8 +84,37 @@ ND500-HENT file on user SYSTEM: @ND-500-MONITOR / DEFINE-STANDARD-DOMAIN FORTRAN
 
 | Step | Real SINTRAN (lane 2) | sintranx | Same? |
 |---|---|---|---|
-| Whole install | as above | not run yet (needs the Linkage-Loader as an ND-500 program) | - |
-| Installer start by name with the floppy entered | `(210190K02-XX-01D:FLOPPY-USER)IN-FORT-XX-K02` starts it | plain and `(FLOPPY-USER)` names do not reach the floppy (sintranx m18) | DIFFERS |
+| Installer start, `(210190K02-XX-01D:FLOPPY-USER)IN-FORT-XX-K02` | starts | m18: the name does not reach the floppy; m19: starts | SAME on m19 |
+| Modules 1 and 2, every answer as in 3 | as in 3 | the same; the deletes print `No files deleted!` | SAME |
+| Module 3, check environment | passes (the pack has both) | `The subsystem BACKUP-SYSTEM is not found.` / `The subsystem LINKAGE-LOADER is not found.` / `The environment is NOT OK. You cannot COPY before environment is ok!` | DIFFERS in set-up, not in sintranx |
+| Modules 4 and 5, save question | as in 3 | not reached | - |
+
+**The sintranx m19 run** (sintranx 22e5102, ndmonlib 4a34b1c, 2026-12-26, a fresh private copy of
+the test root, SYSTEM). Set-up to match the real pack: floppy `210511D02-XX-01D` (md5
+`a1ffea6503f22440d06217873f3c0039`) entered, then `CREATE-FILE (SYSTEM)EXCEPT-LIB-D02:NRF,0`,
+`COPY-FILE (SYSTEM)EXCEPT-LIB-D02:NRF,(210511D02-XX-01D:FLOPPY-USER)EXCEPT-LIB-D02:NRF`, then the
+FORTRAN floppy. The installer checks the environment by writing a mode file with
+`@LIST-REENTRANT LINKAGE-LOADER` (and BACKUP-SYSTEM) and reading the answer (reported by the
+application lane from the MON log; not read for this page). The test root has no reentrant
+segment of either name (the application lane checked SEGMENTS.JSON; not read for this page), so
+the answer is right for that root (plan question 117).
+
+Files the sintranx run made in SYSTEM (from the root's file list before and after; host side
+files `.xat` left out):
+
+| File | Bytes | md5 |
+|---|---|---|
+| EXCEPT-LIB-D02:NRF (the set-up copy) | 19013 | `ffe9771e3cd3dd00d05350afc551f3b5` |
+| IN-FORT-XX-K02:PROG | 193658 | `98a633a571368e6b5aff783719e21bd8` |
+| IN-FORT-XX-K02:RSRC | 21910 | `59ec1b34fb5034fe85c4c8098210a3ee` |
+| IN-FORT-XX-K02:INST | 0 | - |
+| IN-FORT-XX-K02:LOGG | 527 | `3f05dd34df80676bcd7d974cdd88d3a3` |
+| X-COM-036:MODE | 37 | `2ccd3d3f5c2a0bb7239ba86be93831d8` |
+| X-COM-036:SAVE | 67282 | `fb17b90ecc8e4d18c60eeb000a2c1193` |
+| TEMP-FILE-36D:TEMP | 0 | - |
+
+USERS.JSON changed; nothing removed. sintranx also wrote one new `.xat` host file beside each
+existing SYSTEM file (147); why is not known yet.
 
 ## 7. Known problems
 
@@ -100,7 +129,7 @@ ND500-HENT file on user SYSTEM: @ND-500-MONITOR / DEFINE-STANDARD-DOMAIN FORTRAN
 
 - md5 and size of each file made.
 - The answer to "save the installation parameters" and what it writes.
-- The whole run on sintranx.
+- The sintranx run past module 3 (needs the test root to hold the Linkage-Loader and Backup-System, plan question 117).
 - A real-SINTRAN rerun with the before/after file diff kept: boot 177 (FORTRAN K02) and boot 205
   (install module 4, BACKUP-SYSTEM COPY) of MON lane low, WSL `~/mlow-keep/b177-*`, `~/mlow-keep/b205-*`.
 
@@ -111,3 +140,4 @@ ND500-HENT file on user SYSTEM: @ND-500-MONITOR / DEFINE-STANDARD-DOMAIN FORTRAN
 - WSL `~/app-keep/f5-nll/drv-answers.txt` (questions and answers, read for this page),
   `transcript.txt`; `~/app-keep/f5-nd5000` (the refused check); `~/app-keep/f5hi`, `f5hi-b` (compile).
 - new-planc repository, `tools/image/lane2-commands/MLA-F5K.cmds` and `MLB109.cmds`.
+- WSL `~/app-keep/sys-f5k19-m19` (sintranx m19 run: n.txt, before.txt, after.txt, MON logs).
