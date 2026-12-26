@@ -75,12 +75,15 @@ sintranx run sue7 of the NOTIS lane (WSL `~/notis-lane/sx/sue7`), the same volum
   undefined on real SINTRAN and has a value in sintranx, where MON 256B names
   `(210079N08-SW-02D:FLOPPY-USER)UE-ERMSG-SW-C06:ERR` as the source file on the floppy. The MON
   66B calls that return to 103357B are not the difference: they give the same answer on both
-  machines (M236 as corrected in ndmonlib b630205). What does differ: sintranx makes one MON
+  machines (M236, ndmonlib d1ead1d). What does differ: sintranx makes one MON
   256B FullFileName call that real SINTRAN never makes. Real SINTRAN (boot 178,
   `b178-emulator.err`) makes 256B five times, the first answered error 56B and the rest with
   skip; sintranx (sue7 `run.log`) makes four for `UE-INST-ERMSG-C:TEMP` (the first answered
-  NO SUCH FILE NAME) and then a fifth for `(210079N08-SW-02D:FLOPPY-USER)UE-ERMSG-SW-C`, type ERR,
-  which it finds as UE-ERMSG-SW-C06 on the floppy. That extra call is where the C06 comes from.
+  NO SUCH FILE NAME) and then a fifth, type ERR, which it finds as UE-ERMSG-SW-C06 on the floppy.
+  The program asks with the short floppy name `(210079:FLOPPY-USER)UE-ERMSG-SW-C` (MON lane low
+  read it in memory at X, call #122, from 001275B; not read for this page); the longer
+  `(210079N08-SW-02D:FLOPPY-USER)UE-ERMSG-SW-C` in sintranx's `run.log` is sintranx's own debug
+  line, written after it has expanded the short name. That extra call is where the C06 comes from.
   Why real SINTRAN takes the other path is open; the NOTIS lane reads the two runs as the same up
   to a 117B read and a 62B call (not checked here). Which
   file sintranx makes: not measured yet.

@@ -104,6 +104,17 @@ Later sintranx runs:
 - The sintranx m19 run of 2026-12-26 used the C02 floppy, not C03: see
   [../ND-210518C02/INSTALL-FROM-FLOPPY.md](../ND-210518C02/INSTALL-FROM-FLOPPY.md).
 
+**Real SINTRAN, boot 169 of MON lane low** (2026-12-26; base8 md5
+`76b596e9e24c9029ed741b1387aa7eae`, floppy SW-01D md5 `a1fe302f...`, SYSTEM; WSL
+`~/mlow-keep/b169-*`). `(210518C03-SW-01D:FLOPPY-USER)UE-INSTALL-C01` started (`** Please wait,
+starting the installation procedure **`), then printed `Unknown terminal type. Some terminal
+types:` and asked `Terminal type:` again and again; the row typed no number (an `N` gave
+`Non-digits given, retype answer!`). It ended looping on `Do you really want to escape the
+installation procedure?`. No install. Unlike the full run in section 3, this boot did not type
+`SET-TERMINAL-TYPE ,93` first. Files made in SYSTEM: UE-INSTALL-C:PROG (151062 bytes, 45 pages),
+UE-INSTALL-C:COM (90017 bytes, 44 pages), X-COM-001:MODE (0 bytes), X-COM-001:SAVE (33 pages),
+TEMP-FILE-1D:TEMP (0 bytes).
+
 ## 7. Known problems
 
 - sintranx before m19: MON 317B (run a command line) did not carry out LIST-FILE and
@@ -114,8 +125,9 @@ Later sintranx runs:
 
 - The names, sizes and md5 of the 32 USER-ENVIRONMENT files.
 - The whole run on sintranx.
-- A real-SINTRAN rerun with the before/after file diff kept: boot 169 (UE floppy) of MON lane
-  low, WSL `~/mlow-keep/b169-*`.
+- A real-SINTRAN rerun with the before/after file diff kept. Boot 169 stopped at the terminal
+  type question (section 6); a rerun needs the terminal type set and the user USER-ENVIRONMENT
+  made first.
 
 ## 9. Sources
 
@@ -124,4 +136,5 @@ Later sintranx runs:
 - WSL `~/app-keep/uer1/questions-and-answers.txt` (read for this page), `transcript.txt`,
   `emulator.err` (guest MON trace).
 - new-planc repository, `docs/measurements/ue-installer-commands-lane2-2026-12-21.md`.
+- WSL `~/mlow-keep/b169-session.log`, `b169-images.txt`, `b169-files-diff.txt` (boot 169, read for this page).
 - WSL `~/notis-lane/sx/sue3`..`sue7` (sintranx runs; drive.txt and the transcript ends read, monlog/ not read).
