@@ -1,3 +1,8 @@
+/* WRONG IMAGE. This file models the reading of 040645B in 026-S3IMPIT. HOLD runs
+ * on level 1 in page table 10, which is 025-S3IRPIT, so this model is not HOLD.
+ * The reading of the right image is in README.md, section "HOLD in 025-S3IRPIT".
+ * The old content is kept below as it was. */
+
 /* ============================================================================
  * MON 104B - HOLD / SuspendProgram - pseudo-C model for an emulator author.
  *

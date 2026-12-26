@@ -125,7 +125,12 @@ image of page table 10 that HOLD runs in, is the code in [HOLD in 025-S3IRPIT](#
 **Wrong image (the old text, kept):** the worker at `040645B` in `026-S3IMPIT`
 is a coherent 5-entry priority ladder ending in `ION`/`EXIT`.
 
-**What is NOT proven:** that `026-S3IMPIT` (as opposed to `017-S3SMPIT`, its byte-identical swap
+**What is NOT proven (025-S3IRPIT):** the words of HOLD are read and the pointer words match the
+symbol list, but the routines it calls (GET2, CLCON, FTIMQ, TTIMQ, RETRT, RET) were not read here. So
+what the status bits 11, 12 and 14 mean, what word 0 of the block holds on the T = 0 path, what the
+`BSKP` at 040664 tests, and how CLCON turns the time unit into basic units are not shown by this folder.
+
+**Wrong image (the old text, kept):** that `026-S3IMPIT` (as opposed to `017-S3SMPIT`, its byte-identical swap
 twin) is the exact overlay the monitor maps for this call - the two are indistinguishable by bytes.
 The overlay choice rests on "coherent code + the monitor-PIT architecture (CALLP dispatches on this
 level)", not a followed pointer. The `003-S3CP` reading (a powers-of-ten table) is definitively the

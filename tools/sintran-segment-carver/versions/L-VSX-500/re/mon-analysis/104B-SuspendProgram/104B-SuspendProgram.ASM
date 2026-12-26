@@ -1,3 +1,8 @@
+; WRONG IMAGE. This file holds the reading of 040645B in 026-S3IMPIT. HOLD runs
+; on level 1 in page table 10, which is 025-S3IRPIT, so this listing is not HOLD.
+; The reading of the right image is in README.md, section "HOLD in 025-S3IRPIT".
+; The old content is kept below as it was.
+;
 ; ============================================================================
 ; MON 104B (octal) HOLD / SuspendProgram - real SINTRAN L07 disassembly
 ;
