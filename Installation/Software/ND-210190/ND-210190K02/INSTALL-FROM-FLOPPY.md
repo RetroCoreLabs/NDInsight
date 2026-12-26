@@ -140,6 +140,28 @@ files `.xat` left out):
 USERS.JSON changed; nothing removed. sintranx also wrote one new `.xat` host file beside each
 existing SYSTEM file (147); why is not known yet.
 
+**Real SINTRAN, boot 254 of MON lane low, row MLA-F5K4** (2026-12-26; base8 md5
+`76b596e9e24c9029ed741b1387aa7eae`, floppy md5 `7cde7e41...`, SYSTEM; WSL `~/mlow-keep/b254-transcript.txt`,
+`b254-files-diff.txt`, read for this page). Typed: `ENTER-DIRECTORY,,FLOPPY-DISC-1,0`, then
+`(210190K02-XX-01D:FLOPPY-USER)IN-FORT-XX-K02`. Module 1: RETURN at "On which user do want to place
+the files of the product (default:'SYSTEM')" and at the FORTRAN-TPS choice (default 1). Module 2:
+`N` at the delete questions for the previous version, the former revision and the current
+version. Module 3 refused:
+
+```
+The subsystem LINKAGE-LOADER is not found.
+No  (SYSTEM)EXCEPT-LIB-D:NRF  !
+The environment is NOT OK. You cannot COPY before environment is ok!
+>>Select module (default:'3'):
+```
+
+and it came back the same at each later RETURN, so module 4 never ran. base8 has neither the
+Linkage-Loader nor the exception library, which is the refusal section 2 already describes. Files
+made in SYSTEM: X-COM-001:MODE (37 bytes), X-COM-001:SAVE (67282 bytes, 33 pages),
+IN-FORT-XX-K02:PROG (193658 bytes, 66 pages), IN-FORT-XX-K02:RSRC (21910 bytes, 11 pages),
+IN-FORT-XX-K02:INST (0 bytes), IN-FORT-XX-K02:LOGG (0 bytes, 1 page). A rerun needs a pack with the
+Linkage-Loader installed and `(SYSTEM)EXCEPT-LIB-D02:NRF` put on first.
+
 ## 7. Known problems
 
 - Linking HI with the Linkage-Loader (`SET-DOMAIN "HI-F"`, `OPEN-SEGMENT "HI-F"`,
@@ -156,7 +178,7 @@ existing SYSTEM file (147); why is not known yet.
 - The sintranx run past module 3 (needs the test root to hold the Linkage-Loader and Backup-System, plan question 117).
 - A real-SINTRAN rerun to the end with the before/after file diff kept (boot 177 stopped early, see 6) (install module 4, BACKUP-SYSTEM COPY). Boot 227, meant as
   the rerun of boot 205, never started (the emulator ran 0 instructions, WSL `~/mlow-keep/b227-session.log`);
-  a rerun is queued as boot 254 (row MLA-F5K4: modules 1 to 4, no debugger).
+  boot 254 ran on base8 without the Linkage-Loader and the exception library, and module 3 refused (section 6).
 
 ## 9. Sources
 
@@ -166,4 +188,5 @@ existing SYSTEM file (147); why is not known yet.
   `transcript.txt`; `~/app-keep/f5-nd5000` (the refused check); `~/app-keep/f5hi`, `f5hi-b` (compile).
 - new-planc repository, `tools/image/lane2-commands/MLA-F5K.cmds` and `MLB109.cmds`.
 - WSL `~/mlow-keep/b177-session.log`, `b177-images.txt`, `b177-files-diff.txt` (boot 177, read for this page).
+- WSL `~/mlow-keep/b254-transcript.txt`, `b254-images.txt`, `b254-files-diff.txt` (boot 254, read for this page).
 - WSL `~/app-keep/sys-f5k19-m19` (sintranx m19 run: n.txt, before.txt, after.txt, MON logs).
