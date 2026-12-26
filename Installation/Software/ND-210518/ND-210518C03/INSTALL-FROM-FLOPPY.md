@@ -1,7 +1,7 @@
 # Installing User Environment C03 from floppy
 
 > Status: COMPLETE on real SINTRAN (ran to "installation is complete", profile server started).
-> sintranx: PARTIAL (stops early, see 6).
+> sintranx: PARTIAL (on m19 stops at MON 244B on the entered floppy, see 6).
 > Product: [../README.md](../README.md)
 
 ## 1. The floppies
@@ -90,10 +90,32 @@ sintranx 37e9a00 (ndmonlib 1c31bb6), 2026-12-23, same floppies and answers:
 | Root with no UE | through `@CREATE-USER USER-ENVIRONMENT` and "requires approx. 1230 pages"; then the USER 9 block and "1230 more pages must be given" | stops at MON 317B `USER-STATISTICS PACK-ONE:USER-ENVIRONMENT,,,` | DIFFERS |
 | Profile server after install | running | "Profile server not available / Unknown name" (test root, not installed by this run) | not comparable |
 
+Later sintranx runs:
+
+- **NOTIS lane, sintranx runs sue3 .. sue7** (WSL `~/notis-lane/sx/sue3` .. `sue7`: `drive.txt` every
+  command and answer, `transcript.bin`, `run.log`, `monlog/`), each with
+  `ENTER-DIRECTORY,,FLOPPY-DISC-1,0` and `(210518C03-SW-01D:FLOPPY-USER)UE-INSTALL-C01` (sue7:
+  `UE-INST-C07`), RETURN at each question, then ESC. Last lines of each transcript (bit 7 cleared):
+  sue3 reaches "Do you want to install the UE program library"; sue5 now gets the USER-STATISTICS
+  block and "340 more pages must be given to SINTRAN user PACK-ONE:USER-ENVIRONMENT"; sue4 ends
+  with `FATAL-ERROR TERMINATION DISABLED` and a "not measured" line about termination commands;
+  sue6 leaves a dump UE-INSTALL-001:DUMP; sue7 ends after the text about UE-INST-ERMSG-C:TEMP.
+  Where each of sue4, sue6, sue7 stopped and why was not read for this page.
+- **Application lane, sintranx m19, 2026-12-26** (WSL `~/app-keep/sys-ue19-m19-m19`). Note: this
+  run used the **C02** floppy `210518C02-EN-01D` (catalogue `nd-210518-c02-d1-c339bde8`, md5
+  `c339bde88a55217fd71d5cf62e744eb5`), not C03. Typed: `GIVE-USER-SPACE PACK-ONE:USER-ENVIRONMENT 340`,
+  `ENTER-DIRECTORY ,FLOPPY-DISC-1,0`, `(210518C02-EN-01D:FLOPPY-USER)UE-INSTALL-C01`; answers
+  RETURN, A, Y, Y, then RETURN at each prompt except N at the 6th. It gets past the 317B stops,
+  prints "This installation requires approx. 1230 pages on user USER-ENVIRONMENT.", then stops:
+  `GetDirEntry (244B) from the ND-100, directory 50B (210518C02-EN-01D on FLOPPY-DISC-1 unit 0):
+  the host gives no directory record for an entered directory`, at P=074101 (from `screen.txt`).
+
 ## 7. Known problems
 
-- sintranx: MON 317B (run a command line) does not carry out LIST-FILE and USER-STATISTICS for
-  the installer; with MON lane high (ndmonlib 85087d4 has the USER-STATISTICS block, queued).
+- sintranx before m19: MON 317B (run a command line) did not carry out LIST-FILE and
+  USER-STATISTICS for the installer. Passed on m19.
+- sintranx m19: MON 244B GetDirEntry gives no directory record for the entered floppy
+  (plan question 67, new-planc test-system-layout page).
 
 ## 8. Not measured yet
 
@@ -109,4 +131,5 @@ sintranx 37e9a00 (ndmonlib 1c31bb6), 2026-12-23, same floppies and answers:
 - WSL `~/app-keep/uer1/questions-and-answers.txt` (read for this page), `transcript.txt`,
   `emulator.err` (guest MON trace).
 - new-planc repository, `docs/measurements/ue-installer-commands-lane2-2026-12-21.md`.
-- WSL `~/notis-lane/sx/sue3`..`sue7` (sintranx runs: drive.txt, monlog/) - not yet read for this page.
+- WSL `~/notis-lane/sx/sue3`..`sue7` (sintranx runs; drive.txt and the transcript ends read, monlog/ not read).
+- WSL `~/app-keep/sys-ue19-m19-m19` (sintranx m19 run, `screen.txt`).

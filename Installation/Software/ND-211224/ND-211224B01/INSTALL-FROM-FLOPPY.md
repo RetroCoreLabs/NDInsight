@@ -45,7 +45,10 @@ Not measured yet.
 
 ## 7. Known problems
 
-- The 215B stop above: the words real SINTRAN gives back for that entry are not measured.
+- The 215B stop above is sintranx's own: ndmonlib does not know the open count of a :LINK file
+  it did not make itself (ndmonlib docs/BUGS.md M48: open counts of hand-placed files). Reported
+  from the SINTRAN carve that 215B itself checks no open count: NOT VALIDATED for this page (the
+  carve was not read here). Boot 195 measures what real SINTRAN gives back.
 
 ## 8. Not measured yet
 

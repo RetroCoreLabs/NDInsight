@@ -10,6 +10,19 @@ The repository is a work in progress. Areas for contribution (moved here from th
 - hardware documentation
 - historical information and context
 
+## Every program installed from floppy for a test is written up here
+
+Whenever a SINTRAN program is installed from its floppy for a test - on real SINTRAN III booted on
+nd100x, on sintranx, or both - the same piece of work writes
+`Installation/Software/<ND-XXXXX>/<ND-XXXXXv>/INSTALL-FROM-FLOPPY.md` on the template
+`Installation/Software/_templates/FLOPPY-INSTALL-TEMPLATE.md` and adds its row to the
+"Installed from floppy for a test" table in `Installation/Software/README.md`. The page holds: the
+floppy (volume name, catalogue id, md5), what had to be there first, every command typed and every
+question with the answer given, the files made (user, name, type, size, md5), how it was checked,
+real SINTRAN against sintranx, the bug ids, and the evidence (measurement page, kept log folder,
+command file, each with its repository named). What was not measured is written "not measured
+yet" - never guessed. A later run of the same install updates the same page.
+
 ## Docs site
 
 The site at <https://retrocorelabs.github.io/NDInsight/> is built with MkDocs Material from
