@@ -1,0 +1,57 @@
+# Installing ND Linker B01 from floppy
+
+> Status: PARTIAL. sintranx: stops in module 3. Real SINTRAN: not run yet (boot 195 waiting).
+> Version page: [README.md](README.md) - Product: [../README.md](../README.md) - Tool data: [../TOOLCHAIN.md](../TOOLCHAIN.md)
+
+## 1. The floppy
+
+| Volume name | Catalogue id | Image md5 | Disk n of m |
+|---|---|---|---|
+| `211224B01-XX-01D` | `nd-211224-b01-d1-1097cc3b` (archive image ND-disk-00029) | `1097cc3b230ef5b97582962d842e361d` | 1 of 1 |
+
+Installer: `IN-LINK-XX-B01` on the floppy.
+
+## 2. Before you start
+
+- Pack: a copy of base8 (real SINTRAN); for sintranx the m19 test root. Whether base8 holds
+  `(DOMAIN-USER)LINKAGE-LOAD-H02:LINK`: not measured yet.
+- Logged in as SYSTEM.
+
+## 3. What was typed, and every question with its answer
+
+```
+@ENTER-DIRECTORY ,FLOPPY-DISC-1,0
+@IN-LINK-XX-B01
+  intro, menu                                  -> RETURN at each
+  module 1, its defaults (DOMAIN-USER, UTILITY) -> RETURN at each
+  module                                       -> 3
+```
+
+The exact question texts: not measured yet.
+
+## 4. Files the install made
+
+Not measured yet.
+
+## 5. How to check it worked
+
+Not measured yet.
+
+## 6. Real SINTRAN and sintranx
+
+| Step | Real SINTRAN (lane 2) | sintranx m19 | Same? |
+|---|---|---|---|
+| Module 3 | not run yet | prints "BACKUP-SYSTEM is not found", the page and object-entry checks, then stops at MON 215B (directory/user 000006B, object 5B, `(DOMAIN-USER)LINKAGE-LOAD-H02:LINK`, P=074261): the open-count word of a :LINK file is not measured | - |
+
+## 7. Known problems
+
+- The 215B stop above: the words real SINTRAN gives back for that entry are not measured.
+
+## 8. Not measured yet
+
+- Everything on real SINTRAN: row MLA-ILK and boot 195 of MON lane low (WSL `~/mlow-keep/b195-*`).
+
+## 9. Sources
+
+- new-planc repository, `tools/image/lane2-commands/MLA-ILK.cmds` (header, sintranx m19 result).
+- WSL `~/app-keep/sys-inl3-m19` (sintranx run).

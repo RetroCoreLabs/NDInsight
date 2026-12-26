@@ -1,0 +1,106 @@
+# Installing ND-Ada A00 from floppy
+
+> Status: COMPLETE on real SINTRAN (installed, a small program compiled). sintranx: PARTIAL (stops before copying).
+> Version page: [README.md](README.md) - Product: [../README.md](../README.md) - Tool data: [../TOOLCHAIN.md](../TOOLCHAIN.md)
+
+## 1. The floppies
+
+| Volume name | Catalogue id | Image md5 | Disk |
+|---|---|---|---|
+| `10745A00-XX-01D` | `nd-10745-a00-d1-fa0a2c6f` | `fa0a2c6f13e0efd3d821e8f589933b0c` | 1 of 2 (INSTALL-ADA-A00, ADA-INST-DD-A00, the compiler) |
+| `10745A00-XX-02D` | `nd-10745-a00-d2-0cf0bd0a` | `0cf0bd0aed1791ead95fbc26614e03f2` | 2 of 2 |
+
+Installer: `(FLOPPY-USER)INSTALL-ADA-A00:PROG` on XX-01D.
+
+## 2. Before you start
+
+- **Pack:** ND-PLANC.IMG, then nd100x `tools/installs/nd500-monitor-reentrant` (J04) and
+  `tools/installs/linkage-loader-h02` (H.02). Without them the installer still prints
+  INSTALLATION COMPLETE but makes no compiler (it hides the ND-500 monitor's output).
+- **Users:** ADA-COMMON (5000 pages) and ADA-TEST (2000 pages), made with `ndtool --useradd`.
+  The installer's own text asks for a user ADA-COMMON with at least 70 pages free to begin and
+  700 after its deletes. 750 pages was too few (`There are only 678 pages instead of 700`).
+- **Logged in as:** SYSTEM.
+
+## 3. What was typed, and every question with its answer
+
+```
+@ENTER-DIRECTORY 10745A00-XX-01D,FLOPPY-DISC-1,0
+@(10745A00-XX-01D:FLOPPY-USER)INSTALL-ADA-A00
+  IMPORTANT NOTE ...
+  Type "CR" to continue, or "ABORT" to abort the installation :   -> RETURN
+  INSTALLATION OF ND-ADA VERSION A00
+  Checking ADA-COMMON is correctly set up
+  Deleting unwanted files (if any) in ADA-COMMON
+  Copying compiler and linker loader domains
+  Copying files required for ADA-ENVIRONMENT
+  Building ADA-ENVIRONMENT
+  Remove floppy 10745A00-XX-01D / Insert floppy 10745A00-XX-02D     -> (XX-02D put in) RETURN
+  Copying run-time system and remaining required files
+  INSTALLATION COMPLETE
+  Don't forget to delete (SYSTEM)X-COM-:MODE!
+```
+
+Every other question: RETURN. The full word-for-word list of questions was kept only in a log
+folder that no longer exists; the lines above are those written in the measurement page.
+Without the second floppy the installer prints `WRONG floppy!! Try once more` five times,
+`Too many errors`, `A B O R T E D`.
+
+After the installer, in ND-500-MONITOR:
+
+```
+DEFINE-STANDARD-DOMAIN ADA,(ADA-COMMON)ADA-COMPILER-A00
+DEFINE-STANDARD-DOMAIN LINK-LOAD-ADA,(ADA-COMMON)LINK-LOAD-ADA
+```
+
+## 4. Files the install made
+
+| User | File | Pages or bytes |
+|---|---|---|
+| not measured yet (the measurement does not name the user) | ADA-COMPILER-A00:PSEG / :DSEG / :LINK | 183 / 133 / 19 pages |
+| not measured yet | ADA-LILO-A00:PSEG / :DSEG / :LINK | 79 / 69 / 13 pages |
+| not measured yet | DESCRIPTION-FILE | not measured yet |
+| not measured yet | ADA-ENVIRONMENT:ALIB | 10241 bytes |
+| ADA-COMMON | ADA-DEMO-A00:ADA, ADA-DEMO-A00:MODE (from the installer's notes) | not measured yet |
+
+md5 of each file: not measured yet.
+
+## 5. How to check it worked
+
+- `LIST-STANDARD-DOMAINS` shows ADA and LINK-LOAD-ADA.
+- Logged in as ADA-TEST, source `procedure HELLO is begin null; end HELLO;` (4 lines, even
+  parity): `CREATE-FILE TEST:ALIB,0`, `ND ADA` (`- ND - ADA COMPILER - Version: A00 - MAY 17, 1985`),
+  `LIBRARY`, `CREATE-LIBRARY-PARTITION TEST`, RETURN, `EXIT`, `COMPILE HELLO 0` prints
+  `*** NO DIAGNOSTICS ***`, 17 code bytes, 44 data bytes, 4 source lines, and makes
+  ADA-TEST-0000001:NRF (177 bytes).
+
+## 6. Real SINTRAN and sintranx
+
+| Step | Real SINTRAN (lane 2) | sintranx | Same? |
+|---|---|---|---|
+| Installer without ADA-COMMON | `There is no user ADA-COMMON`, @ | the same | SAME |
+| `GIVE-USER-SPACE ADA-COMMON 750` | pages given | NOT SO MUCH SPACE UNRESERVED IN DIRECTORY | DIFFERS (the test root has too few free pages) |
+| Installer with ADA-COMMON, no floppy | `DIRECTORY NOT ENTERED`, NO SUCH PAGE | `There are only 0 pages instead of 70` | DIFFERS |
+| Installer with the floppy entered | as in 3 | starts ND-500-MONITOR, its opens of LINKAGE-LOADER:DOM and DESCRIPTION-FILE:DESC give 56B, `DESCRIPTION FILE ERROR: DESCRIPTION-FILE`, exits (sintranx m18) | DIFFERS |
+
+## 7. Known problems
+
+- Plan question 46 (new-planc test-system-layout page): unreserved pages of the sintranx test root.
+- On a pack without the reentrant monitor and the Linkage-Loader, three
+  `NO SUCH FILE NAME` for `"ADA-LILO:PSEG"`, `:DSEG`, `:LINK` and no compiler, but INSTALLATION
+  COMPLETE is still printed.
+
+## 8. Not measured yet
+
+- The user each file was made on, and every md5.
+- The full question list word for word.
+- A real-SINTRAN rerun with the before/after file diff kept: boot 171 (ND-Ada A00) of MON lane
+  low, WSL `~/mlow-keep/b171-*`. Row MLA-ADA (where real SINTRAN finds DESCRIPTION-FILE with the
+  floppy entered) is waiting to run.
+
+## 9. Sources
+
+- new-planc repository, `docs/measurements/test-system-layout-2026-12-13.md`, "Phase 3: the two
+  Ada installers" (2026-12-23), runs A and B.
+- new-planc repository, `docs/measurements/ada-install-2026-12-01.md` sections 2-3 (measured by the nd-lang session).
+- new-planc repository, `tools/image/lane2-commands/MLA-ADA.cmds`.

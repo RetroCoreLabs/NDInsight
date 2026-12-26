@@ -56,6 +56,27 @@ reference. These are *document* subject codes, applied here per product as an ap
 > for many products**. The version template does not depend on them; it tags install steps by
 > source (`[PD]/[PI]/[MODE]/[WIKI]/[OBS]/[INF]`) and never fabricates a procedure.
 
+## Installed from floppy for a test
+
+Every product installed from its floppy for a test (on real SINTRAN III booted on nd100x, and/or on
+sintranx) has a record `INSTALL-FROM-FLOPPY.md` in its version folder, on the template
+[`_templates/FLOPPY-INSTALL-TEMPLATE.md`](_templates/FLOPPY-INSTALL-TEMPLATE.md): the floppy and its
+catalogue md5, what was typed and every answer, the files made, how it was checked, real SINTRAN
+against sintranx, bugs, and what is not measured yet.
+
+| Product | Version | Floppy | Real SINTRAN | sintranx | Record |
+|---|---|---|---|---|---|
+| FORTRAN-500 (ND-210190) | K02 | 210190K02-XX-01D | installed, compiles | not run yet | [record](ND-210190/ND-210190K02/INSTALL-FROM-FLOPPY.md) |
+| User Environment (ND-210518) | C03 | 210518C03-SW-01D, -XX-01D, -XX-02D | installed, profile server runs | stops at MON 317B | [record](ND-210518/ND-210518C03/INSTALL-FROM-FLOPPY.md) |
+| ND-Ada (ND-10745) | A00 | 10745A00-XX-01D, -XX-02D | installed, compiles | stops before copying | [record](ND-10745/ND-10745A00/INSTALL-FROM-FLOPPY.md) |
+| ND Linker (ND-211224) | B01 | 211224B01-XX-01D | not run yet | stops at MON 215B | [record](ND-211224/ND-211224B01/INSTALL-FROM-FLOPPY.md) |
+| Backup-System (ND-210337) | I05 | 210337I05-XX-01D | not run yet | stops at MON 317B | [record](ND-210337/ND-210337I05/INSTALL-FROM-FLOPPY.md) |
+| COBOL (ND-210177) | J02 | 210177J02-XX-01D | not run yet | does not start | [record](ND-210177/ND-210177J02/INSTALL-FROM-FLOPPY.md) |
+
+Installs done earlier and written up in other shapes: COBOL-85 K01 in
+[ND-210177/TOOLCHAIN.md](ND-210177/TOOLCHAIN.md), Linkage-Loader H02 and Backup-System I04 in
+[../INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md](../INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md).
+
 Documented products link from the **Doc** column below.
 
 ---
