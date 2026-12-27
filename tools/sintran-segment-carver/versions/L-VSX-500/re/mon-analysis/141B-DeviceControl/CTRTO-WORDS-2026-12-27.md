@@ -43,3 +43,30 @@ Expect, if the reading above is right: after the call 13B, 16B, 17B, 21B are 0, 
 clear; 14B (BUFST) and 15B unchanged.
 
 The row is new-planc `tools/image/lane2-commands/MLB-TNCT141D.cmds`.
+
+## Measured: lane 2 boot 630 (2026-12-27) [V]
+
+SINTRAN III VSX/500 L on nd100x, row MLB-TNCT141D, TNCT-2039B on terminal 1 (user SYSTEM), debugger stops at
+000147B (the MON) and 000150B (P+1). The readings are kept in WSL `~/mlow-keep/b630-dbg.txt`.
+
+- The resident output field's words -4 and -3 (053616B, 053617B, read through level 14's page table): 000556B and
+  134200B.
+- The outside part is at physical 1334200B (0x5B880). Its word 0 is 053622B (back to the resident output field), word
+  3 is 114054B (the same TYPRING as the resident field), and word 11B is 046174B, CTRTO itself: word 11B is SETDV, "set
+  device", in the data field table above. How 000556B and 134200B make 1334200B (bank 5 = 000556B shifted right 6,
+  then 134200B in that bank) fits, but is [I]: the part was found by reading at that address.
+- Words 13B-22B before -> after the call (A 0, back at P+1):
+
+| word | name | before | after |
+|---|---|---|---|
+| 13B | DERROR | 0 | 0 |
+| 14B | BUFST | 244B | 244B |
+| 15B | MAX | 270B | 270B |
+| 16B | BHOLD | 0 | 0 |
+| 17B | HENTE | 255B | 0 |
+| 20B | CFREE | 270B | 270B |
+| 21B | FYLLE | 255B | 0 |
+| 22B | MINBHOLD | 134B | 134B |
+
+Words 0-12B did not change. The prediction above holds. In this case the buffer held nothing (BHOLD 0, CFREE = MAX),
+so only the two pointers changed; a call with characters still waiting, or with bit 15 of 22B set, is not measured.
