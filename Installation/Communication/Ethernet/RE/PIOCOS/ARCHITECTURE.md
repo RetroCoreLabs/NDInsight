@@ -102,9 +102,9 @@ No preemption. Tasks yield and are resumed by continuation pointers - which maps
 
 | Step | Action |
 |------|--------|
-| 1 | Card writes the 6-word param block (func/A/D/X/uaddr) + element on the `0x4C2` queue, sets NXFNC bit3 |
+| 1 | Card writes the 6-word param block (func/A/D/X/uaddr) + element on the `0x4C2` queue, with NXFNC = 0 (new request) |
 | 2 | Card rings SCIP `0xEF0080` -> ND-100 interrupt level 12 |
-| 3 | Kernel `PDRIV/PICXM` runs MON 200; a virgin element (NXXTB=0) triggers XFDBK+XFWDF first |
+| 3 | Kernel sets NXFNC bit3 (working), then `PDRIV/PICXM` runs MON 200; a virgin element (NXXTB=0) triggers XFDBK+XFWDF first |
 | 4 | `PISAC` writes the reply back **in place**: ISTAT+A -> param P0, D+X -> param P2 |
 | 5 | Kernel sets NXFNC bit1 (done) + rings `PWCR.BNDC` -> card MFP GPIP6 (vector `0x4E`) |
 | 6 | Card reaps the element, reads ISTAT/A/D/X, decides the next call |

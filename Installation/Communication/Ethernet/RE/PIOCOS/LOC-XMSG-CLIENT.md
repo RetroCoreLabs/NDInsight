@@ -36,6 +36,12 @@ The authoritative field layout comes from the ND-100 kernel driver that consumes
 | `NXLB` | INTEGER | +12 | last local bank for this task (updated by the kernel driver) |
 | `NXPNU` | INTEGER | +14 | process/slot number |
 
+**The code differs from that `NXFNC` comment about bit 3.** `PIXMSG` treats an element as a new request only when
+`NXFNC` is **0**, and then sets bit 3 itself (NPL lines 499-501, `IF A = 0 THEN % NEW XMSG REQUEST ?`,
+`A BONE 3 ... % YES, SET WORKING`). So the card writes `NXFNC` = 0; bit 3 means "the ND-100 is working on it", and an
+element that already has it is passed over. Bit 1 (done) is set after `PISAC` has written the reply (NPL lines 472-475).
+Do not reuse an element that has bit 3 without bit 1. [V]
+
 A second overlay at the same base is the **RT activation queue**: `NXRTW` (DOUBLE link) + `NXRTF`
 (bit0 set by PIOC = RTWAK requested; bit2 set by ND-100 = RTWAK completed). [V]
 
@@ -81,8 +87,8 @@ the virgin call**, not hard-code it. (Our capture happened to show `0x1003`.) [V
 
 1. LOC-XMSG writes the 6-word param block at `NXPAR` (func in P0.w0, A/D/X, uaddr in P4).
 2. Fills the element (`NXPAR`, `NXPNU` slot, `NXXTB` = 0 on the first call), links it onto the MBOXH
-   head, sets `NXFNC` bit3 (requested), and rings SCIP. [V transport / I exact 68K box-write bytes]
-3. Kernel `PDRIV -> PICXM (MON 2XMSG)` executes the call, then `PISAC` writes the reply back (section 4),
+   head with `NXFNC` = 0 (new request, see 1.1), and rings SCIP. [V transport / I exact 68K box-write bytes]
+3. Kernel sets `NXFNC` bit3 (working), `PDRIV -> PICXM (MON 2XMSG)` executes the call, then `PISAC` writes the reply back (section 4),
    sets `NXFNC` bit1 (done), and rings `PWCR.BNDC` to wake the card. [V]
 4. LOC-XMSG (woken) reaps the element and reads ISTAT + A/D/X from the param block. [V]
 
