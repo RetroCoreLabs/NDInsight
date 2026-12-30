@@ -89,7 +89,7 @@ names, `)KILL`ed locals; those are written fresh and marked.
 
 **Phase 5. The rest of the system.** RT-loader (S3RTL/S3RTD), DMAC, SINTRAN-SERVICE/MAIL, XMSG
 kernel and XROUT (the XMSG wire protocol is already documented in SINTRAN/XMSG), the servers, the
-ND-500 monitor; same method, same test. The microcode segments come from the NDMicroCpu listings.
+ND-500 monitor; same method, same test. The microcode segments come from the ND100MicroCpu listings.
 
 **Phase 6. New install packs.** With phases 3-5 byte-exact, generate a pack: `ndtool --create`
 (already byte-identical to `@CREATE-DIRECTORY`), the three files SINTRAN:DATA, MACM-AREA:DATA,
