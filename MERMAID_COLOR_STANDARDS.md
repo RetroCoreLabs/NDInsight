@@ -4,7 +4,7 @@
 
 **Target Compliance**: WCAG 2.1 Level AA (European Accessibility Act 2025)
 
-**Last Updated**: 2025-10-23
+**Last Updated**: 2026-12-30
 
 ---
 
@@ -84,37 +84,37 @@
 
 ### Primary Colors (WCAG AA Compliant)
 
-All colors tested against white background (#FFFFFF) with **minimum 4.5:1 contrast ratio**.
+The contrast column is the **text on the fill**, calculated with the WCAG formula. The minimum is 4.5:1.
+
+The lighter fills used before 2026-12-30 (`#2196F3`, `#009688`, `#4CAF50`, `#F44336`, `#E91E63`) gave only 2.8 to 4.4 with white text. Change them when you work on a diagram that still has them.
 
 **Core Palette** - Most commonly used in NDInsight diagrams:
 
 | Color Name | Fill | Stroke | Text | Contrast | Primary Use Case |
 |------------|------|--------|------|----------|------------------|
-| **Sky Blue** | `#2196F3` | `#1565C0` | `#fff` | 4.55:1 ✓ | Hardware interfaces, ports, I/O components |
-| **Teal** | `#009688` | `#00695C` | `#fff` | 4.54:1 ✓ | Shared memory (5MPM), buffers, data structures |
-| **Red** | `#F44336` | `#C62828` | `#fff` | 4.74:1 ✓ | Critical paths, interrupts, error states |
-| **Green** | `#4CAF50` | `#2E7D32` | `#fff` | 4.52:1 ✓ | Success states, completion, optimization |
-| **Amber** | `#FFA726` | `#F57C00` | `#000` | 4.54:1 ✓ | Active states, processing, warnings |
+| **Sky Blue** | `#1565C0` | `#90CAF9` | `#fff` | 5.75:1 ✓ | Hardware interfaces, ports, I/O components |
+| **Teal** | `#006978` | `#80DEEA` | `#fff` | 6.38:1 ✓ | Shared memory (5MPM), buffers, data structures |
+| **Red** | `#C62828` | `#EF9A9A` | `#fff` | 5.62:1 ✓ | Critical paths, interrupts, error states |
+| **Green** | `#2E7D32` | `#A5D6A7` | `#fff` | 5.13:1 ✓ | Success states, completion, optimization |
+| **Amber** | `#FFB300` | `#E65100` | `#000` | 11.70:1 ✓ | Active states, processing, warnings |
 
 **Extended Palette** - For specialized diagrams:
 
 | Color Name | Fill | Stroke | Text | Contrast | Specialized Use Case |
 |------------|------|--------|------|----------|---------------------|
-| **Indigo** | `#3F51B5` | `#283593` | `#fff` | 5.89:1 ✓ | Symbol resolution, grammar, syntax trees |
-| **Magenta** | `#E91E63` | `#AD1457` | `#fff` | 4.76:1 ✓ | Code generation, relocation, backend |
-| **Purple** | `#9C27B0` | `#7B1FA2` | `#fff` | 5.26:1 ✓ | Template matching, pattern matching |
+| **Indigo** | `#303F9F` | `#9FA8DA` | `#fff` | 8.98:1 ✓ | Symbol resolution, grammar, syntax trees |
+| **Magenta** | `#AD1457` | `#F48FB1` | `#fff` | 6.97:1 ✓ | Code generation, relocation, backend |
+| **Purple** | `#7B1FA2` | `#CE93D8` | `#fff` | 8.20:1 ✓ | Template matching, pattern matching |
 
 **Note:**
 - ✓ = Passes WCAG AA for normal text (4.5:1+)
 - All colors include **fill**, **stroke** (border), and **text** color specifications
-- Stroke colors are darker shades from Material Design 700 series
+- Stroke colors are light shades (Material Design 200 series), so the dark boxes stand out on a dark page. Amber has a dark orange stroke
 
 ### Color Palette Source
 
 **Based on**: Material Design Color Palette (Google)
 - Industry-standard colors
-- Designed for accessibility
-- Tested across devices and modes
 - Widely recognized in tech documentation
 
 **Alternative Palettes Considered:**
@@ -134,32 +134,32 @@ Use colors consistently to convey meaning across all diagrams:
 
 | Component Type | Color | Fill/Stroke | Rationale |
 |----------------|-------|-------------|-----------|
-| **Shared Memory (5MPM)** | Teal | `#009688` / `#00695C` | Central data structure, accessed by both systems |
-| **Hardware Interfaces** | Sky Blue | `#2196F3` / `#1565C0` | I/O ports, TAG registers, interface cards |
-| **Interrupt Handlers** | Red | `#F44336` / `#C62828` | Critical paths, Level 12/14 handlers |
-| **Message Buffers** | Teal | `#009688` / `#00695C` | Data structures in 5MPM |
-| **Success/Completion** | Green | `#4CAF50` / `#2E7D32` | Successful operations, loaded pages |
-| **Active Processing** | Amber | `#FFA726` / `#F57C00` | Current state, MMU setup, segment mapping |
+| **Shared Memory (5MPM)** | Teal | `#006978` / `#80DEEA` | Central data structure, accessed by both systems |
+| **Hardware Interfaces** | Sky Blue | `#1565C0` / `#90CAF9` | I/O ports, TAG registers, interface cards |
+| **Interrupt Handlers** | Red | `#C62828` / `#EF9A9A` | Critical paths, Level 12/14 handlers |
+| **Message Buffers** | Teal | `#006978` / `#80DEEA` | Data structures in 5MPM |
+| **Success/Completion** | Green | `#2E7D32` / `#A5D6A7` | Successful operations, loaded pages |
+| **Active Processing** | Amber | `#FFB300` / `#E65100` | Current state, MMU setup, segment mapping |
 
 #### 2. Compilation and Linking (Specialized Use)
 
 | Stage | Color | Fill/Stroke | Rationale |
 |-------|-------|-------------|-----------|
-| **Symbol Resolution** | Indigo | `#3F51B5` / `#283593` | Grammar, syntax trees, linking |
-| **Code Generation** | Magenta | `#E91E63` / `#AD1457` | Backend, relocation, code emission |
-| **Optimization** | Green | `#4CAF50` / `#2E7D32` | Improvements, successful passes |
-| **Frontend/Parsing** | Sky Blue | `#2196F3` / `#1565C0` | Initial analysis, parsing phase |
-| **Template Matching** | Purple | `#9C27B0` / `#7B1FA2` | Pattern matching operations |
+| **Symbol Resolution** | Indigo | `#303F9F` / `#9FA8DA` | Grammar, syntax trees, linking |
+| **Code Generation** | Magenta | `#AD1457` / `#F48FB1` | Backend, relocation, code emission |
+| **Optimization** | Green | `#2E7D32` / `#A5D6A7` | Improvements, successful passes |
+| **Frontend/Parsing** | Sky Blue | `#1565C0` / `#90CAF9` | Initial analysis, parsing phase |
+| **Template Matching** | Purple | `#7B1FA2` / `#CE93D8` | Pattern matching operations |
 
 #### 3. State and Flow Indicators
 
 | Concept | Color | Fill/Stroke | Rationale |
 |---------|-------|-------------|-----------|
-| **Success/Complete** | Green | `#4CAF50` / `#2E7D32` | Universal success indicator |
-| **Error/Failure** | Red | `#F44336` / `#C62828` | Universal error indicator |
-| **Warning/Caution** | Amber | `#FFA726` / `#F57C00` | Warning states, busy states |
-| **Active/Processing** | Amber | `#FFA726` / `#F57C00` | Currently executing, queued |
-| **Data Transfer** | Teal | `#009688` / `#00695C` | Memory operations, DMA |
+| **Success/Complete** | Green | `#2E7D32` / `#A5D6A7` | Universal success indicator |
+| **Error/Failure** | Red | `#C62828` / `#EF9A9A` | Universal error indicator |
+| **Warning/Caution** | Amber | `#FFB300` / `#E65100` | Warning states, busy states |
+| **Active/Processing** | Amber | `#FFB300` / `#E65100` | Currently executing, queued |
+| **Data Transfer** | Teal | `#006978` / `#80DEEA` | Memory operations, DMA |
 
 ### Mermaid Syntax
 
@@ -167,7 +167,7 @@ Use colors consistently to convey meaning across all diagrams:
 ```mermaid
 flowchart TB
     A[5MPM Shared Memory]
-    style A fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
+    style A fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
 ```
 
 **Multiple Nodes with Different Colors:**
@@ -177,9 +177,9 @@ flowchart TB
     TAG[TAG Registers]
     INT[Level 12 Handler]
 
-    style MPM fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
-    style TAG fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
-    style INT fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    style MPM fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
+    style TAG fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
+    style INT fill:#C62828,stroke:#EF9A9A,stroke-width:2px,color:#fff
 ```
 
 **Class-Based Styling (Recommended for Multiple Nodes):**
@@ -190,8 +190,8 @@ flowchart TB
     TAG1[LTAG5]
     TAG2[RTAG5]
 
-    classDef memory fill:#009688,stroke:#00695C,stroke-width:2px,color:#fff
-    classDef interface fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    classDef memory fill:#006978,stroke:#80DEEA,stroke-width:2px,color:#fff
+    classDef interface fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
 
     class MPM1,MPM2 memory
     class TAG1,TAG2 interface
@@ -205,15 +205,15 @@ stateDiagram-v2
     Processing --> Completed
     Completed --> [*]
 
-    classDef activeState fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
+    classDef activeState fill:#FFB300,stroke:#E65100,stroke-width:2px,color:#000
     class Queued,Processing activeState
 ```
 
 ### Text Color Guidelines
 
-**Light Backgrounds (Our Primary Colors):**
-- Use **white text** (#FFFFFF) on every palette color except Amber; Amber (`#FFA726`) takes **black text** (`#000`)
-- Example: `fill:#2196F3,color:#fff`
+**On the palette colors:**
+- Use **white text** (#FFFFFF) on every palette color except Amber; Amber (`#FFB300`) takes **black text** (`#000`)
+- Example: `fill:#1565C0,color:#fff`
 
 **Dark Text Alternative:**
 For extremely light backgrounds (not our standard palette):
@@ -223,22 +223,22 @@ For extremely light backgrounds (not our standard palette):
 ### Stroke (Border) Colors
 
 **Recommended Stroke Strategy:**
-- Use a **darker shade** of the fill color for borders
+- Use the **light shade** of the fill color for borders (dark orange on Amber)
 - Stroke width: `2px` for emphasis, `1px` for subtle
-- Example: If fill is `#2196F3`, stroke should be `#1565C0` (Blue 700, from the table below)
+- Example: If fill is `#1565C0`, stroke should be `#90CAF9` (Blue 200, from the table below)
 
 **Stroke Color Reference:**
 
 | Fill Color | Fill Hex | Stroke Color | Stroke Hex | Usage Example |
 |------------|----------|--------------|------------|---------------|
-| Sky Blue | `#2196F3` | Blue 700 | `#1565C0` | Hardware interfaces, I/O ports |
-| Indigo | `#3F51B5` | Indigo 700 | `#283593` | Symbol tables, linking |
-| Purple | `#9C27B0` | Purple 700 | `#7B1FA2` | Pattern matching |
-| Magenta | `#E91E63` | Pink 700 | `#AD1457` | Code generation, relocation |
-| Red | `#F44336` | Red 700 | `#C62828` | Interrupts, critical paths |
-| Amber | `#FFA726` | Orange 700 | `#F57C00` | Active states, MMU setup |
-| Green | `#4CAF50` | Green 700 | `#2E7D32` | Success, completion |
-| Teal | `#009688` | Teal 700 | `#00695C` | Shared memory, buffers |
+| Sky Blue | `#1565C0` | Blue 200 | `#90CAF9` | Hardware interfaces, I/O ports |
+| Indigo | `#303F9F` | Indigo 200 | `#9FA8DA` | Symbol tables, linking |
+| Purple | `#7B1FA2` | Purple 200 | `#CE93D8` | Pattern matching |
+| Magenta | `#AD1457` | Pink 200 | `#F48FB1` | Code generation, relocation |
+| Red | `#C62828` | Red 200 | `#EF9A9A` | Interrupts, critical paths |
+| Amber | `#FFB300` | Orange 900 | `#E65100` | Active states, MMU setup |
+| Green | `#2E7D32` | Green 200 | `#A5D6A7` | Success, completion |
+| Teal | `#006978` | Cyan 200 | `#80DEEA` | Shared memory, buffers |
 
 ### VS Code Mermaid 9.x Compatibility
 
@@ -342,9 +342,9 @@ graph LR
     B{Diamond: Decision}
     C((Circle: Process))
 
-    style A fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
-    style B fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
-    style C fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    style A fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
+    style B fill:#FFB300,stroke:#E65100,stroke-width:2px,color:#000
+    style C fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
 ```
 
 **Pattern 2: Use Labels + Color**
@@ -354,7 +354,7 @@ graph LR
 
 **Pattern 3: Use Brightness Contrast**
 - Ensure adjacent nodes have different brightness levels
-- Example: Dark Indigo (#3F51B5) next to Light Cyan (#00BCD4)
+- Example: Indigo (#303F9F) next to Amber (#FFB300)
 
 ### Accessibility Testing Tools
 
@@ -414,7 +414,7 @@ graph TD
 ```mermaid
 graph TD
     A[Node]
-    style A fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    style A fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
 ```
 
 ---
@@ -433,9 +433,9 @@ graph LR
     E --> F[cc2<br/>Back-End]
     F --> G[Assembly]
 
-    style B fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
-    style D fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
-    style F fill:#E91E63,stroke:#AD1457,stroke-width:2px,color:#fff
+    style B fill:#FFB300,stroke:#E65100,stroke-width:2px,color:#000
+    style D fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
+    style F fill:#AD1457,stroke:#F48FB1,stroke-width:2px,color:#fff
 ```
 
 **Rationale:**
@@ -456,9 +456,9 @@ graph TD
     D --> E[NAME: b]:::name
     D --> F[NAME: c]:::name
 
-    classDef assign fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
-    classDef operation fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
-    classDef name fill:#3F51B5,stroke:#283593,stroke-width:2px,color:#fff
+    classDef assign fill:#C62828,stroke:#EF9A9A,stroke-width:2px,color:#fff
+    classDef operation fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
+    classDef name fill:#303F9F,stroke:#9FA8DA,stroke-width:2px,color:#fff
 ```
 
 **Rationale:**
@@ -483,9 +483,9 @@ stateDiagram-v2
     InUse --> Free: Release
     Free --> [*]
 
-    style Allocate fill:#4CAF50,stroke:#2E7D32,stroke-width:2px,color:#fff
-    style Busy fill:#FFA726,stroke:#F57C00,stroke-width:2px,color:#000
-    style Spill fill:#F44336,stroke:#C62828,stroke-width:2px,color:#fff
+    style Allocate fill:#2E7D32,stroke:#A5D6A7,stroke-width:2px,color:#fff
+    style Busy fill:#FFB300,stroke:#E65100,stroke-width:2px,color:#000
+    style Spill fill:#C62828,stroke:#EF9A9A,stroke-width:2px,color:#fff
 ```
 
 **Rationale:**
@@ -504,14 +504,14 @@ stateDiagram-v2
 
 | Old Color (Bad) | New Color (Good) | Name | Use Case |
 |-----------------|------------------|------|----------|
-| `#e1f5ff` | `#2196F3` | Sky Blue | Frontend/Pass 1 |
-| `#ffe1f5` | `#E91E63` | Magenta | Backend/Pass 2 |
-| `#fff5e1` | `#FFA726` | Amber | Preprocessor |
-| `#e1ffe1` | `#4CAF50` | Green | Optimization |
-| `#ffe1e1` | `#F44336` | Red | Errors/Output |
-| `#e1e1ff` | `#3F51B5` | Indigo | Parsing |
-| `#f5e1ff` | `#9C27B0` | Purple | Matching |
-| `#e1f5e1` | `#009688` | Teal | Registers |
+| `#e1f5ff` | `#1565C0` | Sky Blue | Frontend/Pass 1 |
+| `#ffe1f5` | `#AD1457` | Magenta | Backend/Pass 2 |
+| `#fff5e1` | `#FFB300` | Amber | Preprocessor |
+| `#e1ffe1` | `#2E7D32` | Green | Optimization |
+| `#ffe1e1` | `#C62828` | Red | Errors/Output |
+| `#e1e1ff` | `#303F9F` | Indigo | Parsing |
+| `#f5e1ff` | `#7B1FA2` | Purple | Matching |
+| `#e1f5e1` | `#006978` | Teal | Registers |
 
 ### Step-by-Step Migration
 
@@ -536,7 +536,7 @@ graph TD
 ```mermaid
 graph TD
     A[Frontend]
-    style A fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+    style A fill:#1565C0,stroke:#90CAF9,stroke-width:2px,color:#fff
 ```
 
 ---
@@ -579,6 +579,7 @@ graph TD
 **Next Review Date**: 2026-01-01
 
 **Change Log:**
+- 2026-12-30: Stronger fills and light borders. The contrast numbers were wrong for five colors and are calculated now
 - 2025-10-23: Updated with real-world usage patterns from NDInsight diagrams
   - Reorganized color palette into Core and Extended sections
   - Added complete fill/stroke/text color specifications
