@@ -2,7 +2,7 @@
 
 ## Where help is wanted
 
-The repository is a work in progress. Areas for contribution (moved here from the main README):
+The repository is a work in progress. Areas for contribution:
 
 - additional SINTRAN subsystem analysis
 - emulator bug fixes and improvements
@@ -41,24 +41,11 @@ python3 -m venv ~/venvs/ndinsight-site
 The build takes about 3 minutes (2,500+ pages). Use `mkdocs serve -f docs-site/mkdocs.yml`
 to preview.
 
-### TODO: make the build strict
+### Broken links do not stop the build
 
-The CI build is currently NOT strict. A strict build fails on 860 warnings (measured on a
-local build), all of them broken links in the documents:
-
-- 520 links to images or other files that are not in the repository (many in the OCR'd manuals)
-- 270 placeholder links such as `image` or `image-link-placeholder`
-- 66 links to `.md` pages that do not exist (for example `Developer/NAVIGATION.md` links to `_START-HERE.md`)
-- 4 absolute links
-
-Some links also point into the XMSG working folders that `.gitignore` excludes.
-
-To do:
-
-1. List the warnings: run the build and read the `WARNING` lines (the CI run page also shows a summary).
-2. Fix each link in the source document: restore or correct the target, or remove the link. Do not guess a missing image or page.
-3. When the warning count is 0, change the build step in `.github/workflows/docs.yml` to `mkdocs build --strict`.
-4. Run the build once in a fresh clone before pushing.
+The build is not strict: a broken link gives a `WARNING` line and the site is still published (the CI
+run page shows a summary of the warnings). When you fix a link, restore or correct the target, or
+remove the link. Do not guess a missing image or page.
 
 ### Site size
 

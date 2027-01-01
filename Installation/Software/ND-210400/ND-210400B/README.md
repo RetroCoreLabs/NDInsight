@@ -171,7 +171,7 @@ Full mechanics: [../../../OS/SINTRAN-BOOT-AND-MODE-FILES-GUIDE.md §1](../../../
    ```
    (placed alongside the other cold-start steps — segment-file definition, `RTENTER`, etc. — see
    the full `HENT-MODE:MODE` skeleton in
-   [../../../OS/SINTRAN-BOOT-AND-MODE-FILES-GUIDE.md §8](../../../OS/SINTRAN-BOOT-AND-MODE-FILES-GUIDE.md#8-hent-modemode-for-cold-start--skeleton-for-this-machine-manual-h3--your-config)).
+   [../../../OS/SINTRAN-BOOT-AND-MODE-FILES-GUIDE.md §8](../../../OS/SINTRAN-BOOT-AND-MODE-FILES-GUIDE.md#8-hent-modemode-for-cold-start--skeleton-manual-h3)).
 4. **Do NOT put it in `LOAD-MODE`.** `DUMP-REENTRANT` is cold-start-only work — the reentrant
    segments it creates persist in the segment file across every subsequent **warm** start, so
    `LOAD-MODE` (which runs on every warm start) does not need to repeat it.

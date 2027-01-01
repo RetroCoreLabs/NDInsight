@@ -221,7 +221,8 @@ BG kept "no graphic option" for the whole session. This happens on a 7-bit and a
   (it inhibits escape, DFLAG 020001).
 - After a boot only the console may log in until `SET-AVAILABLE` is typed there.
 
-Not done yet: BG drawing a chart. Nobody has run BG against a terminal that answers.
+With a terminal that answers, BG draws the charts on a 7-bit line: byte logs and pictures in
+[captures/2026-12-05](captures/2026-12-05/), for example `frames/c1-07-chart.png` (BG-EX01 with BG-EX02).
 
 ---
 **Parent:** [../README.md](../README.md) (Software catalog)

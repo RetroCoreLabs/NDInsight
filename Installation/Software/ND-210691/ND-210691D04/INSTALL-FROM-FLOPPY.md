@@ -1,9 +1,11 @@
 # Installing NOTIS-DS for ND-100 D04 from floppy
 
-> Status: COMPLETE. Real SINTRAN (lane 2, boot 389) and sintranx (run sds32) both run the install to
-> "The installation of NOTIS-DS for ND-500 version D04 completed.", and the installed DS-SERVICE-D04:PROG has
-> 84 pages, 172032 bytes on both.
+> Status: COMPLETE. Real SINTRAN and sintranx both run the install to "The installation of NOTIS-DS for ND-500
+> version D04 completed.", and the installed DS-SERVICE-D04:PROG has 84 pages, 172032 bytes on both.
 > Version page: [README.md](README.md) - Product: [../README.md](../README.md)
+
+"Real SINTRAN" on this page is SINTRAN III VSX/500 L running on the nd100x emulator; sintranx is a program that
+runs SINTRAN programs on a PC.
 
 ## 1. The floppies
 
@@ -13,8 +15,7 @@
 | `210691D04-XX-02D` | `nd-210691-d04-d2-fd949346` | `fd9493465927bf7e4f1207fc9ae076f4` | 2 of 2 |
 | `210691D04-NO-01D` | `nd-210691-d04-d1-6c63dc47` | `6c63dc47a88af1bc62b484646245e825` | language floppy (Norwegian) |
 
-Source: norskdata-software-archive `catalog/floppies.json`. The md5 of each copy was checked before it was mounted,
-on both sides. Files on them (user FLOPPY-USER):
+Source: norskdata-software-archive `catalog/floppies.json`. Files on them (user FLOPPY-USER):
 
 | Floppy | Files (bytes) |
 |---|---|
@@ -26,20 +27,16 @@ Installer program: `(210691D04-XX-01D:FLOPPY-USER)INSTALL-DS-D:PROG`.
 
 ## 2. Before you start
 
-- **Pack used (real SINTRAN):** `wp1w-ds.img`, md5 `b5eeb338e2f78058c6b72b5260a5a67f`. That pack already holds
-  NOTIS-WP and NOTIS-DS C02 (installed on lane 2 earlier). Machine: ND-120/CX with ND-5000, SMD pack only.
-- **Root used (sintranx):** a root made from that same pack by the NOTIS lane's converter (files with
-  `ndtool -x --xat -d`, users from the pack's own user entries). Taken from the sintranx test root, not from the pack:
-  DEVICES.JSON, the settings, SEGMENTS and SEGMENTS.JSON.
-- **Users and space** (`ndtool -u` of the pack): NOTIS-DS 400 pages reserved, 1 used; NOTIS 9400 reserved, 8188 used.
-  With 0 pages reserved for NOTIS-DS (an earlier sintranx root), the install takes another path and stops later; see
-  section 7.
+- **The pack used here** already held NOTIS-WP and NOTIS-DS C02. Machine: ND-120/CX with ND-5000. sintranx was given the
+  files and users of the same pack.
+- **Users and space:** NOTIS-DS 400 pages reserved, 1 used; NOTIS 9400 reserved, 8188 used. With 0 pages reserved the
+  install goes wrong; see section 7.
 - **Logged in as / terminal type:** SYSTEM, `SET-TERMINAL-TYPE ,93`.
 - The pack has no user ND-OPERATIONS; the installer prints "Illegal user name" for it on both sides (section 3).
 
 ## 3. What was typed, and every question with its answer
 
-From the lane-2 transcript of boot 389; sintranx got the same lines.
+From real SINTRAN; sintranx gives the same lines.
 
 ```
 @SET-TERMINAL-TYPE ,93
@@ -112,7 +109,7 @@ Illegal user name
 If errors occur later in the procedure, then correct them in the file
 (NOTIS)DS-LOAD-D04:MODE and run the file again.
 Do you want to make NOTIS-DS ready for use? (Def: Yes) @:       -> RETURN
-@MODE (NOTIS)DS-LOAD-D04:MODE,(NOTIS)DS-LOAD-D04:LIST            -> ESCAPE (typed by the lane-2 script while the mode file ran)
+@MODE (NOTIS)DS-LOAD-D04:MODE,(NOTIS)DS-LOAD-D04:LIST            (ESCAPE was typed while the mode file ran)
 * The installation of NOTIS-DS for ND-500  version D04 completed. *
 Include the next lines in the LOAD-MODE (or corresponding) file:
    @MODE (NOTIS)DS-LOAD-D04:MODE,,
@@ -122,13 +119,11 @@ Delete the file (SYSTEM)DS-INSTALL:XCOM
 @
 ```
 
-Floppy changes: XX-02D at "Insert floppy 210691D04-XX-02D", NO-01D at "Insert first language floppy". On lane 2 the
-script changed the floppy in the drive before each of these prompts was printed (the transcript shows the change
-before the prompt), then typed RETURN.
+Floppy changes: XX-02D at "Insert floppy 210691D04-XX-02D", NO-01D at "Insert first language floppy".
 
 ## 4. Files the install made
 
-Made with `ndtool -t` of the pack before and after boot 389 (new lines only):
+From the pack's file list before and after (new lines only):
 
 | User | File (name:type) | Bytes | Pages |
 |---|---|---|---|
@@ -144,9 +139,8 @@ Made with `ndtool -t` of the pack before and after boot 389 (new lines only):
 Files changed (not new): `(SYSTEM)SYSTEM-OUTPUT-1:SYMB` 7371 to 8424 bytes; `(SYSTEM)PMA-ERS-BUFFER:DATA` 2168 to
 2188 bytes. `(NOTIS)DS-LOAD-EN-C02:LIST` (the C02 install's list) is no longer in the listing at the same place.
 The copies the installer printed for DS-SEG1-D04, DS-SEG2-D04, DS-SERVICE-D04, DS-SUBSTITUTE, DS-SUPPORT-D04,
-DS-DSSEG-D04 and DS-DDSEG-D04 to user NOTIS do not show in the diff: the listing lines for them are the same before
+DS-DSSEG-D04 and DS-DDSEG-D04 to user NOTIS do not show as changes: the listing lines for them are the same before
 and after (they were on the pack already). md5 of each file: not measured yet.
-`(SYSTEM)MLAMACIMG:DATA` (0 bytes) is made by the lane-2 runner, not by the install.
 
 ## 5. How to check it worked
 
@@ -164,43 +158,31 @@ FILE 113 : (PACK-ONE:SYSTEM)DS-SERVICE-D04:PROG;1
 ```
 
 The same check for `(NOTIS)DS-SERVICE-D04:PROG` gives 84 pages, 172032 bytes, and for `(NOTIS)DS-LOAD-D04:MODE`
-1 page, 1559 bytes (boot 389). Starting the service itself was not checked here.
+1 page, 1559 bytes. Starting the service itself was not checked here.
 
 ## 6. Real SINTRAN and sintranx
 
-sintranx run sds32 (sintranx build m31, md5 `da072f1bf906a1982a72c7a1004f2122`), the same root and input as run sds31.
-
-| Step | Real SINTRAN (lane 2, boot 389) | sintranx (sds31, sds32) | Same? |
+| Step | Real SINTRAN | sintranx | Same? |
 |---|---|---|---|
 | Log-in, floppy entered as directory index 40 | as section 3 | the same | SAME |
 | Every question, in order | as section 3 | the same | SAME |
 | Copies from XX-01D, XX-02D, NO-01D | as section 3 | the same | SAME |
 | "Illegal user name / ^ENTER 'ND-OPERATION'" (twice) | printed | printed | SAME |
 | End | "The installation of NOTIS-DS for ND-500 version D04 completed.", the LOAD-MODE lines, "Delete the file (SYSTEM)DS-INSTALL:XCOM" | the same | SAME |
-| `FILE-STATISTICS (SYSTEM)DS-SERVICE-D04:PROG` | 84 PAGES, 172032 BYTES; access lines; OPENED 1 TIME | sds32: the same; file number 109 (real 113) and the dates differ | SAME (number and dates follow the clocks and the file order) |
+| `FILE-STATISTICS (SYSTEM)DS-SERVICE-D04:PROG` | 84 PAGES, 172032 BYTES; access lines; OPENED 1 TIME | the same; file number 109 (real 113) and the dates differ | SAME (number and dates follow the clocks and the file order) |
 
 ## 7. Known problems
 
-- Earlier sintranx roots copied from the sintranx test root gave NOTIS-DS and NOTIS 0 pages reserved. The install then
-  printed "Giving NOTIS 8136 pages.", wrote `SET-PAR DATABASE.DEFAULT-DIRECTORY-DATABASE` with no value into
-  DS-LOAD-D04:MODE, and DS-SERVICE-D04 stopped at MON 213B on the text "SET-PAR:@DA'" (run sds30). That was the set-up,
-  not SINTRAN; with the pack's own reservations it does not happen.
-- Before sintranx build m31, `FILE-STATISTICS` of the copy made by COPY-FILE said "the pages of an indexed file are not
-  kept" (run sds31); fixed in ndmonlib (plan item M246), checked in sds32.
+- **Reserve pages for NOTIS and NOTIS-DS first.** With 0 pages reserved for both users (seen on sintranx) the install
+  prints "Giving NOTIS 8136 pages.", writes `SET-PAR DATABASE.DEFAULT-DIRECTORY-DATABASE` with no value into
+  DS-LOAD-D04:MODE, and DS-SERVICE-D04 stops on that text.
 
 ## 8. Not measured yet
 
-- md5 of each installed file, on both sides.
-- Whether `@MODE (NOTIS)DS-LOAD-D04:MODE,,` and `START-SERVER` bring the service up (not run in boot 389 beyond the
-  installer's own mode job).
-- The reentrant subsystems and segments after the install on sintranx: its root's segments came from the test root,
-  not from the pack.
+- md5 of each installed file.
+- Whether `@MODE (NOTIS)DS-LOAD-D04:MODE,,` and `START-SERVER` bring the service up.
+- The reentrant subsystems and segments after the install on sintranx.
 
 ## 9. Sources
 
-- The new-planc repository, `docs/measurements/notis-lane-2026-12-23.md`, sections "NOTIS-DS D04 install on sintranx
-  m27 against boot 389" to "The FILE-STATISTICS difference after the DS D04 install".
-- Lane-2 boot 389 records, kept in WSL `~/mlow-keep/b389-*` (transcript, session log, MON trace, files before, after
-  and diff, input md5 list).
-- sintranx runs in WSL `~/notis-lane/sx/sds31` and `~/notis-lane/sx/sds32` (transcript, MON logs, run log).
-- norskdata-software-archive `catalog/floppies.json` for the floppy md5s and file lists.
+- norskdata-software-archive `catalog/floppies.json` (the floppy records).

@@ -1,27 +1,17 @@
-# TCP-SER-B0-D02 — function catalog and renaming plan
+# TCP-SER-B0-D02 — function catalog
 
-> **SUPERSEDED SNAPSHOT — read `TCP-SER-D02-CALL-TREE.md` instead.**
->
-> This catalog was written on 2026-08-19 **before the naming work**, as the plan for
-> it. Its companion `.csv` still classifies **724 of 1002** entry points as `unnamed`
-> and 58 as `named`; in the finished database every routine carries a name. A few of
-> the names it does quote were later corrected (`AIP_ArpOutOfFragments` is now
-> `ARP_SendPacket`).
->
-> It is kept because the per-entry structural columns (size, layer, caller/callee
-> counts, vector and trap flags, strings) are still accurate and are not reproduced
-> anywhere else. Treat the NAMES here as historical.
+Every entry point in the D02 TCP/IP firmware (`TCP-SER-B0-D02.BIN`, 512 KB MC68000), with its size,
+number of callers and callees, and the vectors, traps and strings that point at it.
 
-**Target:** `TCP-SER-B0-D02.BIN`, 512 KB MC68000.
-**Written:** 2026-08-19
-
-> The Ghidra database that carries the applied names, types and plate comments is **not
-> in this repo** — it lives on the workstation the analysis was done on. Everything in
-> these documents was measured from the `.BIN` and can be re-derived from it.
+**The names are in another file.** This catalog was made before the routines were named. The routines
+below are the ones that had no name then; the current name of each address is in
+[TCP-SER-D02-GHIDRA-NAMES.csv](TCP-SER-D02-GHIDRA-NAMES.csv), and the firmware is explained in
+[TCP-SER-D02-CALL-TREE.md](TCP-SER-D02-CALL-TREE.md). The `.csv` next to this page also has the old
+naming state (724 of 1002 entry points `unnamed`). Everything here was measured from the `.BIN`.
 
 Companion files:
-- `TCP-SER-D02-FUNCTION-CATALOG.csv` — every entry point, machine-readable
-- `TELNET-XMSG-SIN.md` — the telnet → XMSG → SINTRAN write-up
+- [TCP-SER-D02-FUNCTION-CATALOG.csv](TCP-SER-D02-FUNCTION-CATALOG.csv) — every entry point, machine-readable
+- [TELNET-XMSG-SIN.md](TELNET-XMSG-SIN.md) — the telnet → XMSG → SINTRAN write-up
 
 ---
 
@@ -30,17 +20,11 @@ Companion files:
 | | |
 |---:|---|
 | 1003 | candidate entry points found in the image |
-| 906 | functions currently carved in Ghidra |
-| 797 | still called `FUN_nnnnnnnn` |
+| 906 | functions in the finished analysis |
 | **221** | of those are **2-byte `trap #1` fault stubs** — not routines at all |
-| **782** | real routines |
-| 58 | already named |
-| **~724** | genuinely need a name |
 
-The 221 stubs matter: they are a fifth of everything unnamed and they need **no analysis at
-all**. Each is literally `4E 41` (`trap #1`), one per exception vector, existing only so the
-stub ADDRESS tells the fault handler which vector fired. They should be bulk-renamed and then
-never looked at again.
+Each fault stub is literally `4E 41` (`trap #1`), one per exception vector, existing only so the
+stub ADDRESS tells the fault handler which vector fired.
 
 ## 2. Distribution by layer
 
@@ -65,39 +49,25 @@ never looked at again.
 | XMSG support `0x028900-0x02B900` | 48 | 0 | 48 | 1 | 14 |
 | PLANC runtime + data `0x02B900-` | 82 | 0 | 82 | 0 | 37 |
 
-Two things jump out. **XMSG session is the biggest unnamed block (131)** and it is exactly the
-region the open questions live in. **PLANC runtime (82) is compiler-generated library code** —
-it should never be hand-analysed.
+**XMSG session is the largest block of routines (131)**, 53 of them leaves. Telnet enters it at
+`0x021850`. **The PLANC runtime (82) is library code made by the compiler**; its `#`-prefixed helpers are
+described in the PLANC manuals. The PIOC-OS kernel is byte-identical to the one in the ENCOS firmware.
+The FSMR block is the TCP state machine and follows the BSD `tcp_input` / `tcp_output` / `tcp_timers`
+structure.
 
 ---
 
-## 3. THE PLAN
-
-Six passes, cheapest and most certain first. Each pass is independently useful, and each one
-shrinks the set the next pass has to think about.
-
-### Pass 1 — Bulk-name the 221 fault stubs · effort: minutes · certainty: total
-
-Every 2-byte `4E 41` entry becomes `FaultStub_<addr>`, or `FaultStub_vec<N>` where a vector
-points at it — the vector number is already in the catalog CSV. Give them all one repeatable
-comment saying what the class is.
-
-**Result: 797 unnamed → 576.** No analysis, no risk.
-
-### Pass 2 — Import ND's own names by BYTE SIGNATURE · effort: hours · certainty: high
-
-This is the single highest-value pass and it is already proven to work.
+## 3. ND's own names, found by comparing bytes with the ENCOS firmware
 
 The ENCOS firmware carries ND's linker symbol table (241 names). D02 does not. But the two
 products share compiled library code — the same PLANC runtime, the same XMSG client, the same
-subprocess layer — **just linked at different addresses.** So match by CONTENT, not address:
-take each ENCOS named routine's first 48 bytes and look for that exact sequence in D02.
+subprocess layer — **just linked at different addresses.** Taking the first 48 bytes of each named ENCOS
+routine and looking for that exact sequence in D02 gives **51 unique matches out of 144 ENCOS code
+symbols**, and 41 more that are ambiguous.
 
-Tried already: **51 unique matches out of 144 ENCOS code symbols**, 41 more ambiguous.
+For the XMSG library the result agrees with names found another way, from the trap function codes:
 
-The result independently confirms work already done by a completely different route:
-
-| ENCOS name | D02 address | already named as |
+| ENCOS name | D02 address | name from the trap function code |
 |---|---|---|
 | `XMPFOPN` | `0x028196` | `XMSG_XFOPN_OpenPort` |
 | `XMPFCLS` | `0x0281EE` | `XMSG_XFCLS_ClosePort` |
@@ -114,113 +84,26 @@ The result independently confirms work already done by a completely different ro
 | `XMPFDMM` | `0x02874C` | `XMSG_XFDMM_DefineMaxMemory` |
 | `XMPFALM` | `0x0287A2` | `XMSG_XFALM_AllocateMessages` |
 
-Fourteen for fourteen, derived two completely independent ways — trap function code on one
-side, byte signature on the other. That agreement is what makes the method trustworthy for the
-rest. **Adopt ND's names**: `XMPFOPN` beats `XMSG_XFOPN_OpenPort`, because a vendor name always
-wins.
-
-Also recovered this way: the whole PLANC leaf runtime (`#IMU` `0x02B98C`, `#IDV` `0x02B9D2`,
+Also found this way: the PLANC leaf runtime (`#IMU` `0x02B98C`, `#IDV` `0x02B9D2`,
 `#REMV` `0x02BBBC`, `#ERET` `0x02BC52`, `#XRET` `0x02BC64`, `#ERROR` `0x02AF32`, `#OUTBYT`
 `0x02B02A`, `#INBY` `0x01C5FC`, `#UTBY` `0x02A01E`, `#SPASI` `0x02AE68`, `#BCPC` `0x02003A`),
 the MON family (`MON0` `MON1` `MON2` `MON64` `MON65` `#QUIT` at `0x02BDAA-0x02BE04`), and
 `PIOCOS` `0x02901A`, `POMNREPORT` `0x028D54`, `POLKUNLOCK` `0x028FFE`, `XMPBLET` `0x028958`,
 `XMPXRTS` `0x028CF2`, `XMPBLENGTH` `0x028D32`.
 
-**Two rules, because this pass can lie:**
-
-1. **48-byte signatures only.** Every 16-byte match must be verified by hand. Proof it matters:
-   `CSEVENTS` matched `0x02BDD0` on 16 bytes — but `MON1` matched the SAME address on 48 bytes.
-   `CSEVENTS` is a false positive. Others to distrust for the same reason:
-   `XMTCOMPLET`→`0x015946`, `DATASERVIC`→`0x0243E8`, `CONNECTERR`→`0x02097A`.
-2. **Check family consistency.** Where several symbols sit adjacent in ENCOS, their D02 matches
-   must keep the same relative offsets. The MON family does: ENCOS `MON64→MON65` is +0x1E and
-   D02 is +0x1E; `MON1→MON2` is +0x34 in both. That agreement is worth more than any single
-   match on its own.
-
-**Result: ~576 → ~530**, and the names are ND's own.
-
-### Pass 3 — Harvest what D02 says about itself · effort: hours · certainty: high
-
-Already done for the obvious cases (16 names). Push it further:
-
-- **Every** `lea <ascii>.l` in the image, not only the ones near a prologue — some routines load
-  their name several instructions in.
-- Format strings that name an operation (`"SleepOnEvent, eventmask="`, `"WakeUp from
-  SleepOnSocket"`, `"SL :(t=I) (c=I,s=I)"`) name the routine that prints them.
-- The catalog marks **68 routines that reference a string and are still unnamed**. Those are the
-  cheapest remaining wins; §5 lists them per layer.
-
-### Pass 4 — Name by ROLE from the call graph · effort: days · certainty: medium
-
-For the rest the name comes from position, not from a string. Work outward from every named
-anchor:
-
-- a routine whose only caller is `SLsend` and which calls `XMPFWRI` is a send-path marshaller;
-- a routine called only from `TELNET_AcceptLoop` is a per-connection handler;
-- a routine called from 40 places with no callees is a utility (`Copy`, `Compare`, `Checksum`).
-
-Name these `<LAYER>_<Verb><Object>` — `SL_MarshalSendBuffer`, `TELNET_AllocConnection`. Use the
-layer prefixes already established: `PIOCOS_ ENMA_ POMN_ TCPD_ AIP_ TCP_ UDP_ RAW_ MAIN_ FSMR_
-TELNET_ SL_ XMSG_ PLANC_`.
-
-**Do this layer by layer, smallest first** — TCP (8), RAW (4), UDP (4), TCPD (7), POMN (17)
-before FSMR (80) or XMSG session (131). The small layers give you the vocabulary the big ones
-use.
-
-### Pass 5 — The two layers that pay for themselves · effort: days · certainty: medium
-
-Only two of the eighteen layers actually block an outstanding question:
-
-- **XMSG session (131 routines, `0x021400-0x028100`).** This is where the open question lives:
-  *which XMSG call carries terminal data, and is the payload TAD?* Start at `0x021850` —
-  telnet's entry into the layer — and follow the path that reaches `XMPFWRI`/`XMPFSND` rather
-  than the teardown path that reaches `XMPFCLS`/`XMPFREL`. 53 of the 131 are leaves, so the
-  real structure is nearer 78 routines.
-- **FSMR (80 routines, `0x014000-0x019E00`).** The TCP state machine. Name it against the BSD
-  `tcp_input` / `tcp_output` / `tcp_timers` structure the rest of this stack already follows.
-
-### Pass 6 — Leave these alone, deliberately
-
-- **PLANC runtime + data (82).** Compiler-generated. Pass 2 names the ones ND named; the rest
-  are `#`-prefixed helpers whose behaviour is in the PLANC manuals. Hand-naming them is wasted
-  effort.
-- **PIOC-OS kernel leaves (254 of 303).** Mostly the fault stubs plus small kernel helpers, and
-  the kernel is byte-identical to ENCOS — anything worth naming there is already named, or is
-  in the ENCOS write-up.
+**A 16-byte match is not enough.** `CSEVENTS` matches `0x02BDD0` on 16 bytes, but `MON1` matches the
+SAME address on 48 bytes, so `CSEVENTS` is a false match. Not to be trusted for the same reason:
+`XMTCOMPLET`→`0x015946`, `DATASERVIC`→`0x0243E8`, `CONNECTERR`→`0x02097A`. Symbols that lie next to each
+other in ENCOS must also keep the same distance in D02. The MON family does: `MON64→MON65` is +0x1E in
+both, and `MON1→MON2` is +0x34 in both.
 
 ---
 
-## 4. Effort and expected outcome
+## 4. The catalog
 
-| Pass | Routines named | Effort | Certainty |
-|---|---:|---|---|
-| 1 · fault stubs | 221 | minutes | total |
-| 2 · ENCOS byte signatures | ~46 | hours | high, under the 48-byte rule |
-| 3 · self-naming strings | ~68 | hours | high |
-| 4 · call-graph role | ~250 | days | medium |
-| 5 · XMSG session + FSMR | ~211 | days | medium |
-| 6 · deliberately skipped | ~130 | — | — |
-
-**After passes 1–3 — about a day's work — roughly 335 of the 724 are named**, and every one of
-those is evidence-backed rather than invented. Passes 4 and 5 are the real reverse engineering.
-
-### Rules to hold to
-
-1. **A vendor name always beats an invented one.** Where pass 2 gives ND's name, use it even if
-   an invented name reads better.
-2. **Never overwrite a name someone chose.** Only `FUN_`/`SUB_` defaults are fair game.
-3. **Record the evidence in the comment, not just the name.** A name asserts; a comment lets the
-   next person check.
-4. **Mark inference.** A name from a string or a byte signature is evidence. A name from
-   call-graph position is a reading — say so in the comment.
-
----
-
-## 5. The catalog
-
-Every unnamed non-stub routine, grouped by layer. `in` = number of callers, `out` = number of
-callees. Full machine-readable form, including stubs and already-named routines:
-`TCP-SER-D02-FUNCTION-CATALOG.csv`
+Every routine that had no name when the catalog was made, without the fault stubs, grouped by layer.
+`in` = number of callers, `out` = number of callees. Full machine-readable form, including the stubs and
+the routines that were already named: `TCP-SER-D02-FUNCTION-CATALOG.csv`
 
 ### PIOCOS-KERNEL   80 unnamed routines
 

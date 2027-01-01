@@ -5,20 +5,21 @@
 > (XMSG + network links + TADADM + COSMOS Basic) so the machine comes up ready with no manual
 > typing.
 >
-> **Provenance.** Statements marked `[manual]` are taken verbatim/adapted from
+> **Where the statements come from.** `[manual]` = taken verbatim/adapted from
 > *ND-30.003.7 EN SINTRAN III System Supervisor* (sections 3.2–3.3 and Appendix H).
-> `[obs]` = observed in real extracted disk-image mode files (see
+> `[obs]` = observed in real mode files from disk images (see
 > [research/HDD-IMAGE-FINDINGS.md](research/HDD-IMAGE-FINDINGS.md)).
-> `[your-config]` = tailored to this specific machine from the operator's current files and
-> manual command session — **confirm the placeholder values before use.**
+> `[seen]` = seen on a running SINTRAN, in an emulator.
+> `[example]` = an example: the main directory `PACK-ONE` on `DISC-75MB-1`, project number `3200`, and a
+> node with the neighbours D100, D102 and D103. **Put in the values of your own machine before use.**
 
 Related: [08-AUTOMATIC-BOOT-INITIAL-COMMANDS.md](08-AUTOMATIC-BOOT-INITIAL-COMMANDS.md),
 [06-STARTUP-AND-TERMINAL-CONFIG.md](06-STARTUP-AND-TERMINAL-CONFIG.md),
 COSMOS Basic: [../Communication/COSMOS Basic/COSMOS-Basic-Install-Guide.md](../Communication/COSMOS%20Basic/COSMOS-Basic-Install-Guide.md).
 
-> **Ready-to-use mode files** built from this guide (tailored to this machine) live in
-> [mode-files/](mode-files/README.md): `HENT-MODE.MODE`, `LOAD-MODE.BATC`, `XMSG-START.MODE`,
-> `DUMP-REENTRANT.MODE`. COSMOS boot wiring:
+> **Mode file templates** built from this guide live in
+> [mode-files/](mode-files/README.md): `HENT-MODE.MODE`, `LOAD-MODE.BATC`, `LOAD-MODE.MODE`,
+> `XMSG-START.MODE`, `DUMP-REENTRANT.MODE`. COSMOS boot wiring:
 > [../Communication/COSMOS Basic/COS-BOOT-WIRING.md](../Communication/COSMOS%20Basic/COS-BOOT-WIRING.md).
 > The sections below explain what those files do and why.
 
@@ -33,7 +34,7 @@ batch job called `LOAD-MODE` — but they differ in what precedes it.
 A full reload of SINTRAN from disk (bootstrap / MACM → SINTRAN image). Everything that lives in
 memory-resident segments must be rebuilt.
 
-**Important: on a cold start the initial commands are NOT executed** `[operator-verified]`. The
+**Important: on a cold start the initial commands are NOT executed** `[seen]`. The
 freshly loaded image has no usable initial-command buffer, so nothing auto-runs. An **operator must
 manually** get the system back on its feet:
 
@@ -53,25 +54,16 @@ manually** get the system back on its feet:
 So cold start = **manual** (`ENTER-DIRECTORY`, log in, `@MODE HENT-MODE:MODE`); warm start =
 **automatic** (SINTRAN runs the initial commands that HENT-MODE stored last time).
 
-### Emulator persistence — which path you actually get `[operator-verified]`
+### In an emulator
 
-Whether warm-start automation works depends on whether the run **mode** keeps the SINTRAN **image**
-(and disk) between runs — this is a property of the mode, not the environment:
+Automatic start needs the disk image to be **written back**, because the initial commands are stored in
+the SINTRAN image area on the disk `[seen]`:
 
-| Run mode | Session changes kept? | Boots as | Consequence |
-|---|---|---|---|
-| **Local binary emulator** | **Yes** | warm | Run the manual cold-start (`HENT-MODE`) **once**; it stores the initial commands into the persisted image, and every later launch auto-runs `LOAD-MODE`. Full automation. |
-| **Web browser — persistent mode** | **Yes** | warm | Same as local binary: configure once, then it warm-boots automatically on later launches. |
-| **Web browser — demo (ephemeral) mode** | **No** | **warm** (from a fixed pre-baked image) | Always warm-boots from the same baked image and discards session changes. It never cold-starts at runtime — so the image must be **set up correctly first**, and then every launch comes up automatically from that snapshot. |
-
-**Key point:** in **all** modes the runtime boot is a **warm** start, so the initial commands +
-`LOAD-MODE` do the automation. The only difference is where the **one-time cold-start setup**
-happens and whether later changes stick:
-- **Persistent modes** (local binary, persistent browser): do the cold-start (`HENT-MODE`) once
-  live; it sticks, and you are done.
-- **Ephemeral demo:** you cannot set it up at runtime (changes vanish). Instead **bake the
-  fully-configured image once** — run the cold+warm setup in a persistent mode, then ship that
-  snapshot as the demo image so it warm-boots ready every time.
+- **The emulator keeps changes to the disk image:** run `HENT-MODE` once after a cold start. Every later
+  launch is a warm start and runs `LOAD-MODE` by itself.
+- **The emulator throws changes away at the end** (a demo in a web browser, for example): every launch is a
+  warm start from the same image. Set the image up first, in an emulator that keeps the changes, and use
+  that image; then every launch comes up by itself.
 
 ### Warm start
 The bootstrap copies the saved SINTRAN **image area** into the **memory area** and starts it;
@@ -84,7 +76,7 @@ subsystems happens on every warm start (LOAD-MODE).** This is why COSMOS ships t
 
 ---
 
-## 2. The INITIAL-COMMAND chain — the missing link on this machine `[manual]`
+## 2. The INITIAL-COMMAND chain `[manual]`
 
 The initial commands are a small command buffer (**max 256 characters total** for all of them)
 stored in the SINTRAN image. On a warm start SINTRAN runs them automatically. They are **defined**
@@ -113,21 +105,19 @@ BATCH 1                                      ; start batch processor 1
 APPEND-BATCH 1 LOAD-MODE:BATC SYSTEM-OUTPUT-1  ; queue the warm-start job
 ```
 
-### What is wrong on THIS machine `[your-config]`
+### A chain that stops too early
 
-Current initial-command list is only:
+A list with only this line:
 
 ```
 ENTER-DIRECTORY PACK-ONE DISC-75MB-1 0
 ```
 
-It enters the disk and **stops** — it never starts a batch processor and never appends
-`LOAD-MODE`. That is exactly why, after boot, you land at a prompt and have to type
-`SIN / START-X / … / SET-AVAIL / START-TADADM / …` by hand. Fix = extend the chain so it hands
-off to `LOAD-MODE`.
+enters the disk and **stops**. It never starts a batch processor and never appends `LOAD-MODE`, so after a
+boot the machine stands at a prompt and XMSG, TADADM, COSMOS and `SET-AVAILABLE` must be typed by hand.
 
-**Corrected initial commands for this machine** (type these live as user SYSTEM once; they persist
-in the image across warm starts, and are also written into `HENT-MODE:MODE` for cold starts):
+**The full chain** (type these live as user SYSTEM once; they stay in the image across warm starts, and are
+also written into `HENT-MODE:MODE` for cold starts) `[example]`:
 
 ```
 @INITIAL-COMMAND ENTER-DIRECTORY PACK-ONE DISC-75MB-1 0
@@ -153,46 +143,42 @@ well under the 256 limit.
 - A **batch file** (`:BATC`) is run by a batch processor. Its **first line must be
   `@ENTER SYSTEM,<password>,,<project>`** and it ends with the batch terminator. `[manual]`
 - `LOAD-MODE` is appended to batch processor 1, so it must be a **batch job** — the manual always
-  names it **`LOAD-MODE:BATC`**. Your current file is named `LOAD-MODE:MODE` but is *written* as a
-  batch job (it starts with `@ENTER SYSTEM,...`). Rename/save it as `LOAD-MODE:BATC` so the
-  `APPEND-BATCH` above finds it, or change the `APPEND-BATCH` line to match the name you keep.
-  `[your-config]`
+  names it **`LOAD-MODE:BATC`**. A file named `LOAD-MODE:MODE` that starts with `@ENTER SYSTEM,...` is
+  written as a batch job under the wrong type: save it as `LOAD-MODE:BATC`, or make the `APPEND-BATCH`
+  line name the file you keep.
 
 ---
 
-## 4. Your current `LOAD-MODE` — review `[your-config]`
+## 4. Common faults in a hand-made `LOAD-MODE`
 
-Your file (annotated):
+An example that starts, but leaves work to do by hand:
 
 ```
 @ENTER SYSTEM,xxxxxx,,3200,,,        ; OK — batch job must start with ENTER SYSTEM
-@BATCH                               ; starts a batch processor (see note)
+@BATCH                               ; starts a batch processor (see point 3)
 @BATCH
-@MODE XMSG-START:MODE,,,             ; starts XMSG — but see section 5: yours does almost nothing
+@MODE XMSG-START:MODE,,,             ; starts XMSG (see point 1)
 @START-TADADM                       ; OK
 @SET-AVAILABLE                      ; OK
 @MAIL / @DIRECT-BROADCAST / @EXIT   ; OK — announces availability
 @(UTIL)XMSG-COMMAND / LIST-ROUTING / EXIT
 ```
 
-Problems:
-1. **XMSG is started but the network is never configured** — no `DEF-REMOTE`, no `START-LINK`.
-   That is why you must open XMSG-COMMAND by hand afterwards and type `DEF-REMOTE` / `START-LINK`.
-   Move that configuration into `XMSG-START:MODE` (section 5).
+1. **XMSG is started but the network is never configured** if `XMSG-START:MODE` has no `DEF-REMOTE` and no
+   `START-LINK`. Put them in `XMSG-START:MODE` (section 5).
 2. **COSMOS Basic is never started** — there is no `@MODE (…)COS-START-…:MODE`. Add it (section 6).
 3. `@BATCH` twice: batch processor 1 is already running this job; starting extra batch processors
-   is only needed if you actually use batch numbers 2+. Keep only what you use. `[manual, H.2 uses
-   a single `@BATCH 2` for one extra processor]`
-4. `@SET-AVAILABLE` should come **after** all subsystems are up, not before COSMOS. Reorder.
+   is only needed if batch numbers 2+ are used. `[manual, H.2 uses a single `@BATCH 2` for one extra
+   processor]`
+4. `@SET-AVAILABLE` should come **after** all subsystems are up, not before COSMOS.
 
 ---
 
-## 5. A working `XMSG-START:MODE` `[your-config, modelled on your XMSG-STARTEX:MODE + manual]`
+## 5. A working `XMSG-START:MODE` `[example, modelled on XMSG-STARTEX:MODE + manual]`
 
-Your `XMSG-STARTEX:MODE` is the stock ND **example**, in which every configuration line is
+`XMSG-STARTEX:MODE` is ND's own **example** file. Every configuration line in it is
 apostrophe-commented (`'`), so it only starts XMSG and defines nothing. Below is an **active**
-version that folds in exactly the commands you currently type by hand
-(`DEF-REMOTE` D100/D102/D103, `START-LINK` 1360 and 1362, `LIST-ROUTING`).
+version for a node with three neighbour names (D100, D102, D103) and two HDLC links (1360 and 1362).
 
 Save as `(SYSTEM)XMSG-START:MODE`:
 
@@ -228,11 +214,11 @@ EXIT
 
 Notes:
 - `HOLD 0 0` / `HOLD n 2` = wait *n* seconds (2 = the time-unit code) `[obs, matches STARTEX]`.
-  The two-stage stop→start with holds is straight from your STARTEX example.
+  The two-stage stop→start with holds is taken from `XMSG-STARTEX:MODE`.
 - `@SINTRAN` / `@SIN` = `SINTRAN-SERVICE-PROGRAM`; `START-XMSG` / `STOP-XMSG` are its subcommands;
   `@EX` = `EXIT`. `@XMSG-COMMAND` = `@(UTILITY)XMSG-COMMAND` = `X-C:`. `[obs]`
-- **XMSG-COMMAND verb aliases** (long form ⇄ the short form in your manual session) `[obs]`:
-  | Short (manual session) | Long form | Purpose |
+- **XMSG-COMMAND verb aliases** (short form ⇄ long form) `[obs]`:
+  | Short | Long form | Purpose |
   |---|---|---|
   | `DEF-REMOTE,,<alias> <node>` | `DEFINE-REMOTE-NAME` | map an alias to a node number |
   | `DEF-SYS-ROU,,<dest> <via>` | `DEFINE-SYSTEM-ROUTE` | reach `<dest>` indirectly via neighbour `<via>` |
@@ -243,19 +229,18 @@ Notes:
   | `LIST-LINK` / `LIST-ROUTING-INFO` / `LIST-NAMES` | — | inspect link / route / name state |
 - `<alias>` vs `<node>`: `D100`/`D102`/`D103` are **aliases**; `100`/`102`/`103` are the **node
   numbers in decimal** (not octal). HDLC logical units `1360B`=HDLC1, `1362B`=HDLC2 **are** octal.
-  `[your-config]`
 - **HDLC vs Ethernet.** A neighbour reached over a serial **HDLC** line is brought up with
   `START-LINK,<lu>,...`. A neighbour reached over **Ethernet** (DLAN) is instead declared with
   `DEFINE-NETWORK-CONNECTION <alias>,ENNS0,,0,0,0,0` (`ENNS0` = the Ethernet driver) — no
-  `START-LINK`. `[obs, from your DEFINE-ETH-DLAN.INCL]`
+  `START-LINK`. `[obs, in a DEFINE-ETH-DLAN:INCL file]`
 - If this node relays traffic for others (a routing node), add `ENABLE-ROUTE-THROUGH` after the
   links are up, and `DEFINE-SYSTEM-ROUTE,,<dest> <via>` for every non-neighbour. `[obs]`
 
 ---
 
-## 6. Starting COSMOS Basic from `LOAD-MODE` `[your-config]`
+## 6. Starting COSMOS Basic from `LOAD-MODE` `[example]`
 
-COSMOS Basic E04 was installed to `PACK-ONE:COSMOS-BASIC` (see the COSMOS install guide). Two
+The example has COSMOS Basic E04 installed on `PACK-ONE:COSMOS-BASIC` (see the COSMOS install guide). Two
 things must be true for it to start:
 
 1. The reentrant programs + segments must have been **dumped/loaded once** by
@@ -275,7 +260,7 @@ the per-service breakdown and prerequisites (spooling configured, RFA option, TA
 
 ---
 
-## 7. Complete, ordered `LOAD-MODE:BATC` — worked example `[your-config]`
+## 7. Complete, ordered `LOAD-MODE:BATC` — worked example `[example]`
 
 > The **generic templates** (placeholder tokens + a substitution table) are in
 > [mode-files/](mode-files/README.md). Note the templates split this into a thin batch **wrapper**
@@ -284,9 +269,8 @@ the per-service breakdown and prerequisites (spooling configured, RFA option, TA
 > — so the password lives only in the `:BATC` and the config isn't duplicated. The single-file
 > version below is the equivalent flattened out, to show the shape and order.
 
-
-Replace `xxxxxx` with the real SYSTEM password and adjust project number `3200` if needed. This
-merges: your directory entry, XMSG + links (section 5), TADADM, COSMOS Basic (section 6), then
+Replace `xxxxxx` with the real SYSTEM password and `3200` with your project number. This
+merges: the floppy drive, XMSG + links (section 5), TADADM, COSMOS Basic (section 6), then
 availability + broadcast — in the correct order.
 
 ```
@@ -331,7 +315,7 @@ EXIT
 
 ---
 
-## 8. `HENT-MODE:MODE` for cold start — skeleton for this machine `[manual H.3 + your-config]`
+## 8. `HENT-MODE:MODE` for cold start — skeleton `[manual H.3]`
 
 Run this **by hand** in every **cold** start — the operator must first `@ENTER-DIRECTORY`, log in
 as SYSTEM, then `@MODE (SYSTEM)HENT-MODE:MODE,,,` (the initial commands do **not** run on a cold
@@ -384,8 +368,9 @@ EXIT
 
 > `[verify before use]` The DMAC binary name/segment (`DMAC-1915F:BPUN 7`), the segment-file name
 > (`SEGFILE0:DATA`), and whether `XMSG-LOAD:MODE` exists on your disk under `(UTILITY)` are
-> **system-specific**. Confirm against your actual files (`@LIST-FILES (UTILITY)XMSG*` etc.)
-> before running. The COSMOS line assumes the E04 install from the companion guide.
+> **different from system to system**. Confirm against your actual files (`@LIST-FILES (UTILITY)XMSG*` etc.)
+> before running. The COSMOS line assumes the E04 install of the
+> [COSMOS guide](../Communication/COSMOS%20Basic/COSMOS-Basic-Install-Guide.md).
 
 ---
 
@@ -409,7 +394,7 @@ EXIT
 ## 9a. Manual test workflow (iterate before wiring the auto path)
 
 Because the config lives in `LOAD-MODE:MODE` (not the batch wrapper), you can exercise the whole
-warm-start by hand — no batch, no password:
+warm start by hand — no batch, no password:
 
 1. Log in as SYSTEM.
 2. Run the config directly:
@@ -434,20 +419,20 @@ commands (section 2) and test the full automatic warm-start path.
 
 ---
 
-## 10. Things to confirm for THIS machine (not assumed)
+## 10. What to find out about your own machine
 
-- SYSTEM password and project number (`3200`) in `LOAD-MODE`.
-- Node aliases/numbers: alias `D100` = node `100`, `D102` = `102`, `D103` = `103` (node numbers
-  are **decimal**). Is that the full neighbour set? (taken from your manual session)
-- HDLC logical units `1360B` / `1362B` — both links wanted at every boot?
+- SYSTEM password and project number in `LOAD-MODE`.
+- Node aliases and numbers: in the example, alias `D100` = node `100`, `D102` = `102`, `D103` = `103` (node
+  numbers are **decimal**).
+- HDLC logical units (`1360B` / `1362B` in the example), and which links must come up at every boot.
 - Whether any neighbour needs `DEF-SYS-ROU` (multi-hop routing) rather than a direct link.
-- Which COSMOS parts you installed (file server present ⇒ TADADM handled by COSMOS; otherwise keep
+- Which COSMOS parts are installed (file server present ⇒ TADADM handled by COSMOS; otherwise keep
   the explicit `@START-TADADM`).
 - DMAC binary name/segment and segment-file name for the cold-start `HENT-MODE`.
 
 ---
 
-## 11. Scaling XMSG config with include files (`.INCL`) `[obs, from D:\ND\xmsg]`
+## 11. Scaling XMSG config with include files (`.INCL`) `[obs]`
 
 For a large network you do **not** inline dozens of `DEFINE-REMOTE-NAME` / `DEFINE-SYSTEM-ROUTE`
 lines in `XMSG-START:MODE`. Instead factor them into **include files** and pull them in from
@@ -475,7 +460,7 @@ Include-file conventions `[obs]`:
   `DEF-ROUT-<node>:INCL` (`DEFINE-SYSTEM-ROUTE,,<dest> <via>` for every non-neighbour, plus
   `DEFINE-REMOTE,,REGION <node>` for the local region gateway).
 
-> These `.INCL` files can be generated by the ND network-management tool (`XNM0001L`) or hand-kept.
+> These `.INCL` files can be made by the ND network-management tool (`XNM0001L`) or kept by hand.
 > They belong to `(UTILITY)` alongside `XMSG-START:MODE`.
 
 ---
@@ -510,29 +495,23 @@ See [SUBSYSTEM/ND0117.md](SUBSYSTEM/ND0117.md):
 | NPL | `0 1` | (BPUN-FILES)NPL-1896D |
 | QED | `0 1` | (BPUN-FILES)QED-1644L |
 
-### Review of a real hand-built `DUMP-REENTRANT:MODE` `[operator file, 2023-10-03]`
+### Faults to look for in a hand-made `DUMP-REENTRANT:MODE`
 
-The operator's file is **mostly correct** — every entry that has a PD sheet uses the right
-addresses (`DITAP 70 70`, `FMAC/MAC 177777 177775` = `-1 -3`, `NPL/QED 0 1`). Issues to fix:
+1. **A missing `@`.** In a mode/batch file every SINTRAN command line must start with `@`.
+2. **The same product dumped more than once**, from two different homes (for example `NRL` from both
+   `(PACK-ONE:SYSTEM)NRL-1935I` and `(PACK-ONE:BPUN-FILES)NRL-1935I`). Keep **one**: the directory that
+   holds `NRL-1935I:BPUN`.
+3. **`ASSEMBLER-500` with addresses `0 1`.** The manual dumps it with **empty** addresses (`,,`). Use the
+   values of its PD sheet, or `,,` for the defaults, and confirm the BPUN is an ND-100 reentrant image.
+4. **`FTN 0 1`** — check against the FORTRAN PD sheet; compilers sometimes need other addresses. `[unverified]`
+5. Products whose PD sheet was not at hand here (`PED`, `GPM`, `FIL-EXTR`, `BRF`, `LOOK-FILE`, `PERFORM-E`,
+   `NRL`, `BACKUP-SYSTEM-B`): a real file uses `0 1` / `0 0` for them. Plausible, but check each against its
+   PD sheet. `[unverified]`
+6. **Broken lines.** One command is one physical line; a file that was pasted through a terminal can have
+   lines cut in two or joined.
 
-1. **Missing `@` on the first three lines.** In a mode/batch file every command line must start
-   with `@`. The top three lines (`DUMP-REE NRL …` ×2 and `DUMP-REENTRANT BACKUP-SYSTEM-B …`)
-   have no `@` and sit *above* the `@CC DUMP-REENTRANT FOR ND 03.10.2023` header — they look like
-   a stray fragment. Delete them or give them `@` and fold into the list.
-2. **`NRL` dumped three times**, from two different homes (`(PACK-ONE:SYSTEM)NRL-1935I` twice at
-   the top, `(PACK-ONE:BPUN-FILES)NRL-1935I` once in the list). Keep **one** — decide which
-   directory actually holds `NRL-1935I:BPUN` and drop the duplicates.
-3. **`ASSEMBLER-500 0 1` is unverified** — this is the operator's own "frankenstein" entry from a
-   copied BPUN. The manual dumps ASSEMBLER-500 with **empty** addresses (`,,`), not `0 1`. Use the
-   real PD-sheet values, or `,,` for defaults, and confirm the BPUN is an ND-100 reentrant image.
-4. **`FTN 0 1`** — verify against the FORTRAN PD sheet; compilers sometimes need non-default
-   addresses. `[unverified]`
-5. Entries with no PD sheet to hand (`PED`, `GPM`, `FIL-EXTR`, `BRF`, `LOOK-FILE`, `PERFORM-E`,
-   `NRL`, `BACKUP-SYSTEM-B`) use `0 1` / `0 0`; those are plausible defaults but should be
-   cross-checked against each product's PD sheet before being trusted. `[verify]`
-6. The line-wrap breaks in the paste (`…FIL-EXTR-2221B:BPU` ↵ `N;1`, and
-   `PERFORM-E:BPUN;1@DUMP-REE FTN`) must be single physical lines in the real file — confirm they
-   are not literally broken.
+The same real file has `DITAP 70 70`, `FMAC`/`MAC` `177777 177775` (= `-1 -3`) and `NPL`/`QED` `0 1`, which
+agree with the PD sheet above `[obs]`.
 
 > `DUMP-REENTRANT` is generic OS setup and belongs to the cold-start `HENT-MODE` chain (section 8),
 > **not** to COSMOS. COSMOS uses `DUMP-PROGRAM-REENTRANT` for its `:PROG` files inside
@@ -548,7 +527,6 @@ addresses (`DITAP 70 70`, `FMAC/MAC 177777 177775` = `-1 -3`, `NPL/QED 0 1`). Is
 - XMSG commands: [../../SINTRAN/XMSG/DOC/XMSG-COMMAND-REFERENCE.md](../../SINTRAN/XMSG/DOC/XMSG-COMMAND-REFERENCE.md).
 - `DUMP-REENTRANT` start/restart addresses: SUBSYSTEM PACKAGE II PD sheet
   [SUBSYSTEM/ND0117.md](SUBSYSTEM/ND0117.md) (210400B).
-- Operator's real files in `D:\ND\xmsg`: `XMSG-START.MODE`, `DEFINE-REMOTE.INCL`,
-  `DEF-ROUT-D104.INCL`, `DEFINE-ETH-DLAN.INCL`, `COSMOS-HENT.MODE`, `LOAD-MODE.MODE`,
-  `div-commands.txt` (working XMSG-COMMAND session), and the hand-built `DUMP-REENTRANT:MODE`.
-- Operator's current `LOAD-MODE`, `XMSG-STARTEX:MODE`, and manual startup session (2026-07-04).
+- Mode and include files of a real site: `XMSG-START`, `DEFINE-REMOTE:INCL`, `DEF-ROUT-D104:INCL`,
+  `DEFINE-ETH-DLAN:INCL`, `COSMOS-HENT`, `LOAD-MODE` and a `DUMP-REENTRANT:MODE`. They are not in this
+  repository.

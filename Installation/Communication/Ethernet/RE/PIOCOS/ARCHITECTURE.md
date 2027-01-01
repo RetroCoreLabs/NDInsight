@@ -7,8 +7,7 @@ releases from reset. A cooperative-coroutine kernel (PIOCOS) carrying the COSMOS
 
 All addresses are HEX, byte-verified in Ghidra against `../../x/stripped/encos-ser-all-banks-68k.bin`
 (MC68000 big-endian, base 0x0) or read from the firmware's embedded symbol table. Tag **[V]** =
-verified, **[I]** = inferred. A hosted, interactive version of this map exists as a Claude artifact
-(see the RE hub for the link).
+verified, **[I]** = inferred.
 
 Hardware: MC68000 BE + 512 KB DRAM (no EPROM, host-loaded) + Am7990 LANCE + MC68901 MFP.
 OS name confirmed **PIOCOS** by ND's own AIP error text `AIPpiocError : PIOCOS error`
@@ -136,7 +135,7 @@ those reverse-engineered names stand on their own analysis. [V]
 ## Related
 
 - [README.md](README.md) - PIOCOS/ENCOS overview + verified-anchor table
-- [LOC-XMSG-CLIENT.md](LOC-XMSG-CLIENT.md) - the on-card XMSG client, reply contract, and the two
-  (now resolved) bring-up questions
+- [LOC-XMSG-CLIENT.md](LOC-XMSG-CLIENT.md) - the on-card XMSG client, reply contract, the
+  `*XM-ENNS0` name and the trace server
 - [../../x/stripped/docs/ENCOS-FIRMWARE-SYMBOL-TABLE-2026-07-26.md](../../x/stripped/docs/ENCOS-FIRMWARE-SYMBOL-TABLE-2026-07-26.md) - the 241-symbol table
 - [../../../../../SINTRAN/XMSG/DOC/COSMOS-RE/ETHERNET-II-FEASIBILITY-AND-MODE-WORD-RE-2026-07-25.md](../../../../../SINTRAN/XMSG/DOC/COSMOS-RE/ETHERNET-II-FEASIBILITY-AND-MODE-WORD-RE-2026-07-25.md) - RX/TX framing + mode word

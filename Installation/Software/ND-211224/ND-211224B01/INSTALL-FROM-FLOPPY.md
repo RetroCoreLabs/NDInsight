@@ -1,9 +1,11 @@
 # Installing ND Linker B01 from floppy
 
-> Status: Real SINTRAN: PARTIAL (boot 242): modules 1 and 3 pass, module 4 copied the files, but the run's script
-> pressed ESC during the copy, so the installer reports the copy as aborted (section 6). sintranx m19: stops in
-> module 3 at MON 215B.
+> Status: PARTIAL on real SINTRAN: modules 1 and 3 pass and module 4 copied the files, but ESC was pressed during the
+> copy, so the installer reports the copy as aborted. sintranx: stops in module 3 at monitor call 215B.
 > Version page: [README.md](README.md) - Product: [../README.md](../README.md) - Tool data: [../TOOLCHAIN.md](../TOOLCHAIN.md)
+
+"Real SINTRAN" on this page is SINTRAN III VSX/500 L running on the nd100x emulator; sintranx is a program that
+runs SINTRAN programs on a PC.
 
 ## 1. The floppy
 
@@ -15,14 +17,13 @@ Installer: `(FLOPPY-USER)IN-LINK-XX-B01:PROG`.
 
 ## 2. Before you start
 
-- Real SINTRAN: base8 (md5 `76b596e9e24c9029ed741b1387aa7eae`), SYSTEM. base8 already holds
-  (SYSTEM)LINKER-B01:HELP and :INIT (with no date set); the install writes them again.
-- sintranx: the m19 test root, SYSTEM.
+- Log in as SYSTEM. The Backup System must be installed (module 3 looks for it).
+- The pack used here already held (SYSTEM)LINKER-B01:HELP and :INIT; the install writes them again.
 - Start the installer by its full name with the volume, `(211224B01-XX-01D:FLOPPY-USER)IN-LINK-XX-B01`.
 
 ## 3. What was typed, and every question with its answer
 
-Real SINTRAN, boot 242:
+Real SINTRAN:
 
 ```
 @ENTER-DIRECTORY ,FLOPPY-DISC-1,0          (enters it as DIR INDEX 40 : 211224B01-XX-01D)
@@ -60,20 +61,20 @@ Real SINTRAN, boot 242:
   Copying the file: LINKER-AUTO:JOB to user UTILITY
   Copying the file: LINKER-AUTO-5ASM:JOB to user UTILITY
   Copying the file: LINKER-AUTO-FORT:JOB to user UTILITY
-  You have pressed ESCAPE !   (the script's ESC, see section 7)
+  You have pressed ESCAPE !   (ESC was pressed here by mistake)
   The copy program is aborted. The files may be incomplete and the copying module should be
   restarted. Before you restart the copying module you must run module 2 ...
   >> Press "CR" to continue
   YOU HAVE ABORTED THE PROGRAM
   USER-BREAK / FATAL-ERROR TERMINATION WILL BE DISABLED
-  >>Do you want to copy IN-LINK-XX-B01:INST to floppy number 1? :          -> (script typed EXIT: "This is a YES/NO question!")
+  >>Do you want to copy IN-LINK-XX-B01:INST to floppy number 1? :          -> (EXIT was typed: "This is a YES/NO question!")
 ```
 
 Module 2 was not run. Module 5 and the final YES/NO question were not answered.
 
 ## 4. Files the install made
 
-Real SINTRAN, boot 242, from the pack's file list before and after (the system's own output and error-log files
+Real SINTRAN, from the pack's file list before and after (the system's own output and error-log files
 left out):
 
 | User | File | Bytes | Pages |
@@ -96,46 +97,36 @@ left out):
 | UTILITY | LINKER-AUTO-BASC:JOB | 1407 | 1 |
 
 All eleven LINKER-AUTO job files are on the pack, though the screen shows only three copy lines before the ESC;
-whether the later files are complete is not measured yet. md5 of each file: not measured yet (the pack is kept,
-see 9). IN-LINK-XX-B01:PROG and :XCOM are not in SYSTEM afterwards.
+whether the later files are complete is not measured yet. md5 of each file: not measured yet. IN-LINK-XX-B01:PROG and :XCOM are not in SYSTEM afterwards.
 
 ## 5. How to check it worked
 
-Not measured yet (no ND Linker run on the boot 242 pack).
+Not measured yet.
 
 ## 6. Real SINTRAN and sintranx
 
-| Step | Real SINTRAN (boot 242) | sintranx m19 | Same? |
+| Step | Real SINTRAN | sintranx | Same? |
 |---|---|---|---|
-| Start, modules 1 | as in 3 | intro, menu, module 1 with the same defaults | SAME as far as recorded |
-| Module 3 | `Subsystem BACKUP-SYSTEM exists.`, the page and object-entry checks, `The environment is OK.` | `BACKUP-SYSTEM is not found`, the page and object-entry checks, then stops at MON 215B (directory/user 000006B, object 5B, `(DOMAIN-USER)LINKAGE-LOAD-H02:LINK`, P=074261): the open-count word of a :LINK file is not measured | DIFFERS: real SINTRAN passes the 215B check |
+| Start, module 1 | as in 3 | intro, menu, module 1 with the same defaults | SAME as far as recorded |
+| Module 3 | `Subsystem BACKUP-SYSTEM exists.`, the page and object-entry checks, `The environment is OK.` | `BACKUP-SYSTEM is not found` (it was not installed), the page and object-entry checks, then stops at monitor call 215B for `(DOMAIN-USER)LINKAGE-LOAD-H02:LINK`: the open-count word of a :LINK file is not known there | DIFFERS |
 | Module 4 | copies (section 4) | not reached | - |
-
-Earlier real-SINTRAN try, boot 195: the installer was never started (the row's `FILE-STATISTICS` without a second
-parameter asked `OUTPUT FILE:` and took the installer's name as the answer); no files made.
 
 ## 7. Known problems
 
-- sintranx: the 215B stop is sintranx's own. ndmonlib does not know the open count of a :LINK file it did not make
-  itself (ndmonlib docs/BUGS.md M48). On real SINTRAN L, 215B's worker DROBJ (segment 006-S3FS, 104037B to 104407B)
-  checks only the directory, user and object indices, then reads the stored 64-byte entry with ROBJE and hands it
-  back; it does not look at the open-file table
+- The stop at monitor call 215B is sintranx's own. On real SINTRAN L, 215B's worker DROBJ (segment 006-S3FS, 104037B
+  to 104407B) checks only the directory, user and object indices, then reads the stored 64-byte entry with ROBJE and
+  hands it back; it does not look at the open-file table
   ([carve page](../../../../tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/215B-GetObjectEntry/README.md),
-  "Index resolve" and "Read the object entry"). Boot 242 confirms real SINTRAN goes past this check. The words
-  215B gave back were not captured in boot 242.
-- Boot 242's own script pressed ESC during module 4 and typed EXIT at a YES/NO question; a clean real-SINTRAN run
-  to module 5 is still to do.
+  "Index resolve" and "Read the object entry").
+- After an ESC during module 4 the installer says that the files may be incomplete: run module 2, then module 4 again.
 
 ## 8. Not measured yet
 
-- A real-SINTRAN run through module 4 without ESC, then module 5; md5 of every file made.
+- A run through module 4 without ESC, then module 5; md5 of every file made.
 - The 32-bit words real SINTRAN's 215B gives back for (DOMAIN-USER)LINKAGE-LOAD-H02:LINK.
 - A test that the installed ND Linker runs.
 
 ## 9. Sources
 
-- WSL `~/mlow-keep/b242-transcript.txt`, `b242-images.txt`, `b242-files-before.txt`, `b242-files-after.txt`,
-  pack `b242-pack/` (boot 242, real SINTRAN; read for this page).
-- WSL `~/mlow-keep/b195-session.log`, `b195-files-diff.txt` (boot 195).
-- new-planc repository, `tools/image/lane2-commands/MLA-ILK.cmds` (header, sintranx m19 result).
-- WSL `~/app-keep/sys-inl3-m19` (sintranx run).
+- norskdata-software-archive `catalog/floppies.json` (the floppy record).
+- The carve page linked in section 7.

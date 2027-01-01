@@ -1,26 +1,21 @@
-# NDDOC Document Archive — Inventory & Findings (TEMPORARY)
+# A Norsk Data document archive: what it holds
 
-> **Status: TEMPORARY WORKING NOTES.** Aggregated from automated analysis of a local Norsk
-> Data document archive (categorized PDFs + metadata). Classification is mostly from
-> **filenames** (descriptive) plus the archive's own `document-category.json` /
-> `categorization-summary.md`; a handful of PDFs were opened to characterize document
-> structure. `[obs]` = observed; `UNVERIFIED` = inferred, not confirmed by opening the file.
-> Read-only analysis; nothing was modified.
+An overview of a private collection of scanned Norsk Data documents, used here as evidence for the document numbers
+and for what a software release consists of. The collection is not in this repository. Most of the sorting is from
+**file names** and the archive's own category list; a few PDFs were opened. `[obs]` = seen; `UNVERIFIED` = a
+conclusion from the name only.
 
 ---
 
 ## 1. Archive shape
 
-- `ND/` — PDFs pre-sorted into folders by **ND subject code** (01–99 + `uncategorized`), with
-  `document-category.json`, `categorization-summary.md`, `document-description.md`.
-  Summary reports **722 files processed**.
+- `ND/` — PDFs pre-sorted into folders by **ND subject code** (01–99 + `uncategorized`), **722 files**.
 - `Other/` — ~430 mixed PDFs (ND + third-party), unsorted.
-- `html/`, `txt/` — OCR/converted renditions.
 
 > Many files are **duplicate OCR variants** of one document (`-Gandalf-OCR`, `-Tingo`,
 > `-Tingo-OCR`, `-Adobe-OCR`, `_ocr`, `-Bitsavers`). Distinct document count ≪ file count.
 
-## 2. Subject-code population (from `categorization-summary.md` + folder listings)
+## 2. Subject codes and number of documents
 
 | Group | Code | Subject | Docs | Note |
 |-------|------|---------|------|------|
@@ -29,7 +24,7 @@
 | HW | 05 | NORD-50/ND-500/ND-5000 CPUs | 23 | |
 | HW | 06 | NORD-10/ND-100/110/120 CPUs | 61 | incl. ND-120, BUTTERFLY-110 |
 | HW | 07 | NORD-12 | 1 | |
-| HW | 10 | MPM hardware *(per metadata)* | 44 | **actually** NORD Software Library + test programs + subsystem packages (mislabeled) [obs] |
+| HW | 10 | MPM hardware *(per metadata)* | 44 | holds NORD Software Library sheets, test programs and subsystem packages, not MPM hardware [obs] |
 | HW | 11 | Data storage equipment | 26 | disk/floppy controllers |
 | HW | 12 | I/O interfaces | 46 | incl. HDLC, SCSI, Ethernet, ND-120 internals |
 | HW | 13 | Misc hardware | 11 | incl. `ND-13.028.1 Site preparation` |
@@ -64,16 +59,15 @@ File Manager 60.215, TPS 60.105/111); comms (NORDNET 60.081, SCANNET 60.087, COS
 60.137, PED 60.121/148, QED 60.031, User Environment 60.194/261/860320); other (NORD-OPS 60.026,
 TSS 60.039, BACKUP 60.250, ABM 60.203, NDIX 860328).
 
-## 4. Installation / OS-relevant document sources (priority)
+## 4. Documents about installation and the operating system
 - **SINTRAN III Release Information series** (folder 60): `ND-60.230.01` J · `ND-60.230.2`/`ND-60230-5` K · `ND-860230-6` L · `ND-860230-7A` M · `ND-860230-8` N. *(Contain version load/upgrade procedures.)*
 - **Folder 30** (operating/diagnostic/maintenance): `ND-30.003.x` SINTRAN III System Supervisor (rev 04/05/06/06A/007), `ND-30.053.01 How to order it`, `ND-30.049.1 Tuning Guide`, Satellite/Butterfly **Installation** guides, `ND-30.005.x`/`ND-830005-x` Test Program Descriptions, hardware maintenance manuals, `ND-30.040.x TELEFIX`.
 - **Folder 20**: `ND-820023-1 SINTRAN III-VSX System Documentation`, `ND-820026.1 DOMINO/NUCLEUS Software Guide`.
 - **Folder 13**: `ND-13.028.1 Site preparation`.
 - **`Other/`**: `211024C SINTRAN III Configuration program`, `ND-891092 How to install WinLink`, the Pascal release package (see §5).
 
-## 5. The ND "Software Library" 4-part release package  ← KEY for the catalog
-Found complete for **ND-10076J PASCAL for ND-100** in `Other/` (date-prefixed
-`YYYYMMDD_ND-…`). A standard ND software release comes as **four documents** [obs, PDFs opened]:
+## 5. The ND "Software Library" 4-part release package
+Found complete for **ND-10076J PASCAL for ND-100** in `Other/`. A standard ND software release comes as **four documents** [obs, PDFs opened]:
 
 1. **Program Description** — a *one-page form* "NORSK DATA A/S — NORD SOFTWARE LIBRARY /
    PROGRAM DESCRIPTION". Fields: PRODUCT (name, ND-number, category, source ND-number), ISSUED
@@ -85,27 +79,26 @@ Found complete for **ND-10076J PASCAL for ND-100** in `Other/` (date-prefixed
    (required files), **2 INSTALLATION PROCEDURE** with numbered steps using **real SINTRAN
    commands**, **branched per OS version**: SINTRAN **H** uses `§NRL` / `*IMAGE-FILE` / `*SIZE` /
    `*LOAD` / `*DUMP` / `§DUMP-REENTRANT`; SINTRAN **I+** uses `§DUMP-PROGRAM-REENTRANT`. Ends
-   "The installation is now complete." **← the actual install instructions live here.**
+   "The installation is now complete." **This is where the install instructions are.**
 3. **Diskette** — "NORD SOFTWARE LIBRARY DISKETTE": floppy contents manifest (Directory Name =
    `ND-10076J`, SINTRAN file table: num, name, type, access RWACD, pages, bytes).
 4. **Revision Log** — change history.
 
-> This 4-part structure is the model our [VERSION-TEMPLATE](../_templates/VERSION-TEMPLATE.md)
-> should map onto: PD-sheet → identity/description; Installation → procedure; Diskette → media.
+> The [VERSION-TEMPLATE](../_templates/VERSION-TEMPLATE.md) of this catalogue follows the four parts: PD-sheet → identity/description; Installation → procedure; Diskette → media.
 > The version-branched commands (`DUMP-REENTRANT` H vs `DUMP-PROGRAM-REENTRANT` I+) **match** the
 > reentrant-load patterns in [../../OS/research/HDD-IMAGE-FINDINGS.md](../../OS/research/HDD-IMAGE-FINDINGS.md) §7.
 
-## 6. Numbering-format evidence (feeds the numbering reference)
+## 6. Number formats seen
 Three families seen across the archive [obs]:
 - **Old dotted** `ND-xx.yyy.zz` (xx=subject code) — dominant pre-1988.
 - **Post-Sept-1988** `ND-8xxyyy.zz` — the "8" + collapsed dot. Confirmed examples:
   `30.003`→`ND-830005/830008`, `20.x`→`ND-820023/820026/820059`, `05.x`→`ND-805013`,
   `14.x`→`ND-814009`, `99.x`→`ND-899159`, plus `ND-860230`, `ND-868208`, `ND-880001`,
-  `ND-891092`. **This confirms `document-description.md`'s rule** (see numbering reference).
+  `ND-891092`. See the [numbering reference](../../ND-NUMBERING-REFERENCE.md).
 - **Product/article numbers** `ND-10076J`, `210079N`, `211024C` (6-digit + version letter) — a
   *separate* scheme from the documentation number.
 
-Empirical confirmation that codes **62, 65, 68, 80** are real (folders populated with real docs);
+Codes **62, 65, 68, 80** are in use (there are documents with them);
 **61, 67, 23** defined but empty in this archive.
 
 ## 7. `Other/` classification (≈430 PDFs)
@@ -113,17 +106,12 @@ Empirical confirmation that codes **62, 65, 68, 80** are real (folders populated
 - ND hardware/CPU docs (~70): NORD-1/2B/10/12/20/50, ND-100/110/500, microcode, `ND-B1*`/`ND-B2*` board sheets (~33, UNVERIFIED).
 - ND service/news (~75): Service Handbooks `ND-NDSHxx`, `ECO-ND-100-xxx` (9), `ND-SIDxxx` (~25), CSI, ND-News/ND-Nytt, MODUS, NOCUS, price lists.
 - SINTRAN/TSS/source (~25): VSX program listings, NORD TSS manuals, NORD-OPS, NORD-5 assembler.
-- **Third-party (~150):** AMD 2900 family, TTL/UART datasheets, CDC/Seagate/Micropolis/Tandberg drives & terminals, ANSI/ECMA/X.21 standards, textbooks. *(Not ND — exclude from ND catalog.)*
+- **Third-party (~150):** AMD 2900 family, TTL/UART datasheets, CDC/Seagate/Micropolis/Tandberg drives & terminals, ANSI/ECMA/X.21 standards, textbooks. *(Not ND.)*
 - Ambiguous (~25): generic names (`out.pdf`, `binder-1.pdf`, `DELILAH*`, `Part-1..8`).
 
-**Merge candidates** (ND docs in `Other/` with clear IDs): all `210xxx`/`10xxx` software manuals,
-`ND-SIDxxx`, `ND-NDSHxx`, `ECO-ND-100-xxx`, the Pascal release package, VSX listings.
+## 8. Not known
 
-## 8. Open items
-- [ ] De-duplicate OCR variants when building any definitive index.
-- [ ] Open representative `ND-B1*`/`ND-B2*` to confirm they are ND board drawings.
-- [ ] Body chapters (not front matter) hold install steps in manuals — extract per product as needed.
-- [ ] Reconcile folder-10 mislabel ("MPM hardware" vs actual Software-Library content).
+- Whether the `ND-B1*`/`ND-B2*` files are ND board drawings (not opened).
 
 ---
 **Parent:** [../README.md](../README.md) · related: [../../ND-NUMBERING-REFERENCE.md](../../ND-NUMBERING-REFERENCE.md)

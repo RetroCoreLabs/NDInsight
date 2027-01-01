@@ -58,26 +58,27 @@ reference. These are *document* subject codes, applied here per product as an ap
 
 ## Installed from floppy for a test
 
-Every product installed from its floppy for a test (on real SINTRAN III booted on nd100x, and/or on
-sintranx) has a record `INSTALL-FROM-FLOPPY.md` in its version folder, on the template
+Every product installed from its floppy for a test (on real SINTRAN III running on the
+nd100x emulator, and/or on sintranx, a program that runs SINTRAN programs on a PC) has a record `INSTALL-FROM-FLOPPY.md` in its version folder, on the template
 [`_templates/FLOPPY-INSTALL-TEMPLATE.md`](_templates/FLOPPY-INSTALL-TEMPLATE.md): the floppy and its
 catalogue md5, what was typed and every answer, the files made, how it was checked, real SINTRAN
-against sintranx, bugs, and what is not measured yet.
+against sintranx, known problems, and what is not measured yet.
 
 | Product | Version | Floppy | Real SINTRAN | sintranx | Record |
 |---|---|---|---|---|---|
-| FORTRAN-500 (ND-210190) | K02 | 210190K02-XX-01D | installed, compiles | m19: stops at the environment check | [record](ND-210190/ND-210190K02/INSTALL-FROM-FLOPPY.md) |
-| User Environment (ND-210518) | C03 | 210518C03-SW-01D, -XX-01D, -XX-02D | installed, profile server runs | stops at MON 317B (before m19) | [record](ND-210518/ND-210518C03/INSTALL-FROM-FLOPPY.md) |
-| User Environment (ND-210518) | C02 | 210518C02-EN-01D | not run yet | m19: stops at MON 244B on the entered floppy | [record](ND-210518/ND-210518C02/INSTALL-FROM-FLOPPY.md) |
-| ND-Ada (ND-10745) | A00 | 10745A00-XX-01D, -XX-02D | installed, compiles | m19: stops before copying | [record](ND-10745/ND-10745A00/INSTALL-FROM-FLOPPY.md) |
-| ND Linker (ND-211224) | B01 | 211224B01-XX-01D | boot 242: modules 1, 3 pass, files copied, run ended by ESC | stops at MON 215B | [record](ND-211224/ND-211224B01/INSTALL-FROM-FLOPPY.md) |
-| Linkage-Loader (ND-210319) | H02 | 210319H02-XX-01D | installed earlier (walkthrough page); boots 255, 262 ran all modules | m19: stops at MON 215B in module 3 | [record](ND-210319/ND-210319H02/INSTALL-FROM-FLOPPY.md) |
-| Backup-System (ND-210337) | I05 | 210337I05-XX-01D | installed, DMA-Server segment made (boot 244) | m21: installs; its mode job stops in RT-LOADER (SET-SEGMENT-FILE) | [record](ND-210337/ND-210337I05/INSTALL-FROM-FLOPPY.md) |
+| FORTRAN-500 (ND-210190) | K02 | 210190K02-XX-01D | installed, compiles | stops at the environment check (the Linkage-Loader and Backup-System were not installed) | [record](ND-210190/ND-210190K02/INSTALL-FROM-FLOPPY.md) |
+| User Environment (ND-210518) | C03 | 210518C03-SW-01D, -XX-01D, -XX-02D | installed, profile server runs | stops at MON 317B | [record](ND-210518/ND-210518C03/INSTALL-FROM-FLOPPY.md) |
+| User Environment (ND-210518) | C02 | 210518C02-EN-01D | not run yet | stops at MON 244B on the entered floppy | [record](ND-210518/ND-210518C02/INSTALL-FROM-FLOPPY.md) |
+| ND-Ada (ND-10745) | A00 | 10745A00-XX-01D, -XX-02D | installed, compiles | stops before copying | [record](ND-10745/ND-10745A00/INSTALL-FROM-FLOPPY.md) |
+| ND Linker (ND-211224) | B01 | 211224B01-XX-01D | modules 1 and 3 pass, files copied, run ended by ESC | stops at MON 215B | [record](ND-211224/ND-211224B01/INSTALL-FROM-FLOPPY.md) |
+| Linkage-Loader (ND-210319) | H02 | 210319H02-XX-01D | all five modules run; check what module 4 copied | stops at MON 215B in module 3 | [record](ND-210319/ND-210319H02/INSTALL-FROM-FLOPPY.md) |
+| Backup-System (ND-210337) | I05 | 210337I05-XX-01D | installed, DMA-Server segment made | installs; its mode job stops in RT-LOADER (SET-SEGMENT-FILE) | [record](ND-210337/ND-210337I05/INSTALL-FROM-FLOPPY.md) |
 | NOTIS-WP UE error messages (ND-210079) | N08 | 210079N08-SW-02D | installed (UE-ERMSG-SW-C:ERR) | runs; two error lines missing | [record](ND-10079/ND-210079N08/INSTALL-FROM-FLOPPY.md) |
-| NOTIS-DS for ND-100 (ND-210691) | D04 | 210691D04-XX-01D, -XX-02D, -NO-01D | installed (boot 389) | m31: installed, the same as real (run sds32) | [record](ND-210691/ND-210691D04/INSTALL-FROM-FLOPPY.md) |
+| NOTIS-DS for ND-100 (ND-210691) | D04 | 210691D04-XX-01D, -XX-02D, -NO-01D | installed | installed, the same as real | [record](ND-210691/ND-210691D04/INSTALL-FROM-FLOPPY.md) |
 | COBOL (ND-210177) | J02 | 210177J02-XX-01D | the floppy cannot be entered (`OUTSIDE DEVICE LIMITS`) | does not start | [record](ND-210177/ND-210177J02/INSTALL-FROM-FLOPPY.md) |
-| COBOL for ND-100 (ND-10176) | A | ND-10176A-PART1, -PART3 | not run yet | m21: copied, compiles, links, runs | [record](ND-10176/ND-10176A/INSTALL-FROM-FLOPPY.md) |
-| FORTRAN-100 (ND-10191) | A | ND-10191A-PART1, -PART3 | not run yet | m21: copied, compiles, links, runs | [record](ND-10191/ND-10191A/INSTALL-FROM-FLOPPY.md) |
+| NOTIS-RP (ND-211065) | C02 | 211065C02-EN-01D | installed | stops at MON 244B on the entered floppy | [record](ND-211065/ND-211065C02/INSTALL-FROM-FLOPPY.md) |
+| COBOL for ND-100 (ND-10176) | A | ND-10176A-PART1, -PART3 | not run yet | copied, compiles, links, runs | [record](ND-10176/ND-10176A/INSTALL-FROM-FLOPPY.md) |
+| FORTRAN-100 (ND-10191) | A | ND-10191A-PART1, -PART3 | not run yet | copied, compiles, links, runs | [record](ND-10191/ND-10191A/INSTALL-FROM-FLOPPY.md) |
 
 Installs done earlier and written up in other shapes: COBOL-85 K01 in
 [ND-210177/TOOLCHAIN.md](ND-210177/TOOLCHAIN.md), Linkage-Loader H02 and Backup-System I04 in

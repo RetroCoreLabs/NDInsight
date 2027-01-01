@@ -6,12 +6,12 @@ cannot issue `MON 200` itself, so LOC-XMSG asks the kernel to execute each XMSG 
 posting an **activation element** on the MBOXH queue in shared card DRAM, then reading the kernel's
 reply back out of that same element's parameter block.
 
-This is the exact mechanism the RetroCore HLE reproduces (`...\NDBUS\Xmsg\XmsgClient` +
-`MboxhTransport`). This doc records the protocol from the reverse-engineering corpus so the C# client
-mirrors real behavior rather than replaying captured bytes.
+This page records the protocol, read from the ND-100 kernel source and the card firmware. A program
+that takes the place of the card (an emulator that does not run the 68000 firmware) has to behave the
+same way towards the kernel.
 
-Tag convention: **[V]** verified (NPL source / disassembly / symbol file, cited); **[U]** unverified /
-inferred; **[E]** empirical (observed in a live HLE/oracle run, mechanism may be unconfirmed).
+Tag convention: **[V]** verified (NPL source / disassembly / symbol file, cited); **[I]** inferred;
+**[U]** unverified; **[E]** seen on an emulator, the mechanism may be unconfirmed.
 
 Provenance of the name: PLANC module headers embedded in the image include `LOC-XMSG` (Apr-Aug 1986),
 alongside `NCOM`, `HDLC-DR`, `ASYN-DR`, `MAIN`, `M-MANAG`, `PHLS-GEN`, `RT-CLOCK`, `SHORTLIB`
@@ -66,9 +66,9 @@ FORMAT TO NORD 4 WORD FORMAT" (`XMMC`, NPL lines 336-339). [V]
 3. issues `XFWDF` (34, "define wake-up context", drivers only) registering `PIWKF` as the wake routine,
 4. writes the **kernel-returned XT block back into `NXXTB`**.
 
-Consequence for the C# client: the first call is virgin (NXXTB = 0); the "established" NXXTB value on
-later calls is the **kernel-assigned XT handle** - the client should **read it back from `NXXTB` after
-the virgin call**, not hard-code it. (Our capture happened to show `0x1003`.) [V]
+Consequence for a client: the first call is virgin (NXXTB = 0); the "established" NXXTB value on
+later calls is the **kernel-assigned XT handle** - the client must **read it back from `NXXTB` after
+the virgin call**, not hard-code it. (One captured run showed `0x1003`.) [V]
 
 ### 1.4 Doorbells
 
@@ -79,7 +79,7 @@ the virgin call**, not hard-code it. (Our capture happened to show `0x1003`.) [V
   `PIWKF` line 241). On the card this arrives as **MC68901 MFP GPIP-I6 -> vector 0x4E ->
   `nd_host_interrupt_handler` @ `0x250E`**, a scanner over 8 flag words at `nd_channel_flags 0x0B56`.
   The separate OPCOM/START doorbell (`PWCR = 11B`) arrives as 68K IPL-6 autovector `0x1E` @ `0x78 ->
-  0x1B00`. [V] (`ND_EthernetII_68000_Firmware_COMPLETE.md`, `...\COSMOS-RE\ENNS0-Startup-RE-2026-07-23\FIRST-SUPERKICK-BRIDGE-DECODE-2026-07-23.md`)
+  0x1B00`. [V] (`ND_EthernetII_68000_Firmware_COMPLETE.md`, `SINTRAN/XMSG/DOC/COSMOS-RE/ENNS0-Startup-RE-2026-07-23/FIRST-SUPERKICK-BRIDGE-DECODE-2026-07-23.md`)
 
 ---
 
@@ -117,7 +117,7 @@ not running". [V]
 
 ---
 
-## 4. Where the reply lands (the critical fact for an adaptive client) [V]
+## 4. Where the reply lands [V]
 
 The kernel writes the returned registers **back into the PIOC parameter block in place** - NOT a separate
 return area. `PISAC` ("SAVE CURRENT XMSG CONTEXT TO PIOC ... PARAMETER BLOCK", NPL lines 280-290):
@@ -136,14 +136,13 @@ the bank (`-1=:PIXLB`) and, for a crashed XMSG (`XEIXT`/`XENRU`), zeroes `NXXTB`
 **So the reply the client reads is: ISTAT = param word P0.w0 (byte `NXPAR+0`), A = `NXPAR+2`,
 D = `NXPAR+4`, X = `NXPAR+6`.** ISTAT: positive/zero = success, negative = XE* error; for calls sent to
 XROUT the status byte is overwritten with the `XR*` return (0 = OK, else e.g. `XRUNN`/`XRTRA`)
-([V] `../../../../../SINTRAN/XMSG/DOC/XMSG-API.md` sec 1 + sec 4.1). This confirms the RetroCore
-`MboxhTransport` reply-read (offsets P0/P2) is correct.
+([V] `../../../../../SINTRAN/XMSG/DOC/XMSG-API.md` sec 1 + sec 4.1).
 
 ---
 
 ## 5. The PIOCOS coroutine model (concurrency shape) [V]
 
-Decoded in `...\COSMOS-RE\ENNS0-Startup-RE-2026-07-23\FIRST-SUPERKICK-BRIDGE-DECODE-2026-07-23.md`:
+Decoded in `SINTRAN/XMSG/DOC/COSMOS-RE/ENNS0-Startup-RE-2026-07-23/FIRST-SUPERKICK-BRIDGE-DECODE-2026-07-23.md`:
 
 - **Scheduler main loop @ `0x2CB6`.** List-head table `0x0B06` = 16 longword priority heads. Per node,
   status byte at slot+23: a node RUNS when **bit1 is CLEAR** (`btst #1,(23,A1)` @ `0x2CD4`; blocked =
@@ -158,13 +157,13 @@ Decoded in `...\COSMOS-RE\ENNS0-Startup-RE-2026-07-23\FIRST-SUPERKICK-BRIDGE-DEC
   the block bit -> `jsr 0x2192` reschedule). **There is no `bset #1,(23,An)` anywhere** (block polarity
   is: set = blocked, cleared to run).
 
-This is why the C# runtime, IF built, maps cleanly onto `async`/`await`: `jmp (A5)` yield == `await`;
-the block bit == an incomplete `Task`; the unblock sites == completing it. (See the deferred runtime
-plan in `RetroCore ...\EthernetII\ETHII-68K-RTOS-RE-PLAN.md` section 2b.)
+In terms of a modern language this is `async`/`await`: the `jmp (A5)` yield is an `await`, the block bit
+is an incomplete task, and the unblock sites complete it. The concurrency only matters when inbound
+delivery must interleave with an outstanding call.
 
 ---
 
-## 6. Card -> host RT wake: the "superkick" ring (for completeness) [V]
+## 6. Card -> host RT wake: the "superkick" ring [V]
 
 Separate from MBOXH: when the message layer has a completion to deliver to an ND-100 RT program (e.g.
 ENNS0), LOC-XMSG's producer `0xEAA6` writes a ring entry and rings `0xEF0180` (INT12). Ring header at
@@ -176,67 +175,52 @@ interrupt. [V] The firmware header geometry matches PISUPER byte-for-byte.
 
 ---
 
-## 7. `*XM-ENNS0` registration - RESOLVED [V]
+## 7. `*XM-ENNS0` registration [V]
 
-> **RESOLVED 2026-07-26 (Ghidra decode).** The card does NOT create the global XROUT name. It builds
-> "*XM-ENNS0" in a RAM buffer (name string @ `0x2D282`, builder coroutine @ `0xCCE4`, RAM buffer
-> @ `0x1E210`, appends its node id with `add.b`) and registers it **locally on the card** via
-> `XMSGIOCGAT @0xBD32` (`move.w #0x19,D0; TRAP #2` = PIOCOS supervisor fn 25) - **not** an XROUT wire
-> request. A whole-image sweep found ZERO XROUT create service bytes (XSNAM 0x42 / XSCRS 0x50 /
-> XSDRN 0x49) and ZERO resolve bytes (XSGMG 0x47 / XSGIN 0x52) in any code send path, and no
-> `FF 09`-prefixed wire descriptor. The card's XMSG sends (`XMPFSND @0x10AE6`, `XMPROUT @0x10666`) carry
-> no service byte - it is application data a caller supplies, and no caller supplies a create byte for
-> this name. `PORTNAME @0xE8F4` / `PONAREGIST @0xED10` touch only the LOCAL PIOCOS port directory. [V]
->
-> **So the corpus is right:** the global `*XM-ENNS0` is created **host-side** by SINTRAN XMSG in
-> response to the card's registration, not by the card. Our HLE result reconciles: replaying the card's
-> registration conversation drove the *host* to create the name, which is why "Unknown name" cleared.
-> The correlation was real but indirect - the create service byte is emitted host-side (outside this 68K
-> image, so not byte-verifiable here). [V card side / I host trigger]
->
-> Key addresses: name `0x2D282`; builder `0xCCE4` (trampoline `0xCCC4`); RAM buf `0x1E210`; copy helper
-> `0x13286`; local registration `XMSGIOCGAT 0xBD32` (`D0=0x19, TRAP #2`); relay `0xBD94`.
+**The card does NOT create the global XROUT name.** It builds "*XM-ENNS0" in a RAM buffer (name string
+@ `0x2D282`, builder coroutine @ `0xCCE4`, RAM buffer @ `0x1E210`, appends its node id with `add.b`) and
+registers it **locally on the card** via `XMSGIOCGAT @0xBD32` (`move.w #0x19,D0; TRAP #2` = PIOCOS
+supervisor fn 25) - **not** an XROUT wire request. A whole-image sweep found ZERO XROUT create service
+bytes (XSNAM 0x42 / XSCRS 0x50 / XSDRN 0x49) and ZERO resolve bytes (XSGMG 0x47 / XSGIN 0x52) in any
+code send path, and no `FF 09`-prefixed wire descriptor. The card's XMSG sends (`XMPFSND @0x10AE6`,
+`XMPROUT @0x10666`) carry no service byte - it is application data a caller supplies, and no caller
+supplies a create byte for this name. `PORTNAME @0xE8F4` / `PONAREGIST @0xED10` touch only the LOCAL
+PIOCOS port directory. [V]
 
-### Original tension (kept for context) [V corpus vs E replay]
+Key addresses: name `0x2D282`; builder `0xCCE4` (trampoline `0xCCC4`); RAM buf `0x1E210`; copy helper
+`0x13286`; local registration `XMSGIOCGAT 0xBD32` (`D0=0x19, TRAP #2`); relay `0xBD94`.
 
-The corpus is clear that the **name is created host-side, not by the card**: [V]
+**The global name is created on the ND-100 side.** [V]
+
 - ENNS0's entire verified XMSG footprint is `XFDUM` + `XFDCT` + driver-port setup
   `XFOPN`/`XFWDF`/`XFDBK` - it issues **no** `XSNAM`/`XSCRS`
-  (`...\ENNS0-Startup-RE-2026-07-23\ENNS0-XROUT-UNKNOWN-NAME-ROOTCAUSE-2026-07-23.md` sec 1c).
+  (`SINTRAN/XMSG/DOC/COSMOS-RE/ENNS0-Startup-RE-2026-07-23/ENNS0-XROUT-UNKNOWN-NAME-ROOTCAUSE-2026-07-23.md` sec 1c).
 - `START-NETWORK-SERVER` (handler `0o50722`) builds an XROUT letter for `*XM-ENNS0` and loads
   `XSNET=85` (start gateway) - it **resolves/starts an already-defined name; it does not create it**
-  (`...\XMSG-COMMAND-START-NETWORK-SERVER-DECODE-2026-07-23.md` sec 3).
+  (`XMSG-COMMAND-START-NETWORK-SERVER-DECODE-2026-07-23.md` sec 3, same folder).
 - The XROUT name table is populated only by kernel inserter `YNNAM @0o17710` via `XSNAM/XSCRS/XSDRN`,
   each gated by a defined local system number (`XRNLS=27` otherwise, needs `XSDLO=83` first). Per the
   ND-210580 recipe, the site **XMSG-STARTUP** mode file does the `*XM-<server>` creation +
   local-system definition BEFORE `START-NETWORK-SERVER`. A `getMagic(*XM-ENNS0)` miss returns
-  `XRUNN=2` "Unknown name". [V]
+  `XRUNN=2` "Unknown name".
 
-**Tension with our HLE result [E]:** in the RetroCore HLE, "Unknown name" disappeared only after the
-card's replayed burst-1 conversation (which included `XFWRI "*XM-ENNS0"` + `XFSND` to port 0). The
-corpus says the card does not create the name. These are not yet reconciled. Possible resolutions to
-test (do not assert until pinned): (a) the disk image's XMSG-STARTUP already defines `*XM-ENNS0` and the
-real gate was card presence/`XSNET`, not name creation; (b) the burst-1 `XFSND`-to-port-0 does something
-other than name creation and the correlation is incidental. RESOLVE by tracing the XROUT service byte on
-the burst-1 `XFSND` and checking the image's XMSG-STARTUP file. [OPEN]
-
-**Concrete Ghidra targets (from the symbol table, section 8a):** the card's local postbox names are
-registered by `PONAREGIST @0xED10` (PIOCOS port directory) - this is NOT the XROUT global name. The
-global-name traffic goes through `PROCESSXRO @0xCD4A` (process XROUT) and the gateway `XGATEVIAPO
-@0x1E16C` / `XMSGIOCGAT @0xBD32`. Decode those to see whether the card ever asks XROUT to CREATE
-`*XM-ENNS0` (XSNAM/XSCRS) or only to resolve/route it - that settles the tension directly.
+**What makes the ND-100 create the name is inferred, not proved.** On the RetroCore emulator "Unknown
+name" disappeared only after the card's registration conversation (which includes `XFWRI "*XM-ENNS0"`
+and `XFSND` to port 0) had been played to the kernel [E]. That fits with SINTRAN XMSG creating the name
+in response to the card's registration [I]. The create service byte is sent outside this 68000 image, so
+it cannot be checked in the firmware.
 
 ---
 
-## 8. The trace / XRTRA failure - RESOLVED at the RE level [V]
+## 8. The XROUT trace: the card is the server [V]
 
-**Observed [E]:** the HLE fixed-replay run produced, on the console,
-`XMSG Routing/Naming error: Trace already active` (XROUT `XRTRA=20`); the working oracle reached
-"ENNS0 started, sysid 9800" with no such error.
+If the registration conversation is played to the kernel a second time, the console prints
+`XMSG Routing/Naming error: Trace already active` (XROUT `XRTRA=20`). A correct start ends with
+"ENNS0 started, sysid 9800" and no such error. [E] (seen on the RetroCore emulator)
 
-**Decoded [V] (Ghidra, 2026-07-26):** `PROCESSXRO @0xCD4A` is a coroutine trampoline (sets up an RT
-context, `jsr 0xbe84`, `jmp (A5)` back to the scheduler) - it builds/sends no XROUT request itself. The
-decisive facts from an exhaustive decode + constant search:
+`PROCESSXRO @0xCD4A` is a coroutine trampoline (sets up an RT context, `jsr 0xbe84`, `jmp (A5)` back to
+the scheduler) - it builds/sends no XROUT request itself. From a full decode and constant search of the
+image:
 
 - **The card firmware is the XROUT trace SERVER - it PRODUCES XRTRA, it never consumes it.** The only
   occurrences of XRTRA/XRTRP/XRNTR in the whole image are *stores into a reply status field*, e.g.
@@ -245,27 +229,20 @@ decisive facts from an exhaustive decode + constant search:
 - The card owns the **active-trace list** (head global `0x1A2BC`, mutated at `0x9058`/`0xA224`/`0xA92A`
   via `jsr 0x134E6`) and the capture buffer **`POCSTRACEB @0x2AB5E`** (read at `0xB344`, guarded by
   `tst.l (0x1A2BC); beq skip` = "no active trace -> skip capture").
-- **Exhaustive search: ZERO `cmp`/`cmpi` against 0x4D/0x4F (XSTIN/XSTDC as a *sent* service) and ZERO
-  against 0x14/0x13/0x15 (XRTRA/XRNTR/XRTRP as a *returned* status).** So the card never sends a
-  trace-arm and never reads an XRTRA reply. **There is NO card-side "tolerate XRTRA" branch to mirror.**
+- **ZERO `cmp`/`cmpi` against 0x4D/0x4F (XSTIN/XSTDC as a *sent* service) and ZERO against
+  0x14/0x13/0x15 (XRTRA/XRNTR/XRTRP as a *returned* status).** So the card never sends a trace-arm and
+  never reads an XRTRA reply. There is no branch in the card that tolerates XRTRA.
 
-**Correction to this doc's earlier framing:** the notion (implied in section 5) that the real card reads
-each XROUT reply and branches on the trace state is WRONG *for the trace specifically*. The card reads
-replies for ordinary results (XFOPN port, XFGET buffer), but trace is something done TO the card by an
-XROUT client, not something the card requests.
+The card does read replies for ordinary results (XFOPN port, XFGET buffer). Trace is something done TO
+the card by an XROUT client, not something the card requests.
 
 **Mechanism [V/I]:** the trace-init is issued exactly ONCE by the ND-100 XROUT client (XMSG-COMMAND /
-XROUT), on an empty card trace-list -> clean arm, no error. Byte-for-byte replay re-drives the arm ->
-the list `0x1A2BC` already holds the trace -> the card's server coroutine returns `XRTRA=20`.
+XROUT), on an empty card trace-list, which arms the trace without error. Arming it again while the list
+`0x1A2BC` already holds the trace makes the card's server coroutine return `XRTRA=20`. A client must
+therefore arm the trace **once**, or treat an `XRTRA` reply as "already armed" and continue.
 
-**Fix (client/replay-side, unambiguous):** arm the trace **once**, or **treat an `XRTRA` reply as benign
-(already armed) and continue** rather than aborting. There is nothing to reproduce from firmware - it is
-the error's *source*, not its handler.
-
-**Residual (live-trace, not firmware RE):** pin exactly which party+call in our HLE flow re-drives the
-arm - the ND-100 XMSG-COMMAND `START-NETWORK-SERVER` path (does it send `XSTIN`/`XSTDC`?) vs a burst-2
-step our replay re-issues. Capture the MON 200B service byte on each XROUT `XFSND` in a live run. This is
-an implementation/live-trace question, so it is deferred with the rest of the wiring.
+Which ND-100 call sends the arm is not known: whether the XMSG-COMMAND `START-NETWORK-SERVER` path sends
+`XSTIN`/`XSTDC` has not been measured.
 
 Firmware anchors: XRTRA emitter coroutine `0x720C` (`move.w #0x14,(0x14,A0)` @ `0x721C`); XRTRP `0x7266`
 (@ `0x727C`); sibling pair `0x748D`/`0x74E5`; active-trace list head `0x1A2BC`
@@ -308,37 +285,32 @@ XFDBK/XFWDF are kernel-issued on the virgin element (section 1.3), never called 
 `PORTCONNEC` 0xE940, `PORTRECEIV` 0xE994, `PORTSEND` 0xEAA6 (= the superkick producer, section 6),
 `PONAREGIST` (postbox name register) 0xED10, `PONALOOKUP` 0xEE48, `POMSGETMES` 0xEF68.
 
-**PIOCOS kernel (for the deferred runtime plan):** `PIOCOS` 0x1222E, scheduler `POSP*`/`POSI*`
+**PIOCOS kernel:** `PIOCOS` 0x1222E, scheduler `POSP*`/`POSI*`
 (start/stop/append/remove/getnext), monitor `POMNPROCES` 0x7BA2 / `POMNREPORT` 0x11F78, locks
 `POLKLOCK` 0x12168 / `POLKUNLOCK` 0x12212, `POWAITFORL` 0xE6B0, `PIUSERMAIN`/`AUTO_START` 0x7E0E.
 
-## 8b. ENNS0 server-response ALGORITHM (for dynamic reimplementation) [V]
+## 8b. ENNS0 server-response algorithm [V]
 
-Decoded from `POCSPROCES @0xE380` (server coroutine) + the LOC-XMSG helpers (2026-07-26). This is the
-logic to reimplement in C# - **no captured bytes, no hardcoded handles**.
+Decoded from `POCSPROCES @0xE380` (server coroutine) + the LOC-XMSG helpers.
 
 - **Server loop `POCSPROCES @0xE380`**: PLANC coroutine (frame `A6=0x1D290`, dispatch `A5=0x135A8`).
   Inits subsystems, then a main event-dispatch loop @ `0xE52E`: reads pending flags `0x1E1CA`, else
   waits for an event (`jsr 0x1222E`, state `0xA`), bit-decodes it, and routes to sub-handlers. The XMSG
   request arrives as an event; the conversation is run by the wrappers below.
-- **Handle provenance (the crux):** the message handle is **BORN as the return of `XFRRE`**
+- **Handle provenance :** the message handle is **BORN as the return of `XFRRE`**
   (`XMPFRRE @0x10C4C`): after `trap #2` the kernel writes back status + **handle** (card-internal result
   words `(0x4c)/(0x4e)` -> stored `(0x2c,A6)`). `XMPFMST @0x10E32` and `XMPFSCM @0x10EAA` take that
-  handle as an **input** argument. **So call XFRRE and use its returned handle - never replay a value.**
+  handle as an **input** argument. **A client must call XFRRE and use the handle it returns.**
 - **Identity / "sysid":** the constant `0x2648` (9800) does **not** exist in the firmware. The reply
   carries the runtime value in global `0x1E21A` (written @ `0xBDD2` from an earlier XMSG identity call
-  `XMSGIOCGAT`; read @ `0xC1A6` into the reply's type-0xc descriptor). Reimplement as: echo the identity
-  the XMSG layer hands us (low16 of the connection identity), do not hardcode 9800. [V write/read; I which
+  `XMSGIOCGAT`; read @ `0xC1A6` into the reply's type-0xc descriptor). A client echoes the identity
+  the XMSG layer hands it (low16 of the connection identity). [V write/read; I which
   printed field]
 - **Reply build `maybe_build_xrout_message @0xBFF8`:** assembles a descriptor array (each entry 12 bytes)
   then sends via multicall header `(0x8a)=0x24 fn`, `(0x90)=count`, `(0x92)=&array`, `d0=0x19`,
   `trap #2`.
 
-  **CORRECTED 2026-08-10 from a full disassembly of the builder** - the earlier list below was
-  incomplete and mis-named one type. It read "type 6 `{len, subcode, ptr}`, type 7 `{handle, 0,
-  ptr}`, type 7 `{r6, 0xffff, ptr}`, type 0xc `{big, identity}`", which **missed descriptor type 8
-  altogether** and put the handle in a type 7. The actual set, in build order, each emitted only
-  when its guard passes:
+  The descriptors, in build order, each emitted only when its guard passes:
 
   | # | word 0 | emitted when | +2 | +4 | +6 | +8 |
   |---|--------|--------------|----|----|----|----|
@@ -366,8 +338,7 @@ logic to reimplement in C# - **no captured bytes, no hardcoded handles**.
   `PROCESSXRO`/`PROCESSXGA`/`PROCESSXMS`. So a reply is the RECEIVED message with a branch's
   XFWRI edits applied, not a record composed from a template. [V]
 
-Pseudocode (handle sources explicit; descriptor list CORRECTED 2026-08-10 to match the
-disassembly - the old line put the handle in a type 7 and omitted type 8):
+Pseudocode:
 ```
 on_enns0_request():
     port = identity(0x1E21A)                         # runtime, from XMSGIOCGAT return
@@ -380,33 +351,23 @@ on_enns0_request():
     multicall(fn=0x24, count=len(desc), array=desc)  # d0=0x19, trap #2
 ```
 
-MBOXH mapping note [manual-corrected 2026-07-26, verify live]: via the MBOXH 6-word reply the kernel
+MBOXH mapping [from the manual, not confirmed on a running system]: via the MBOXH 6-word reply the kernel
 returns ISTAT(P0.w0), A(P0.w1), D(P2.w0), X(P2.w1). The COSMOS Programmer Guide (ND-60.164.3 sec
 3.2.15 XFRRE / 3.2.13 XFRCV) says the RETURN registers are **T=METYP, A=RPORT, D=MESAD, X=NBYTES**.
-=> the message **HANDLE = MESAD = D**, NOT A. (Our earlier "handle in A" hypothesis was wrong; the
-capture's XFRRE A=0x22FE is RPORT, the hashed remote magic, and we never logged D.) XFMST then takes
-**A=MESAD as INPUT** (sec 3.2.17). So the dynamic chain is: **XFRRE.D (MESAD) -> XFMST.A / XFSMC handle**.
+=> the message **HANDLE = MESAD = D**, NOT A. (A captured XFRRE reply had A=0x22FE; that is RPORT, the
+hashed remote magic.) XFMST then takes
+**A=MESAD as INPUT** (sec 3.2.17). So the chain is: **XFRRE.D (MESAD) -> XFMST.A / XFSMC handle**.
 The reply-build multicall "descriptor types" 6/7/0xC are XmsgFunction SUB-CALLS (6=XFREA, 7=XFWRI,
-12=XFSND) - i.e. write the reply fields then send. Confirm the D=handle mapping by logging the full
-XFRRE reply (A/D/X) on a live run before relying on it.
+12=XFSND) - i.e. write the reply fields then send. The D=handle mapping has not been checked against a
+full XFRRE reply (A/D/X).
 
-## 9. What this settles for the C# client
+## 9. Summary for a client that replaces the card
 
-- Reply-read offsets (P0/P2) are **verified correct** - the `MboxhTransport` scaffold matches PISAC. [V]
-- The virgin/XFDBK+XFWDF behavior is **verified**; the client must read the kernel-assigned `NXXTB` back
-  rather than hard-code it. [V]
-- The bring-up can be modeled as a linear async sequence over `XmsgClient`; the coroutine/queue
-  concurrency (section 5) is only needed if inbound delivery must interleave with an outstanding call
-  (the promotion trigger for the deferred PIOCOS-lite runtime). [V basis]
-- The XRTRA cause is **RESOLVED at the RE level** (section 8): the card is the trace *server*/producer,
-  there is no card-side tolerance branch, and the fix is client-side (arm once / treat XRTRA as benign).
-  A residual live-trace step remains to pin which call re-drives the arm, but no more firmware RE is
-  needed for it.
-- The `*XM-ENNS0` registration is **RESOLVED** (section 7): the card registers the name only LOCALLY
-  (`XMSGIOCGAT`, TRAP #2 fn 25); the global XROUT name is created host-side by SINTRAN XMSG in response.
-- **Both bring-up questions are now RE-settled.** The remaining path to "ENNS0 started" is implementation:
-  the adaptive `XmsgClient` bring-up with **arm-the-trace-once / tolerate `XRTRA`** (section 8), driven
-  over the verified `MboxhTransport` reply contract (section 4).
+- Read the reply in place: ISTAT, A, D, X at `NXPAR`+0/+2/+4/+6 (section 4). [V]
+- Start virgin (`NXXTB` = 0), then read the kernel-assigned `NXXTB` back (section 1.3). [V]
+- Arm the trace once, or treat `XRTRA` as already armed (section 8).
+- The card registers `*XM-ENNS0` only locally (`XMSGIOCGAT`, TRAP #2 fn 25); the global XROUT name is
+  created on the ND-100 side (section 7).
 
 ## Sources
 - `../../../../../SINTRAN/NPL-SOURCE/NPL/MP-P2-PIOC-DRIV.NPL` (PDRIV/PICXM/DOIT/PISAC/SPARK/PISUPER)

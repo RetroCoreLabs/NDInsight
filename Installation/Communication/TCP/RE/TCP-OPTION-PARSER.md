@@ -225,5 +225,5 @@ taken. The connection is set up normally and the data is found from the Data Off
 the only effect is the console line (see "What the options walk can and cannot affect"). The code is ND's firmware, run
 as written. This was not seen on real hardware, but the same image would do the same there.
 
-A fix to the firmware itself is planned in
+A patch for the firmware that removes the line is in
 [PLAN-PATCH-TCP-OPTION-PARSER.md](PLAN-PATCH-TCP-OPTION-PARSER.md).

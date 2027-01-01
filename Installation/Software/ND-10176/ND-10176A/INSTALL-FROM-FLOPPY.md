@@ -1,6 +1,6 @@
 # Installing COBOL (ND-100) A from floppy
 
-> Status: COMPLETE on sintranx m21 (copied from the floppies, a small program compiled, linked and run). Real SINTRAN: not run yet.
+> Status: COMPLETE on sintranx (copied from the floppies, a small program compiled, linked and run). Real SINTRAN: not run yet.
 > Version page: [README.md](README.md) - Product: [../README.md](../README.md)
 
 ## 1. The floppy
@@ -24,8 +24,8 @@ Files on the two floppies used (user FLOPPY-USER, read with `ndtool -t`; md5 of 
 
 ## 2. Before you start
 
-- **Pack / root used:** a private copy of the sintranx test root.
-- **Products that must be installed first:** BRF-LINKER-C01 (already in the test root).
+- **Used here:** sintranx, a program that runs SINTRAN programs on a PC.
+- **Products that must be installed first:** BRF-LINKER-C01.
 - **Users and space:** none beyond SYSTEM.
 - **Logged in as / terminal type:** SYSTEM, type 93.
 
@@ -45,8 +45,8 @@ No questions are asked. Each file is made first and then copied, and each floppy
 ```
 
 Every line answered with @ alone. Floppy changes: between the two RELEASE-DIRECTORY and ENTER-DIRECTORY lines.
-The order of COPY-FILE is destination first, then source. Copying without CREATE-FILE first was not tried in this
-run; in an earlier sintranx run a COPY-FILE to a quoted new name gave NO SUCH FILE NAME.
+The order of COPY-FILE is destination first, then source. Copying without CREATE-FILE
+first was not tried here.
 
 ## 4. Files the install made
 
@@ -56,7 +56,7 @@ run; in an earlier sintranx run a COPY-FILE to a quoted new name gave NO SUCH FI
 | SYSTEM | COBLIB:BRF | 166984 | `0d40b263172afab386126e6df6b35206` (the same as on the floppy) |
 
 Files changed (not new): none other than the files of the check in section 5.
-How the list was made: the root's file list (md5, size, path of every file) before and after, diffed.
+How the list was made: the list of all files before and after (path, size, md5), compared.
 
 ## 5. How to check it worked
 
@@ -81,24 +81,22 @@ HELLO FROM COBOL C=0046
 @
 ```
 
-Note: the test root also has COBOL-100-H00, so `@COBOL` must match exactly COBOL:PROG. `@COBOL-A` gave AMBIGUOUS FILE
-NAME in an earlier sintranx run.
+If another COBOL is on the machine (COBOL-100-H00 was, here), type the name exactly: `@COBOL` is COBOL:PROG.
 
 ## 6. Real SINTRAN and sintranx
 
-| Step | Real SINTRAN (lane 2) | sintranx m21 | Same? |
+"Real SINTRAN" is SINTRAN III VSX/500 L running on the nd100x emulator.
+
+| Step | Real SINTRAN | sintranx | Same? |
 |---|---|---|---|
 | Copy from the floppies | not run yet | as in section 3 | - |
 | Compile, link and run HELLOCB | not run yet | `HELLO FROM COBOL C=0046` | - |
-| A program that writes a file that is not there (APPKB) | boot 106: `COBOL RUN ERROR IN LINE 21: I/O-ERR`, `FILE-NAME : APPKO:SYMB`, `NO SUCH FILE NAME` | m19: the same three lines | SAME |
-| The same program with the file made first (CREATE-FILE APPKO:SYMB,0) | boot 202: the second 144B reads block 0 and returns the page | m19: stops at 144B function 0 "past the end of the file" | DIFFERS (boot 228 reads the page) |
-
-**The sintranx m21 run:** sintranx a5404df, Release build md5 `c12c35de8d86ffdbbf2c9080eaa2041a`, 2026-12-26, a
-private copy of the test root, SYSTEM.
+| A program that writes a file that is not there | `COBOL RUN ERROR IN LINE 21: I/O-ERR`, `FILE-NAME : APPKO:SYMB`, `NO SUCH FILE NAME` | the same three lines | SAME |
+| The same program with the file made first (`CREATE-FILE APPKO:SYMB,0`) | reads block 0 of the empty file (monitor call 144B) and gets the page | stops at 144B function 0, "past the end of the file" | DIFFERS |
 
 ## 7. Known problems
 
-- sintranx m19: MON 144B function 0 past the end of a file stops by name (the APPKB case in section 6). MON lane low.
+- On sintranx, monitor call 144B function 0 past the end of a file stops the program (last row above).
 
 ## 8. Not measured yet
 
@@ -107,7 +105,4 @@ private copy of the test root, SYSTEM.
 
 ## 9. Sources
 
-- WSL `~/app-keep/sys-old21-m21` (the m21 run: n.txt, before.txt, after.txt, MON logs).
-- WSL `~/app-keep/l2cg-in` (the HELLOCB:SYMB source used).
-- WSL `~/app-keep/sys-kb19b-m19` and the new-planc repository, `docs/measurements/compilers-m19-2026-12-26.md` (the APPKB rows).
 - norskdata-software-archive `catalog/floppies.json` (the floppy records).

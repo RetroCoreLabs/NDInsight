@@ -1134,7 +1134,7 @@ All paths are relative to the root of this repository.
 | `Operations/SINTRAN/ND-30.003.007 EN SINTRAN III System Supervisor.md` | Operator side: `SINTRAN-SERVICE-PROGRAM`, `START-XMSG`, batch, initial commands |
 | `Reference-Manuals/ND-60.133.02A SINTRAN III Real Time Guide.md` | RT-LOADER, segments and RT descriptions, which is what `TCP-IP-LO-D02:MODE` drives |
 | `Reference-Manuals/ND-820023-1-EN SINTRAN III-VSX System Documentation.md` | VSX system documentation |
-| `Installation/OS/05-PATCHES.md` | Notes on applying the SINTRAN patch file (marked SCAFFOLD, incomplete) |
+| `Installation/OS/05-PATCHES.md` | Applying the SINTRAN patch file: rules, order, how to check the result |
 | `Installation/OS/versions/SINTRAN-M.md` | SINTRAN III M install notes, including the `HENT-MODE` warm-boot script and `PATCH-LOG` |
 
 ### 15.4 Reverse-engineering notes (this project's own findings, not ND's)

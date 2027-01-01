@@ -280,7 +280,7 @@ Key comments: `g_tcpTransitionTable` (matrix + state identification), `FSMR_Stat
 `SO_NotifyHost`, `XMSG_RequestReply`, `XMSG_ReceiveRequestAndReply`, `SO_IoctlDispatch`.
 
 **Companion files**
-- `TCP-SER-D02-FUNCTION-CATALOG.md` — catalog and renaming plan
+- `TCP-SER-D02-FUNCTION-CATALOG.md` — the function catalog
 - `TCP-SER-D02-FUNCTION-CATALOG.csv` — all 1003 entry points
 
 **Skills**

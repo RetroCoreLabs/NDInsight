@@ -1,8 +1,11 @@
 # Installing NOTIS-RP C02 from floppy
 
-> Status: COMPLETE on real SINTRAN (lane 2, boot 576, 2026-12-27: ran to "E N D", NOTIS-RP-EN-C in the reentrant list).
-> sintranx: PARTIAL (stops at MON 244B before the first question, see 6).
+> Status: COMPLETE on real SINTRAN (ran to "E N D", NOTIS-RP-EN-C in the reentrant list).
+> sintranx: PARTIAL (stops at monitor call 244B before the first question, see 7).
 > Product: ND-211065 (NOTIS-RP). No product page in this folder yet.
+
+"Real SINTRAN" on this page is SINTRAN III VSX/500 L running on the nd100x emulator; sintranx is a program that
+runs SINTRAN programs on a PC.
 
 ## 1. The floppy
 
@@ -16,7 +19,7 @@ Only this one floppy was mounted, and the install finished with it.
 
 ## 2. Before you start
 
-- **Pack:** SINTRAN III VSX/500 L pack (md5 starts `149ab2db`) that already had User Environment C
+- **Pack:** SINTRAN III VSX/500 L pack that already had User Environment C
   and NOTIS-WP / NOTIS-TF loaded (they are in the reentrant list before the install, segments
   133B-153B).
 - **Logged in as:** SYSTEM, terminal type 93.
@@ -82,7 +85,7 @@ If you have any problems starting NOTIS-RP, take a look at
 the logfile (SYSTEM)RP-100-DUMP-C:LOG.
 ```
 
-Adding the line to HENT-MODE was not done in this run, and a cold start after it was not measured.
+Adding the line to HENT-MODE and a cold start after it were not tried.
 
 ## 6. How to check it worked
 
@@ -91,21 +94,22 @@ Adding the line to HENT-MODE was not done in this run, and a cold start after it
               0B      1B    154B   NOTIS-RP-EN-C
 ```
 
-The line `NOTIS-RP-EN-C` on segment 154B was present after the install (boot 576). Starting
+The line `NOTIS-RP-EN-C` on segment 154B was present after the install on real SINTRAN. Starting
 NOTIS-RP and using it was not measured.
 
 ## 7. Real SINTRAN and sintranx
 
-| Step | Real SINTRAN (lane 2, boot 576) | sintranx m32 (run srp8, same pack and floppy, same typed lines) | Same? |
+The same pack, floppy and typed lines:
+
+| Step | Real SINTRAN | sintranx | Same? |
 |---|---|---|---|
-| Banner and "Initializing" | printed | printed | yes |
-| Next step | asks `TERMINAL-STATUS (T), CONTINUE (CR) or ABORT (A) >` | stops: `GetDirEntry (244B) from the ND-100, directory 50B (211065C02-EN-01D on FLOPPY-DISC-1 unit 0): the host gives no directory record for an entered directory`, at P=074077 A=000667 D=000027 T=000050 X=000667 B=001141 L=004001 | no |
+| Banner and "Initializing" | printed | printed | SAME |
+| Next step | asks `TERMINAL-STATUS (T), CONTINUE (CR) or ABORT (A) >` | stops: `GetDirEntry (244B) from the ND-100, directory 50B (211065C02-EN-01D on FLOPPY-DISC-1 unit 0): the host gives no directory record for an entered directory` | DIFFERS |
 
 ## 8. Known problems
 
-- sintranx: MON 244B (GetDirEntry) gives no directory record for an entered floppy. The same stop
-  hits the User Environment C03 and NOTIS-RG C02 installers (plan question 67, new-planc
-  repository; ndmonlib BUGS M207).
+- sintranx: monitor call 244B (GetDirEntry) gave no directory record for an entered floppy. The User Environment C02
+  installer stops at the same call ([page](../../ND-210518/ND-210518C02/INSTALL-FROM-FLOPPY.md)).
 
 ## 9. Not measured yet
 
@@ -114,7 +118,4 @@ NOTIS-RP and using it was not measured.
 
 ## 10. Sources
 
-- Lane-2 boot 576 records: session transcript, file lists before and after, floppy and pack md5s
-  (kept with the lane-2 run records; the pack after the install is kept as well).
-- The comparison: new-planc repository, `docs/measurements/notis-lane-2026-12-23.md` (boot 576 and srp8 sections).
-- Floppy record: norskdata-software-archive `catalog/floppies.json`.
+- norskdata-software-archive `catalog/floppies.json` (the floppy records).

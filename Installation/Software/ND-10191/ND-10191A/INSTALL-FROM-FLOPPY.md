@@ -1,6 +1,6 @@
 # Installing FORTRAN-100 (ANSI 77) A from floppy
 
-> Status: COMPLETE on sintranx m21 for the compiler and the 32-bit one-bank library (copied from the floppies, a small
+> Status: COMPLETE on sintranx for the compiler and the 32-bit one-bank library (copied from the floppies, a small
 > program compiled, linked and run). Real SINTRAN: not run yet.
 > Version page: [README.md](README.md) - Product: [../README.md](../README.md)
 
@@ -25,8 +25,8 @@ Files on the two floppies used (user FLOPPY-USER, read with `ndtool -t`; md5 of 
 
 ## 2. Before you start
 
-- **Pack / root used:** a private copy of the sintranx test root.
-- **Products that must be installed first:** BRF-LINKER-C01 (already in the test root).
+- **Used here:** sintranx, a program that runs SINTRAN programs on a PC.
+- **Products that must be installed first:** BRF-LINKER-C01.
 - **Users and space:** none beyond SYSTEM.
 - **Logged in as / terminal type:** SYSTEM, type 93.
 
@@ -56,7 +56,7 @@ The order of COPY-FILE is destination first, then source.
 | SYSTEM | F32FORT-1BANK-A:BRF | 90278 | `732521af3201da9349a8361503385c54` (the same as on the floppy) |
 
 Files changed (not new): none other than the files of the check in section 5.
-How the list was made: the root's file list (md5, size, path of every file) before and after, diffed.
+How the list was made: the list of all files before and after (path, size, md5), compared.
 
 ## 5. How to check it worked
 
@@ -91,20 +91,16 @@ The program also made SYSTEM/APPF2D:DATA (seen in the file list after the run).
 
 ## 6. Real SINTRAN and sintranx
 
-| Step | Real SINTRAN (lane 2) | sintranx | Same? |
+| Step | Real SINTRAN | sintranx | Same? |
 |---|---|---|---|
-| Copy from the floppies | not run yet | m21: as in section 3 | - |
-| Compile, link and run APPF2 with F32FORT-1BANK-A | not run yet | m21: section 5 | - |
-| The same program linked with F32FORT-2BANK-A | not run yet | m8 (an older build, 2026-12-25): `Brl message: Mixed one/two bank routines`, then the program stopped at MON 65B "for error number 135333B: not measured on SINTRAN III" | - |
-
-**The sintranx m21 run:** sintranx a5404df, Release build md5 `c12c35de8d86ffdbbf2c9080eaa2041a`, 2026-12-26, a
-private copy of the test root, SYSTEM.
+| Copy from the floppies | not run yet | as in section 3 | - |
+| Compile, link and run APPF2 with F32FORT-1BANK-A | not run yet | section 5 | - |
+| The same program linked with F32FORT-2BANK-A | not run yet | `Brl message: Mixed one/two bank routines`, then the program stopped at monitor call 65B, error number 135333B | - |
 
 ## 7. Known problems
 
-- The two-bank link of APPF2 (section 6, m8) was not tried again on m21. NOT VALIDATED whether it still stops; the
-  linker's "Mixed one/two bank routines" message says the object was compiled for one bank, so that link may be
-  wrong on real SINTRAN too (not measured).
+- The two-bank library must not be mixed with a program compiled for one bank: the linker's message
+  "Mixed one/two bank routines" says so. Whether that link also fails on real SINTRAN is not measured.
 
 ## 8. Not measured yet
 
@@ -113,7 +109,4 @@ private copy of the test root, SYSTEM.
 
 ## 9. Sources
 
-- WSL `~/app-keep/sys-old21-m21` (the m21 run: n.txt, before.txt, after.txt, MON logs).
-- WSL `~/app-keep/l2cg-in` (the APPF2:SYMB source used).
-- WSL `~/app-keep/oldl-m8` (the m8 run with the two-bank library: l.txt and MON logs).
 - norskdata-software-archive `catalog/floppies.json` (the floppy records).

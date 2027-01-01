@@ -1,31 +1,27 @@
-# Handoff: ND cabinet reconstruction for 3D modelling
+# ND cabinet dimensions for 3D modelling
 
-**Date**: 2026-08-02
-**Goal**: dimensions and geometry sufficient to build and 3D print scale models of Norsk Data
-machines, starting with the ND-100/CX Compact.
+Dimensions and geometry for building and 3D printing scale models of Norsk Data machines, starting
+with the ND-100/CX Compact. The full record, with the source of each number, is
+[ND-PHYSICAL-MODELS.md](ND-PHYSICAL-MODELS.md). The finished models are in
+[3D-Models/](3D-Models/README.md).
+
+Values marked "measured" were taken with a tape on a real, running ND-100/CX Compact and a real ND-100
+Satellite. Where such a measurement and a manual disagree, the measurement is used here.
 
 ---
 
-## 1. Where everything is
+## 1. Sources
 
 | What | Where |
 |---|---|
-| **The record of findings** | `Hardware\ND-PHYSICAL-MODELS.md` |
-| Drawing set (sections, isometrics, plans, elevations, panels, logo) | https://claude.ai/code/artifact/b38e0d7d-8a21-475e-b309-79f5799bcbb8 |
-| **Open measurement worksheet** with coded callouts | https://claude.ai/code/artifact/fc3c69c7-6625-43db-a93a-58cecfd4176c |
-| Photographs of the real machines | `\\Nas9t\data\NorskData\Pictures\ronny\` |
-| Other ND photos, brochure, panel parts, logo artwork | `\\Nas9t\data\NorskData\Pictures\` |
-| Manual library (7.3 GB) | `sintran.com mirror` |
-| Panel PROM / part-number notes | `nd-120:Code\68705\readme.md` |
-
-The repository author **owns a running ND-100/CX Compact and an ND-100 Satellite**. Direct
-measurement of those machines outranks every manual, and has already been shown to.
+| Full record of sizes, weights and cabinets | [ND-PHYSICAL-MODELS.md](ND-PHYSICAL-MODELS.md) |
+| Panel PROM and part-number notes | the nd-120 repository, `Code/68705/readme.md` |
 
 ---
 
-## 2. State of the ND-100/CX Compact
+## 2. ND-100/CX Compact
 
-### Measured, trust these
+### Measured
 
 | Item | Value |
 |---|---|
@@ -58,13 +54,14 @@ measurement of those machines outranks every manual, and has already been shown 
 
 ### Not measured
 
-Everything on the open worksheet. The single most valuable one is **C1, the recess depth** -
-with it, the sloping recess wall angle can be calculated from the known 10 mm run instead of
-guessed.
+- **The recess depth.** With it, the angle of the sloping recess wall could be calculated from the
+  known 10 mm run. Without it, the angle is a guess.
+- Whether the dark area on the front is one opening with a bar or two separate openings.
+- Whether the three ribs on top of the side panels are open vents or solid mouldings.
 
 ---
 
-## 3. State of the ND-100 Satellite
+## 3. ND-100 Satellite
 
 Only the **230 mm width** has been measured, and it matches the published table. Front face
 layout is known from photographs: badge, drive bay with a **5 1/4 inch floppy turned 90
@@ -73,33 +70,29 @@ with six buttons in two groups of three, then the same grille profile as the Com
 narrower. Colours match the Compact, but the control plates are **cream with dark legends**,
 the inverse of the Compact's black panel.
 
-Its section drawing is entirely borrowed from the Compact and is drawn dashed for that
-reason. 19 values are open on the worksheet.
+Its section (the side profile) has not been measured. A model of it has to borrow the profile of the
+Compact.
 
 ---
 
-## 4. Traps - things that already went wrong
+## 4. Easy mistakes
 
-1. **The grille face is +45, not +20.** The 20 mm figure is the run of the base chamfer. This
-   error propagated through several revisions and made the lip look twice as deep as it is.
-2. **The fans are on the REAR, not the top.** Their 35 mm projection is what reconciles the
-   measured depth with the published 740 mm. Before that was known, the manuals looked wrong;
-   they were not - the comparison was.
-3. **Back-face culling matters in the isometric.** The underside of the overhang faces
-   downward and must not be drawn from an above viewpoint. Drawing it produced geometry that
-   read as physically impossible.
-4. **Always rasterise the SVG and look at it before publishing.** Doing so caught label
-   collisions and a blank grille face that inspection of the markup did not.
-5. **The brochure cabinet photo cannot be measured.** It is a phone photo of a *bound*
-   brochure, so the page curves; width-scaling and height-scaling disagree by 4 percent and
-   perspective rectification cannot fix page curvature.
-6. **Two operator panel variants exist**, same size, different keyswitch legends:
+1. **The grille face is +45, not +20.** The 20 mm figure is the run of the base chamfer. Mixing them
+   up makes the lip look twice as deep as it is.
+2. **The fans are on the REAR, not the top.** Their 35 mm projection is what makes the measured depth
+   agree with the published 740 mm.
+3. **The underside of the overhang faces downward.** In an isometric drawing seen from above it must
+   not be drawn; if it is, the shape looks physically impossible.
+4. **The brochure cabinet photo cannot be measured.** It is a photo of a *bound* brochure, so the page
+   curves; width-scaling and height-scaling disagree by 4 percent, and perspective rectification
+   cannot fix page curvature.
+5. **Two operator panel variants exist**, same size, different keyswitch legends:
    ND-323163 / PCB 1835B reads LOCKED / ON / STANDBY; ND-323165 / PCB 1844B-2 reads
-   ON LOCK / ON / OFF. The machine in the room is the 1835 variant.
+   ON LOCK / ON / OFF. The machine measured here has the 1835 variant.
 
 ---
 
-## 5. The one technique worth reusing
+## 5. Measuring a panel from a photograph
 
 **PCB photographs contain their own ruler.** Through-hole pads sit on a 2.54 mm grid.
 Autocorrelate the brightness along a pad row, fit about 30 autocorrelation harmonics through
@@ -113,14 +106,7 @@ measured aspect ratio of 1.847 and an assumed width.
 
 ---
 
-## 6. Next steps
+## 6. Other cabinets, not known
 
-1. Collect the worksheet answers, starting with **C1**.
-2. Recompute the recess wall angle and redraw the top section as three correct planes.
-3. Confirm whether the dark area is one opening with a bar or two separate openings.
-4. Confirm whether the three ribs on the side panel top are open vents or solid mouldings.
-5. Then the Compact is complete enough to model and print; the Satellite follows once its 19
-   values are in.
-
-Longer term and untouched: the **large 1690 x 600 cabinet** has no front detail at all, and
-the **ND-100 6-module cabinet**'s six bay heights were never recovered.
+- The **large 1690 x 600 cabinet**: no detail of the front.
+- The **ND-100 6-module cabinet**: the heights of its six bays.

@@ -1,12 +1,14 @@
 # Installing the ND-500 Linkage-Loader H02 from floppy
 
-> Status: real SINTRAN: boots 255 and 262 ran all five modules to "INSTALLATION - FINISHED" (section 6);
-> the domain files were placed by the boot's set-up, so what module 4 wrote is not measured.
-> Installed earlier too, written up in
+> Status: real SINTRAN: all five modules run to "INSTALLATION - FINISHED" (section 3), but what module 4 writes to
+> DOMAIN-USER is not measured, and in another install it wrote nothing: check it, see section 7. sintranx: PARTIAL,
+> stops in module 3 at monitor call 215B.
+> Walkthrough with the Backup System and the pitfalls:
 > [../../../INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md](../../../INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md)
-> (the questions, answers and files are there and are not copied here). sintranx m19: PARTIAL,
-> stops in module 3 at MON 215B.
 > Product: [../README.md](../README.md)
+
+"Real SINTRAN" on this page is SINTRAN III VSX/500 L running on the nd100x emulator; sintranx is a program that
+runs SINTRAN programs on a PC.
 
 ## 1. The floppy
 
@@ -18,70 +20,18 @@ Installer: `(FLOPPY-USER)IN-NLL-XX-H02:PROG`.
 
 ## 2. Before you start
 
-- Real SINTRAN: the Backup System first (section 2 and 3 of the page linked above).
-- sintranx m19 run: a fresh private copy of the sintranx test root, SYSTEM. The same root content
-  as the Backup-System I05 run ([../../ND-210337/ND-210337I05/INSTALL-FROM-FLOPPY.md](../../ND-210337/ND-210337I05/INSTALL-FROM-FLOPPY.md)),
-  whose LIST-REENTRANT shows DS-BACKUP but no BACKUP-SYSTEM and no LINKAGE-LOADER
-  (WSL `~/app-keep/sys-bs19-m19/n.txt`).
+- Install the Backup System first (section 2 and 3 of the page linked above), or
+  [Backup-System I05](../../ND-210337/ND-210337I05/INSTALL-FROM-FLOPPY.md).
+- Log in as SYSTEM.
+- Users DOMAIN-USER and UTILITY must exist and have free pages.
 
-## 3. What was typed, and every question with its answer (sintranx m19)
+## 3. What was typed, and every question with its answer
+
+Real SINTRAN:
 
 ```
-@ND-500-MONITOR          (prints ND-500/5000 MONITOR Version J04 88. 6.16 / 88. 8.17)
-LOAD-CONTROL-STORE,,,,
-START-SWAPPER
-EXIT
-@ENTER-DIRECTORY ,FLOPPY-DISC-1,0
+@ENTER-DIRECTORY,,FLOPPY-DISC-1,0
 @(210319H02-XX-01D:FLOPPY-USER)IN-NLL-XX-H02
-  MESSAGE box (PROG and XCOM will be copied to SYSTEM)
-  >> Press "CR" to continue                                                 -> RETURN
-  USER-BREAK TERMINATION ENABLED / FATAL-ERROR TERMINATION ENABLED
-  >>Which module do you want to execute? (default:'1'):                     -> 1
-  >>On which user do you want to place the domain? (default:'DOMAIN-USER'): -> RETURN
-  >>On which user do you want to place the utility files? (default:'UTILITY'): -> RETURN
-  >>Which module do you want to execute? (default:'2'):                     -> 2
-  >>Do you want to delete the previous version of the product? :           -> N
-  >>Do you want to delete the current version of the product :             -> N
-  >>Which module do you want to execute? (default:'3'):                     -> 3
-```
-
-Each answer was typed only once its question was the last line on the screen (clean rerun,
-2026-12-26; it replaces an earlier run whose answers were out of step).
-
-## 4. Files the install made (sintranx m19, SYSTEM)
-
-From the root's file list before and after (`.xat` host files left out):
-
-| File | Bytes | md5 |
-|---|---|---|
-| IN-NLL-XX-H02:XCOM | 26030 | `6c8751c1638d9cb813e316d7407fcb51` |
-| IN-NLL-XX-H02:LOGG | 248 | `59c638b8a3c25b431985f491aabe75d5` |
-| IN-NLL-XX-H02:INST | 0 | - |
-| IN-NLL-XX-H02:TEMP | 0 | - |
-| X-COM-036:MODE | 61 | `4fbe81f80f38ca91e3bcd745707d834b` |
-| X-COM-036:SAVE | 67282 | `0f495f1e4b76813ff36b77576a501c87` |
-
-IN-NLL-XX-H02:PROG is not in SYSTEM afterwards, though the message box said it would be
-copied there. USERS.JSON changed; nothing removed.
-
-## 5. How to check it worked
-
-Real SINTRAN: see the linked page. sintranx: not reached.
-
-## 6. Real SINTRAN and sintranx
-
-| Step | Real SINTRAN | sintranx m19 | Same? |
-|---|---|---|---|
-| Module 3, environment | passes (Backup System installed first) | `The computer's SINTRAN environment is ok.`, `The subsystem BACKUP-SYSTEM is not found.` (expected: it did not install), the page and object-entry checks, then stops: `GetObjectEntry (215B) ... directory/user 000006B object 5B: 215B of (DOMAIN-USER)LINKAGE-LOAD-H02:LINK: the walk entry's open count: loads of a :LINK file are not counted (not measured)`, P=074261 | DIFFERS |
-| Modules 4 and 5 | as on the linked page | not reached | - |
-
-**Real SINTRAN, boots 255 and 262 of MON lane low, row MLA-NLL: the whole install** (2026-12-26;
-base8 md5 `76b596e9e24c9029ed741b1387aa7eae`, floppy md5 `016307c9...`, SYSTEM; WSL
-`~/mlow-keep/b255-*` and `b262-*`; boot 255's transcript and both file diffs read for this page).
-The two file diffs differ only in the dates. Typed: `ENTER-DIRECTORY,,FLOPPY-DISC-1,0`, then
-`(210319H02-XX-01D:FLOPPY-USER)IN-NLL-XX-H02`.
-
-```
   three MESSAGE boxes, >> Press "CR" to continue                            -> RETURN at each
   >>Which module do you want to execute? (default:'1'):                     -> 1
   >>On which user do you want to place the domain? (default:'DOMAIN-USER'): -> RETURN
@@ -117,47 +67,67 @@ The two file diffs differ only in the dates. Typed: `ENTER-DIRECTORY,,FLOPPY-DIS
 
 Whether RETURN (N) at the last question also gives @ is not measured.
 
-After the install, `FILE-STATISTICS (DOMAIN-USER)LINKAGE-LOAD-H02:LINK,TERMINAL` printed an
-INDEXED FILE, public and friend access READ, `OPENED 1 TIME`, `CREATED 20.18.05 DECEMBER 26,
-1996`, `OPENED FOR READ 09.47.17 DECEMBER 16, 1988`, `0 PAGES , 0 BYTES IN FILE`.
+## 4. Files the install made
 
-Files changed, from the pack's file list before and after (the system's own output and error-log
-files left out):
+The domain `LINKAGE-LOAD-H02` has these sizes on the disk:
 
-| File | Before | After |
+| File | Bytes | Pages |
 |---|---|---|
-| (SYSTEM)IN-NLL-XX-H02:LOGG | 1366 bytes, dated 1998-09-15 | 904 bytes, dated 1988-12-16 |
-| (DOMAIN-USER)LINKAGE-LOAD-H02:LINK | not listed | 0 bytes, 0 pages |
-| (DOMAIN-USER)LINKAGE-LOAD-H02:PSEG | not listed | 123989 bytes, 61 pages |
-| (DOMAIN-USER)LINKAGE-LOAD-H02:DSEG | not listed | 2184977 bytes, 1067 pages |
+| (DOMAIN-USER)LINKAGE-LOAD-H02:LINK | 0 | 0 |
+| (DOMAIN-USER)LINKAGE-LOAD-H02:PSEG | 123989 | 61 |
+| (DOMAIN-USER)LINKAGE-LOAD-H02:DSEG | 2184977 | 1067 |
+| (UTILITY)LINKAGE-LOAD-H02:UTIL | 2440 | 2 (on the floppy) |
+| (SYSTEM)IN-NLL-XX-H02:LOGG | 904 | not measured yet |
 
-The three DOMAIN-USER files were NOT made by the install. The boot's set-up puts them there:
-the boot's images list names `DOMAIN-USER/LINKAGE-LOAD-H02:LINK`, `:PSEG` (md5 `3105e530...`) and
-`:DSEG` (md5 `f6124632...`). Their dates (1996-12-26 20:18 in boot 255, 20:42 in boot 262) are the
-time of the set-up, not the guest's clock (1988-12-16), and FILE-STATISTICS shows the :LINK file
-was last opened for write at that set-up time. The file list before was taken before the set-up
-placed them, so they show as new. (UTILITY)LINKAGE-LOAD-H02:UTIL (2440 bytes, dated 1988-03-03) is
-the same before and after, although the installer printed that it copied it. So what the copying
-module really wrote to DOMAIN-USER and UTILITY in this run is not measured.
+In the run of section 3 the three DOMAIN-USER files were placed on the pack beforehand, and :UTIL was the same
+before and after. So this run does **not** show that module 4 copied them, although the installer printed that it
+did.
+
+## 5. How to check it worked
+
+`LIST-FILES (DOMAIN-USER)` must show the three files. Then see the walkthrough linked at the top.
+
+`FILE-STATISTICS (DOMAIN-USER)LINKAGE-LOAD-H02:LINK,TERMINAL` shows an INDEXED FILE, public and friend access READ,
+`0 PAGES , 0 BYTES IN FILE`. The empty :LINK file is normal; it is empty on the floppy too.
+
+## 6. Real SINTRAN and sintranx
+
+| Step | Real SINTRAN | sintranx | Same? |
+|---|---|---|---|
+| Start, modules 1 and 2 | as in 3 | the same questions; the delete questions show no default, and only one MESSAGE box was noted | SAME as far as noted |
+| Module 3, environment | passes (Backup System installed first) | `The computer's SINTRAN environment is ok.`, `The subsystem BACKUP-SYSTEM is not found.` (it was not installed), the page and object-entry checks, then stops at monitor call GetObjectEntry (215B) for `(DOMAIN-USER)LINKAGE-LOAD-H02:LINK`: the open count of a :LINK file is not known there | DIFFERS |
+| Modules 4 and 5 | as in 3 | not reached | - |
+
+On sintranx `LOAD-CONTROL-STORE,,,,`, `START-SWAPPER` and `EXIT` were typed in `@ND-500-MONITOR` (version J04)
+before the installer was started. Files that run left in SYSTEM:
+
+| File | Bytes | md5 |
+|---|---|---|
+| IN-NLL-XX-H02:XCOM | 26030 | `6c8751c1638d9cb813e316d7407fcb51` |
+| IN-NLL-XX-H02:LOGG | 248 | `59c638b8a3c25b431985f491aabe75d5` |
+| IN-NLL-XX-H02:INST | 0 | - |
+| IN-NLL-XX-H02:TEMP | 0 | - |
+| X-COM-036:MODE | 61 | `4fbe81f80f38ca91e3bcd745707d834b` |
+| X-COM-036:SAVE | 67282 | `0f495f1e4b76813ff36b77576a501c87` |
+
+IN-NLL-XX-H02:PROG is not in SYSTEM afterwards, though the message box says it is copied there.
 
 ## 7. Known problems
 
-- The 215B stop: the same as the ND Linker B01 installer
-  ([../../ND-211224/ND-211224B01/INSTALL-FROM-FLOPPY.md](../../ND-211224/ND-211224B01/INSTALL-FROM-FLOPPY.md),
-  ndmonlib BUGS M48). Real SINTRAN passes module 3 (boots 255 and 262); the words its 215B gives back were not captured.
-- A first try with LIST-STANDARD-DOMAINS in the ND-500 monitor stopped at N500M (60B) function
-  132B, "not measured" (P=146256; ND-500 lane).
+- **Module 4 can report success and copy no domain.** Seen in another install of this product on an emulated
+  machine; how to see it and how to repair it is gotcha G12 and section 4a of the
+  [walkthrough](../../../INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md).
+- sintranx stops at monitor call 215B in module 3, the same as with the ND Linker B01 installer
+  ([../../ND-211224/ND-211224B01/INSTALL-FROM-FLOPPY.md](../../ND-211224/ND-211224B01/INSTALL-FROM-FLOPPY.md)).
 
 ## 8. Not measured yet
 
-- The sintranx run past module 3.
-- A real-SINTRAN run where the DOMAIN-USER files are not placed beforehand, to see what module 4 writes; md5 of the files after.
+- A real-SINTRAN run where the DOMAIN-USER files are not there beforehand, to see what module 4 writes; md5 of the
+  files after.
 - What RETURN at the last question (copy :INST to floppy) does.
+- The sintranx run past module 3.
 
 ## 9. Sources
 
-- WSL `~/mlow-keep/b255-transcript.txt`, `b255-images.txt`, `b255-files-diff.txt`, `b262-files-diff.txt` (real SINTRAN, read for this page).
-
-- WSL `~/app-keep/sys-nll19-m19` (n.txt, out.txt, before.txt, after.txt, MON logs; the stop lines
-  and file list read for this page).
-- The real-SINTRAN install: [../../../INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md](../../../INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md).
+- norskdata-software-archive `catalog/floppies.json` (the floppy record).
+- [../../../INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md](../../../INSTALL-ND-LINKAGE-LOADER-AND-BACKUP-SYSTEM.md).

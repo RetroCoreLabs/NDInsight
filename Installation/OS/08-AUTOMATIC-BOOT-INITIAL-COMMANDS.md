@@ -1,32 +1,47 @@
 # 08 — Automatic Boot: Mode Files & INITIAL-COMMANDS
 
-> Status: SCAFFOLD. **No assumptions.** Only what is observed in source is stated as fact;
-> everything else is a TODO to validate via documentation, actual SINTRAN commands, or
-> manual exercise.
+How SINTRAN starts its programs by itself. This is the short form; the full description with examples is in
+[SINTRAN-BOOT-AND-MODE-FILES-GUIDE.md](SINTRAN-BOOT-AND-MODE-FILES-GUIDE.md).
 
-Goal: document how the system is set up for automatic boot — running a startup mode file
-(e.g. `LOAD-MODE:MODE`) and the INITIAL-COMMAND mechanism.
+Source: [System Supervisor](../../Operations/SINTRAN/ND-30.003.007%20EN%20SINTRAN%20III%20System%20Supervisor.md)
+sections 3.2.2 and 3.3 and Appendix H. Real files that do the same are described in
+[research/HDD-IMAGE-FINDINGS.md](research/HDD-IMAGE-FINDINGS.md) §2–§4.
 
-## Observed in source (verified)
-- The SINTRAN-M archive `Admin/HENT-MODE.txt` begins with `@CC HENT-MODE:MODE` and is a mode file
-  of `@`-commands (RT-LOADER, INIT-BACKGROUND, CHANGE-DATAFIELD, BATCH, MAIL, SET-AVAILABLE).
+## The chain
 
-## To document (validate first)
-- `LOAD-MODE:MODE` — the automatic-boot mode file: contents and when it runs. TODO: locate source.
-- `INITIAL-COMMAND` / `NEXT-INITIAL-COMMAND` — how startup commands are registered.
-- `LIST-INITIAL-COMMANDS` — how to inspect the configured boot command chain.
-- Relationship between mode files and the INITIAL-COMMAND chain on automatic boot.
+| Start | What runs | By whom |
+|---|---|---|
+| Cold start | the mode file `HENT-MODE:MODE`. It defines the initial commands and loads what lives in the segment file | the operator, by hand |
+| Warm start | the **initial commands**. The last of them appends the batch job `LOAD-MODE`, which starts XMSG, COSMOS, spooling and so on | SINTRAN itself |
 
-> None of the INITIAL-COMMAND command semantics are documented here yet because they are not
-> present in the source files read so far. They must be validated against an ND manual or by
-> manual exercise (ask the user) before being written as fact.
+## The initial commands
 
-## Verified examples now available
-`research/HDD-IMAGE-FINDINGS.md` §2 contains **real HENT-MODE files extracted from disk
-images** showing the `@INITIAL-COMMAND` / `@NEXT-INITIAL-COMMAND` chain ending in
-`APPEND-BATCH 1 LOAD-MODE:MODE` — confirming the automatic-boot mechanism. Promote those
-examples here once cross-checked against the System Supervisor manual §3.2.2–3.2.3.
+They are kept in a buffer in the SINTRAN image area, at most **256 characters** for all of them together.
 
-## Cross-links
-- [06-STARTUP-AND-TERMINAL-CONFIG.md](06-STARTUP-AND-TERMINAL-CONFIG.md) — the warm-boot/startup scripts.
-- [research/HDD-IMAGE-FINDINGS.md](research/HDD-IMAGE-FINDINGS.md) §2–§4 — extracted MODE files & chaining.
+| Command | What it does |
+|---|---|
+| `@INITIAL-COMMAND <command and parameters>` | clears the buffer and sets the first command |
+| `@NEXT-INITIAL-COMMAND <command and parameters>` | adds the next command |
+| `@LIST-INITIAL-COMMANDS <output file>` | lists the commands |
+
+- The command inside is written **without** `@`, on one line.
+- One command cannot be changed alone: write the whole list again.
+
+The example of the manual (Appendix H.3):
+
+```
+@INITIAL-COMMAND ENTER-DIRECTORY PACK-ONE DISC-70MB-1 0
+@NEXT-INITIAL-COMMAND CONNECT-FILE SYSTEM-OUTPUT-1 105 W
+@NEXT-INITIAL-COMMAND CLOSE-FILE 105
+@NEXT-INITIAL-COMMAND SET-ERROR-DEVICE 1
+@NEXT-INITIAL-COMMAND BATCH 1
+@NEXT-INITIAL-COMMAND APPEND-BATCH 1 LOAD-MODE:BATC SYSTEM-OUTPUT-1
+```
+
+The manual names the file `LOAD-MODE:BATC`; the disk images read have `LOAD-MODE:MODE` in the same place.
+
+## Another form of HENT-MODE
+
+`Admin/HENT-MODE.txt` of the SINTRAN M archive begins with `@CC HENT-MODE:MODE` and holds RT-LOADER,
+INIT-BACKGROUND, CHANGE-DATAFIELD, BATCH, MAIL and SET-AVAILABLE commands; see
+[06-STARTUP-AND-TERMINAL-CONFIG.md](06-STARTUP-AND-TERMINAL-CONFIG.md).

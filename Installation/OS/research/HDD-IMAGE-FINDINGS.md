@@ -1,18 +1,15 @@
-# HDD Image Findings — Working Research Notes (TEMPORARY)
+# SINTRAN hard disk images: what is on them
 
-> **Status: TEMPORARY WORKING NOTES — not final documentation.** Aggregated from automated
-> analysis of a local collection of ND HDD disk images using `ndtool` (the NDFS disk-image
-> tool, read-only `-i`/`-t`/`-x`).
-> Generated 2026-05-25. Purpose: a queryable knowledge base on MODE files, disk layout,
-> BPUN/PROG homes, and RT/reentrant init, to feed the real install guides.
->
-> **Provenance:** "[obs]" = directly observed in extracted file contents. "[inf]/UNVERIFIED"
-> = inference by the analyzing agent, not yet confirmed against a primary manual or source.
-> Cross-check anything load-bearing before promoting it into a published guide.
+What 21 SINTRAN III disk images, versions H, K, L and M, hold: MODE files, disk layout, where BPUN and PROG files
+live, and how RT programs and reentrant programs are loaded. Read with `ndtool` (the NDFS disk-image tool:
+`-i`, `-t`, `-x`). The images are not in this repository.
+
+**"[obs]"** = read in the files themselves. **"[inf]" / UNVERIFIED** = a conclusion that is not checked against a
+manual.
 
 ---
 
-## 1. Image inventory & validity
+## 1. The images
 
 | Image | Volume | Pages (tot/used) | Class | Notes |
 |-------|--------|------------------|-------|-------|
@@ -25,29 +22,21 @@
 | c3-k-bd.img | PACK-ONE | 38400 / 16936 | K, **Compact C3** | dev + process-control; TCP/IP; compilers; `-C3` MODE files |
 | c3-k-bd-files.img | PACK-ONE | 38400 / 16974 | K, Compact C3 | MODE files byte-identical to c3-k-bd |
 | c3-k-bd-clean.img | PACK-ONE | 38400 / 10691 | K, base | symbol/patch base, **no MODE** (pre-config starting point) |
-| c3-k.img | — | — | **INVALID** | not a valid NDFS image |
 | BIGDISK0-L.IMG | PACK-ONE | 38400 / 14861 | L, populated | XMSG L03, COSMOS E, NOTIS-WP, compilers; **no LOAD/HENT-MODE** but many COSMOS load modes |
-| BIGDISK0-L-TEST.IMG | — | — | **INVALID** | header all zeros |
-| WD-L.IMG | — | — | **INVALID** | not parseable as NDFS |
-| WD0-L.img | — | — | **INVALID** | shares boot header w/ BIGDISK0-L but body not NDFS-parseable |
 | WD0-M.IMG | PACK-ONE | 38400 / 12862 | M, **live pack** | XMSG, ND500-MONITOR, DMAC, config; init via `PATCHES:OUT` |
 | BIGDISK0-M.IMG | PACK-TWO | 38400 / 12273 | M, **tool/library pack** | BPUN-FILES languages, PED editor; SYSTEM progs are stubs |
-| WD0.img | — | — | **INVALID** | not parseable as NDFS |
-| BIGDISK0.IMG / a.IMG / RAND.IMG | — | — | **INVALID** | not valid NDFS images |
 | BIGDISK1.IMG | PACK-TWO | 38400 / 9 | not a system disk | only NEW-SYSTEM:PROG + TEST1:SYMB |
 | WD.IMG | PACK-ONE | 38400 / 8209 | tooling | MAC/FMAC/NPL assembler disk; no MODE |
 | HD0.IMG | PACK-ONE | 38400 / 12862 | ND-100/500 service | only stock XMSG-STARTEX; ND500-MONITOR present |
 | 1325.img | PACK-ONE | 36864 / 21709 | OTS/COSMOS app | related to c3 site; no top-level LOAD/HENT-MODE-C3 |
 | c3_2024_1/2/5/6/7.img | PACK-ONE/UNO/TWO | 36864 / ~30020 | **Compact C3 production** | one filesystem ("Compact C3, Sys 16505"); full OTS/SCOPS + ND-500 |
 
-> Foreign/non-ND images (Sun/SunOS/BSD/Mac/IDE) were excluded by design.
-
 ---
 
 ## 2. The cold-start spine — HENT-MODE structure [obs]
 
 The richest examples are `scsi-k.img` (SUPERVISOR), `c3-k-bd.img` and `c3_2024_*`
-(`HENT-MODE-C3:MODE`, SYSTEM). The canonical cold-start sequence observed:
+(`HENT-MODE-C3:MODE`, SYSTEM). The usual cold-start sequence:
 
 ```
 @INITIAL-COMMAND ENTER-DIRECTORY,,<disk-device> 0      ; e.g. DISC-SCSI-1, DISC-74MB-1
@@ -73,7 +62,7 @@ EXIT
 @APPEND-BATCH 1 LOAD-MODE:MODE SYS-OUT-1                  ; hand off to warm-start
 ```
 
-**Key facts learned:**
+**Key facts:**
 - `INITIAL-COMMAND` / `NEXT-INITIAL-COMMAND` build the boot command chain; the last one
   typically does `APPEND-BATCH 1 LOAD-MODE:MODE` to run LOAD-MODE as a batch job. This
   **confirms the automatic-boot mechanism** for [08-AUTOMATIC-BOOT-INITIAL-COMMANDS.md](../08-AUTOMATIC-BOOT-INITIAL-COMMANDS.md). [obs]
@@ -109,7 +98,7 @@ From `scsi-k.img` and `c3*` (`LOAD-MODE:MODE` / `LOAD-MODE-C3:MODE`):
 @OPERATOR === SYSTEM IS AVAILABLE ===
 ```
 
-**Learned:** warm-start = start subsystems already loaded by cold-start, configure
+**In short:** warm-start = start subsystems already loaded by cold-start, configure
 terminals/printers/HDLC, give spool pages, then `SET-AVAILABLE`. The first command in a
 SYSTEM batch job must be `ENTER SYSTEM (<password>)...`. [obs]
 
@@ -236,20 +225,14 @@ NEW-SEG IDB_0,2,... / ALLOCATE-AREA IDB_0,177777,0 / END / EXIT
 
 ---
 
-## 8. Open questions / to validate before publishing
+## 8. Not known
 
-- [ ] `CHA-BACK-SEG-SI` usage and when it's needed (seen in SINTRAN-M archive HENT-MODE.txt, not in images).
-- [ ] Exact semantics of `READ-BINARY <name> <seg>` segment numbering vs `DEF-SEG-NAME`.
-- [ ] Difference between `DUMP-REENTRANT`, `DUMP-PROGRAM-REENTRANT`, `LOAD-REENTRANT-SEGMENT`,
-      `DEFINE-REENTRANT-PROGRAM` — validate against System Supervisor / RT-Loader manuals.
-- [ ] Why bare/skeleton packs (H, K) have 0-byte stub files — fresh-install placeholder? (UNVERIFIED)
-- [ ] SINTRAN version of WD.IMG / HD0.IMG / 1325.img (no version banner observed).
-- [ ] Confirm the boot device tokens (`DISC-SCSI-1`, `DISC-74MB-1`) against the
-      CREATE-DIRECTORY device list in [01-DISK-DEVICES.md](../01-DISK-DEVICES.md).
+- When `CHA-BACK-SEG-SI` is needed (seen in the SINTRAN-M archive `HENT-MODE.txt`, not in the images).
+- How the segment number in `READ-BINARY <name> <seg>` relates to `DEF-SEG-NAME`.
+- The exact difference between `DUMP-REENTRANT`, `DUMP-PROGRAM-REENTRANT`, `LOAD-REENTRANT-SEGMENT` and
+  `DEFINE-REENTRANT-PROGRAM`; the images show how they are used, not the rules.
+- Why the bare packs (H, K) have files of 0 bytes. Placeholders from a fresh install is a guess.
+- The SINTRAN version of WD.IMG, HD0.IMG and 1325.img (no version text found).
 
----
-
-## 9. Source agents
-Five parallel agents analyzed image groups H / K / L / M / generic. All used read-only
-ndtool ops and removed their temp extraction dirs. Raw per-image detail is summarized above;
-re-run a targeted `ndtool -x` on a specific image to recover any file's full contents.
+The boot device names seen here (`DISC-SCSI-1`, `DISC-74MB-1`) are not compared with the CREATE-DIRECTORY list in
+[01-DISK-DEVICES.md](../01-DISK-DEVICES.md).

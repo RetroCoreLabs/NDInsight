@@ -30,7 +30,7 @@ From the product sheet [ND-10578-A1-EN](../../Product-Info/ND-10578-A1-EN.md) (v
 
 Requirements (sheet): **ND 10374 COSMOS Basic Module** and **ND 10573 COSMOS X.25 Network Option**
 "with prerequisites". The X.25 option read out of a SINTRAN K pack is in
-[COSMOS-X25-OPTION-C00/](COSMOS-X25-OPTION-C00/README.md) and runs on the test machine.
+[COSMOS-X25-OPTION-C00/](COSMOS-X25-OPTION-C00/README.md).
 
 ## Product numbers
 

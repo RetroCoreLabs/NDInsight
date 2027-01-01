@@ -76,8 +76,7 @@ GPIP in-doorbell), 512 KB DRAM. No EPROM - loaded by the host. [V]
 - [LOC-XMSG-CLIENT.md](LOC-XMSG-CLIENT.md) - the on-card XMSG program-to-program client: MBOXH element
   layout, the 6-word PIOC param block, the virgin XFDBK+XFWDF, **where the kernel writes the reply back
   (param P0/P2, verified in `MP-P2-PIOC-DRIV.NPL` PISAC)**, function/service/error codes, the coroutine
-  model, and the two OPEN items (the `*XM-ENNS0` host-vs-card registration tension, and the ungrounded
-  XRTRA trace cause). **FILLED 2026-07-26.**
+  model, where the name `*XM-ENNS0` is registered, and the card as XROUT trace server (`XRTRA`).
 - `MEMORY-MAP.md` - NOT WRITTEN, planned only: DRAM map: low mailbox `0x400-0x500`, control-block pointer
   table @ `0x4CA`, LANCE window, SCIP port `0xEF0080`, code/data banks. Until it exists, see the DRAM
   memory map in [ARCHITECTURE.md](ARCHITECTURE.md) and the memory chapter of the other PIOC-OS document
