@@ -272,39 +272,40 @@ LOAD"* (`../Devices/SCSI/ND-11.021.1 EN-Floppy and Streamer Controller 3106 3112
 
 ---
 
-## 5. Winchester - **DERIVED** (no real Winchester directory image)
+## 5. Winchester - **REAL BYTES**
 
-**We have no real Winchester boot image**, so there are **no Winchester bytes to
-copy**. What *is* known (VERIFIED from the docs / ALD table, INFERRED for the exact
-register block):
+Boot pages from five installed Winchester packs are in
+[`tools/boot-floppy/boot-sectors/`](../../tools/boot-floppy/README.md) as
+`disc-winchester-<hash>.bin`, each with a page that tells where it comes from. They are decoded in
+[`DISC-BOOT-SECTOR-ANATOMY.md`](../../tools/boot-floppy/DISC-BOOT-SECTOR-ANATOMY.md).
 
 - Winchester boots via **mass-storage load** exactly like SMD: firmware copies
-  page-0 (1KW) to address 0 and jumps to 0. So a Winchester boot area has the
+  page-0 (1KW) to address 0 and jumps to 0. The boot area has the
   **same shape** as the SMD one - `PIOF` prologue, then controller I/O, then a
-  second-stage read + jump.
+  second-stage read + jump. VERIFIED (all five start with `PIOF` 150405).
 - **Controller device window = 500-507B (and 510-517B)** (VERIFIED: ALD preset
   `20500` = "mass-storage load from **500**", ND-06.014.2A + nd100x `cpu_types.h`;
   the boot-format detector uses the same window,
-  [`boot-sector.md`](on-disk-format/boot-sector.md) §5.2). So a Winchester
-  bootstrap uses **literal `IOX 50x`** where the SMD one uses `IOX 154x`.
-- **What differs from SMD is only the controller I/O block** (device window and
-  the specific register offsets of the Winchester controller). The prologue,
-  the 1KW-at-address-0 contract, and the "read stage 2 + jump" structure are
-  identical.
-
-**To get real Winchester bytes you need** one artifact: a **Winchester system disk
-image** (page 0 with a `PIOF` + `IOX 50x` bootstrap), *or* the Winchester
-bootstrap **MODE/load file** shipped by ND. Until then the Winchester register
-sequence stays **INFERRED**.
+  [`boot-sector.md`](on-disk-format/boot-sector.md) §5.2). The Winchester
+  bootstrap uses **literal `IOX`** to 500, 501, 503, 504, 505, 506 and 507 where
+  the SMD one uses `IOX 154x`. VERIFIED in all five pages.
+- **What differs from SMD** is a few parameter words in the loader and the whole
+  swap driver after it. Three of the five pages (from SINTRAN L) also hold 17
+  `IOXT`, so an `IOXT` in the page does not by itself mean SCSI.
 
 ---
 
-## 6. SCSI - **DERIVED** (no real SCSI directory image)
+## 6. SCSI - **REAL BYTES**
 
-**We have no real SCSI boot image** either. What is known:
+Boot pages from five installed SCSI packs are in the same folder as
+`disc-scsi-<hash>.bin`.
 
-- SCSI hard disks also use **mass-storage load** (1KW -> address 0 -> jump 0), so
-  the boot area is again a raw `PIOF`-prologue program.
+- SCSI hard disks also use **mass-storage load** (1KW -> address 0 -> jump 0), and
+  the boot area is again a raw `PIOF`-prologue program. VERIFIED (all five).
+- All five pages hold 42 `IOXT` and no literal `IOX` to a disc controller; the
+  only two literal `IOX` go to the real-time clock (12 and 13). The driver adds
+  register offsets such as 42 and 43 from the table below to the device number.
+  VERIFIED.
 - The distinguishing feature is the I/O instruction: SCSI/NCR-5386 controllers are
   addressed with the single-word **`IOXT` (150415)**, which takes the device
   address from the **T register at runtime**, instead of a literal `IOX`.
@@ -325,15 +326,10 @@ sequence stays **INFERRED**.
   (`IP-P2-SCSI-DISK.NPL` adds the disk-level read/write logic on top of this
   driver.)
 
-- Consistent with this, the ALD table has no dedicated mass-storage SCSI preset;
-  SCSI systems commonly **boot from a floppy first** (ALD 1560, the nd100x
+- The ALD table has no dedicated mass-storage SCSI preset;
+  SCSI systems can also **boot from a floppy first** (ALD 1560, the nd100x
   `cpu_types.h` note "SCSI boot use this setting..?"), which then loads the SCSI
-  system - so a pure page-0 SCSI mass-storage bootstrap may not even be the normal
-  boot path on those systems. This is **OPEN**.
-
-**To get real SCSI bytes you need** a **SCSI system disk image** whose page 0
-begins with `PIOF` + `IOXT` and drives the NCR-5386, *or* the ND SCSI bootstrap
-load file. Until then the SCSI boot sequence is **INFERRED** from the driver.
+  system. Which ALD value a SCSI system disk is started with is **OPEN**.
 
 > **Note - driver vs bootstrap I/O style.** The stock SMD *driver*
 > (`IP-P2-DISK-START.NPL`) also uses `*IOXT` (T-relative) for its normal I/O, yet
@@ -369,41 +365,30 @@ FLOMON floppy you emit the empty-record BPUN stream of §4 directly.
 ### 7.2 Hard disk (SMD / Winchester / SCSI) - the raw bootstrap
 
 There is **no `DUMP-BOOTSTRAP` for hard disks** (it is floppy-only). The 1KW
-page-0 program is what the **mass-storage-load firmware** reads and runs (§2). It
-gets onto the disk as part of **installing the system image**:
+page-0 program is what the **mass-storage-load firmware** reads and runs (§2).
+**SINTRAN writes it itself**, at every cold start and every warm start:
 
-- The hard-disk boot area is a **raw ND-100 program** (the "mass-storage
-  bootstrap" / first-stage loader) written at **page 0 of the system disk** when
-  the system pack is built - historically by a **stand-alone pack-to-pack /
-  mass-storage copy** program (e.g. `COP-VERIFY`, ND-10022S: *"to copy pages
-  between mass storage devices"*, booted itself by `MASTER CLEAR, 1560&`), which
-  copies page 0 (and the rest) verbatim from a master pack.
-- The **origin of the code** is therefore a **prebuilt boot program**, not a live
-  SINTRAN routine and not a checksum-wrapped BPUN. For an external tool the
-  practical, honest answer is: **copy a known-good real SMD page-0 blob** (§3.2)
-  into your image, or assemble a first-stage loader that obeys the §8 contract.
-- **OPEN:** the exact ND utility/MODE file that *originally authored* the SMD
-  page-0 program (as opposed to copying it pack-to-pack) is not pinned down in the
-  manuals on hand. What is fully VERIFIED is the **consumer contract** (§2) and the
-  **real bytes** (§3), which is what an emitter needs.
+- `PH-P2-OPPSTART.NPL` lines 867-876 ("READ PAGE #0 AND INSERT BOOTS-STRAP
+  AND "SWAP-DRIVER", AND THEN WRITE THE PAGE BACK") read page 0 with `CRDISC`, copy the
+  bootstrap `RELOA`..`LDEND` (the MAC program at lines 3729-3766, assembled into the kernel) into
+  it, append the swap driver (`ZBDIS` for SMD, `ZWDIS` for ST-506, `SCSWD` for SCSI, chosen from
+  the `MDISCS` table at lines 22-31; size `SWDSIZE`) and write the page back. This runs after
+  label `OVCO` (line 843), i.e. on **both** the cold (`HENTFLAG=0`) and the warm start.
+- Lines 845-865 fill the bootstrap's cells first: `NOBLK = CDABLPAGE*77` blocks (63 pages),
+  `DYBLS = DBLST(0)` (start of `SEGFIL0`, 256 blocks on the measured K and L packs),
+  `LDRAD = SWPDRIVER`, `YSWTY` = disk type. The program ends with `IDENT PL11; JMP I (SINTR`
+  (3766).
+- A page-by-page copy of a system pack (e.g. with `COP-VERIFY`, ND-10022S: *"to copy pages
+  between mass storage devices"*, booted itself by `MASTER CLEAR, 1560&`) therefore only has to
+  deliver a page 0 good enough for one boot; after that SINTRAN maintains it.
+- For an external tool the practical answer is: **copy a known-good real page-0 blob** for the
+  disc type into your image, or assemble a first-stage loader that obeys the §8 contract.
+- The first words of the loader are not the same in every SINTRAN version. SINTRAN K starts
+  `PIOF; TRA STS; BSKP ONE 140 DA; JMP *+5` (line 3729 of the K source); SINTRAN L starts
+  `PIOF; TRA STS; SAA 12; TRR PCR` (§3.3), and so does the loader on the SINTRAN L distribution
+  floppy (`loadprogram-VSX-L-RELOA.bin`).
 
-> **Corrections 2026-10-29 - the author is SINTRAN itself.** The question above is answered by
-> the kernel source: `PH-P2-OPPSTART.NPL` lines 867-876 ("READ PAGE #0 AND INSERT BOOTS-STRAP
-> AND "SWAP-DRIVER", AND THEN WRITE THE PAGE BACK") read page 0 with `CRDISC`, copy the
-> bootstrap `RELOA`..`LDEND` (the MAC program at lines 3729-3766, assembled into the kernel) into
-> it, append the swap driver (`ZBDIS` for SMD, `ZWDIS` for ST-506, `SCSWD` for SCSI, chosen from
-> the `MDISCS` table at lines 22-31; size `SWDSIZE`) and write the page back. This runs after
-> label `OVCO` (line 843), i.e. on **both** the cold (`HENTFLAG=0`) and the warm start, so every
-> SINTRAN start rewrites the pack's page-0 bootstrap from the running kernel's own copy. Lines
-> 845-865 fill the bootstrap's cells first: `NOBLK = CDABLPAGE*77` blocks (63 pages),
-> `DYBLS = DBLST(0)` (start of `SEGFIL0`, 256 blocks on the measured K and L packs),
-> `LDRAD = SWPDRIVER`, `YSWTY` = disk type. The program ends with `IDENT PL11; JMP I (SINTR`
-> (3766). A pack-to-pack copy therefore only has to deliver a page 0 good enough for one boot;
-> after that SINTRAN maintains it. **Caveat kept:** the first words of SMD0.IMG page 0 (§3.3,
-> lines 147-156: `PIOF; TRA STS; SAA 12; TRR PCR ...`) are not byte-identical to s3vs-4's
-> `RELOA` (`PIOF; TRA STS; BSKP ONE 140 DA; JMP *+5 ...`, line 3729), so the L07 `RELOA` may
-> differ from this K-source listing - **UNVERIFIED** until an L07 listing or a live L07 page-0
-> read-back is compared.
+More in [`DISC-BOOTSTRAP.md`](../../tools/boot-floppy/DISC-BOOTSTRAP.md).
 
 The `@DUMP` / `@DUMP-REENTRANT` commands referenced in ND-10022S (e.g.
 `@DUMP "DUMPFL-2327A" ...`) produce **BPUN files with bootstrap + checksum** (the
@@ -429,9 +414,9 @@ to 0**, so:
      - SMD/ECC base **1540B** (`IOX 1541` Load Core Addr, `1543` Load Block Addr,
        `1545` Load Control Word = start, `1544` Read Status, `1547` Load Word
        Count). VERIFIED (§3).
-     - Winchester base **500B** (`IOX 50x`). INFERRED (§5).
+     - Winchester base **500B** (`IOX 50x`). VERIFIED (§5).
    - **SCSI / NCR-5386:** single-word **`IOXT` (150415)** with the device address in
-     the **T register**; register offsets `RNDAT`=40 ... `WNCNT`=45 (§6). INFERRED.
+     the **T register**; register offsets `RNDAT`=40 ... `WNCNT`=45 (§6). VERIFIED.
 3. **Second-stage read + jump:** program Block Address (source sector), Core
    Address (destination memory), Word Count (length); start a **Read**; poll
    status; then **jump into the loaded second stage**.
@@ -476,17 +461,18 @@ Address(2, big-endian)  Count(2)  Data(Count*2)  Checksum(2)  Action(2)
    Checksum and Action = 0.
 3. Bootable via ALD **1560** (binary load from 1560).
 
-**Winchester (DERIVED - shape only):**
+**Winchester (REAL, reproducible now):**
 1. Same raw-bootstrap shape as SMD but with `IOX 50x` controller I/O.
-2. You **cannot** copy real bytes (none available); you must author the first
-   stage or obtain a Winchester boot image.
+2. Emit one of the real pages `disc-winchester-<hash>.bin` (§5), and check that its
+   parameter words fit your disk and your second stage
+   ([`DISC-BOOT-SECTOR-ANATOMY.md`](../../tools/boot-floppy/DISC-BOOT-SECTOR-ANATOMY.md) §8).
 3. Bootable via ALD **20500**.
 
-**SCSI (DERIVED - shape only):**
+**SCSI (REAL, reproducible now):**
 1. Same raw-bootstrap shape but with `IOXT` (150415), device base in T, NCR-5386
    register offsets 40..45.
-2. No real bytes available; author from the driver or obtain a SCSI boot image.
-   Note many SCSI systems boot from a floppy first (ALD 1560).
+2. Emit one of the real pages `disc-scsi-<hash>.bin` (§6).
+   The ALD value for a start from a SCSI disk is not known; a start from floppy is ALD 1560.
 
 ---
 
@@ -502,22 +488,11 @@ Address(2, big-endian)  Count(2)  Data(Count*2)  Checksum(2)  Action(2)
 | Floppy FLOMON = preamble `0/2 CR LF 2 !` + 3 zero words | **VERIFIED** | `250305L07-XX-01D.IMG` (§4) |
 | `DUMP-BOOTSTRAP` writes a `:BPUN` file to floppy page 0 (floppy only) | **VERIFIED** | ND-60.128.5 p.97 + ND-10022S |
 | Floppy bootstrap origin = shipped `FLOPPY-MONITOR:BPUN` (`LDR-2010F`) | **VERIFIED** | ND-10022S |
-| SCSI uses `IOXT`, NCR-5386, device in T, regs 40..45 | **VERIFIED (driver)** / **INFERRED (bootstrap)** | `IP-P2-SCSI-DRIV.NPL` |
-| Winchester uses `IOX 50x`, otherwise SMD-shaped bootstrap | **INFERRED** | ALD 20500 + detector window; no real image |
-| Hard-disk page-0 blob is copied pack-to-pack when the system is installed | **INFERRED** | ND-10022S `COP-VERIFY`; no explicit "author" utility found |
-| The utility/MODE file that originally *authored* the SMD page-0 program | **OPEN** | not pinned in manuals on hand |
-| SINTRAN rewrites page 0 (bootstrap `RELOA`..`LDEND` + swap driver) at every start, cold and warm (corrected 2026-10-29) | **VERIFIED (source)** | `PH-P2-OPPSTART.NPL` 843, 867-876; §7.2 note |
-| The L07 `RELOA` equals the s3vs-4 (K) listing | **UNVERIFIED** | SMD0.IMG page-0 words (§3.3) differ from OPPSTART 3729 |
-| SCSI normal boot path (floppy-first vs page-0 mass-storage) | **OPEN** | nd100x note + ALD table |
-
-**What is still missing to close Winchester / SCSI:**
-
-- **Winchester:** a real Winchester **system disk image** (page 0 = `PIOF` +
-  `IOX 50x`), *or* the ND Winchester bootstrap MODE/load file. Then §5 becomes
-  VERIFIED with real bytes and an annotated disassembly like §3.
-- **SCSI:** a real **SCSI system disk image** whose page 0 is `PIOF` + `IOXT`
-  driving the NCR-5386, *or* the ND SCSI bootstrap load file. Then §6 becomes
-  VERIFIED.
+| SCSI uses `IOXT`, NCR-5386, device in T, regs 40..45 | **VERIFIED** | `IP-P2-SCSI-DRIV.NPL`; five real boot pages (§6) |
+| Winchester uses `IOX 50x`, otherwise SMD-shaped bootstrap | **VERIFIED** | five real boot pages (§5) |
+| SINTRAN writes page 0 (bootstrap `RELOA`..`LDEND` + swap driver) at every start, cold and warm | **VERIFIED (source)** | `PH-P2-OPPSTART.NPL` 843, 867-876; §7.2 |
+| The L `RELOA` differs from the K listing | **VERIFIED** | `loadprogram-VSX-L-RELOA.bin` and SMD0.IMG page 0 (§3.3) against OPPSTART 3729 |
+| ALD value for a start from a SCSI disk | **OPEN** | nd100x note + ALD table |
 
 ---
 

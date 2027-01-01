@@ -9,11 +9,9 @@ system pack.
 **Short answer (VERIFIED):** it is **not** shipped as a ready-made boot image, and
 it is **not** assembled by MACM during system generation. **SINTRAN writes it
 itself**, every `@COLD-START` and every `@RESTART-SYSTEM`, from code that lives
-inside the running SINTRAN image: a fixed 192-word *LOAD PROGRAM* (`RELOA..LDEND`)
+inside the running SINTRAN image: a *LOAD PROGRAM* (`RELOA..LDEND`, 184 to 205 words)
 plus the *swap driver* for whichever disc type the system disc is, with about a
-dozen parameter words patched in place. That closes the item previously marked
-**OPEN** in `boot-creation.md` §10 ("the utility/MODE file that originally
-*authored* the SMD page-0 program").
+dozen parameter words patched in place.
 
 Evidence classes used below: **[VERIFIED]** = read directly from a named file
 (source, manual, or disc bytes). **[INFERRED]** = deduced, stated as such.
@@ -101,26 +99,33 @@ see `create-directory.md`).
 
 ## 3. The layout of page 0
 
-**[VERIFIED]** sizes, from the shipped symbol tables in
-`SINTRAN/NPL-SOURCE/SYMBOLS/L07/`:
+**[VERIFIED]** The sizes go with the SINTRAN version. They are read from the boot
+pages themselves: the loader holds its own length and the length of the swap driver
+as constants. `LDEND - RELOA` in the symbol lists K05, L07 and M06 gives the same
+loader lengths.
 
-| symbol | value | file |
-|---|---|---|
-| `RELOA` | `062417B` | `SYMBOL-2-LIST.SYMB.TXT` |
-| `LDEND` | `062717B` | `SYMBOL-2-LIST.SYMB.TXT` |
-| `SWDSI` (`SWDSIZE`) | `001350B` = 744 words | `SYMBOL-1-LIST.SYMB.TXT`, `FILSYS-SYMBOLS`, `RTLO-SYMBOLS`, `N500-SYMBOLS` |
+| SINTRAN | loader | swap driver | together | boot pages in `boot-sectors/` |
+|---|---|---|---|---|
+| K | 270B = 184 words | 1350B = 744 words, all disc types | 928 words | smd `296ed770`, `80ba323f`; winchester `d9df77b6`; scsi `47f5dc0d`, `70c3d994`, `9411182f`, `d90b55c5` |
+| L | 300B = 192 words | 1360B = 752 words (SMD and Winchester seen) | 944 words | smd `059ac510`, `ec962fc2`; winchester `05afdb0f`, `0ab983b4`, `c6f30aba` |
+| M | 315B = 205 words | SMD 1425B = 789, Winchester 744B = 484, SCSI 1111B = 585 | 994, 689, 790 | smd `21382ad9`, `86e648bd`; winchester `e2da6491`; scsi `a47ce5c4` |
+
+The symbol `SWDSI` (`SWDSIZE`) is `001350B` in the K and L symbol lists, but the
+loader on the L distribution floppy and the real L pages hold `1360B`.
+
+The layout for SINTRAN L:
 
 ```
-word 0000B .. 0177B   LOAD PROGRAM   (LDEND-RELOA = 0300B = 192 words)   fixed
-word 0200B .. 1747B   swap driver    (SWDSI       = 1350B = 744 words)   per disc type
-                      192 + 744 = 936 words = 1872 bytes
+word 0000B .. 0277B   LOAD PROGRAM   (0300B = 192 words)
+word 0300B .. 1657B   swap driver    (1360B = 752 words)   per disc type
+                      192 + 752 = 944 words = 1888 bytes
 byte 2000  .. 2015    extended-info block  (filesystem, not boot)
 byte 2016  .. 2047    master block / directory label
 ```
 
-**[VERIFIED]** measured last-non-zero word of 18 real boot pages: 927, 943, 953 or
-999 — consistent with 936 words of program plus a little version-to-version drift
-and residual data. It confirms the RetroFS convention of treating **bytes 0..1999**
+**[VERIFIED]** measured last-non-zero word of the real boot pages: 927 on the K SMD
+pages and 943 on an L SMD page, which is the last word of the swap driver. Other
+pages hold a table or left-over data up to word 999. It confirms the RetroFS convention of treating **bytes 0..1999**
 (1000 words) as the boot region, and refutes any 1024-byte cut.
 
 ---
@@ -242,10 +247,11 @@ the number into the boot page at COLD-START.
 
 Three things change, and only three:
 
-1. **`SWPDRIVER`** → a *different 744-word swap driver* is copied into words
-   `0200B..1747B`: `ZBDIS` (SMD), `ZWDIS` (Winchester), `SCSWD` (SCSI).
-   **[VERIFIED]** by diffing two real boot pages: SMD vs SCSI differ in **790 of the
-   808 words** after word 192, but in only **20 of the first 192**.
+1. **`SWPDRIVER`** → a *different swap driver* is copied in after the loader (§3
+   has the sizes): `ZBDIS` (SMD), `ZWDIS` (Winchester), `SCSWD` (SCSI).
+   **[VERIFIED]** by diffing two real K boot pages (`296ed770` and `d90b55c5`): SMD vs
+   SCSI differ in **796 of the 816 words** after the loader, but in only **14 of its
+   184 words**.
 2. **`KLIOX`** → `IOX (HDEV+4)` for SMD/Winchester (a *literal* IOX built by
    addition at run time); **zeroed** for SCSI, because the SCSI driver addresses its
    controller with `IOXT` (device number in `T`) instead.
@@ -405,16 +411,9 @@ Their claimed provenance is confirmed, and the structural claims in
 `NdfsBootSectors.cs` (2000-byte region, live code past byte 1024, PIOF + literal
 IOX for SMD/Winchester, PIOF + `IOXT` for SCSI) all hold.
 
-Two corrections to `SINTRAN/Filesystem/boot-creation.md`:
-
-* §5 "Winchester — **DERIVED**, no real Winchester boot image" and §6 "SCSI —
-  **DERIVED**" are **out of date**: five real SCSI and five real Winchester boot
-  pages exist on this machine and are now extracted.
-* §7.2 / §10 "the utility that originally *authored* the SMD page-0 program —
-  **OPEN**" is now **closed**: `PH-P2-OPPSTART.NPL` PL011, run by SINTRAN itself.
-* §3.3's annotation of word 2 as `SAA 12` is right for the *Winchester* blob but
-  wrong for the SMD/SCSI ones, where word 2 is `175345` = `BSKP ONE 140 DA`, per
-  the `RELOA` source. The two blob families are different SINTRAN revisions.
+Word 2 of page 0 tells the SINTRAN version, not the disc type: the K pages have
+`175345` = `BSKP ONE 140 DA`, as in the `RELOA` source; the L and M pages have
+`170412` = `SAA 12`.
 
 ---
 
@@ -436,8 +435,8 @@ All under **`tools\boot-floppy\tools\`**:
 * **[NOT FOUND]** the *source* of the three swap drivers `ZBDIS` / `ZWDIS` /
   `SCSWD`. They are referenced by `PH-P2-OPPSTART.NPL` but defined in a module not
   present in `SINTRAN/NPL-SOURCE/NPL/`, and the symbol is not in the `K03`/`L07`/`M06`
-  symbol lists either. Only their compiled bytes (words `0200B..1747B` of the real
-  boot pages) are available. To close this you need the NPL/MAC source of the disc
+  symbol lists either. Only their compiled bytes (the words after the loader in the real
+  boot pages, §3) are available. To close this you need the NPL/MAC source of the disc
   and SCSI *swap* drivers, or a symbol list covering the segment they live in.
 * **[NOT FOUND]** how page 0 gets onto a **brand-new, never-booted** pack. PL011
   requires a running SINTRAN that already booted from *somewhere*. The plausible

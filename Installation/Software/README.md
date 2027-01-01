@@ -75,7 +75,7 @@ against sintranx, bugs, and what is not measured yet.
 | Backup-System (ND-210337) | I05 | 210337I05-XX-01D | installed, DMA-Server segment made (boot 244) | m21: installs; its mode job stops in RT-LOADER (SET-SEGMENT-FILE) | [record](ND-210337/ND-210337I05/INSTALL-FROM-FLOPPY.md) |
 | NOTIS-WP UE error messages (ND-210079) | N08 | 210079N08-SW-02D | installed (UE-ERMSG-SW-C:ERR) | runs; two error lines missing | [record](ND-10079/ND-210079N08/INSTALL-FROM-FLOPPY.md) |
 | NOTIS-DS for ND-100 (ND-210691) | D04 | 210691D04-XX-01D, -XX-02D, -NO-01D | installed (boot 389) | m31: installed, the same as real (run sds32) | [record](ND-210691/ND-210691D04/INSTALL-FROM-FLOPPY.md) |
-| COBOL (ND-210177) | J02 | 210177J02-XX-01D | not run yet | does not start | [record](ND-210177/ND-210177J02/INSTALL-FROM-FLOPPY.md) |
+| COBOL (ND-210177) | J02 | 210177J02-XX-01D | the floppy cannot be entered (`OUTSIDE DEVICE LIMITS`) | does not start | [record](ND-210177/ND-210177J02/INSTALL-FROM-FLOPPY.md) |
 | COBOL for ND-100 (ND-10176) | A | ND-10176A-PART1, -PART3 | not run yet | m21: copied, compiles, links, runs | [record](ND-10176/ND-10176A/INSTALL-FROM-FLOPPY.md) |
 | FORTRAN-100 (ND-10191) | A | ND-10191A-PART1, -PART3 | not run yet | m21: copied, compiles, links, runs | [record](ND-10191/ND-10191A/INSTALL-FROM-FLOPPY.md) |
 

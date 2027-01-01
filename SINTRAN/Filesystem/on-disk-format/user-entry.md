@@ -50,7 +50,7 @@ First index entry `0000 48FF` = CONTIGUOUS block **44377B (18687)** - the user
 | Off | Field | Size | Verdict | Notes |
 |-----|-------|------|---------|-------|
 | 0 | Flag byte | 1 | **VERIFIED** | `0x81` = valid user (`NDFS_USER_ENTRY_FLAG`) |
-| 1 | Enter count | 1 | INFERRED | number of times entered |
+| 1 | Enter count | 1 | **VERIFIED** | number of times entered: `RUSCN` (106562B) adds 1, `RLUSE` (115020B) takes 1 away, both in the low byte of word 0 |
 | 2-17 | User name | 16 | **VERIFIED** | ASCII, `0x27`-terminated |
 | 18-19 | Password | 2 | **VERIFIED** | 16-bit fold `ROL16(acc,3)+c`; 0 = none (see 4.2) |
 | 20-23 | Date created | 4 | **VERIFIED** | ND timestamp |

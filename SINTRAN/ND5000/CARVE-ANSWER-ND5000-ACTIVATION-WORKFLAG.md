@@ -71,8 +71,8 @@ mix them.
 | Offset | Cell | Meaning |
 |---|---|---|
 | 0 | X5SEM | test-and-set semaphore guarding the queue ops (SLOCK/SUNLOCK) |
-| 3 | X5HEN | ring head index ([I] consumer = microcode) |
-| 4 | X5FYL | ring fill index (producer = ND-100; post-increment) |
+| 3 | X5HEN | ring head index (reader = SINTRAN, `XN500`, section 5) |
+| 4 | X5FYL | ring fill index (writers = ND-100 `ITOFIFOQ` and microcode `GIVEINT`; post-increment) |
 | 5 | X5MXF | ring size (wrap: `if fill+1 >= X5MXF then 0`) |
 | 6-7 | X5FIF | **32-bit ring BASE POINTER** (double), not the ring itself |
 
@@ -122,7 +122,7 @@ MFPREPARE message: MMSGLENGTH=3, MDP1 = 5OMDNO<<8 (tells MF-controller which OMD
 receives on). CON5IDENT message: MMSGLENGTH=7, S5 = 5OMDNO<<8, S6=S7=0, to OMDACCP.
 **OPEN:** internal layout of the 16-word SYSPAR block - the NPL only shows the block copy.
 
-## 5. GIVEINT / FIFOB [partial]
+## 5. GIVEINT / FIFOB
 
 - GIVEINT is microcode-side. Catalogued: **GIVEINT1 @025441** emits the single-word
   `(SC10 & 037400 IX/8) | 100001` ("give interrupt", from MSG_QUEUE_END) -
@@ -130,10 +130,11 @@ receives on). CON5IDENT message: MMSGLENGTH=7, S5 = 5OMDNO<<8, S6=S7=0, to OMDAC
 - On the SINTRAN side that lands as the octobus input-controller ident: **idents 40B/41B on
   level 13** (verified LIVE earlier - see `SINTRAN/ND5000/` docs); the driver branch drains
   the answer FIFO under the X5SEM semaphore.
-- **FIFOB itself: I don't know.** The name does not exist anywhere in the NPL tree or the
-  SINTRAN-side docs. It is a label in YOUR listing; if it is the queue GIVEINT drains before
-  raising the interrupt, the SINTRAN-visible counterpart would be the answer direction of the
-  shared-memory FIFO machinery, but I will not assert that without seeing the listing context.
+- **FIFOB is the X5FIF ring** (X500DF header words 3-7, section 1). In the B30 microcode listing
+  `SYS_DATAF` (025630B) loads the FIFOB cell from header word 6 (X5FIF, ring base) and the cell
+  after it from word 5 (X5MXF, ring size). `GIVEINT` (025422B) stores the address of the answered
+  message at slot X5FYL, moves X5FYL on by one (0 after the last), and raises the interrupt. SINTRAN
+  reads the ring in `XN500` (MP-P2-N500.NPL, 134723B), from X5HEN until it is equal to X5FYL.
 
 ## 6. Evidence index
 
@@ -150,7 +151,7 @@ receives on). CON5IDENT message: MMSGLENGTH=7, S5 = 5OMDNO<<8, S6=S7=0, to OMDAC
 | Symbol values | SYMBOLS/M06/N5000-SYMBOLS.SYMB.TXT + SYMBOL-1-LIST.SYMB.TXT (X5* identical in L07) |
 | Micro-command 1 = 3 words via AOB | OCTOBUS-ND100-ND5000-REFERENCE.md section 7.2 (manual ch. 5.3.7) |
 
-**OPEN items:** FIFOB identity; byte-verification of the NPL claims against the M06 carve.
+**OPEN items:** byte-verification of the NPL claims against the M06 carve.
 
 **RESOLVED 2026-07-17: X500D=177745 is a NEGATIVE FIELD OFFSET** (-33B) into the N500DF
 datafield (N500D=051767B in L07 SYMBOL-2), so the X500DF mailbox-base pointer cell sits at

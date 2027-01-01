@@ -19,7 +19,7 @@ or NPL routine is analysed. **All output goes under `NDInsight` — never the D:
 
 ## 000. 2026-07-31 — LINKAGE-LOADER install: swap file created, and the blocker moves to RECOVER-DOMAIN
 
-Three blockers in series on the ND-500 LINKAGE-LOADER install; the first two are FIXED.
+Three blockers in series on the ND-500 LINKAGE-LOADER install; all three are FIXED.
 
 1. **`@SET-AVAIL` must run after login and BEFORE `@ND-500`** [V, live]. Adding it changed
    RECOVER-DOMAIN's outcome immediately. **Consequence: every ND-500 result the octobus boot
@@ -30,11 +30,12 @@ Three blockers in series on the ND-500 LINKAGE-LOADER install; the first two are
    `LIST-SWAP-FILE-INFO`: `give-user-space system 8000`, `create-file swap-file-0:swap` at
    5000 pages, `define-swap-file`. NOTE the harness refreshes the pack each run, so this must
    be redone in-session.
-3. **OPEN — the swapper block-moves from physical page 0 and traps.** With swap space,
+3. **SOLVED — the swapper traps.** With swap space,
    RECOVER-DOMAIN reaches `> Allocating memory - 7110B pages`, then 5SWAP takes a "Protect
-   violation".
+   violation". The cause was the emulators: they decoded the operand of the `RPHS` instruction
+   wrongly and went on inside it. See "THE `1 10533B` TRAP IS OUR RPHS OPERAND ENCODING" below.
 
-**What that trap actually is** [V]: the swapper routine at `swapper-k01-pseg.asm:1795`
+**What the trap was first taken for** (wrong, see item 3): the swapper routine at `swapper-k01-pseg.asm:1795`
 (`1000012503`) multiplies its parameter by 0o4000 (a PAGE NUMBER), does `dmof` (data paging
 OFF), `bmove`, `dmon`. So the report's "DATA POFF read request" is real, and
 "Physical address 0 / Physical segment 0" is page_number x 2048 with the page number ZERO.
@@ -117,8 +118,8 @@ ND wrote `210319H02` into the domain's own DESCRIPTION-FILE. SINTRAN follows tho
 faithfully. The mismatch is introduced by HOW WE MOUNT IT: `enter-dir,,f-d-1,0` skips the name
 as a positional, which takes it FROM THE LABEL, so the directory mounts as `210319H02-XX-01D`
 while every internal segment reference names `210319H02`. The `:PSEG`/`:DSEG` opens then resolve
-against a directory that does not exist - hence no bulk floppy read, a swap file nothing ever
-wrote, and the swapper's block-move from physical page 0.
+against a directory that does not exist - hence no bulk floppy read, and a swap file nothing ever
+wrote.
 
 The description file opened under the FULL name only because the monitor built that spec from
 the command line; the segment specs come from INSIDE the description file.
@@ -228,7 +229,7 @@ called it "a pre-existing emulator-side defect, independent of the installation"
    reason: the trap fires identically for a domain that was never installed and one that was.
 
 **The real target is the swapper's own paging path**, which fails identically regardless of
-workload - i.e. the unresolved `1 10533B` address puzzle, six explanations dead so far.
+workload - i.e. the `1 10533B` trap, since solved: see the `RPHS` section above.
 
 ---
 
@@ -1368,7 +1369,7 @@ header: X5SEM=0, X5HEN=3, X5FYL=4, X5MXF=5, X5FIF=6-7 = 32-bit ring base). The w
 is only the preempt path. The flat symbol table collides here (X5FYL=4/X5MXF=5 are X500DF-
 relative; X5CPU=4/X5ACT=5/X5PRO=6 are MAILINK-relative) - do not mix bases. Also recorded:
 CMSYSPAR=016B, N100IDENT=1, FN5DEST=070B, LN5DEST=073B, SYSPAR=111B (16-word block, MON60
-fn 103/104). OPEN there: FIFOB identity.
+fn 103/104). FIFOB, the microcode cell used by GIVEINT, is that same X5FIF ring.
 
 **Follow-up ANSWERED 2026-07-17** in
 [`../ND5000/CARVE-ANSWER-SYSPAR-LSYSPAR-DISAMBIGUATION.md`](../ND5000/CARVE-ANSWER-SYSPAR-LSYSPAR-DISAMBIGUATION.md):

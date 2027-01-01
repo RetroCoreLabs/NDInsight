@@ -1,5 +1,16 @@
 ; ============================================================================
 ; MON 233B (octal) SetTemporaryFile - real SINTRAN L disassembly
+;
+; CORRECTION: this listing starts at the wrong entry. SETTF (106043B) is the worker of
+; MON 275B SetTerminalName. MON 233B goes ENT14 -> GOTAB[233B] = 072114B (MFELL) -> CALLP ->
+; MCTAB[233B] = 106052B, STEFI:
+;   106052  174270  BSET ONE SSM
+;   106053  174220  BSET ONE SSK
+;   106054  124011  JMP 11		; -> 106065
+; With SSM = 1 and SSK = 1 the fold at 106065-106106 gives mode 3, and mode 3 calls the
+; link cell 106207 = MSTMP (120236B), not MSTRM. Region B below is right for 233B with
+; mode 3; Region A and the text about mode 4 belong to 275B. See README.md.
+;
 ; Two labelled regions (dispatch is 3-layer; GOTAB[233] = 000000 = fall-through,
 ; no stub):
 ;   A. SETTF set-temporary entry   SETTF @106043B  in segment 006-S3FS (load 26000B)

@@ -69,10 +69,7 @@ machine:
 | `Winchester` | `D:\ND\HDD\1325.img`, `D:\ND\c3\1325.img`, `D:\ND\img-backup\1325.img`, `D:\ND\HDD\c3_2024_1.img` (and `_2`,`_5`,`_6`,`_7`), `D:\ND\HDD\disk-dump-1k.img`, `D:\ND\c3\2024\c3-recovered.img` |
 | `Scsi` | `D:\ND\HDD\scsi-1.img`, `D:\ND\HDD\disk.image`, `D:\ND\HDD\MacDisk.img`, `D:\ND\HDD\test.IMG`, `D:\ND\img-backup\scsi-k.img` |
 
-This closes two items previously marked OPEN in
-`SINTRAN\Filesystem\boot-creation.md` (lines 493-499:
-"We have no real Winchester boot image" / "no real SCSI boot image"). Real
-bytes for both now exist and are disassembled here.
+These are real boot bytes for SMD, Winchester and SCSI, disassembled here.
 
 ### 1.2 Why the blob is 2000 bytes and not 2048
 
@@ -195,6 +192,12 @@ Notes:
 | `0o33` | (constant loaded into A at 0o10) | `037400` | `037400` | `037400` |
 | `0o34` | body-B word count | `001350` (744) | `001360` (752) | `001350` (744) |
 | `0o35` | `-(body-B word count)` | `176430` (-744) | `176420` (-752) | `176430` (-744) |
+
+The difference between the Winchester column and the other two is the SINTRAN version, not
+the disc type: this Winchester page was written by SINTRAN L, the SMD and SCSI pages by
+SINTRAN K. An L SMD page (`ec962fc2`) has the same constants as the Winchester column, and a K
+Winchester page (`d9df77b6`) the same as the SMD column. SINTRAN M has other sizes again; see
+[`DISC-BOOTSTRAP.md`](DISC-BOOTSTRAP.md) §3.
 
 Derived layout (all **[VERIFIED]** arithmetic):
 
@@ -319,13 +322,15 @@ Winchester needs 25 instruction edits plus the word.**
   shared front is the generic relocator + dispatcher; body B is a *different
   driver program*.
 * SMD vs Winchester: 892 of 1000 words differ, with divergence already inside
-  body A (page words `0o57`..`0o125`). The Winchester body A is 8 words longer.
+  body A (page words `0o57`..`0o125`). The Winchester body A is 8 words longer,
+  because this page is from SINTRAN L and the SMD page from SINTRAN K (§3.2).
 * The Winchester page carries **two** drivers: an `IOX 050x` literal one
   (page words `0o350`..`0o1072`) and an `IOXT` one (page words `0o1312`..
   `0o1641`) whose code is byte-for-byte the same instruction sequence as the
   SCSI driver's opening (compare runtime `102160`..`102215` with `064420`..
   `064452` -- identical). The SCSI page does **not** carry the Winchester
-  driver.
+  driver. Only the Winchester pages of SINTRAN L have the second driver; the K page
+  `d9df77b6` and the M page `e2da6491` have no `IOXT`.
 
 So the answer to "is it only the device number?" is **no**. It is a different
 driver body per controller family, selected at build time, with a

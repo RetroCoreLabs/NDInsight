@@ -192,9 +192,10 @@ spare-track re-allocation (TYPE C bit set) the whole-disk test is skipped.
 **VERIFIED (`ALBIT` bytes, 137500B..137730B)** - the three-pattern loop is real:
 
 - `ALBIT` computes the bit-file page span from the disk size via `GSIZE` (37101B,
-  called at 137524B/137535B) and the bits/word split (`MPY 20` = octal 20 = **16
-  bits per bitmap word**, VERIFIED opcode at 137710B; `RDIV` for the word/bit
-  index).
+  called at 137524B/137535B) and the shift `SAD ZIN 2` at 137540B (page count
+  / 16384, **one bit for each page**). The two `MPY` instructions at 137701B and
+  137710B multiply by the constant 9 at 137730B: they move the bit file by a
+  9-page step when a bad page is found.
 - **Outer loop** over the bit-file pages: counter at `B+7`, bound `B+21`
   (137611B `LDA ,B 7` / 137612B `LDT ,B 21` / 137613B `SKP IF DT GRE SA`).
 - **Inner loop = exactly three iterations** (137622B..137650B): counter `B+14`,

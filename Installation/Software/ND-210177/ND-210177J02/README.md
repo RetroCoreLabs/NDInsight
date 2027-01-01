@@ -1,6 +1,6 @@
 # ND-210177J02 — COBOL-85 for ND-500/5000, version J02
 
-> Status: VERIFIED (real install `:MODE` files decoded from the floppy; not yet run live)   ·   Install source: [MODE]
+> Status: VERIFIED (real install `:MODE` files decoded from the floppy; not installed yet, see [INSTALL-FROM-FLOPPY.md](INSTALL-FROM-FLOPPY.md))   ·   Install source: [MODE]
 
 | Field | Value |
 |-------|-------|
@@ -137,7 +137,8 @@ NLL installer — not confirmed for this product.
 - **TODO:** confirm the exact `NLL: MODE <file>` invocation syntax against the Linkage-Loader's
   own manual (`ND-60.136.04A`, already in this repo) rather than carrying it over from memory of
   the generic pattern.
-- **TODO:** this install has not been run live in the emulator.
+- **Not installed yet:** in the nd100x emulator SINTRAN III L did not enter the floppy
+  ([INSTALL-FROM-FLOPPY.md](INSTALL-FROM-FLOPPY.md)).
 
 ---
 **Parent:** [../README.md](../README.md) (`ND-210177` product overview)

@@ -45,8 +45,9 @@ else:                                     # user supplied an explicit address BA
   (`SAT 11` = octal 11 = 9), **the same for every device** - it is *not* read
   from a geometry/track table. VERIFIED from bytes.
 - The bit-file **size** (contiguous span) = `ceil(pages / 16384)` pages
-  (1 bit/page; 1024 words/page x 16 bits = 16384 bits/page). The `x16` split is
-  `MPY 20` (octal 20 = 16) in `ALBIT` at 137710B. VERIFIED.
+  (1 bit/page; 1024 words/page x 16 bits = 16384 bits/page). `ALBIT` gets
+  this span at 137535B-137544B: `GSIZE`, then `SAD ZIN 2` (137540B), a 32-bit shift
+  left by 2, and the high word is the number of pages. VERIFIED.
 
 **The NDFS `pages / 2` is off by the round-to-9 step.** For `PACK-ONE`
 (pages=36945): `floor(36945/2) = 18472`; `18472` is not a multiple of 9;
@@ -101,9 +102,12 @@ Worked example, `PACK-ONE` (pages = 36945):
 `floor(36945/2) = 18472` -> `18472 / 9 = 2052` (quotient) -> `9 * 2052 = 18468`
 = `bit_file_ptr` **44044B (18468)**. Byte-exact. VERIFIED.
 
-The `x16 bits/word` bitmap sizing appears later in `ALBIT` (137710B `MPY 20`,
-octal 20 = 16) inside the three-pattern bad-page test loop, corroborating
-`bits_per_page = 1024 * 16 = 16384`. VERIFIED.
+The bitmap sizing is the shift `SAD ZIN 2` at 137540B: page count times 4 in a
+32-bit register pair, high word taken, which is a division by
+`bits_per_page = 1024 * 16 = 16384`. VERIFIED. The `MPY 20` at 137710B in the
+bad-page part of `ALBIT` is not "times 16": `20` is a displacement, and both `MPY`
+instructions there (137701B and 137710B) fetch the constant 9 at 137730B. They move
+the bit file by one 9-page step when a bad page is found.
 
 ---
 
@@ -179,7 +183,7 @@ statically decidable here. **OPEN** - needs a live trace.
 | Default `bit = 9*floor(floor(pages/2)/9)` (round pages/2 down to mult of 9) | **VERIFIED** | `ALBIT` 137526B-137532B; byte-exact on 18468 and 306 |
 | `pages` = declared `GSIZE` (=`pages_available` 36945), not physical size | **VERIFIED** | numeric fit (18468 needs ~36945); 211305B02 phys 640 -> bit still 306 |
 | Round constant = literal **9**, same for all devices | **VERIFIED** | `ALBIT` 137527B `SAT 11` (octal 11 = 9) |
-| bit-file span = `ceil(pages/16384)`, 1 bit/page | **VERIFIED** | `ALBIT` 137710B `MPY 20` (=16); bitmap semantics doc |
+| bit-file span = `ceil(pages/16384)`, 1 bit/page | **VERIFIED** | `ALBIT` 137540B `SAD ZIN 2`; bitmap semantics doc |
 | Override layout: object=BA-4, user=BA-2, bit=BA | **VERIFIED** | `250305L07` 611/613/615; `N-10-102` 149/151/153 |
 | `user = object + 2` (both paths) | **VERIFIED** | all images |
 | Whether the constant 9 equals a physical track for these devices | **OPEN** | it is a fixed literal, not from a geometry table; the doc's "start of a track" is approximate |

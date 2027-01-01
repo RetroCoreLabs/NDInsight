@@ -5,6 +5,11 @@
  * Defines the file name used for terminals (normally 'TERMINAL:'). Background users
  * identify their own terminal with this file name; the call may be issued repeatedly.
  *
+ * CORRECTION: the worker is found: MCTAB[275B] = 106043B, SETTF in segment 006-S3FS,
+ * reached by ENT14 -> GOTAB[275B] = 072114B (MFELL) -> CALLP. Its code is modelled in
+ * ../233B-SetTemporaryFile/233B-SetTemporaryFile.pseudo.c (SETTF, mode 4 -> MSTRM).
+ * The text below is the older, wrong description.
+ *
  * IMPORTANT: there is NO carved worker for this call. GOTAB[275B] = 000000 is a
  * fall-through, and the manual short name STRFI has no matching symbol in any carved
  * segment (the nearest name STERM=041333B is a DATA variable, not code). So this model

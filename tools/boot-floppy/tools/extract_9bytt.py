@@ -78,6 +78,7 @@ PARAM_NAMES = ["MSTYP", "DEVNO", "CORAD", "LONG", "CLM",
                "BLST", "DRES", "CRMAX", "MACAD", "DASA"]
 
 # MSTYP decoding from ND-60.009.02 section 3.13.
+# That is the numbering of an older MACM. MACM-1718L has other numbers: see MACM_1718L.
 MSTYP_NAMES = {0: "Drum", 1: "NCR disc", 2: "CDC disc", 3: "Large disc"}
 
 # Disk-variant guard names that actually select a mass-storage configuration.
@@ -359,6 +360,15 @@ def analyse_file(path):
 # Reporting
 # --------------------------------------------------------------------------
 
+# The streams never give MSTYP a value. These are decoded from the program MACM-1718L itself
+# (MACM-DIALOGUE.md section 6.6), by device number. Octal.
+MACM_1718L = {
+    "1540": ("3-7, 15-22 (octal)", "SMD discs (BDFIX only with 6)"),
+    "500": ("10-14 (octal); 2", "Winchester discs; 2 = DISC-10MB (REMOV/FIXED)"),
+    "144300": ("23 (octal)", "SCSI"),
+}
+
+
 def build_catalogue(results):
     """
     Collect every distinct (MSTYP, DEVNO) pair seen, plus the per-variant
@@ -394,9 +404,10 @@ def write_markdown(results, catalogue, path):
     L.append("| MSTYP | MSTYP decoded | DEVNO (octal) | disk variants | sources |")
     L.append("|---|---|---|---|---|")
     for ent in catalogue.values():
+        macm = MACM_1718L.get(ent["DEVNO_octal"], ("*unresolved*", "*unknown*"))
         L.append("| %s | %s | %s | %s | %s |" % (
-            ent["MSTYP"] if ent["MSTYP"] is not None else "*unresolved*",
-            ent["MSTYP_name"] or "*unknown*",
+            ent["MSTYP"] if ent["MSTYP"] is not None else macm[0],
+            ent["MSTYP_name"] or macm[1],
             ent["DEVNO_octal"] or "*unresolved*",
             ", ".join(ent["variants"]),
             ", ".join(ent["sources"])))
@@ -428,10 +439,10 @@ def write_markdown(results, catalogue, path):
 
 `MSTYP` is passed to `)9BYTT` as the symbol `F`, and every stream contains
 exactly `F=MSTYP`. **No stream anywhere assigns a value to `MSTYP`.** The
-symbol is resolved by MACM from the symbol table of the loaded SINTRAN
-image. Therefore the numeric mass-storage type (Drum=0 / NCR=1 / CDC=2 /
-Large=3) cannot be recovered from the generation stream text, and this tool
-reports it as unresolved rather than guessing.
+value is set by MACM from the operator's answer. The numbers in the table at the
+top are therefore not from the streams: they are decoded from the program
+MACM-1718L, see [`MACM-DIALOGUE.md`](MACM-DIALOGUE.md) §6.6. (Drum=0 / NCR=1 /
+CDC=2 / Large=3 is the numbering of an older MACM, ND-60.009.02.)
 
 Consequence for RetroFS: **disk-type identification in the generation stream
 is carried entirely by the conditional variant guards and by DEVNO plus the
@@ -557,9 +568,10 @@ def main():
         "parameter_order": PARAM_NAMES,
         "mstyp_decoding": {str(k): v for k, v in MSTYP_NAMES.items()},
         "note": ("MSTYP is never assigned in any generation stream; the "
-                 "symbol MSTYP is resolved from the loaded system's symbol "
-                 "table, so its numeric value cannot be recovered from the "
-                 "text. Disk-type selection in the stream is done entirely "
+                 "value is set by MACM from the operator's answer. "
+                 "mstyp_decoding is the numbering of an older MACM "
+                 "(ND-60.009.02); for MACM-1718L see MACM-DIALOGUE.md "
+                 "section 6.6. Disk-type selection in the stream is done entirely "
                  "by the conditional variant guards (BD288/BDFIX/W8INC/"
                  "REMOV/FIXED/SCASI), which set DEVNO and the mass-storage "
                  "addresses."),

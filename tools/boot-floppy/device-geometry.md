@@ -9,10 +9,10 @@ All values are OCTAL.
 
 | MSTYP | MSTYP decoded | DEVNO (octal) | disk variants | sources |
 |---|---|---|---|---|
-| *unresolved* | *unknown* | 1540 | BD288, BDFIX | COSMOS-1, DISK3, H-10-203-I, J-900-188-I, K05-01D, M06-01D, M06-02D, N-102-292-I, VSXK1, VSXL1, VSXL2 |
-| *unresolved* | *unknown* | 500 | W8INC, REMOV, FIXED | COSMOS-1, DISK3, H-10-203-I, J-900-188-I, K05-01D, M06-01D, M06-02D, N-102-292-I, VSXK1, VSXL1, VSXL2 |
+| 3-7, 15-22 (octal) | SMD discs (BDFIX only with 6) | 1540 | BD288, BDFIX | COSMOS-1, DISK3, H-10-203-I, J-900-188-I, K05-01D, M06-01D, M06-02D, N-102-292-I, VSXK1, VSXL1, VSXL2 |
+| 10-14 (octal); 2 | Winchester discs; 2 = DISC-10MB (REMOV/FIXED) | 500 | W8INC, REMOV, FIXED | COSMOS-1, DISK3, H-10-203-I, J-900-188-I, K05-01D, M06-01D, M06-02D, N-102-292-I, VSXK1, VSXL1, VSXL2 |
 | *unresolved* | *unknown* | *unresolved* | <none> | COSMOS-2, DISK4, J-900-188-II |
-| *unresolved* | *unknown* | 144300 | SCASI | K05-01D, M06-01D, M06-02D, VSXK1, VSXL1, VSXL2 |
+| 23 (octal) | SCSI | 144300 | SCASI | K05-01D, M06-01D, M06-02D, VSXK1, VSXL1, VSXL2 |
 
 ## Per-stream detail
 
@@ -227,10 +227,10 @@ All values are OCTAL.
 
 `MSTYP` is passed to `)9BYTT` as the symbol `F`, and every stream contains
 exactly `F=MSTYP`. **No stream anywhere assigns a value to `MSTYP`.** The
-symbol is resolved by MACM from the symbol table of the loaded SINTRAN
-image. Therefore the numeric mass-storage type (Drum=0 / NCR=1 / CDC=2 /
-Large=3) cannot be recovered from the generation stream text, and this tool
-reports it as unresolved rather than guessing.
+value is set by MACM from the operator's answer. The numbers in the table at the
+top are therefore not from the streams: they are decoded from the program
+MACM-1718L, see [`MACM-DIALOGUE.md`](MACM-DIALOGUE.md) §6.6. (Drum=0 / NCR=1 /
+CDC=2 / Large=3 is the numbering of an older MACM, ND-60.009.02.)
 
 Consequence for RetroFS: **disk-type identification in the generation stream
 is carried entirely by the conditional variant guards and by DEVNO plus the

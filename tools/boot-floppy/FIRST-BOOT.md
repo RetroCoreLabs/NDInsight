@@ -45,7 +45,7 @@ itself drive). The SCSI caveat is in §6.
 | S4 | operator | After the stream ends ("THE SINTRAN III SYSTEM MAY NOW BE STARTED BY TYPING: `22!`") the operator types **`22!`**. | banner [VERIFIED] `INSTALL-PROCEDURE.md` §1.1 step E |
 | S5 | microcode | `22!` = MOPC "start program in main memory at address 22B". Control jumps to word 22B of the **in-core** generated kernel. | [MANUAL] §4; entry proven in §2 |
 | S6 | in-core kernel | Word 22B = `125001 JMP I 1` → indirect via word 23B = `042645` = **`SINTR`**, the cold-start entry. | **[VERIFIED bytes]** §2 |
-| S7 | `SINTR` cold path | Copies the segments SAVE→IMAGE on the pack (`CRWDISC` per component), then **`PL011`/`FILL2` reads page 0, `MOVNP`s the 192-word LOAD PROGRAM + the disc's 744-word swap driver in, patches ≈16 parameter words, and writes page 0 back** via `CRDISC` to the system disc = this pack. **This is the first authoring of page 0.** | [VERIFIED] `DISC-BOOTSTRAP.md` §2/§4; `CARVED-DISC-SUPPORT.md` §3.2 |
+| S7 | `SINTR` cold path | Copies the segments SAVE→IMAGE on the pack (`CRWDISC` per component), then **`PL011`/`FILL2` reads page 0, `MOVNP`s the 192-word LOAD PROGRAM + the disc's swap driver in (752 words in SINTRAN L), patches ≈16 parameter words, and writes page 0 back** via `CRDISC` to the system disc = this pack. **This is the first authoring of page 0.** | [VERIFIED] `DISC-BOOTSTRAP.md` §2/§4; `CARVED-DISC-SUPPORT.md` §3.2 |
 | S8 | — | The pack now has a valid page 0. Future boots need no floppy: ALD→mass-storage, LOAD, microcode reads page 0 (1 K) to address 0, starts at 0; the LOAD PROGRAM pulls the resident system from SEGFILE 0 and enters `SINTR` (§5). | [VERIFIED] §5 |
 
 **So, to the sub-question "is page 0 written by (a) MACM directly, (b) a one-time

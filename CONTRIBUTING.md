@@ -19,9 +19,9 @@ nd100x, on sintranx, or both - the same piece of work writes
 "Installed from floppy for a test" table in `Installation/Software/README.md`. The page holds: the
 floppy (volume name, catalogue id, md5), what had to be there first, every command typed and every
 question with the answer given, the files made (user, name, type, size, md5), how it was checked,
-real SINTRAN against sintranx, the bug ids, and the evidence (measurement page, kept log folder,
-command file, each with its repository named). What was not measured is written "not measured
-yet" - never guessed. A later run of the same install updates the same page.
+real SINTRAN against sintranx, the known problems in plain words, and sources a reader can open.
+Log folders, command files, run numbers and bug ids are working notes and do not go on the page.
+What was not measured is written "not measured yet" - never guessed. A later run of the same install updates the same page.
 
 ## Docs site
 

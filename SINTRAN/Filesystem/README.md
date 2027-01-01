@@ -391,9 +391,9 @@ file-system request-queue and lock primitives that the I/O paths run on.
 - [`boot-creation.md`](boot-creation.md) - the **boot half** of making a bootable
   device (separate from the filesystem structure): how the page-0 bootstrap is
   produced per device class (SMD [real bytes], floppy FLOMON/BPUN [real bytes],
-  Winchester [derived], SCSI [derived]), the mass-storage-load / binary-load
+  Winchester [real bytes], SCSI [real bytes]), the mass-storage-load / binary-load
   firmware contract and ALD presets, and how SINTRAN writes it
-  (`DUMP-BOOTSTRAP` for floppy; pack-to-pack copy for hard disk).
+  (`DUMP-BOOTSTRAP` for floppy; SINTRAN itself at every start for hard disk).
 - [`NDFS-VALIDATION.md`](NDFS-VALIDATION.md) - point-by-point validation of the
   independent NDFS on-disk-format report against the SINTRAN kernel bytes + real
   disk: confirmed / corrected / still-open per claim, and the 7 ranked open

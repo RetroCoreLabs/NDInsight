@@ -366,20 +366,15 @@ where `SWPDRIVER` came from `MDISCS(SWTYP)` (§2.1). So the chain is
 **`SWTYP` → `MDISCS(SWTYP).SWDDRIVER` → `YSWTY` (1/2/3) → page 0**. `YSWTY` is a
 per-family digest of `SWTYP`; it is *not* the MACM `MSTYP` and not the disc-type
 code. (Its 1/2/3 = SMD/Winchester/SCSI is the closest thing in the whole system
-to the mythical "1/2/3" numbering — see §8 — but it omits DRUM and does not
+to that "1/2/3" numbering — see §8 — but it omits DRUM and does not
 match the claimed labels.) **[VERIFIED]**
 
 ---
 
-## 8. The "Drum=0 / NCR=1 / CDC=2 / Large=3" claim (Task 5) — REFUTED as stated
+## 8. The "Drum=0 / NCR=1 / CDC=2 / Large=3" numbering — from an older MACM, not valid here
 
-This numbering appears in `device-geometry.json:16-17` and `device-geometry.md`
-(≈line 231) and is repeated with a caveat in `README.md:358`. **In every source
-that states it, it is explicitly flagged as *unresolved / not recoverable*, never
-verified** — `device-geometry.md`: *"the numeric mass-storage type
-(Drum=0 / NCR=1 / CDC=2 / Large=3) cannot be recovered from the generation stream
-text, and this tool reports it as unresolved rather than guessing."* **[VERIFIED
-that the claim is presented as a guess, not a finding.]**
+This numbering is in the older MACM manual ND-60.009.02 and is mentioned in
+`device-geometry.json`, `device-geometry.md` and `README.md` of this folder.
 
 Testing it against the two real axes:
 
@@ -396,11 +391,12 @@ Testing it against the two real axes:
 
 **Conclusion:** the `Drum=0/NCR=1/CDC=2/Large=3` scheme is **not** MACM's
 `MSTYP`, **not** the kernel's `SWTYP`, and **not** `YSWTY`. It matches nothing in
-these binaries except the isolated fact that DRUM is MSTYP 0. Its origin is a
-much older ND mass-storage convention (NCR and CDC name 1970s disc *vendors*, not
-anything in these VSX-500 systems); **where it actually comes from is NOT FOUND**
-in any binary examined here, and it should be treated as folklore for this
-generation. **[VERIFIED negative + INFERRED provenance.]**
+these binaries except the isolated fact that DRUM is MSTYP 0. It is the `MSTYP`
+numbering of an **older MACM**: ND-60.009.02 (MACM manual), the `)9BYTT` section,
+says "Drum = 0, NCR-disc = 1, CDC-disc = 2, Large disc = 3". The list changed again
+later: ND-60.096.01 (MAC manual), "Mass Storage Types", has 0 = drum, 1 = dummy,
+2 = CDC cartridge disk, 3 to 5 = CDC 33/66, 38/75 and 288 megabyte disks. Do not use
+either list for MACM-1718L. **[VERIFIED in the manuals.]**
 
 ---
 

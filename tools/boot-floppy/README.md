@@ -41,7 +41,7 @@ flowchart TD
     F --> G["22!  — MOPC command,<br/>start at address 22B"]
     G --> H["SINTRAN runs"]
     H --> I["@COLD-START / @RESTART-SYSTEM<br/>DEVICE-FUNCTION -> DUMP-BOOTSTRAP"]
-    I --> J["SINTRAN writes its OWN page 0:<br/>192-word loader + 744-word<br/>swap driver + ~16 patched words"]
+    I --> J["SINTRAN writes its OWN page 0:<br/>loader (184-205 words) +<br/>swap driver + ~16 patched words"]
     J --> K["Disc is now bootable<br/>on its own"]
 
     style C fill:#4a4a2a,stroke:#c8c860,color:#f0f0d0
@@ -83,14 +83,15 @@ whole collection are on the K *patch* floppy.
 ### 1. The disc boot sector is written by SINTRAN, not by the installer
 
 At every `@COLD-START` / `@RESTART-SYSTEM`, the kernel reads page 0, copies a
-fixed **192-word LOAD PROGRAM** and a **744-word swap driver** into it, patches
+fixed **LOAD PROGRAM** and a **swap driver** into it (192 and 752 words in
+SINTRAN L; K and M have other sizes), patches
 about **16 parameter words**, and writes page 0 back.
 
 ```mermaid
 flowchart LR
-    subgraph P0["disc page 0 — 936 words"]
-        L["LOAD PROGRAM<br/>192 words<br/>RELOA..LDEND<br/>(identical everywhere)"]
-        S["SWAP DRIVER<br/>744 words<br/>different program<br/>per controller"]
+    subgraph P0["disc page 0 — 944 words in SINTRAN L"]
+        L["LOAD PROGRAM<br/>192 words<br/>RELOA..LDEND<br/>(the same for all disc types)"]
+        S["SWAP DRIVER<br/>752 words<br/>different program<br/>per controller"]
     end
     K["kernel<br/>PH-P2-OPPSTART"] -->|"MOVNP"| L
     K -->|"MOVNP"| S
@@ -361,8 +362,8 @@ ndtool -x -p -o <dir> <image>  extract TEXT (-p strips ND parity)
   (`ram:833b`), **not** MSTYP (`ram:8342`). A third, coarser number `YSWTY`
   (1/2/3) is derived at cold-start and planted in page 0. All three are
   disambiguated in [`MSTYP-SWTYP-BRIDGE.md`](MSTYP-SWTYP-BRIDGE.md). The
-  "Drum=0/NCR=1/CDC=2/Large=3" numbering is **refuted** — folklore, matching
-  none of the three.
+  "Drum=0/NCR=1/CDC=2/Large=3" numbering is that of an older MACM
+  (ND-60.009.02). It matches none of the three.
 
 ## Still open
 

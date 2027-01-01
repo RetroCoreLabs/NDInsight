@@ -1,7 +1,9 @@
 # Installing User Environment C02 from floppy
 
-> Status: PARTIAL. sintranx m19: stops at MON 244B on the entered floppy. Real SINTRAN: not run yet.
+> Status: NOT COMPLETE. On sintranx the installer starts and then stops at monitor call 244B. Not run on real SINTRAN yet.
 > Product: [../README.md](../README.md) - Version C03 (installed on real SINTRAN): [../ND-210518C03/INSTALL-FROM-FLOPPY.md](../ND-210518C03/INSTALL-FROM-FLOPPY.md)
+
+Everything measured on this page is from sintranx. For an install that was finished, see the C03 page.
 
 ## 1. The floppy
 
@@ -9,13 +11,14 @@
 |---|---|---|---|
 | `210518C02-EN-01D` | `nd-210518-c02-d1-c339bde8` | `c339bde88a55217fd71d5cf62e744eb5` | not measured yet |
 
-Installer: `(FLOPPY-USER)UE-INSTALL-C01` on the floppy (the name typed in the run below).
-Whether more C02 floppies are needed: not measured yet.
+Source: norskdata-software-archive `catalog/floppies.json`. Installer on the floppy:
+`(FLOPPY-USER)UE-INSTALL-C01`. Whether more C02 floppies are needed: not measured yet.
 
 ## 2. Before you start
 
-- sintranx m19 test root, SYSTEM.
-- `GIVE-USER-SPACE PACK-ONE:USER-ENVIRONMENT 340` typed first.
+- Log in as SYSTEM.
+- Give user USER-ENVIRONMENT space first: `GIVE-USER-SPACE PACK-ONE:USER-ENVIRONMENT 340`. This is what was
+  typed. The installer itself says that it needs about 1230 pages (section 6).
 
 ## 3. What was typed, and every question with its answer
 
@@ -38,15 +41,15 @@ Not measured yet.
 
 ## 6. Real SINTRAN and sintranx
 
-| Step | Real SINTRAN (lane 2) | sintranx m19 (2026-12-26) | Same? |
+| Step | Real SINTRAN | sintranx | Same? |
 |---|---|---|---|
 | Space check | not run yet | prints "This installation requires approx. 1230 pages on user USER-ENVIRONMENT." | - |
 | Next step | not run yet | stops: `GetDirEntry (244B) from the ND-100, directory 50B (210518C02-EN-01D on FLOPPY-DISC-1 unit 0): the host gives no directory record for an entered directory`, at P=074101 | - |
 
 ## 7. Known problems
 
-- sintranx m19: MON 244B GetDirEntry gives no directory record for the entered floppy (plan
-  question 67, new-planc repository, `docs/measurements/test-system-layout-2026-12-13.md`).
+- On sintranx the monitor call GetDirEntry (MON 244B) gave no directory record for the entered
+  floppy, and the installer stopped there.
 
 ## 8. Not measured yet
 
@@ -54,6 +57,4 @@ Not measured yet.
 
 ## 9. Sources
 
-- WSL `~/app-keep/sys-ue19-m19-m19` (`screen.txt` read for this page; the installer's logs
-  UE-INSTALL-C01-*.LOG and UE-INSTALL-C-*.LOG are there too).
-- Floppy record: norskdata-software-archive `catalog/floppies.json`.
+- norskdata-software-archive `catalog/floppies.json` (volume name and md5).

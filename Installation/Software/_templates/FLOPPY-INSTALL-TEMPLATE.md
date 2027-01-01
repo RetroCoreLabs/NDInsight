@@ -2,14 +2,15 @@
 FLOPPY INSTALL RECORD TEMPLATE - copy to
   Installation/Software/<ND-XXXXX>/<ND-XXXXXv>/INSTALL-FROM-FLOPPY.md
 One page per product version that has been installed from its floppy for a test, on real
-SINTRAN III (lane 2: SINTRAN booted on nd100x) and/or on sintranx. Add a row for it to the
+SINTRAN III (booted on nd100x, or a real machine) and/or on sintranx. Add a row for it to the
 "Installed from floppy for a test" table in Installation/Software/README.md.
 
 Rules:
-- Every fact names its evidence (a measurement page, a kept log folder, a command file).
+- The page is for a stranger who wants to install the product. Log folders, command files, run
+  numbers, dates of test runs and bug ids are working notes: keep them outside this repository.
+- Say once, near the top, which machine or emulator the results are from.
 - A fact that was not measured is written "not measured yet". Never fill a gap with a guess.
-- No drive letters or /home paths. Name the other repository and its relative path instead
-  ("the new-planc repository, docs/measurements/..."); WSL folders may be written with ~.
+- No drive letters, home folders or names of private repositories.
 - Keep the dialogue exactly as the screen printed it.
 -->
 # Installing <product name> <version> from floppy
@@ -28,7 +29,7 @@ Source: norskdata-software-archive `catalog/floppies.json`. Installer program on
 
 ## 2. Before you start
 
-- **Pack / root used:** <base image name and md5, or the sintranx root>.
+- **Pack / root used:** <SINTRAN version and generation, or sintranx>.
 - **Products that must be installed first:** <e.g. reentrant ND-500 monitor, LINKAGE-LOADER>.
 - **Users and space:** <users that must exist, pages given>.
 - **Logged in as / terminal type:** <SYSTEM, type 93>.
@@ -50,7 +51,7 @@ Floppy changes: <at which prompt each floppy was put in>.
 | <SYSTEM> | <NAME:PSEG> | <n> | <md5 or "not measured yet"> |
 
 Files changed (not new): <e.g. (SYSTEM)DESCRIPTION-FILE:DESC md5 a to b>.
-How the list was made: <ndtool -t before/after diff | create calls in the MON log | not measured yet>.
+How the list was made: <ndtool -t before/after diff | not measured yet>.
 
 ## 5. How to check it worked
 
@@ -59,13 +60,13 @@ source with its result line.>
 
 ## 6. Real SINTRAN and sintranx
 
-| Step | Real SINTRAN (lane 2) | sintranx | Same? |
+| Step | Real SINTRAN | sintranx | Same? |
 |---|---|---|---|
 | <step> | <what it printed> | <what it printed, or "not run yet"> | <SAME / DIFFERS / -> |
 
 ## 7. Known problems
 
-- <bug id (BUGS.md entry, plan question number)>: <one line>.
+- <the problem, in one line: what was typed and what came back>.
 
 ## 8. Not measured yet
 
@@ -73,4 +74,4 @@ source with its result line.>
 
 ## 9. Sources
 
-- <measurement page, kept log folder, command file - each with its repository named>.
+- <manual, product sheet, file on the floppy or public repository - something the reader can open>.

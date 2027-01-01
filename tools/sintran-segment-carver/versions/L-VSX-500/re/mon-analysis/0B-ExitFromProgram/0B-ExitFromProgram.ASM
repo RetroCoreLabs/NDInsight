@@ -5,6 +5,12 @@
 ; not permanently open; RT programs close no files but release all reserved
 ; devices.
 ;
+; CORRECTION: the dispatch described below is wrong. The real path is
+;   MON 0B -> ENT14 -> GOTAB[0B] = 072114B (MFELL) -> CALLP -> MCTAB[0B] = 032673B,
+;   PRTEX, with its code in segment 026-S3IMPIT. GOTAB is in 026-S3IMPIT too, not in
+;   commoncode, and the worker is not LEAVE. See the correction at the top of README.md. The words
+;   below are kept as they were read.
+;
 ; Dispatch reality (3-layer; see README Code location):
 ;   GOTAB[0B] = 000000  -> FALL-THROUGH (no direct GOTAB handler word); the
 ;   level-14 handler is reached via the resident MFELL/CALLPROC path, which is

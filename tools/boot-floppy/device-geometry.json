@@ -17,7 +17,7 @@
     "2": "CDC disc",
     "3": "Large disc"
   },
-  "note": "MSTYP is never assigned in any generation stream; the symbol MSTYP is resolved from the loaded system's symbol table, so its numeric value cannot be recovered from the text. Disk-type selection in the stream is done entirely by the conditional variant guards (BD288/BDFIX/W8INC/REMOV/FIXED/SCASI), which set DEVNO and the mass-storage addresses.",
+  "note": "MSTYP is never assigned in any generation stream; the value is set by MACM from the operator's answer. mstyp_decoding is the numbering of an older MACM (ND-60.009.02); for MACM-1718L see MACM-DIALOGUE.md section 6.6. Disk-type selection in the stream is done entirely by the conditional variant guards (BD288/BDFIX/W8INC/REMOV/FIXED/SCASI), which set DEVNO and the mass-storage addresses.",
   "volume_sources": {
     "VSXL1": "S/VSXL1.IMG                       (250305L07-01D)",
     "VSXL2": "S/VSXL2.IMG                       (250305L07-02D)",

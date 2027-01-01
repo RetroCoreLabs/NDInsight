@@ -3,15 +3,15 @@
 
 Used to prove the SINTRAN model of the disc boot page (PH-P2-OPPSTART.NPL, PL011):
 
-    page 0 = [ RELOA .. LDEND )   the fixed "LOAD PROGRAM" (LDEND-RELOA = 0300B = 192 words)
-           + [ swap driver     )   SWDSI = 1350B = 744 words, chosen per disc type
+    page 0 = [ RELOA .. LDEND )   the fixed "LOAD PROGRAM" (184 words in SINTRAN K, 192 in L, 205 in M)
+           + [ swap driver     )   744 words in K, 752 in L; in M it differs per disc type
                                    (ZBDIS = SMD, ZWDIS = Winchester, SCSWD = SCSI)
 
 with a handful of parameter words patched in place before the page is written back
 (NOBLK, KLHDE, KLIOX, DYBLS, XSWTP, KLRC1, LDRAD, ADR2B, KBLSZ, YSWTY).
 
-So: the first 192 words should agree between two boot pages of DIFFERENT disc types
-except at the patched words; the remaining ~744 words should differ wholesale.
+So: the loader words should agree between two boot pages of the SAME SINTRAN version and
+DIFFERENT disc types except at the patched words; the words after the loader should differ wholesale.
 
 Usage:  python compare_disc_boot.py a.bin b.bin [--limit N]
 """

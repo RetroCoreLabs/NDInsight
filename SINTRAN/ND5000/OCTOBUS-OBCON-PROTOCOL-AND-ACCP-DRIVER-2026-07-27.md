@@ -200,22 +200,12 @@ Plus, outside the frame content:
 **Still unknown**: `N`, and every byte after the leading zero. What little we know: byte 0 is a
 status/OK field (zero = good) and byte 1 at `0x001131E7` is consumed immediately afterwards.
 
-### A checkable prediction about the CPU-model probe
+### The CPU-model probe does not read this buffer
 
-Section 4y flags as **unproven** the inference that A0 in `DetectCpuModelBySignature` points at
-`0x001131E6`, the reply buffer. Section 1b gives a way to test it.
-
-The probe looks for `0x7F55` at **+0, +4 and +0x0C**, selecting model classes `0x5200` and
-`0x5400`, with **`0x5800` (ND-5800) as the fall-through**. But byte 0 of that buffer is
-*required to be zero*. So the word at **+0 is always `0x00xx` and can never match `0x7F55`**.
-
-Two possibilities, and they are distinguishable:
-
-1. A0 **is** the reply buffer - in which case the +0 branch is unreachable on this path, and the
-   model can only ever be selected from +4 or +0x0C.
-2. A0 is **not** the reply buffer, and the probe reads something else entirely.
-
-This is the cheapest available test of that inference. **[PREDICTION, not yet run.]**
+`DetectCpuModelBySignature` does not look in the reply buffer `0x001131E6`. A0 is `0x00114550`
+(`lea` at 0x112C), the signature table in the ACCP's own RAM. The probe looks for `0x7F55` at
+**+6, then +0x0C, then +4** (0x112A, 0x113C, 0x1146), selecting model classes `0x5200` and `0x5400`,
+with **`0x5800` (ND-5800) as the fall-through**.
 
 ### The frame-to-buffer mapping - now READ, not fitted [SOLVED 2026-07-28]
 
@@ -969,7 +959,7 @@ Every one of these is a hard gate; fail any and the station is rejected.
 > protocol matter: the reported model is cross-checked against a class the ACCP derives from
 > its own hardware, and a responder built on this paragraph would be wrong.
 
-`DetectCpuModelBySignature` (0x110A region) probes `(A0)+0`, `+4`, `+0x0C` for the signature
+`DetectCpuModelBySignature` (0x110A region) probes `(A0)+6`, `+0x0C`, `+4` for the signature
 **`0x7F55`** to pick the model class (see part 5 of `ACCP-COMPLETE-REFERENCE.md`).
 **[INFERENCE - well supported,
 not proven]** A0 at that point is very likely **`0x001131E6`, the reply buffer** - i.e. the
@@ -1630,7 +1620,7 @@ Two things this settles and one it opens:
 - **`ObconReceiveBuffer.StartFrameInformationOffset` looks wrong.** Byte 0 read `0x00`,
   not the `0x35` we transmitted. Either the START information byte is not stored there, or
   it is stored elsewhere. Do not rely on that field until it is re-read.
-- **[OPEN] Only the first content byte reaches the buffer.** A six-byte reply lands its
+- **[RESOLVED, see the next section] Only the first content byte reaches the buffer.** A six-byte reply lands its
   length correctly but only content byte 0. That is why the model digit cannot get through
   and why the cross-check still fails. This is the next thing to chase, and it is a
   receive-path question - frame-level tracing of the ACCP's assembler, not more static

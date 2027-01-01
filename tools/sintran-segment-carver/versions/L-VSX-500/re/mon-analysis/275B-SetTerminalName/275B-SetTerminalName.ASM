@@ -4,6 +4,11 @@
 ; Defines the file name used for terminals (normally 'TERMINAL:'). Background users
 ; identify their own terminal with this file name; the call may be issued repeatedly.
 ;
+; CORRECTION: the worker is found. MON 275B goes ENT14 -> GOTAB[275B] = 072114B (MFELL) ->
+; CALLP -> MCTAB[275B] = 106043B, SETTF in segment 006-S3FS. The code from 106043B is listed
+; in ../233B-SetTemporaryFile/233B-SetTemporaryFile.ASM (Region A, then Region B with mode 4,
+; which calls MSTRM 120233B). The text below is the older, wrong description.
+;
 ; Dispatch reality (see README Code location):
 ;   GOTAB[275B] = 000000  -> FALL-THROUGH (no direct GOTAB handler word); the level-14
 ;   handler is reached via the resident MFELL/CALLPROC path, which is NOT present in any

@@ -43,7 +43,7 @@ MON N -> ENT14 072167B      level-14 entry (017-S3SMPIT / 026-S3IMPIT, NOT commo
 
 | MON | Name | MCTAB slot | Worker (carved MCTAB[N]) | Home segment | Folder | Status |
 |-----|------|-----------|--------------------------|--------------|--------|--------|
-| 000B | ExitFromProgram | `005620B` | **`PRTEX=032673`** | (resident / 003-S3CP) | [0B-ExitFromProgram/](mon-analysis/0B-ExitFromProgram/) | **WORKER CHANGED** (folder said `LEAVE=144142 (SYMBOL-1; NOT CARVED / zero-filled`) |
+| 000B | ExitFromProgram | `005620B` | **`PRTEX=032673`** | 026-S3IMPIT | [0B-ExitFromProgram/](mon-analysis/0B-ExitFromProgram/) | **WORKER CHANGED** (folder said `LEAVE=144142 (SYMBOL-1; NOT CARVED / zero-filled`) |
 | 001B | InByte | `005621B` | **`YFGET=026576`** | 006-S3FS | [1B-InByte/](mon-analysis/1B-InByte/) | **WORKER CHANGED** (folder said `F1607 stub=120303 (SYMBOL-2, 025); INBT=032471 (`) |
 | 002B | OutByte | `005622B` | **`YFPUT=026600`** | 006-S3FS | [2B-OutByte/](mon-analysis/2B-OutByte/) | **WORKER CHANGED** (folder said `OUTBT=032355 (SYMBOL-1, real code; shared driver`) |
 | 003B | SetEcho | `005623B` | **`ECHOM=044540`** | (resident / 003-S3CP) | [3B-SetEcho/](mon-analysis/3B-SetEcho/) | worker VERIFIED; dispatch needs rewrite |
@@ -134,7 +134,7 @@ MON N -> ENT14 072167B      level-14 entry (017-S3SMPIT / 026-S3IMPIT, NOT commo
 | 131B | - | `005751B` | **`X163T=034026`** | (resident / 003-S3CP) | - | **NO FOLDER** |
 | 132B | - | `005752B` | **`MCALL=066355`** | (resident / 025-S3IRPIT) | - | **NO FOLDER** |
 | 133B | - | `005753B` | **`MEXIT=066410`** | (resident / 025-S3IRPIT) | - | **NO FOLDER** |
-| 134B | - | `005754B` | **`PRTEX=032673`** | (resident / 003-S3CP) | - | **NO FOLDER** |
+| 134B | - | `005754B` | **`PRTEX=032673`** | 026-S3IMPIT | - | **NO FOLDER** |
 | 135B | - | `005755B` | **`RTWT=032650`** | (resident / 003-S3CP) | - | **NO FOLDER** |
 | 136B | - | `005756B` | **`RTON=072045`** | (resident / 025-S3IRPIT) | - | **NO FOLDER** |
 | 137B | - | `005757B` | **`RTOFF=072052`** | (resident / 025-S3IRPIT) | - | **NO FOLDER** |

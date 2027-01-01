@@ -50,6 +50,18 @@ def analyse(w):
     return kliox, yswty, hdev
 
 
+def sizes(w):
+    """Lengths of the loader and of the swap driver, read from the loader's own constants.
+
+    They go with the SINTRAN version (K, L, M), not with the disc type, and the two
+    constants stand four words apart (K, L and an unknown version) or three (M).
+    """
+    for a, b in ((0o30, 0o34), (0o27, 0o32), (0o25, 0o31)):
+        if 180 <= w[a] <= 250 and 400 <= w[b] <= 800:
+            return w[a], w[b]
+    return None
+
+
 def main(argv):
     indir, outdir, provfile = argv[0], argv[1], argv[2]
     prov = json.load(open(provfile)) if os.path.exists(provfile) else {}
@@ -93,10 +105,12 @@ def main(argv):
             f.write("\n**How this page was produced on the real machine** - SINTRAN's "
                     "own COLD-START/RESTART-SYSTEM code (`PH-P2-OPPSTART.NPL`, PL011) "
                     "reads page 0, copies the fixed LOAD PROGRAM `RELOA..LDEND` "
-                    "(0300B = 192 words) plus the disc-type-specific *swap driver* "
-                    "(`SWDSI` = 1350B = 744 words) into it, patches the parameter "
+                    "%s plus the disc-type-specific *swap driver* "
+                    "%s into it, patches the parameter "
                     "words (KLIOX = `IOX HDEV+4`, KLHDE = HDEV, YSWTY, NOBLK, DYBLS, "
-                    "LDRAD, ADR2B, KLRC1, KBLSZ), and writes the page back.\n")
+                    "LDRAD, ADR2B, KLRC1, KBLSZ), and writes the page back.\n"
+                    % tuple("(%sB = %d words)" % ("%04o" % n if n < 0o400 else "%o" % n, n)
+                            for n in (sizes(w) or (0, 0))))
     print("done -> %s" % outdir)
 
 

@@ -90,7 +90,7 @@ emulation:
         worker is PRTEX.
       evidence: >-
         Carve L-VSX-500: MCTAB base 005620B in segment 044-S3IDPIT; the 0B slot
-        (byte offset 1824) reads 35 bb = 032673B = PRTEX in segment 003-S3CP.
+        (byte offset 1824) reads 35 bb = 032673B = PRTEX, with its code in segment 026-S3IMPIT.
         dd if=044-S3IDPIT.bin bs=1 skip=1824 count=2 -> 35 bb. The earlier
         "GOTAB[0B]=000000 fall-through / LEAVE=144142B zero-filled" reading is
         retracted by the carve itself (CORRECTED 2026-07-15 header).

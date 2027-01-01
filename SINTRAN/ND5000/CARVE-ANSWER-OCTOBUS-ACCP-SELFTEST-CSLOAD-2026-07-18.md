@@ -15,14 +15,19 @@
 >
 > 1. **The gate is bit 1 OR bit 2** of the `0x330000` latch. Boot uses bit 1 (`0x764E`) exclusively;
 >    bit 2 (`0x741E`) is only the console command path.
-> 2. **The address is the NINTH gated word**, after the eight 16-bit halves - not a pre-gate write.
-> 3. **The completed word must be LATCHED** - the card closes and reopens the gate between the shift
->    and the perform. This doc's own phrase "BUFFERED CI-bit groups" turns out to be literal.
-> 4. **Multiple performs happen inside one gate window** - staging must reset after each.
+> 2. **The address has its own phase, BEFORE the gate opens.** The routine at `0x76E6` writes it once
+>    to `0x550000`, clocks it in with 16 clock pairs, latches it with command `0x3010` (`0x7714`) and
+>    ends with the strobe `0x0015` (`0x7728`). Both paths call it first; only then is the gate bit set.
+> 3. **The eight 16-bit halves are shifted out without the gate** (`0x7776`). The gate does not
+>    capture the shift. What its bits select is open.
+> 4. **No staging and no latching on the gate are needed.** An earlier version of points 2 to 4 said
+>    so; it came from an emulator that treated `0x330000` and `0x330001` as one register. See
+>    [`HANDOFF-ACCP-CONTROL-STORE-MODEL-CORRECTED-2026-08-04.md`](HANDOFF-ACCP-CONTROL-STORE-MODEL-CORRECTED-2026-08-04.md).
 > 5. **`0x440000` must be HELD and echoed** (32-bit round trip), not ignored.
 >
-> Also: **booting the card never exercises the addressed control-store path.** Boot traffic is all
-> command `0x2018` at address 0; only the typed `LOAD-CONTROL-STORE` reaches `0x0018`.
+> Also: **booting the card does use the addressed control-store path.** One boot makes 284 loads of the
+> microinstruction register (command `0x2018`) and 8 addressed control-store writes (command `0x0018`),
+> counted in an emulator that runs the real ROM.
 >
 > See `RetroCore:Nuget\HackerCorpLabs.Emulation.Machines.Accp\src\Devices\Nd5000ControlStoreLink.cs`.
 

@@ -243,8 +243,8 @@ EP=PEP@1 FR
   which holds SINTRAN's own device marks (`8BD1`, `8WDIS`, `8MD1`, `8F1U0`, …).
   [VERIFIED — grep over all extracted files.]
 * The exact MSTYP → mark mapping (which MSTYP numbers select `BD288` rather than
-  `W8INC`, etc.) is **NOT FOUND** in the media as text. It is encoded in MACM's
-  machine code.
+  `W8INC`, etc.) is not in the media as text. It is in MACM's machine code, and
+  decoded in [`MACM-DIALOGUE.md`](MACM-DIALOGUE.md) §6.6.
 
 The K stream writes the guards bare (`"BD288+BDFIX`); L and M append `-MADEF`
 and add `0/MADEF^` after the conditional block closes. [VERIFIED — K header
@@ -637,11 +637,14 @@ table; it is only in MACM's MSTYP list. [VERIFIED.]
 1. **Disc geometry per unit** — cylinders, heads, sectors, bytes/sector, page
    count. Not present as text. Would require disassembling MACM's disc-type
    table (`MACM-1718L:BPUN`) or SINTRAN's mass-storage descriptor table.
-2. **The MSTYP → `BD288`/`BDFIX`/`W8INC`/`SCASI`/`REMOV`/`FIXED` mapping.** Only
-   MACM's code knows it. This is the single most valuable missing piece: it is
-   what turns "MSTYP 16 = DISC-288MB-1-F" into "`BDFIX`, DEVNO 1540, FR=100000".
-3. **Meaning of the second table** (`GIVE DISK TYPE … 0–24`) and which MACM
-   command reads it, and how its numbering relates to MSTYP.
+2. ~~**The MSTYP → `BD288`/`BDFIX`/`W8INC`/`SCASI`/`REMOV`/`FIXED` mapping.**~~
+   **Answered** from MACM's code, [`MACM-DIALOGUE.md`](MACM-DIALOGUE.md) §6.6. For
+   example MSTYP 16 = DISC-288MB-1-F gives `BD288`, DEVNO 1540; only MSTYP 6 can
+   give `BDFIX`.
+3. ~~**Meaning of the second table** (`GIVE DISK TYPE … 0–24`) and how its numbering
+   relates to MSTYP.~~ **Answered**: it is the first menu MACM prints, and a table in
+   MACM turns the answer into an MSTYP. See [`MACM-DIALOGUE.md`](MACM-DIALOGUE.md)
+   §5, §6.1 and §6.2.
 4. **Decoding of DEVNO `144300`**, and where the SCSI target/LUN is set. The
    `"(SCSI-DOMINO)DEVICES:CNFG"` error string suggests a run-time config file
    that is not on these diskettes.

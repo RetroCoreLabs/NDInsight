@@ -847,10 +847,12 @@ and 22B (MAILINK) as the head - both are now named with offsets, so this is a di
   `ADR_SYSPAR` (srf 0o2006) is the destination; `GIVEINT`'s `(SYSPAR & 037400)|100001` ident derives
   from `N100IDENT=1`.
 
-**(3) GIVEINT ident FIFO - no separate SINTRAN ring (cheap answer).** The microcode's outbound ident
-FIFO (`ADR_FIFOB`, srf 0o2002) is drained by the ACCP/Octobus **hardware** into a level-12 interrupt;
-there is **no SINTRAN-side ident ring** consuming it. SINTRAN only *connects the Octobus ident* so it
-receives that interrupt - `CON5IDENT @147133` -> `ECONID` with `N100IDENT(=1)` on `LV12B`. So the
-producer/consumer pair is microcode-FIFO -> ACCP-hardware -> ND-100 level-12 ISR, not a shared
-software ring like `X500DF`. (Nothing further to carve unless the ACCP's internal ident-buffer layout
-is wanted, which is a hardware/ACCP question, not SINTRAN.)
+**(3) GIVEINT writes into the `X500DF` ring of §8.1.** `ADR_FIFOB` (srf 0o2002) is not a queue of its
+own. The microcode routine `SYS_DATAF` (025630B) loads it from the `X500DF` header: word 5 `X5MXF` (ring
+size) and words 6-7 `X5FIF` (ring base). `GIVEINT` (025422B) then puts the address of the answered message
+in the ring at slot `X5FYL` (word 4), moves `X5FYL` on by one with wrap to 0, and sends the interrupt word
+through the ACCP. So the ring has two writers, SINTRAN's `ITOFIFOQ` and the microcode's `GIVEINT`, and one
+reader: SINTRAN's `XN500` loop (`MP-P2-N500.NPL:134723`), which takes entries from `X5HEN` until it is equal
+to `X5FYL`. The interrupt itself reaches SINTRAN because `CON5IDENT @147133` -> `ECONID` connects the
+Octobus ident with `N100IDENT(=1)` on `LV12B`. (Source for the microcode side: the B30 listing of the
+ND-5000 microprogram.)

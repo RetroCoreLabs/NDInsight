@@ -3,6 +3,11 @@
  * SINTRAN III VSX/500 L.  Terminates the calling program and returns to
  * SINTRAN III.  A batch job continues with its next command.
  *
+ * CORRECTION: the dispatch described below is wrong. The real path is
+ *   MON 0B -> ENT14 -> GOTAB[0B] = 072114B (MFELL) -> CALLP -> MCTAB[0B] = 032673B,
+ *   PRTEX, with its code in segment 026-S3IMPIT. LEAVE is not the worker. This model is
+ *   made from the manual, not from PRTEX. See the correction at the top of README.md.
+ *
  * Dispatch reality:
  *   GOTAB[0B] = 000000 -> FALL-THROUGH (BYTE-VERIFIED).  There is no direct
  *   GOTAB handler word, so the level-14 handler is reached through the resident

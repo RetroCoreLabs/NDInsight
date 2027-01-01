@@ -1,7 +1,10 @@
 # Installing COBOL-500 J02 from floppy
 
-> Status: PARTIAL. sintranx: does not start. Real SINTRAN: boots 182 and 225 did not enter the floppy; rerun is boot 250.
+> Status: NOT INSTALLED. On SINTRAN III L the floppy could not be entered as a directory. On sintranx the compiler does not start.
 > Version page: [README.md](README.md) - Product: [../README.md](../README.md) - Tool data: [../TOOLCHAIN.md](../TOOLCHAIN.md)
+
+The results on real SINTRAN III L are from the nd100x emulator with an image of the floppy. They
+have not been tried on a real machine.
 
 ## 1. The floppy
 
@@ -9,16 +12,18 @@
 |---|---|---|---|
 | `210177J02-XX-01D` | `nd-210177-j02-d1-7ac060f5` | `7ac060f5f683d8504ef735abd8c56479` | 1 of 1 |
 
-No installer program. The compiler is a :LINK/:DSEG/:PSEG domain with its own
-DESCRIPTION-FILE:DESC, and two Linkage-Loader mode files, IS-MULTI-K00:MODE and COBOL-LIB-J02:MODE.
+Source: norskdata-software-archive `catalog/floppies.json`. There is no installer program on the
+floppy. The compiler is a :LINK/:DSEG/:PSEG domain with its own DESCRIPTION-FILE:DESC, and there are
+two Linkage-Loader mode files, IS-MULTI-K00:MODE and COBOL-LIB-J02:MODE.
 
 ## 2. Before you start
 
-- A copy of base8 (real SINTRAN) or the sintranx m19 test root; SYSTEM.
+- Log in as SYSTEM.
 
-## 3. What was typed, and every question with its answer
+## 3. What to type
 
-The order planned (from [README.md](README.md), not yet run live):
+This is the order that follows from the mode files (see [README.md](README.md)). It has not worked
+yet: the first command fails, see section 6.
 
 ```
 @ENTER-DIRECTORY 210177J02-XX-01D,FLOPPY-DISC-1,0,
@@ -34,7 +39,7 @@ MODE (210177J02-XX-01D:FLOPPY-USER)COBOL-LIB-J02:MODE
 
 ## 4. Files the install made
 
-Not measured yet.
+None. Nothing was installed.
 
 ## 5. How to check it worked
 
@@ -42,35 +47,29 @@ Not measured yet.
 
 ## 6. Real SINTRAN and sintranx
 
-| Step | Real SINTRAN (lane 2) | sintranx m19 | Same? |
+| Step | Real SINTRAN III L (nd100x) | sintranx | Same? |
 |---|---|---|---|
-| LIST-DOMAINS with the floppy entered | not run yet | `DESCRIPTION FILE ERROR: DESCRIPTION-FILE` / NO SUCH FILE NAME | - |
-| `ND (210177J02-XX-01D:FLOPPY-USER)COBOL-500-J02` | not run yet | NO SPACE IN DEFAULT DIRECTORIES | - |
+| `ENTER-DIRECTORY 210177J02-XX-01D,FLOPPY-DISC-1,0,` | `OUTSIDE DEVICE LIMITS` | the floppy was entered; the command used was not noted | - |
+| `ENTER-DIRECTORY 210177J02-XX-01D,F-D-1,,,` | `OUTSIDE DEVICE LIMITS` | not run yet | - |
+| `LIST-DIRECTORIES-ENTERED` after that | shows only PACK-ONE | not run yet | - |
+| `LIST-DOMAINS` with the floppy entered | not run: the floppy is not entered | `DESCRIPTION FILE ERROR: DESCRIPTION-FILE` / `NO SUCH FILE NAME` | - |
+| `ND (210177J02-XX-01D:FLOPPY-USER)COBOL-500-J02` | `DIRECTORY NOT ENTERED` | `NO SPACE IN DEFAULT DIRECTORIES` | - |
+| `ND-500-MONITOR` | `NO SUCH FILE NAME` on the disk used | not run yet | - |
 
-**Real SINTRAN, boot 182 of MON lane low** (2026-12-26; base8 md5
-`76b596e9e24c9029ed741b1387aa7eae`, floppy md5 `7ac060f5...`; WSL `~/mlow-keep/b182-*`): the
-first line, `ENTER-DIRECTORY 210177J02-XX-01D,FLOPPY-DISC-1,0,`, answered `OUTSIDE DEVICE
-LIMITS`, so the floppy was never entered (LIST-DIRECTORIES-ENTERED shows only PACK-ONE). After
-that `ND (210177J02-XX-01D:FLOPPY-USER)COBOL-500-J02` gave `DIRECTORY NOT ENTERED`, and
-`ND-500-MONITOR` gave `NO SUCH FILE NAME`. Nothing was installed and no file was made. The rerun
-with a corrected first line is boot 225.
-
-**Real SINTRAN, boot 225** (WSL `~/mlow-keep/b225-*`): the same thing again. `ENTER-DIRECTORY
-210177J02-XX-01D,F-D-1,,,` gave `OUTSIDE DEVICE LIMITS`, `LIST-DIRECTORIES-ENTERED` showed only PACK-ONE,
-and `ND (210177J02-XX-01D:FLOPPY-USER)COBOL-500-J02` gave `DIRECTORY NOT ENTERED`. Nothing was
-installed. The next rerun is boot 250 (row MLA-C5J3).
+On real SINTRAN the floppy was never entered, so nothing was installed and no file was made. Why
+SINTRAN answers `OUTSIDE DEVICE LIMITS` is not known. It can be the emulated floppy drive, the
+image or the floppy.
 
 ## 7. Known problems
 
-- ndmonlib BUGS M230: `ND (vol:FLOPPY-USER)...` gives 73B on sintranx.
+- SINTRAN III L on nd100x does not enter this floppy (section 6).
+- On sintranx `ND (volume:FLOPPY-USER)program` ends with error 73B (`NO SPACE IN DEFAULT DIRECTORIES`).
 
 ## 8. Not measured yet
 
-- Everything on real SINTRAN: boots 182 and 225 did not enter the floppy (section 6); the rerun is boot 250.
+- Everything after the first command on real SINTRAN.
 
 ## 9. Sources
 
-- new-planc repository, `tools/image/lane2-commands/MLA-C5J.cmds` (header).
-- WSL `~/mlow-keep/b182-transcript.txt`, `b182-images.txt`, `b182-files-diff.txt` (boot 182, read for this page).
-- WSL `~/mlow-keep/b225-transcript.txt` (boot 225, read for this page).
-- new-planc repository, `docs/measurements/compilers-m19-2026-12-26.md` (COBOL-500 J02 row).
+- The mode files on the floppy, printed in [README.md](README.md).
+- norskdata-software-archive `catalog/floppies.json` (volume name and md5).

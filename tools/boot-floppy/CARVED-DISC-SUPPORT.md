@@ -27,7 +27,7 @@ Companion tool written for this analysis:
 | How many disc types does it hold? | **24 records** in L-VSX-500 and M-VSX-500; **18 records** in K-VSX-500 (the ST-506/Winchester group is absent from that generated system). Index range 0..47B (`MAXDI=47`). |
 | Is SCSI in the table? | **YES**, as disc-type index **36B**, record `DTSSS`, with **all geometry fields zero** — SCSI geometry is *not* tabulated, it is interrogated from the drive. |
 | Are SCSI disc SIZES validated against a table? | **NO.** Capacity is taken from the device (`READ CAPACITY`) and from the disc's own control record; it is a 32-bit value. The only kernel-enforced size limit on the SCSI path is on the **block/record size**, not on the capacity. |
-| `MSTYP` numeric value | **NOT FOUND** in any carved symbol table (K03/L07/M06) or NPL listing. The open question is *not* resolved; see §7. |
+| `MSTYP` numeric value | Not in any carved symbol table (K03/L07/M06) or NPL listing. It is a number inside MACM, and the values are decoded from MACM itself: see [`MACM-DIALOGUE.md`](MACM-DIALOGUE.md) §6 and §7 below. |
 
 ---
 
@@ -738,14 +738,12 @@ disassembly `re\segments-ref\006-S3FS\006-S3FS.asm`.
   master block through **`WDIRS` at `137403` (pointer `137440 = 040221`)** and
   releases with `137417 153125 MON 125`. There is no bootstrap-area write.
 
-**Correction to existing repo docs:** `SINTRAN\Filesystem\create-directory-placement.md`
-(≈ lines 49, 104, 182) and `create-directory.md` §4 read `137710B MPY 20` as
-"multiply by 16 = 16 bits/word". That is wrong: `MPY` (`120000B`) is a
+**`137710B MPY 20` is not "multiply by 16 = 16 bits/word":** `MPY` (`120000B`) is a
 memory-reference instruction with no immediate form; `20` is a P-relative
 displacement and **both** `MPY` sites (`137701B MPY 27` and `137710B MPY 20`)
 fetch the same constant word `000011B = 9` at `137730B`. They belong to the
 bad-page **relocation** (± one 9-page track), not to bitmap sizing. The
-16384-bits-per-page conclusion is still correct but comes from
+16384 bits per page come from
 `137540 156602 SAD ZIN 2`. **[VERIFIED]**
 
 ---
@@ -945,12 +943,13 @@ M machines with one.** **[INFERRED — downgraded 2026-08-02]**
 
 ---
 
-## 7. `MSTYP` — the open question is NOT resolved
+## 7. `MSTYP` — not a kernel symbol; its values come from MACM
 
-The cross-reference asked whether `MSTYP`'s value could be recovered from the
-carved symbol tables.
+`MSTYP` is not in the carved symbol tables. Its values are in the MACM program:
+0 = drum, 2 to 22B = the disc types, 23B = SCSI, 1 is not used. The full table, with the
+device number and library mark of each, is in [`MACM-DIALOGUE.md`](MACM-DIALOGUE.md) §6.6.
 
-**NOT FOUND.** Exhaustive grep of
+**NOT FOUND in the kernel.** Exhaustive grep of
 
 * `SINTRAN\NPL-SOURCE\SYMBOLS\K03\*.SYMB.TXT`
 * `SINTRAN\NPL-SOURCE\SYMBOLS\L07\*.SYMB.TXT`
@@ -966,12 +965,11 @@ routine. **[VERIFIED negative]**
 Since MAC symbol significance is the last 5 characters and `MSTYP` is exactly 5,
 truncation cannot be hiding it. **[INFERRED]**
 
-The documented `Drum=0 / NCR=1 / CDC=2 / Large disc=3` numbering is therefore
-**neither verified nor refuted** by the carve. What the carve *does* show is
-that the running kernel does not use a value of that shape at all: it uses
-**`SWTYP` in the range 7..36B** indexing `MDISCS` and `DISPE` (§2, §2.1). Those
-two numbering schemes are not the same and should not be equated without
-further evidence. **[INFERRED]**
+The numbering `Drum=0 / NCR=1 / CDC=2 / Large disc=3` belongs to an older MACM
+(ND-60.009.02, the `)9BYTT` section); MACM-1718L numbers the types differently.
+The running kernel uses neither: it uses
+**`SWTYP` in the range 7..36B** indexing `MDISCS` and `DISPE` (§2, §2.1). How the
+two sets of numbers meet is in [`MSTYP-SWTYP-BRIDGE.md`](MSTYP-SWTYP-BRIDGE.md).
 
 ---
 

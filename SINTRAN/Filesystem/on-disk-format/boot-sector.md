@@ -212,7 +212,10 @@ The same `PIOF` + SMD-`IOX` bootstrap is byte-identical in the sibling images
 | SMD / ECC | 1540-1547, 1550-1557, 540-547, 550-557 | - |
 | Winchester | 500-507, 510-517 | - |
 | Floppy | 1560-1567, 1570-1577 | - |
-| SCSI / NCR-5386 | (device from T register) | `IOXT` 150415 present |
+| SCSI / NCR-5386 | (device from T register) | `IOXT` 150415 present and no Winchester or SMD `IOX` |
+
+Some real Winchester boot pages (those written by SINTRAN L) hold both `IOX 50x` and
+`IOXT`, so look for the literal `IOX` windows first.
 
 `SMD0.IMG`'s device 1544 falls in the first SMD/ECC window -> SMD/ECC.
 **VERIFIED.**
@@ -303,7 +306,7 @@ doc-vs-code drift in NDFS, not a fault in the format itself.
 | `SMD0.IMG` = raw SMD/ECC bootstrap | **VERIFIED** | disassembly (`PIOF` + `IOX 1541-1547`) + current `ndtool` |
 | FLOMON = Address/Count/Checksum all zero after `!` | **VERIFIED** | real floppy `250305L07-XX-01D.IMG` + `boot_loader.c` |
 | BPUN populated load-record layout | **INFERRED** | NDFS reader only; no non-FLOMON BPUN image available |
-| Controller windows (SMD/Winchester/Floppy/SCSI) | **VERIFIED** (SMD path) / **INFERRED** (others) | SMD path proven on `SMD0.IMG`; other windows from `boot_loader.c` |
+| Controller windows (SMD/Winchester/Floppy/SCSI) | **VERIFIED** (SMD, Winchester, SCSI) / **INFERRED** (floppy) | real boot pages in `tools/boot-floppy/boot-sectors/`; floppy window from `boot_loader.c` |
 | Preamble octal reading `'0' '/' '2'` | **OPEN** | `/` is not an octal digit; unused for FLOMON |
 
 ---

@@ -282,7 +282,7 @@ proven by its timeout branch at 0x7124, which loads the string descriptor at 0x1
 
 | Address | Width | Role |
 |---|---|---|
-| `0x00220000` | word | COMMAND / PARAMETER port. High nibble selects a function, low byte carries the value. Seen: `0x300F` open/select, `0x400A` and `0x400C` sub-functions, `0x000F` strobe/execute closing each group of three writes. |
+| `0x00220000` | word | COMMAND / PARAMETER port. High nibble selects a function, low byte carries the value. Seen: `0x300F` (ADCLK, serial mode forced), `0x400A` (ALWAD, load write address), `0x400C` (ADWRQ, data write request), `0x000F` (ADCLK, plain clock) closing each group of three writes. Decoded in part 2, section 2. |
 | `0x00440000` | word | DATA, LOW half of a 32-bit value |
 | `0x00550000` | word | DATA, HIGH half (the code does `swap D0` between the two writes) |
 | `0x00660001` | byte | STATUS, **bit 4 = transaction complete**. Polled in a software countdown loop; exhausting it prints the timeout. |
@@ -300,14 +300,14 @@ move.w #0x000F,(0x00220000)   ; strobe
 move.w D0,(0x00440000)        ; data low
 swap   D0
 move.w D0,(0x00550000)        ; data high
-move.w #0x300F,(0x00220000)   ; open
-move.w #0x400C,(0x00220000)   ; sub-function
-move.w #0x000F,(0x00220000)   ; strobe
+move.w #0x300F,(0x00220000)   ; ADCLK, serial mode forced
+move.w #0x400C,(0x00220000)   ; ADWRQ, data write request
+move.w #0x000F,(0x00220000)   ; ADCLK, plain clock
 btst   #4,(0x00660001)        ; wait for complete
 ```
 
-[INFERENCE, not proven]: the exact meaning of the high-nibble function codes 0x3/0x4/0x0 and of
-sub-functions 0x0A/0x0C. Read ND-14001 chapter 4 before naming them.
+The four command words are decoded with ND-05.020.01 table 9: bits 4-0 are the command, bits 15-12
+the gating. See the table under "DECODED" in part 2, section 2.
 
 #### 2.4b The IRQ3 KICK handler @ 0x0510 - the AOB/AIB path [CARVED 2026-07-27]
 
@@ -368,11 +368,11 @@ side can **remotely restart the ACCP firmware** over the octobus, and that resta
 skips the RAM test. The guard word at `0x001143A0` (bits 13-8) is what keeps a stray kick from
 resetting the card.
 
-**Free oracle for the emulator**: `0x001143B4` and `0x001143B6` are trace-enable flags. When
+**Free oracle for the emulator**: `0x001143B4` is a trace-enable flag. When
 non-zero the handler prints the kick value followed by ` from SAMSON` / ` to SAMSON` (0x062E-0x0642,
-0x070C-0x0726). If a console command sets them, the firmware will *narrate its own octobus traffic*
-- the cheapest possible cross-check for a stub or a real OBCON model. Finding which command sets
-them is worth doing before Phase 6.
+0x070C-0x0726). The console command `TRACE-COMMUNICATION-DATA` (0x3C) sets it, and the firmware then
+*narrates its own octobus traffic* - the cheapest possible cross-check for a stub or a real OBCON
+model. (`0x001143B6` is not a trace flag. It says that kicks are enabled; see part 3 and section 8.1.)
 
 #### 2.5 Still unidentified [OPEN]
 
@@ -930,7 +930,7 @@ RAM result:
 
 ```
 0E92  move.w  #1,(0x0011314A)
-0E9A  clr.w   (0x001143B6)      ; trace flag OFF
+0E9A  clr.w   (0x001143B6)      ; kicks-enabled flag OFF
 0EA0  move.w  #1,(0x001143AA)
 0EA8  clr.w   (0x001143B4)      ; trace flag OFF
 0EAE  clr.w   (0x00113148)
@@ -942,11 +942,11 @@ RAM result:
 
 Three things worth having:
 
-1. **Both trace flags (`0x1143B4`, `0x1143B6`) are explicitly cleared at boot**, so the octobus
-   narration described in §2.4b is OFF by default and must be switched on by a console command. The
-   command that sets them has not been found yet - the candidate write sites are in `0x5D00-0x6882`,
-   which is exactly the region blocked by the flow problem in §2.4f. **Run `PlancFixFlow` before
-   hunting further**; searching the current listing is wasted effort.
+1. **The trace flag `0x1143B4` and the kicks-enabled flag `0x1143B6` are both cleared at boot**, so
+   the octobus narration described in §2.4b is OFF by default and must be switched on. The console
+   command `TRACE-COMMUNICATION-DATA` (0x3C) sets `0x1143B4` at 0x9D84 and clears it at 0x9D8E.
+   `0x1143B6` is set by the ACCP command `ENKICK` (0x31) at 0x650A and cleared by `DISKICK` (0x32)
+   at 0x653A.
 2. **`0x0011312A` is tested with `tst.l`** - independent confirmation that the first-half error
    count is a 32-bit quantity (§2.1), from a completely different routine than the one that writes it.
 3. `0x0ECE` is the branch that chooses between the `ACCP local ram test OK` message and the failure
@@ -1410,16 +1410,16 @@ re-opens them.**
 - Trace a TX ring to DUART channel B to settle question 2.
 - ~~Find which console command sets the trace flags~~ **`0x001143B4` SOLVED**: it is
   `TRACE-COMMUNICATION-DATA` (command 0x3C), handler `Cmd3C_TraceCommunicationData` @0x9D62 -
-  `move.w #1,(0x001143B4)` at 0x9D84 for "y", `clr.w` at 0x9D8E for "n". Those are the **only
-  two writes** in the image; every other reference is a read. So the oracle in 2.4b is
+  `move.w #1,(0x001143B4)` at 0x9D84 for "y", `clr.w` at 0x9D8E for "n". The
+  only other writes in the image are the clears at 0x0EA8 and 0x1EF8. So the oracle in 2.4b is
   reachable from the console: turn tracing on and the firmware narrates its own octobus
   traffic as ` from SAMSON` / ` to SAMSON`.
-  **`0x001143B6` is a SECOND, different flag** - set at 0x650A and cleared at 0x6538, inside
-  0x5D00-0x6882, by a routine that is not one of the 43 command handlers. Owner still unknown;
-  do not treat the two flags as interchangeable.
+  **`0x001143B6` is a different flag: kicks enabled.** It is set at 0x650A by the ACCP command
+  `ENKICK` (0x31) and cleared at 0x653A by `DISKICK` (0x32). While it is set, the commands that
+  would disturb a kick answer Messnak -2, "illegal when kicks are enabled" (test at 0x5CFE).
 
   > **USE THIS FIRST on any octobus protocol question** (RetroCore side, 2026-07-31).
-  > `TRACE-COMMUNICATION-DATA YES` sets `0x001143B4` (the `move.w` at `0x9D84`) and **eleven sites
+  > `TRACE-COMMUNICATION-DATA YES` sets `0x001143B4` (the `move.w` at `0x9D84`) and **seven sites
   > read it, covering BOTH directions**: receive at `0x1095A` / `0x10A3A`, transmit at
   > `OctoTxTracePrint_fromACCP_A` `0x11078` and `_B` `0x110C0`. With it on, the card **narrates its
   > own octobus frames to the console**. That is the cheapest possible first move on a protocol
@@ -1429,9 +1429,10 @@ re-opens them.**
   > octobus replies `FF 01` and leaves the flag untouched (see the shared-enum refutation).
   >
   > **SCOPE, and a correction to my own advice (2026-08-01).** I suggested tracing as a way at the
-  > `0x220000` function codes. **It will not work, and that suggestion is withdrawn.** All eleven
-  > readers of the flag are `0x628`, `0x706`, `0xEAA`, `0x1EFA`, `0x592E`, `0x9D88`, `0x9D90`,
-  > `0x1095A`, `0x10A3A`, `0x11078`, `0x110C0` - **none is inside the control-store / signature
+  > `0x220000` function codes. **It will not work, and that suggestion is withdrawn.** The eleven
+  > references to the flag are at `0x628`, `0x706`, `0xEAA`, `0x1EFA`, `0x592E`, `0x9D88`, `0x9D90`,
+  > `0x1095A`, `0x10A3A`, `0x11078`, `0x110C0` (`0xEAA`, `0x1EFA`, `0x9D88` and `0x9D90` are the four
+  > writes, the other seven are reads) - **none is inside the control-store / signature
   > region `0x71F8`-`0x7C14`**, so `0x220000` traffic is completely silent to the tracer.
   >
   > **What the trace DOES cover is wider than "octobus" though - three paths, not one:**
@@ -1485,9 +1486,8 @@ re-opens them.**
   missing codes (04, 05, 08, 0B, 0D-1E, 43-45) on the microprogram side. A
   `cmpi.w #imm,(abs).l` scan found **no** compare chain in this region, so its dispatch uses
   another form and has not been located - which is what would settle it.
-  Likewise the second trace flag `0x001143B6` is set at 0x650A and cleared at 0x6538, i.e.
-  inside this region, so it is plausibly the ACCP-command counterpart of `0x001143B4`.
-  Unproven.
+  The flag `0x001143B6`, set at 0x650A and cleared at 0x653A inside this region, belongs to that
+  side: the ACCP commands `ENKICK` (0x31) and `DISKICK` (0x32) write it. It means kicks enabled.
 
 ---
 
@@ -3009,12 +3009,12 @@ proven.
 3. **What drives the sixteen `0x220000` reads** (section 8).
 4. **Request content byte `0x03`** in the octobus discovery message. The only undecoded field
    in the outgoing message; neither ND-14001 nor ND-05.017.01 nor the ACCP ROM explains it.
-5. **`0x00220000` write codes** other than `0x0005`: `0x300F`, `0x400A`, `0x400C`, `0x000F`
-   appear in the MFbus memory transaction, and the meaning of the fields is not decoded.
-6. **A live emulator defect**: only the FIRST content byte of an octobus multibyte reply
-   reaches the ACCP driver's receive buffer, so the model digit cannot currently get through.
-   Buffer dump at data area `0x00112D54` after a six-byte reply: `byte1=0x02` source,
-   `byte3=0x05` own CMD, `byte4=0x06` length all correct, `byte5=0x00` content[0], then zeros.
+5. ~~**`0x00220000` write codes** `0x300F`, `0x400A`, `0x400C`, `0x000F`~~ **SOLVED**: they are the
+   documented write sequence of ND-05.020.01 table 9. See "DECODED" in part 2, section 2.
+6. ~~**Only the first content byte** of an octobus multibyte reply reaches the receive buffer~~
+   **SOLVED**: it was never a fault in the receive path. The receive routine takes one frame for each
+   interrupt, and the emulator did not present the interrupt again. With that corrected all six
+   content bytes arrive. See `OCTOBUS-OBCON-PROTOCOL-AND-ACCP-DRIVER-2026-07-27.md`.
 7. **`0x900001` returns station 1** in the emulator, which is the ND-120 CPU slot; a local
    octobus node should be 20-77 octal. **[I]** the register is probably the WOI/STANO value the
    MFbus controller writes during crate configuration - the 5-bit mask matches WOI's STANO

@@ -3,7 +3,8 @@
 > **CORRECTED 2026-07-15 (byte-verified).** The worker + dispatch described below are on the
 > DEBUNKED model and are WRONG (the `GOTAB[0]=000000` / zero-filled `LEAVE` story came from the
 > WRONG table read out of commoncode). Byte truth from the carved L07 image:
-> `MCTAB[0B] = 005620B = PRTEX=032673B` in segment 003-S3CP, reached by the real dispatch
+> `MCTAB[0B]` (at 005620B) `= 032673B = PRTEX`, with its code in segment 026-S3IMPIT
+> (in 003-S3CP the words at 032673B are text), reached by the real dispatch
 > `MON 0B -> ENT14(072167B) -> GOTAB[0B]=MFELL(072114B) -> CALLP(032201B) -> MCTAB[0B]=PRTEX`.
 > Verified: `dd if=044-S3IDPIT.bin bs=1 skip=1824 count=2` -> `35 bb`. Cross-ref
 > ../317B-ExecuteCommand/README.md and SINTRAN/CARVING-HANDOFF.md sec 3a.

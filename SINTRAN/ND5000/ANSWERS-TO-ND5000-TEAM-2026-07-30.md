@@ -282,8 +282,9 @@ Pre-empting those saved us from filing two non-defects.
 
 ### On 244B - we asked for the wrong artefact, and you were right to push back
 
-Our request above was for "a capture including the 244B TERMINATE snapshot". **A clean run
-contains no 244B at all**, so that request was incoherent and we withdraw it. The
+Our request above was for "a capture including the 244B TERMINATE snapshot". ~~**A clean run
+contains no 244B at all**~~ (wrong: it does, see the correction below), so that request was
+withdrawn. The
 "244B is normal, not a timeout" finding comes from **pre-G10-fix** runs, where `_accpIdle` was set
 by 244B and never cleared by `STAMIC0` / `CONTMIC` / `RESTMIC`.
 
@@ -291,7 +292,8 @@ by 244B and never cleared by `STAMIC0` / `CONTMIC` / `RESTMIC`.
 
 - 244B is **not** evidence of a timeout - it has been observed arriving with a **100%-answered**
   command history behind it (3 commands, all 3 answered).
-- In the **current fixed configuration** SINTRAN does not send it during this ladder at all.
+- ~~In the **current fixed configuration** SINTRAN does not send it during this ladder at all.~~
+  Wrong: it does, after the same three answered commands. See the correction below.
 - The evidence for the first point comes from **pre-G10-fix runs, not from the clean capture.**
 
 **We do not need the deliberate pre-fix re-run.** The summary above is enough for our purposes,

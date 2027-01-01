@@ -1,5 +1,12 @@
 /* ============================================================================
- * MON 233B  SetTemporaryFile (SETTF)  -  pseudo-C model for an emulator
+ * MON 233B  SetTemporaryFile  -  pseudo-C model for an emulator
+ *
+ * CORRECTION: this model follows the wrong entry. SETTF (106043B, mode 4 -> MSTRM) is
+ * the worker of MON 275B SetTerminalName. The worker of MON 233B is STEFI (106052B):
+ * BSET ONE SSM, BSET ONE SSK, JMP 106065 -> mode 3 -> link cell 106207 = MSTMP
+ * (120236B). The path is ENT14 -> GOTAB[233B] = 072114B (MFELL) -> CALLP ->
+ * MCTAB[233B] = 106052B. See README.md.
+ *
  * SINTRAN III VSX/500 L.  SETTF is a dedicated entry that presets the operation
  * mode directly (SAA 4) and jumps into the shared directory-entry dispatcher (the
  * same MDLFI body used by MON 54B DeleteFile and MON 232B RenameFile), joining at
@@ -51,8 +58,6 @@ fail:
  * the error number in A.  The file can be read once; when closed its contents are
  * deleted (the empty file still exists).
  *
- * Note: the FILSYS symbol table also carries STEFI (106052), a DeleteFile-family
- * sibling (mode 3 -> MSTMP) whose name equally reads "set temporary file".  Because
- * GOTAB[233] = 0, the exact MON 233 -> entry link is not a followed pointer; see the
- * README Honest caveats.
+ * Note: STEFI (106052, mode 3 -> MSTMP) is the entry that MON 233 uses; see the
+ * correction at the top.
  */

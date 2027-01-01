@@ -232,7 +232,7 @@ directory name · 030 No such device name · 031 Ambiguous device name · 044 To
 - Exact bit-field layout of the packed name word / hash pre-filter (`GNAMI` pack loop; GOBJI
   `entry[42]`/`entry[44]` fields) - the *packing* is not needed to state the match rule (COMPS
   works on characters), but the hash pre-filter's field layout is not decoded.
-- The 0106-0114 access/type code meanings and the `050124`/`010506` exit dispatch (sec 6).
+- The `050124`/`010506` exit dispatch (sec 6).
 - FLPAR's exact subpart-descriptor output layout (sec 2).
 
 *Companion: `../../../re/kernel-carving/NAMEWALK-COMPLETE/` (GDIRE exact-hash path, GDIRT/GNAMT

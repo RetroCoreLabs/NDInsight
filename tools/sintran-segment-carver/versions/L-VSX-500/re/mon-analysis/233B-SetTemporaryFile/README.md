@@ -7,7 +7,8 @@ lane 2, **[OPEN]** not read.
 
 The earlier text of this folder described `SETTF` (106043) as the 233B worker and a "fall-through GOTAB"
 bridge. Both were wrong: `SETTF` is the entry that MON 275B SetTerminalName uses (MCTAB[275B]). The files
-`233B-SetTemporaryFile.ASM` and `.pseudo.c` beside this README still show the SETTF path and belong to 275B.
+`233B-SetTemporaryFile.ASM` and `.pseudo.c` beside this README still show the SETTF path, which belongs to 275B; a correction
+at the top of each says so.
 
 ## 1. Dispatch [V]
 

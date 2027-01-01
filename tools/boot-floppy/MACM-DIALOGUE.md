@@ -409,11 +409,11 @@ D → disc-type code (`ram:833b`).
 | 23 | DISC-288MB-N | `0012 001d` | 22 | 29 |
 | 24 | **SCSI** | `0013 001e` | **23** | 30 |
 
-**COULD NOT DETERMINE** what `ram:833b` means beyond "a per-disc-type code that
-the FIXED answer remaps from 0o20 to 7" (`ram:9524`–`9528`). Note that the only
-entry with `833b == 16` is DISK TYPE 4 / MSTYP 6, which is exactly one of the two
-MSTYPs that ask R/F — a satisfying internal consistency, but the field's purpose
-is still open.
+**What `ram:833b` is:** the number that the SINTRAN kernel uses as its disc type,
+`SWTYP`. The values are the same as the kernel's index into its disc tables; see
+[`MSTYP-SWTYP-BRIDGE.md`](MSTYP-SWTYP-BRIDGE.md) §2. The FIXED answer changes it
+from 0o20 to 7 (`ram:9524`–`9528`). The only entry with `833b == 16` is DISK TYPE
+4 / MSTYP 6, which is one of the two MSTYPs that ask R/F.
 
 ### 6.3 The MSTYP record table
 
