@@ -195,18 +195,11 @@ would corrupt a read that *is* issued, not remove it; no read is issued
 
 ## (e) The "APPROACHING END OF ACCOUNTING FILE" message
 
-**Not on the ENTER-DIRECTORY error path.** VERIFIED: it is SINTRAN error
-**243B (163 decimal)**, set in exactly one place -
-`SINTRAN/NPL-SOURCE/NPL/RP-P2-ACCRT.NPL` (`243=:ERFL` when accounting records
-pass the warning threshold), inside the **RT-accounting collector that runs at
-logout**. `ENTER-DIRECTORY` never enters the accounting collector, never opens
-`ACCOUNTS:DATA`, and never touches `ERFL`; there is no call edge from the mount
-path to `RP-P2-ACCRT`. So the message is either a coincidental logout event or
-(more likely) the genuine mass-storage read-error code (e.g. 141B transfer error
-via `SCDTS`) **mis-rendered** by the emulator's error-to-string table. Full
-analysis:
+It is the text of SINTRAN error **243B (163 decimal)**. Two places give that number: the accounting program at logout
+(`SINTRAN/NPL-SOURCE/NPL/RP-P2-ACCRT.NPL`, `243=:ERFL`), and the size check of the mount itself, `006-S3FS` 037445B-037472B
+(`LDA 71` at 037471B loads 000243 from 037562B), when its division gives 0. At `ENTER-DIRECTORY` it is the second one. More:
 [`../../../../../../SINTRAN/Filesystem/DEBUG-scsi-enter-directory.md`](../../../../../../../SINTRAN/Filesystem/DEBUG-scsi-enter-directory.md).
-**Verdict: red herring - not raised by the mount itself.**
+`PRSRV` has nothing to do with it.
 
 ---
 

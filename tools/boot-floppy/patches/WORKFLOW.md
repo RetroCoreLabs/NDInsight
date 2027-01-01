@@ -1,14 +1,10 @@
-# Workflow: identifying and replaying SINTRAN III patches
+# How to find which patches a SINTRAN III system has, and how to apply a patch set
 
-Full path: `tools\boot-floppy\patches\WORKFLOW.md`
+`README.md` in this folder holds the facts about the patch format that this page rests on. Each step is marked:
 
-This is a **proposal**, not a validated procedure. Read `README.md` first —
-it establishes the format facts this workflow rests on. Every step below is
-labelled:
-
-* **PROVEN** — demonstrated on real media in this repo, output in `samples/`.
-* **PLAUSIBLE** — follows directly from proven facts but not yet executed.
-* **GUESSWORK** — I do not have evidence; must be tested before trusting.
+* **PROVEN** — done on real media; the output is in `samples/`.
+* **PLAUSIBLE** — follows directly from proven facts, but has not been carried out.
+* **GUESSWORK** — no evidence; test before trusting.
 
 ---
 
@@ -22,12 +18,12 @@ python3 tools/read_revle.py <carver-version-dir>
 
 One word tells you the ND patch level the system was brought to, if any.
 
-Measured today:
+Read from the carved systems:
 
 ```
-K-VSX-500  REVLE=010200   -> patch set K-10200   (we hold the floppy)
+K-VSX-500  REVLE=010200   -> patch set K-10200
 L-VSX-500  REVLE=000000   -> no ND patch level recorded
-M-VSX-500  REVLE=003200   -> patch set M-3200    (floppy not held)
+M-VSX-500  REVLE=003200   -> patch set M-3200
 ```
 
 **Trap:** `REVLE = 0` is *not* proof of a virgin system. It only proves no ND
@@ -42,10 +38,9 @@ H-series patch sets *withdrew* reports (README §7). It tells you which
 `S3PATCH` all-zero (as on L-VSX-500) is corroborating evidence that no patch run
 ever happened. Non-zero with `004057` at the segment's base word is the residue
 of `PATCH-FILE:MODE`'s `)CLOAD S3PATCH` / `<base>/REVLE`. It carries **no list
-of applied reports** — I checked; the remainder is DMAC working data I have not
-decoded.
+of applied reports**. The rest is DMAC working data that is not decoded.
 
-### A2. Diff against an as-shipped baseline. — **PLAUSIBLE, blocked**
+### A2. Diff against an as-shipped baseline. — **PLAUSIBLE, needs a baseline**
 
 ```
 python3 tools/diff_system.py --dirs shipped/segments installed/segments \
@@ -57,17 +52,15 @@ nearest preceding symbol so the output reads like a `.PATC` address expression
 (`XRTAC+6`, `FIXCL`, …). Demonstrated end-to-end on a real pair in
 `samples/L-VSX-500-IDPIT-vs-SDPIT.json`.
 
-**Blocker:** we do not currently hold a *binary* as-shipped baseline for any
-carved system. `D:\ND\extract\VSXL1\SINTRAN-L-1.DATA` is a MACM **source /
-generation stream**, not segment images. Two different SINTRAN versions are not
+**What it needs:** a *binary* as-shipped baseline of the same version. The shipped `SINTRAN-L-1:DATA` is a MACM
+**source / generation stream**, not segment images. Two different SINTRAN versions are not
 a substitute — `--dirs K-VSX-500 L-VSX-500` produces 12 100 diff runs /
-491 328 words, i.e. noise.
+491 328 words, i.e. noise. Two ways to get a baseline:
 
-To unblock, one of:
-1. run the L (or M) generation stream on an emulated ND-100 to produce virgin
+1. run the generation stream of that version on an ND-100 (or an emulated one) to produce virgin
    segments, then carve them the same way; or
-2. find/carve a never-patched disk image of the same version *and the same
-   generation options* — note that generation options (`8N500`, `8XMSG`, …)
+2. carve a never-patched disk image of the same version *and the same
+   generation options* — generation options (`8N500`, `8XMSG`, …)
    change the image, so the baseline must match the site's generation, not just
    its version letter.
 
@@ -77,10 +70,9 @@ clearly: `LOADI`, `FIXCL`, `XTMRT` differ between the initial and current copies
 of the same PIT purely because the system ran. Any diff-based identification
 must exclude live data areas.
 
-### A3. Fingerprint by `% OLD:` value — the promising route. — **PLAUSIBLE**
+### A3. Fingerprint by `% OLD:` value. — **PLAUSIBLE**
 
-This is the one that works **without** a baseline image, and I think it is the
-right thing to build next.
+This works **without** a baseline image.
 
 60–70 % of the deposits in every patch file record the pre-patch word:
 
@@ -104,17 +96,13 @@ assembling) the "after" word, plus a symbolic address. Procedure:
 
 That produces the patch inventory the system itself does not store.
 
-#### A3 pilot — actually run, and it is NOT yet conclusive
+#### A3 pilot — what a first run showed
 
-Implemented as `tools/check_applied.py`; output saved as
-`samples/K-10200-vs-K-VSX-500-pilot.txt`.
+`tools/check_applied.py` does a cut-down version of steps 1–5. Its output for one pair is in
+`samples/K-10200-vs-K-VSX-500-pilot.txt`: patch set **K-10200** (floppy `N-250306K05`) against the
+carved **K-VSX-500** system, which reports `REVLE = 010200`.
 
-I ran a cut-down version of steps 1–5 today against the one pair where we have
-both halves: patch set **K-10200** (`D:\ND\S\N-250306K05-patch.img`) versus the
-carved **K-VSX-500** system that reports `REVLE = 010200`.
-
-Method: take every `open`-kind deposit that (a) carries `% OLD:`, (b) has a
-simple `SYMBOL` or `SYMBOL+octal` address, (c) names a coreload that exists as a
+It takes every `open`-kind deposit that (a) carries `% OLD:`, (b) has a
 carved segment, and (d) whose symbol is in `SYMBOLS\K03\SYMBOL-1-LIST` +
 `SYMBOL-2-LIST`. Resolve the address, read the word from the carved segment at
 `meta.json`'s `load_address`, compare with `% OLD:`.
@@ -134,35 +122,31 @@ open-location deposits                       1875
             MISMATCH                            5
 ```
 
-Reading this honestly:
+How to read it:
 
 * 8 exact 16-bit hits on the `% OLD:` value out of 214 is far above chance
-  (chance would be ~0.003 hits), so **symbol resolution is working at least
-  partly** — this is not pure noise.
-* But 200 of 214 are undecidable without assembling `new_expr`, so the run
-  cannot say "these patches are applied". It can only say "8 specific deposits
+  (chance would be ~0.003 hits), so symbol resolution works at least
+  partly.
+* 200 of 214 cannot be decided without assembling `new_expr`. The run
+  cannot say "these patches are applied", only "8 specific deposits
   appear NOT to be applied".
-* The 5 outright mismatches are the warning sign. Most likely cause
-  (**GUESSWORK**): the `K03` symbol list is not the symbol list of *this*
-  machine's generation. Symbol values are generation-specific, and a
-  patch run uses `(SYSTEM)SYMBOL-1-LIST` **from the target machine**, which we
-  do not have for K-VSX-500.
+* The 5 outright mismatches look like the wrong symbol list (**GUESSWORK**). Symbol values are
+  generation-specific, and a patch run uses `(SYSTEM)SYMBOL-1-LIST` **from the target machine**. The
+  run used the `K03` lists, which come from an older K pack than the carved disk. The carved disk's own lists
+  are in `SINTRAN/NPL-SOURCE/SYMBOLS/K05/`.
 
-**Conclusion of the pilot:** the approach is not disproven, but it is not yet
-usable. The blocking dependency is not the patch format — that is solved — it is
-(i) an ND-100 assembler pass over `new_expr`, and (ii) the *machine's own*
-symbol lists rather than a generic one for the version letter.
+To decide every deposit, two things are needed: (i) an ND-100 assembler pass over `new_expr`, and (ii) the
+*machine's own* symbol lists rather than a generic one for the version letter.
 
-**What must be validated first**
+**Not verified**
 * That `context.coreload` (`S3SSM5`, `S3SMPIT`, …) maps 1:1 onto the carver's
-  segment files. It looks like it does (names match exactly) — **GUESSWORK**
-  until checked.
+  segment files. The names match exactly — **GUESSWORK** beyond that.
 * That the K-era segment save files on disk are what the carver extracted, i.e.
   that `)CLOAD S3SSM5` addresses the same bytes the carver calls `062-S3SSM5.bin`.
 * Address base per segment: the carver's `.meta.json` `load_address` must be the
   same origin MACM uses. For `S3SDPIT`/`S3IDPIT` this is corroborated
-  (`REVLE = 4057`, base `4000`, and the word we read there matches a patch level
-  we hold on floppy). For other segments it is **unverified**.
+  (`REVLE = 4057`, base `4000`, and the word read there matches the patch level
+  of a known floppy). For other segments it is **unverified**.
 * Symbolic addresses in H/J patch files often target `SINTRAN:DATA` /
   `MACM-AREA:DATA` (image files), not segments — those deposits cannot be
   checked against carved segments at all without knowing the image layout.
@@ -177,13 +161,13 @@ that is not attributable to A3 treated as a candidate site patch.
 
 ## Part B — Replay a patch set onto another system
 
-### B1. The honest option: use the media as intended. — **PLAUSIBLE**
+### B1. Use the media as intended. — **PLAUSIBLE**
 
-The floppy already contains the complete, self-describing procedure:
-`START-PATCH-FILE:MODE` → `PATCH-FILE:MODE` → `PATCHES:PATC`. If we can run
-SINTRAN under emulation with DMAC loaded (`READ-BINARY DMAC-1915F 7`) and mount
-the patch floppy, the correct move is to **let ND's own tooling do it**, then
-verify by reading `REVLE`.
+The floppy contains the complete, self-describing procedure:
+`START-PATCH-FILE:MODE` → `PATCH-FILE:MODE` → `PATCHES:PATC`. Run
+SINTRAN with DMAC loaded (`READ-BINARY DMAC-1915F 7`), mount
+the patch floppy, **let ND's own tooling do it**, then
+check by reading `REVLE`.
 
 Prerequisites, all **PLAUSIBLE, none proven**:
 * the target's `SYMBOL-1-LIST` / `SYMBOL-2-LIST` must be present under
@@ -211,7 +195,7 @@ before writing). It is **not** possible for:
   see SIN-K 449 in `samples/K-011411-report-449.json`, twelve sequential
   instruction words plus symbol redefinition `)KILL SG62F; SG62F=*; SG62F:`);
 * anything using `^` (current contents) in the value expression;
-* anything inside a conditional guard whose generation flag state we do not know.
+* anything inside a conditional guard whose generation flag state is not known.
 
 If it is ever attempted, the mandatory safety rule is: **refuse to write unless
 the target word currently equals the `% OLD:` value.** That single check is what
@@ -225,22 +209,8 @@ mechanism (image file vs segment save file) all changed between families.
 
 ---
 
-## What I would validate before trusting any of this
+## Directive meanings that are inferred
 
-1. Confirm the coreload-name → carved-segment-file mapping for K-era patches
-   (A3). Cheap, and everything else depends on it.
-2. Confirm `)KILL` / `)FILL` / `)RESSM` / `^` semantics from
-   `Reference-Manuals\ND-60.096.01 MAC Interactive Assembly and Debugging
-   System User's Guide.md` and `ND-60.009.02 MACM…`. Currently inferred.
-3. Produce **one** binary as-shipped baseline by generation, and run A2 against
-   it. Until that exists, "identify what was patched by diffing" is a design,
-   not a capability.
-4. **Find K-VSX-500's own `SYMBOL-1-LIST` / `SYMBOL-2-LIST`** (on the disk the
-   segments were carved from, under `(SYSTEM)`), then re-run the A3 pilot. The
-   pilot above used the generic `SYMBOLS\K03` lists and produced 5 outright
-   mismatches, which is exactly what a wrong symbol list looks like.
-5. Add an `nd100-as` assembly pass over `new_expr` so APPLIED can be tested, not
-   just NOT-APPLIED. Without it the pilot can only ever say "not unpatched".
-
-Steps 4 and 5 together are the highest-value next action; they are what turn
-this from a format study into a working identification tool.
+The meanings of `)KILL`, `)FILL`, `)RESSM` and `^` are inferred from how the patch files use them. The manuals are
+`Reference-Manuals\ND-60.096.01 MAC Interactive Assembly and Debugging System User's Guide.md` and
+`ND-60.009.02 MACM…`; they have not been checked against those.

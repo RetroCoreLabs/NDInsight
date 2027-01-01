@@ -1,8 +1,7 @@
-# 235B ScratchOpen from an ND-100 program: registers, answer, errors (L07)
+# MON 235B ScratchOpen from an ND-100 program: registers, answer, errors (L07)
 
-Carve 2026-12-25 in `../../006-S3FS.dis`. [V] read in the bytes, [I] inferred, [OPEN] not read.
-Why: OEB-BCKUP-A00 stops at MON 235B at P=157502 under sintranx. In: A=104620B, D=000005B, T=000002B, X=104556B
-(log #72, WSL `/home/ronny/doc-keep/OEB-BCKUP-A00-20261225-085106-T37-1.LOG`).
+235B opens a file the same way as 50B and marks the open file as a scratch file. Read in `../../006-S3FS.dis`.
+[V] read in the bytes, [I] inferred, [OPEN] not read.
 
 ## Path [V]
 
@@ -20,8 +19,8 @@ SCROP 103031 (SSM = 1, SSK = 0) -> the open body shared with 50B, 220B and the o
 | T | the access code (,B 1); passed on to FOPEN |
 | D | not used as input by the parts read here |
 
-In OEB's call, X=104556B (the name) and A=104620B (the type) are addresses, and T=2 is the access code, which fits
-this layout [I].
+Example that fits this layout [I]: the program OEB-BCKUP-A00 calls 235B at P=157502 with X=104556B (the name), A=104620B (the
+type), T=2 (the access code) and D=5.
 
 ## What OPSCR does [V]
 
@@ -46,12 +45,3 @@ this layout [I].
 
 The manual's "at most 64 pages kept on close" (README of this folder) is not in OPSCR. It is presumably in the
 close path, keyed on word 7 bit 15 or bit 10, but that was not read.
-
-## Lane-2 row to confirm (probe sketch, ND-100 MAC, as SYSTEM)
-
-1. Make a file `ZQSCR:DATA`, then `MON 235B` with X = the address of "ZQSCR'", A = the address of "DATA'", T = 2:
-   expect a skip and A = the lowest free number (100B if nothing else is open). Print A, D, T and X.
-2. Write a few bytes to it (MON 120B), close it (MON 43B), then FILE-STATISTICS: see what is kept.
-3. `MON 235B` on a name that does not exist: expect P+1 and A = 56B (or the 50B answer for that case).
-4. `MON 235B` with T = 2 again while the first is open: expect the next number (101B).
-5. Compare with OEB-BCKUP-A00's own call: X=104556B, A=104620B, T=2.

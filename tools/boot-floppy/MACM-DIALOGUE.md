@@ -1,6 +1,6 @@
 # MACM — the interactive operator dialogue during SINTRAN system generation
 
-**Binary analysed: `D:\ND\BPUN\MACM-1718L.BPUN`** — the *standalone* copy, which is
+**Binary analysed: `BPUN\MACM-1718L.BPUN`** — the *standalone* copy, which is
 the one loaded in Ghidra. It is **not** byte-identical to the copy on the L
 distribution floppy (standalone base 0o77120 / 19,273 words vs the floppy's
 0o76203 / 19,738 words). Every address in this document is a **word address in
@@ -10,7 +10,7 @@ always exactly `2 × word address`, which is how data addresses below were deriv
 > An earlier note claimed the standalone build "lacks the MSTYP strings". **That is
 > wrong.** [VERIFIED] All of `PLEASE DEFINE THE DISC TYPE (MSTYP) !`,
 > `ENTER MSTYP: '`, `REMOVABLE OR FIXED (R/F): '`, `)REDEF`, `)HENT`, `22!` and
-> `10,0$` are present in `D:\ND\BPUN\MACM-1718L.BPUN`. Ghidra's *auto-analysis*
+> `10,0$` are present in `BPUN\MACM-1718L.BPUN`. Ghidra's *auto-analysis*
 > had simply not defined them as strings, so `list_strings` did not report them.
 > They were found with `search_bytes` / `get_hexdump` (7-bit ASCII, high bit clear —
 > the 8-bit form `cd d3 d4 d9 d0` for "MSTYP" returns **0 matches**).
@@ -564,7 +564,7 @@ interact. Whether the coincidence is meaningful: COULD NOT DETERMINE.
 
 ## 7. Does MACM speak SCSI?
 
-**Short answer: NO. `MACM-1718L.BPUN` (standalone `D:\ND\BPUN` build) is not
+**Short answer: NO. `MACM-1718L.BPUN` (standalone `BPUN` build) is not
 SCSI-aware. It performs blind block I/O to the SMD disc controller and trusts the
 MSTYP the operator typed.**
 
@@ -636,7 +636,7 @@ high-byte form the SINTRAN kernel uses:
 
 No aligned INQUIRY / READ CAPACITY / READ(6) / READ(10) / WRITE(6) / WRITE(10) /
 TEST UNIT READY / REQUEST SENSE / MODE SENSE constant was found in a
-CDB-construction context. **NOT FOUND** [evidence noted 2026-08-02: the negative turns on three ALIGNED `25 00` matches that are dismissed without addresses, disassembly, or a stated criterion for "CDB-building context" - and the passage says "all at odd offsets ... except three", which is self-contradictory. The conclusion is independently supported by section 7.1 (`IOXT` opcode: 0 matches); this bullet's own evidence does not carry it. To settle: list the three aligned addresses and show what reads or stores them.]
+CDB-construction context. **NOT FOUND** [the three aligned `25 00` matches were not followed; the conclusion rests on section 7.1, `IOXT` opcode: 0 matches]
 
 ### 7.4 No disk name, vendor ID or product ID
 
@@ -710,10 +710,10 @@ assembly-time data destined for the kernel.
    mechanical whenever it is wanted.
 6. **The 0o144300 bit pattern.** No decomposition evidence in MACM.
 7. **The floppy build.** Everything here is the standalone
-   `D:\ND\BPUN\MACM-1718L.BPUN`. The L-floppy copy (0o76203 / 19,738 words) is
+   `BPUN\MACM-1718L.BPUN`. The L-floppy copy (0o76203 / 19,738 words) is
    465 words larger and was **not** examined; the MSTYP tables may have moved or
    grown. Extract read-only with
-   `ndtool -x -o <dir> D:\ND\S\VSXL1.IMG` (no `-p` — it strips bit 7 and corrupts
+   `ndtool -x -o <dir> S\VSXL1.IMG` (no `-p` — it strips bit 7 and corrupts
    binaries) if that comparison is wanted.
 
 ---
@@ -736,5 +736,4 @@ Data labelled — `sintran_disktype_to_mstyp_table` (`ram:9483`),
 Comments — plate comments on `ram:9483` and `ram:9715` documenting both table
 layouts; a pre-comment on `ram:951c` documenting the FIXED bit-15 path.
 
-Nothing was renamed that is not positively identified above. Nothing under
-`D:\ND\` was modified.
+Nothing was renamed that is not positively identified above.

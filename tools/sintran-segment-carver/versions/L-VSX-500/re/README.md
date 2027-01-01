@@ -17,8 +17,7 @@ Per-call reverse-engineering of SINTRAN III monitor calls (ND-100 + ND-500). The
 [`MON-CALL-INDEX.md`](MON-CALL-INDEX.md), regenerated from the carved `MCTAB` (the real monitor-call
 table at `005620B`, which is ground truth for what this build implements and where each worker lives).
 Each analysed call has a `NNB-Name/` folder (dispatch flow, `.ASM`, carved `.bin` where available).
-The TASK-05 deliverable covers 31 undocumented/unclear calls; consolidated contracts are in
-[`TASK-05-results.md`](TASK-05-results.md).
+[`TASK-05-results.md`](TASK-05-results.md) has the parameters of 31 undocumented or unclear calls on one page.
 
 The largest single call is **MON 60B / N500M**, the ND-100 -> ND-500 control gateway, carved in
 [`mon-analysis/60B-N500M/`](mon-analysis/60B-N500M/README.md): 47 subfunction folders (README +

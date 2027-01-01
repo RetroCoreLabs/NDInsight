@@ -22,7 +22,7 @@ These documents bridge the gap between theoretical OS architecture (in `SINTRAN/
 | Document | Lines | Description |
 |----------|-------|-------------|
 | [KERNEL-ACCESS-EMULATOR.md](KERNEL-ACCESS-EMULATOR.md) | 2767 | Complete C# implementation for reading SINTRAN III kernel data structures |
-| [ND500-MESSAGE-STRUCTURE-VERIFIED.md](ND500-MESSAGE-STRUCTURE-VERIFIED.md) | 236 | Verified ND-500 message buffer structure from NPL source analysis |
+| [ND500-MESSAGE-STRUCTURE-VERIFIED.md](ND500-MESSAGE-STRUCTURE-VERIFIED.md) | 82 | The fields of the ND-500 message that the NPL source uses, with their offsets from the symbol lists |
 | [ND100Bridge.md](ND100Bridge.md) | 1180 | **NEW** RIOM instruction and ND-100/ND-500 memory bridge architecture |
 
 **Total:** 3 documents, ~4,180 lines
@@ -289,4 +289,3 @@ public ushort ReadWord(uint offset) {
 
 **Last Updated:** October 17, 2025  
 **Status:** The kernel access guide is C# example code
-

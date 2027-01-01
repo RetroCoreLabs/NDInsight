@@ -6,7 +6,7 @@ which the RetroCore emulator captures and turns into a PDF - transparently to th
 guest.
 
 This is the operator/user companion to the emulator design and build plan:
-- Design + printer choice: [10-EMULATED-PDF-PRINTER-DESIGN.md](10-EMULATED-PDF-PRINTER-DESIGN.md)
+- Printer models and control codes: [10-EMULATED-PDF-PRINTER-DESIGN.md](10-EMULATED-PDF-PRINTER-DESIGN.md)
 - Emulator build plan: RetroCore `Emulated.HW\ND\CPU\NDBUS\DIABLO-1650-CONTROLLER-IMPLEMENTATION-PLAN.md`
 - General printer setup + serial/terminal-line printing:
   [03-CONFIGURATION.md](03-CONFIGURATION.md),

@@ -300,8 +300,3 @@ generation procedure uses `22!`, not `DUMP-BOOTSTRAP`.
 | `SINTR`/`FILL1` sets `MASSNO(0)` from `SWTYP`; SAVE→IMAGE `CRWDISC` | `CARVED-DISC-SUPPORT.md` §3.2; `PH-P2-OPPSTART.NPL` l.739-749 |
 | Operator banner "STARTED BY TYPING: 22!"; `10,0$`/`22!` cribs | `INSTALL-PROCEDURE.md` §1.1; `MACM-DIALOGUE.md` §2 |
 | `DUMP-BOOTSTRAP` name-table slot `003-S3CP` @ `117361B` | `CARVED-DISC-SUPPORT.md` §6.2 |
-
-No file under `D:\ND\`, no `.img`/`.image`, no carved binary, and no other
-agent's document was modified. Nothing was written outside
-`tools\boot-floppy\FIRST-BOOT.md` and
-`…\tools\decode_start_vectors.py`.

@@ -9,12 +9,12 @@
 | File | Contents |
 |------|----------|
 | [BRF-FILE-FORMAT.md](BRF-FILE-FORMAT.md) | **BRF (Binary Relocatable Format)** - the relocatable object-code format produced by all ND language processors (MAC, FORTRAN, COBOL, PLANC, BASIC, PASCAL, NPL, C) and consumed by the Relocating Loader, the Real Time Loader and the BRF Editor |
-| [BRF-GHIDRA-LOADER-HANDOFF.md](BRF-GHIDRA-LOADER-HANDOFF.md) | The specification a Ghidra `Loader` for BRF files was built from (memory layout, symbols, entry points, relocations for ND-100 code), with a reference linker in Python. The loader itself now exists: `BRFLoader.java` in the sibling repository `ghidra-nd100`. |
+| [BRF-GHIDRA-LOADER-HANDOFF.md](BRF-GHIDRA-LOADER-HANDOFF.md) | What a loader for BRF files has to do (memory layout, symbols, entry points, relocations for ND-100 code), with a small linker in Python. A Ghidra loader built from it: `BRFLoader.java` in the repository `ghidra-nd100`. |
 | [PROG-FILE-FORMAT.md](PROG-FILE-FORMAT.md) | **`:PROG` format** - comprehensive description of the SINTRAN III program file format used by the Nord Relocating Loader (NRL), `@DUMP` / `@RECOVER`, and (extended) by the ND-500 Loader Monitor |
 | [prog-fileformat.md](prog-fileformat.md) | `:PROG` on-disk byte-level layout (companion to the reference above) |
-| [NRF-FILE-FORMAT.md](NRF-FILE-FORMAT.md) / [nrf-format.json](nrf-format.json) | **`:NRF` format (ND Relocatable Format)** - the ND-500(0) sibling of BRF: relocatable object code from ND-500(0) compilers, consumed by the old Linkage-Loader (NLL) and the ND Linker. Control-byte bit order verified against a real compiler-produced file. The LDN (control number 27) row was corrected in 2026-08 - see the handoff below. |
+| [NRF-FILE-FORMAT.md](NRF-FILE-FORMAT.md) / [nrf-format.json](nrf-format.json) | **`:NRF` format (ND Relocatable Format)** - the ND-500(0) sibling of BRF: relocatable object code from ND-500(0) compilers, consumed by the old Linkage-Loader (NLL) and the ND Linker. Control-byte bit order verified against a real compiler-produced file. For LDN (control number 27) see the page below. |
 | [DOM-FILE-FORMAT.md](DOM-FILE-FORMAT.md) / [dom-format.json](dom-format.json) | **`:DOM`/`:SEG` format** - the new self-contained ND-500(0) domain format, code-verified against the pcc-nd500 toolchain's working `dom.h`/`dom_utils.c`, and independently confirmed (FLAGS byte) against a real CONVERT-DOM-A03 output file. |
-| [LINK-FILE-FORMAT.md](LINK-FILE-FORMAT.md) / [link-format.json](link-format.json) | **`:LINK` format** - the third file of the old domain trio, alongside `:PSEG` and `:DSEG`. **Decoded 2026-08-17:** it is NLL's in-memory loader table, written out at CLOSE-SEGMENT as 32-byte cells, one per label, which is why every real file is exactly 32k+1 bytes (11 of 11). The writer is carved from NLL's own code and the record layout parses 10 of the 11 sample files completely. Still open: the string/module regions of the L-era `SL202-FO-L27` sample, and the non-symbol cell types - read section 4a before writing a parser. |
+| [LINK-FILE-FORMAT.md](LINK-FILE-FORMAT.md) / [link-format.json](link-format.json) | **`:LINK` format** - the third file of the old domain trio, alongside `:PSEG` and `:DSEG`. It is NLL's in-memory loader table, written out at CLOSE-SEGMENT as 32-byte cells, one per label, which is why every real file is exactly 32k+1 bytes (11 of 11). The writer is carved from NLL's own code and the record layout parses 10 of the 11 sample files completely. Still open: the string/module regions of the L-era `SL202-FO-L27` sample, and the non-symbol cell types - read section 4a before writing a parser. |
 | [DESCRIPTION-FILE-FORMAT.md](DESCRIPTION-FILE-FORMAT.md) / [desc-format.json](desc-format.json) | **`DESCRIPTION-FILE:DESC` format** - the per-user index the *old* domain format (`:PSEG`/`:DSEG`/`:LINK`) needs to resolve a domain name to its files. The domain entry, the segment entry, the page geometry and the segment-entry linked list are all confirmed from the ND-500 Monitor's own code and checked against the 13 sample files; what is left open is listed below. |
 
 ## Sample corpus
@@ -25,17 +25,15 @@ SINTRAN floppy images, covering twelve products from 1982 to 1989, with a proven
 giving each one's segment sizes. The claims in the two format documents can be re-checked
 against these without hunting for the disk images.
 
-## Handoffs and evidence
+## Evidence
 
 | File | Contents |
 |------|----------|
-| [HANDOFF-DESC-AND-NRF-STATE-2026-08-11.md](HANDOFF-DESC-AND-NRF-STATE-2026-08-11.md) | **Start here for current state of the DESC and NRF threads.** What is settled and how strongly, the size rule `PLB+PSIZE+1 = .pseg` / `DLB+DSIZE+1 = .dseg`, dead ends not to re-chase, the work still outstanding, and the traps that cost time. |
-| [HANDOFF-NRF-LDN-PARSER-BUG-2026-08-11.md](HANDOFF-NRF-LDN-PARSER-BUG-2026-08-11.md) | The authoritative record of the LDN parser bug: LDN's numeric field is a byte **count** with that many raw payload bytes following, unlike every other control group. Found, fixed in the C parser and the viewer, verified against four library files. |
+| [HANDOFF-DESC-AND-NRF-STATE-2026-08-11.md](HANDOFF-DESC-AND-NRF-STATE-2026-08-11.md) | The DESC size rule `PLB+PSIZE+1 = .pseg` / `DLB+DSIZE+1 = .dseg` with its bytes, the page layout, who reads the file, and what is not known. |
+| [HANDOFF-NRF-LDN-PARSER-BUG-2026-08-11.md](HANDOFF-NRF-LDN-PARSER-BUG-2026-08-11.md) | The LDN group of NRF files: its numeric field is a byte **count** with that many raw data bytes following, unlike every other control group. With a worked example. |
 | [../ND500/nd-500-mon/CARVE-ANSWER-DESC-FIELD-OFFSETS-2026-08-11.md](../ND500/nd-500-mon/CARVE-ANSWER-DESC-FIELD-OFFSETS-2026-08-11.md) | Per-field evidence behind the DESC layout - the loading instruction address in `MON-DEBUG:PROG` J04 for each offset, the read path (MON 74 SETBT + MON 1 INBT, not RFILE), and the domain-entry position formula. |
 
-**Still open in DESC** (the two older items - domain-entry offsets past DNAME, and the
-bytes 74-84 conflict - were both settled from the monitor's code on 2026-08-17; the manual was
-right about 74-84):
+**Still open in DESC**:
 
 - `MINPAGES` / `MAXPAGES` offsets in the segment entry still rest on the manual's field order -
   the monitor does not print them.

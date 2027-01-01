@@ -1,57 +1,32 @@
-# Handoff: Building a Ghidra Loader for ND BRF Files
+# Loading a BRF file into Ghidra: the rules, and a small linker in Python
 
-**Purpose:** everything another LLM/engineer needs to build a Ghidra `Loader`
-that ingests a Norsk Data **BRF** (Binary Relocatable Format) object file and
-produces a Ghidra program with correct memory layout, symbols, entry points and
-relocations for ND-100 code.
+What a loader for Norsk Data **BRF** (Binary Relocatable Format) object files has to do to give
+a program with the right memory layout, symbols, entry points and relocations for the ND-100, with a working
+linker in Python that shows each step. The full format description is [BRF-FILE-FORMAT.md](BRF-FILE-FORMAT.md).
 
-**Status, corrected 2026-09-18: THE LOADER HAS BEEN BUILT.** This handoff was written
-on 2026-07-07, when no Ghidra loader existed. One was written the next day: the sibling
-repository `ghidra-nd100` has `ND-100/src/main/java/nd/bpun/BRFLoader.java` (1171 lines,
-commit `c5983bc`, "BRFLoader: add ND-100 BRF (Binary Relocatable Format) import support"),
-beside its BPUN and `:PROG` loaders, with its own handoff `HANDOFF-BRF-LOADER.md` dated
-2026-07-08 in that repository's `src/docs/` folder (moved there from the root in commit `32fef8d`). Read that handoff for the state of the loader.
-NOT CHECKED here: whether the loader passes the checklist in section 5 below - the file
-and its commit were looked at, the loader was not run.
+A Ghidra loader built from these rules is in the repository `ghidra-nd100`:
+`ND-100/src/main/java/nd/bpun/BRFLoader.java`, beside its BPUN and `:PROG` loaders.
 
-**Corrections, 2026-11-16** (from running that loader over all 48 BRF files in this repository
-and measuring on BRF-LINKER C01; details in [BRF-FILE-FORMAT.md](BRF-FILE-FORMAT.md)):
-- The six-bit code is NOT "ASCII minus 40 octal". It is the LOW SIX BITS of the ASCII code:
-  01-037 are `A`-`Z` and `[\]^_` (ASCII 0100 + code), 040-077 are the ASCII characters
-  themselves, 0 is a space. The prose in section 2 said otherwise and the loader copied it,
-  which garbled every name; the `SIXBIT` table in the reference code below was right.
-  Padding with code 0 occurs on the left AND on the right.
-- REF takes a word, as this document says, and that word is a link in the reference chain of
-  ND-60.066.04 section 2.5 (177777 for the first reference). A fix-up onto it works only when
-  the symbol is already defined; see BRF-FILE-FORMAT.md section 4.
+**What the Python linker below does not do:**
+- A fix-up onto a REF word works only when the symbol is already defined. REF takes a word, and that word is a link in the
+  reference chain of ND-60.066.04 section 2.5 (177777 for the first reference); see BRF-FILE-FORMAT.md section 4.
 - Two-bank files (PMO/DMO/LRP/LRD) keep one load counter and one base per bank.
 - MAIN marks the start address; in an RT load its name stands for the RT description, not
   the code.
-- The reference code below is kept as it was written; it does not do the last three.
-
-The rest of this document is kept as the specification the loader was built from, and as
-the record of the format rules that cost debugging time.
-
-**Status as written 2026-07-07:** No Ghidra loader exists yet. What DOES exist is a validated
-**Python reference implementation** (a BRF linker that emulates the ND Relocating
-Loader). Its logic is the authoritative spec for the Ghidra loader - port it.
-Both the format doc and the reference code are reproduced below so this file is
-self-contained.
 
 ---
 
-## 1. Background you need
+## 1. Background
 
 - **What BRF is:** the relocatable object format emitted by every ND language
   processor (MAC assembler, FORTRAN, COBOL, PLANC, BASIC, PASCAL, NPL, C) and
   consumed by the ND Relocating Loader. It is a byte stream of "BRF groups", each
   led by a one-byte control number. See the full spec:
-  `SINTRAN/File-Formats/BRF-FILE-FORMAT.md`
+  [BRF-FILE-FORMAT.md](BRF-FILE-FORMAT.md)
   (primary manual: `Reference-Manuals\ND-60.066.04 ND Relocating Loader.md` ch.2).
 
 - **Target CPU:** ND-100, 16-bit word machine (NOT byte-addressed). Ghidra needs
-  an ND-100 SLEIGH processor module - the repo's `nd100-ghidra` skill implies one
-  exists in this environment. Word address N in BRF = Ghidra address N in a
+  an ND-100 SLEIGH processor module (in `ghidra-nd100`). Word address N in BRF = Ghidra address N in a
   word-addressed language, or N*2 if you model it byte-addressed. Decide this
   first; the reference linker below works in WORD addresses (1 slot = 1 16-bit word).
 
@@ -74,11 +49,10 @@ P-groups:
   END checksum only validates with big-endian word assembly.
 - **S-group** (4 bytes, or 6 after LONGF): a symbol of 1-7 chars in six-bit code,
   right-justified, padded with code 0 (a space) on either side. Six-bit code = the LOW SIX
-  BITS of the ASCII code (0 = space, 1-32 octal = A-Z, 60-71 octal = 0-9; corrected
-  2026-11-16 - this line used to say "ASCII minus 40 octal", which is wrong for letters).
+  BITS of the ASCII code, not "ASCII minus 40 octal" (0 = space, 1-32 octal = A-Z, 60-71 octal = 0-9).
   Bytes consumed MSB-first.
 
-**Key structural rules (each cost real debugging - honor them):**
+**Key structural rules:**
 1. Big-endian P-groups.
 2. Checksum after every END (21 octal) = two's complement of the 16-bit sum of
    everything from the BEG control byte through the END control byte (control
@@ -91,11 +65,11 @@ P-groups:
 5. Zero bytes (FEED, control 0) pad between units; a single EOF (23 octal) byte
    terminates the file.
 
-**REF semantics (NOT documented in ND-60.066.04 - discovered empirically):**
-Control number 20 octal (REF) emits its OWN placeholder word at CLC (a link-chain
-node); it does NOT patch the previous word. Back-to-back REF groups occur (PLANC
-routine headers reference 5ENTR/5ERET/5LEAV consecutively). In the reference
-linker this is `ref_mode="self"` - use that mode, not "prev".
+**What REF does:**
+Control number 20 octal (REF) puts its OWN placeholder word at CLC (a link in the reference
+chain); it does NOT patch the previous word. REF groups can follow each other directly (PLANC
+routine headers reference 5ENTR/5ERET/5LEAV consecutively). In the
+linker below this is `ref_mode="self"` - use that mode, not "prev".
 
 ### Control-number table (octal ctrl -> mnemonic, P-group count, has-S-group)
 
@@ -135,11 +109,11 @@ addresses):
 
 The samples use only: FEED, LR, REF, LNF, AFR, LF, ENTR, LIBR, BEG, END, LONGF,
 AFL, SRL, MAIN, LC, EOF, plus one X30. Other opcodes' word counts rest on the
-manual only - implement from the table but they're untested on real data.
+manual only and have not been tried on real data. Other files in this repository use more of them, see BRF-FILE-FORMAT.md.
 
 ---
 
-## 3. What the Ghidra Loader should emit
+## 3. What a Ghidra loader should give
 
 A Ghidra `Loader` (extend `ghidra.app.util.opinion.AbstractProgramWrapperLoader`
 or `AbstractLibrarySupportLoader`) does roughly:
@@ -178,9 +152,9 @@ within each file; only these 5 are external.
 
 ---
 
-## 4. Reference implementation (PORT THIS to Java for Ghidra)
+## 4. The linker in Python
 
-### 4a. BRF linker (emulates the ND Relocating Loader) - the authoritative semantics
+### 4a. BRF linker (does what the ND Relocating Loader does)
 
 ```python
 # BRF linker: emulates the ND Relocating Loader to produce an absolute image.
@@ -286,21 +260,12 @@ class Linker:
 
 Sum control bytes (8-bit) + P-groups (16-bit) + S-group words from BEG through
 END; stored checksum = two's complement of that 16-bit sum (sum + checksum = 0).
-Verified with the real BRF-LINKER C01, which loads HELLO.BRF with the two's
-complement and answers "Checksum error" to the one's complement (an earlier
-version of this note said one's complement, "verified against 348 units"; that
-count is not reproduced).
-
-### 4c. Minimal ND-100 disassembler (optional - Ghidra's SLEIGH does this properly)
-
-Only needed if you want a sanity disassembly outside Ghidra. Ghidra's ND-100
-processor module is the real disassembler. (The Python `nd100_dis.py` from the
-session covers memory-ref ops, cond jumps, MON/IOX/WAIT, TRA/TRR family, and marks
-reg-op/shift/bit families - adequate for spot-checks, not a full model.)
+Checked with the real BRF-LINKER C01, which loads HELLO.BRF with the two's
+complement and answers "Checksum error" to the one's complement.
 
 ---
 
-## 5. Validation checklist for the Ghidra loader
+## 5. What a working loader shows
 
 Run against `encos-err-i-b01.brf`:
 - Parses to the final EOF with no unknown control bytes: **174 units**.
@@ -312,11 +277,11 @@ Run against `encos-err-i-b01.brf`:
 - Strings visible after load (in LNF blocks): "Undefined MON PIOC error.",
   "Check if RTCOMMON is in interface memory.", "COSMOS Ethernet ...".
 
-If those all hold, the loader is faithful to the ND Relocating Loader.
+If those all hold, the loader agrees with the Python linker on this file.
 
 ---
 
-## 6. Gotchas that cost real debugging (do not rediscover)
+## 6. Easy mistakes
 
 1. **REF emits its own word** (`ref_mode="self"`). Using "prev" (patch previous
    word) desynchronizes on back-to-back REFs and corrupts the image.
@@ -327,14 +292,3 @@ If those all hold, the loader is faithful to the ND Relocating Loader.
    treat like LNF (count word + payload) and skip, or surface as a comment.
 5. ND-100 is **word-addressed**; keep the whole pipeline in word units or apply a
    consistent *2 everywhere. Mixing the two is the classic ND emulation bug.
-
----
-
-**Provenance:** created 2026-07-07 during ENCOS Ethernet-II reverse engineering.
-Python reference tools live (temporarily) in the session scratchpad
-(`brf_link.py`, `brf_parse.py`, `nd100_dis.py`, `analyze_encos.py`); their exact
-logic is reproduced above so this handoff is self-contained. (Added 2026-09-18: the
-scratchpad is gone. A later BRF linker written to the same format document is kept in this
-repository at `SINTRAN/XMSG/DOC/COSMOS-RE/ENNS0-Startup-RE-2026-07-23/tools/brf_link.py`;
-it is a different file from the one reproduced above, not a copy of it.) Format spec:
-`SINTRAN\File-Formats\BRF-FILE-FORMAT.md`.

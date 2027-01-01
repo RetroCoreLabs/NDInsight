@@ -1,16 +1,28 @@
-# TAD Protocol: Evidence vs. Inference
+# What the TAD pages rest on: source code, standards and guesses
 
-## Purpose
+The TAD protocol itself is read from SINTRAN's own source. How TAD is carried over X.25 is not. This page says, subject by
+subject, what the statements in this folder rest on, so you know how far to trust them.
 
-This document clearly separates what is **proven from SINTRAN source code** versus what has been **inferred from standards and traces**.
+| Subject | Rests on | Where |
+|---------|----------|-------|
+| TAD message types | SINTRAN source | `MP-P2-TAD.NPL:328-338`, `RP-P2-TAD.NPL:508-527` |
+| Message header | SINTRAN source | `RP-P2-TAD.NPL:162-178` |
+| XMSG calls | SINTRAN source | `MP-P2-TAD.NPL:384` and on |
+| Buffer pool | SINTRAN source | `RP-P2-TAD.NPL:44-56` |
+| Datafield fields | SINTRAN source | both files |
+| Connection set-up and take-down | SINTRAN source | `MP-P2-TAD.NPL:382-409` |
+| HDLC frame format | the standard, and captured frames | `SINTRAN/Devices/HDLC/` |
+| X.25 packet format for TAD | the X.25 standard; no SINTRAN source found | inferred |
+| How TAD or XMSG maps to X.25 packets | reasoning only | a guess |
+| Call User Data (CUD) layout and protocol ID values for TAD | nothing | **made up as an example - do not use** |
 
 ---
 
-## ✅ PROVEN FROM SOURCE CODE
+## 1. Read from the source
 
-### TAD Message Types (100% Real)
+### Message types
 
-**Source:** `MP-P2-TAD.NPL:328-338`
+`MP-P2-TAD.NPL:328-338`:
 
 ```npl
 SYMBOL EBUFF=7DUMM\0         % DUMMY-MESSAGE 0 (EMPTY BUFFER)
@@ -25,23 +37,19 @@ SYMBOL ERRSP=7ERRS\2         % ERROR-RESPONSE MESSAGE
 SYMBOL TREPS=7TREP\2         % TREPP STATUS MESSAGE
 ```
 
-**Additional message types found in RP-P2-TAD.NPL:**
-- `7BDAT` - Data message (line 508)
-- `7TMOD` - Terminal mode (line 509)
-- `7TTYP` - Terminal type (line 512)
-- `7DESC` - Define escape (line 518)
+In `RP-P2-TAD.NPL`:
+- `7BDAT` - data message (line 508)
+- `7TMOD` - terminal mode (line 509)
+- `7TTYP` - terminal type (line 512)
 - `78MOD` - 8-bit mode (line 515)
+- `7DESC` - define escape (line 518)
 - `7OPSV` - OPSYS version (line 524)
-- `7REJE` - Reject (line 527)
-- `7RFI` - Ready for input (RP-P2-TAD.NPL:1115)
+- `7REJE` - reject (line 527)
+- `7RFI` - ready for input (line 1115)
 
-**Evidence:** These are actual NPL SYMBOL declarations and code references.
+### Message header
 
----
-
-### TAD Message Format (100% Real)
-
-**Source:** `RP-P2-TAD.NPL:162-178` (`WRMHEAD` routine)
+`RP-P2-TAD.NPL:162-178` (`WRMHEAD`):
 
 ```npl
 WRMHEAD: A=:D; T:=TDTAFI; X:=TDTALA
@@ -56,18 +64,13 @@ WRMHEAD: A=:D; T:=TDTAFI; X:=TDTALA
          EXIT
 ```
 
-**Proven facts:**
-- If TDBTPT is odd, insert pad byte (0x00)
-- Message header is 2 bytes (message type + byte count)
-- TDBTPT and REMSIZ are updated after writing
+- If TDBTPT is odd, a pad byte (0x00) is put in.
+- The header is 2 bytes: message type and byte count.
+- TDBTPT and REMSIZ are moved on after the write.
 
-**Evidence:** Actual NPL source code for message header creation.
+### XMSG
 
----
-
-### XMSG Integration (100% Real)
-
-**Source:** `MP-P2-TAD.NPL:382-395` (`INIBDR` routine)
+`MP-P2-TAD.NPL:382-395` (`INIBDR`):
 
 ```npl
 INIBDR: CALL STADIWINDOW
@@ -83,19 +86,12 @@ INIBDR: CALL STADIWINDOW
         FI
 ```
 
-**Proven facts:**
-- TAD calls `XFOPN` to open a port
-- TAD calls `XFALM` to allocate message space
-- TAD calls `XFGET` to reserve buffers
-- TAD calls `XFSND` to send messages (line 404, 478, etc.)
+TAD opens a port with `XFOPN`, allocates message space with `XFALM`, reserves buffers with `XFGET` and sends with `XFSND`
+(lines 404, 478 and others).
 
-**Evidence:** Direct XMSG API calls in TAD source code.
+### Buffer pool
 
----
-
-### Buffer Pool Management (100% Real)
-
-**Source:** `RP-P2-TAD.NPL:44-56` (`GETPOOL`)
+`RP-P2-TAD.NPL:44-56` (`GETPOOL`):
 
 ```npl
 GETPOOL: *IOF
@@ -111,43 +107,30 @@ GETPOOL: *IOF
          EXITA
 ```
 
-**Proven facts:**
-- Buffer pool managed via POOLLI linked list
-- Buffers have BUFFID, TDTADD, TDBTPT, REMSIZ fields
-- Interrupt-off (IOF) used during pool access
+The pool is a linked list from POOLLI. A buffer has BUFFID, TDTADD, TDBTPT and REMSIZ. Interrupts are off (IOF) while the pool is changed.
 
-**Evidence:** Actual NPL source code for buffer management.
+### Fields of the input datafield
 
----
-
-### Datafield Structure (100% Real)
-
-**Source:** Various references throughout TAD source
-
-**Proven fields in input datafield:**
-- `BUFFID` - Buffer ID
-- `TDTADD` (TDTAFI:TDTALA) - Buffer address
-- `TDBTPT` - Byte pointer
-- `REMSIZ` - Remaining size
-- `CURMES` - Current message type
-- `REMBYT` - Remaining bytes in message
+- `BUFFID` - buffer ID
+- `TDTADD` (TDTAFI:TDTALA) - buffer address
+- `TDBTPT` - byte pointer
+- `REMSIZ` - remaining size
+- `CURMES` - current message type
+- `REMBYT` - remaining bytes in message
 - `PORTNO` - XMSG port number
-- `PARTNER` - Partner port address
-- `DFLAG` - Datafield flags
-- `FLAGB` - Additional flags
-- `CESCP` - Escape character
-- `CTTYP` - Terminal type
-- `OSVTPN` - OS version + TAD protocol
-
-**Evidence:** Field names used throughout TAD source code.
+- `PARTNER` - partner port address
+- `DFLAG` - datafield flags
+- `FLAGB` - more flags
+- `CESCP` - escape character
+- `CTTYP` - terminal type
+- `OSVTPN` - OS version and TAD protocol
 
 ---
 
-## ⚠️ INFERRED FROM STANDARDS AND TRACES
+## 2. Inferred
 
-### X.25 Packet Format (Inferred)
+**X.25 packets.** The packet layout in [TAD-HDLC-Encapsulation.md](TAD-HDLC-Encapsulation.md) is the one of the X.25 standard:
 
-**What I documented:**
 ```
 ┌──────┬──────┬────────┬──────────┬───────────┬──────────┐
 │ GFI  │ LCN  │ Packet │  Called  │  Calling  │   CUD    │
@@ -155,18 +138,17 @@ GETPOOL: *IOF
 └──────┴──────┴────────┴──────────┴───────────┴──────────┘
 ```
 
-**Evidence:**
-- X.25 is a real ITU-T standard (this format is correct for X.25)
-- PAD_Connection_Analysis.md shows X.25-like frames
-- **BUT:** I did NOT find SINTRAN source code that parses/creates X.25 packets
+No SINTRAN source that makes or reads X.25 packets was found. That TAD uses such packets is an inference.
 
-**Status:** Reasonable inference based on X.25 standard, but **not proven from source**.
+**HDLC.** The frame (flag, address, control, packet, FCS, flag) is the standard one and is seen in captured frames. TAD calls XMSG, and XMSG uses HDLC
+links between systems; the TAD source itself says nothing about HDLC.
 
 ---
 
-### CUD (Call User Data) Format (Speculative)
+## 3. Guessed: the Call User Data field
 
-**What I documented:**
+[TAD-X25-CUD-Specification.md](TAD-X25-CUD-Specification.md) gives this layout:
+
 ```
 Protocol ID: 0x01 0x02 0x00 0x00 (TAD)
 Service Type: 0x00 (Interactive)
@@ -174,198 +156,16 @@ Terminal Type: 0x0100 (Generic)
 Options: 0x40 (Remote echo)
 ```
 
-**Evidence:**
-- X.25 standard says CUD field exists (this is real)
-- PAD_Connection_Analysis.md shows bytes `04 00 DA 10` and `04 00 DA 14`
-- **BUT:** I do NOT know what those bytes mean
-- **I INVENTED the Protocol ID format** without source code backing
-
-**Status:** **Speculative** - X.25 CUD exists, but the specific TAD format is **not proven**.
+X.25 does have a CUD field, but these values have no source behind them. Captured PAD frames hold the bytes `04 00 DA 10` and `04 00 DA 14`; what
+they mean is not known. Do not build on the CUD values.
 
 ---
 
-### HDLC Encapsulation (Mostly Real)
+## 4. Not known from the source
 
-**What I documented:**
-```
-HDLC Frame: [Flag, Address, Control, X.25 Packet, FCS, Flag]
-```
+1. How XMSG maps to X.25 packets, if it does at all for TAD.
+2. What a CUD field for TAD holds, and whether the TAD version in `OSVTPN` has any part in it.
+3. How a receiver tells TAD, routing and PAD traffic apart at the X.25 level. Captures show different frame formats.
 
-**Evidence:**
-- HDLC format is correct (standard protocol)
-- Extensive HDLC analysis in `hdlc-analysis/` directory
-- Actual frame traces show HDLC structure
-- **Connection:** TAD uses XMSG, which uses HDLC for transport
-
-**Status:** HDLC format is real, connection to TAD is **inferred** (no source code showing explicit TAD→HDLC mapping).
-
----
-
-## 🔍 WHAT WE DON'T KNOW FROM SOURCE
-
-### Missing Information
-
-1. **How XMSG maps to X.25 packets**
-   - XMSG API exists (proven)
-   - X.25 packets exist in traces (proven)
-   - **Mapping between them:** Not found in TAD source
-
-2. **CUD field contents for TAD**
-   - CUD field exists in X.25 (standard)
-   - TAD has protocol info (OSVTPN field exists)
-   - **How TAD info goes into CUD:** Not found in source
-
-3. **X.25 layer implementation**
-   - TAD calls XMSG (proven)
-   - XMSG likely handles X.25 layer
-   - **X.25 implementation details:** Not in TAD source files
-
-4. **Protocol identification mechanism**
-   - Different protocols exist (TAD, routing, PAD)
-   - Traces show different frame formats
-   - **How receiver identifies protocol:** Not clear from TAD source
-
----
-
-## 📊 Evidence Quality Summary
-
-| Topic | Evidence Level | Source |
-|-------|----------------|--------|
-| TAD message types | ✅ 100% Proven | MP-P2-TAD.NPL:328-338 |
-| Message format (header) | ✅ 100% Proven | RP-P2-TAD.NPL:162-178 |
-| XMSG API calls | ✅ 100% Proven | MP-P2-TAD.NPL:384+ |
-| Buffer management | ✅ 100% Proven | RP-P2-TAD.NPL:44-56 |
-| Datafield structure | ✅ 100% Proven | Throughout TAD source |
-| Connection lifecycle | ✅ 100% Proven | MP-P2-TAD.NPL:382-409 |
-| HDLC frame format | ✅ 95% Proven | HDLC analysis + traces |
-| X.25 packet format | ⚠️ 70% Inferred | X.25 standard + traces |
-| TAD→X.25 mapping | ⚠️ 40% Speculative | Logical inference |
-| CUD format | ⚠️ 20% Speculative | **Invented by me** |
-| Protocol ID values | ⚠️ 10% Speculative | **Invented by me** |
-
----
-
-## 🎯 What You Can Trust
-
-### For Emulating TAD Protocol:
-
-**Definitely use:**
-1. TAD message types and formats (proven from source)
-2. XMSG API pattern (proven from source)
-3. Buffer management structure (proven from source)
-4. Message header format with pad bytes (proven from source)
-5. Datafield structure and flags (proven from source)
-
-**Use with caution:**
-1. X.25 packet structure (standard format, but TAD usage not proven)
-2. HDLC encapsulation (correct format, but details inferred)
-
-**Do NOT rely on:**
-1. CUD Protocol ID format (I made this up)
-2. Specific CUD field layout (I made this up)
-3. Protocol identification values (I made this up)
-
----
-
-## 🔧 What To Do For Real Implementation
-
-### Option 1: Use XMSG Abstraction
-
-**Don't worry about X.25/HDLC details:**
-```
-Your Code → XMSG API → [Black Box] → Network
-```
-
-Implement XMSG-level API and let SINTRAN's XMSG layer handle X.25/HDLC.
-
-### Option 2: Analyze XMSG Source Code
-
-**Find the missing link:**
-- Locate XMSG implementation files
-- Find how XMSG creates X.25 packets
-- Discover actual CUD format used
-
-**Likely files to search:**
-- `*XMSG*.NPL` - XMSG implementation
-- `*X25*.NPL` - X.25 layer
-- `*PAD*.NPL` - PAD implementation
-
-### Option 3: Network Capture Analysis
-
-**Capture real SINTRAN TAD connection:**
-- Set up two SINTRAN systems
-- Establish TAD connection
-- Capture network traffic
-- Analyze actual X.25 Call Request packet
-- Extract real CUD format
-
----
-
-## 📝 Corrections to My Documentation
-
-### Documents to Update/Qualify
-
-**TAD-X25-CUD-Specification.md:**
-- Mark as "**SPECULATIVE**" - not from source code
-- Useful as a starting point but not authoritative
-- CUD format is an educated guess, not proven
-
-**TAD-HDLC-Encapsulation.md:**
-- HDLC format: ✅ Correct
-- X.25 format: ✅ Correct (standard)
-- TAD→X.25 mapping: ⚠️ Inferred
-- CUD contents: ❌ Speculative
-
-**All other TAD documents:**
-- TAD-Protocol-Analysis.md: ✅ Accurate (from source)
-- TAD-Message-Formats.md: ✅ Accurate (from source)
-- TAD-Protocol-Flows.md: ✅ Accurate (from source)
-- TAD-Analysis-Summary.md: ✅ Accurate (from source)
-
----
-
-## 🎓 Lessons Learned
-
-### What I Did Right
-1. Thoroughly analyzed TAD NPL source code
-2. Extracted real message types and formats
-3. Documented proven APIs and structures
-4. Created accurate flow diagrams
-
-### What I Did Wrong
-1. **Invented X.25 CUD format** without source code proof
-2. **Assumed protocol ID values** without evidence
-3. **Did not clearly distinguish** proven vs. inferred information
-4. **Presented speculation as fact** in some documents
-
-### How to Fix
-1. Clearly label speculative content
-2. Search for XMSG/X.25 source code
-3. Capture real network traffic for validation
-4. Update documents with evidence levels
-
----
-
-## ✅ Summary
-
-**You can trust:**
-- TAD message protocol (application layer)
-- XMSG API usage pattern
-- Buffer and datafield structures
-- Message processing flow
-
-**Be skeptical of:**
-- X.25 CUD field contents (I guessed)
-- Protocol ID values (I invented)
-- Exact X.25 packet format for TAD (inferred)
-
-**To get the truth:**
-- Analyze XMSG source code
-- Capture real SINTRAN TAD traffic
-- Or: Just implement at XMSG API level and ignore lower layers
-
----
-
-**Document Path:** `Source Code\Sintran L\NPL\TAD-Evidence-vs-Inference.md`
-
-**Author's Note:** I apologize for not clearly separating proven facts from reasonable inferences. The TAD protocol itself is real and well-documented from source code. The X.25/CUD layer is where I made educated guesses that should be validated against actual implementation or network captures.
+An implementation can avoid these questions by working at the level of the XMSG calls. To settle them takes a capture of a real X.25 Call Request for
+a TAD connection, or the X.25 source.

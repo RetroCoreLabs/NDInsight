@@ -14,13 +14,15 @@ TAD (Terminal Access Device) protocol documentation, analyzing communication pro
 
 | Document | Purpose | Description |
 |----------|---------|-------------|
-| [TAD-Analysis-Summary.md](TAD-Analysis-Summary.md) | Overview | Summary of TAD protocol analysis |
+| [TAD-Analysis-Summary.md](TAD-Analysis-Summary.md) | Overview | Short overview: messages, buffers, connection, break and echo, flow control, errors |
 | [TAD-Protocol-Analysis.md](TAD-Protocol-Analysis.md) | Protocol Details | Complete protocol analysis |
 | [TAD-Message-Formats.md](TAD-Message-Formats.md) | Message Structure | TAD message formats |
 | [TAD-Protocol-Flows.md](TAD-Protocol-Flows.md) | Flow Diagrams | Protocol flow sequences |
 | [TAD-HDLC-Encapsulation.md](TAD-HDLC-Encapsulation.md) | HDLC Layer | How TAD uses HDLC |
 | [TAD-X25-CUD-Specification.md](TAD-X25-CUD-Specification.md) | X.25 Details | X.25 Call User Data |
-| [TAD-Evidence-vs-Inference.md](TAD-Evidence-vs-Inference.md) | Analysis Notes | What's verified vs. inferred |
+| [TAD-Evidence-vs-Inference.md](TAD-Evidence-vs-Inference.md) | How sure it is | What rests on SINTRAN source, what on standards, and what is a guess |
+| [TADADM-CARVE.md](TADADM-CARVE.md) | TADADM | How the TAD administrator takes a `CONNECT-TO`, finds a TAD and answers, read from its code |
+| [REMOTE-LOGIN-UNKNOWNS-PLAN.md](REMOTE-LOGIN-UNKNOWNS-PLAN.md) | Remote logins | Where the 7PASS value comes from, the telnet mailbox words, the telnet buffer sizes, and what is not known |
 
 ---
 
@@ -104,7 +106,7 @@ TAD documentation is based on:
 - ✅ Message format analysis
 - ⚠️ Some specifications inferred from behavior
 
-**See:** [TAD-Evidence-vs-Inference.md](TAD-Evidence-vs-Inference.md) for what's verified vs. inferred.
+**See:** [TAD-Evidence-vs-Inference.md](TAD-Evidence-vs-Inference.md) for what rests on source and what is a guess.
 
 ---
 
@@ -127,22 +129,14 @@ TAD documentation is based on:
 
 ---
 
-## Remote logins (2026-12-07)
+## Remote logins
 
 - [TADADM-CARVE.md](TADADM-CARVE.md) - how TADADM hands out TADs for `CONNECT-TO`: the 7CORQ connect
   request (9-byte short form, 18-byte full form), the 7CORS accept and refusal codes, and where the
   7PASS value comes from.
 - Telnet does NOT use a TAD: it uses an MTAD terminal fed through a shared-memory mailbox - see
   [../Network/COSMOS-XMSG-VS-TCPIP-ON-ETHERNET.md](../Network/COSMOS-XMSG-VS-TCPIP-ON-ETHERNET.md) item 10.
-- C# reference: RetroIO `RetroIO.Protocols.Xmsg.Node/src/Tad/TadOp.cs` and `MtadMailbox.cs`.
-
-## Version History
-
-| Date | Version | Changes |
-|------|---------|---------|
-| 2025-10-17 | 1.0 | Initial TAD protocol documentation structure |
 
 ---
 
 **Parent:** [../README.md](../README.md) - SINTRAN Documentation
-

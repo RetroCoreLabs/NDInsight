@@ -282,23 +282,15 @@ The SCSI side is also documented in
 CAPACITY geometry, READ(6)/READ(10), the `SUSI1/2/3` shift math, `SCDTS` status
 translation).
 
-> **Why the SCSI mount failed - RESOLVED, VERIFIED LIVE 2026-07-14:** the wire's
+> **A SCSI mount that stops with 243B before block 0 is read.** The
 > last-block READ(6) is a **function-42 control-record read** (disk init), a
-> *separate* operation that completes before `CHDSI` reads page 0. The page-0 read
-> was then **never enqueued** (SCWAQ empty => `RCBLO`'s `JPL I ,B 10` for block 0
-> never executed), and the mount took an error return with no I/O ("silence").
-> **The root cause was NOT in SINTRAN**: it was a RetroCore ND-100 CPU-emulation
-> bug in the `RDIV` (141600) opcode. On overflow `RDIV` early-returned without
-> writing its A/D result registers, so the mount's geometry-check division
-> `(UHLIM/2)/divisor` (divisor=1, quotient 61036 overflows) read a **zero quotient**
-> at `SKP IF DD EQL 0` and aborted with error **243B before block 0 was read**.
-> Fixed by always writing A/D on overflow; `@ENTER-DIRECTORY,,DISC-SCSI-1,0` now
-> mounts and `@DIR` shows `PACK-ONE ... OUT OF 61036 PAGES` (= UHLIM/2, the quotient
-> RDIV now writes). This matches the RCBLO carve's structural conclusion - an early
-> exit before any page-0 transfer was dispatched (SCWAQ empty). Which routine holds
-> the faulting `(UHLIM/2)/divisor` division was not pinned to a carved address and
-> did not need to be. The factor-2 page/block hypothesis is REFUTED as the cause (it
-> would corrupt a read, not remove it). Full analysis:
+> *separate* operation that completes before `CHDSI` reads page 0. Before page 0, SINTRAN
+> divides the disc size: `(UHLIM/2)/divisor` with the instruction `RDIV` (141600, at 037457B and 037463B in
+> `006-S3FS`). With divisor 1 and a quotient of 61036 the division overflows, and the code uses
+> the quotient all the same: if it is 0, the mount ends with **243B** and no page-0 read is
+> sent (SCWAQ stays empty). So `RDIV` must write A and D also on overflow. With that, `@ENTER-DIRECTORY,,DISC-SCSI-1,0`
+> mounts and `@DIR` shows `PACK-ONE ... OUT OF 61036 PAGES` (= UHLIM/2), seen on the RetroCore emulator.
+> More: [`../DEBUG-scsi-enter-directory.md`](../DEBUG-scsi-enter-directory.md) and
 > [`RCBLO/README.md`](../../../tools/sintran-segment-carver/versions/L-VSX-500/re/kernel-carving/RCBLO/README.md).
 
 ### 4.3 The contract a disk-controller emulator must satisfy
@@ -469,11 +461,9 @@ Meanings are from the file-system error table `D.2.1`
 | 224B | Incompatible device sizes | mass-storage geometry mismatch | INFERRED - see DEBUG doc sec 2 |
 | 252B | Not a multiple of hardware block size | geometry / block-size mismatch | INFERRED - see DEBUG doc sec 4 |
 
-**243B "Approaching end of accounting file" is a red herring** - it is set *only*
-by the RT-accounting collector at logout and has **no code path** from
-`ENTER-DIRECTORY` / `CHDSI` / the mass-storage layer. A mount that appears to print
-243B is either an unrelated logout event or an error-string mis-mapping in the
-emulator. Full proof: [`../DEBUG-scsi-enter-directory.md`](../DEBUG-scsi-enter-directory.md) sec 1.
+**243B "Approaching end of accounting file"** has nothing to do with accounting here: on a SCSI disc the size check at
+037445B-037472B gives it when its division has the quotient 0 (`LDA 71` at 037471B, the word 037562B = 000243).
+The bytes: [`../DEBUG-scsi-enter-directory.md`](../DEBUG-scsi-enter-directory.md) sec 1.
 
 Note the file-system error table `D.2.1` tops out at 200B; the 2xxB codes above
 (224B/232B/252B) are mass-storage / SCSI-layer codes translated by `SCDTS`, not

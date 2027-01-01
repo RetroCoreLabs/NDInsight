@@ -7,7 +7,7 @@ Full path: `tools\boot-floppy\MSTYP-SWTYP-BRIDGE.md`
 were each decoded separately. This document is the *bridge* between them.
 
 **Scope / method.** Everything here is derived from binaries and carved system
-data: the MACM binary `D:\ND\BPUN\MACM-1718L.BPUN` (in Ghidra), the carved
+data: the MACM binary `BPUN\MACM-1718L.BPUN` (in Ghidra), the carved
 kernel segments and resident data under
 `tools\sintran-segment-carver\versions\{K,L,M}-VSX-500\`,
 the recovered NPL source and symbol tables under
@@ -419,9 +419,9 @@ either list for MACM-1718L. **[VERIFIED in the manuals.]**
 
 ## 10. Provenance
 
-* MACM binary + Ghidra facts (this session, re-verified):
-  `D:\ND\BPUN\MACM-1718L.BPUN` — table `ram:9483` (hexdump), remap `ram:9524-9528`,
-  FIXED bits `ram:951c-9523` (all quoted above, read-only; nothing modified).
+* MACM binary, read in Ghidra:
+  `BPUN\MACM-1718L.BPUN` — table `ram:9483` (hexdump), remap `ram:9524-9528`,
+  FIXED bits `ram:951c-9523` (all quoted above).
 * MACM side, prior byte-verified analysis:
   `tools\boot-floppy\MACM-DIALOGUE.md` §2.2, §6.
 * Kernel side, prior byte-verified carve:
@@ -437,8 +437,5 @@ either list for MACM-1718L. **[VERIFIED in the manuals.]**
   (`:128` F=MSTYP, `:132-143` mark-gated G/FR, `:182` )9BYTT).
 * "Drum/NCR/CDC/Large" claim sources: `…\tools\boot-floppy\device-geometry.md`,
   `device-geometry.json`, `README.md`.
-* Join/derivation tool written for this analysis:
+* Program that makes the join:
   `tools\boot-floppy\tools\mstyp_swtyp_join.py`.
-
-Nothing under `D:\ND\` or any carved binary was modified. In Ghidra only reads
-were performed this session. This document was the only file written.

@@ -25,9 +25,6 @@ Companion artefacts produced with this document:
 | `tools\boot-floppy\tools\extract_disc_boot.py` | blob decoder + read-only page-0 scanner |
 | `tools\boot-floppy\tools\make_disc_boot_docs.py` | regenerates the `.bin`/`.md` pairs above |
 
-All disk images were opened **read-only** (`open(path, "rb").read(2048)`); no
-file under `D:\ND\` was modified.
-
 ---
 
 ## 1. The four RetroFS blobs, decoded
@@ -65,9 +62,9 @@ machine:
 
 | blob | byte-identical real images (read-only) |
 |---|---|
-| `Smd` | `D:\ND\HDD\BIGDISK0-K.IMG`, `D:\ND\HDD\BIGDISK0-K2.IMG`, `D:\ND\img-backup\BIGDISK0-K.IMG`, `D:\ND\cv\BIGDISK0-K.IMG` |
-| `Winchester` | `D:\ND\HDD\1325.img`, `D:\ND\c3\1325.img`, `D:\ND\img-backup\1325.img`, `D:\ND\HDD\c3_2024_1.img` (and `_2`,`_5`,`_6`,`_7`), `D:\ND\HDD\disk-dump-1k.img`, `D:\ND\c3\2024\c3-recovered.img` |
-| `Scsi` | `D:\ND\HDD\scsi-1.img`, `D:\ND\HDD\disk.image`, `D:\ND\HDD\MacDisk.img`, `D:\ND\HDD\test.IMG`, `D:\ND\img-backup\scsi-k.img` |
+| `Smd` | `HDD\BIGDISK0-K.IMG`, `HDD\BIGDISK0-K2.IMG`, `img-backup\BIGDISK0-K.IMG`, `cv\BIGDISK0-K.IMG` |
+| `Winchester` | `HDD\1325.img`, `c3\1325.img`, `img-backup\1325.img`, `HDD\c3_2024_1.img` (and `_2`,`_5`,`_6`,`_7`), `HDD\disk-dump-1k.img`, `c3\2024\c3-recovered.img` |
+| `Scsi` | `HDD\scsi-1.img`, `HDD\disk.image`, `HDD\MacDisk.img`, `HDD\test.IMG`, `img-backup\scsi-k.img` |
 
 These are real boot bytes for SMD, Winchester and SCSI, disassembled here.
 
@@ -402,30 +399,30 @@ hard-coded offset.
 ## 6. Cross-check against every other installed pack on this machine
 
 `extract_disc_boot.py scan` was run read-only over every `*.img/*.IMG/*.image`
-larger than 2 MB under `D:\ND\`. Distinct hard-disk boot sectors found
+larger than 2 MB in a private collection. Distinct hard-disk boot sectors found
 (SHA-256 prefix of bytes 0..1999):
 
 | sha8 | class word | controller evidence | geometry (sec/tr, sec/cyl, cyl, cyl2) | example image |
 |---|---|---|---|---|
-| `296ed770` | 1 | `IOX 154x` | 18, 90, 822, 821 | `D:\ND\HDD\BIGDISK0-K.IMG` **(= RetroFS `Smd`)** |
-| `ec962fc2` | 1 | `IOX 154x` | 18, 90, 822, 821 | `D:\ND\HDD\BIGDISK0-L.IMG` |
-| `86e648bd` | (different layout) | `IOX 154x` | 18, 90, 822, 821 | `D:\ND\HDD\BIGDISK0-M.IMG` |
-| `059ac510` | 1 | `IOX 154x` | 18, 90, 822, 821 | `D:\ND\HDD\BIGDISK0.IMG` |
-| `80ba323f` | 1 | `IOX 154x` | 18, 90, 822, 821 | `D:\ND\HDD\c3-k-bd-clean.img` |
-| `21382ad9` | - | `IOX 154x` | - | `D:\ND\HDD\a.IMG` |
-| `57e23513` | - | `IOX 154x` | - | `D:\ND\moved\BIGDISK0-L.IMG` |
-| `1da707c1` | 0 | `IOX 0300,0302,0303,0305,030x` + `IOX 0004` | none found | `D:\ND\HDD\BIGDISK0-H.IMG` |
-| `0ab983b4` | 2 | `IOX 050x` + `IOXT` | 9, 72, 1021, 1011 | `D:\ND\HDD\1325.img` **(= RetroFS `Winchester`)** |
-| `e2da6491` | (different layout) | `IOX 050x`, no `IOXT` | 9, 72, 1021, 1011 | `D:\ND\HDD\HD0.IMG` |
-| `05afdb0f` | 2 | `IOX 050x` + `IOXT` | 9, 72, 1021, 1011 | `D:\ND\HDD\WD0.img` |
-| `d9df77b6` | - | `IOX 050x`, no `IOXT` | - | `D:\ND\c3\Tingo-HDD\try2\tingo_micropolis_1325.img` |
-| `c6f30aba`, `8329440e` | - | `IOX 050x` + `IOXT` | - | `D:\ND\HDD\disk-dump.img`, `disk-dump-2k.img` |
-| `d90b55c5` | 3 | `IOXT` only | all zero | `D:\ND\HDD\scsi-1.img` **(= RetroFS `Scsi`)** |
-| `47f5dc0d` | 3 | `IOXT` only | all zero | `D:\ND\HDD\HD00_imaged.img` |
-| `70c3d994` | 3 | `IOXT` only | all zero | `D:\ND\HDD\scsi-k.img`, `tor-disk.img` |
-| `9411182f` | 3 | `IOXT` only | all zero | `D:\ND\SI1.img` |
-| `a47ce5c4` | (different layout) | `IOXT` only | all zero | `D:\ND\HDD\sintran_iii_m05_st31200n.image` |
-| `726d55d5`, `fcab334d`, `ddc530b5`, `f50f5e50` | - | `IOX 0303/0305` (console) + `IOX 154x` | - | the `D:\ND\bsd\BSD_*.IMG` family -- BSD, not SINTRAN |
+| `296ed770` | 1 | `IOX 154x` | 18, 90, 822, 821 | `HDD\BIGDISK0-K.IMG` **(= RetroFS `Smd`)** |
+| `ec962fc2` | 1 | `IOX 154x` | 18, 90, 822, 821 | `HDD\BIGDISK0-L.IMG` |
+| `86e648bd` | (different layout) | `IOX 154x` | 18, 90, 822, 821 | `HDD\BIGDISK0-M.IMG` |
+| `059ac510` | 1 | `IOX 154x` | 18, 90, 822, 821 | `HDD\BIGDISK0.IMG` |
+| `80ba323f` | 1 | `IOX 154x` | 18, 90, 822, 821 | `HDD\c3-k-bd-clean.img` |
+| `21382ad9` | - | `IOX 154x` | - | `HDD\a.IMG` |
+| `57e23513` | - | `IOX 154x` | - | `moved\BIGDISK0-L.IMG` |
+| `1da707c1` | 0 | `IOX 0300,0302,0303,0305,030x` + `IOX 0004` | none found | `HDD\BIGDISK0-H.IMG` |
+| `0ab983b4` | 2 | `IOX 050x` + `IOXT` | 9, 72, 1021, 1011 | `HDD\1325.img` **(= RetroFS `Winchester`)** |
+| `e2da6491` | (different layout) | `IOX 050x`, no `IOXT` | 9, 72, 1021, 1011 | `HDD\HD0.IMG` |
+| `05afdb0f` | 2 | `IOX 050x` + `IOXT` | 9, 72, 1021, 1011 | `HDD\WD0.img` |
+| `d9df77b6` | - | `IOX 050x`, no `IOXT` | - | `c3\Tingo-HDD\try2\tingo_micropolis_1325.img` |
+| `c6f30aba`, `8329440e` | - | `IOX 050x` + `IOXT` | - | `HDD\disk-dump.img`, `disk-dump-2k.img` |
+| `d90b55c5` | 3 | `IOXT` only | all zero | `HDD\scsi-1.img` **(= RetroFS `Scsi`)** |
+| `47f5dc0d` | 3 | `IOXT` only | all zero | `HDD\HD00_imaged.img` |
+| `70c3d994` | 3 | `IOXT` only | all zero | `HDD\scsi-k.img`, `tor-disk.img` |
+| `9411182f` | 3 | `IOXT` only | all zero | `SI1.img` |
+| `a47ce5c4` | (different layout) | `IOXT` only | all zero | `HDD\sintran_iii_m05_st31200n.image` |
+| `726d55d5`, `fcab334d`, `ddc530b5`, `f50f5e50` | - | `IOX 0303/0305` (console) + `IOX 154x` | - | the `bsd\BSD_*.IMG` family -- BSD, not SINTRAN |
 
 **[VERIFIED]** notes on that table:
 
@@ -439,7 +436,7 @@ larger than 2 MB under `D:\ND\`. Distinct hard-disk boot sectors found
   controller family not represented in the RetroFS blob set. **I did not
   identify which controller that is**, and no `0o1000`-anchored geometry block
   was found in it.
-* `D:\ND\HDD\WD-L.IMG` and `D:\ND\img-backup\WD-L.IMG` start with `076110`, not
+* `HDD\WD-L.IMG` and `img-backup\WD-L.IMG` start with `076110`, not
   `PIOF`/`IOF` -- **not bootable page 0** by the firmware contract in §2.
 * The Sun-2 / SunOS images (`sun2-*.img`, `micropolis1355-sun2-*.img`) and
   `ide-disk-2.img` are not ND boot sectors and were excluded.
@@ -560,10 +557,10 @@ Recorded so nobody mistakes silence for a finished answer.
 python tools\boot-floppy\tools\extract_disc_boot.py blobs <outdir>
 
 # summarise page 0 of a real image (read-only)
-python ...\tools\extract_disc_boot.py image D:\ND\HDD\1325.img
+python ...\tools\extract_disc_boot.py image HDD\1325.img
 
 # one-line scan over many images
-python ...\tools\extract_disc_boot.py scan D:\ND\HDD\*.img
+python ...\tools\extract_disc_boot.py scan HDD\*.img
 
 # disassemble a body at its runtime address
 python ...\tools\nd100_disasm.py boot-sectors\installed-smd-296ed770.bin \

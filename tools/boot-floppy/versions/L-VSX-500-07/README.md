@@ -12,15 +12,15 @@ explicitly.
 
 | volume | image | files |
 |---|---|---|
-| `250305L07-XX-01D` | `D:\ND\S\VSXL1.IMG` | `MACM-1718L:BPUN` (40,039 B), `SINTRAN-L-1:DATA` (1,095,538 B) |
-| `250305L07-XX-02D` | `D:\ND\S\VSXL2.IMG` | `SINTRAN-L-2:DATA` (549,938 B) |
-| `250305L07-XX-03D` | `D:\ND\S\VSXL3.IMG` | 15 files: assemblers + symbol tables |
+| `250305L07-XX-01D` | `S\VSXL1.IMG` | `MACM-1718L:BPUN` (40,039 B), `SINTRAN-L-1:DATA` (1,095,538 B) |
+| `250305L07-XX-02D` | `S\VSXL2.IMG` | `SINTRAN-L-2:DATA` (549,938 B) |
+| `250305L07-XX-03D` | `S\VSXL3.IMG` | 15 files: assemblers + symbol tables |
 
 All 8″ DS/DD, 1,261,568 bytes (77 × 8 × 1024 × 2), 616 pages, single user
 `SYSTEM`. Diskettes 1–2 dated **1988-07-08**, diskette 3 **1988-12-16**.
 
 A duplicate of diskette 3 exists at
-`D:\ND\S\Test-microprogram\test\VSXL3.IMG`.
+`S\Test-microprogram\test\VSXL3.IMG`.
 
 ### Diskette 3 in full
 
@@ -42,7 +42,7 @@ Companion sets for this version: `210373L03-XX-01D` (XMSG L03) and
 |---|---|
 | `inputs/distribution-layout-params.txt` | the verbatim 7,457-byte MACM header from `SINTRAN-L-1:DATA` — patching procedure, macro legend, and the `NAME=page` layout parameters |
 | `inputs/distribution-layout-params.json` | the same, parsed: 34 parameters with page/madr values, plus the 21-entry macro→area legend |
-| `carve-crosscheck.md` | **the findings** — what this confirms, corrects and leaves open in `segment-facts.json` |
+| `carve-crosscheck.md` | what this confirms, corrects and leaves open in `segment-facts.json` |
 
 ## The two tools for this distribution
 
@@ -65,9 +65,9 @@ is ignored.
 
 Why it is worth having: that header is a **third, independent witness** to
 the segment page map — neither the live `LIST-SEGMENT` dump nor the OCR'd
-release-manual §8.3. It is what confirmed 28 of 32 layout parameters against
-carved `madr` values and let 30 segments rated `medium` *only* because of OCR
-damage be promoted to `high`. See [`carve-crosscheck.md`](carve-crosscheck.md).
+release-manual §8.3. It confirms 28 of 32 layout parameters against
+carved `madr` values, and 30 segments rated `medium` *only* because of OCR
+damage in the manual. See [`carve-crosscheck.md`](carve-crosscheck.md).
 
 One non-obvious rule it implements: in an expression such as `300-2`, the
 leading additive terms are the **page address** and a trailing `-N` is a
@@ -80,7 +80,7 @@ python tools\boot-floppy\tools\extract_layout_params.py ^
        tools\boot-floppy\versions\L-VSX-500-07\inputs
 ```
 
-Verified 2026-07-25: reproduces both committed files byte-for-byte in
+It reproduces both committed files byte-for-byte in
 content (7,457-byte header, 34 parameters, 21 legend entries); the only
 difference is line endings — CRLF in the repository, LF from the script.
 
@@ -90,7 +90,7 @@ Read-only; prints, writes nothing. It parses each BPUN tape into **the
 program it actually loads** (skips the NUL leader, finds `!`, reads the
 big-endian base and word count, then the words and the trailing checksum)
 and reports base, length, span and checksum validity for the floppy's
-`MACM-1718L:BPUN` against the standalone `D:\ND\BPUN\MACM-1718L.BPUN`. It
+`MACM-1718L:BPUN` against the standalone `BPUN\MACM-1718L.BPUN`. It
 word-diffs them only when base and length match.
 
 Why it is worth having: **every Ghidra finding in
@@ -100,7 +100,7 @@ standalone binary**, and ND shipped a different build. `MACM-DIALOGUE.md`
 open question 7 records this and says the floppy copy "was **not** examined".
 This is the tool for it.
 
-Measured 2026-07-25:
+Measured:
 
 | copy | base | words | span | checksum |
 |---|---|---|---|---|
@@ -117,7 +117,7 @@ constraint on whether an address-specific finding carries over. Which side
 the MSTYP tables fall on is **still open** — this script does not resolve it.
 
 Large binaries are **not** copied in. `SINTRAN-L-1:DATA` is 1.05 MB and the
-floppy images are 1.2 MB each; they stay at their `D:\ND\S\` paths and are
+floppy images are 1.2 MB each; they stay at their `S\` paths and are
 extracted on demand.
 
 **Do not add `-p` here.** `VSXL1.IMG` holds `MACM-1718L:BPUN` and
@@ -126,18 +126,17 @@ extracted on demand.
 `:PATC`).
 
 ```
-ndtool -x -o D:\ND\extract\VSXL1 D:\ND\S\VSXL1.IMG
-ndtool -x -o D:\ND\extract\VSXL3 D:\ND\S\VSXL3.IMG
+ndtool -x -o VSXL1 S\VSXL1.IMG
+ndtool -x -o VSXL3 S\VSXL3.IMG
 ```
 
 ## Findings in one line each
 
 - **28 of 32** layout parameters match carved `madr` values exactly.
-- Segment **61**'s description is a copy-paste of segment 60's — the floppy
-  shows it is XMSG **XROUT**, not the kernel.
+- Segment **61** is XMSG **XROUT**, not the kernel (that is segment 60).
 - **30** segments marked `medium` confidence only because of OCR damage in
-  the manual can be promoted to `high` — this is a third, non-OCR witness.
+  the manual are confirmed — this is a third, non-OCR witness.
 - One symbol-table corruption in the repo: `ENT0-011302` → `ENT0=011302`.
-- One genuine open conflict (`PRD` vs `S3SDPIT`) — flagged, not "fixed".
+- One genuine open conflict (`PRD` vs `S3SDPIT`) — not settled.
 
 Details and evidence: [`carve-crosscheck.md`](carve-crosscheck.md).

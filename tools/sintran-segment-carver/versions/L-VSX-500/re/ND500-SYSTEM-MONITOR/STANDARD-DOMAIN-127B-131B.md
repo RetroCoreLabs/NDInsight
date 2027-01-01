@@ -1,7 +1,7 @@
 # MON 60B functions 127B (define standard domain) and 131B (delete standard domain): the ND-100 side
 
-Read 2026-12-25 in the NPL source `SINTRAN/NPL-SOURCE/NPL/5P-P2-MON60.NPL` (the MON 60 / N500M part). [V] = read
-in that source, [I] inferred, [OPEN] not known. That this source matches the L07 image word for word was NOT
+Read in the NPL source `SINTRAN/NPL-SOURCE/NPL/5P-P2-MON60.NPL` (the MON 60 / N500M part). [V] = read
+in that source, [I] inferred, [OPEN] not known. Whether this source matches the L07 image word for word was NOT
 checked against the carved bytes.
 
 ## What the ND-100 side does [V]
@@ -17,13 +17,13 @@ checked against the carved bytes.
 - 5NOPAR (034337) works out the process number and hands the function to the ND-500 system monitor [V, from the
   label's first line; the rest not read].
 
-## So, for MON lane low's two questions
+## Where the name rules and the answer are
 
 - **127B, the name field:** the 14-character rule, and what ends a name with no `'`, are **not on the ND-100 side**.
   They are in the ND-500 system monitor, which reads the 2048-byte block [I from the above]. Where the name lies
-  in the block and how long the field is can't be read here [OPEN]. The block layout is in the kernel-browser
-  STDNA records (segment 20B): names up to 20 bytes, records 23B words apart (see the instruction lane's helper).
-  That this is the same layout as the 127B input block is NOT VALIDATED.
+  in the block and how long the field is can't be read here [OPEN]. The kernel-browser
+  STDNA records (segment 20B) have names up to 20 bytes, in records 23B words apart; whether
+  the 127B input block has the same layout is not known.
 - **131B, found or not found:** the answer is made by the ND-500 monitor too. The ND-100 rules that apply [V]:
   - an error found on the ND-100 side goes through ERET (031357): A := the error code (saved in ZAREG), **P+1**;
   - a function the ND-100 side finishes itself goes through 5OKRET (035744): A := 0 and a **skip** (`MIN ZPREG`).
@@ -32,8 +32,5 @@ checked against the carved bytes.
 - [I] The text "ND-500(0) error: No such Standard Domain" is printed by the program that made the call, from the
   error code it got back. The ND-100 MON 60 code has no such text.
 
-## What would settle it
-
-A lane-2 debugger read is still needed for the exact A and the return point of 131B (found and not found), and for
-the 127B block. Or the carve of the ND-500 system monitor's own 127B/131B code, which is ND-500 code and not in
-this ND-100 listing.
+Also not known: the exact A and the return point of 131B (found and not found). Both lie in the ND-500 system
+monitor's own 127B/131B code, which is ND-500 code and not in this ND-100 listing.

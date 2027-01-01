@@ -13,9 +13,9 @@ with the source that would settle it). On-disk multi-byte values are **big-endia
 words** - this is a fact about the disk format itself, stated here so the hex
 decodes are reproducible.
 
-Sources: real disk `~/repos/nd100x/SMD0.IMG` (volume PACK-ONE) and
-`~/repos/nd100x/250305L07-XX-01D.IMG`; NDFS C library
-`~/repos/norskdata-ndfs/ndfs-c/` (`master_block.c`, `block_pointer.c`,
+Sources: real disc image `SMD0.IMG` (volume PACK-ONE) and
+floppy image `250305L07-XX-01D.IMG`; NDFS C library
+`norskdata-ndfs/ndfs-c/` (`master_block.c`, `block_pointer.c`,
 `types.h`); carved `006-S3FS` filesystem segment
 (`GMAIN`/`WDIRE`/`GDIRA`, see the [foundation README](../README.md#5-006-s3fs-filesystem-code-map)).
 
@@ -228,7 +228,7 @@ from FILSYS symbol names; full addresses in the
 The carved `244B-GetDirEntry` (GDIEN) worker calls `GDIRA`/`GNAMA` to build the
 24-word (42-byte) *directory entry* returned to callers. That in-memory entry is
 distinct from this 32-byte on-disk label; which fields overlap is tracked as
-**OPEN-Q2** in the [foundation README](../README.md#6-open-questions---what-each-later-phase-needs).
+**OPEN-Q2** in the [foundation README](../README.md#6-what-is-not-known).
 
 ---
 

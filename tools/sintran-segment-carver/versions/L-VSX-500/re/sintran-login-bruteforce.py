@@ -22,7 +22,7 @@
 # be unreachable IF that word's octal form contains a 0 or 7. Words whose octal
 # digits are all in 1..6 are always reachable.
 #
-# This is an operational reverse-engineering tool for Ronny's own lab machines,
+# This is an operational reverse-engineering tool for your own lab machines,
 # the terminal-side companion to sintran-passcrack.c / sintran-passdb.c (which
 # invert the fold offline once the stored word is known).
 

@@ -1,8 +1,7 @@
-# DELETE-USER-FILES in L07: where the Y/N answers come from
+# DELETE-USER-FILES in SINTRAN L07: where the Y/N answers come from
 
-Carve 2026-12-25 in `../006-S3FS.dis`, routine DEUFI 155466. Symbols from the L07 symbol lists. [V] read in the
-bytes, [I] inferred, [OPEN] not read. Why: NEW-SYSTEM sends `DELETE-USER-FILES FMAC:PROG Y Y Y Y Y Y Y Y` through
-317B, and probe M317D measures it on lane 2.
+Read in `../006-S3FS.dis`, routine DEUFI 155466. Symbols from the L07 symbol lists. [V] read in the
+bytes, [I] inferred, [OPEN] not read. Install jobs send lines such as `DELETE-USER-FILES FMAC:PROG Y Y Y Y Y Y Y Y`.
 
 ## Shared body [V]
 
@@ -16,7 +15,7 @@ DEUFI 155466, LIFIL 155476 (LIST-FILES) and FILST 155500 (FILE-STATISTICS) share
   - On a normal return, DEUFI reads a second parameter with CLPAR, T=3 (155542-155547). The prompt word points to
     the text "MANUAL CHECK? " [I]: the pointer is 044163, and the text appears there one byte in.
   - On a skip return, DEUFI goes straight to "check each file" (,B 174 = -2, 155554), with no question.
-  - Which users get which return is [OPEN], because TUSSY was not read to the end.
+  - Which users get which return: see TUSSY below.
 - The answer is compared with YES (symbol 010740) and NO (010742) using COMPS (155551, 155560):
   - YES: ,B 174 = -2, check each file.
   - NO: ,B 174 stays -1, which deletes every matching file with no question and no "FILE" line (156127-156132 jumps
@@ -40,25 +39,21 @@ DEUFI 155466, LIFIL 155476 (LIST-FILES) and FILST 155500 (FILE-STATISTICS) share
 4. NO: on to the next file (156657 with ,B 147 = 0, then 156051).
 5. Anything else: it reads the answer again (157140 goes back to 157121).
 
-## Prediction for M317D and NEW-SYSTEM
+## What `DELETE-USER-FILES FMAC:PROG Y Y Y ...` does
 
-- **`FMAC:PROG Y Y Y ...`:** the first Y answers MANUAL CHECK, if the caller is asked it. Each further Y deletes one
+- The first Y answers MANUAL CHECK, if the caller is asked it. Each further Y deletes one
   matching file, in the order the loop finds them. The loop runs by directory and object index (,B 155 and ,B 156)
   [V]. Whether that is the order of the file numbers is [I].
 - **More answers than files:** the extra ones are left unread, with no message [I].
 - **Fewer answers than files:** the next file asks at the terminal [I].
-- **M317D's earlier run:** `QQF:PROG Y Y Y` printed three FILE lines with no question seen. That fits only if the
-  first Y was not used for MANUAL CHECK, i.e. TUSSY skipped for SYSTEM, or if the third file was asked at the
-  terminal unseen.
-  - Lane-2 check: run `DELETE-USER-FILES QQX:PROG` with no answers at @ and record each prompt. Then do the same as
-    a user other than SYSTEM.
-- **Why the :TEMP file was not listed:** [OPEN]. The loop tests word 26 bit 15 (155762) and compares the name
-  (155772), but these tests were not decoded.
+- `QQF:PROG Y Y Y` run as SYSTEM printed three FILE lines with no question (nd100x emulator). That fits the
+  reading of TUSSY below.
+- Which files the loop passes over is [OPEN]. It tests word 26 bit 15 (155762) and compares the name
+  (155772); these tests were not decoded. A :TEMP file was seen left out.
 
-## TUSSY 053047: who is asked "MANUAL CHECK?" (added 2026-12-25)
+## TUSSY 053047: who is asked "MANUAL CHECK?"
 
 - [V] TUSSY calls GSYSI 055540. On success it compares GSYSI's answer (in T) with the word at CUSER (146274). If they are equal it takes the skip return (053061), so DEUFI asks no question and checks each file.
 - [V] If they differ, it calls GDIRA 030225 and tests bit 11 (`BSKP ZRO 130`) of word 0 of the entry GDIRA returns. Bit clear: skip return. Bit set: A=25B and a normal return, so DEUFI reads the "MANUAL CHECK?" answer.
 - [V] If GSYSI fails, A=147B or A=47B goes to the 053061 skip return. Any other error goes back through GDIRA (053064).
-- [I] GSYSI gives the user index of SYSTEM, so a caller logged in as SYSTEM gets no "MANUAL CHECK?" question. NOT VALIDATED: what GSYSI and the bit-11 word stand for.
-- Prediction for M317D as SYSTEM [I]: no MANUAL CHECK? question, and every file is asked about one at a time ("FILE nnn" and the name, then Y or N).
+- [I] GSYSI gives the user index of SYSTEM, so a caller logged in as SYSTEM gets no "MANUAL CHECK?" question, and every file is asked about one at a time ("FILE nnn" and the name, then Y or N). What the bit-11 word stands for is not known.

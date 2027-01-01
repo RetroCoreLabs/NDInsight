@@ -501,7 +501,7 @@ whole-segment disassembly
 `INQUI` at `062613B` (L07 `SYMBOL-2-LIST`, +376B revision offset, already
 established in `re\kernel-carving\SCSI-DISKLAYER-COMPLETE\README.md`).
 
-**INQUIRY, 8-byte allocation length [VERIFIED — full CDB build, re-carved 2026-08-02]:**
+**INQUIRY, 8-byte allocation length [VERIFIED — full CDB build]:**
 
 The whole sequence, from `065-S3SIPIT.asm`:
 
@@ -724,7 +724,7 @@ disassembly `re\segments-ref\006-S3FS\006-S3FS.asm`.
 * **The only size check [VERIFIED]** — `137563-137575`: 32-bit compare of
   `bit_start` against the declared page count; on failure `170500 SAA 100`
   (error code `100B`) and `124123 JMP` to the error return.
-* **NO MAXIMUM DISC SIZE IS ENFORCED IN `ALBIT` OR `CRDIR`.** [scope corrected 2026-08-02 - the exhaustive read covers those two routines (~370 words), not the kernel. A ceiling enforced by a caller, by `GSIZE`, by `DEFINE-MASS-STORAGE-UNIT` or on the disc-layout path would leave both looking exactly as read. Absence in two routines is not absence in SINTRAN.] An exhaustive read of `ALBIT`
+* **NO MAXIMUM DISC SIZE IS ENFORCED IN `ALBIT` OR `CRDIR`.** [This covers those two routines (~370 words), not the kernel. A ceiling enforced by a caller, by `GSIZE`, by `DEFINE-MASS-STORAGE-UNIT` or on the disc-layout path would leave both looking exactly as read. Absence in two routines is not absence in SINTRAN.] An exhaustive read of `ALBIT`
   (`137500B..137730B`) and `CRDIR` (`136741B..137477B`) finds no comparison of
   the page count against any ceiling constant. **[VERIFIED by exhaustive read]**
   The only implicit ceiling is structural: the bitmap-page count is kept in the
@@ -807,8 +807,7 @@ Version deltas: K has **no** `RESERVE-DEVICE`/`RELEASE-DEVICE` here;
 `DUMP-BOOTSTRAP` exists as a subcommand at K `153367B`, L `117361B`, M `125575B`.
 **[VERIFIED — the name-table entry and handler address]**
 
-~~This is the mechanism that writes the disc boot area; `@CREATE-DIRECTORY` does not (§5).~~
-**[DEMOTED TO INFERRED 2026-08-02 — and contradicted.]**
+Whether this is the mechanism that writes a hard disc's boot area is not known.
 
 A name-table entry proves the subcommand exists and where its handler starts. It says nothing
 about what the handler writes, or which device classes it accepts. The competing reading —
@@ -899,7 +898,7 @@ switches of each build (K 687, L 732, M 914 marks). Example raw line
 
 `8SCS2` existing only in L matches symbol `SCSI2` existing only in L07 —
 **this particular L machine was generated with two SCSI controllers; the K and
-M machines with one.** **[INFERRED — downgraded 2026-08-02]**
+M machines with one.** **[INFERRED]**
 
 > A conditional-assembly mark EXISTING in a build's mark list is not the same as the mark
 > being SET, and neither is the same as a controller COUNT. "The L build defines a
@@ -999,7 +998,3 @@ No source image was modified; every read in this analysis was read-only.
 * Generation switches: `SINTRAN\NPL-SOURCE\SYMBOLS\{K03,L07,M06}\LIBRARY-MARKS.SYMB.TXT`
 * Live listings: `…\versions\{K,L}-VSX-500\inputs\list-segment.txt`, `list-rt-programs.txt`
 * Tool: `tools\boot-floppy\tools\find_disc_layout_table.py`
-
-No file under `D:\ND\`, no `.img`/`.image`, and no carved binary was modified.
-Nothing was written outside `tools\boot-floppy\` and the
-session scratchpad. `INSTALL-PROCEDURE.md` was not touched.

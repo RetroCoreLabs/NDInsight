@@ -1,4 +1,4 @@
-# What SINTRAN L07 sets before it starts a LOAD-BINARY program (carve answer, 2026-12-25)
+# What SINTRAN L07 sets before it starts a LOAD-BINARY program
 
 Question: when `@LOAD-BINARY` starts a program, which machine state does SINTRAN set, and which does
 it keep from the previous program? Asked because an emulator kept the previous program's page-table
@@ -13,9 +13,9 @@ Short answer [V, read in the bytes]:
 | STS bit 0 (PTM, use the alternative table) in the saved register block | cleared by `LOAD`; set again at the start only if `BACTP` = `004414` (normal 1, alternative 2), so it stays 0 here |
 | P | word 0 of the saved register block `ESCBL` (`144330`) is written; then loaded with `LRB` |
 | X, T, A, D, L, B | NOT written: they come from `ESCBL` as the previous program left it |
-| Break and echo setting | `MON 4` and `MON 3` with A = 0 at `014121` |
+| X, T, A, D, L, B | NOT written: they come from `ESCBL` as it stands (`command-processor/ESCBL-WRITERS-2026-12-25.md`) |
 | `UEFLG` (`145462`) | bit 6 cleared by `LOAD`; at the start bit 5 is copied to bit 4, then bit 5 cleared |
-| word `145602` (no name found in SYMBOL-1-LIST) | bit 0 cleared by `LOAD` |
+| `UEFLG` (`145462`) | bit 6 cleared by `LOAD`; on a start through `RCOM` bit 5 is copied to bit 4, then bit 5 cleared |
 
 So the program always starts with both page-table fields set to table 1 and PTM off, whatever the
 previous program used. The registers other than P are kept.
@@ -41,9 +41,10 @@ previous program used. The registers other than P are kept.
 2. The start: S3CP `070555 LDA ,B -171`, `070556 JMP I 10` -> pool `070566` = `014220` (`RCOM`, resident).
 3. `RCOM` (`014220`): `ESCBL+0 := A`; compares `BACTP` with `004414` (pool `014254`): equal -> STS bit 0 set,
    else cleared; `UEFLG` bits as above; jumps through pool `014261` to `014121`.
-4. `014121`: `SAA 0`, `MON 4`, `MON 3`; then `IRW 20 DP` puts `MSTUS` (`032640`) in level 2's P,
-   `MST PID` bit 2, `ION`.
-5. `MSTUS` (`032640`, in the PIT image): `JPL` to `XSETU` (`013571`): `A := BACTP`, `AND 077777`,
+2. The start: S3CP `071113 LDA ,B -200`, `071115 JMP I 33` -> pool `071150` = `014121` (resident), when that word is not 0.
+3. Another start goes through S3CP `070555 LDA ,B -171`, `070556 JMP I 10` -> pool `070566` = `014220` (`RCOM`, resident).
+   `RCOM`: `ESCBL+0 := A`; compares `BACTP` with `004414` (pool `014254`): equal -> STS bit 0 set,
+   else cleared; `UEFLG` bits as above; jumps through pool `014261` to `014121`. `LOAD-BINARY` does not use it.
    `TRR PCR`. Then `LDX` `ESCBL`, `LRB 10` (level 1's whole register block from `ESCBL`), and jump to
    `PITEX` (`032000`).
 

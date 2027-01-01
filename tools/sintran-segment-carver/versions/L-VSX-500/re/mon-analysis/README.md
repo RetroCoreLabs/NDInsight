@@ -1,89 +1,75 @@
-# SINTRAN III monitor-call analysis - TASK-05 deliverable
+# Monitor calls read from the SINTRAN III L07 code
 
-Per-call reverse-engineering bundle for the undocumented / unclear SINTRAN III
-monitor calls (ND-100 + ND-500), version **L-VSX-500**. Each call has its own
-folder with a `README.md` (analysis + Mermaid dispatch flow + "how this was
-carved"), a `.ASM`, and the carved handler `.bin` where the handler is a carved
-binary. **Generated from the folders that actually exist on disk.**
+One folder per monitor call, with a `README.md` (what the call does, how it is reached, its parameters), and for most calls an `.ASM`
+listing and a `.pseudo.c` model. The full list of calls and folders, made from the carved monitor-call table `MCTAB`, is
+[../MON-CALL-INDEX.md](../MON-CALL-INDEX.md).
 
-Friend's TASK-05 list coverage: **31/31 folders**.
+Good places to start:
 
-Status meanings (honest, per what is actually in each folder):
-- **real SINTRAN L bytes ... + bin** = the actual L machine code, carved from a segment
-  (file-system handlers from `006-S3FS.bin`; ND-500 level-12 handlers from the
-  `S3MPIT` overlay - see `../../EXTRACTING-RESIDENT-CODE.md` 7.6/7.7).
-- **NPL source - DIFFERENT revision** = `.ASM` is original NPL source of a
-  *different* SINTRAN revision; behaviour is right, exact L bytes are not (real L
-  recovery pending via the overlay method).
-- **carved-only (stub)** = routing verified, handler body still inside a carved
-  segment not yet disassembled - no fabricated `.ASM`/`.bin`.
+- [GOLDEN-PATH.md](GOLDEN-PATH.md) - how a call gets from the program to its worker.
+- [../TASK-05-results.md](../TASK-05-results.md) - parameters of 31 little-known calls in one page.
+- [../TASK-05-mismatches.md](../TASK-05-mismatches.md) - where monitor-call code lives, and mistakes that are easy to make.
 
-Consolidated verified contracts: [../TASK-05-results.md](../TASK-05-results.md).
+**How a call finds its worker.** An ND-100 call N goes `ENT14` -> `GOTAB[N]` -> (224 of the 256 words are `MFELL`) -> `CALLP` ->
+`MCTAB[N]` = the worker. `GOTAB` is at `071233B` in `026-S3IMPIT` / `017-S3SMPIT`, `MCTAB` at `005620B` in `044-S3IDPIT`. An ND-500 call 400B-440B
+goes to word `040041B + N` in `030-S3SM5`. The level-12 calls 500B-523B are in `026-S3IMPIT`.
 
-## MON 60B / N500M (ND-500 monitor) - separate large sub-effort
+## MON 60B / N500M (the ND-500 monitor call)
 
-Beyond the TASK-05 list, the folder [`60B-N500M/`](60B-N500M/README.md) holds the full MON 60B
-carve: 47 subfunction folders (README + `.pseudo.c` + verbatim `.npl`), the `5IFUNC` dispatch table,
-the documented-subfunction list, and the caller-vs-worker cross-analysis. Its server-side twin (the
-ND-500 system monitor that `5NOPAR` hands off to) is carved under
+The folder [`60B-N500M/`](60B-N500M/README.md) has one folder per subfunction (README + `.pseudo.c` + verbatim `.npl`), the `5IFUNC`
+dispatch table,
+the list of documented subfunctions, and [the call seen from both ends](60B-N500M/60B-CROSS-ANALYSIS-caller-vs-worker.md). The
+ND-500 system monitor that `5NOPAR` hands the call on to is in
 [`../ND500-SYSTEM-MONITOR/`](../ND500-SYSTEM-MONITOR/README.md). The `re/` tree index is
 [`../README.md`](../README.md).
 
-## ND-100 calls (friend TASK-05 list)
+## Little-known ND-100 calls
 
-| MON | Folder | Status |
+The worker is the word in `MCTAB`, with its name from the L07 symbol lists.
+
+| MON | Folder | Worker |
 |-----|--------|--------|
-| 5B | [005B-ReadScratchFile](005B-ReadScratchFile/README.md) | real SINTRAN L bytes (carved segment) + bin |
-| 6B | [006B-WriteScratchFile](006B-WriteScratchFile/README.md) | real SINTRAN L bytes (carved segment) + bin |
-| 13B | [013B-ClearInBuffer](013B-ClearInBuffer/README.md) | carved-only (stub, no fabricated code) |
-| 14B | [014B-ClearOutBuffer](014B-ClearOutBuffer/README.md) | carved-only (stub, no fabricated code) |
-| 15B | [015B-Undocumented](015B-Undocumented/README.md) | real SINTRAN L bytes (S3RPIT overlay) + bin |
-| 42B | [042B-Undocumented](042B-Undocumented/README.md) | documented (GOTAB[42B]=0 fall-through; body in uncarved CALLPROC) |
-| 45B | [045B-DefineBreakpoint](045B-DefineBreakpoint/README.md) | real SINTRAN L bytes (S3RPIT overlay) + bin |
-| 51B | [051B-DMACBreakpoint](051B-DMACBreakpoint/README.md) | real SINTRAN L bytes (S3RPIT overlay) + bin |
-| 67B | [067B-OutBufferSpace](067B-OutBufferSpace/README.md) | real SINTRAN L bytes (carved segment) + bin |
-| 74B | [074B-SetStartByte](074B-SetStartByte/README.md) | real SINTRAN L bytes (carved segment) + bin |
-| 75B | [075B-GetStartByte](075B-GetStartByte/README.md) | real SINTRAN L bytes (carved segment) + bin |
-| 120B | [120B-WriteToFile](120B-WriteToFile/README.md) | real SINTRAN L bytes (carved segment) + bin |
-| 144B | [144B-DeviceFunction](144B-DeviceFunction/README.md) | real SINTRAN L bytes (carved segment) + bin |
-| 304B | [304B-SendSIBASMessage](304B-SendSIBASMessage/README.md) | NPL source - DIFFERENT revision (version-suspect) |
-| 313B | [313B-InBufferState](313B-InBufferState/README.md) | NPL source - DIFFERENT revision (version-suspect) |
-| 327B | [327B-FileSystemFunction](327B-FileSystemFunction/README.md) | real SINTRAN L bytes (carved segment) + bin |
+| 5B | [005B-ReadScratchFile](005B-ReadScratchFile/README.md) | 102021B RDISK |
+| 6B | [006B-WriteScratchFile](006B-WriteScratchFile/README.md) | 102023B WDISK |
+| 13B | [013B-ClearInBuffer](013B-ClearInBuffer/README.md) | 044120B CIBUF |
+| 14B | [014B-ClearOutBuffer](014B-ClearOutBuffer/README.md) | 044125B COBUF |
+| 15B | [015B-Undocumented](015B-Undocumented/README.md) | 103417B SETUP |
+| 42B | [042B-Undocumented](042B-Undocumented/README.md) | 103037B OLDOP |
+| 45B | [045B-DefineBreakpoint](045B-DefineBreakpoint/README.md) | 002235B BDBRK |
+| 51B | [051B-DMACBreakpoint](051B-DMACBreakpoint/README.md) | 014263B GBRKD |
+| 67B | [067B-OutBufferSpace](067B-OutBufferSpace/README.md) | 044231B OSIZE |
+| 74B | [074B-SetStartByte](074B-SetStartByte/README.md) | 103720B SETBY |
+| 75B | [075B-GetStartByte](075B-GetStartByte/README.md) | 104005B REABT |
+| 120B | [120B-WriteToFile](120B-WriteToFile/README.md) | 026407B XWFIL |
+| 144B | [144B-DeviceFunction](144B-DeviceFunction/README.md) | 026354B MAGTP |
+| 304B | [304B-SendSIBASMessage](304B-SendSIBASMessage/README.md) | 103675B (no name found); the folder's listing is NPL source of another version |
+| 313B | [313B-InBufferState](313B-InBufferState/README.md) | 110543B (no name found); the folder's listing is NPL source of another version |
+| 327B | [327B-FileSystemFunction](327B-FileSystemFunction/README.md) | 111563B MFFSC |
 
-## ND-500 calls (friend TASK-05 list)
+Some of these folders still describe the way to the worker with words read at `071233B` in the resident common-code image. That is
+not `GOTAB`; where a folder and this table disagree, this table is right.
 
-| MON | Folder | Status |
+## Little-known ND-500 calls
+
+| MON | Folder | Worker |
 |-----|--------|--------|
-| 410B | [410B-FixInMemory](410B-FixInMemory/README.md) | carved-only (stub, no fabricated code) |
-| 411B | [411B-MemoryUnfix](411B-MemoryUnfix/README.md) | carved-only (stub, no fabricated code) |
-| 416B | [416B-SaveND500Segment](416B-SaveND500Segment/README.md) | carved-only (stub, no fabricated code) |
-| 417B | [417B-MaxPagesInMemory](417B-MaxPagesInMemory/README.md) | carved-only (stub, no fabricated code) |
-| 425B | [425B-SetProcessName](425B-SetProcessName/README.md) | documented-absent (S3SM5 dispatch slot = 0x0000, byte-verified) |
-| 426B | [426B-GetProcessNo](426B-GetProcessNo/README.md) | documented-absent (S3SM5 dispatch slot = 0x0000, byte-verified) |
-| 427B | [427B-GetOwnProcessInfo](427B-GetOwnProcessInfo/README.md) | documented-absent (S3SM5 dispatch slot = 0x0000, byte-verified) |
-| 500B | [500B-StartProcess](500B-StartProcess/README.md) | real SINTRAN L bytes (S3MPIT overlay) + bin |
-| 501B | [501B-StopProcess](501B-StopProcess/README.md) | real SINTRAN L bytes (S3MPIT overlay) + bin |
-| 505B | [505B-GetTrapReason](505B-GetTrapReason/README.md) | real SINTRAN L bytes (S3MPIT overlay) + bin |
-| 510B | [510B-CallSwapper](510B-CallSwapper/README.md) | real SINTRAN L bytes (S3MPIT overlay) + bin |
-| 511B | [511B-DVIO](511B-DVIO/README.md) | real SINTRAN L bytes (S3MPIT overlay) + bin |
-| 512B | [512B-XMSGCallA](512B-XMSGCallA/README.md) | real SINTRAN L bytes (S3MPIT overlay) + bin |
-| 513B | [513B-XMSGCallB](513B-XMSGCallB/README.md) | real SINTRAN L bytes (S3MPIT overlay) + bin |
-| 515B | [515B-MultipleDataTransfer](515B-MultipleDataTransfer/README.md) | real SINTRAN L bytes (S3MPIT overlay) + bin |
+| 410B | [410B-FixInMemory](410B-FixInMemory/README.md) | 131722B MO410 |
+| 411B | [411B-MemoryUnfix](411B-MemoryUnfix/README.md) | 132124B MO411 |
+| 413B | [413B-FileNotAsSegment](413B-FileNotAsSegment/README.md) | 133020B MO413 |
+| 416B | [416B-SaveND500Segment](416B-SaveND500Segment/README.md) | 133310B MO416 |
+| 417B | [417B-MaxPagesInMemory](417B-MaxPagesInMemory/README.md) | 133426B MO417 |
+| 425B | [425B-SetProcessName](425B-SetProcessName/README.md) | 135154B MO425 |
+| 426B | [426B-GetProcessNo](426B-GetProcessNo/README.md) | 135235B MO426 |
+| 427B | [427B-GetOwnProcessInfo](427B-GetOwnProcessInfo/README.md) | 135341B MO427 |
+| 500B | [500B-StartProcess](500B-StartProcess/README.md) | level-12 handler in S3MPIT |
+| 501B | [501B-StopProcess](501B-StopProcess/README.md) | level-12 handler in S3MPIT |
+| 505B | [505B-GetTrapReason](505B-GetTrapReason/README.md) | level-12 handler in S3MPIT |
+| 510B | [510B-CallSwapper](510B-CallSwapper/README.md) | level-12 handler in S3MPIT |
+| 511B | [511B-DVIO](511B-DVIO/README.md) | level-12 handler in S3MPIT |
+| 512B | [512B-XMSGCallA](512B-XMSGCallA/README.md) | level-12 handler in S3MPIT |
+| 513B | [513B-XMSGCallB](513B-XMSGCallB/README.md) | level-12 handler in S3MPIT |
+| 515B | [515B-MultipleDataTransfer](515B-MultipleDataTransfer/README.md) | level-12 handler in S3MPIT |
 
-## Live status
-
-For the authoritative, always-current per-call status (this hand-maintained table can
-drift), run the reporter:
-
-```
-python3 scripts/mon-status-report.py            # markdown; --json for machine-readable
-```
-
-Current: of the friend's 31 calls, **27 real SINTRAN L bytes** + **4 documented negatives**
-(42B fall-through; 425/426/427 absent from the S3SM5 dispatch), **0 not-started**.
-
-The `GOTAB` dispatch table is byte-verified in
-`../../resident/SINTRAN-DATA_commoncode.bin` at `071233B` (indexed `071233B+MON#`);
-the odd-MON direct handlers (incl. 15B/45B/51B) live in the **S3RPIT** overlay
-(`025-S3IRPIT.bin`). See `../TASK-05-mismatches.md` §G and
-`../../EXTRACTING-RESIDENT-CODE.md` §8.
+The listings in the folders 410B-427B, except 413B's page, were made with the wrong table start (byte `0x60` instead of word `040041B`).
+They show the code of another call, and 425B-427B are not empty as their pages say. The addresses in this table were read in the
+right table.

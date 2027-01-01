@@ -1,14 +1,12 @@
 # MODE test vectors: job files and the exact output of SINTRAN III
 
-Measured by Claude on lane 2: SINTRAN III VSX/500 L on the nd100x emulator with its emulated ND-5000, a
-private copy of nd100x's `ND5000.IMG`, user LANE2 at terminal 1, files put with `ndtool --put`, run with
-nd-lang `tools/image/lane2-commands.sh`. No real ND hardware. Bytes shown with bit 7 cleared unless said;
-`\r` CR, `\n` LF, `\t` TAB. "Output" is the job's output file taken back off the pack, byte for byte.
+Measured on SINTRAN III VSX/500 L on the nd100x emulator with its emulated ND-5000, an ordinary user at terminal 1.
+No real ND hardware. Bytes shown with bit 7 cleared unless said;
 
 The job files are written with **even parity** (bit 7 set where the 7-bit code has an odd number of ones),
 as SINTRAN's own text files are, unless a vector says otherwise.
 
-## Set Q (2026-12-09, this carve)
+## Set Q
 
 | Vector | Command | Job file(s) | Output | Shows (routine) |
 |---|---|---|---|---|
@@ -21,9 +19,7 @@ as SINTRAN's own text files are, unless a vector says otherwise.
 | Q4t | `MODE MQF,TERMINAL` | as Q4 | the same at the terminal | |
 | Q5 | `MODE MQG,TERMINAL` | MQG `@MODE MQG,TERMINAL\r` (the file runs itself) | at the terminal: `@MODE MQG,TERMINAL` echoed 11 times, each followed by an empty line, then `\r\n MODE STACK OVERFLOW\r\n *** BATCH JOB ABORTED ***\r\n\r\n` | 11 jobs can be open, the 12th MODE overflows: the limit M[`145444`] is 20 (decimal) words, 10 saved levels; overflow text `102510`, then JABOR |
 
-Transcript and files of this run: kept only for the run (`/tmp`), the bytes above are copied from them.
-
-## Earlier lane-2 vectors (nd-lang docs/measurements/sintran-command-lines-2026-12-02.md section 3)
+## More job files, described
 
 Mode files MMA to MML and MP1 to MP8 with their exact output: a line without `@`, a missing inner file
 (MMB: `\r\nNO SUCH FILE NAME\r\n\r\n *** BATCH JOB ABORTED ***\r\n\r\n`), a last line without CR (MMF: echoed,
@@ -31,10 +27,10 @@ not run), LF line ends (MMG: one line, nothing runs), CR LF line ends (MMH: run)
 `\r\n\r\n`), questions inside a job (MMK, MP1-MP8). They are the same rules as the routines here; MP6 (`@MODE MPI`
 with MPI an empty file) is Q1 with the answer taken from the outer file once the empty inner file ended.
 
-## The 8 COSMOS mode files (`SYSTEM` user of the sintranx test root, read only)
+## The 8 COSMOS mode files (user `SYSTEM`)
 
 These are real ND job files. Their output on real SINTRAN needs the COSMOS programs installed, which the
-lane-2 pack has not, so **no output was measured**; what the carve says each line does:
+system used for these tests had not, so **no output was measured**; what the carve says each line does:
 
 | File | Line ends | What the carve says |
 |---|---|---|
@@ -48,4 +44,4 @@ lane-2 pack has not, so **no output was measured**; what the carve says each lin
 | COS-XFTRA-E02 | CR LF | `@ENTER RT,,,10` (in a MODE job, not batch: see BATCH-103047.md, not walked); RT-LOADER lines including `YES`; an empty line `\r\n` at command level is passed over; `@LOOK S XFTRAD` reads `61465/1241`, `61641/74`, `.` |
 
 Open: whether a program reading file 1 gets the bare CR of a `\r\r\n` line end (it is a real byte in the
-file and only GCOM skips CRs). A lane-2 vector with a program that prints what it reads is needed.
+file and only GCOM skips CRs). Not measured.

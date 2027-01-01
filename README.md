@@ -55,7 +55,7 @@ Each document should cite where its facts come from, and mark anything not yet c
 | Folder | What is in it |
 |---|---|
 | [SINTRAN/](SINTRAN/README.md) | Overview of everything below |
-| [SINTRAN/OS/](SINTRAN/OS/README.md) | How the kernel works, in numbered chapters (00-30) |
+| [SINTRAN/OS/](SINTRAN/OS/README.md) | How the kernel works, in numbered chapters (00-36) |
 | [SINTRAN/NPL-SOURCE/](SINTRAN/NPL-SOURCE/README.md) | SINTRAN III source code: 45 NPL files split out of the `s3vs-4` generation listing, and symbol tables for versions J, K, L and M |
 | [SINTRAN/NPL-SOURCE-2/](SINTRAN/NPL-SOURCE-2/README.md) | SINTRAN III VSE/VSX version J generation output (1985) and the NPL source split out of it |
 | [SINTRAN/SINTRAN Structures/](SINTRAN/SINTRAN%20Structures/SINTRAN-STRUCTURES.md) | Kernel data structures, logical device numbers, system segments |

@@ -1,6 +1,6 @@
 # GOLDEN PATH — how every MON-call analysis folder must be built
 
-This is the canonical template + handoff for the SINTRAN MON-call deliverable. **Every new
+This is the template for the folders that describe one SINTRAN monitor call each. **Every new
 or revised call folder MUST follow this exactly.** Reference exemplar:
 [`005B-ReadScratchFile/`](005B-ReadScratchFile/).
 
@@ -96,11 +96,12 @@ classDef teal fill:#E0F7FA,stroke:#00838F,color:#00838F
 classDef green fill:#E8F5E9,stroke:#2E7D32,color:#2E7D32
 ```
 
-## 8. The 3-layer dispatch reality (why ND-100 links stay UNVERIFIED)
-`MON N → GOTAB[N]` (byte + live proven) `→ resident CALLPROC / segment-switch` (**uncarved**)
-`→ worker body` (real bytes). The middle hop is in no carved segment, so the exact
-`MON N → worker` link is not statically provable for ND-100 calls. ND-500 calls dispatch
-through their own tables and ARE fully proven. Full: `../../../../../EXTRACTING-RESIDENT-CODE.md` §9,
+## 8. The dispatch path
+
+`MON N → GOTAB[N]` (071233B in `026-S3IMPIT`): 32 fast handlers, and `MFELL` for the other 224 numbers
+`→ monitor level → MCTAB[N]` (005620B in `044-S3IDPIT`) `→ worker body`. The `MCTAB` word is the
+`MON N → worker` link for ND-100 calls. ND-500 calls dispatch
+through their own tables. Full: `SINTRAN/CARVING-HANDOFF.md` section 3a,
 `../../TASK-05-mismatches.md` §G.
 
 ## 8b. Pseudo-C MUST be grounded in real opcode semantics (no assumptions)

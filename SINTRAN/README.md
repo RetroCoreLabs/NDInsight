@@ -32,8 +32,8 @@ SINTRAN III was a sophisticated real-time operating system providing:
 | [ND500-APPS/](ND500-APPS/README.md) | **ND-500 vendor programs (FraTor DOMs): runnable files + user guide per program** | **13 programs, 75 files** |
 | [ND5000/](ND5000/README.md) | ND-5000 (SAMSON) generation: Octobus protocol, ACCP access module, ND-5800 microcode, and the RetroCore ND-100 <-> ND-5000 emulation | 65 files |
 | [NPL-SOURCE/](NPL-SOURCE/README.md) | **SINTRAN III NPL source code & symbols** | **45 NPL + 7 symbol files** |
-| [OS/](OS/README.md) | Core operating system architecture (00-19) | 42 files |
-| [Print/](Print/README.md) | Printing and output spooling: peripheral files, spooling queues, printer hardware, remote printing, and an emulated PDF printer design | 13 files |
+| [OS/](OS/README.md) | How the kernel works, in numbered chapters (00-36) | 52 files |
+| [Print/](Print/README.md) | Printing and output spooling: peripheral files, spooling queues, printer hardware, remote printing, and the control codes an emulated printer must handle | 13 files |
 | [Release-Documentation/](Release-Documentation/) | SINTRAN III release information (versions J-N) | 8 files |
 | [SINTRAN Structures/](SINTRAN%20Structures/) | System structures and data analysis | 6 files |
 | [TAD/](TAD/README.md) | TAD protocol analysis (X.25, HDLC encapsulation) | 8 files |
@@ -177,7 +177,7 @@ This folder contains detailed analysis of SINTRAN III internal data structures e
 - **logical-device-numbers.json** (193 KB) - Machine-readable device mapping
 - **sintran-rt-programs.json** (60 KB) - RT program metadata
 - **sintran-system-segments.json** (28 KB) - System segment definitions
-- **SINTRAN_PCCS_ARRAY_ANALYSIS.md** (21 KB) - PCCS array structure analysis
+- **SINTRAN_PCCS_ARRAY_ANALYSIS.md** - The start value of the paging control register on each interrupt level, decoded
 
 #### Using Structure Documentation
 
@@ -312,7 +312,7 @@ Located in [Emulator/](Emulator/) folder:
 | Document | Purpose |
 |----------|---------|
 | KERNEL-ACCESS-EMULATOR.md | Read SINTRAN kernel structures from C# |
-| ND500-MESSAGE-STRUCTURE-VERIFIED.md | Verified message structure |
+| ND500-MESSAGE-STRUCTURE-VERIFIED.md | ND-500 message fields and their offsets |
 
 ---
 
@@ -421,7 +421,7 @@ is two slide-deck files.
 → See [Devices/](Devices/) folder, then check corresponding NPL files
 
 **OS Internals:**
-→ See [OS/](OS/) folder, chapters 00-19, verified against [NPL-SOURCE/](NPL-SOURCE/)
+→ See [OS/](OS/) folder, chapters 00-36, verified against [NPL-SOURCE/](NPL-SOURCE/)
 
 **Version-Specific Features:**
 → See [Release-Documentation/](Release-Documentation/) for feature evolution across versions J-N
@@ -501,4 +501,3 @@ When adding documentation:
 ---
 
 *This documentation preserves knowledge of the SINTRAN III operating system for emulation, study, and historical preservation.*
-

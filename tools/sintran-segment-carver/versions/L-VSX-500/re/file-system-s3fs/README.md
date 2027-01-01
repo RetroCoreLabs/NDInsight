@@ -1,9 +1,7 @@
-# S3FS - the SINTRAN III file system, carved from L07
+# S3FS: the SINTRAN III file system, read from L07
 
-The whole file-system segment, `006-S3FS`, read routine by routine. Goal (2026-12-19): every
-routine understood at least at pseudo-code level, to see what the ndfs C library (repository
-`norskdata-ndfs`, folder `ndfs-c`) lacks. The comparison is kept in nd-lang,
-`docs/measurements/s3fs-vs-ndfs-c-2026-12-19.md`.
+The whole file-system segment, `006-S3FS`, routine by routine. This page is the map: how the code works, the data
+structures, and the routines that have been read.
 
 There is no NPL source for S3FS (the NPL tree in `SINTRAN/NPL-SOURCE/NPL/` is the s3vs-4 P2 build
 without it), so everything here comes from the bytes.
@@ -30,12 +28,12 @@ What the labels are (count from the index):
 - 177622B-177777B: single data cells (names like `DRIVE`, `ERROR`, `SCSSR`). Not routines.
 - Labels on every 4000B boundary named like page tables: `NXPIT` 30000B, `NDPIT` 34000B,
   `NRPIT` 40000B, `NSPIT` 44000B, `NMPIT` 50000B, `NX5DP` 54000B, `NS5DP` 60000B, `NIPIT` 64000B,
-  `NDTPI` 74000B. Their meaning is NOT VALIDATED. In the bytes the code runs straight across
+  `NDTPI` 74000B. Their meaning is not known. In the bytes the code runs straight across
   them, so their "span" in the index is the tail of the routine before.
 - Everything else is code or a table. A label is NOT proof of a routine start: `PRKEY` 052163B,
   for example, lies inside `FINDX`'s code (FINDX jumps to PRKEY+123B).
 
-## How the code works (validated in the bytes)
+## How the code works (read in the bytes)
 
 Compiled NPL, re-entrant, one stack frame per call.
 
@@ -60,7 +58,7 @@ Compiled NPL, re-entrant, one stack frame per call.
    `MON 1B` `YFGET` 026576B, `MON 50B` `OPFIL` 103034B, `MON 221B` `CRALF` 105562B,
    `MON 54B` `MDLFI` 106063B). The full list is in that file.
 2. Commands. Routines with no caller inside the segment, such as `GIOBL` (give object blocks),
-   are reached from the command processor. How is NOT VALIDATED yet.
+   are reached from the command processor. How is not known.
 
 ## Data structures
 
@@ -73,8 +71,8 @@ directory). Those names are candidates until a routine is seen using them.
 - Read by `RUSER` into the user buffer at buffer+25B, 32 words ([RUSER](routines/053246-RUSER/README.md)).
 - Word 27B (disc bytes 46-47): bits 4-15 = maximum object blocks minus 1, bits 0-3 = allocated
   object blocks minus 1. Read and written by `GIOBL`/`TAOBL`. FILSYS name `UXOBL=54B` (= 25B + 27B).
-- FILSYS `UNAME=26B` and `UPASS=36B` fall on disc bytes 2 and 18, where ndfs-c reads the name and
-  the password. That agreement is the check that the entry starts at buffer+25B.
+- FILSYS `UNAME=26B` and `UPASS=36B` fall on disc bytes 2 and 18, where the name and
+  the password are. That agreement is the check that the entry starts at buffer+25B.
 
 ### User buffer (one per directory in use; from `FUSEB`)
 
@@ -89,7 +87,7 @@ indexed, neither = contiguous; the disc address is the rest (FINDX masks the hig
 before reading). An index page holds 512 two-word pointers; a sub-index page holds 512 pointers to
 index pages.
 
-### Object file layout (read in TAOBL + FINDX, matches lane 2)
+### Object file layout (read in TAOBL + FINDX)
 
 Object block b of user u = pages `b*2048 + u*8` .. `+7` of the object file. Block 0 is page u*8.
 
@@ -109,15 +107,13 @@ word 21B = the object index; words 34B-35B set to -1 at creation. The object buf
 
 ### Directory table (read in GDDRT)
 
-24 words per entered directory at 130143B (mapped from another page table at run time, NOT
-VALIDATED which). Field 2 = device-name-table index (low byte) and a size multiplier (bits 8-11); field 15B-16B =
-the object file pointer; field 17B-20B = read before the user file (user-file pointer, NOT
-VALIDATED); field 21B-22B = the bit file's first page. 46 records, then the 46 bit-file buffers at
+24 words per entered directory at 130143B (mapped from another page table at run time; which one is
+not known). Field 2 = device-name-table index (low byte) and a size multiplier (bits 8-11); field 15B-16B =
+the object file pointer; field 17B-20B = read before the user file (probably the user-file
+pointer, a guess); field 21B-22B = the bit file's first page. 46 records, then the 46 bit-file buffers at
 132263B.
 
-### Still to read
-Master block, object entry, object blocks, index and sub-index blocks, the free-page map
-(bit file), directory entries, page 0 checksum. See the plan at the end.
+Not read: the master block, the page 0 checksum, and the directory commands.
 
 ## Routines read so far
 
@@ -140,7 +136,7 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 | WINDX | 052501B | write 8 page pointers into a file's index; makes the index, or turns it sub-indexed, as needed; returns the index pages taken | [routines/052501-WINDX](routines/052501-WINDX/README.md) |
 | RINDX | 051453B | read 8 page pointers of a file; holes and pages past an index read as 0; error 22B past page 2^24 | [routines/051453-RINDX](routines/051453-RINDX/README.md) |
 | DLPAG | 060151B | give back a file's pages from page K on (K = 0: index pages and top page too); nothing for a contiguous file | [routines/060151-DLPAG](routines/060151-DLPAG/README.md) |
-| CNEWV / CHIGV | 063313B / 063315B | make a new version: lowest free entry of the same user in the same block (error 345B), linked before (CNEWV) or after (CHIGV) the old one; checked on lane 2 (S3SP1) | [routines/063315-CHIGV](routines/063315-CHIGV/README.md) |
+| CNEWV / CHIGV | 063313B / 063315B | make a new version: lowest free entry of the same user in the same block (error 345B), linked before (CNEWV) or after (CHIGV) the old one; also seen on a running system | [routines/063315-CHIGV](routines/063315-CHIGV/README.md) |
 | CRNEW | 064410B | create versions of an existing file (outline only) | [routines/064410-CRNEW](routines/064410-CRNEW/README.md) |
 | GPADR / GPREA / GPCOP / DFPAG | 074521B / 074516B / 074513B / 074510B | disc address of a page of an open file: take a page (GPADR), error 22B (GPREA), next existing page (GPCOP), give it back (DFPAG); a two-group cache of pointers in the open-file block (outline) | [routines/074521-GPADR](routines/074521-GPADR/README.md) |
 | GPAGE | 076205B | take a new data page for an open file: charged to the owner first (75B), then `RSPAG`; waits for room when block word 6 bit 2 is set | [routines/076205-GPAGE](routines/076205-GPAGE/README.md) |
@@ -162,15 +158,9 @@ Master block, object entry, object blocks, index and sub-index blocks, the free-
 | CROBJ | 063726B | create a file name or version: checks, GOBJI, COBJE, CNEWV | [routines/063726-CROBJ](routines/063726-CROBJ/README.md) |
 | RSPAG (+ TESTB, TESTP) | 051120B | take a free page: 256-page groups, outward from the last group used, highest free page in a group | [routines/051120-RSPAG](routines/051120-RSPAG/README.md) |
 
-## Which routines touch which structure (so far)
+## Which routines touch which structure
 
 | Structure | Reads | Changes |
 |---|---|---|
 | user entry word 27B (object blocks) | GIOBL, TAOBL | GIOBL, TAOBL (written back by WUSER) |
-| user entry (whole) | RUSER | WUSER (not read yet) |
-
-## Plan (outstanding)
-
-Next:
-the open points of GFIAC (`GNFLA`, the owner test), the MON-call entries of CRNVE/ALNVE/EXFIL, access (`GFIAC`, friends
-`CRFRI`/`DLFRI`), directories (`ENTER`, `LEAVE`, `CRDIR`, `RESDI`/`RELDI`), checksums.
+| user entry (whole) | RUSER | WUSER |

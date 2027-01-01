@@ -1,12 +1,12 @@
-# TASK-05 results — undocumented/unclear MON calls
+# Parameter contracts for 31 little-known SINTRAN III monitor calls (L07)
 
-Consolidated, source-verified findings for 31 undocumented or unclear MON calls.
-**Mismatches between the request's premises and the findings:**
-[TASK-05-mismatches.md](TASK-05-mismatches.md).
+Entry parameters, returned values and the handler for each call, read from the NPL source and from carved L07 code.
+Wrong assumptions about where the code lives, and the dispatch tables: [TASK-05-mismatches.md](TASK-05-mismatches.md).
 
 Confidence tags: **VERIFIED** (read from labeled handler body), **PARTIAL**
 (entry/dispatch verified, some detail outside the excerpt), **UNCERTAIN**
-(cannot be determined from source alone). All MON numbers are **OCTAL**.
+(cannot be determined from source alone). All MON numbers are **OCTAL**. "VERIFIED" from the NPL source means
+that source, which is a different revision than the L07 bytes.
 
 Source files (under `SINTRAN/NPL-SOURCE/NPL/`): `MP-P2-N500.NPL` (ND-500
 level-12 service handlers), `RP-P2-MONCALLS.NPL` (ND-100 handlers),
@@ -14,7 +14,7 @@ level-12 service handlers), `RP-P2-MONCALLS.NPL` (ND-100 handlers),
 
 ---
 
-## Wave 1 — ND-500 monitor-call service handlers (source-verified)
+## ND-500 monitor-call service handlers (source-verified)
 
 Dispatch frame (VERIFIED): `SYMBOL L12MIN=500` (`MP-P2-N500.NPL:1269`),
 `L12MAX=523` (`:1271`); GOSW index = `5CMNO-L12MIN` (`:1385`), so slot 0 =
@@ -32,7 +32,8 @@ MON 500 … slot 19 = MON 523. Every level-12 handler is entered with
   `5FRTBAK=:PROCAD.MFUNC`, `CALL 5RRTWT; GO NXTMSG`. Handlers end via
   `OKMONICO`/`EMONICO` + `XACTRDY` + `GO NXTMSG`.
 
-### DVIO (MON 511) — output prompt then read input — VERIFIED  *(showstopper cleared)*
+### DVIO (MON 511) — output prompt then read input — VERIFIED
+
 `SUBR DVIO,NOUTSTR,OSTRS,PT5RST` (`:1688`). DVIO shares the output body with
 NOUTSTR (504); DVIO = combined outstring + instring.
 - **Entry:** `X=N5MESSAGE`, `B=cpu df`. Message offsets: `TODF` output datafield
@@ -55,7 +56,8 @@ NOUTSTR (504); DVIO = combined outstring + instring.
 1901  100000=:X.NUMPAR              % monitor-call write-back mask
 ```
 
-### A5XMSG (MON 512) / B5XMSG (MON 513) — ND-500 XMSG interface — VERIFIED  *(showstoppers cleared)*
+### A5XMSG (MON 512) / B5XMSG (MON 513) — ND-500 XMSG interface — VERIFIED
+
 `SUBR A5XMSG,B5XMSG` (`:2062`); both labels fall into **one identical body**
 (`A5XMSG: B5XMSG:` @`:2076`–`:2077`, **no branch on the MON number**).
 - **Entry:** subfunction code read from message field `N5XFU` and masked
@@ -138,12 +140,12 @@ disk transfer (nowait/wait), check-event (nowait/wait), start-process (nowait/wa
 
 ---
 
-## Wave 2 — MON 410-427 (ND-500 segment/process management)
+## MON 410-427 (ND-500 segment/process management)
 
-**Verdict: carved-only.** The 410–427 *packaging* handler bodies live in the
-ND-500 System Monitor image `030-S3SM5.bin`, reached from the ND-100 via the
-`NORMMC` forward path. **They are NOT in the NPL source** — so their message-offset
-contracts require ND-500 disassembly of S3SM5 (Phase 2), not a source read.
+The 410–427 handler bodies live in the
+ND-500 System Monitor image `030-S3SM5.bin` (ND-100 code, base `040000B`), reached from the ND-100 via the
+`NORMMC` forward path. **They are NOT in the NPL source**, so their message-offset
+contracts have to be read from the bytes of S3SM5.
 
 ### Routing (VERIFIED, all in `MP-P2-N500.NPL`)
 `MCHANDEL` (`:1286`) reads the ND-500 MON number from message offset `MCNO`
@@ -154,18 +156,25 @@ restarts the ND-100 shadow-RT program that runs the ND-500 System Monitor domain
 The reverse leg (S3SM5 → ND-100 file system) is `FSYSINTERFACE`
 (`CC-P2-N500.NPL:394`, entry `X` = ND-500 message address, `CALL FSYSENTRY :409`).
 
-### S3SM5 vector offsets (from `030-S3SM5-routine-map.md`, table slot = octal MON)
-| MON | Friend name | S3SM5 offset | Native ND-100 back-end (physical work) | Confidence |
-|-----|-------------|--------------|-----------------------------------------|------------|
-| 410 | fixseg | `0xBAE1` | `MOFIX` (`RP-P2-SEGADM.NPL:248,251`) | location VERIFIED |
-| 411 | unfix | `0xBB38` | `MUNFIX` (`RP-P2-SEGADM.NPL:248,297`) | location VERIFIED |
-| 416 | wsegn | `0xBD70` | `WSEG` (`RP-P2-SEGADM.NPL:985,990`) | location VERIFIED |
-| 417 | mxpisg (MaxPagesInMemory) | `0xBDF6` | — | PARTIAL |
-| 420 | (GetUserRegisters) | `0xBE0F` | — | PARTIAL |
-| 421 | (GetActiveSegment) | `0xBFCF` | — | PARTIAL |
-| 425 | sprname | `0x0000` (empty) | — | **NOT LOCATED** |
-| 426 | gprnum | `0x0000` (empty) | — | **NOT LOCATED** |
-| 427 | gprname | `0x0000` (empty) | — | **NOT LOCATED** |
+### Where the workers are in S3SM5
+
+The table of ND-500 monitor calls starts at word `040041B` and is indexed by the MON number: the worker of call N is in word
+`040041B + N`. The N500-SYMBOLS list (L07) has the same addresses under the names `MO400`..`MO440`.
+
+| MON | Name | Worker (word address) | Native ND-100 back-end (physical work) |
+|-----|-------------|--------------|-----------------------------------------|
+| 410 | fixseg | `MO410` = 131722B | `MOFIX` (`RP-P2-SEGADM.NPL:248,251`) |
+| 411 | unfix | `MO411` = 132124B | `MUNFIX` (`RP-P2-SEGADM.NPL:248,297`) |
+| 416 | wsegn | `MO416` = 133310B | `WSEG` (`RP-P2-SEGADM.NPL:985,990`) |
+| 417 | mxpisg (MaxPagesInMemory) | `MO417` = 133426B | — |
+| 420 | (GetUserRegisters) | `MO420` = 133600B | — |
+| 421 | (GetActiveSegment) | `MO421` = 133630B | — |
+| 425 | sprname | `MO425` = 135154B | — |
+| 426 | gprnum | `MO426` = 135235B | — |
+| 427 | gprname | `MO427` = 135341B | — |
+
+The word addresses were read in the table. The workers themselves have not been read, and that the native back-ends in the last
+column are what they call is inferred from the names.
 
 Native back-end contracts recoverable from NPL (the physical step the S3SM5
 handlers drive; distinct ND-100 MON numbers — FIX/UNFIX = MON 116, WSEG = MON 164):
@@ -177,31 +186,22 @@ handlers drive; distinct ND-100 MON numbers — FIX/UNFIX = MON 116, WSEG = MON 
 - **`WSEG`** (`:985`): `D0=:WSSG` seg no (`:992`); reserves swap resources, writes
   modified pages back.
 
-**Open item:** 425/426/427 (sprname/gprnum/gprname) servicing point is unconfirmed
-(empty S3SM5 slots, absent from NPL). Deep S3SM5 disassembly (Phase 2) is required
-to extract the 410–421 message-offset contracts and to search for the 425–427 code.
+Not known: the 410–427 message-offset contracts.
 
 ---
 
 ## ND-100 dispatch + handlers (source-verified)
 
-### GOTAB / ENT14 — level-14 MON dispatch — VERIFIED (byte-confirmed 2026-07-10)
+### GOTAB / ENT14 — level-14 MON dispatch — VERIFIED
+
 `ENT14` (`MP-P2-2.NPL:366`) is the level-14 internal-interrupt entry; reads IIC
 (`:369`); MON number = low byte of `T` (`X:=377; T/\X; T=:14MONNO`, `:376`);
 dispatch `X:=GOTAB(T); *2BANK; JMP ,X` (`:387`) — a **direct-indexed jump table**
 keyed by the MON number itself (0..377 octal), each entry a handler word-address.
 
-**BYTE-VERIFIED (live L + static):** the real `GOTAB` is in
-`resident/SINTRAN-DATA_commoncode.bin` at virtual **`071233B`**, indexed directly as
-`071233B + MON#`. Read offline; 6/6 entries match a live-DAP read of a booted L
-system. Structure: odd MON `1B..161B` -> a uniform entry-stub block `120303B..122506B`
-(each slot `025B` words) backed by the **S3RPIT** overlay (`025-S3IRPIT.bin`, load
-`32000B`); higher ranges `163B-173B / 230B-270B / 304B-333B / 364B-377B` -> other
-worker areas. **A `GOTAB[n]=000000` slot is the fall-through path (`MFELL ->
-CALLPROC`), NOT "illegal MON"** — proof: `GOTAB[14B]=000000` yet MON 14B (OUTBT) is a
-real, heavily-used call. (Correction: the earlier "unassigned -> MFELL = illegal"
-reading, and the NPL "GOTAB[15/45/51]=MFELL" claims, are wrong — 15B/45B/51B have
-DIRECT entries `120501B/121075B/121147B`. See `TASK-05-mismatches.md` §G.)
+In L07 `GOTAB` is at **`071233B`** in the PIT image (`017-S3SMPIT` / `026-S3IMPIT`). 224 of its 256 words are `MFELL`
+072114B, which hands the call to the monitor level; the worker is then the word `MCTAB[N]` (`005620B` in
+`044-S3IDPIT`). The other 32 words are fast handlers. See `TASK-05-mismatches.md` §G.
 NPL samples (different revision): 1=`M1`, 2=`M2` (`:184`), 21–24=`M21..M24` (`:186`),
 200=`XMSGY` (`:200`), 310=`M310` (`:209`).
 
@@ -221,7 +221,8 @@ input buffer counting chars to the next break honoring `BRKMAX`
 (`:2983`). Return `RETU` (`:2989`): `A=BHOLD=:ZAREG` (chars held),
 `BCOUNT=:ZXREG` (chars before break), skip-return. Error `ZAREG=240` (`:2988`).
 
-### BRPNT / DEBUGGER (MON 45 / 51) — VERIFIED (numeric binding UNCERTAIN)
+### BRPNT / DEBUGGER (the debugger routines) — VERIFIED (numeric binding below)
+
 `SUBR BRPNT,DEBUGGER` (`RP-P2-MONCALLS.NPL:1871`).
 - **BRPNT** (`:1965`): `IF BACKGROUND=0 GO RTBPT`; `CALL FINDINDEX` (`:1971`);
   copies caller register block to the debugger register area (`:1985`–`:2033`).
@@ -232,8 +233,8 @@ input buffer counting chars to the next break honoring `BRKMAX`
   1 place, 2 start, 3 read-loc, 4 write-loc, 5 release, 6 get-data-seg,
   7 check-legal-seg, 8 read-reg-block, 9 write-reg-block, 10 start-RT,
   13 write-permit, 14 write-protect, 15 place-reentrant).
-- The 45/51 numeric MON binding is not in these labeled bodies (lives in the
-  RPIT/GOTAB dispatch) — **UNCERTAIN from this file**.
+- The MON numbers are not in these labeled bodies. In L07 `MCTAB[45B]` = `BDBRK` 002235 and `MCTAB[51B]` = `GBRKD`
+  014263; how those two connect to `BRPNT` and `DEBUGGER` was not traced.
 
 ### GDEVTY — get device type — VERIFIED
 `SUBR GDEVTY` (`RP-P2-MONCALLS.NPL:2603`). `CALL GET0`; logical unit from `ZTREG`
@@ -247,22 +248,21 @@ mask, type code in `ZTREG` (`:2630`), `ZAREG=0` ok, skip-return; error
 
 ---
 
-## Name reconciliations (friend's labels vs source)
+## Names in the source
 
-| MON | Friend's label | Source name | Verdict |
+| MON | Manual or common name | Source name | Note |
 |-----|----------------|-------------|---------|
-| 505 | GetTrapReason | **GERRC** "get error code" (after a programmed trap) | Name wrong; returns trap error code (`:1933`) — VERIFIED |
-| 510 | switch context | **SWMC** "monitor call to the swapper" | "switch context" wrong; activates swapper (`:2042`,`:2050`) — VERIFIED |
+| 505 | GetTrapReason | **GERRC** "get error code" (after a programmed trap) | returns the trap error code (`:1933`) — VERIFIED |
+| 510 | switch context | **SWMC** "monitor call to the swapper" | "switch context" is wrong; it activates the swapper (`:2042`,`:2050`) — VERIFIED |
 | 512/513 | XMSG / convert-domain | **A5XMSG/B5XMSG**, one shared XMSG mechanism | Both = XMSG; A vs B = caller buffer-passing convention (`:2062`,`:2160`) — VERIFIED (A≠B detail UNCERTAIN) |
 
 ---
 
-## Wave 3 — ND-100 file-system MON calls (binary-verified)
+## ND-100 file-system MON calls (read from the L07 bytes)
 
-The file-system module has no NPL source; all these dispatch `GOTAB[n] → MFELL →
-CALLPROC` (`MP-P2-2.NPL:387/342`) and the bodies live in the carved
+The file-system module has no NPL source. Each call goes `GOTAB[n]` = `MFELL`, then `MCTAB[n]`; the bodies live in the carved
 `segments/006-S3FS.bin` (segment 6, load `026000B`, big-endian) or the resident
-common code. Verified by byte-swapping the carve to little-endian and running
+common code. Read by byte-swapping the carve to little-endian and running
 `nd100-dis -b 026000` at each symbol address — all decode as clean ND-100 code
 with a uniform file-system MON prologue.
 
@@ -273,9 +273,9 @@ with a uniform file-system MON prologue.
 | OSIZE | 67 | `OSIZE=044231` | resident `SINTRAN-DATA_commoncode` | VERIFIED |
 | SETBT | 74 | `SETBY=103720` | `006-S3FS.bin` | VERIFIED (loc) |
 | REABT | 75 | `REABT=104005` | `006-S3FS.bin` | VERIFIED (loc) |
-| WFILE | 120 | `WFILE=102132` | `006-S3FS.bin` (write-flag entry into RFILE body) | VERIFIED |
+| WFILE | 120 | `WFILE=102132`; the `MCTAB[120B]` word is `XWFIL=026407` | `006-S3FS.bin` (`WFILE` is the write-flag entry into the RFILE body) | VERIFIED |
 | MAGTP | 144 | `MAGTP=026354` | `006-S3FS.bin` | VERIFIED (loc) |
-| FSMTY | 327 | no symbol; func-4 worker `GTYPR=113312` | `006-S3FS.bin` via GOTAB[327]=MFELL | PARTIAL |
+| FSMTY | 327 | `MFFSC=111563` (`MCTAB[327B]`); func-4 worker `GTYPR=113312` | `006-S3FS.bin` | PARTIAL |
 
 - **RDISK/WDISK** share one body split by a read/write skip flag (`BSET ZRO/ONE
   SSK`), 6-word param frame. Scratch file = file `100B`, one block/call, standard
@@ -289,24 +289,18 @@ with a uniform file-system MON prologue.
   (only func available on ND-100), func 2 block size, func 3 full file name, func 4
   file/device info (= GTYPR).
 
-## Wave 4 — TSS carryovers + misc (dispatch byte-verified; bodies REAL L where direct)
+## Undocumented and debugger calls
 
-**UPDATED 2026-07-10 with the byte-verified `GOTAB` (commoncode.bin `071233B+MON#`):**
-- **15B** — `GOTAB[15B]=120501B`, a **DIRECT** entry stub in the S3RPIT dispatch block.
-  **real SINTRAN L bytes carved** from `025-S3IRPIT.bin` (see `mon-analysis/015B-Undocumented/`).
-  High-level purpose still undocumented, but the handler code is recovered.
-- **51B** (DMAC breakpoint) — `GOTAB[51B]=121147B`, **DIRECT** entry stub. **REAL L
-  bytes carved** from `025-S3IRPIT.bin` (`mon-analysis/051B-DMACBreakpoint/`).
-- **42B** — `GOTAB[42B]=000000` = **fall-through** (`MFELL -> CALLPROC`), the even-MON
-  path; body in the uncarved resident `CALLPROC` overlay. Documented negative
-  (`mon-analysis/042B-Undocumented/`). NOT illegal (`GOTAB[14B]=OUTBT` is also 0).
-- 13=CIBUF ClearInBuffer, 14=COBUF ClearOutBuffer, 304=MAPS1B SendSIBASMessage
-  (already real L). Correction: the bodies are **not** in `116-S3SERWD.bin` (that
-  segment is data); the direct-dispatched ones are in the S3RPIT overlay.
+- **15B** — worker `MCTAB[15B]` = `SETUP` 103417 in `006-S3FS`. Not in the manual; purpose not known.
+- **42B** — worker `MCTAB[42B]` = `OLDOP` 103037 in `006-S3FS`. Not in the manual.
+- **45B** (DefineBreakpoint) — worker `BDBRK` 002235; **51B** (DMACBreakpoint) — worker `GBRKD` 014263. Which image
+  holds these two bodies is not settled.
+- 13=CIBUF ClearInBuffer (044120), 14=COBUF ClearOutBuffer (044125), 304=MAPS1B SendSIBASMessage (103675).
+  `116-S3SERWD.bin` holds no code for them; that segment is data.
 
-## §2.14 additional internal calls (batches B/C/D — beyond the friend's list)
+## More internal calls
 
-Verified handler bodies found in NPL source:
+Handler bodies in the NPL source:
 - **343 Configuration** `MNCFG` (`RP-P2-CONFG.NPL:220`) — indexed config
   read/write, 6 sub-functions. VERIFIED.
 - **331 DiskMirroring** `MSYSU` (`RP-P2-MSYSU.NPL:16`) — 16 sub-functions
@@ -314,7 +308,7 @@ Verified handler bodies found in NPL source:
 - **345 MTAFunction** `MTSTART` (`MP-P2-TERM-DRIV.NPL:2151`) — connect/disconnect a
   terminal line to a datafield. VERIFIED.
 - **304 SendSIBASMessage** `MAPSIB` (`RP-P2-MONCALLS.NPL:1745`) — SIBAS IPC via
-  RT-common; **corrects a manual OCR error**: Performance is 344 (`MOPERFORMANCE`,
+  RT-common. The manual's table has an OCR error here: Performance is 344 (`MOPERFORMANCE`,
   `MP-P2-PERF-CODE.NPL:685`), NOT 304. VERIFIED.
 - **342 ADP/UELAMUFunction** `MNADP` (`RP-P2-MON-ADP.NPL:59`) — 15 LAMU-segment
   functions. VERIFIED.
@@ -322,67 +316,41 @@ Verified handler bodies found in NPL source:
   SIBAS client + server entries. VERIFIED.
 - **45/46/47/51 debug** via `DEBUGGER` 16-subfunction GOSW
   (`RP-P2-MONCALLS.NPL:2043-2062`) + `BRPNT` (`:1965`) — bodies VERIFIED, but the
-  exact MON#→handler binding is in the absent monitor-level module (UNCERTAIN).
+  exact MON#→handler binding is not in this source (UNCERTAIN).
 
 Not located in this source tree (symbol-only / carved-only): 407 GetStopInfo,
 347 NucleusFunction (`5SERVER`), 264/265/266 ND500 file/magtape, 432 SIBFU,
 163 AwaitRequest (GOTAB[163]=MONERR = illegal at level 14), 261 SyncTable,
 20 WCI, 166 DOLW, 321 UEADM, 320 UELOG, 260 USCNT.
 
-## Answers to the friend's specific questions (TASK-05 §A)
+## Short answers, by call
 
 - **MON 5/6 (RDISK/WDISK):** one shared body, R/W skip flag; scratch = file 100B,
-  block×block-size offset math. **Answered.**
+  block×block-size offset math.
 - **MON 67 (OSIZE):** returns bytes **FREE** in the output buffer (space before the
-  program must wait), not bytes used. **Answered.**
+  program must wait), not bytes used.
 - **MON 75 (REABT) for file 0:** no static file-0 special-case found; manual
-  restricts to sequential mass-storage files. **UNCERTAIN** (needs live check).
-- **MON 120 (WFILE) seek trick:** yes, `NoOfBytes=0` seeks — but to **block
+  restricts to sequential mass-storage files. **UNCERTAIN**.
+- **MON 120 (WFILE) as a seek:** yes, `NoOfBytes=0` seeks — but to **block
   boundaries only**, and to **any block** (offset = block×size), not only block 0.
-  Arbitrary byte offsets need MON 74 (SETBT). **Answered.**
-- **MON 144 (MAGTP):** full per-device function-code table dumped. **Answered.**
+  Arbitrary byte offsets need MON 74 (SETBT).
 - **MON 313 (IBRSIZ):** terminal/TAD/internal-buffer devices only (walks the input
-  ring); not a file call. **Answered** (Wave 1).
+  ring); not a file call.
 - **MON 327 (FSMTY) func 2:** returns **block size in words**, NOT bytes in the
-  command buffer — **contradicts the guess.** func 4 **= GTYPR** (confirmed).
-  **Answered.**
-- **MON 45 = GTYPR ≡ MON327 func 4:** the ND-500 GTYPR job (return TYPRING) is
-  exactly FSMTY func 4 → GTYPR; consistent with the friend's conclusion.
-  **Answered.**
+  command buffer. func 4 **= GTYPR**.
+- **MON 45 as an ND-500 call = GTYPR ≡ MON327 func 4:** the ND-500 GTYPR job (return TYPRING) is
+  exactly FSMTY func 4 → GTYPR.
 - **MON 74 (SETBT) for random-access files:** SETBT (`SETBY=103720` in `006-S3FS.bin`)
-  is the byte-pointer positioning primitive — it sets the next byte to read/written
-  in an opened mass-storage file, bytes numbered from 0. No source-level restriction
+  sets the next byte to be read/written
+  in an opened mass-storage file, bytes numbered from 0. No restriction
   to sequential-only was found, so it is the mechanism used for random access; the
-  exact per-file-type branching was not fully traced statically. **Answered
-  (behaviour PARTIAL).**
-- **MON 42 (friend's TSS guess):** BYTE-VERIFIED `GOTAB[42B]=000000` — a **fall-through**
-  (even-MON path, `MFELL -> CALLPROC`), NOT `MONERR`/illegal (proof: `GOTAB[14B]=0`,
-  OUTBT). Body is in the uncarved resident `CALLPROC` overlay (not `116-S3SERWD`, which
-  is data). 42B is undocumented in the manual; "TSS carry-over" cannot be confirmed.
-  **Answered (documented negative — fall-through byte-proven; body outside carved set).**
-- **MON 51 (DMAC) vs MON 45 (DBRK):** 45=DefineBreakpoint, 51=DMACBreakpoint. BOTH now
-  **REAL L**: byte-verified DIRECT entries `GOTAB[45B]=121075B` / `GOTAB[51B]=121147B`
-  (NOT MFELL) — entry stubs in the S3RPIT `120xxx` dispatch block, carved from
-  `025-S3IRPIT.bin` (`mon-analysis/051B-DMACBreakpoint/`). The stubs link to the shared
-  S3RPIT debugger workers (`DEBUGGER` 16-subfunction GOSW + `BRPNT`) via `JPL I`.
-  **Answered (REAL L — 45B/51B entry stubs carved; the exact worker each stub selects
-  is its own JPL-I target within S3RPIT).**
-- **MON 511 / 512 / 513 / 515 (the showstoppers) — parameter passing:** VERIFIED
+  exact per-file-type branching was not fully traced statically (behaviour PARTIAL).
+- **MON 51 (DMAC) vs MON 45 (DBRK):** 45=DefineBreakpoint, 51=DMACBreakpoint.
+- **MON 511 / 512 / 513 / 515, parameter passing:** VERIFIED
   from **real SINTRAN L bytes** in the `S3MPIT` overlay (not just source): 511 DVIO uses
   message offsets TODF/DNOBY(max 4000B)/11DMA and returns 11NOCHRET with write-back
   mask 100000B; 512/513 share ONE XMSG body dispatching on `N5XFU & X5MASK(77)` with
   the `XMRETMASK` write-back array (byte-exact vs NPL); 515 5MTRANS reads
   5MNWA/5MFNC/5MLGN/5MDIS/5MEMA/5DSEC/5MNOS/5MREQ. Disassembly in
   `mon-analysis/511B-DVIO/`, `512B-XMSGCallA/`, `513B-XMSGCallB/`,
-  `515B-MultipleDataTransfer/`. **Answered (VERIFIED, real L).**
-
-## Status
-
-- **Waves 1–4 — DONE.** Full coverage of the friend's TASK-05 list (ND-100 +
-  ND-500), plus the §2.14 internal-use expansion (batches A–D).
-- **Carved-only bodies (need disassembly, not source):** 410–427 (S3SM5),
-  13/14/15/42/304 (`116-S3SERWD.bin` via CALLPROC), 347/`5SERVER` (S3SM5).
-- **Remaining consolidation:** finish the missing YAMLs (506/510/511/512/513/515
-  written; add 45/46/47/51/343/331/345/342 as capacity allows), and — per user
-  request — build the per-call comprehensive docs (assembly + analysis + Mermaid
-  flow), template established at `mon-analysis/511B-DVIO.md`.
+  `515B-MultipleDataTransfer/`.

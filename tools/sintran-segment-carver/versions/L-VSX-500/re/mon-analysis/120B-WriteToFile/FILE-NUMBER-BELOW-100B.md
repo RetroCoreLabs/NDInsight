@@ -1,6 +1,7 @@
-# MON 120B with a file number below 100B (73B, 1, 0): prediction for probe MF120
+# MON 120B (WriteToFile) with a file number below 100B
 
-All code is read from L07 S3FS (base 026000). The meanings are [I] unless marked [V].
+What SINTRAN L07 does when the file number is not an open-file number (100B-177B): it takes the number as a device.
+Read from L07 S3FS (base 026000). The meanings are [I] unless marked [V].
 
 ## The path [V bytes]
 
@@ -21,7 +22,7 @@ All code is read from L07 S3FS (base 026000). The meanings are [I] unless marked
      - Some other bit patterns, and the second check at 026547-026551, also give 174B.
      - Otherwise 026553 goes to 026716, which queues the transfer.
 
-## Prediction per number [I]
+## What to expect per number [I]
 
 | Number | Expected |
 |---|---|
@@ -29,6 +30,6 @@ All code is read from L07 S3FS (base 026000). The meanings are [I] unless marked
 | 1 | the terminal's logical unit, so the lookup finds it: either 174B or the device write, by the unit's flag bits. Not 132B |
 | 0 | 132B if logical unit 0 does not exist [OPEN: which units exist depends on the system] |
 
-- **ndmonlib's 132B for every number below 100B** fits the lookup-fails case only.
-- **Number 1 is the best test:** a 132B there on lane 2 would prove this reading wrong.
-- **[OPEN]** I did not read the bit meanings of the unit words 7 and 3, and did not read 010376.
+Not measured. Error 132B fits only the case where the lookup fails.
+Not read: the bit meanings of the unit words 7 and 3, and the routine 010376 (LOGPH; described in
+`../122B-ReserveResource/RPIT-WORKER-AND-SERVER-ADM-2026-12-25.md`).

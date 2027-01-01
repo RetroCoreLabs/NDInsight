@@ -25,16 +25,16 @@ Record counts / report ranges are **VERIFIED** — produced by
 
 | Key | Image | Volume | Date | `33CPV` (patch level) | payload | records | report range |
 |---|---|---|---|---|---|---|---|
-| H-17 | `D:\ND\Frode\Sintran III H Patch 17\Patchfile-17.img` | `PATCH-SINTRAN` | 1983-07-04 (+ 1984-01-06) | `000017` | `PATCH-FILE:PATC` 96 910 B | 94 | SIN-H 1–144 |
-| H-223 | `D:\ND\Frode\Sintran III H Patch 223\SINTRAN III H Patchfile 223 (backup).img` | `PATCH-SINTRAN` | 1984-03-25 (+ 1984-11-09) | `000223` | `PATCH-FILE:PATC` 144 608 B | 124 | SIN-H 1–184 |
-| H-2204 | `D:\ND\S\nddisk5.img` | `PATCH-SINTRAN` | 1984-03-25 | `002204` | `PATCH-FILE:PATC` 147 005 B | 126 | SIN-H 1–189 |
-| J-10300 | `D:\ND\Frode\Sintran III J Patch 10300\PATCH-SIN-J-10300, 86.05.14.img` | `ND-PATCH-SIN-J` | 1986-05-14 | `010300` | `PATCHES:PATC` 214 193 B | 236 | SIN-J 1–309 |
-| J-11100 | `D:\ND\Frode\Sintran III J Patch 11100\PATCH-SIN-J-11100, 86.10.23.HKE.img` (and `… (2).img`) | `ND-PATCH-SIN-J` | 1986-10-23 | `011100` | `PATCHES:PATC` 232 179 B | 258 | SIN-J 1–337 |
-| J-11110 | `D:\ND\Frode\Sintran III J Patch 11110\PATCH-SIN-J-11110, 87.08.13.img` | `ND-PATCH-SIN-J` | 1986-10-23 (file dates), floppy label 87.08.13 | `011110` | `PATCHES:PATC` 232 179 B | 258 | SIN-J 1–337 |
-| K-10200 | `D:\ND\S\N-250306K05-patch.img` | `ND-PATCH-SIN-K` | 1988-02-26 … 1988-07-27 | `010200` | `PATCHES-10200:PATC` 241 139 B | 284 | SIN-K 7–417 |
-| K-011411 | `D:\ND\Frode\Sintran III K Patch 011411 (211291K12, 5.25 inch)\211291K12-XX-01D.img` | `ND-PATCH-SIN-K` | 1988-08-23 … 1988-09-01 | `011411` | `PATCHES:PATC` 258 222 B | 297 | SIN-K 7–451 |
+| H-17 | `Frode\Sintran III H Patch 17\Patchfile-17.img` | `PATCH-SINTRAN` | 1983-07-04 (+ 1984-01-06) | `000017` | `PATCH-FILE:PATC` 96 910 B | 94 | SIN-H 1–144 |
+| H-223 | `Frode\Sintran III H Patch 223\SINTRAN III H Patchfile 223 (backup).img` | `PATCH-SINTRAN` | 1984-03-25 (+ 1984-11-09) | `000223` | `PATCH-FILE:PATC` 144 608 B | 124 | SIN-H 1–184 |
+| H-2204 | `S\nddisk5.img` | `PATCH-SINTRAN` | 1984-03-25 | `002204` | `PATCH-FILE:PATC` 147 005 B | 126 | SIN-H 1–189 |
+| J-10300 | `Frode\Sintran III J Patch 10300\PATCH-SIN-J-10300, 86.05.14.img` | `ND-PATCH-SIN-J` | 1986-05-14 | `010300` | `PATCHES:PATC` 214 193 B | 236 | SIN-J 1–309 |
+| J-11100 | `Frode\Sintran III J Patch 11100\PATCH-SIN-J-11100, 86.10.23.HKE.img` (and `… (2).img`) | `ND-PATCH-SIN-J` | 1986-10-23 | `011100` | `PATCHES:PATC` 232 179 B | 258 | SIN-J 1–337 |
+| J-11110 | `Frode\Sintran III J Patch 11110\PATCH-SIN-J-11110, 87.08.13.img` | `ND-PATCH-SIN-J` | 1986-10-23 (file dates), floppy label 87.08.13 | `011110` | `PATCHES:PATC` 232 179 B | 258 | SIN-J 1–337 |
+| K-10200 | `S\N-250306K05-patch.img` | `ND-PATCH-SIN-K` | 1988-02-26 … 1988-07-27 | `010200` | `PATCHES-10200:PATC` 241 139 B | 284 | SIN-K 7–417 |
+| K-011411 | `Frode\Sintran III K Patch 011411 (211291K12, 5.25 inch)\211291K12-XX-01D.img` | `ND-PATCH-SIN-K` | 1988-08-23 … 1988-09-01 | `011411` | `PATCHES:PATC` 258 222 B | 297 | SIN-K 7–451 |
 
-Note on naming: the task brief called `D:\ND\S\nddisk5.img` "vol PATCH-FILE-G".
+Note on naming: the task brief called `S\nddisk5.img` "vol PATCH-FILE-G".
 Its **volume label is actually `PATCH-SINTRAN`**; `PATCH-FILE-G:MODE` is a *file*
 on it. Its patch level is `33CPV=002204`.
 
@@ -75,7 +75,7 @@ media: it shows the FMAC `IMAGE-FILE :` prompt, the `33CPV:000017` banner, the
 1984-11-09 15:13:52  (SYSTEM)PATCH-FILE:OUT;1              9689 bytes    5 pages
 ```
 
-### H-2204 — `PATCH-SINTRAN`, `33CPV=002204` (`D:\ND\S\nddisk5.img`)
+### H-2204 — `PATCH-SINTRAN`, `33CPV=002204` (`S\nddisk5.img`)
 
 ```
 1984-03-25 16:05:32  (SYSTEM)FILE-TEST-H:PROG;1           18432 bytes    9 pages
@@ -123,7 +123,7 @@ two levels. The `PATCHES:PATC` difference is **four lines** (see README §5) —
 report SIN-J 315 revised C → D. The file dates were **not** updated for the
 11110 release; the floppy label date (87.08.13) is the only date evidence.
 
-### K-10200 — `ND-PATCH-SIN-K`, `33CPV=010200` (`D:\ND\S\N-250306K05-patch.img`)
+### K-10200 — `ND-PATCH-SIN-K`, `33CPV=010200` (`S\N-250306K05-patch.img`)
 
 ```
 1988-07-27 14:54:47  (SYSTEM)PATCHES-10200:PATC;1        241139 bytes  118 pages
@@ -182,7 +182,7 @@ remove nothing.
 
 | System | `REVLE` (word oct 4057 of S3?DPIT) | `SYSNO` | matching patch media held? |
 |---|---|---|---|
-| `K-VSX-500` | `010200` | `000144` | **YES** — `D:\ND\S\N-250306K05-patch.img` |
+| `K-VSX-500` | `010200` | `000144` | **YES** — `S\N-250306K05-patch.img` |
 | `L-VSX-500` | `000000` | `000146` | n/a — no level recorded |
 | `M-VSX-500` | `003200` | `000144` | no M-series patch floppy found |
 

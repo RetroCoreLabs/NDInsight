@@ -204,7 +204,7 @@ Saved as
 
 **[VERIFIED]** word-diff of that shipped, unpatched LOAD PROGRAM against the first
 192 words of a **real installed L-version SMD system disc**
-(`D:\ND\HDD\BIGDISK0-L.IMG`, page-0 sha8 `ec962fc2`):
+(`HDD\BIGDISK0-L.IMG`, page-0 sha8 `ec962fc2`):
 
 **176 of 192 words identical.** The 16 that differ are exactly the words PL011
 patches:
@@ -281,7 +281,7 @@ bootable specimen — that is `NALO2, IDENT PL11; JMP I (SINTR`.
 `)9READ` payloads are 8-bit binary; with `-p` no BPUN checksum verifies and no
 ND-100 opcode can be found. Extract with **`ndtool -x -o <dir> <image>`** (no `-p`).
 
-**[VERIFIED]** `SINTRAN-L-1:DATA` (from `D:\ND\S\VSXL1.IMG`, 1 095 538 bytes)
+**[VERIFIED]** `SINTRAN-L-1:DATA` (from `S\VSXL1.IMG`, 1 095 538 bytes)
 contains **22 `)9READ` commands**. Each is followed by ~131 bytes of NUL leader,
 then a MAC `)BPUN` ASCII preamble, then a binary record
 `'!' | u16 load-address | u16 word-count | words | u16 checksum`, big-endian,
@@ -363,7 +363,7 @@ individually. (The LOAD PROGRAM lives in record #1.)
 
 ## 7. Real specimens extracted
 
-`scan_disc_boot.py` was run **read-only** over 54 hard-disc images under `D:\ND\`.
+`scan_disc_boot.py` was run over a private collection of 54 hard-disc images.
 Result: **18 distinct bootable page-0 images**, plus several zero / space-filled
 (non-bootable) and one non-standard. All 18 are saved with a provenance `.md` in
 
@@ -371,24 +371,24 @@ Result: **18 distinct bootable page-0 images**, plus several zero / space-filled
 
 | file | YSWTY | source images (examples) |
 |---|---|---|
-| `disc-smd-059ac510.bin` | 1 SMD | `D:\ND\HDD\BIGDISK0.IMG` |
-| `disc-smd-21382ad9.bin` | 1 SMD | `D:\ND\HDD\a.IMG` |
-| `disc-smd-296ed770.bin` | 1 SMD | `D:\ND\HDD\BIGDISK0-K.IMG`, `BIGDISK0-K2.IMG` |
-| `disc-smd-80ba323f.bin` | 1 SMD | `D:\ND\HDD\c3-k-bd-clean.img` |
-| `disc-smd-86e648bd.bin` | 1 SMD | `D:\ND\HDD\BIGDISK0-M.IMG` |
-| `disc-smd-ec962fc2.bin` | 1 SMD | `D:\ND\HDD\BIGDISK0-L.IMG`, `BIGDISK0-SCSI.IMG`, `c3-k-bd.img` |
-| `disc-winchester-05afdb0f.bin` | 2 W | `D:\ND\HDD\WD0.img`, `WD0-L.img` |
-| `disc-winchester-0ab983b4.bin` | 2 W | `D:\ND\HDD\1325.img`, `c3-recovered.img`, `disk-dump-1k.img`, `c3_2024_1.img` |
-| `disc-winchester-c6f30aba.bin` | 2 W | `D:\ND\HDD\disk-dump.img` |
-| `disc-winchester-d9df77b6.bin` | 2 W | `D:\ND\HDD\tingo_raw_debug.img` |
-| `disc-winchester-e2da6491.bin` | 2 W | `D:\ND\HDD\WD0-M.IMG`, `HD0.IMG`, `COPYTEST.IMG`, `sintran_m.img` |
-| `disc-scsi-47f5dc0d.bin` | 3 SCSI | `D:\ND\HDD\HD00_imaged.img` |
-| `disc-scsi-70c3d994.bin` | 3 SCSI | `D:\ND\HDD\scsi-k.img`, `SCSI-K.image`, `tor-disk.img` |
-| `disc-scsi-9411182f.bin` | 3 SCSI | `D:\ND\SI1.img` |
-| `disc-scsi-a47ce5c4.bin` | 3 SCSI | `D:\ND\HDD\sintran_iii_m05_st31200n.image` |
-| `disc-scsi-d90b55c5.bin` | 3 SCSI | `D:\ND\HDD\scsi-1.img`, `test.IMG`, `disk.image` |
-| `disc-unknown-1da707c1.bin` | 0 | `D:\ND\HDD\BIGDISK0-H.IMG`, `WD.IMG`, `BDH.IMG` — H-version SMD page that *also* drives the console (`IOX 300..306`) |
-| `disc-unknown-8329440e.bin` | 0 | `D:\ND\HDD\disk-dump-2k.img` — Winchester window but `YSWTY` not at the usual offset |
+| `disc-smd-059ac510.bin` | 1 SMD | `HDD\BIGDISK0.IMG` |
+| `disc-smd-21382ad9.bin` | 1 SMD | `HDD\a.IMG` |
+| `disc-smd-296ed770.bin` | 1 SMD | `HDD\BIGDISK0-K.IMG`, `BIGDISK0-K2.IMG` |
+| `disc-smd-80ba323f.bin` | 1 SMD | `HDD\c3-k-bd-clean.img` |
+| `disc-smd-86e648bd.bin` | 1 SMD | `HDD\BIGDISK0-M.IMG` |
+| `disc-smd-ec962fc2.bin` | 1 SMD | `HDD\BIGDISK0-L.IMG`, `BIGDISK0-SCSI.IMG`, `c3-k-bd.img` |
+| `disc-winchester-05afdb0f.bin` | 2 W | `HDD\WD0.img`, `WD0-L.img` |
+| `disc-winchester-0ab983b4.bin` | 2 W | `HDD\1325.img`, `c3-recovered.img`, `disk-dump-1k.img`, `c3_2024_1.img` |
+| `disc-winchester-c6f30aba.bin` | 2 W | `HDD\disk-dump.img` |
+| `disc-winchester-d9df77b6.bin` | 2 W | `HDD\tingo_raw_debug.img` |
+| `disc-winchester-e2da6491.bin` | 2 W | `HDD\WD0-M.IMG`, `HD0.IMG`, `COPYTEST.IMG`, `sintran_m.img` |
+| `disc-scsi-47f5dc0d.bin` | 3 SCSI | `HDD\HD00_imaged.img` |
+| `disc-scsi-70c3d994.bin` | 3 SCSI | `HDD\scsi-k.img`, `SCSI-K.image`, `tor-disk.img` |
+| `disc-scsi-9411182f.bin` | 3 SCSI | `SI1.img` |
+| `disc-scsi-a47ce5c4.bin` | 3 SCSI | `HDD\sintran_iii_m05_st31200n.image` |
+| `disc-scsi-d90b55c5.bin` | 3 SCSI | `HDD\scsi-1.img`, `test.IMG`, `disk.image` |
+| `disc-unknown-1da707c1.bin` | 0 | `HDD\BIGDISK0-H.IMG`, `WD.IMG`, `BDH.IMG` — H-version SMD page that *also* drives the console (`IOX 300..306`) |
+| `disc-unknown-8329440e.bin` | 0 | `HDD\disk-dump-2k.img` — Winchester window but `YSWTY` not at the usual offset |
 | `loadprogram-VSX-L-RELOA.bin` | — | the unpatched 192-word LOAD PROGRAM from the L distribution floppy |
 
 Non-bootable (page 0 all zero): `BIGDISK1.IMG`, `BIGDISK0-EMPTY.IMG`,
@@ -402,9 +402,9 @@ bytes each and are **byte-identical** to real page-0 regions found here:
 
 | blob | sha8 | identical to |
 |---|---|---|
-| `SmdB64` | `296ed770` | `D:\ND\HDD\BIGDISK0-K.IMG` page 0 |
-| `WinchesterB64` | `0ab983b4` | `D:\ND\HDD\1325.img` (Micropolis 1325) page 0 |
-| `ScsiB64` | `d90b55c5` | `D:\ND\HDD\scsi-1.img` page 0 |
+| `SmdB64` | `296ed770` | `HDD\BIGDISK0-K.IMG` page 0 |
+| `WinchesterB64` | `0ab983b4` | `HDD\1325.img` (Micropolis 1325) page 0 |
+| `ScsiB64` | `d90b55c5` | `HDD\scsi-1.img` page 0 |
 | `FloppyB64` | `f3fe2d5a` | a FLOMON BPUN stream (not a mass-storage page) |
 
 Their claimed provenance is confirmed, and the structural claims in
@@ -472,4 +472,4 @@ All under **`tools\boot-floppy\tools\`**:
   parameter set and the `"BD288`/`"W8INC`/`"SCASI` conditionals.
 * `RetroFS:src\RetroFS.NDFS\Creation\NdfsBootBlobs.cs` — the four
   embedded blobs, all cross-validated here.
-* Distribution floppy: `D:\ND\S\VSXL1.IMG` → `SINTRAN-L-1:DATA` (opened read-only).
+* Distribution floppy: `S\VSXL1.IMG` → `SINTRAN-L-1:DATA` (opened read-only).

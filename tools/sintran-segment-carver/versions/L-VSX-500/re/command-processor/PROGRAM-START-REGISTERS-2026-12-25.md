@@ -1,16 +1,19 @@
-# Program start registers - STUSE 014121B onward (L07)
+# The program start code STUSE and MSTUS, word by word (SINTRAN L07)
 
-Static reading of the resident code in `resident/SINTRAN-DATA_commoncode.dis`, 2026-12-25.
-Symbols from `SINTRAN/NPL-SOURCE/SYMBOLS/L07/SYMBOL-1-LIST.SYMB.TXT`.
-Follows REENTRANT-START/README.md section 6, open point 1. No lane-2 run was made for this page.
+The last steps before a program runs: `STUSE` (014121) in the resident code and `MSTUS` (032640) in the PIT image. Neither sets
+start values for A, D, T, X, L or B. The program gets what the block `ESCBL` holds; where those values come from is in
+`ESCBL-WRITERS-2026-12-25.md`.
 
-## Names found
+Read in `resident/SINTRAN-DATA_commoncode.dis` (STUSE and the two routines it calls) and in
+`../segments-ref/026-S3IMPIT/026-S3IMPIT.asm` (MSTUS). Symbols from `SINTRAN/NPL-SOURCE/SYMBOLS/L07/SYMBOL-1-LIST.SYMB.TXT`.
+All numbers octal.
+
+## Names
 
 | Address | Symbol | Note |
 |---|---|---|
 | 014121 | STUSE | the code the start path jumps to |
-| 032640 | MSTUS | address STUSE hands to another level |
-| 032600 | MOINF | cell block just before MSTUS |
+| 032640 | MSTUS | address STUSE hands to level 2 |
 | 010000 | NUPIA / RESES / LV12 | called from STUSE |
 | 001135 | XBMRE | called from STUSE |
 | 144032 | TTIFI | S3CP frame cell B-146 |
@@ -36,49 +39,21 @@ The disassembler shows the pool words after 014143 as instructions; they are dat
 | 014143 | ION | interrupts on; level 2 now runs |
 
 The word after 014143 is a pool word, so level 1 does not go on in a straight line here.
-STUSE itself never loads the program's start address into P and never sets A, D, T, X, L or B
-for the program. The only register it writes into another level is level 2's P, set to MSTUS.
+The only register STUSE writes into another level is level 2's P, set to MSTUS. Word 14 of the record at (4007), the current RT
+description, is ACT1S, its first active segment; 004735 swaps it with T (`REENTRANT-START/README.md` section 3).
 
-## MSTUS 032640 - what level 2 runs first
+## MSTUS 032640: what level 2 runs first
+
+MSTUS is in the PIT image (`017-S3SMPIT` / `026-S3IMPIT`), not in the resident image, where other code stands at the same address.
 
 | Address | Code | What it does |
 |---|---|---|
-| 032640 | JXZ 14 | X = 0: go to 032654 |
-| 032641-032653 | loop | uses X and T as a chain (LDATX/LDXTX), writes words through B; ends when X = 0 |
-| 032654 | LDA -45; COPY SA DB | B := (032607), a MOINF cell |
-| 032656 | PON; EXIT | paging on; P := L |
+| 032640 | JPL I 4 | call XSETU 013571 (pool 032644): PCR := BACTP |
+| 032641 | LDX 4 | X := 144330, ESCBL (pool 032645) |
+| 032642 | LRB 1 | load all eight registers of level 1 from ESCBL |
+| 032643 | JMP I 3 | go to PITEX 032000 (pool 032646) |
 
-So when level 2 leaves MSTUS: X = 0, B = the word in 032607, P = level 2's own L.
-A, D and T are what the loop left, or what level 2 held before if X was 0 at entry.
-Where level 2's L and the MOINF cells are set was NOT read.
-
-## The four measured sets
-
-The order of the six numbers in the coordinator's message (which number is which register) is
-not stated there and was not checked here, so no line can be matched register by register.
-
-| Set | Explained by this reading? |
-|---|---|
-| RONNY after log-in 42/1/0/026125/027034/144200 | NO. 144200 is the S3CP frame base; this reading does not show where it is put in B. |
-| After DUMP-PROGRAM-REENTRANT 001130/1/1/0/001133/000560 | NO |
-| After BRF-LINKER 027514/1/0/003777/027515/002602 | NO |
-| LANE2 after LIST-FILES 24/1/0/124/1027/201 | NO |
-
-What the reading does support: STUSE and MSTUS do not load fixed start values, so the program
-gets registers left behind by earlier code on the level it runs on. This agrees with the REGSA
-result in REENTRANT-START/README.md section 5 (the start sets no register of its own).
-
-## Not resolved
-
-- Which level the user program runs on, and whether MSTUS's EXIT is the jump into the program.
-  GUESS, NOT VALIDATED: P := L in MSTUS is that jump, with L set by the code that last ran on level 2.
-- What 010000 (NUPIA) and 001135 (XBMRE, which loads PCR with TRR) change before the hand-over.
-- What fills MOINF 032600-032610 and the chain MSTUS walks.
-- Record 004007 word 14 and the call to 004735.
-
-## Second pass: 010000, 001135 and the MOINF cells
-
-### 010000 (RESES), called from STUSE 014135
+## 010000 (RESES), called from STUSE 014135
 
 | Address | Code | What it does |
 |---|---|---|
@@ -90,9 +65,9 @@ result in REENTRANT-START/README.md section 5 (the start sets no register of its
 | 010017-010023 | LDT 15 (-45B); call XGTDF; BSET ZRO 60 DA; call XSTDF | datafield word -45B: bit 6 cleared |
 | 010024-010027 | LDA -25; COPY SA DL; ION; EXIT | L restored from 007777, return |
 
-It changes two datafield words and leaves A, T, X as whatever XGTDF/XSTDF left. Bit names NOT resolved.
+It changes two datafield words and leaves A, T, X as whatever XGTDF/XSTDF left. The bits have no known names.
 
-### 001135 (XBMRE), called from STUSE 014136
+## 001135 (XBMRE), called from STUSE 014136
 
 | Address | Code | What it does |
 |---|---|---|
@@ -104,31 +79,19 @@ It changes two datafield words and leaves A, T, X as whatever XGTDF/XSTDF left. 
 | 001152-001155 | LDX I 4; STA ,X 17; COPY SD DX; EXIT | word 17 restored; X restored from D |
 
 So 001135 runs the code at 144163B under page table setting 035616B and then puts the old setting back.
-Leaves A = T = the old word 17, X and L as on entry, D = X. What runs at 144163B was NOT read
-(144163B is in the S3CP frame page; GUESS, NOT VALIDATED: it is code placed there, not a frame cell).
+It leaves A = T = the old word 17, X and L as on entry, D = X. What runs at 144163B was not read
+(144163B is in the S3CP frame page).
 
-### MOINF 032607 and 032610 - who writes them
+## Start registers seen on a running system
 
-The two cells are written by the code just before MSTUS:
+SINTRAN III L on the nd100x emulator, in the order X T A D L B:
 
-| Address | Code | What it does |
-|---|---|---|
-| 032631 | STA -21 | 032610 := A (0 or bit 140 set, from the test at 032621-032630) |
-| 032632-032633 | COPY SB DA; STA -24 | **032607 := B of the code running here** |
-| 032634 | LDT I 71; LDXTX 7 | T := (GLOBP/SEGTB 004320); X := word 7 of that |
-| 032636-032637 | LDT I 70; POF | T := (CORMB 004322); paging off |
-| 032640 | MSTUS | the chain loop, with that X and T |
+| When | Registers |
+|---|---|
+| first program after a user logged in | 000042 000001 000000 026125 027034 144200 (144200 is the S3CP frame base) |
+| after DUMP-PROGRAM-REENTRANT | 001130 000001 000001 000000 001133 000560 |
+| after BRF-LINKER | 027514 000001 000000 003777 027515 002602 |
+| first program after a second user logged in | 000024 000001 000000 000124 001027 000201 |
 
-Entries into this code: pool words 033536 = 032611 and 033542 = 032616 (symbols ID10 = 033537 and
-WT10 = 033542 lie on this table; what the table is was NOT read).
-
-So the B a program gets at the EXIT in MSTUS is the B that was live when 032611/032616 last ran and
-stored it in 032607. The X loop walks the chain that starts at word 7 of the block in GLOBP (004320),
-with T = (CORMB 004322); each step writes through B (STD ,B 0) and ends at X = 0.
-GUESS, NOT VALIDATED: the loop moves page table entries for a segment list (POF, PCR-like words).
-
-### What this adds to the measured sets
-
-Still no set is explained. The B that the program gets now has a named source (032607, stored at
-032633), but which code last passed 032633 before each measured start is not known from the static
-reading. The breakpoint at 032656 (MON lane low, boot 8b) is the measurement that answers it.
+They differ with what ran before, which fits the code: the start sets no register of its own except P
+(`REENTRANT-START/README.md` section 5 shows the same with a program that prints its registers).

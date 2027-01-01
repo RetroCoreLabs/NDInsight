@@ -5,7 +5,7 @@ The **bit file** is the volume's allocation bitmap: **one bit per page**,
 [master block](directory-label.md) gives its first page. To allocate a page the
 filesystem finds a `0` bit and sets it; to free a page it clears the bit.
 
-Sources: real disk `~/repos/nd100x/SMD0.IMG` (PACK-ONE); NDFS
+Sources: real disc image `SMD0.IMG` (PACK-ONE); NDFS
 `ndfs-c/src/bit_file.c` + `include/ndfs/bit_file.h` (the reader that reproduces
 `ndtool`'s free/used counts — note this is NOT independent corroboration, see section 2);
 carved
@@ -37,7 +37,7 @@ files, and the bitmap's own pages) are fully allocated.
 
 ---
 
-## 2. Word / bit ordering (CORRECTED 2026-08-02)
+## 2. Word / bit ordering
 
 For page (block) `N`, the bit file is an array of **16-bit WORDS**:
 
@@ -135,7 +135,7 @@ NDFS enforces this: `ndfs_bf_find_free()` scans from block 7
 consistent with the reservation. **VERIFIED (NDFS + real bytes).** That the same
 0-6 reservation is enforced by `006-S3FS` `GPAGE`/`ALPAG` is **INFERRED** -
 confirming it in the carved allocator is **OPEN-Q3** in the
-[foundation README](../README.md#6-open-questions---what-each-later-phase-needs).
+[foundation README](../README.md#6-what-is-not-known).
 
 Page 0 itself holds the boot code + master block; the low pages also hold the
 object file, user file, and the bitmap - `image_creator.c` marks page 0, the

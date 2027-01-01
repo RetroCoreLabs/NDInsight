@@ -1,8 +1,8 @@
-# MON 330B TerminalStatus (TERST) - the worker TRTER, L07
+# MON 330B TerminalStatus (TERST): what the worker TRTER writes, L07
 
-Static carve of the L07 worker for MON 330B, made to say what SINTRAN writes from byte 24 of the 22-word buffer
-for a terminal with a user. Written 2026-12-25 for MON lane high (sintranx/ndmonlib BUGS M55). Tags: [V] read
-in the bytes; [I] inferred from the bytes; [OPEN] not known.
+The 22-word answer of MON 330B, word by word, with the code that makes it. Bytes 24-43 hold a text read from the other terminal: the
+start of its command line. Tags: [V] read
+in the bytes; [I] inferred from the bytes; [OPEN] not known. "Seen" means measured on SINTRAN III L on the nd100x emulator.
 
 ## Where the worker is
 
@@ -16,7 +16,7 @@ in the bytes; [I] inferred from the bytes; [OPEN] not known.
     It has its own frame (`,B -200`...), its own error exit, and `EXIT` at 123233.
   - So the worker is taken from `003-S3CP` (the MON-CALL-INDEX row says "resident / 003-S3CP" too). [I, structural
     coherence]
-  - [OPEN] How this fits "page table 4" in doc 35 has not been checked live.
+  - How this fits "page table 4" in that table is [OPEN].
 - Disassembly used: `segments/003-S3CP.bin`, byte-swapped, `nd100-dis -a -o -b 030000`, addresses 122606-123251.
 
 ## What the worker does (the parts that matter for bytes 24-43)
@@ -40,43 +40,33 @@ in the bytes; [I] inferred from the bytes; [OPEN] not known.
 ## What this says about bytes 24-43 [I unless marked]
 
 - The text is NOT built from a program name or a file name. It is copied word for word from address 144744 in the
-  target terminal's address space. On lane 2 the command processor runs with B = 144200 (MON lane high's REGSA
-  measurement), so 144744 is offset 544B into the command processor's per-terminal area. The guess is that this
+  target terminal's address space. The command processor runs with B = 144200 (seen), so 144744 is offset 544B into the command processor's per-terminal area. The guess is that this
+  area holds the terminal's command line. [I]
   area holds the terminal's command line. [I]
 - The copy runs until it meets a CR (15B), in either byte of a word. The CR is replaced by an apostrophe (`'`).
   When the CR is in the high byte, the low byte of that word is 0. [V]
 - It copies at most 10 words (20 bytes, bytes 24-43). A line of 20 characters or more gets no apostrophe at all. [V]
 - Nothing after the last word written is written by this loop. Bytes after the apostrophe keep what the user's
-  buffer held, unless CPYTU copies more than the words built. [I; OPEN which, see the probe]
+  buffer held, unless CPYTU copies more than the words built. [I]
 - Letters are not changed: no upper-casing is in the loop. [V for the loop; whatever stored the line may have changed them, OPEN]
 
-## Predictions for the probe row (MON lane low, boot 8a, probe MONUS key P = own terminal)
+## Example: what bytes 24-43 should hold [I]
 
-Each line below is what the carve predicts, if 144744 holds the line as typed, starting at the command word. That
-starting point is [OPEN]. MONUS fills the buffer with 052525 first.
+Seen: a program started as `PMONUS` got `PMONUS'`. The other lines are what the code gives if 144744 holds the line as typed,
+starting at the command word; they are not measured.
 
-| Typed at @ | Predicted bytes from 24 |
+| Typed at @ | Bytes from 24 |
 |---|---|
-| `PMONUS` (control, measured before as `PMONUS'`) | `PMONUS'`, then the rest as filled (052525) |
-| `PMON` | `PMON'` - the line as typed, not the file's full name |
+| `PMONUS` | `PMONUS'` (seen), then the buffer's old contents |
 | `(SYSTEM)PMONUS` | `(SYSTEM)PMONUS'` (15 bytes) |
 | `pmonus` | `pmonus'` in small letters, unless the line is stored in capitals |
-| `PMONUS A,B` | `PMONUS A,B'` - the parameters are on the line |
-| key Q after `LIST-FILES ,,,` on the other terminal | `LIST-FILES ,,,'` |
-| key Q after `DIRECTORY-STATISTICS PACK-ONE` | `DIRECTORY-STATISTIC` and `S` = the first 20 bytes, no apostrophe |
+| `PMONUS A,B` | `PMONUS A,B'` |
+| `LIST-FILES ,,,` on the other terminal | `LIST-FILES ,,,'` |
+| `DIRECTORY-STATISTICS PACK-ONE` | `DIRECTORY-STATISTIC` and `S` = the first 20 bytes, no apostrophe |
 
-- If the probe shows only the command word (no prefix, no parameters), then 144744 holds a stored command name,
-  not the line. The loop above still holds; only the meaning of 144744 changes.
-- If the bytes after the apostrophe come back 0, CPYTU copies the whole work area. If they come back 052525, it
-  copies only the words built.
+If a program gets only the command word, without prefix and parameters, 144744 holds a stored command name and not the line.
 
-## For IN-BCKMAN-XX-B02 on sintranx
-
-The call was T=1 (own terminal), with the line `(211226B02-XX-01D:FLOPPY-USER)IN-BCKMAN-XX-B02`, which is 46
-characters. If the carve's reading holds, bytes 24-43 are its first 20 characters, `(211226B02-XX-01D:FL`, with no
-apostrophe. [I, wait for the probe]
-
-## Words 0-11 and the check before the text (added 2026-12-25)
+## Words 0-11 and the check before the text
 
 The words are built in a work area and then copied out. Every store goes through one pool word, `145513`, which is
 `UESCR` in SYMBOL-1-LIST. The pool word is reached as `STA I ,X <d>`; X is the word index in `,B -176`, and the
@@ -84,10 +74,10 @@ pool words at 123035, 123133 and 123247 all hold 145513. [V]
 
 | Words | Code | What is stored |
 |---|---|---|
-| 0-7 | 122760-122766 `LDX 50` / `JPL I 50` (pointer 123034 -> `016561` = `FILSY`), then 122767-122776 a loop of `LDA I ,X 40` (pointer 123033 = 145116 = `WORKA`) / `STA I ,X 41` (pointer 123035 = `UESCR`) while X < 8 | the user name: a file-system call (FILSY) fills WORKA, and 8 words are copied from it. [V code; I that FILSY gives the name of the target's user. Lane 2 measured the name, an apostrophe, then left-over bytes: the left-over bytes are WORKA's old contents.] |
+| 0-7 | 122760-122766 `LDX 50` / `JPL I 50` (pointer 123034 -> `016561` = `FILSY`), then 122767-122776 a loop of `LDA I ,X 40` (pointer 123033 = 145116 = `WORKA`) / `STA I ,X 41` (pointer 123035 = `UESCR`) while X < 8 | the user name: a file-system call (FILSY) fills WORKA, and 8 words are copied from it. [V code; I that FILSY gives the name of the target's user. Seen: the name, an apostrophe, then left-over bytes: the left-over bytes are WORKA's old contents.] |
 | index set | 122777-123000 `SAA 10` / `STA ,B -176` | the next word written is word 8. [V] |
-| 8 | 123001-123021: X = target block; if its word 13 is non-zero: 3 when its word 0 is non-zero, else 4; if word 13 is 0: 2 when `,B -170` is 2, else 1 (`SAT 2` / `SKP IF DA UEQ ST` / `JMP 2` / `SAA 1`) | the terminal's mode. Measured 1 on lane 2. [V code; meaning I] |
-| 9 | 123036-123044: `,B -167`, made 1 when it is more than 1 (`SAT 1` / `SKP IF DT LST SA` / `JMP 2` / `SAA 1`) | the state. Measured 1. `,B -167` is set at 122736-122747 from two calls through pointers 123025/123030; 1 when neither path applies. [V code; meaning I] |
+| 8 | 123001-123021: X = target block; if its word 13 is non-zero: 3 when its word 0 is non-zero, else 4; if word 13 is 0: 2 when `,B -170` is 2, else 1 (`SAT 2` / `SKP IF DA UEQ ST` / `JMP 2` / `SAA 1`) | the terminal's mode. Seen: 1, a plain logged-in terminal. [V code; meaning I] |
+| 9 | 123036-123044: `,B -167`, made 1 when it is more than 1 (`SAT 1` / `SKP IF DT LST SA` / `JMP 2` / `SAA 1`) | the state. Seen: 1. `,B -167` is set at 122736-122747 from two calls through pointers 123025/123030; 1 when neither path applies. [V code; meaning I] |
 | 10 | 123046-123064: (`,B -171` minus the word at pointer 123133's base ...), `RDIV` by 26B, then a scale through 123134-123136 | CPU minutes (measured: 1 after 60 s of CPU). The arithmetic is read; the inputs are [I]. |
 | 11 | 123066-123110: two calls through pointers 123142/123143 (`GET1L` / its error exit), a double subtract, `RDIV` by the word at pointer 123133 + 33 | minutes logged on (measured 5). [I] |
 
@@ -112,32 +102,9 @@ pool words at 123035, 123133 and 123247 all hold 145513. [V]
 - When EXSEC bit 0 is off, every terminal's text is shown.
 - When it is on, another terminal's text is shown only if that terminal's current user (CURUS) is the caller's own,
   or the caller's PASST word is 2. Otherwise bytes 24-25 become `'` and 0, and nothing more is written.
-- This may explain an earlier lane-2 case where the text was only `'`. That is [OPEN]: the console idle at @ may
-  simply have had an empty line.
-- For the probe: EXSEC on the lane-2 pack is [OPEN]. If key Q (another terminal, another user) gives only `'`,
-  this check is the reason. Log in as the same user, or as SYSTEM, to compare.
 
-## Not done
+## What is not known
 
 - The inputs of words 10 and 11 (which counters) are not traced to symbols.
-- Live check: a breakpoint at 123155 (after GET1L) on lane 2 would show the words read from 144744, and a read
-  of 004266 would show EXSEC.
-
-## Prediction for boot 8a's MONUS, A=37B, 22-word buffer (2026-12-25) [I from the carve above]
-
-| Words | Expected |
-|---|---|
-| 0-7 | the target terminal's user name from WORKA, an apostrophe, then WORKA's left-over bytes |
-| 8 | mode: 1 for a plain logged-in terminal (3 or 4 if target word 13 is set) |
-| 9 | state: 1 |
-| 10 | CPU minutes used |
-| 11 | minutes logged on |
-| 12-21 (bytes 24-43) | the text at 144744 in the target's space, word for word, up to the first CR, which becomes `'`; at most 10 words (20 bytes, and then no apostrophe) |
-
-- The text is shown only if EXSEC bit 0 is off, or the target's current user is the caller's,
-  or the caller's PASST is 2. Otherwise bytes 24-25 are `'` and 0.
-- Words after the apostrophe keep what the buffer held, unless CPYTU copies more [OPEN].
-- That 144744 holds the last command line as typed is [I]. A breakpoint at 123155 on lane 2
-  shows the words read.
-- **For the build:** words 10-11 need the CPU-time and logon-time counters. Their inputs are not
-  traced to symbols [OPEN]. Use MONUS's measured values.
+- That 144744 holds the last command line as typed is [I].
+- Whether EXSEC bit 0 (004266) is on depends on the system.

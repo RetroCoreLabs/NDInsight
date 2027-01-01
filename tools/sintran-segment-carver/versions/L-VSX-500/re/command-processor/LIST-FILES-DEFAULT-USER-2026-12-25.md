@@ -1,16 +1,12 @@
-# LIST-FILES with an empty name: whose files it lists (the UE installer's `LIST-FILE,,,,`), L07
+# LIST-FILES with an empty name: whose files it lists (SINTRAN L07)
 
-Carve 2026-12-25. [V] read in the bytes or in the log, [I] inferred, NOT VALIDATED where said.
+[V] read in the bytes or seen on a running system, [I] inferred.
 Listing: S3FS (segment 006) `../006-S3FS.dis`. Symbols: SYMBOL-1-LIST (L07).
 
-## The answer
-
 LIST-FILES takes the user from three words: **USDI 146275** (the directory) and **USNO 146276** (the user number),
-and CUSER 146274 next to them. **MON 241B NewUser** changes all three. The UE installer calls 241B NewUser
-USER-ENVIRONMENT (log #140) and never switches back before `LIST-FILE,,,,` (#664). So the listing is
-USER-ENVIRONMENT's, although the program runs as SYSTEM.
-The answer is none of the other words that were asked about: the RT description, the last ENTER-DIRECTORY,
-321B, 323B or 70B.
+and CUSER 146274 next to them. **MON 241B NewUser** changes all three. So after a program has called 241B, an empty
+name means the files of that user, not of the user who logged in. The RT description, the last ENTER-DIRECTORY and
+the calls 321B, 323B and 70B do not decide it.
 
 ## 1. LIST-FILES reads the user from USDI and USNO
 
@@ -35,33 +31,33 @@ store through X after loading the pointer would not be found by it]:
 | RUSCN 106562 (242B OldUser) | 106603-106610 | USDI, USNO and CUSER are written back (from the kept word; not read in detail) |
 | OLDOP 103037 (open) | 103064-103071 save, 103315-103321 restore | saved at the start and put back at the end of an open, so not a lasting change |
 | OPSCR 072163, CRALF 105562, RLUSE 115020, INITF 027652 | 072311-072315, 106001-106005, 115142, 027752 | not read for this question |
-| S3CP | 062505-062520, 062712-062716, 065110-065114 | the 065034 save and restore (320B) was already ruled out; the other two were not read |
+| S3CP | 062505-062520, 062712-062716, 065110-065114 | the 065034 save and restore (320B); the other two were not read |
 
 - The 241B worker is SUSCN: `../mon-analysis/241B-NewUser/README.md`; 241B -> SUSCN [V there].
 - That MRENU's path (SSM = 1) reaches the stores at 114600-114606 is [I]. The branches between 114420 and 114577
   were not followed word by word.
 
-## 3. What the UE installer did (sintranx m10 log)
+## 3. An example: the USER-ENVIRONMENT installer
 
-Log: WSL `~/app-keep/sys-u5-m10/UE-INSTALL-C-20261225-074038-T36-5.LOG` (user SYSTEM, terminal 36) [V]:
+The monitor calls the installer makes, run as user SYSTEM in the sintranx emulator [V]:
 
-| # | Call | What |
+| Call number | Call | What |
 |---|---|---|
-| 25, 33, 39, 47 | 242B OldUser | each one just before a 241B (what it restores was not read) |
+| 25, 33, 39, 47 | 242B OldUser | each one just before a 241B |
 | 27, 35, 41, 49 | 241B NewUser | SYSTEM |
 | 138 | 242B OldUser | |
 | 140 | 241B NewUser | **USER-ENVIRONMENT** (skip return, A = 0) |
 | 141-663 | | no other 241B or 242B. 317B runs DELETE-USERS-FILES (16 times) and TERMINAL-MODE; 321B is called with A = 1, 2, 3, 4, 7 |
 | 664 | 317B | `LIST-FILE,,,,` |
 
-So at #664 CUSER, USDI and USNO are USER-ENVIRONMENT's [I from section 2]. LIST-FILES with an empty name then
-lists USER-ENVIRONMENT's files, which is what lane 2 showed.
+So at call 664 CUSER, USDI and USNO are USER-ENVIRONMENT's [I from section 2]. LIST-FILES with an empty name then
+lists USER-ENVIRONMENT's files, as seen on SINTRAN III L on the nd100x emulator.
 
-## For ndmonlib [I]
+## 4. The rule
 
-The default user for LIST-FILES (and for any name with an empty or no user part) has to be the user that 241B
-NewUser set last, not the program's log-in user. 242B OldUser puts it back. The same three words are used by
-the 54B delete (EMPTY-USER-PART.md), so DELETE-USERS-FILES before #664 ran with the same user.
+The default user for LIST-FILES (and for any name with an empty or no user part) is the user that 241B
+NewUser set last, not the program's log-in user [I]. 242B OldUser puts it back. The 54B delete uses the same three words
+(`../mon-analysis/54B-DeleteFile/EMPTY-USER-PART.md`).
 
-NOT VALIDATED: the rest of LIFIL after SEPOB; whether 317B runs the command with these same words (they are in
+Not read: the rest of LIFIL after SEPOB; whether 317B runs the command with these same words (they are in
 the program's area at 146274, which 317B shares with the program, [I]); RUSCN's restore in detail.

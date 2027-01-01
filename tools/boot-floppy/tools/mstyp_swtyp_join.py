@@ -22,7 +22,7 @@ code falls below the SWTYP>=7 floor (DISC-33MB / DISC-66MB), which no carved
 kernel supports.
 
 All data below is [VERIFIED] from binaries:
-  * MACM_9483_TABLE  -- hexdump of ram:9483 in MACM-1718L.BPUN (this session).
+  * MACM_9483_TABLE  -- hexdump of ram:9483 in MACM-1718L.BPUN.
   * DISPN_BY_DTNAME  -- carved DISPE/DTxxx records, CARVED-DISC-SUPPORT.md sec.1.3.
 No manual was consulted. This script does not read any binary; it is a pure
 re-derivation harness so the bridge can be regression-checked if either table is

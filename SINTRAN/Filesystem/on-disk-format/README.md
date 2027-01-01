@@ -91,7 +91,7 @@ genuine SINTRAN `CRDIR`. Details in
 - **Bitmap:** allocation search direction (upward vs highest-range) and the
   0-6 reservation in the carved `GPAGE`/`ALPAG` (OPEN-Q3).
 
-See the [foundation README section 6](../README.md#6-open-questions---what-each-later-phase-needs)
+See the [foundation README section 6](../README.md#6-what-is-not-known)
 for the full list. Allocation-code and CRDIR analysis (Phases 5-7) live under
 [../code-logic/](../code-logic/README.md).
 

@@ -1,31 +1,16 @@
-# Unqualified MON 50 OPEN: does SINTRAN search current-user only, or fall back to (SYSTEM)? - CARVE (L07, segment 006-S3FS)
+# Opening a file without a user name: SINTRAN looks at the own user first, then at user SYSTEM (L07)
 
-**Answer for the nd500x / mon_path.c author.** Question relayed:
-> On an unqualified 50B OPEN, does the resolver (GFILI/GCFIL) search only the current user, or fall
-> back current-user -> (SYSTEM), or use a search-list / default-dir-index / friend-gate - and is the
-> fallback SINTRAN's own or the linker's (LOAD emitting an explicit (SYSTEM) prefix)?
+**The current user's directory first, then a fallback to user (SYSTEM) inside SINTRAN itself - and the fallback
+is left out when the name gives a user.** The whole thing is in `GFILI` in segment `006-S3FS`. A program does **not** have
+to build a `"(SYSTEM)name"` string to get the SYSTEM directory searched. The SINTRAN III Users Guide says the same (section 5).
 
-**Source of truth:** `006-S3FS.asm` (this folder), whole-segment `nd100-dis`. Addresses octal; every
+Source: `006-S3FS.asm` (this folder), whole-segment `nd100-dis`. Addresses octal; every
 citation is `ADDR (line N)` into that file. Version L-VSX-500 (L07). Symbols:
 `006-S3FS.symbols.txt` (FILSYS-SYMBOLS). Binary: `../../../segments/006-S3FS.bin`, load base `26000B`,
 big-endian; byte offset of address `A` = `(A - 26000B) * 2`.
 
-Evidence tags: **[V]** = I read the bytes at the cited addr/line and they say this. **[I]** = inferred
+Evidence tags: **[V]** = the bytes at the cited addr/line say this. **[I]** = inferred
 from control-flow shape + symbol names, NOT fully byte-decoded. **[OPEN]** = not determined.
-
----
-
-## 0. VERDICT (one line)
-
-**Current-user directory FIRST, then a SINTRAN-INTERNAL fallback to user (SYSTEM) - and the fallback
-is SUPPRESSED when the spec names a user explicitly.** It is not "current user only"; it is not the
-linker's job. The whole thing lives inside `GFILI` in segment `006-S3FS`. A caller does **not** have
-to build a `"(SYSTEM)name"` string to get the SYSTEM directory searched - SINTRAN does it.
-
-Mapping to the request's options: it is **(C)-then-(B)** - a default-directory + directory-walk that
-**terminates in an automatic (SYSTEM) scan**, all internal to the file system. It is **NOT (A)**.
-
-This also matches the SINTRAN III Users Guide verbatim (independent confirmation, see section 5).
 
 ---
 
@@ -61,7 +46,7 @@ index, and not SYSTEM.
 
 ---
 
-## 3. The fallback: directory walk then automatic (SYSTEM)  [V - decisive]
+## 3. The fallback: directory walk then automatic (SYSTEM)  [V]
 
 `GOBJI` returns via the SINTRAN skip-count convention (0-way = fail). Its **fail (+0) return** lands
 on `057264`, which jumps into `GFILI`'s tail block at `057405`:
@@ -86,7 +71,7 @@ Tail block `057405-057504` - the fallback engine [V]:
 057443  JPL I 23 -> ptr 057466=056326 = GOBJI   ; SECOND scan, under SYSTEM         (13401)
 ```
 
-**Byte-verified facts:**
+**Read in the bytes:**
 - **[V]** GFILI calls `GOBJI` **twice**: first `057263 (13289)`, again `057443 -> 057466=056326
   (13401 / ptr 13420)`.
 - **[V]** The fallback is entered ONLY when the first scan returns `56`/`57` (`057406-057413`,
@@ -108,18 +93,18 @@ Tail block `057405-057504` - the fallback engine [V]:
 
 ---
 
-## 4. The four sub-questions, answered
+## 4. Short answers
 
 | # | Question | Answer |
 |---|----------|--------|
 | a | Current-user only, or fall back to (SYSTEM)? | **Falls back.** Own default directory first, then user SYSTEM. [V] two GOBJI scans + GSYSI in GFILI. |
 | b | current-user -> (SYSTEM), or a search-list / default-dir-index / friend-gate? | **Both flavours: a default-directory-index (GDEFD) + a directory walk (GDIRT) that TERMINATES in a (SYSTEM) scan (GSYSI).** Not a bare two-shot. [V] structure. |
 | c | Is the fallback SINTRAN's own, or the linker's (LOAD prepends "(SYSTEM)")? | **SINTRAN's own** - it lives in `GFILI @057173` inside `006-S3FS`. The linker does NOT need to prepend `(SYSTEM)`; OPEN does it. [V] GSYSI reached from GFILI's own tail block. |
-| d | Does the friend/public access check steer name resolution? | **No.** `GFIAC @057771` (ring/friend/public access) is **not referenced anywhere inside GFILI's body** - it is a POST-resolution permission gate run by the OPEN worker AFTER the entry is found. It does not choose which user/dir is searched. [I] (subagent grep of ptr-value `057771`: hits only in the open/rename/set-access workers, none in `057173-057504`). |
+| d | Does the friend/public access check steer name resolution? | **No.** `GFIAC @057771` (ring/friend/public access) is **not referenced anywhere inside GFILI's body** - it is a permission check run by the OPEN worker AFTER the entry is found. It does not choose which user/dir is searched. [I] (the pointer value `057771` is found only in the open/rename/set-access workers, none in `057173-057504`). |
 
 ---
 
-## 5. Independent confirmation - SINTRAN III Users Guide
+## 5. The SINTRAN III Users Guide
 
 `Reference-Manuals/ND-60.050.06 SINTRAN III Users Guide.md` (lines 1720-1724) documents exactly this,
 for the same GFILI resolver used by `@`-command / program lookup:
@@ -132,26 +117,25 @@ for the same GFILI resolver used by `@`-command / program lookup:
 - Bullet 1 = the `GDIRT` walk + `GSYSI` fallback (section 3).
 - Bullet 2 = the `,B40 != -1` suppression at `057417` (a named user disables the fallback).
 
-The manual states the rule; the carve proves **where** it is (GFILI, `006-S3FS`) and that it is
+The manual states the rule; the code shows **where** it is (GFILI, `006-S3FS`) and that it is
 internal to the file system, not the loader.
 
 ---
 
-## 6. For mon_path.c (actionable)
+## 6. For an emulator of the OPEN call
 
 1. On an **unqualified** name (no `(user)`, no directory prefix): search the caller's **own default
-   directory first**, and on "no such file" **fall back to the (SYSTEM) directory** - implement this
-   inside the OPEN resolver. Do **not** assume the caller/linker prepends `(SYSTEM)`; it does not.
+   directory first**, and on "no such file" **fall back to the (SYSTEM) directory**, inside the OPEN itself. The
+   caller or linker does not put `(SYSTEM)` in front.
 2. **Suppress the SYSTEM fallback** when the spec names a user explicitly (`(USER)name`) - then only
    that user's directory is searched.
 3. Trigger is the file-name-not-found code **`56` (octal, "No such file name")**; ambiguous is `57`.
    The fallback runs on `56`/`57`, not on other errors.
-4. SYSTEM is resolved **by name** (GSYSI -> GMUSI), not a fixed user number - but for an emulator a
-   fixed "(SYSTEM)" directory is a faithful enough model of the observable behaviour.
+4. SYSTEM is resolved **by name** (GSYSI -> GMUSI), not by a fixed user number.
 
 ---
 
-## 7. Still OPEN (honest)
+## 7. What is not known
 
 - Exact predicate that sets `,B40` to `-1` vs a real value in `SEPOB` (the "was a user/dir named"
   test) - behaviour is confirmed by the manual, the byte-level setter is not fully decoded.
@@ -161,5 +145,4 @@ internal to the file system, not the loader.
   on the symbol name + the manual, not on a decoded ASCII constant.
 - The `010506`/`010500` exit-dispatch helpers (`057461`/`057463`) - commoncode, below this segment.
 
-*Companion (name-MATCHING inside a directory): `FLPAR-MDEAB-FILENAME-RESOLVER-CARVE.md` (this folder).
-Status-of-record: [`SINTRAN/CARVING-HANDOFF.md`](../../../../../../../SINTRAN/CARVING-HANDOFF.md).*
+Finding a name inside a directory: `FLPAR-MDEAB-FILENAME-RESOLVER-CARVE.md` (this folder).

@@ -1,11 +1,9 @@
 # Extracting SINTRAN resident code and data
 
-Full path: `tools/sintran-segment-carver/EXTRACTING-RESIDENT-CODE.md`
-
-The single guide for the memory-**resident** parts of SINTRAN that the segment
+How to get at the memory-**resident** parts of SINTRAN that the segment
 carver does **not** produce: the resident common code, the resident common data
 (the top page with the device registers and login state), the RT-loader area, and
-the resident level-14 monitor-call dispatch. For the ordinary paged system segments
+the monitor-call dispatch. For the ordinary paged system segments
 see the companion [EXTRACTING-SEGMENTS.md](EXTRACTING-SEGMENTS.md).
 
 ---
@@ -23,9 +21,8 @@ image (`FLAG` SEGFIL# = 0, `SEGLE > 0`, `MADR > 0`). Two things fall outside tha
   It lives in separate NDFS files, described below.
 
 Consequence: routines and variables at fixed resident addresses (e.g. the password
-fold, `OPWCH`, `PASST`, the GOTAB dispatch) are **not** in any per-segment `.bin`,
-even after the full-length carve fix. They must be pulled from the resident images
-or captured live.
+fold, `OPWCH`, `PASST`) are **not** in any per-segment `.bin`. They must be pulled from the resident images
+or read in the memory of a running system.
 
 ---
 
@@ -95,14 +92,15 @@ standard blocks 64/128, and the bytes match the K05 image.)
 
 ---
 
-## 5. Resident monitor-call dispatch (level 14 / GOTAB)
+## 5. The monitor-call dispatch (level 14)
 
-The resident level-14 MON dispatch is captured **inside a carved SEGFIL0 segment**,
-not in the resident images above: it is in `segments/116-S3SERWD.bin`, mapped
-resident at base `0o3000` (0x600). Key entries (identified by GOTAB content
-signature, since S3MPIT / S3RPIT / S3IMAGE do not carve):
-- `ENT14 = 072167`, `GOTAB = 071233` (256-word jump table), dispatch `JMP ,X` at
-  `072260`.
+The level-14 dispatch is in the PIT image, `segments/026-S3IMPIT.bin` (the same words are in `017-S3SMPIT.bin`), load base `32000B`:
+
+- `ENT14 = 072167B`, `GOTAB = 071233B` (256 words, one per monitor call), dispatch `JMP ,X` at `072260B`.
+- 224 of the 256 words of `GOTAB` are `072114B` = `MFELL`. `MFELL` goes on to `CALLP`, which takes the worker from `MCTAB`.
+- `MCTAB = 005620B` is in `segments/044-S3IDPIT.bin`. `MCTAB[N]` is the worker of monitor call N.
+
+The words at `071233B` in `SINTRAN-DATA_commoncode.bin` and in `116-S3SERWD.bin` are something else. See section 9.
 
 See `SINTRAN/OS/23-MON-CALL-DISPATCH-DEVELOPER-GUIDE.md`
 and `SINTRAN/OS/31-MON-CALL-HANDLER-TABLE.md` for the handler of each call.
@@ -121,7 +119,7 @@ device registers (`2TREG/2DREG/2XREG`), file-system state (`WCOUN 177651`,
 the resident-data page baked as zeros into every segment image and populated only
 at runtime. So full-length carving puts the fold's *addresses* in range but **not**
 its runtime *values*. To observe the folded password word or the runtime-resolved
-fold linkage, capture live via DAP.
+fold linkage, read the memory of a running system in an emulator's debugger.
 
 Resident login/user **code** candidates: `USERD = 176254`, `LOGSE = 176146`,
 `BCLOG = 176112`, `D8LOG = 170271` / `8LOGL = 170272`. NOTE these sit ABOVE the
@@ -176,9 +174,9 @@ EXTRACTING-SEGMENTS.md section 6) and are byte-identical in the code region.
    has non-zero content at X - that segment is the PIT overlay for that page. For
    0o26000-0o31777 that is Extended Common (`061-S3IECOM.bin`).
 3. Some resident code also lives inside ordinary carved segments (e.g. the level-14
-   MON dispatch is in `116-S3SERWD.bin`, section 5).
+   MON dispatch is in `026-S3IMPIT.bin`, section 5).
 
-### 7.4 Load into Ghidra / disassemble (for other tools and LLMs)
+### 7.4 Load into Ghidra / disassemble
 
 Extended Common (worked example):
 - **Ghidra**: import `segments/061-S3IECOM.bin`, Raw Binary, processor
@@ -188,8 +186,8 @@ Extended Common (worked example):
   (pass decimal `11264` to the `-b` flag):
   ```bash
   python3 -c "import sys;d=bytearray(open(sys.argv[1],'rb').read());d[0::2],d[1::2]=d[1::2],d[0::2];open(sys.argv[2],'wb').write(d)" \
-    segments/061-S3IECOM.bin /tmp/s3iecom.le.bin
-  nd100-dis -a -S -o -b 11264 /tmp/s3iecom.le.bin
+     segments/061-S3IECOM.bin s3iecom.le.bin
+   nd100-dis -a -S -o -b 11264 s3iecom.le.bin
   ```
 - Common code image: same rules at **base 0x0** (nd100-dis `-b 0`).
 
@@ -223,8 +221,7 @@ identify the right overlay - you must add a **semantic-coherence** test.
    Worked measurement for the ND-500 level-12 driver over `0o136000-0o144000`,
    counting hits on `5MBBANK, NXTMSG, EMONICO, XACTRDY, WN5STATUS, ...`:
    - **S3IMPIT / S3SMPIT: 140 hits** (5MBBANK x29, NXTMSG x24, XACTRDY x17 ...)
-   - S3SM5 / S3SSM5: 8 (plus 73 invalid ND-100 opcodes + IOX - it is 32-bit ND-500
-     code, wrong instruction set)
+   - S3SM5 / S3SSM5: 8 (the ND-500 system monitor, other code)
    - S3FS / S3SFS: 5 (file-system code); S3DMAC: 0; S3RFAC: doesn't span the range.
 2. **Confirm with byte anchors** that cannot coincide: (a) a routine that ends by
    indirecting through inline pointer words - e.g. `SWMC` ends `JPL I` / `JMP I`
@@ -264,93 +261,42 @@ octal, VERIFIED as coherent code with the NPL-shape prologue):
 | 5MTRANS (515B) | 0o143445 | `X=:CMSGA / A:=B / LDT 5MBBANK / AAX 5MNWA / LDDTX` |
 
 Full annotated L disassembly:
-`versions/L-VSX-500/re/ND500-HANDLERS-OVERLAY.md`. This resolves the handlers from
-disk (the emulator live-memory dump described elsewhere is the fallback, not needed).
+`versions/L-VSX-500/re/ND500-HANDLERS-OVERLAY.md`.
 
 ---
 
-## 8. Live-DAP capture of the running dispatch table (definitive, 2026-07-10)
+## 8. Reading the tables in a running system
 
-The OFFLINE carve route (§7) is preferred, but for anything the carve can't hold
-(runtime-populated cells, overlay pages not mapped in a carve) the DEFINITIVE source
-is the running system read over DAP. Booting the L image under nd100x and reading
-memory proved the following — treat these as ground truth over any carve for the
-dispatch region:
+What the carved images cannot hold (cells filled at run time, pages that are not mapped) can be read from the memory of SINTRAN
+running in an emulator with a debugger (`nd100x --debugger`). Three things to know:
 
-### 8.1 `MGOTA` / GOTAB is at virtual `0x729b` (octal 071233) — symbol-confirmed
-
-`MGOTA` (MON GO TAble) is a named symbol at `0x729b` in
-`re/116-S3SERWD.ghidra-symbols.txt:3719` and `re/003-S3CP.ghidra-symbols.txt`.
-`ENT14 = 0x7477` (octal 072167). Each `GOTAB[MON#]` is one word = the handler
-address for that monitor call.
-
-> **Correction to §5:** §5 says the dispatch table is "captured inside carved
-> `116-S3SERWD.bin`." That is only true for the *addresses/symbols*. The actual
-> `071233` REGION in the carved `.bin` is runtime-populated (reads as data/zero on
-> disk, same as the §6 resident-data page). The LIVE values below come from DAP, not
-> from `116-S3SERWD.bin`. Do not disassemble `071233` out of the carve — read it
-> live.
-
-### 8.2 A `GOTAB[n] == 000000` entry means "second-level fall-through", NOT illegal
-
-Verified live: `GOTAB[14B] = 000000` yet MON 14 = OUTBT is a real, heavily-used
-call. A zero slot means MON n is dispatched by the level-14 fall-through
-(`MFELL` -> `CALLPROC`, a second-level table in an as-yet-uncarved overlay), not
-that MON n is unimplemented. **Never record a zero-GOTAB call as "illegal."**
-(This corrected a near-miss on MON 42, `GOTAB[42B]=0`.)
-
-### 8.3 Non-zero handlers point into the PIT-overlay window and read zero at idle
-
-Verified live GOTAB entries: `GOTAB[15B]=120501`, `GOTAB[51B]=121147`,
-`GOTAB[1B]=120303`, `GOTAB[13B]=120454`. These targets sit in the swappable
-overlay window `0o104000-0o170000`. Reading them at an arbitrary idle pause returns
-**all-zero** — the overlay holding the handler body is not mapped in the idle
-context. The POINTER is real; the CODE is only present when that MON runs. To
-disassemble the body, read it WHILE MAPPED:
-  1. translate virtual page -> physical frame via the page table (`ispace:`/`dspace:`
-     reads) and read `phys:<frame>`; or
-  2. break inside level-14 dispatch while that MON executes (correct overlay swapped
-     in), then read the virtual address.
-Do NOT just set an instruction breakpoint at the overlay virtual address during boot
-— the page isn't the handler page yet, and it hangs.
-
-### 8.4 How to run the capture (raw DAP, one connection)
-
-Operational rules live in the debug skill (`~/.claude/skills/nd100-debug/SKILL.md`,
-"Raw-DAP live-memory session"). Summary: start `nd100x --debugger -p <port>
---boot=smd` in the BACKGROUND; do the whole job in ONE connection
-`initialize -> attach{pid:1} -> configurationDone -> continue -> sleep ~16s ->
-pause -> readMemory`; never reconnect a second client (hangs); use a private port
-(`-p 4712`) if another session holds 4711; byte-swap DAP reads before `nd100-dis`
-(it is little-endian only), never for Ghidra.
+- A virtual address is only right for the page table that is active. At an idle stop, code that runs under another page table reads as
+  zero or as other code. Read the words through the physical address, or stop while the code you want is running.
+- Do not read `071233B` through whatever page table happens to be active at a stop. Under the wrong page table it gives the words of the resident
+  common code (`[1]` = 120303B, `[13B]` = 120454B, `[14B]` = 0, `[15B]` = 120501B, `[51B]` = 121147B), which are not `GOTAB`.
+- The words come out in the host's byte order; swap bytes as `nd100-dis` needs (section 7.4).
 
 ---
 
-## 9. The MON dispatch is THREE layers (2026-07-11) - static carves cannot close it
+## 9. From the monitor-call number to the worker
 
-Verified by 30+15 agent runs and a live trace. The ND-100 MON dispatch has three layers,
-and per-call carving only captures the two ends:
+Every step can be read in the carved images:
 
 ```
-MON N -> GOTAB[N]                              (level-14; commoncode.bin 071233B+MON#; byte + LIVE proven)
-      -> resident CALLPROC / segment-switch    (UNCARVED overlay - the gap)
-      -> worker body (RDISK/OSIZE/DEBUGGER/...) (real SINTRAN L bytes, byte-proven)
+MON N -> ENT14 072167B -> GOTAB[N] = MFELL 072114B -> CALLP 032201B -> MCTAB[N] (044-S3IDPIT, 005620B + N) -> the worker
 ```
 
-- `GOTAB[N]` is either an **F16xx stub** address (in `025-S3IRPIT.bin`) or **000000**
-  (fall-through). Both then pass through the resident `CALLPROC` second-level dispatch,
-  which is memory-resident and NOT in any carve.
-- Therefore the `MON N -> specific worker` LINK is **not statically provable** for ND-100
-  calls. Verdicts recorded per call in `versions/L-VSX-500/re/mon-analysis/*/DISPATCH.md`:
-  0 fully proven, 7 partial, **6 misattributed** (worker unreachable from `GOTAB[N]` by any
-  resolvable path: 5,45,67,304,313,327), 2 unresolved (13,14). The carved worker BODIES are
-  still real bytes and correct-family by symbol; they just sit downstream of the uncarved bridge.
-- **Two conflicting symbol tables** (different revisions), do not mix: `SYMBOL-1-LIST` /
-  `FILSYS-SYMBOLS` give the worker names (`RDISK=102021`, `OSIZE=044231`, `CIBUF=044120`);
-  `SYMBOL-2-LIST` gives the `F16xx` stub names. Always report which table an address came from.
-- **Closing the gap needs a LIVE trace** - the static bridge is unfollowable. Use the
-  full-speed native breakpoint: `nd100x --breakpoint=<worker addr> --ring-dump=200 --boot=smd`
-  (foreground, to a file); if the OS halts on the worker, the ring dump shows the CALLPROC
-  path that reached it. Details in `~/.claude/skills/nd100-debug/SKILL.md`.
-- Tools: `scripts/prove-mon.py` (derive dispatch from ground truth; ND-500 calls are NOT
+- 32 of the 256 words in `GOTAB` are not `MFELL`: the level-14 code of those calls starts at that address. For example
+  `[1]` = 071633B and `[2]` = 071635B.
+- `MCTAB` has 216 words that are not zero. A zero means that the call is handled at `GOTAB` or is not there in this version.
+- The worker address is a virtual address in the page table the call runs under. `SINTRAN/OS/35-MON-CALL-LEVEL-AND-PAGE-TABLE.md` has the
+  level and page table per call; the same number in another segment is other code.
+- Two symbol lists go with the two kinds of address: `SYMBOL-1-LIST` and
+  `FILSYS-SYMBOLS` have the worker names (`RDISK=102021`, `OSIZE=044231`, `CIBUF=044120`);
+  `SYMBOL-2-LIST` has the `F16xx` names. Say which list an address came from.
+- ND-500 calls do not use `GOTAB`: calls 400B-440B have their own table in `030-S3SM5.bin` at word `040041B + N`, and 500B-523B are the level-12
+  handlers of section 7.7.
+
+Worked example, step by step: `versions/L-VSX-500/re/mon-analysis/GOLDEN-PATH.md`. Programs: `scripts/prove-mon.py`,
+`scripts/validate-mon-carves.py`.
   GOTAB-dispatched and are guarded), `scripts/validate-mon-carves.py` (closure integrity).

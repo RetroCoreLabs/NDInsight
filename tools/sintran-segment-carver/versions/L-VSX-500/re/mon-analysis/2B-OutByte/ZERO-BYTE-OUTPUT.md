@@ -1,9 +1,7 @@
-# 2B OutByte to a terminal: what happens to a 0 byte and to 200B
+# MON 2B (OutByte) to a terminal: what happens to a 0 byte and to 200B
 
-Why: sintranx drops every 0 byte a program writes with MON 2B. This comes from
-`io_write_char` in its `run/run.c` (commit 430e82b), based on one lane-2 trace: terminal 1,
-A=0 only. Here SINTRAN's own output path is read, to see where a 0 byte or 200B could be
-skipped.
+SINTRAN writes a 0 byte to the terminal card like any other byte; nothing in the output path read here skips it. 200B normally
+goes out as 0, because bit 7 is cleared unless the terminal is in 8-bit mode.
 
 [V] = read in the source or the bytes. [I] = read from the code, not measured. [OPEN] = not known.
 
@@ -39,57 +37,8 @@ to CXRBPUT, and no CXRBPUT body was found.
 - Step 2, the level-4 entry at 032355 in the L07 bytes, was not followed word by word [OPEN]. A
   skip of 0 could only be there or in the 5SPLITDF path.
 
-## This does not agree with the lane-2 trace
+## If you measure this on the nd100x emulator
 
-sintranx's rule comes from a trace taken with `ND100X_INPUT_TRACE`. The code above sends a 0
-byte to the card. Possible reasons, none checked:
-- terminal 1 on lane 2 is a 5SPLITDF or other special datafield;
-- the level-4 entry (step 2) drops it;
-- the trace does not show bytes written to the console card at all. Its name says input. What it
-  records was not read.
-All three are [OPEN].
-
-## Prediction for MON lane low's BACKGAMMON row
-
-From the code above, all [I]:
-- On a plain terminal other than 1, not in 8-bit mode: the 0 byte after `DLE 05` reaches the
-  terminal card as 0.
-- The same on terminal 1, unless terminal 1's datafield takes the 5SPLITDF path or the trace
-  cannot see console output.
-- A 200B byte reaches the card as 0, unless the terminal is in 8-bit mode outside command state.
-- If the row shows the 0 on the other terminal but not on terminal 1, the difference is in
-  terminal 1's datafield or in the trace, not in a rule about 0 bytes.
-
-## For sintranx (not changed here)
-
-By the code, dropping every 0 byte on every terminal is not what SINTRAN does. The current rule
-should stay until the BACKGAMMON row is measured, because the lane-2 trace is the only
-measurement. Clearing bit 7 when the terminal is not in 8-bit mode is SINTRAN behaviour [V source].
-
-## Why the lane-2 trace saw no 0 byte (read 2026-12-25)
-
-nd100x itself drops it, before the trace. In nd100x `src/devices/terminal/device_terminal.c`,
-the write-data case of the terminal card is [V, read]:
-
-```
-case TERMINAL_WRITE_DATA:
-    if (value == 0)
-    {
-        break;
-    }
-    char c = (char)(value);
-    terminal_input_trace('W', self, (uint8_t)value);
-```
-
-So a 0 byte that SINTRAN writes to any terminal card is thrown away by the emulator and never
-reaches `ND100X_INPUT_TRACE`. The lane-2 trace on terminal 1 (sintranx 430e82b) therefore measured
-nd100x, not SINTRAN. It cannot show whether SINTRAN writes the 0 byte. By the code above, SINTRAN
-does write it [V source, I for L07].
-
-Consequences:
-- The BACKGAMMON row on lane 2 will show no 0 byte on any terminal, whatever SINTRAN does. It
-  cannot settle the question as it is. A breakpoint or count on the IOX write to the card (before
-  nd100x's test), or the level-10 driver's IOX in the debugger, would.
-- A 200B byte is not 0, so it is traced; that part of the row still measures SINTRAN.
-- Whether a real terminal card passes a 0 byte to the line is a hardware question; nd100x's drop
-  has no comment giving a source [OPEN].
+The nd100x emulator throws a 0 byte away when it is written to the terminal card (`src/devices/terminal/device_terminal.c`,
+case TERMINAL_WRITE_DATA: `if (value == 0) break;`), so a trace of its terminal output never shows one. That says
+nothing about SINTRAN. Whether a real terminal card passes a 0 byte to the line is a hardware question, not known here [OPEN].

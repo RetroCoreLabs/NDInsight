@@ -1,7 +1,8 @@
-# The control-store gate - the exact emulator answer (byte-verified)
+# The control-store gate: how SINTRAN decides that the ND-500 control store is loaded
 
-This closes the investigation that started when Ronny's emulator hung: `@ND-500` -> `VERSION` /
-`LOAD-SWAPPER` -> "Loading Control Store" -> loop/fail (no `CONTROL-STORE:DATA` microcode present).
+SINTRAN loads the ND-500 microcode only when it sees the micro clock standing still. An emulator that reports that
+state makes `@ND-500` -> `VERSION` / `LOAD-SWAPPER` stop at "Loading Control Store" when no `CONTROL-STORE:DATA`
+file is present.
 
 ## The gate condition (VERIFIED)
 The SINTRAN ND-500 driver reads the interface **STATUS** register (`RSTA5`, IOX `dev+2`) and tests
@@ -17,9 +18,10 @@ The driver takes this as "the control store is not loaded" and the operation ret
 ANY `MON 60` triggers a control-store load when the microcode is not resident (this is why even
 `VERSION` hung). With no `CONTROL-STORE:DATA` file, the load fails and it loops.
 
-## THE EMULATOR FIX
-To make the monitor believe the control store IS loaded and the ND-500 is ready, the emulated
-interface's **`RSTA5` (STATUS, IOX `dev+2`) read must return:**
+## What an emulator must return
+
+For the monitor to take the control store as loaded and the ND-500 as ready,
+the interface's **`RSTA5` (STATUS, IOX `dev+2`) read must return:**
 - **bit 9 `5CLOST` (`001000`) = CLEAR** - micro clock running (control store loaded). **This is the
   key bit.**
 - bit 5 `5ILOCK` (`000040`) = CLEAR - not currently running/locked (idle, ready to accept work).
@@ -30,7 +32,7 @@ interface's **`RSTA5` (STATUS, IOX `dev+2`) read must return:**
 
 i.e. return a STATUS of `0` (or with only bit 0 "interrupt enabled" set) for a ready, idle,
 control-store-loaded ND-500. **Do NOT set bit 9.** That alone clears the `ECSLOAD` gate and lets
-`VERSION` and the rest of the monitor proceed without a real microcode image (Q7).
+`VERSION` and the rest of the monitor proceed without a real microcode image.
 
 ## Full STATUS (RSTA5) bit map (from ND500-BUS-INTERFACE-REFERENCE.md 4.2, byte-verified)
 | bit | mask | symbol | meaning |
@@ -47,15 +49,13 @@ control-store-loaded ND-500. **Do NOT set bit 9.** That alone clears the `ECSLOA
 | 10-14 | `076000` | - | stop reason |
 | 15 | `100000` | - | CONTROL bit 15 |
 
-## Caveats
-- This satisfies the *gate* so the monitor proceeds; it does NOT make the ND-500 actually execute
-  (there is still no microcode engine). It unblocks the ND-100 <-> ND-500 message/command traffic
-  (the carve goal), not real ND-500 program execution.
+## Limits
+
+- This satisfies the *gate* only. Running ND-500 programs still needs an ND-500 behind the interface.
 - The activation protocol (bus doc 5.1) also checks `5ILOCK` (terminate first if running) - keep it
   clear for an idle ND-500.
 - VERIFIED: the bit-9 gate + STATUS map (bytes + NPL + hardware manual, cross-agreeing). INFERRED: the
-  exact full STATUS word to return - `0`/interrupt-enabled is the safe ready-idle value; confirm by
-  driving the emulator once the change is in.
+  exact full STATUS word to return - `0`/interrupt-enabled is the safe ready-idle value.
 
 Source: `030-S3SM5` driver (`RSTAT`/`RSTA5`), `MP-P2-N500.NPL`/`XC-P2-N500.NPL`, N500-SYMBOLS,
 `SINTRAN\ND500\ND500-BUS-INTERFACE-REFERENCE.md` section 4.2.

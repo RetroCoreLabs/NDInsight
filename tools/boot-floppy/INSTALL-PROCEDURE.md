@@ -28,17 +28,17 @@ Extracted read-only with
 
 | image | volume label | files |
 |---|---|---|
-| `D:\ND\S\VSXK1.img` | `N-220046K03--01D` | `MACM-1718L:BPUN`, `SINTRAN:DATA` |
-| `D:\ND\S\VSXK2.img` | `N-220046K03--02D` | `NEW-SYSTEM:PROG`, `DMAC-1915F:BPUN`, symbol lists |
-| `D:\ND\S\N-250306K05--01D.img` | `N-250306K05--01D` | `MACM-1718L:BPUN`, `SINTRAN:DATA` |
-| `D:\ND\S\N-250306K05--02D.img` | `N-250306K05--02D` | `NEW-SYSTEM:PROG`, `DMAC-1915F:BPUN`, symbol lists |
-| `D:\ND\S\N-250306K05-patch.img` | `ND-PATCH-SIN-K` | `PATCHES-10200:PATC`, `START-PATCH-FILE:MODE`, `PATCH-FILE:MODE`, `SYMBOLS-10200:FADM`, `REFERENCE-10200:FADM`, `NEW-SYSTEM:PROG` |
-| `D:\ND\S\VSXL1.IMG` | `250305L07-XX-01D` | `MACM-1718L:BPUN`, `SINTRAN-L-1:DATA` |
-| `D:\ND\S\VSXL2.IMG` | `250305L07-XX-02D` | `SINTRAN-L-2:DATA` |
-| `D:\ND\S\VSXL3.IMG` | `250305L07-XX-03D` | `NEW-SYSTEM:PROG`, `DMAC-1915G:BPUN`, symbol lists, XMSG |
-| `D:\ND\S\250306M06-XX-01D.image` | `250306M06-XX-01D` | `MACM-1718L:BPUN`, `SINTRAN-M-1:DATA` |
-| `D:\ND\S\250306M06-XX-02D.image` | `250306M06-XX-02D` | `SINTRAN-M-2:DATA` |
-| `D:\ND\S\250306M06-XX-03D.image` | `250306M06-XX-03D` | `NEW-SYSTEM:PROG`, `DMAC-1915G:BPUN`, `ND500-MONITOR:BPUN`, symbol lists |
+| `S\VSXK1.img` | `N-220046K03--01D` | `MACM-1718L:BPUN`, `SINTRAN:DATA` |
+| `S\VSXK2.img` | `N-220046K03--02D` | `NEW-SYSTEM:PROG`, `DMAC-1915F:BPUN`, symbol lists |
+| `S\N-250306K05--01D.img` | `N-250306K05--01D` | `MACM-1718L:BPUN`, `SINTRAN:DATA` |
+| `S\N-250306K05--02D.img` | `N-250306K05--02D` | `NEW-SYSTEM:PROG`, `DMAC-1915F:BPUN`, symbol lists |
+| `S\N-250306K05-patch.img` | `ND-PATCH-SIN-K` | `PATCHES-10200:PATC`, `START-PATCH-FILE:MODE`, `PATCH-FILE:MODE`, `SYMBOLS-10200:FADM`, `REFERENCE-10200:FADM`, `NEW-SYSTEM:PROG` |
+| `S\VSXL1.IMG` | `250305L07-XX-01D` | `MACM-1718L:BPUN`, `SINTRAN-L-1:DATA` |
+| `S\VSXL2.IMG` | `250305L07-XX-02D` | `SINTRAN-L-2:DATA` |
+| `S\VSXL3.IMG` | `250305L07-XX-03D` | `NEW-SYSTEM:PROG`, `DMAC-1915G:BPUN`, symbol lists, XMSG |
+| `S\250306M06-XX-01D.image` | `250306M06-XX-01D` | `MACM-1718L:BPUN`, `SINTRAN-M-1:DATA` |
+| `S\250306M06-XX-02D.image` | `250306M06-XX-02D` | `SINTRAN-M-2:DATA` |
+| `S\250306M06-XX-03D.image` | `250306M06-XX-03D` | `NEW-SYSTEM:PROG`, `DMAC-1915G:BPUN`, `ND500-MONITOR:BPUN`, symbol lists |
 
 [VERIFIED] — `ndtool -t` listings of all eleven images.
 
@@ -466,12 +466,11 @@ the *core-image* maximum used by the patch macros, not a disc size. [VERIFIED.]
 **No — not at MACM generation time.** The operator does not type a capacity,
 cylinder count or page count anywhere in the `)9BYTT` block.
 
-> **Scope corrected 2026-08-02.** Absence of a size parameter at GENERATION time is equally
-> consistent with "size is supplied later" — and it is: `CARVED-DISC-SUPPORT.md` carves the
+> The size is supplied later: `CARVED-DISC-SUPPORT.md` carves the
 > prompt `ID NUMBER OF PAGES:`, the operator-supplied size that reaches `GSIZE` and thence
-> `ALBIT` at directory-creation time. The `)9BYTT` dummies cannot see that stage, so they
-> cannot speak to it.
- He types **one octal number from a table
+> `ALBIT` at directory-creation time.
+
+The operator types **one octal number from a table
 that is compiled into MACM**, in answer to `ENTER MSTYP:`, plus `R` or `F` in
 answer to `REMOVABLE OR FIXED (R/F):`. [VERIFIED — the prompt strings, and the
 absence of any size parameter in the `)9BYTT` block, where all five candidate
@@ -659,7 +658,7 @@ table; it is only in MACM's MSTYP list. [VERIFIED.]
 ```powershell
 # 1. extract (read-only) — repeat per image
 #    NO -p: it strips bit 7 of every byte and corrupts the :BPUN binaries on this image.
-norskdata-ndfs:ndfs-c\build-win\ndtool.exe -x -o <outdir> D:\ND\S\VSXL1.IMG
+norskdata-ndfs:ndfs-c\build-win\ndtool.exe -x -o <outdir> S\VSXL1.IMG
 
 # 2. pull out headers, disc-type tables and device-name tables
 python tools\boot-floppy\tools\extract_media_install_evidence.py <media-root> --out <evidence-dir>

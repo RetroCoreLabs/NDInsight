@@ -18,12 +18,12 @@ not as evidence; the tables below are decoded from the binaries.
 | Question | Answer |
 |---|---|
 | Do hard-coded SCSI VENDOR / PRODUCT strings exist in ND software? | **YES** — but **not** in SINTRAN III and **not** in MACM. |
-| Where? | In the ND **stand-alone diagnostic programs** `SCSI-TV` ("SCSI Test and Verify") and `DISK-MM` ("DISK Media Maintenance"), which ship on the ND-210523 test diskettes and run under `TPE-MON`. Also as an installed file-system copy on one hard-disk image, `D:\ND\HDD\nd-test_ny.img` (§5.5). **[VERIFIED]** |
+| Where? | In the ND **stand-alone diagnostic programs** `SCSI-TV` ("SCSI Test and Verify") and `DISK-MM` ("DISK Media Maintenance"), which ship on the ND-210523 test diskettes and run under `TPE-MON`. Also as an installed file-system copy on one hard-disk image, `HDD\nd-test_ny.img` (§5.5). **[VERIFIED]** |
 | Is it a table? | **YES — two linked tables**: a VENDOR table (8-char ASCII + code + pointer + count) and a PRODUCT table (16-char ASCII + code). The vendor record points into the product table and says how many products that vendor has. Layout byte-verified, §2. |
-| Is it a whitelist or cosmetic? | **It depends on the version** (§4.4 code, §4.5 measured, 2026-11-04). SCSI-TV B00/C00: an unknown name gives a warning and some tests are skipped; the program never stops and never refuses the drive. SCSI-TV C04: any name is accepted, an unknown drive is treated as a standard disk/streamer/magtape/optical drive. DISK-MM-B00/B01: a vendor name that does not start with `ND` is **refused** at SELECT-DEVICE; an `ND...` name or an unknown product gives a warning and works. DISK-MM-C03: any name is accepted. **[VERIFIED by disassembly and by runs on nd100x]** |
+| Is it a whitelist or cosmetic? | **It depends on the version** (§4.4 code, §4.5 measured). SCSI-TV B00/C00: an unknown name gives a warning and some tests are skipped; the program never stops and never refuses the drive. SCSI-TV C04: any name is accepted, an unknown drive is treated as a standard disk/streamer/magtape/optical drive. DISK-MM-B00/B01: a vendor name that does not start with `ND` is **refused** at SELECT-DEVICE; an `ND...` name or an unknown product gives a warning and works. DISK-MM-C03: any name is accepted. **[VERIFIED by disassembly and by runs on nd100x]** |
 | Did ND drives have special firmware? | **Yes, an "ND PROM"** — DISK-MM help texts, §6a. No program that writes the vendor/product name into a drive was found (§6a). |
 | Does the SINTRAN III kernel contain them? | **NO — NOT FOUND** in any carved K/L/M segment, resident common code, symbol list or NPL source, in any of the four encodings searched. The kernel's SCSI `INQUIRY` requests only **8 bytes**, so it never even receives the vendor field (bytes 8-15) or product field (bytes 16-31). §5. |
-| Does MACM contain them? | **NO — NOT FOUND** in `D:\ND\BPUN\MACM-1718L.BPUN`, `MACM-1718K.BPUN`, or the MACM copies on the K/L/M generation diskettes. §5. |
+| Does MACM contain them? | **NO — NOT FOUND** in `BPUN\MACM-1718L.BPUN`, `MACM-1718K.BPUN`, or the MACM copies on the K/L/M generation diskettes. §5. |
 | Hardware in the binaries but **NOT** on the wiki list | **EXABYTE EXB-8200 / EXB-8500**, **HP 88780**, **CDC 94161-156 / 94171-9 / 94171-7 / 94171-5 / 94181-15 / 94181-13**, **EMD 97201 (000)** and **(1.2)**, extra ARCHIVE VIPER serial variants **99999 / 25066 / 21835**, ` TDC 3600 EXPR.` and `RG TDC 3600`, plus the vendor aliases `MICROP`, `CDC`, `NDARCHIV`, `ND ARCHV`, `NDTANDBE`, `NDEXABYT`, `NDEXABY`, `NDHP`. §3. |
 
 ---
@@ -36,13 +36,13 @@ The strings occur in exactly two ND program families, on the ND-210523
 
 | diskette image | program file | version banner (byte offset) |
 |---|---|---|
-| `D:\ND\S\210523G02-XX-02D.image` | `SCSI-TV-B00.TEST` | `SCSI Test and Verify - Version : B00 - 1988-06-15` @ 531 |
-| `D:\ND\S\210523G02-XX-02D.image` | `DISK-MM-B00.TEST` | `DISK Media Maintenance - Version : B00 - 1988-06-09` @ 541 |
-| `D:\ND\S\210523H00-XX-02D.image` | `SCSI-TV-C00.TEST` | `SCSI Test and Verify - Version: C00 - 1988-12-08` @ 531 |
-| `D:\ND\S\210523H00-XX-02D.image` | `DISK-MM-B01.TEST` | `DISK Media Maintenance - Version : B01 - 1988-11-14` @ 541 |
-| `D:\ND\S\Nd-210523I01-XX-02D.img` | `SCSI-TV-C04.TEST` | `SCSI Test and Verify - Version: C04 - 1990-06-11` @ 2991 |
-| `D:\ND\S\Nd-210523I01-XX-02D.img` | `DISK-MM-C03.TEST` | `DISK Media Maintenance - Version: C03 - 1990-06-11` @ 31237 |
-| `D:\ND\S\210523G02-XX-02D.image-org` | identical copy of the G02 diskette | — |
+| `S\210523G02-XX-02D.image` | `SCSI-TV-B00.TEST` | `SCSI Test and Verify - Version : B00 - 1988-06-15` @ 531 |
+| `S\210523G02-XX-02D.image` | `DISK-MM-B00.TEST` | `DISK Media Maintenance - Version : B00 - 1988-06-09` @ 541 |
+| `S\210523H00-XX-02D.image` | `SCSI-TV-C00.TEST` | `SCSI Test and Verify - Version: C00 - 1988-12-08` @ 531 |
+| `S\210523H00-XX-02D.image` | `DISK-MM-B01.TEST` | `DISK Media Maintenance - Version : B01 - 1988-11-14` @ 541 |
+| `S\Nd-210523I01-XX-02D.img` | `SCSI-TV-C04.TEST` | `SCSI Test and Verify - Version: C04 - 1990-06-11` @ 2991 |
+| `S\Nd-210523I01-XX-02D.img` | `DISK-MM-C03.TEST` | `DISK Media Maintenance - Version: C03 - 1990-06-11` @ 31237 |
+| `S\210523G02-XX-02D.image-org` | identical copy of the G02 diskette | — |
 
 The B00 program's overlays `SCSI-TV-OVL2/OVL3/OVL4-B00.NEXT` each contain a
 **second, identical copy** of both tables (`SCSI-TV-OVL2-B00.NEXT` @ 26232
@@ -50,7 +50,7 @@ etc.), because a TPE overlay is a relinked image of the whole program.
 **[VERIFIED]** The main file `SCSI-TV-B00.TEST` itself also holds **two** copies:
 bytes 17488 (word 106450) and 29966 (word 122607), each with its own copy of the
 lookup routines (§4.4). The second copy sits in the part of the file that is
-identical to `SCSI-TV-OVL4-B00.NEXT`. **[VERIFIED, 2026-11-04]**
+identical to `SCSI-TV-OVL4-B00.NEXT`. **[VERIFIED]**
 
 Files were extracted read-only with
 `ndtool -x -o <dir> <image>` (no `-p`). Raw-image offsets of the tables inside
@@ -60,7 +60,7 @@ the authoritative ones. **[VERIFIED]**
 
 ### Not on the wiki list: `ND-DMM_1988-09-30.image`
 
-`D:\ND\S\ND-DMM_1988-09-30.image` offset 1185333 (0o4413065) carries the
+`S\ND-DMM_1988-09-30.image` offset 1185333 (0o4413065) carries the
 free-text help line **[VERIFIED]**:
 
 ```
@@ -124,7 +124,7 @@ carry 2, and each of them owns exactly 3 consecutive 18-byte product records;
 every other vendor carries 0 and owns 1. **[VERIFIED by the arithmetic above —
 the pointer deltas 9 / 27 words are exactly 1 / 3 records.]**
 
-**Correction 2026-11-04 [VERIFIED by disassembly, §4.4]:** the code reads these
+**[VERIFIED by disassembly, §4.4]:** the code reads these
 4 bytes as **two words: the first and the last product index** of the vendor
 (the product loop at word 106670 in `SCSI-TV-B00.TEST` runs from word 6 to word 7
 of the record). The first index is 0 in every record, so the value of the second
@@ -225,7 +225,7 @@ product table @ 34570.
 `DISK-MM-B01.TEST` (1988-11-14) is identical in content (tables at 34664 /
 34574). **[VERIFIED]**
 
-**Hidden generic record (found 2026-11-04):** directly after the two vendor
+**Hidden generic record:** directly after the two vendor
 records, at byte **34692** (word 0o127302) of `DISK-MM-B00.TEST`, is a third
 record `ND      ` with vendor code 2 and no products. It is not part of the
 search loop. The code uses it for any vendor name that is not in the table but
@@ -310,7 +310,7 @@ records. `This test is not applicable for the selected drive` /
 `Unknown drive type in test` show the consequence is at least a **test being
 refused**.
 
-What an unmatched drive actually does was settled on 2026-11-04 by reading the
+What an unmatched drive actually does was settled by reading the
 code (§4.4) and by running the programs (§4.5). The constants `0x8d28` (vendor
 table start) at byte 17726 and `0x8d78` at 17770 / 17892 are not a base/limit
 pair: `0x8d78` (word 0o106570) is simply the start of the vendor lookup routine,
@@ -325,7 +325,7 @@ disassembly]**
 `Drive not ready` (13970), `Reservation conflict` (15844),
 `Unexpected or illegal SCSI status` (in DISK-MM at 41110).
 
-### 4.4 The lookup code, read instruction by instruction (2026-11-04) **[VERIFIED by disassembly]**
+### 4.4 The lookup code, read instruction by instruction **[VERIFIED by disassembly]**
 
 How it was read: each `.TEST` file was extracted read-only with `ndtool -x`,
 byte-swapped into the little-endian raw form `nd100-dis` reads, and listed with
@@ -394,7 +394,7 @@ No error is raised for any name, which matches the release note "DISK-MM is now
 able to format disks not delivered from ND" (ND-895076-2A). C03 also dropped the
 B00 help text about disks "not delivered from Norsk Data" (§6a).
 
-### 4.5 Measured on nd100x (2026-11-04) **[VERIFIED by runs]**
+### 4.5 Measured on nd100x **[VERIFIED by runs]**
 
 nd100x has no option to choose what the disk answers to INQUIRY (the disk name is
 fixed in `src/devices/scsi/device_scsi.c` and `disk_scsi.c`). For these runs a
@@ -540,25 +540,25 @@ allocation length.]**
 
 ### 5.4 MACM — **NOT FOUND** **[VERIFIED]**
 
-Scanned `D:\ND\BPUN\` entire directory, including `MACM-1718L.BPUN`,
+Scanned `BPUN\` entire directory, including `MACM-1718L.BPUN`,
 `MACM-1718K.BPUN`, `MACM-1718K:BPUN`, `MAC.BPUN`, `SINTRAN-I:DATA`, and the
-MACM copies on `D:\ND\S\N-102-292-I.img`, `VSXK2.img`,
+MACM copies on `S\N-102-292-I.img`, `VSXK2.img`,
 `N-250306K05--02D.img`. Zero hits. The only `TDC` match in that tree is
 `TCD= TEST CDC MATRIX PRINTER` in `ND-disk-00501.img` (a byte-swapped false
 positive). **[VERIFIED]**
 
 ### 5.5 Real installed hard-disk images — the tables appear on exactly ONE ND disk, as an installed copy of the diagnostics **[VERIFIED]**
 
-Every image in `D:\ND\HDD\` was scanned (≈7 GB, 34 files produced hits out of
+Every image in `HDD\` was scanned (≈7 GB, 34 files produced hits out of
 the whole directory; needles `NDMICROP NDCDC NDSTK NDTANDBE EXABYTE VIPER
 "LD 1200 SCSI" "TDC 3600" 97201 21247 ARCHIVE TANDBERG`, all four encodings).
 
-**One ND image contains the tables: `D:\ND\HDD\nd-test_ny.img`.** **[VERIFIED]**
+**One ND image contains the tables: `HDD\nd-test_ny.img`.** **[VERIFIED]**
 
 | what | byte offset | contents |
 |---|---|---|
 | SCSI-TV product table | **713790** (0o2562076) | `LD 1200 SCSI    ` … `88780           ` — 17 records, identical to `SCSI-TV-C04.TEST` §3.3 |
-| SCSI-TV vendor table | **714096** (0o2562560) | `NDMICROP` … `NDHP    ` — 16 records, 14-byte format (corrected 2026-11-04 from "17": the C04 table has 16 vendor records, and its lookup loop at word 153050 stops after 16; 17 is the product count) |
+| SCSI-TV vendor table | **714096** (0o2562560) | `NDMICROP` … `NDHP    ` — 16 records, 14-byte format (the lookup loop at word 153050 stops after 16; 17 is the product count) |
 | SCSI-TV version banner | **764848** (0o2725660) | `SCSI Test and Verify - Version: C04 - 1990-06-11` |
 | DISK-MM product table | **932154** (0o3434472) | `1375` … `94181-          ` — 12 records, identical to `DISK-MM-C03.TEST` §3.4 |
 | DISK-MM vendor table | **932370** (0o3435022) | `NDMICROP`, `NDCDC   ` |
@@ -592,24 +592,24 @@ nothing to do with Norsk Data. **[VERIFIED]**
 drives anywhere on disc, consistent with §5.3 — the only occurrences on disc
 are file-system copies of the diagnostic programs.
 
-### 5.6 Rest of `D:\ND\` — only modern emulator artefacts **[VERIFIED]**
+### 5.6 The rest of the image collection — only modern emulator artefacts **[VERIFIED]**
 
-A sweep of `D:\ND\` excluding the already-covered `S\` and `HDD\` trees (needles
+A search of the rest of the image collection, without the `S\` and `HDD\` trees covered above, (needles
 `NDMICROP NDCDC NDSTK EXABYTE NDTANDBE "LD 1200 SCSI" "TDC 3600" 97201
 "VIPER 150"`) produced hits in only 13 files, all of them modern. It found
 `NDMICROP` / `1375` only in **present-day SCSI-emulator artefacts** created for
 this project:
-`D:\ND\110.2\SCSI-EMU\bluescsi.ini` (offsets 107, 294, 1403),
+`110.2\SCSI-EMU\bluescsi.ini` (offsets 107, 294, 1403),
 `zuluscsi.ini`, `sd-card-prepped\*.ini`, `zululog.txt` (7200),
 `dump-log.txt` (82690). These are BlueSCSI/ZuluSCSI configuration and logs, not
-ND software. `D:\ND\S\Test-microprogram\*.exe` (`RetroCore.exe`,
+ND software. `S\Test-microprogram\*.exe` (`RetroCore.exe`,
 `RetroCommander.exe`, `TDV.exe`) and
-`D:\ND\S\string-scsi.txt` / `scsi-string-7.txt` / `tempfile` are likewise
+`S\string-scsi.txt` / `scsi-string-7.txt` / `tempfile` are likewise
 present-day project artefacts (the latter three are earlier `strings` dumps of
 the `210523H00` diskette). **[VERIFIED]**
 
 The remaining hits in that sweep were `97201` inside hex/trace dumps
-(`D:\ND\5000\RetroCommander.exe`, `D:\ND\500\csharp-window2-1095k-1100k.txt`,
+(`5000\RetroCommander.exe`, `500\csharp-window2-1095k-1100k.txt`,
 `nd500x-window2-1095k-1100k.txt`, `FraTor\nc\*.txt`) — decimal/hex digit runs,
 not device names. **[VERIFIED — each inspected.]**
 
@@ -632,7 +632,7 @@ omits everything in §0's last row — **and the "Device type" column is not a
 field in the table** (§2.4); it must have come from a manual, not from the
 binary. **[VERIFIED / INFERRED as marked.]**
 
-**Source of the seven rows (found 2026-11-04):** they are, word for word, the
+**Source of the seven rows:** they are, word for word, the
 table "3.1 Products supported by version B" in the test program manual
 ND-210523G (NDInsight `Reference-Manuals/ND-210523G_Test_Programs_for_ND-100_110_120__ND_Software_Library.md`,
 lines 1563-1575), which is where the "Device type" column comes from. Version C
@@ -692,5 +692,5 @@ python tools\boot-floppy\tools\find_nd_strings.py `
     -n "VIPER 150" -n 97201 <file-or-directory>
 
 # extract a diskette read-only (never use -p on binaries)
-wsl -d Ubuntu -- bash -lc "ndtool -x -o /tmp/out /mnt/d/ND/S/210523G02-XX-02D.image"
+ndtool -x -o out S/210523G02-XX-02D.image
 ```

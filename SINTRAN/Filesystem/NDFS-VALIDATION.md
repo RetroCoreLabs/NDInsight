@@ -1,10 +1,8 @@
-# NDFS report validation against the SINTRAN kernel + real disk
+# The NDFS on-disc format, checked against the SINTRAN kernel and a real disc
 
-This document validates an external NDFS (Norsk Data File System)
-reverse-engineering report - reconstructed from real disk images by an
-independent effort that did **not** have the producing kernel code - against the
-**producing SINTRAN III kernel** we hold (the carved `006-S3FS` segment from the
-real SINTRAN L image) and the **real disk** `SMD0.IMG` (volume PACK-ONE).
+A description of NDFS (Norsk Data File System), made only from disc images,
+compared point by point with the SINTRAN code that writes the format (the `006-S3FS` segment of
+SINTRAN L) and with the **real disc** `SMD0.IMG` (volume PACK-ONE). "NDFS claim" below is what that description said.
 
 **Rule of evidence:** each claim is graded
 - **CONFIRMED** - the kernel routine and/or real disk bytes prove it,
@@ -54,11 +52,11 @@ full mount flow; for the complete end-to-end trace (command dispatch -> `ENDIR`
 | w1755 System Number = "last system number" (guessed) | CONFIRMED | It is the system that has the directory entered; `CHDSI` compares + stores it. Q4. |
 | w1756-1757 Pages Available = capacity? (guessed) | CONFIRMED (capacity) | `CHDSI` reads/compares/writes it as the directory's total page capacity. Q3. |
 | Checksum = XOR of six words, then + SystemNumber | **CORRECTED** | The kernel uses a **16-bit ADDITIVE SUM of all seven** following words (1751-1757). XOR is a coincidental look-alike on this sample. Q1. |
-| Accept states: Valid / ValidLowByteOnly / Invalid | **CORRECTED** | The kernel writes and compares a full 16-bit sum. "ValidLowByteOnly" is not a kernel concept; and on a bad checksum the kernel **rebuilds** the block rather than rejecting it. Q1/Q7. |
+| Accept states: Valid / ValidLowByteOnly / Invalid | **CORRECTED** | The kernel writes and compares a full 16-bit sum. It has no "ValidLowByteOnly"; and on a bad checksum the kernel **rebuilds** the block rather than rejecting it. Q1/Q7. |
 
 ---
 
-## 2. What we now know that NDFS did not
+## 2. What the kernel shows that the disc images did not
 
 1. **The checksum is a plain 16-bit additive sum, not XOR.** Proven from *both*
    the writer (`WXDIR` 37702B) and the validator (`CHDSI` 37763B), which run the
@@ -85,7 +83,7 @@ full mount flow; for the complete end-to-end trace (command dispatch -> `ENDIR`
 
 ---
 
-## 3. The 7 ranked open questions - answered
+## 3. The 7 questions, answered
 
 ### Q1 - checksum routine, XOR-then-ADD shape, low-byte-only legitimacy
 **VERIFIED (corrected).** The routine is `WXDIR` = **37702B** (writer) with the
@@ -130,8 +128,7 @@ is this bit. **Bits 0-14: STILL-OPEN** - not tested or set by any carved routine
   counter in the 32-byte master block**, not in the extended-info block, and
   **not** touched by `CHDSI`/`WXDIR`. PACK-ONE = 11428, which is neither the
   capacity (36945) nor the bitmap's live free (24123) or used (14277) counts. Its
-  exact update rule is **STILL-OPEN**, routed to the `CRDIR`/`GMAIN` master-block
-  writer (OPEN-Q1/Q5 in the [foundation README](README.md#6-open-questions---what-each-later-phase-needs)).
+  exact update rule is **STILL-OPEN** (OPEN-Q1 in the [file-system README](README.md#6-what-is-not-known)).
 
 So: pages-available = capacity (VERIFIED); unreserved-pages = a distinct
 master-block counter (semantics OPEN); the **bitmap** remains the authority for
@@ -185,6 +182,5 @@ behaviour.
 | 6 | 0x0400-0x07CF gap | STILL-OPEN (boot-loader space, outside the FS segment) |
 | 7 | Bad-checksum behaviour | **VERIFIED** (repair/rebuild); name-charset validation OPEN |
 
-**Provenance:** carved `006-S3FS` SINTRAN L bytes (`WXDIR` 37702B, `RXDIR`
-37643B, `CHDSI` 37763B, `REENB` 40162B); real disk `~/repos/nd100x/SMD0.IMG`
-page-0 bytes 0x07D0-0x07FF; independent NDFS C library as the report under test.
+**Sources:** carved `006-S3FS` SINTRAN L bytes (`WXDIR` 37702B, `RXDIR`
+37643B, `CHDSI` 37763B, `REENB` 40162B); page-0 bytes 0x07D0-0x07FF of the disc PACK-ONE.

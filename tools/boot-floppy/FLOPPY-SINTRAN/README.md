@@ -37,11 +37,9 @@ has error texts for the routines `SRVSL`, `SRVFR`, `SRVTO` and `SERVER`, among t
 
 ## Hash note
 
-The first copy made on 2026-10-21 was a used one (md5 `6e96c03dd4cfe40f61281ca873f41167`, from an emulator checkout): the emulator had
-changed `START-UP:OUT` and the files `SEGMENT-03`, `SEGMENT-05`, `SEGMENT-06`, `SEGMENT-23` and `SYSTEM-SEGMENT`. It was replaced by the original
-(md5 `c285a0724dc915c560437e095da188a1`, the same hash as the entry in the software archive and as a copy kept outside the emulator
-checkout), and `files/` was extracted again from it. Any text written before this replacement that quotes `START-UP.OUT` or those segment
-files is from the used copy.
+The image here is the original, md5 `c285a0724dc915c560437e095da188a1`. A used copy is also around
+(md5 `6e96c03dd4cfe40f61281ca873f41167`): running it in an emulator
+changed `START-UP:OUT` and the files `SEGMENT-03`, `SEGMENT-05`, `SEGMENT-06`, `SEGMENT-23` and `SYSTEM-SEGMENT`. `files/` is extracted from the original.
 
 ## Listing the image
 

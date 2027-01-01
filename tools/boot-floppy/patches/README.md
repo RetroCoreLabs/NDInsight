@@ -1,16 +1,12 @@
 # Norsk Data SINTRAN III PATCH format
 
-Full path: `tools\boot-floppy\patches\README.md`
-
-Groundwork study: what an ND "SINTRAN III Patch" floppy actually contains, how a
-patch identifies *where* and *what* it changes, and how far that gets us towards
+What an ND "SINTRAN III Patch" floppy actually contains, how a
+patch identifies *where* and *what* it changes, and how far that goes towards
 (a) identifying the patches on an installed system and (b) replaying a patch set
 onto another system.
 
-Everything below is split into **VERIFIED** (read directly out of the media in
-this repo / this machine, quoted verbatim) and **INFERRED** (my reading of the
-evidence, not proven). Nothing here is taken from memory or from secondary
-sources unless the manual is named.
+Everything below is split into **VERIFIED** (read directly out of the media, quoted verbatim) and **INFERRED** (a reading of the
+evidence, not proven).
 
 Media analysed: see `inventory.md`.
 Scripts: `tools/parse_patch.py`, `tools/diff_system.py`, `tools/read_revle.py`.
@@ -417,12 +413,12 @@ M-VSX-500                S3IDPIT   003200   000144
 M-VSX-500                S3SDPIT   003200   000144
 ```
 
-**K-VSX-500 reports `REVLE = 010200`, and we physically hold the matching patch
-floppy** — `D:\ND\S\N-250306K05-patch.img`, whose `SYMBOLS-10200:FADM` reads
+**K-VSX-500 reports `REVLE = 010200`, and the matching patch
+floppy exists** — `S\N-250306K05-patch.img`, whose `SYMBOLS-10200:FADM` reads
 `33CPV=10200` and whose payload file is literally named `PATCHES-10200:PATC`.
 That is an independent cross-check of the whole chain.
 
-M-VSX-500 reports `REVLE = 003200`; we do **not** hold an M-3200 patch floppy.
+M-VSX-500 reports `REVLE = 003200`; no M-3200 patch floppy has been found.
 
 L-VSX-500 reports `REVLE = 000000`. **INFERRED**: that L system was never
 patched with an ND patch floppy (or was patched by a mechanism that does not
@@ -502,9 +498,9 @@ later set is not always a superset of an earlier one. VERIFIED.
 
 ---
 
-## 8. What this does NOT give us
+## 8. What this does NOT give
 
-Stated plainly, because it bounds everything in `WORKFLOW.md`:
+These limits hold for everything in `WORKFLOW.md`:
 
 1. **No patch inventory on the system.** Only `REVLE` (one word). If a site
    engineer hand-patched something, or applied a partial set, nothing records
@@ -514,8 +510,8 @@ Stated plainly, because it bounds everything in `WORKFLOW.md`:
    convention existed, are invisible.
 3. **The patch scripts are symbolic, not absolute.** You cannot compute the
    target address of `OPSYD+27` without the *target system's* `SYMBOL-1-LIST` /
-   `SYMBOL-2-LIST`, and those are generation-specific. We have K03, L07 and M06
-   symbol lists in this repo; that is a partial set.
+   `SYMBOL-2-LIST`, and those are generation-specific. This repository has K03, K05, L07 and M06
+   symbol lists; that is a partial set.
 4. **The values are ND-100 assembly, not numbers.** `JMP I *+1` must be
    assembled before it can be compared against a binary. `parse_patch.py`
    deliberately does *not* assemble — it emits the source expression. Turning
@@ -524,10 +520,10 @@ Stated plainly, because it bounds everything in `WORKFLOW.md`:
    time on a given machine is not recorded in the parsed output; it has to come
    from the machine's generation stream.
 6. **No binary as-shipped baseline for the carved systems.** The distribution
-   material we hold for L (`D:\ND\extract\VSXL1\SINTRAN-L-1.DATA`) is a MACM
+   material for L (the `SINTRAN-L-1:DATA` file on the distribution floppy) is a MACM
    *source/generation stream*, not a segment image. So `diff_system.py` cannot
-   yet be pointed at a true "as-shipped vs installed" pair for L — we would have
-   to run the generation to produce one.
+   be pointed at a true "as-shipped vs installed" pair for L; the generation has
+   to be run to produce one.
 
 ---
 
@@ -564,7 +560,7 @@ file            K05patch/PATCHES-10200  284 records, 1875 open + 3948 seq deposi
 The "unparsed" lines are chiefly multi-line `)KILL` operand lists and stray
 text; they are preserved verbatim in the JSON. **The parser does not claim to
 resolve addresses or assemble values** — that is out of scope and would be a
-lie if faked.
+guess.
 
 ### `tools/diff_system.py`
 
@@ -621,22 +617,19 @@ symbol list. See `WORKFLOW.md` §"A3 pilot" for the full reading.
 
 ---
 
-## 10. Next investigative steps
+## 10. What would settle the open points
 
-1. **Get an as-shipped binary baseline.** Either run the L/M generation stream
-   through an emulated SINTRAN to produce virgin segments, or carve a
-   never-patched disk of the same version. Without it, `diff_system.py` has
-   nothing honest to diff against.
-2. **Assemble the patch deposits.** Wire `parse_patch.py`'s output through
-   `nd100-as` + the matching `SYMBOL-1/2-LIST` to turn `JMP I *+1` into words
-   and `OPSYD+27` into an absolute address. Then a patch record becomes directly
-   comparable to a `diff_system.py` record, and *matching by `% OLD:` value*
-   becomes possible — that is the real "which patches are present" test, and it
-   works even without a baseline image, because 60–70 % of deposits carry their
+1. **An as-shipped binary baseline**: either the L/M generation stream
+   run through an emulated SINTRAN, which gives virgin segments, or a
+   never-patched disk of the same version.
+2. **Assembled patch deposits**: `parse_patch.py`'s output run through
+   `nd100-as` + the matching `SYMBOL-1/2-LIST` turns `JMP I *+1` into words
+   and `OPSYD+27` into an absolute address. Then *matching by `% OLD:` value*
+   becomes possible without a baseline image, because 60–70 % of deposits carry their
    pre-patch word.
-3. **Confirm `)KILL` / `)FILL` / `)RESSM` semantics** from the MAC/DMAC manual
-   (`ND-60.096.01 MAC Interactive Assembly and Debugging System User's Guide`
-   is in `Reference-Manuals/`) before any attempt to *replay* a patch.
-4. **Decode the rest of `S3PATCH`** on K-VSX-500 and M-VSX-500 to confirm it is
-   only DMAC scratch and holds no applied-patch list.
-5. **Look for an M-series patch floppy** to match M-VSX-500's `REVLE = 003200`.
+3. **The exact meaning of `)KILL` / `)FILL` / `)RESSM`** is in the MAC/DMAC manual
+   (`ND-60.096.01 MAC Interactive Assembly and Debugging System User's Guide`,
+   in `Reference-Manuals/`).
+4. **The rest of `S3PATCH`** on K-VSX-500 and M-VSX-500 has not been decoded. That it is
+   only DMAC scratch, with no list of applied patches, is an inference.
+5. **No M-series patch floppy** is known that matches M-VSX-500's `REVLE = 003200`.
