@@ -25,7 +25,6 @@ Overlay for EVERYTHING in this folder: **017-S3SMPIT = 026-S3IMPIT**
 | `QUDF-ABPA2-PRODUCER-CARVE-2026-07-23.md` | Answers the DSTBL-unit question. `GAPFU 000744B` / `GAPFD 034006B` copy the ABSTrans media address (ABP21) into QUDF.ABPA2 VERBATIM (`LDD I,B 2 / STD ,X 17`, xxd-verified), and the DOMINO `BDMTR` path skips the SMD `TOSECT` geometry conversion. So DSTBL is a LOGICAL 2KB-page/block index handed to the DIOC unchanged; disk byte offset = DSTBL*2048. [V driver path] |
 | `BDIO-ADDRESS-MODEL-FINDINGS-2026-07-23.md` | The BDIO record IS an ABSTrans message (field map to ND-820023). Memory address DMYAD is window-relative once bit 31 is stripped (`mpmByte = mpmStart + (DMYAD & 0x7FFFFFFF)`; ADRZERO cancels) - RESOLVED. Media address DSTBL (ABP21) unit still [OPEN]: strongly evidenced as a 2KB-page index but not byte-verified (a sector-addressed SMD sibling exists); close via the QUDF.ABPA2 producer carve or a live STRBDIO trace. Backs the RetroCore `BdioRecord.cs` decoder |
 | `a-*.txt` | Full annotated disassembly listings (EAs, resolved indirect pointers, labels) backing the NUCLEUS doc + the S0 carves (a-conki-040765.txt, a-domdf-init-006-s3fs.txt) |
-| `STATUS-PATCH-*.md` | The paste blocks that were folded into the status docs (kept for provenance; already APPLIED 2026-07-19) |
 
 ## Status-doc integration (done 2026-07-19)
 
@@ -40,8 +39,7 @@ Overlay for EVERYTHING in this folder: **017-S3SMPIT = 026-S3IMPIT**
 
 ## Open items / next session targets
 
-UPDATE 2026-07-20: phase S0 of the SCSI-DIOC plan
-(`SINTRAN\ND5000\SCSI-DIOC-OCTOBUS-EMULATION-PLAN-2026-07-20.md`)
+UPDATE 2026-07-20: carve tasks S0-1 to S0-4
 executed against this list. S0-1 CONKI: DONE (kick 1 -> DKICK,
 CONKI-KICKENT-CARVE.md). S0-2 DOMDF initializer: DONE (FILSYS 006-S3FS,
 DOMDF-INITIALIZER-CARVE.md; closes item 3's DOMDF-words question). S0-4
@@ -52,7 +50,7 @@ firmware itself still absent). S0-3 = item 1 (NKSE interior): DONE
 5 open). Remaining [OPEN] tail across the folder: DRPRT/DLPRT
 sub-offset pin, freelist head master offset (runtime global), full
 NCALL + MON 347 request/answer per-word maps and connect-answer
-DIPOO/OPAIX/ARESZ fields (live round-trip = SCSI plan S4-2), fn
+DIPOO/OPAIX/ARESZ fields (needs a live round-trip), fn
 11B-14B worker bodies, item 2 ENKIC overlay (deferrable).
 
 1. NKSE segment-105 interior carve: hash array, buffer freelists, NCALL

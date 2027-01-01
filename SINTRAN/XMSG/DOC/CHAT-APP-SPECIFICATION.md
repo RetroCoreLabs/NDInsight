@@ -16,7 +16,7 @@ running on real ND-100s. It is NOT about the C# chat library, which is a separat
 own terminal door; see `CHAT-USER-GUIDE.md` for that and mind its warnings.
 
 **Related:** [CHAT-FEDERATION-DESIGN.md](CHAT-FEDERATION-DESIGN.md) for the trunk protocol and how
-it was built, [CHAT-UI-DESIGN.md](CHAT-UI-DESIGN.md) for the full-screen client,
+it was built, and
 `protocols/chat-wire.json` for the bytes on the wire.
 
 ---
@@ -279,7 +279,7 @@ histReplay(histSlot, senderMagic)                % on every join
 
 Lines are written to a **disk file** (`makeHistFile`, and `STATUS` reports its size as `disk nKB`)
 and replayed to a joiner as `kHist` (16). So **a joiner DOES see what was said before they
-arrived**. `CHAT-HISTORY-DESIGN.md` describes the design.
+arrived**.
 
 **NOT verified live by this page's author** - read from the source, not watched on a machine. The
 one-line check is: join a room, say something, `/quit`, rejoin, and see whether the line comes

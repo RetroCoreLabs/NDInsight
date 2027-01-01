@@ -40,8 +40,7 @@ version's own command syntax, which may differ from the ND-500 version documente
 
 ## Provenance
 Floppy contents confirmed by downloading the image (MD5 `6e073738400aa362f06fcbf827814808`, from
-a floppy your friend imaged — logged in
-[research/FLOPPY-BACKLOG-2026-08.md](../research/FLOPPY-BACKLOG-2026-08.md)) and reading with
+a floppy a friend imaged) and reading with
 `ndtool`. Install command found verbatim in the real *ND-30.003.7 EN SINTRAN III System
 Supervisor* manual's own worked example of setting up standard reentrant subsystems.
 

@@ -16,9 +16,8 @@ must not be treated as ground truth.
 REVIEWED 2026-07-20: three independent critical reviews (RetroCore code,
 SINTRAN carves, hardware manuals) were run against this document; all
 corrections are applied below and section 8 now carries per-phase TODO task
-lists. Full findings with evidence:
-[OCTOBUS-PLAN-CRITICAL-REVIEW-2026-07-20.md](OCTOBUS-PLAN-CRITICAL-REVIEW-2026-07-20.md).
-Finding IDs (DEV-n, SIN-Fn, HW-An) below refer to that file.
+lists. Finding IDs below name single review findings: DEV-n = RetroCore code,
+SIN-Fn = SINTRAN carves, HW-An = hardware manuals.
 
 Sources:
 - Manuals (this repo): [ND-05.020.01 ND-5000 Hardware Description](../../Reference-Manuals/500/ND-05.020.01%20EN%20ND-5000%20Hardware%20Description.md)
@@ -666,9 +665,7 @@ no behavior change in step 1 - see plan):
 
 ## 8. Implementation plan
 
-REWRITTEN 2026-07-20 after the three critical reviews (see
-[OCTOBUS-PLAN-CRITICAL-REVIEW-2026-07-20.md](OCTOBUS-PLAN-CRITICAL-REVIEW-2026-07-20.md)
-for the finding IDs cited below). Every phase now has an ordered TODO task
+REWRITTEN 2026-07-20 after the three critical reviews. Every phase now has an ordered TODO task
 list; each task names its file(s) or evidence source and its verification
 gate. Task type tags: [code], [test], [carve], [live-trace], [doc].
 
@@ -834,7 +831,7 @@ SILENT on OMD 4 unless configured as MF controllers.
       (e) if an MF station is configured, its error record reaches
       5OMBREAD (observable via the 9FLER SEC log); ack oracle per C2's
       outcome.
-- [x] C7 DONE 2026-07-20 [V] (= SCSI plan S0-4): SAFE - PROMAN never
+- [x] C7 DONE 2026-07-20 [V]: SAFE - PROMAN never
       runs at boot on this image; stations 10B-13B get no boot-protocol
       traffic (PROMAN-AUTORUN-RECON.md; section 9 Q10).
 - [ ] C8 [test] TPE OCTOBUS conformance: RUN tests 4/5/6 against the new
@@ -857,11 +854,6 @@ SILENT on OMD 4 unless configured as MF controllers.
 
 ### Phase D - DOMINO substrate (carve first, then code)
 
-SCSI-SPECIFIC EXPANSION (2026-07-20): the SCSI controller now has its own
-detailed plan expanding this phase -
-[SCSI-DIOC-OCTOBUS-EMULATION-PLAN-2026-07-20.md](SCSI-DIOC-OCTOBUS-EMULATION-PLAN-2026-07-20.md)
-(phases S0-S5, carve-first, full disk I/O). Tasks D2/D3/D7/D8/D13 below
-are refined there as S0-1/S0-2/S3-x/S4-2; tick them in BOTH places.
 CARVE STATUS UPDATE (same day, 2026-07-19): targets 1-3 below are DONE and
 byte-verified - docs in
 tools\sintran-segment-carver\versions\L-VSX-500\re\domino-nucleus-io\
@@ -917,13 +909,13 @@ TODO (ordered):
 
 - [ ] D1 [doc] DONE 2026-07-20 with this rewrite: kick-5 claims corrected
       in sections 3.4, 4.4 and the section 5 matrix (SIN-F1).
-- [x] D2 [carve, BLOCKING] DONE 2026-07-20 [V] (= SCSI plan S0-1):
+- [x] D2 [carve, BLOCKING] DONE 2026-07-20 [V]:
       incoming octobus KICK 1 dispatches to DKICK @044747 (CONKI(T=1,
       A=14B=PIL level 12, X=0, B=125144); receive chain KICKENT[frame &
       17B] -> level-12 fire with P := mem[125143] = DKICK). Both
       directions of the NUCLEUS kick are now kick 1 [V]. Doc:
       re\domino-nucleus-io\CONKI-KICKENT-CARVE.md.
-- [x] D3 [carve, BLOCKING] DONE 2026-07-20 [V] (= SCSI plan S0-2): the
+- [x] D3 [carve, BLOCKING] DONE 2026-07-20 [V]: the
       initializer is FILSYS 006-S3FS (QUINI @134206 lazy init -> DLPRT/
       DSVER via MON 347 fn 1; PDF.DRPRT via DOPPR = MON 347 fn 3
       open-port-by-NAME). DSVER+32..67 "static header" DISPROVEN
@@ -931,14 +923,14 @@ TODO (ordered):
       OPAIN. BDTMU/BDTMV are in RPIT not MPIT (poisoned prior killed).
       Doc: re\domino-nucleus-io\DOMDF-INITIALIZER-CARVE.md. Remaining:
       MON 347 request/answer layouts -> D4/segment-105 carve.
-- [x] D4 [carve] DONE 2026-07-20 [V] (= SCSI plan S0-3): segment 105 =
+- [x] D4 [carve] DONE 2026-07-20 [V]: segment 105 =
       PLANC-compiled NUCLEUS server; doNuc dispatcher @037033 (fns
       1..14B, table dd-verified); fn 10B @047432 = descriptor
       create/provision writing port +20 KICKDEST / +30 OWNID (matches
       kernel layout). Remaining [OPEN] tail: DRPRT/DLPRT sub-offset
       pin, freelist head (runtime global), full NCALL per-word map,
       fn 11B-14B bodies - closable via SYMBOL-2-LIST pinning or the
-      D13/S4-2 live round trip. Doc:
+      D13 live round trip. Doc:
       re\domino-nucleus-io\NKSE-SERVER-INTERIOR-CARVE.md.
 - [ ] D5 [code] NucleusKernel over ISharedMemoryWindow implementing ONLY
       byte-verified layouts (NUC section 4): master block
@@ -1085,8 +1077,8 @@ ordered:
 7. [OPEN] What runs on octobus interrupt levels 10/11 in SINTRAN (OCSTART
    wires them; no consumer found in the carve yet).
 8. CLOSED 2026-07-20 [V] (was: remote->host NUCLEUS kick number):
-   incoming KICK 1 dispatches to DKICK - CONKI carve, phase D task D2 /
-   SCSI plan S0-1 (re\domino-nucleus-io\CONKI-KICKENT-CARVE.md).
+   incoming KICK 1 dispatches to DKICK - CONKI carve, phase D task D2
+   (re\domino-nucleus-io\CONKI-KICKENT-CARVE.md).
 9. [OPEN, NEW per SIN-F3] L07 MFACK destination anomaly (received byte
    count used as ack station) - phase C task C2.
 10. CLOSED 2026-07-20 [V] (was SIN-F9 PROMAN auto-run): SAFE - PROMAN
@@ -1108,6 +1100,3 @@ Cross-references: this document supersedes nothing; it composes
 `ND5000-MULTICPU-DOMINO-EMULATION-PLAN-2026-07-18.md`
 (multi-CPU phases) into one device-controller view with the reusable-objects
 design and phased plan.
-[OCTOBUS-PLAN-CRITICAL-REVIEW-2026-07-20.md](OCTOBUS-PLAN-CRITICAL-REVIEW-2026-07-20.md)
-holds the full 2026-07-20 review evidence (DEV/SIN/HW finding IDs cited
-throughout this document).

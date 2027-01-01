@@ -25,7 +25,6 @@ Extracted read-only with
 > every byte with bit 7 set is silently corrupted. Extract clean, then strip parity per file,
 > only where the file is known to be text. The quotes in this document are all ASCII so they
 > were unaffected, but the recipe was published as a general one and is not safe as such.
-> Flagged in `DOC-AUDIT.md` (lines 44, 52, 107-119, edit #4); applied 2026-08-02.
 
 | image | volume label | files |
 |---|---|---|

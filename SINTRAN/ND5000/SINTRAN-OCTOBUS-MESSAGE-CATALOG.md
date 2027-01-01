@@ -302,6 +302,14 @@ Ordered by when SINTRAN will hit it:
      (TERMINATE/STOPMIC 034B/master-clear → false; STARTMIC 033B → true).
    - Observed OMD-3 init prologue (all else = Messack): DISKICK 062B, STOPMIC
      034B, CPURES 071B, LPARP 021B, VPARP 022B; then LOCSM, STARTMIC 033B.
+   - The complete order for a 5800, from a capture of SINTRAN L starting against an
+     emulated ACCP (the commands are SINTRAN's own, the answers are the emulator's):
+     LSSYSPAR 016B to OMD 3; then to OMD 4: READSELFT 060B, LSSYSPAR, ALIVE 037B
+     (refused with code 7, because the microprogram is not running), DISKICK 062B,
+     STOPMIC 034B, CPURES 071B, DISKICK, STOPMIC, LPARPNT 021B, VERPAP 022B,
+     128 times LCS0 023B with 128 microwords each (0x4000 words in all), 4 times
+     DUC0 025B reading back one word at control-store address 0, 0x1000, 0x2000 and
+     0x3000, DISKICK, STOPMIC, STAMIC0 066B, ENKICK 061B, REOD 020B, PRGMVERS 075B.
 
 ---
 

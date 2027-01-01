@@ -14,7 +14,7 @@ which. Nothing is from memory.
 [the specification](../CHAT-APP-SPECIFICATION.md) (what the server sends and to whom),
 [the wire registry](../protocols/chat-wire.md) (every message kind, generated from
 `chat-wire.json`), [CHAT-FEDERATION-DESIGN.md](../CHAT-FEDERATION-DESIGN.md) (why the trunks are
-shaped as they are), [CHAT-HISTORY-DESIGN.md](../CHAT-HISTORY-DESIGN.md), and the three manuals
+shaped as they are), and the three manuals
 beside this one.
 
 ---

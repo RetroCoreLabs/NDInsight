@@ -50,8 +50,7 @@ from SINTRAN with `@ND-500-LINKAGE-LOADER` or from the monitor with `N500: LINKA
    getting them into the user's description file. On our SINTRAN L image the ND-500 compiler
    chain could not be installed until NLL was in place - the NLL install was the gating step
    of the whole ND-5000 bring-up
-   (`NLL-INSTALL-ROOT-CAUSE-PLAN-2026-07-30.md` (removed 2026-12-12, in git history),
-   [NLL-INSTALL-SWAPFILE-UNBLOCKED-5SWAP-PROTECT-VIOLATION-2026-07-31](../ND5000/NLL-INSTALL-SWAPFILE-UNBLOCKED-5SWAP-PROTECT-VIOLATION-2026-07-31.md)).
+   (`NLL-INSTALL-ROOT-CAUSE-PLAN-2026-07-30.md` (removed 2026-12-12, in git history)).
 
 3. **Debugging.** The `:LINK` file NLL writes is what the symbolic debugger reads to show
    names instead of addresses. No NLL, no symbols.

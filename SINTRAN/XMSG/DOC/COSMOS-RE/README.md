@@ -14,7 +14,6 @@ The work was produced by two parallel sessions and merged here:
 |--------|----------|----------|
 | **[`ProtoCode/`](ProtoCode/README.md)** | Behavioural **C#** reconstructions — readable "what the code does", *not* runnable ND-100 emulators. Compile clean on net8.0. | new `.cs` |
 | **[`Analysis/`](Analysis/README.md)** | Per-program analysis docs + the cross-program synthesis. The authoritative write-ups. | new analysis `.md` |
-| **[`Planning/`](Planning/README.md)** | Coordination, corrections, and the capture-validation plan. Process — not findings. | briefs, validation plans, inter-session notes |
 
 ### `ProtoCode/`
 | File | Program |
@@ -32,11 +31,6 @@ The work was produced by two parallel sessions and merged here:
 | `COS-FILE-TRA-E02-XMSG-Analysis.md`| File-transfer: XMSG layer, QFORM formatter, page unit |
 | `COS-XFTRA-E02-Analysis.md`        | Transport exerciser: XMSG wrapper lib, letter-indexed param types |
 | `COSMOS-XMSG-Synthesis.md`         | **Start here for the big picture** — cross-program synthesis (shared transport, per-program wire proofs, the FA layer) |
-
-### `Planning/`
-| File | Purpose |
-|------|---------|
-| `README-CAPTURE-VALIDATION.md`       | **The validation plan** — 7 capture scenarios (S1–S7) → which `[INF]`/`[CANDIDATE]`/`[UNKNOWN]` claim each confirms, and which need a debugger trace vs a pcap |
 
 ### Root-level docs (Ethernet II card / ENNS0 network server)
 
@@ -76,8 +70,8 @@ the ENCOS 68000 firmware and the live network.
    (envelope, secure-ACK, LAPB, sequence/channel) is invisible here — the C# explains intent, it is
    **never** a transport build-spec. That layer lives in the XMSG spec below.
 
-**Nothing here is wire-verified yet** — there is no live capture (no running binary). `Planning/
-README-CAPTURE-VALIDATION.md` is the plan for turning `[BIN]`/`[INF]`/`[CANDIDATE]` into `[VERIFIED]`
+**Nothing here is wire-verified yet** — there is no live capture (no running binary). Section 9 of
+`Analysis/COSMOS-XMSG-Synthesis.md` is the plan for turning `[BIN]`/`[INF]`/`[CANDIDATE]` into `[VERIFIED]`
 once a machine runs. Every claim confirmed by a future capture should have its tag upgraded here and in
 `COSMOS-XMSG-Synthesis.md`.
 

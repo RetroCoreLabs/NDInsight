@@ -357,6 +357,10 @@ recovers, but only by killing and restarting the ND's link.
 
 - [OPEN] The retry count and time-out value XROUT passes to `QLKIN` for an HDLC link, and the
   value in `M[120515]` (RUN retry count). The wire suggests about 1 s and 5 tries [I].
+  On another link the same count of five came about 2.0 s apart: D100 sent one I-frame at 68.06, 70.04, 72.01,
+  74.04 and 76.01 s, the next I-frame at 77.98 s and SABM at 79.96 s, and never a poll
+  (`captures/FRMR-ON-INNAK-2026-08-08/frmr-on-innak.pcapng`, frames 365 to 401). There the other side answered
+  each try with FRMR. Why the time differs is not known.
 - [OPEN] Whether, and where, an ND ever builds DISC, DM or FRMR (not in `XHSTR`); the receive
   side shown here never answers them.
 - [OPEN] `QCLLK` (the XROUT autorestart path) and why the TAD notices stopped after the restart.

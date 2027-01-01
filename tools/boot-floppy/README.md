@@ -313,7 +313,6 @@ versions/<VERSION>-<REV>/     per-distribution findings, e.g. L-VSX-500-07
 FLOPPY-SINTRAN/               a bootable SINTRAN-on-a-floppy image (VSE J rev 5200,
                               generated 1985-08-21) with its extracted files, that
                               starts XMSG and the DMASRV real-time program
-DOC-AUDIT.md                  cross-project doc audit against these findings
 ```
 
 Two user-level **skills** distil this folder for future sessions:

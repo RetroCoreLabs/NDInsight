@@ -2,7 +2,7 @@
 
 **Date:** 2026-07-23
 **Author:** octobus/context lane session (3-agent research synthesis)
-**Context:** follow-up to `SWAPPER-MICROWORD-PIA-RESOLVED-2026-07-23.md` — the swapper's PIA
+**Context:** the swapper's PIA
 comes from a DIT byte the harness doesn't populate. This doc defines the DIT from the manuals,
 the B30 microcode, and the carved SINTRAN, and flags the discrepancies to resolve before we
 emulate it properly.

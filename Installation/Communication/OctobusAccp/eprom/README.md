@@ -124,10 +124,8 @@ Full analysis:
 The firmware has been completely carved. Every one of its 279 functions is named, all 43
 console commands are decoded with their handlers, and the octobus transmit/receive registers
 are proven from the console commands themselves. See
-`../../../../SINTRAN/ND5000/ACCP-EMULATION-STATUS-AND-HANDOFF.md` for the state table, and
-its companion `../../../../SINTRAN/ND5000/ACCP-COMPLETE-REFERENCE.md` for the firmware,
-hardware and CPU-model detail. Those two files absorbed twelve earlier ACCP documents on
-2026-07-31; each is organised as six numbered parts.
+`../../../../SINTRAN/ND5000/ACCP-COMPLETE-REFERENCE.md` for the firmware, hardware and CPU-model
+detail; it is organised as six numbered parts.
 
 - **Dump completeness - much stronger evidence now.** The whole image disassembles as valid
   68000 with no unexplained regions: code 0x000000-0x0114FF, text and tables

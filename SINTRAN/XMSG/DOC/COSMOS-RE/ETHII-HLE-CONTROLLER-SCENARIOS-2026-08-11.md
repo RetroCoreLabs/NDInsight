@@ -257,7 +257,7 @@ requester receives it positively (XFRCV(port5) -> T=0x0001). No more hang.
 
 DEFECT #2 WRONG REPLY - REMAINING. With #1 fixed the card answers [0x0441] with the GENERIC conn-to
 accept {01 02 0000}{02 02 000A} sent to the requester. That is NOT what defines a route. Per
-DEF-NETWORK-CONN-ORACLE-VS-HLE-2026-08-10.md the winning reply is an XSDSY:
+ENNS0-DEF-NETWORK-CONN-MESSAGE-SEMANTICS-2026-08-10.md the winning reply is an XSDSY:
   card XFWRI [0x054A][len]{0x0102:remote}{0x0202:own-sysid} -> XFSND to port 0 (XROUT, 0x00640000)
   -> XROUT replies [0x0500] OK -> X-C prints Ok, route defined.
 run-38528 confirms the HLE emits ZERO [0x054A]/[0x0400]/[0x0500] - it never sends the XSDSY, so no

@@ -27,7 +27,7 @@ version string `88. 8.17`; `REVIS 0x400a` -> file byte 0x14 holds `L00`.
 
 | Region | File offset (hex) | Contents |
 |--------|-------------------|----------|
-| Header / control block | `0x0000 - 0x005F` | 48 words. Word0 `0x2C00`, version string `88. 8.17'` at `0x0A`, revision `L00'` at `0x14`, capability/domain flag words. Maps to Ghidra symbols `FSCAP 0x4000 .. VERSI/REVIS`. |
+| Header / control block | `0x0000 - 0x005F` | 48 words. Word 0 `0x2C00` and word 1 `0xFFFF` (026000 and 177777 octal), read as the start and end address of the segment; version string `88. 8.17'` at `0x0A`, revision `L00'` at `0x14`, capability/domain flag words. Maps to Ghidra symbols `FSCAP 0x4000 .. VERSI/REVIS`. |
 | **MON dispatch vector table** | `0x0060 - 0x03FF` | 464 x 16-bit big-endian words. Slot index = **octal MON call number**. Non-zero values >= 0x8000 are handler entry offsets; `0x0000` = no handler; a large group share one value (`0x9533`) = the shared "illegal MON call" handler. See section 2. |
 | Message / error-string pool | `0x0400 - 0x0F3D` | `'`-terminated (0x27) ASCII operator/error text referenced by the MON handlers (e.g. `Open File Table is full`, `Illegal monitor call number` @ `0x0663`, `Priviliged monitor call` @ `0x0C35`, `ND-500(0) power fail has occured`). |
 | Segment/process name pool | `0x0F32 - 0x0F5F` | `ORIGPROCESS' SWAPPER' PROCESS-0' TERMINAL-' DATCL'`. Additional segment-class names (`RESIDENT-SEGMENT 0x604A`, `SCRATCH-SEGMENT 0x605C`, `PROCESS-SEGMENT 0x606C`, `EXTRA-DATA-SEGMENT 0x60AC`). |

@@ -197,7 +197,6 @@ Still unlocated:
 
 - `SINTRAN\ND5000\OCTOBUS-OBCON-PROTOCOL-AND-ACCP-DRIVER-2026-07-27.md` - the octobus protocol and the ACCP driver, including the decoded information byte
 - `SINTRAN\ND5000\ACCP-COMPLETE-REFERENCE.md` - the ACCP firmware reverse engineering and the ACCP hardware register map (parts 1 and 2)
-- `SINTRAN\ND5000\ACCP-EMULATION-STATUS-AND-HANDOFF.md` - the RetroCore ACCP machine (part 2) and the defects found in it (part 3)
 
 ## Provenance
 

@@ -31,6 +31,10 @@ cabinet, keyboard and stand sizes are in the product sheet,
 same mechanical numbers.
 
 - The stand can put the cabinet bottom 130 to 220 mm above the desk; the model uses 175 mm.
+- The text area of the 15 inch screen is 260 x 195 mm, green on dark green (TDV 2215 datasheet).
+- Key colours, from a colour photo of a real keyboard: letters, digits, the number pad digits and space are
+  white; ESC, MARK to WORD, the edit block, the F-keys and the strip with the PUSH-key texts are orange;
+  P1 to P8, LOCAL and the arrows are tan.
 - Drawn by eye from photos, not measured: the bezel recess (340 x 280 mm), the vent slots, the neck
   column and the place of each key (round caps at 19 mm pitch). No keyboard cable is modelled.
 - For Unity: copy both `.obj` and `.mtl`, scale 0.001, rotation X = -90. The terminal stands on z = 0.

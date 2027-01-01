@@ -3506,7 +3506,6 @@ any module [manual, command PREPARE-LIBRARY]; `LIST-MODULES` marks LIB-marked en
 
 **Emulator Implementation:**
 - [ND500-EMULATION-COMPLETE.cs](../../SINTRAN/Emulator/ND500-EMULATION-COMPLETE.cs) - C# emulator code
-- [ND500-INTEGRATION-GUIDE.md](../../SINTRAN/Emulator/ND500-INTEGRATION-GUIDE.md) - Emulator integration
 - [KERNEL-ACCESS-EMULATOR.md](../../SINTRAN/Emulator/KERNEL-ACCESS-EMULATOR.md) - Reading kernel structures
 - Full path: `../../SINTRAN/Emulator`
 

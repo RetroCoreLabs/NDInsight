@@ -181,7 +181,7 @@ in [ND500-MON-CALL-ROUTING-MAP.md](ND500-MON-CALL-ROUTING-MAP.md).
 4. If **ND-500-local**: disassemble `030-S3SM5.bin` with `nd500-dis`
    (`ragge:pcc-nd500/bin/nd500-dis`) and align `N500-SYMBOLS`
    (handler names: `FIXSEG`, `UNFIX`, `WSEG`, `STAPROC`, …). See
-   [../../tools/sintran-segment-carver/versions/L-VSX-500/segments/030-S3SM5-DISASSEMBLY-PROMPT.md](../../../tools/sintran-segment-carver/versions/L-VSX-500/segments/030-S3SM5-DISASSEMBLY-PROMPT.md).
+   [../../tools/sintran-segment-carver/versions/L-VSX-500/re/030-S3SM5-routine-map.md](../../../tools/sintran-segment-carver/versions/L-VSX-500/re/030-S3SM5-routine-map.md).
 
 **ND-100 monitor calls (issued by ND-100 programs) — MON nnn, 0..377:**
 - Dispatch is via **level 14 → `GOTAB`** (256-entry jump table). Full method,
@@ -189,7 +189,7 @@ in [ND500-MON-CALL-ROUTING-MAP.md](ND500-MON-CALL-ROUTING-MAP.md).
   dispatch, is in [../../OS/23-MON-CALL-DISPATCH-DEVELOPER-GUIDE.md](../../OS/23-MON-CALL-DISPATCH-DEVELOPER-GUIDE.md).
 - The handler for MON *n* is `GOTAB(n)`; the resident handler code is reached via
   the composite level-4 view (see the guide). Undocumented/unclear ND-100 calls
-  are tracked in [../../tools/sintran-segment-carver/ghidra-tasks/TASK-05-undocumented-mon-calls.md](../../../tools/sintran-segment-carver/ghidra-tasks/TASK-05-undocumented-mon-calls.md).
+  are covered in [../../tools/sintran-segment-carver/versions/L-VSX-500/re/TASK-05-results.md](../../../tools/sintran-segment-carver/versions/L-VSX-500/re/TASK-05-results.md).
 
 **MON 60B (N500M) — the ND-100 background monitor's own call:** the ND-500
 Background Monitor (`ND-500-MON-J:PROG`, ND-100 code) uses `MON 60B` with a

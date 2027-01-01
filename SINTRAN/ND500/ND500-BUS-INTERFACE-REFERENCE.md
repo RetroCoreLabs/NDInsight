@@ -11,14 +11,11 @@
 
 **Date:** 2026-07-08
 **Supersedes:** old/ND-500-INTERFACE.md, old/ND500-BOOT-DETECTION-MECHANISM.md, and the
-interface-register content of the Emulator/ folder docs (ND500-QUICK-REFERENCE.md,
-DETAILED-TAG-MECHANISM-EXPLANATION.md).
+interface-register content of older emulator pages.
 **Evidence trail:** every claim here is anchored in
 [ND500-EVIDENCE-AND-CONTRADICTIONS.md](ND500-EVIDENCE-AND-CONTRADICTIONS.md)
 ("dossier" below). Citations of the form (dossier 2.5.5) point at the section holding
 the verbatim quotes and file:line references.
-**Emulator gap list:**
-[ND500-EMULATOR-DISCREPANCY-AUDIT.md](ND500-EMULATOR-DISCREPANCY-AUDIT.md).
 
 ---
 
@@ -690,8 +687,7 @@ messages and writing answers (section 5.4).
 
 ### 10.3 The fabricated protocol, for the record
 
-Older docs (ND500-IF-LOCKING.md pre-correction, Emulator/DETAILED-TAG-MECHANISM-
-EXPLANATION.md, Emulator/ND500-QUICK-REFERENCE.md) and the C# emulator implement
+Older docs (ND500-IF-LOCKING.md pre-correction and older emulator pages) and the C# emulator implement
 TAG-IN "high-level codes" 8 = MonitorCallRequest, 9 = PageFaultRequest,
 16 = OperationComplete and TAG-OUT 1 = DMARead / 2 = DMAWrite / 3 = ClearInterrupt.
 None of that exists: code 8 is DIEN, code 9 is DUEN, the code field is 4 bits (16 is
@@ -836,9 +832,6 @@ section links):
    (master-clear, write-tag, write-data, read-data) and the SINTRAN sequences quoted
    in the dossier (activate 2.5.1, terminate 2.5.2, power-fail 2.5.4, detection
    2.5.5) are executable test cases.
-
-The concrete gap list against the current C# implementation is maintained in
-[ND500-EMULATOR-DISCREPANCY-AUDIT.md](ND500-EMULATOR-DISCREPANCY-AUDIT.md).
 
 ---
 

@@ -141,8 +141,7 @@ octobus lane's work and requires **no edit to CpuND5000.cs**.
 ## 5.5 MON 377B DECODED + stub built (2026-07-25, octobus lane)
 
 Step 1 of section 7 is DONE. The call at `P=0x0800823F` is the swapper's **self-announce
-(N5SWAP)**, already pinned independently at
-`SINTRAN\ND500\GATE1-SWAPPER-COLDSTART-TRACE-ANALYSIS-2026-07-21.md:20` from a live functional-CPU
+(N5SWAP)**, already pinned independently from a live functional-CPU
 run, and confirmed again here by running the microword CPU.
 
 **Sub-function = 1 ("ask the ND-100 for a message") - VERIFIED, not inferred.** The new stub logs
@@ -349,7 +348,7 @@ a plausible-looking number, which then read as a width bug. Prefer the microword
 ### 5.5.4a Result: 124 macro instructions, level with the functional CPU
 
 87 -> **124 macro instructions**, `P=0x08009137`. That is the same region where the functional
-`CpuND500` stopped (`0x0800913B`, `GATE1-SWAPPER-COLDSTART-TRACE-ANALYSIS-2026-07-21.md`) - the
+`CpuND500` stopped (`0x0800913B`) - the
 microword lane has caught up to the functional lane's furthest point.
 
 New stop is an ordinary dispatch gap: `Opcode 176551 (octal) at P=0x08009137 has no entry in the
@@ -782,8 +781,7 @@ Sweep baselines now `match=12797 / diverge=4972`. Suite 301 passed / 0 failed.
 - Boot harness: `Nd100SintranNd5000OctobusBootHarnessTests` (see memory `sintran-boot-harness`).
 - Shared MMU (built, 12/12 green, NOT yet converged onto both CPUs):
   `RetroCore:Nuget\HackerCorpLabs.Emulation.CPU.ND500.Common\`
-  (`Nd500Mmu : IAddressTranslator`, 3-level capability->PST->PTE walk). Design:
-  `SINTRAN\ND500\SHARED-ND500-MMU-DESIGN-2026-07-21.md`.
+  (`Nd500Mmu : IAddressTranslator`, 3-level capability->PST->PTE walk).
 - NUCLEUS decode (for when the swapper hits the 4 microcoded nk* calls):
   `SINTRAN\ND500\NUCLEUS-CALL-DECODE-REFERENCE.md`. Microcoded on ND-5000
   = exactly `nkMove`, `nkSend`, `nkReceive`, `nkGetInfo`. Port descriptor KICK DEST = octobus
@@ -806,10 +804,10 @@ provenance. **The live queue is 7.0.**
      `P=0x08009053` is now a precise carving lever: its descriptor in `b.34` is built from message
      fields, so working backwards from what a SANE fill destination would be pins those fields.
    - **(b) Wire `IMonitorCallSink` to the real octobus transport** in `OctobusND5000Station.cs`.
-     Bigger than it looks - see `TRACKB-SHARED-ND500-CPU-INTERFACE-DESIGN-2026-07-21.md`: the
+     Bigger than it looks - the
      microword CPU must NOT go through `Nd500CpuProcessBridge`/the C# servicer (the microcode does
      that work itself), so it needs a `CpuND5000Adapter` + a separate `AttachMicrocodeCpu` path, and
-     `Emulated.HW` does not currently reference the ND5000 package. That doc's "single next step"
+     `Emulated.HW` does not currently reference the ND5000 package. The first step
      (extract `INd500ProcessCpu`) is DONE; the retyping of `AttachRealCpu` / `AttachNd5000Cpu` is not.
 2. **The sub-word WIDTH family** - one root cause behind residuals in three separate instruction
    families, so fixing it pays off three times:

@@ -8,7 +8,6 @@
 > printed as DIV/MOD 64 by reporter B0035C88. ALSO: the DSEG file-offset rule used below
 > (+0x58000) is WRONG; correct is +0x57800 - static DSEG content reads below are poisoned.
 
-Answers [CARVE-REQUEST-LINKER-LOAD-ERROR52.md](CARVE-REQUEST-LINKER-LOAD-ERROR52.md).
 Binary: `D:\ND\500\nd-linker\linker-b01.dom` (+ .asm). Addressing per the established
 model: PSEG file offset = VA - 0xB0000000 + 0x1000, DSEG = VA - 0xB0000000 + 0x58000.
 Tags: [V] = byte-cited from the .asm/.dom, [I] = inferred with stated basis.

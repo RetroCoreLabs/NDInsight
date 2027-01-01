@@ -2159,8 +2159,7 @@
 #   user-to-system), and XTCNT counts BYTES, not words.
 #
 #   None of this is modelled in the C# library on purpose. The XT block is kernel
-#   internals; our API models ports, buffers and quotas instead. See
-#   DOC/COSMOS-RE/XMSG-ENUM-STRUCT-AUDIT-2026-08-10.md ("do NOT build them
-#   speculatively"). What changed on 2026-08-18 is only that the field meanings
+#   internals; our API models ports, buffers and quotas instead. They are not to be
+#   built speculatively. What changed on 2026-08-18 is only that the field meanings
 #   are now sourced rather than guessed.
 # ---------------------------------------------------------------------------

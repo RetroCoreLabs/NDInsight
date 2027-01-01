@@ -428,5 +428,5 @@ conflated once already.
 - Commit `c1e73a711` - the `0x2018` / `0x0018` split. ACCP suite **135/135, 0 failed**.
 - Commit `6dc2ad5fb` - the AFLAG seam (`AflagAtrapBit = 5`; FATAL is a trap-word payload).
 - Commit `55aa3edce` - the control-store link itself.
-- Companion docs: `ACCP-EMULATION-STATUS-AND-HANDOFF.md` (headline section),
-  `ANSWERS-ACCP-CPU-SEAM-CONTRACT-2026-08-04.md`, `ACCP-COMPLETE-REFERENCE.md` sections 2.4l-2.4n.
+- Companion docs: `ANSWERS-ACCP-CPU-SEAM-CONTRACT-2026-08-04.md`,
+  `ACCP-COMPLETE-REFERENCE.md` sections 2.4l-2.4n.

@@ -281,8 +281,7 @@ Two items cannot be closed from static carved bytes:
    probe and capture the internal code in T/A and the user-error code it returns.
    That confirms the 232B/141B mapping without trusting the NPL revision.
 
-For the controller side, the RetroCore `[SCSI-TRACE]` trace in
-[SCSI-TRACE-HOWTO.md](SCSI-TRACE-HOWTO.md) already logs every IOX
+For the controller side, the RetroCore `[SCSI-TRACE]` trace already logs every IOX
 read/write with `active`/`intFlag`; add the assembled RSTAU value and the
 transfer-counter readback to that log so the exact bits presented at completion are
 visible next to what SINTRAN reads.

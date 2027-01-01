@@ -32,7 +32,7 @@ interpretation/inference, [C] = contradiction, [UNCERTAIN] = explicitly open.
    Microcode side: every ACCP-touching routine in the ND-5800 control store
    (ACCP_READ/ACCP_WRITE/TRAP_OMESS, OCB_DEC_K kick dispatch), AFLAG
    handshake bits, TRAP_OCBM report formats.
-5b. **THE ACCP FIRMWARE ITSELF - reverse engineered 2026-07-27/31, now TWO documents.**
+5b. **THE ACCP FIRMWARE ITSELF - reverse engineered 2026-07-27/31.**
    The ACCP's own 68000 ROM (`octo.bin`, ND-324716, December 5 1988) is the octobus
    controller's operating software. It is now **fully disassembled and fully named**:
    279 functions, zero `FUN_`, 26 hardware registers and 32 RAM globals labelled.
@@ -40,12 +40,11 @@ interpretation/inference, [C] = contradiction, [UNCERTAIN] = explicitly open.
    - **[ANSWERS-ACCP-CPU-SEAM-CONTRACT-2026-08-04.md](ANSWERS-ACCP-CPU-SEAM-CONTRACT-2026-08-04.md)**
      - the AFLAG seam settled from the real B30 microwords: `AflagAtrapBit = 5`, FATAL is a
      trap-WORD payload (no AFLAG bit), `AobReadClearsWide = false`, and the **one-word
-     condition delay** rule needed to decode any B30 bit test correctly. Answers
-     [HANDOFF-ACCP-CPU-SEAM-CONTRACT-2026-08-03.md](HANDOFF-ACCP-CPU-SEAM-CONTRACT-2026-08-03.md).
+     condition delay** rule needed to decode any B30 bit test correctly.
 
-   *Consolidated 2026-07-31: twelve ACCP documents were merged VERBATIM into the two
-   below - nothing was summarised or dropped, and the merge was verified line by line
-   (4573 source lines, 0 missing). The originals are in git history.*
+   *Consolidated 2026-07-31: six ACCP documents were merged VERBATIM into the reference
+   below - nothing was summarised or dropped, and the merge was verified line by line.
+   The originals are in git history.*
    - **[ACCP-COMPLETE-REFERENCE.md](ACCP-COMPLETE-REFERENCE.md)** - everything factual
      about the card, in 6 parts:
      - *part 1* - the write-up of record. Memory map, vector table, PLANC conventions,
@@ -69,11 +68,6 @@ interpretation/inference, [C] = contradiction, [UNCERTAIN] = explicitly open.
        Read this before touching any CPU-model logic.
      - *part 6* - the ACCP is **not** running PIOC-OS. Same PLANC-MC compiler, no kernel,
        no `trap #2`. Do not carry ENCOS frame offsets or descriptor widths across.
-   - **[ACCP-EMULATION-STATUS-AND-HANDOFF.md](ACCP-EMULATION-STATUS-AND-HANDOFF.md)** -
-     everything about the work, in 6 parts: the disassembly plan (complete, including the
-     headless-Ghidra recipe that got past a GUI that would not list the ND.PLANC scripts),
-     the RetroCore machine implementation handoff, the defect report, two raw command-log
-     captures, and the open questions put to the ACCP team.
    - **[OCTOBUS-OBCON-PROTOCOL-AND-ACCP-DRIVER-2026-07-27.md](OCTOBUS-OBCON-PROTOCOL-AND-ACCP-DRIVER-2026-07-27.md)** -
      ND-14001 chapter 4 transcribed (16-bit software frame, acknowledge codes, octal
      station ranges, the 7 hardware-decoded messages) PLUS the carved driver:
@@ -102,24 +96,12 @@ interpretation/inference, [C] = contradiction, [UNCERTAIN] = explicitly open.
    the phased controller-emulation implementation plan. Critically
    reviewed 2026-07-20: all phases carry ordered TODO task lists with
    verification gates.
-7. **[OCTOBUS-PLAN-CRITICAL-REVIEW-2026-07-20.md](OCTOBUS-PLAN-CRITICAL-REVIEW-2026-07-20.md)** -
-   The 2026-07-20 three-angle critical review of item 6 (RetroCore code /
-   SINTRAN carves / hardware manuals): full findings with evidence
-   (DEV-n / SIN-Fn / HW-An IDs referenced from the plan), incl. the
-   kick-1-vs-kick-5 correction, the MF error-record wire direction, the
-   361B=0xF1 emergency-code analysis, and the multi-CPU hardwiring list.
-8. **[SCSI-DIOC-OCTOBUS-EMULATION-PLAN-2026-07-20.md](SCSI-DIOC-OCTOBUS-EMULATION-PLAN-2026-07-20.md)** -
-   The SCSI controller (DOMINO SCSI DIOC, module 21B, station 13B) plan:
-   carve-first sequencing (CONKI kick number, DOMDF initializer, segment
-   105 interior), NucleusClient/BdioEngine architecture reusing the
-   byte-verified BDIO/NUCLEUS carves, and phases S0-S5 to full SINTRAN
-   disk I/O against RetroCore SCSIHDD.
-9. **[SINTRAN-OCTOBUS-MESSAGE-CATALOG.md](SINTRAN-OCTOBUS-MESSAGE-CATALOG.md)** -
+7. **[SINTRAN-OCTOBUS-MESSAGE-CATALOG.md](SINTRAN-OCTOBUS-MESSAGE-CATALOG.md)** -
    The OS side: every octobus message SINTRAN sends/expects (kick call
    sites, CMSYSPAR/CMCPURES multibyte builders, 5OMBREAD receive dispatch,
    CH5CPUPRESENT/OCSTART/XX5CONOMD startup ladders, MF-controller error
    records), with the LMFIELD record layout and M06 constant values.
-10. **[DOMINO-NUCLEUS-PROMAN-2026-11-04.md](DOMINO-NUCLEUS-PROMAN-2026-11-04.md)** -
+8. **[DOMINO-NUCLEUS-PROMAN-2026-11-04.md](DOMINO-NUCLEUS-PROMAN-2026-11-04.md)** -
    What DOMINO, NUCLEUS and PROMAN are, the start-up order (XMSG, START-SERVERS, then the
    ND-5000), PROMAN's steps and files, the error codes, and the CPU type check in the
    NUCLEUS server (MON 262B at 036361B, goes on only for type 5 = ND-110/CX or ND-120/CX

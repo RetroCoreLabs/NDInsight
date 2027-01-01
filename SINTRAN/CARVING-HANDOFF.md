@@ -153,9 +153,8 @@ disproven `GOTAB -> CALLPROC` worker.
 Same audit on the three known poisoned priors across the whole tree: the fabricated **TAG-code
 protocol**, **WIOM**, and **"the swapper is control-store microcode"**. Every surviving mention is
 a correction or a retraction - **no document still teaches any of them as current.**
-`SINTRAN\Emulator\DETAILED-TAG-MECHANISM-EXPLANATION.md`,
 `Operations\SINTRAN\ND500-MONITOR-CALL-ARCHITECTURE.md` and
-`Developer\MON\calls\60B_N500M_Hardware_Mapping.md` all carry explicit banners.
+`Developer\MON\calls\60B_N500M_Hardware_Mapping.md` both carry explicit banners.
 
 Recorded so this audit is not repeated. It was prompted by finding **five** stale markers in the
 ND-5000 octobus docs the same day, where corrections had been written into the file where the work
@@ -242,8 +241,8 @@ phase-1 items in section 4a (kept below for their evidence-register detail).
 
 ### 1.4 POISONED PRIOR — active bug in the emulator
 
-The **"TAG code" protocol** (codes 8/9/16 = MonitorCall / PageFault / OperationComplete) documented in
-`SINTRAN\Emulator\ND500-QUICK-REFERENCE.md`, `DETAILED-TAG-MECHANISM-EXPLANATION.md`, and implemented in
+The **"TAG code" protocol** (codes 8/9/16 = MonitorCall / PageFault / OperationComplete), taught in
+older emulator pages and implemented in
 RetroCore's **`NDBusND500IF.cs`**, is **FABRICATED**. It exists neither in the ND hardware nor in
 SINTRAN. Recorded in `ND500-L-RELEASE-RE-TASK-HANDOFF.md` (removed 2026-12-12, in git history). It must be removed and replaced with the
 real 5MPM handshake once section 4a lands.
@@ -384,8 +383,7 @@ listings a-*.txt). Context/plan doc:
 `SINTRAN\ND5000\OCTOBUS-DEVICE-CONTROLLERS-ANALYSIS-AND-EMULATION-PLAN-2026-07-19.md`.
 The ND-500 status doc carries the full fact blocks (section 0e there).
 
-NEXT CARVES SCHEDULED (2026-07-20, SCSI-DIOC plan
-`SINTRAN\ND5000\SCSI-DIOC-OCTOBUS-EMULATION-PLAN-2026-07-20.md` phase S0):
+NEXT CARVES SCHEDULED (2026-07-20):
 ALL FOUR DONE 2026-07-20: S0-1 CONKI, S0-2 DOMDF initializer, S0-3 NKSE
 segment-105 interior, S0-4 PROMAN auto-run (fact blocks below).
 Remaining [OPEN] tail: DRPRT/DLPRT symbol->sub-offset pin (SYMBOL-2-LIST
@@ -400,7 +398,7 @@ appear as data words after call sites, not jump operands). **doNuc
 dispatcher @037033** [V]: linear SAT-ladder on request word +12,
 functions 1..14B, full fn->worker table dd-verified; default ->
 "doNuc: unknown func=" @040101 + "*** Nucleus FATAL Error" @040062.
-**fn 10B = 047432 = descriptor CREATE/provision** [V] - the SIN-F5a/c
+**fn 10B = 047432 = descriptor CREATE/provision** [V] - the
 port-number writer: sets port +20 (KICKDEST/remote station), +30
 (OWNID/port-number identity block), +2 OWNER, +4 FREELINK via field-set
 helpers 070345/070422/070477/070560 - offsets MATCH the kernel-verified

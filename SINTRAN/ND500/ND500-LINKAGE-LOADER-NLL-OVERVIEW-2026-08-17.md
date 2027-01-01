@@ -265,8 +265,8 @@ The short version (all OBSERVED unless marked):
   control store and the swapper and allocates memory. Without a defined ND-500 swap file it
   stops with `SWAPPING SPACE NOT AVAILABLE`; the fix is `@GIVE-USER-SPACE SYSTEM`,
   `@CREATE-FILE SWAP-FILE-0:SWAP` (contiguous), then `DEFINE-SWAP-FILE` in the Monitor
-  (OBSERVED,
-  `SINTRAN\ND5000\NLL-INSTALL-SWAPFILE-UNBLOCKED-5SWAP-PROTECT-VIOLATION-2026-07-31.md`).
+  (OBSERVED on SINTRAN III L in an emulator; the swap file listing is in
+  `Reference-Manuals\500\ND-500-MON-SETUP-AND-OPERATIONS-GUIDE.md` section 2.5).
 
 ### 5.1 Why NLL was the gating install for the ND-5000 bring-up
 
@@ -278,9 +278,7 @@ showed up as an install failure: the machine not made available (`@SET-AVAIL` mi
 CPU attached in interactive sessions, no swap file on the pack, and finally a protect
 violation in shadow process 5SWAP once memory allocation actually ran — a pre-existing
 emulator defect, not an install problem. The methodical chase is in
-`SINTRAN\ND5000\NLL-INSTALL-ROOT-CAUSE-PLAN-2026-07-30.md` (removed 2026-12-12, in git history) and its
-follow-up
-`SINTRAN\ND5000\NLL-INSTALL-SWAPFILE-UNBLOCKED-5SWAP-PROTECT-VIOLATION-2026-07-31.md`
+`SINTRAN\ND5000\NLL-INSTALL-ROOT-CAUSE-PLAN-2026-07-30.md` (removed 2026-12-12, in git history)
 (all OBSERVED).
 
 ---
@@ -400,7 +398,6 @@ runs them.
 | `SINTRAN\File-Formats\DOM-FILE-FORMAT.md` | The newer self-contained format that replaced the trio |
 | `SINTRAN\ND500-APPS\README.md` | The preserved ND-500 program set incl. LINKER-B01, and the compile/link chain in nd500x |
 | `SINTRAN\ND5000\NLL-INSTALL-ROOT-CAUSE-PLAN-2026-07-30.md` | Why the NLL install gated the ND-5000 bring-up; hypothesis-driven debugging record |
-| `SINTRAN\ND5000\NLL-INSTALL-SWAPFILE-UNBLOCKED-5SWAP-PROTECT-VIOLATION-2026-07-31.md` | The swap-file prerequisite measured live; the 5SWAP protect violation |
 | `ND500UC:docs\ND500-PROCESS-LIFECYCLE.md (chapter 1)` | Section 6: the proven load rhythm that delivers NLL's PSEG/DSEG bytes into ND-500 memory |
 | `SINTRAN\ND500\SINTRAN-DOMAIN-SETUP-DEEP-DIVE.md` | Domain placement internals (use with that document's noted corrections) |
 | `SINTRAN\ND500\nll-re\LINKAGE-LOAD-H02.PSEG.dis` | Full disassembly of NLL itself — the evidence base for the `:LINK` decode |
@@ -430,7 +427,6 @@ runs them.
    (`DESCRIPTION-FILE-FORMAT.md` §5a.)
 6. **The 5SWAP protect violation** that appears once NLL actually allocates memory on the
    emulated ND-5000 lane is an open emulator defect, independent of NLL.
-   (`SINTRAN\ND5000\NLL-INSTALL-SWAPFILE-UNBLOCKED-5SWAP-PROTECT-VIOLATION-2026-07-31.md` §3.)
 7. **INFERRED items in this document**: that the SWAPPER-K01 files were built with NLL
    (section 8 — file shape is old-format, but no build record exists), and that
    `linkage-load-h02.TXT` on the media export is a parity-stripped copy of `:UTIL`

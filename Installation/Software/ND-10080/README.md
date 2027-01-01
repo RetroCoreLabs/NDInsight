@@ -23,9 +23,8 @@ move/copy, merging text from other files, adaptable to several VDU terminal type
 a specified text range. [PI]
 
 **No PD sheet has been located** for this article number — only the PI sheet below. **No install
-procedure can be given.** The backlog also reports a later article, `ND-210080J`, with no source
-of any kind found for it. See
-[../research/FLOPPY-BACKLOG-2026-08.md](../research/FLOPPY-BACKLOG-2026-08.md), Batch 4.
+procedure can be given.** A later article, `ND-210080J`, is also reported, with no source
+of any kind found for it.
 
 ## Documentation
 - Product Information (PI-sheet): [../../Product-Info/ND-10080-A1-EN.md](../../Product-Info/ND-10080-A1-EN.md)

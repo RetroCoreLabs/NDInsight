@@ -14,8 +14,6 @@ These documents bridge the gap between theoretical OS architecture (in `SINTRAN/
 
 - Complete C# code for accessing SINTRAN kernel structures
 - ND-500 hardware emulation with multiport memory
-- Integration guides for existing emulator codebases
-- Quick reference cards for development
 
 ---
 
@@ -24,13 +22,11 @@ These documents bridge the gap between theoretical OS architecture (in `SINTRAN/
 | Document | Lines | Description |
 |----------|-------|-------------|
 | [KERNEL-ACCESS-EMULATOR.md](KERNEL-ACCESS-EMULATOR.md) | 2767 | Complete C# implementation for reading SINTRAN III kernel data structures |
-| [ND500-EMULATION-COMPLETE.cs](ND500-EMULATION-COMPLETE.cs) | 677 | C# source code for ND-500 multiport memory, message passing, and 5015 controller |
-| [ND500-INTEGRATION-GUIDE.md](ND500-INTEGRATION-GUIDE.md) | 667 | Step-by-step guide to extend NDBusND500IF.cs with complete ND-500 support |
-| [ND500-QUICK-REFERENCE.md](ND500-QUICK-REFERENCE.md) | 344 | Quick lookup reference for ND-500 development |
+| [ND500-EMULATION-COMPLETE.cs](ND500-EMULATION-COMPLETE.cs) | 677 | Early C# sketch of multiport memory and message passing. Its 5015 operation codes do not match the real hardware |
 | [ND500-MESSAGE-STRUCTURE-VERIFIED.md](ND500-MESSAGE-STRUCTURE-VERIFIED.md) | 236 | Verified ND-500 message buffer structure from NPL source analysis |
 | [ND100Bridge.md](ND100Bridge.md) | 1180 | **NEW** RIOM instruction and ND-100/ND-500 memory bridge architecture |
 
-**Total:** 6 documents, ~5,871 lines
+**Total:** 4 documents, ~4,860 lines
 
 ---
 
@@ -53,14 +49,15 @@ Start with **KERNEL-ACCESS-EMULATOR.md** to:
 
 ### For ND-500 Integration
 
-Start with **ND500-INTEGRATION-GUIDE.md** to:
-1. Add multiport memory (5MPM) to your NDBusND500IF.cs
-2. Implement 5015 controller (ND-500 side)
-3. Add message passing between ND-100 and ND-500
-4. Implement PLACE-DOMAIN functionality
-5. Handle TAG-IN/TAG-OUT with 5MPM awareness
+Start with [ND500-BUS-INTERFACE-REFERENCE.md](../ND500/ND500-BUS-INTERFACE-REFERENCE.md):
+it gives the registers, the TAG codes and the message format, with the evidence for each.
 
-**Key Classes:**
+Do not copy the C# files in this folder as a description of the hardware. They are an early sketch. In
+`ND500-EMULATION-COMPLETE.cs` the operation codes 1 to 5 mean "read memory, write memory, read message, write
+message, interrupt ND-100"; on the real interface codes 1 to 3 are write MAR, read STATUS and write STATUS, and
+monitor calls travel in messages in the shared memory.
+
+**Classes in the sketch:**
 - `MultiportMemory` - Thread-safe shared memory
 - `ND5015Controller` - ND-500 side hardware
 - `ND500ProcessDescriptor` - Process/domain descriptor
@@ -91,26 +88,6 @@ Start with **ND500-INTEGRATION-GUIDE.md** to:
 │ - MultiportMemory class (5MPM)                  │
 │ - ND5015Controller class                        │
 │ - Message/process descriptor classes            │
-└────────────────┬────────────────────────────────┘
-                 │
-                 │ Integrated via
-                 ↓
-┌─────────────────────────────────────────────────┐
-│ ND500-INTEGRATION-GUIDE.md                      │
-│ - Step-by-step NDBusND500IF.cs extension        │
-│ - AttachCpu() modification                      │
-│ - TAG-OUT/TAG-IN 5MPM handling                  │
-│ - PLACE-DOMAIN implementation                   │
-└────────────────┬────────────────────────────────┘
-                 │
-                 │ Quick reference
-                 ↓
-┌─────────────────────────────────────────────────┐
-│ ND500-QUICK-REFERENCE.md                        │
-│ - Data structures (one-page view)               │
-│ - Operation codes                               │
-│ - C# snippets                                   │
-│ - Memory map                                    │
 └─────────────────────────────────────────────────┘
 ```
 
@@ -154,13 +131,13 @@ Test:
 Read:
 1. ../OS/12-ND500-DOMAIN-SETUP-AND-MEMORY-MAPPING.md
 2. ../OS/MPM5-KEY-FINDINGS.md (hardware details)
-3. ND500-INTEGRATION-GUIDE.md
+3. ../ND500/ND500-BUS-INTERFACE-REFERENCE.md
 
 Implement:
-1. MultiportMemory (from ND500-EMULATION-COMPLETE.cs)
-2. ND5015Controller
-3. Extend NDBusND500IF.cs
-4. Test with ND500-QUICK-REFERENCE.md snippets
+1. Shared multiport memory
+2. The 3022 and 5015 registers and TAG codes
+3. The message format
+4. Test message passing
 
 Verify:
 - Message passing works
@@ -330,5 +307,5 @@ public ushort ReadWord(uint offset) {
 ---
 
 **Last Updated:** October 17, 2025  
-**Status:** Production-ready implementation guides
+**Status:** The kernel access guide is C# example code; the ND-500 C# files are a sketch, see above
 

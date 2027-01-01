@@ -78,7 +78,6 @@ The two conventions (S3CP 3ENTE frame, S3FS resident stack frame) are in `FRAMES
 | `RECOVER-AND-CC.md` | unknown word -> program file; the comment command |
 | `ERROR-TEXTS.md` | error number -> text table (proves 341/342), PARAMETER NO. n IS ILLEGAL is the RT loader's |
 | `TEST-VECTORS.md` | typed lines and what SINTRAN does, measured or derived with the address |
-| `NDMONLIB-DIFFERENCES.md` | ndmonlib / sintranx code against the addresses, file:line |
 
 ## Not read yet (left for the next session)
 

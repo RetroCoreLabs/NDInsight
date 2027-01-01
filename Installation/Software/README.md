@@ -49,7 +49,7 @@ reference. These are *document* subject codes, applied here per product as an ap
   - [`_templates/VERSION-TEMPLATE.md`](_templates/VERSION-TEMPLATE.md) — per-version install doc
     (maps onto the ND 4-part release package; handles missing PD/PI sheets — falls back to floppy
     MODE files / loading notes / observation)
-- [`research/`](research/README.md) - temporary working notes (the NDDOC archive inventory backing
+- [`research/NDDOC-INVENTORY.md`](research/NDDOC-INVENTORY.md) - the NDDOC archive inventory (backing
   the doc-category tags above)
 
 > **Note:** PD-sheets (Program Description) and PI-sheets (Product Information) are **missing

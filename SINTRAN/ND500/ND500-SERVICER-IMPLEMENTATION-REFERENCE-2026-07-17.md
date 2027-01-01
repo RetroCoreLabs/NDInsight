@@ -3,11 +3,10 @@
 **Date:** 2026-07-17 · **Status:** phases contract→S0→S1→O1→R1a→R1b→M1→M2→T1 implemented,
 validated by both peer sessions, all gates green.
 **Code:** RetroCore branch `ethernet-ii-controller-fixes` (not pushed — shared branch).
-**Design authority:** `ND500-MICROCODE-INTEGRATION-ARCHITECTURE-2026-07-16.md` (same folder).
 **Microcode ground truth:** `nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`
 (§3.1a/§3.1b activation+GIVEINT, §3.8 MON exit, §3.9 traps, §3.10 verified offset table).
 
-Evidence legend (same as the architecture doc): **[V]** microcode/byte-verified ·
+Evidence legend: **[V]** microcode/byte-verified ·
 **[NPL-V]** NPL-source-verified · **[CODE]** verified in emulator source · **[D]** deliberate
 model choice, marked in code · **[?]** open.
 
@@ -248,7 +247,7 @@ GET_CNTXT/NEWCNTXT/CNTXTSAVE/CNTXTLOAD walked word-by-word with the §3.10 ADACT
 | # | Item | Blocks | Owner/next step |
 |---|---|---|---|
 | 1 | ~~Samson start path~~ CLOSED (R2b, §9) — residue: status@0x40 composite, MM,PS/PHS@0x48, DIT trap enables, CPU_UNAVA 203B | full Samson fidelity | later phase, decode doc unknowns |
-| 2 | 3WMONCO copy source + MSG_CONWR_W/_B operand decode | M2 tail | microcode LLM (arch doc Q8) |
+| 2 | 3WMONCO copy source + MSG_CONWR_W/_B operand decode | M2 tail | microcode LLM |
 | 3 | Swapper-alive canary run (21B→3START→MON 377B vs MON 0B) | M1 live acceptance | machine wiring + live run |
 | 4 | Async answer-at-stop live-trace coverage | classic completion confidence | same live run (flag 1b) |
 | 5 | DrainDoorbells production wiring + thread invariant | octobus threaded operation | R2 machine wiring |
@@ -262,8 +261,7 @@ GET_CNTXT/NEWCNTXT/CNTXTSAVE/CNTXTLOAD walked word-by-word with the §3.10 ADACT
 
 Both peer sessions reviewed every commit adversarially under code freeze (findings as
 flags, no edits):
-- **Bus session:** `M1-M2-T1-VALIDATION-FROM-BUS-SESSION-2026-07-17.md` (same folder) —
-  6 verdicts: items 1/2/4/5 CONFIRMED at symbol/byte level, 3a DISCREPANCY (fixed, §5),
+- **Bus session:** 6 verdicts: items 1/2/4/5 CONFIRMED at symbol/byte level, 3a DISCREPANCY (fixed, §5),
   6 half-closed (sender fields pinned). Secondary flags 1a (fixed, §6.1) and 1b (live-trace
   gap, open item 4).
 - **Octobus session:** verdicts in the shared memory file — items 1/2/3 PASS, 4

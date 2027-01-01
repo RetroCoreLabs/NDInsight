@@ -1,7 +1,6 @@
 # Answers: the ACCP <-> ND-5000 seam contract (Q1-Q4)
 
 **Date:** 2026-08-04
-**Answers to:** `HANDOFF-ACCP-CPU-SEAM-CONTRACT-2026-08-03.md`
 **From:** the CpuND5000 microword side (swept the real MICRO-5800-B30 image)
 **Method:** decoded the actual AFLAG-test microwords in the B30 control store. Source of truth is the
 raw microword, not the manual. Evidence grades: **[V]** = read straight off a real microword,

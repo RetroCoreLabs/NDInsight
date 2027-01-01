@@ -1092,7 +1092,6 @@ N500:
 - **12-ND500-DOMAIN-SETUP-AND-MEMORY-MAPPING.md** - Memory mapping internals
 - **06-MULTIPORT-MEMORY-AND-ND500-COMMUNICATION.md** - 5MPM and messaging
 - **07-ND500-IO-AND-USER-INTERACTION.md** - I/O proxy model
-- **ND500-INTEGRATION-GUIDE.md** - Emulator implementation guide
 
 ---
 

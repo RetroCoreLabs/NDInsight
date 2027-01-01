@@ -6,7 +6,7 @@ tables, and existing carve docs, and relayed to the ND500UC milestone loop on
 INFERRED / OPEN) are the compiler's own; two reconciliation notes from the
 main session are at the end.
 
-Short forms used below: L07 = SINTRAN\NPL-SOURCE\SYMBOLS\L07\N500-SYMBOLS.SYMB.TXT (octal values, 5-char truncated names). MP = ...\NPL-SOURCE\NPL\MP-P2-N500.NPL. RP = ...\NPL\RP-P2-N500.NPL. S3SM5 = ...\SINTRAN\ND500\CARVE-S3SM5-MSWIN-STAMP-AND-FILL-2026-07-21.md. CAT = ...\ND500\ND500-MAILBOX-MESSAGE-CATALOG.md. DEEP = ...\ND500\swapper\swapper-k01-deep-analysis.md. DSEG = ...\swapper\swapper-k01.dseg.md. GATE1 = ...\ND500\GATE1-SWAPPER-COLDSTART-TRACE-ANALYSIS-2026-07-21.md. ANL12 = ...\ND500\ND500-SWAPPER-ANALYSIS.md sec 12 (lines 518-663).
+Short forms used below: L07 = SINTRAN\NPL-SOURCE\SYMBOLS\L07\N500-SYMBOLS.SYMB.TXT (octal values, 5-char truncated names). MP = ...\NPL-SOURCE\NPL\MP-P2-N500.NPL. RP = ...\NPL\RP-P2-N500.NPL. S3SM5 = ...\SINTRAN\ND500\CARVE-S3SM5-MSWIN-STAMP-AND-FILL-2026-07-21.md. CAT = ...\ND500\ND500-MAILBOX-MESSAGE-CATALOG.md. DEEP = ...\ND500\swapper\swapper-k01-deep-analysis.md. DSEG = ...\swapper\swapper-k01.dseg.md. GATE1 = an instruction trace of the swapper cold start in an emulator, 2026-07-21 (entry 0x08000004 to the stop at 0x0800913B). ANL12 = ...\ND500\ND500-SWAPPER-ANALYSIS.md sec 12 (lines 518-663).
 
 ## 0. Structural correction (lead with this)
 

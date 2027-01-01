@@ -119,7 +119,6 @@ SCSIDevice              // Base device class
 | [ND-11.021.1 EN-Floppy and Streamer Controller 3106 3112.md](ND-11.021.1%20EN-Floppy%20and%20Streamer%20Controller%203106%203112.md) | Floppy and streamer controller hardware reference (OCR) |
 | [nd-scsi-3201.md](nd-scsi-3201.md) | SCSI 3201 controller reference |
 | [SCSI-ENTER-DIRECTORY-COMPLETE.md](SCSI-ENTER-DIRECTORY-COMPLETE.md) | Why `ENTER-DIRECTORY` failed on SCSI disks (an emulator error in the `RDIV` instruction), and the full mount path |
-| [SCSI-TRACE-HOWTO.md](SCSI-TRACE-HOWTO.md) | How to enable the toggleable `[SCSI-TRACE]` logging in the emulator and read a mount capture (good vs bad mount: block-0 byte 2016 name, READ CAPACITY=1024, RSTAU/RITRG interrupt pattern) |
 
 ---
 

@@ -10,7 +10,6 @@
 > B0035C88, hub B0015B3F, rebase formula) and the 0x46D site carves below remain
 > byte-correct; only their linkage to the "(-677:52)" event is retracted.
 
-Answers [CARVE-REQUEST-LINKER-LOAD-ERROR52-REFINED.md](CARVE-REQUEST-LINKER-LOAD-ERROR52-REFINED.md).
 Supersedes the raise-site claim in [CARVE-ANSWER-LINKER-LOAD-ERROR52.md](CARVE-ANSWER-LINKER-LOAD-ERROR52.md)
 (B004AFBE/0x106A is the startup DDBTABLES check, as your trace proved - retracted as the LOAD site).
 Binary: `D:\ND\500\nd-linker\linker-b01.dom` (+ .asm). Tags: [V] byte-cited, [I] inferred.

@@ -891,7 +891,7 @@ referenced. The element sizes are derived from base-to-base spans, not assumed.
 
 | Offset | Word | Sites | Notes |
 |---|---|---|---|
-| 0x28F60 | 0x00000001 | 4 | `w test` x4; also copied out of 0x30F98 into 0x12890 at run time |
+| 0x28F60 | 0x00000001 | 4 | `w test` x4; also copied out of 0x30F98 into 0x12890 at run time. At 1000101443 a zero skips only the call to 1000110212, which writes the message trace ring: an on/off switch for that trace |
 
 ### 5.15 Run 17 - 0x028F74-0x028F83 (16 bytes) - trace filters
 

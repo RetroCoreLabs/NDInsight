@@ -55,7 +55,7 @@ verification reference.
 | [floppy-contents/](floppy-contents/README.md) | Golden-disk and distribution-floppy content dumps (the verification reference) |
 | [mode-files/](mode-files/README.md) | Ready-to-use, tailored mode files (HENT-MODE, LOAD-MODE, XMSG-START, DUMP-REENTRANT) |
 | [SUBSYSTEM/](SUBSYSTEM/README.md) | Subsystem Package II (ND-210400) library-diskette documents |
-| [research/](research/README.md) | Temporary working research notes (HDD image findings) |
+| [research/HDD-IMAGE-FINDINGS.md](research/HDD-IMAGE-FINDINGS.md) | Findings from SINTRAN hard disk images: MODE files, disk layout, BPUN and PROG files, RT programs |
 
 ---
 

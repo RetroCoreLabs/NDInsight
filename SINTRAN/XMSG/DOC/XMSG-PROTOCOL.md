@@ -1779,8 +1779,7 @@ crashes 100 (XXPER) — the ACK channel is a separate value, not the data channe
 
 > **This section supersedes the earlier "mirror the connect base" closed form.** The complete
 > rule was solved analytically over *all* 13 captures and confirmed **live end-to-end against
-> machine 100** (a fresh C# responder drives 100 to `CONNECTION ESTABLISHED` and the login). Full
-> derivation: `SINTRAN/XMSG/DOC/XMSG-CHANNEL-SEQUENCE-ANALYSIS-2026-07-03.md`. Implementation:
+> machine 100** (a fresh C# responder drives 100 to `CONNECTION ESTABLISHED` and the login). Implementation:
 > `SINTRAN/XMSG/SRC/Xmsg.Protocol/Packet/XmsgEnvelope.cs`.
 
 Per link (node pair) there is **one constant byte, the `seed`**. Per direction there is **one
@@ -1815,8 +1814,6 @@ Base    = Flags1 + Counter = baseLow + 0x100*epoch ; the old "envelope Base", no
 > The ACK closed form below was re-scanned at the same time and needed **no** change:
 > 1671/1671 on both the trailing byte and the channel, identical under masked or signed,
 > because ACK `Flags2` low is only ever 1, 2 or 3 and never exceeds `S_ack`.
->
-> Full analysis: `XMSG-CHANNEL-FORMULA-DIVERGES-ON-FILE-SERVER-TRAFFIC-2026-07-31.md`.
 
 - **`Flags1` is ONE sequence per direction per node-pair**, shared across all ports/streams/classes
   (a node running two links keeps a separate `Flags1` per remote — kernel `XSSSQ`/`XSRSQ`, one pair
@@ -2422,5 +2419,5 @@ Behind = silence, ahead = XENSE; only the exact expected value is accepted.
 **Document path:** `SINTRAN/XMSG-PROTOCOL.md`
 **Builds on and credits:** `OLD/xmsg-hdlc-protocol.md` (the peer/friend FCS-verified spec —
 foundation for framing, LAPB, header, sub-header, addressing, and the two observations
-reconciled in Section 18.6). **Also consolidates:** `xmsg-hdlc-protocol-VALIDATION.md`,
+reconciled in Section 18.6). **Also consolidates:**
 `XMSG-Protocol-Analysis.md`, and the format sections of the Wireshark README (archived).

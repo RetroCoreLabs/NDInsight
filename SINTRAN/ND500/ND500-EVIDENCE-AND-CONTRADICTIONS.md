@@ -1039,8 +1039,7 @@ the deciding evidence.
 - Claim A (IF-USAGE + NEC-01/TMP): TAG-IN codes 0-15 are register-clock/enable
   strobes; TAG-OUT codes 0-7 are 3022 register operations driven by the ND-500;
   monitor calls are signalled via messages.
-- Claim B (ND500-IF-LOCKING.md, Emulator/DETAILED-TAG-MECHANISM-EXPLANATION.md,
-  Emulator/ND500-QUICK-REFERENCE.md, C# NDBusND500IF.cs): "high-level" TAG-IN codes
+- Claim B (ND500-IF-LOCKING.md, older emulator pages, C# NDBusND500IF.cs): "high-level" TAG-IN codes
   8 = MonitorCallRequest, 9 = PageFaultRequest, 16 = OperationComplete trigger the
   level-12 interrupt; TAG-OUT 1 = DMARead, 2 = DMAWrite, 3 = ClearInterrupt.
 - **VERDICT: Claim A. Claim B is fabricated.** Deciding evidence: TMP sections
@@ -1082,7 +1081,7 @@ the deciding evidence.
 
 - Claim A (ND500-IF-USAGE section 9.3): bit13=S, bit12=P, bit11=W, bits0-10 physical
   segment (11 bits).
-- Claim B (Emulator/ND500-QUICK-REFERENCE.md): W=bit15, P=bit14, S=bit13, physical
+- Claim B (an older emulator page): W=bit15, P=bit14, S=bit13, physical
   segment bits 0-11 (12 bits).
 - **VERDICT: UNRESOLVED by this pass.** The mined manuals' interface sections do not
   cover segment capabilities (they live in the ND-500 MMS documentation,
@@ -1162,5 +1161,4 @@ Recorded so future readers do not resurrect these errors:
 **Document owner:** ND-500 bus interface overhaul, Phase 2 (complete).
 **Next:** the master reference
 [ND500-BUS-INTERFACE-REFERENCE.md](ND500-BUS-INTERFACE-REFERENCE.md) is written from
-this dossier; the emulator gap list lives in
-[ND500-EMULATOR-DISCREPANCY-AUDIT.md](ND500-EMULATOR-DISCREPANCY-AUDIT.md).
+this dossier.

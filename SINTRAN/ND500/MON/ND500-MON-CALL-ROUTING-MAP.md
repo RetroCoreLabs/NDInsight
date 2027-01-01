@@ -14,8 +14,7 @@ This document covers the **ND-500 System Monitor segment (S3SM5)** and the
   lines 1246-1406; 5RRTWT lines 21-24; SWPDECODER line 912).
 - ND-500 System Monitor disassembly:
   `../../../tools/sintran-segment-carver/versions/L-VSX-500/segments/030-S3SM5.asm`
-  (+ raw `030-S3SM5.bin`, 49152 bytes) and its task prompt
-  `.../segments/030-S3SM5-DISASSEMBLY-PROMPT.md`.
+  (+ raw `030-S3SM5.bin`, 49152 bytes).
 - Symbols: `../../NPL-SOURCE/SYMBOLS/L07/N500-SYMBOLS.SYMB.TXT`.
 - Companion docs: [ND500-MONITOR-CALL-MECHANISM.md](../ND500-MONITOR-CALL-MECHANISM.md),
   [ND500-MONITOR-CALL-PARAMETER-PASSING.md](../ND500-MONITOR-CALL-PARAMETER-PASSING.md),
@@ -34,8 +33,8 @@ Every claim is tagged **[VERIFIED]** (read directly from the cited source) or
 | **ND-500 swapper** | Resident ND-500 code; communicates through `SWMSG`, uses MON `N5SWAP=377` | ND-500 CPU |
 | **ND-100 N500 driver** | `MP-P2-N500.NPL` — level-12 interrupt driver + `MCHANDEL` dispatcher, plus level-1 RT ("shadow") processing reached via `5RRTWT` | ND-100 CPU |
 
-**[VERIFIED]** `S3SM5` is ND-500 machine code, not ND-100 code: the disassembly
-prompt records that `nd100-dis` finds only 108 control-flow instructions in the
+**[VERIFIED]** `S3SM5` is ND-500 machine code, not ND-100 code:
+`nd100-dis` finds only 108 control-flow instructions in the
 whole 49152-byte segment (noise), whereas the ND-500 disassembler yields valid
 ND-500 mnemonics. Confirmed also by the `:PSEG/:DSEG = ND-500 byte-addressed`
 convention documented in `ND500-L-RELEASE-RE-TASK-HANDOFF.md` (removed 2026-12-12, in git history).
@@ -305,6 +304,5 @@ flowchart TD
 **Sources cited**: `../../NPL-SOURCE/NPL/MP-P2-N500.NPL`,
 `../../NPL-SOURCE/SYMBOLS/L07/N500-SYMBOLS.SYMB.TXT`,
 `../../../tools/sintran-segment-carver/versions/L-VSX-500/segments/030-S3SM5.asm`,
-`.../segments/030-S3SM5-DISASSEMBLY-PROMPT.md`,
 [ND500-MONITOR-CALL-MECHANISM.md](../ND500-MONITOR-CALL-MECHANISM.md),
 [ND500-MONITOR-CALL-PARAMETER-PASSING.md](../ND500-MONITOR-CALL-PARAMETER-PASSING.md).

@@ -1,6 +1,5 @@
 # CARVE ANSWER - MON 50B OPEN quoted-vs-unquoted file-name semantics
 
-Answers [CARVE-REQUEST-OPEN-QUOTED-FILENAME.md](CARVE-REQUEST-OPEN-QUOTED-FILENAME.md).
 Source: SINTRAN III L07, L-VSX-500 carve. All addresses are virtual addresses in the
 named segment's own space (006-S3FS loads at 26000B; 012-S3SFS is the byte-identical
 save copy at the same VAs; 044-S3IDPIT loads at 4000B). Tags: [V] = byte-verified

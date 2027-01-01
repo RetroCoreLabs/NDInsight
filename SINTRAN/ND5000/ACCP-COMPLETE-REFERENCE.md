@@ -8,16 +8,13 @@ carved from the EPROM image `octo.bin` unless explicitly marked otherwise.
 bodies are the original text; nothing was summarised, condensed or dropped, and the merge
 was verified line by line.
 
-Companion file: `ACCP-EMULATION-STATUS-AND-HANDOFF.md` (implementation plan, status,
-defect reports, captures).
-
 Related docs NOT merged here, because they cover other layers:
 `OCTOBUS-OBCON-PROTOCOL-AND-ACCP-DRIVER-2026-07-27.md` (octobus protocol),
 `ND5800-MICROCODE-ACCP-OCTOBUS-CATALOG.md` (microcode side),
 `CARVE-ANSWER-OCTOBUS-ACCP-SELFTEST-CSLOAD-2026-07-18.md`.
 
-**Exactly two parts are NOT byte-identical to their last committed version.** Part 4 and
-part 1 of the companion file were edited on 2026-07-31, after their last commit and before
+**Exactly one part is NOT byte-identical to its last committed version.** Part 4
+was edited on 2026-07-31, after its last commit and before
 the merge, to record the phase-4 carve. If you diff this file against git you will find
 those additions; they are intended. Every other part is byte-identical modulo one heading
 level.
@@ -52,7 +49,7 @@ are reading**. The `2.4x` lettered scheme in part 1 is unique across the file an
 
 **"Phase N" is ambiguous across this file.** Part 5 uses phases 1-4 for the *signature
 matrix builder* at `0x7D26`. Part 1 lines mentioning "Phase 2" / "Phase 6" mean phases of
-the *disassembly plan*, which now lives in part 1 of the companion file. They are unrelated.
+the *disassembly plan*. They are unrelated.
 
 ---
 
@@ -76,9 +73,9 @@ the *disassembly plan*, which now lives in part 1 of the companion file. They ar
 6. **Part 6** - the ACCP is NOT running PIOC-OS. Same PLANC-MC compiler, no kernel, no
    `trap #2`. Originally `PIOC-OS-VS-ACCP-FIRMWARE-COMPARISON-2026-07-27.md`.
 
-Evidence for parts 4 and 5 (the defect report and the clean-boot capture) lives in parts 3
-and 4 of `ACCP-EMULATION-STATUS-AND-HANDOFF.md`. Working the CPU-model problem needs both
-files open.
+Evidence for parts 4 and 5, both measured in an emulator: the boot log of the ACCP firmware, and the
+command log of one clean SINTRAN boot (149 commands in, 150 out, 0 unanswered; the answers are the
+emulator's).
 
 
 ---
@@ -174,6 +171,9 @@ models both correctly.
   would zero the very evidence the test reads.
 - **Widths**: `0x0011312A` and `0x0011312E` are written with `move.l` (**32-bit**), `0x00113132`
   with `move.w` (**16-bit**). Assert them at those widths.
+- **`0x00113132` does not stay set.** It is written at 0x0C66 and cleared again later in start-up, so it
+  says "RAM test done" only just after the three stores; the two error counts stay. Measured by
+  single-stepping the real ROM in an emulator. The instruction that clears it was not found.
 - **SP is relocated immediately afterwards**: at 0x0C7A, `lea (0x2000,A6),SP` with A6 = `0x110000`
   sets the real stack to **`0x112000`**, growing down. A6 = `0x110000` is the PLANC global base, so
   every `0x11xxxx` global is really `A6 + offset` (e.g. `0x113132` = `A6+0x3132`). Layout that
@@ -255,6 +255,10 @@ what each channel is for:
    `INT_TXRDYA` (0x01) and `INT_TXRDYB` (0x10) are masked at init. The TX path polls SR bit 2
    (`btst.b #2` in `DuartTxServiceBothChannels` @ 0x1D4C). A DUART model that asserts an interrupt
    on TxRDY at reset will fire an interrupt the firmware is not expecting.
+   The receive handler: vector 29 leads to 0x796 and on to **0x1E0C**, which writes 0 to the mask register
+   `0xDD000B`, reads the same address back as the status register, and tests bits 1, 5, 0 and 4 (receive A,
+   receive B, transmit A, transmit B). Received characters are taken only there. Without the interrupt the
+   banner is printed, but no typed key arrives.
 2. **MR pointer auto-advance is mandatory.** Steps 5 and 9 write MR1 and MR2 through the *same*
    address, relying on the pointer advancing after the first write, and on `CRA/CRB` command 1
    resetting it. A model that ignores the MR pointer silently gets the wrong character length and
@@ -836,6 +840,8 @@ A542  jsr     0x1AE6            ; format it in the current radix and print
 A548  jsr     0x1D32            ; CrLf
 ```
 
+The radix is 16 at this point (set at 0x213A), so the word 0x5800 is printed as `5800`.
+
 So the console line `CPU model: ND-5800` is literally that word rendered as hex digits. There is no
 `ND-5` string anywhere in the image - a byte search finds none - because the number is formatted at
 run time.
@@ -1317,6 +1323,27 @@ names they were given **region + address** - `Obcon_Helper_10C38`, `NumberFormat
 `ControlStore_Helper_74A6`, `PlancLeafRuntime_112DE`. The region is evidence-backed (from
 neighbours and callers); the address keeps it honest. Treat those names as "located, not
 understood".
+
+#### 7.1.1 How the selftests judge a result
+
+**The test pattern is calculated, not stored.** The expected values come from
+`next = (seed * 69069 + 111) mod 2^32`. The routine at 0xB3DC stores the multiplier 0x00010DCD (69069) in
+`0x00114584`, the increment 0x6F (111) in `0x00114588` and the seed 69069 in `0x0011458C`. The first value is
+0x1C587698, the one the BUS test expects. The low words of values 1 to 8 are
+`7698 B027 0AAA 2C91 0D8C F58B AFBE 6195`, the pattern of the MIR and control store tests.
+
+**The letters in "MIR test a failed" and "Register test abcd completed OK"** mark how far a test came: one
+letter is printed for each part as it runs. `abcd` means that all four parts ran. (`Selftest_MirTest` at
+0xB8C8 stores the letter `a` at 0xB908 and then prints it.)
+
+**The 32-bit value read back by 0x7374 is used in two opposite ways.** The BUS, MIR, control store and control
+cache tests compare it with the test pattern. The register, TSB, instruction cache and data cache tests treat
+it as an error code, where 0 means no error. In `Selftest_Tsb` (0xE818): the call at 0xE846, `tst.l D0` at
+0xE850, the branch to "failed" at 0xE852 when it is not zero. A link that only returns zeros therefore fails
+the first group and passes the second.
+
+**The test after "Loading control store with selftests..." expects 0x55555555:** stored at 0xE186, the value is
+read through 0x7374 at 0xE194 and compared at 0xE1A6.
 
 #### 7.2 NO SYMBOL TABLE - settled definitively
 
@@ -3016,7 +3043,6 @@ proven.
 - `SINTRAN\ND5000\OCTOBUS-OBCON-PROTOCOL-AND-ACCP-DRIVER-2026-07-27.md` - the octobus protocol and the ACCP's octobus driver
 - part 1 of this file - the ACCP firmware write-up of record
 - part 2 of this file - the full ACCP peripheral address sweep
-- part 2 of `ACCP-EMULATION-STATUS-AND-HANDOFF.md` - section 4z, the MFbus-controller peer requirements
 - part 3 of this file - all 43 console commands, including the AOB/AIB/ASR ones used as evidence here
 
 ### Provenance

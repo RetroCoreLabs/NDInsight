@@ -42,8 +42,7 @@ GOTCHA from that A/B: restoring the source from a backup copy carries the BACKUP
 timestamp, so MSBuild skips the rebuild and the test runs against the stale binary. Five tests
 failed on an already-correct source. Touch the file after any restore - and note it was the
 table-guard test (section 6) that caught it.
-**Supersedes the open question in** `5SWAP-TRAP-MEASURED-WITH-P1-2026-08-03.md`
-("what reads address `0x00000004`?").
+**Supersedes the open question** "what reads address `0x00000004`?"
 
 ---
 
@@ -252,6 +251,5 @@ Do NOT try to reconstruct the path from a `lastProtectViolation` string: its bun
 and operand fields are captured by the LAST OPERAND DECODE, not by the faulting instruction, and
 that has already sent this project down a wrong path once.
 
-Related: `5SWAP-TRAP-MEASURED-WITH-P1-2026-08-03.md`,
-`HANDOFF-RPHS-WPHS-PHYSICAL-SEGMENT-TO-ND500X-LLM-2026-08-03.md` (removed 2026-12-12, in git history),
+Related: `HANDOFF-RPHS-WPHS-PHYSICAL-SEGMENT-TO-ND500X-LLM-2026-08-03.md` (removed 2026-12-12, in git history),
 `PSPHS-PHYSICAL-SEGMENT-TABLES-CARVED-2026-08-03.md`.

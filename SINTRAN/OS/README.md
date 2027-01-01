@@ -394,10 +394,8 @@ string json = debug.ExportToJson();
 8. ✅ `KERNEL/11-RT-SEGMENTS-AND-SEGFIL.md` - **RT segments, SEGFIL, MEMORY/SAVE/HENT, RTCOMMON**
 9. ✅ `KERNEL/12-ND500-DOMAIN-SETUP-AND-MEMORY-MAPPING.md` - **How SINTRAN sets up ND-500 domains** ⭐⭐⭐ NEW!
 10. ✅ `KERNEL/ND500-EMULATION-COMPLETE.cs` - **Complete C# implementation** ⭐⭐⭐ NEW!
-11. ✅ `KERNEL/ND500-INTEGRATION-GUIDE.md` - **Step-by-step integration guide** ⭐⭐⭐ NEW!
-12. ✅ `KERNEL/ND500-QUICK-REFERENCE.md` - **Quick reference card for rapid development** ⭐ NEW!
-13. ✅ `KERNEL/KERNEL-ACCESS-EMULATOR.md` - Updated with new sections
-14. ✅ `KERNEL/README-NEW-DOCUMENTATION.md` - This summary
+11. ✅ `KERNEL/KERNEL-ACCESS-EMULATOR.md` - Updated with new sections
+12. ✅ `KERNEL/README-NEW-DOCUMENTATION.md` - This summary
 
 ---
 
@@ -1126,8 +1124,6 @@ public void AttachCpu(IND500Cpu cpu)
 
 ## 11. Integration Guide ⭐⭐⭐ NEW!
 
-### File: `ND500-INTEGRATION-GUIDE.md` ✅ Created
-
 **Step-by-step guide to extend your existing `NDBusND500IF.cs`.**
 
 ### 11.1 The 5 Steps
@@ -1275,11 +1271,10 @@ ND-100 Side         ND-500 Side
 
 **For Documentation:**
 - Read `12-ND500-DOMAIN-SETUP-AND-MEMORY-MAPPING.md` for theory
-- Read `ND500-INTEGRATION-GUIDE.md` for practice
 
 **For Implementation:**
 - Copy `ND500-EMULATION-COMPLETE.cs` to your project
-- Follow 5 steps in integration guide
+- Follow 5 steps in section 11
 - Extend `NDBusND500IF.cs` with new fields and methods
 - Test with provided test cases
 

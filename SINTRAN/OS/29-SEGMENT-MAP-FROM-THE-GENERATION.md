@@ -21,7 +21,6 @@ Cross-references:
 - [../NPL-SOURCE/README.md](../NPL-SOURCE/README.md) and
   [../NPL-SOURCE/NPL-COVERAGE-AND-GAPS.md](../NPL-SOURCE/NPL-COVERAGE-AND-GAPS.md) - what the
   listing is and what source we hold
-- [../SINTRAN-SOURCE-RECOVERY-PLAN.md](../SINTRAN-SOURCE-RECOVERY-PLAN.md) - the open work
 
 ---
 
@@ -123,7 +122,7 @@ column keeps counting, so the address range of a file is the range between its t
 | 5PIT | 76834- | 5P-P2-MON60 | 026000 |
 
 Some drivers inside the parts were never split into separate NPL files in this repository
-(BDISK, SCSWD, BFDIS, STC, `../SINTRAN-SOURCE-RECOVERY-PLAN.md` §3); their code is still in the
+(BDISK, SCSWD, BFDIS, STC); their code is still in the
 listing between the markers above.
 
 ## 3. Section 29.6: the disk layout of SEGFIL0 and the segment table
@@ -321,9 +320,8 @@ segment file 4; it is loaded by the page-0 bootstrap at every start (chapter 01)
 `DP-P2-VARIABLES` (listing 447-674, part DPIT), segments 23 / 44 / 53 (chapter 28).
 
 **Not done:** a complete table of every `@DEV` file against its segment, with the addresses checked
-against a carved pack. The carver (`tools/sintran-segment-carver`) has carved 79 L07 segments and
-`../SINTRAN-SOURCE-RECOVERY-PLAN.md` §3 holds the coarse version of the table (segment family, NPL
-prefix, source held or not). Finishing it is step 2 of that plan. **OPEN.**
+against a carved pack. The carver (`tools/sintran-segment-carver`) has carved 79 L07 segments.
+**OPEN.**
 
 ## 7. Cautions
 

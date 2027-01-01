@@ -14,7 +14,7 @@ Extraction performed 2026-07-07. All statements below are marked VERIFIED
 
 | Folder | Contents |
 |--------|----------|
-| [docs/](docs/README.md) | The 68000 firmware reverse-engineering documentation (complete reference, quick map, emulator correctness analysis, fix plan, session handoff) |
+| [docs/](docs/README.md) | The 68000 firmware reverse-engineering documentation (complete reference, quick map, emulator correctness analysis) |
 | [protocode/](protocode/README.md) | C# behavioral model of the firmware (LANCE/MFP/mailbox/command dispatcher) |
 
 ---

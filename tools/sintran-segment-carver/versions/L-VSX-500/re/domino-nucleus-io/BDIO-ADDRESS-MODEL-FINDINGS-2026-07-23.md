@@ -118,9 +118,9 @@ is INFERENCE, not byte-verified.
    `QUDF.ABPA2` for the DOMINO device (the fn 11B-14B worker bodies are the
    [OPEN] tail in this folder's README). Its computation reveals the unit by
    construction. Preferred - static, no live machine.
-2. LIVE TRACE (SCSI plan S4-2): capture a real STRBDIO record for a read of a
+2. LIVE TRACE: capture a real STRBDIO record for a read of a
    KNOWN file page in a known pool; correlate `DSTBL` against that page's known
-   directory address. Confirms the unit AND doubles as the S4 acceptance trace.
+   directory address. Confirms the unit.
 
 Do NOT ship a `BdioEngine` disk transfer as "verified" until one of these lands;
 the DSTBL scaling is the last unproven step.

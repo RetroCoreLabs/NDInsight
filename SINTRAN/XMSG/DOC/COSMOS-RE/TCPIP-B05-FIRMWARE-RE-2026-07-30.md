@@ -975,9 +975,9 @@ symbols applied in phase 2 are `PO100PORTS` (0x2692C), `PORT100POO` (0x26946), `
 ND-100 port pool and message-buffer pool - the ND-100 opens the port named `*TCP` and
 exchanges PIOC-OS messages with it, exactly as AIP does with `LNMASPcommand` internally.
 
-**INFERRED, not proven:** that the ND-100 side performs a `PONALOOKUP`-equivalent on `*TCP`.
-I did not trace the ND-100-facing registration call, and I did not confirm whether `*TCP` is
-registered via `PONAREGIST` (0x20ACC) or only used as a lookup key.
+**The card registers the name `*TCP`; the ND-100 looks it up.** The path in the firmware is `TCPNETINIT` ->
+`SKPOPENPOR` -> `PORTOPEN` -> `PORTCREATE` -> `PONAREGIST` (0x20ACC). `PORTCREATE` puts port type 2 in
+`PO100PORTS`, the pool the ND-100 can reach; types 0 and 1 go to `POPIOCPORT`, on the card only.
 
 ---
 
@@ -1004,8 +1004,7 @@ D. **The name-to-opcode pairing for the middle six commands** is still ordinal i
    the AIP text block. Only `set DIX mode`, and now (by guard structure) `change address`,
    `start` and `stop`, have independent corroboration.
 E. **The other 5 bytes of the `set DIX mode` argument.** Unchanged from phase 2.
-F. **Whether the ND-100 registers or looks up `*TCP`**, and the ND-100-side message format on
-   that port. `PO100PORTS` / `POMS100POO` / `POMS100BUF` are the structures to read next -
+F. **The ND-100-side message format on the port `*TCP`.** `PO100PORTS` / `POMS100POO` / `POMS100BUF` are the structures to read next -
    this is now the single highest-value remaining target.
 G. **The data-port RB layout** - `MADATAPORT` (0x7298), `LLCMDPORTH` (0x75B8), `LLDATAPORT`
    (0x7B78) bodies still unread. Frame buffers are handed over here, not on the command port.

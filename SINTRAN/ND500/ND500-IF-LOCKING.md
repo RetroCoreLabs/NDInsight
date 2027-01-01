@@ -194,7 +194,7 @@ writes LTAG5 at all - see the master reference section 3.3).
 TAG-IN is written BY THE ND-100 into the 5015 ("The TAG-IN register on 5015 (I/O
 from ND-100)" - ND-30.013.02 section 3.12). The old description here ("the ND-500
 can voluntarily release the lock by writing TAG code 14") had the direction
-inverted; that inverted model also lives in the current C# emulator (audit D01/D15).
+inverted; that inverted model also lives in the current C# emulator.
 SINTRAN does not use this path.
 
 ---
@@ -325,18 +325,16 @@ statusRegister &= ~StatusRegisterBits.InterfaceLocked;
 
 The following test methods verify the InterfaceLocked state machine. WARNING: tests
 marked (*) encode the OLD fabricated/inverted TAG model or the "only activate locks"
-claim and must be revised together with the code fixes in
-[ND500-EMULATOR-DISCREPANCY-AUDIT.md](ND500-EMULATOR-DISCREPANCY-AUDIT.md)
-(D01, D07, D11, D15):
+claim and must be revised together with the emulator code:
 
 | Test | Verifies |
 |------|----------|
 | `Test_NDBusND500IF_InterfaceLocked_InitiallyUnlocked` | Initial state |
 | `Test_NDBusND500IF_InterfaceLocked_LocksOnActivate` | Lock trigger |
 | `Test_NDBusND500IF_InterfaceLocked_UnlocksOnTerminate` | Terminate unlock |
-| `Test_NDBusND500IF_InterfaceLocked_UnlocksOnMicroclockStop` | (*) RETG5 does not unlock per evidence (D11) |
-| `Test_TagOut_Code5_ResetActivate_UnlocksInterface` | (*) valid concept, wrong port in emulator (D15) |
-| `Test_TagIn_Code14_DUNL_UnlocksInterface` | (*) direction inverted in emulator (D01/D15) |
+| `Test_NDBusND500IF_InterfaceLocked_UnlocksOnMicroclockStop` | (*) RETG5 does not unlock per evidence |
+| `Test_TagOut_Code5_ResetActivate_UnlocksInterface` | (*) valid concept, wrong port in emulator |
+| `Test_TagIn_Code14_DUNL_UnlocksInterface` | (*) direction inverted in emulator |
 | `Test_InterfaceLocked_UnlocksOnMasterClear` | Master Clear unlock |
 | `Test_InterfaceLocked_StateMachine_FullCycle_*` | Full cycle tests |
 | `Test_InterfaceLocked_MultipleUnlockMechanisms` | All mechanisms |
@@ -404,7 +402,7 @@ Earlier versions of this document defined operational TAG-IN codes
 8 = MonitorCallRequest, 9 = PageFaultRequest, 16 = OperationComplete with a process
 number in bits 8-11. **These do not exist.** Code 8 is DIEN, code 9 is DUEN, and
 the code field is 4 bits wide so 16 is unrepresentable. They were an
-emulator-internal invention (still present in NDBusND500IF.cs - audit D01) that
+emulator-internal invention (still present in NDBusND500IF.cs) that
 conflated the hardware TAG strobes with the real signalling path: monitor calls and
 page faults reach SINTRAN as MESSAGES (MICFU + STOPR fields) dispatched by the
 level-12 driver - see the master reference sections 7.3-7.4 and 10.3.

@@ -13,8 +13,7 @@
 | Related products | `ND-210337`/`ND-10337` Backup-System (the older, simpler ND-100 file-copy backup tool — this is a different, much larger scheduling/automation product for ND-500, not a newer revision of it) · SIBAS-II (optional integration, see below) |
 
 > **A floppy labeled `ND-211226A` exists in a friend's recently-imaged batch, but its label was
-> overwritten with "GAMES" and its contents match that, not this product — do not use it.** See
-> [research/FLOPPY-BACKLOG-2026-08.md](../research/FLOPPY-BACKLOG-2026-08.md). The floppies used
+> overwritten with "GAMES" and its contents match that, not this product — do not use it.** The floppies used
 > for this entry are a separate, verified `211226B02` set from the Gandalf library.
 
 ## Description

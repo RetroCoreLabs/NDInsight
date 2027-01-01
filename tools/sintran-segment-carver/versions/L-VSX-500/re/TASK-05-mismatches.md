@@ -1,7 +1,6 @@
 # TASK-05 - mismatches between the request and the findings
 
 Everything in the friend's TASK-05 request
-([../../../ghidra-tasks/TASK-05-undocumented-mon-calls.md](../../../ghidra-tasks/TASK-05-undocumented-mon-calls.md))
 that turned out **different** from what he assumed, with the evidence. Companion to
 [TASK-05-results.md](TASK-05-results.md). Grouped: wrong premises about where the
 code lives, wrong call identities/names, wrong behaviour assumptions, confirmed

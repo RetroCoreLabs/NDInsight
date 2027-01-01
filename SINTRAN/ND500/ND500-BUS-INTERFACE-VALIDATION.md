@@ -29,8 +29,6 @@ directly read), **OPEN** (unknown; experiment named).
 | CALLER-MON | `SINTRAN/ND500/nd-500-mon/nd-500-mon-j04.prog.md` |
 | SUBFN | `SINTRAN/ND500/nd-500-mon/mon60-callers/SUBFUNCTION-TABLE.md` |
 | SWAP | `SINTRAN/ND500/swapper/swapper-k01-deep-analysis.md` |
-| CRASH | `SINTRAN/ND500/nd-500-mon/nd-500-control-store-debug-handoff.md` |
-| AUDIT | `SINTRAN/ND500/ND500-EMULATOR-DISCREPANCY-AUDIT.md` |
 | NPL-MP / NPL-XC | `SINTRAN/ND500/MP-P2-N500.md`, `SINTRAN/ND500/XC-P2-N500.md` |
 
 The carve byte source is segment `030-S3SM5` (the resident ND-500 System Monitor, load base
@@ -170,7 +168,7 @@ load/read) the emulator must ALSO implement MCLR5, LTAG5 (TAG-OUT), the DATA/DAT
   CARVE-IOX: "`WRTAG` = `LTAG5` = Write TAG-OUT - a real hardware register ... NOT the fabricated
   TAG code protocol (message codes 8/9/16)."
 - TAG-OUT code table (0 read MAR ... 6 read DATA+ND100 mem, 7 write DATA+ND100 mem):
-  **UNSUPPORTED by new bytes but consistent.** The crash (CRASH section 2-3) is a TAG-OUT
+  **UNSUPPORTED by new bytes but consistent.** The emulator crash ("Unmapped memory" in `NDBusND500IF.WriteND100Memory`) is a TAG-OUT
   write-to-ND-100-memory (code 7 or the emulator's equivalent) - operationally consistent with
   REFERENCE 10.2. Note the SCOPE correction from 3.3 above: the assertion that only the loader /
   test programs drive TAG-OUT is too narrow - the resident System Monitor drives LTAG5 too.
@@ -206,7 +204,7 @@ confusion" was in the original analysis, not the symbol table. ECSLOAD = `2032B`
 
 ### REFERENCE 14 - Appendix (emulator state machine) - **CONFIRMED direction; incomplete**
 - The invented "high-level TAG code" callbacks must go, replace with the message engine:
-  **CONFIRMED** by AUDIT D01/D02 and by CARVE-IOX. Item 5 (message engine) and item 6 (stop/clear)
+  **CONFIRMED** by CARVE-IOX. Item 5 (message engine) and item 6 (stop/clear)
   are the right targets. Incompleteness is covered in Gaps below.
 
 ### Contradiction tally
@@ -227,7 +225,7 @@ importantly the bit-9/ECSLOAD gate and the SMCNO/MCNO overlay.)
 ## 2. Gap / extension list - what the emulator still needs
 
 ### G1 - The register set the System Monitor uses is broader than REFERENCE 3.3 lists (CRITICAL)
-The emulator, per REFERENCE 3.3 item 3 and AUDIT, may implement only the 8 level-12-driver
+The emulator, per REFERENCE 3.3 item 3, may implement only the 8 level-12-driver
 registers. To bootstrap via MON 60 the emulator ALSO needs **MCLR5 (dev+6), LTAG5/TAG-OUT
 (dev+11), DATA (dev+6/7 test-mode), DATAX/LLOW5 (dev+13), CLKD5 (dev+15)**. Where the answer
 lives: **CARVE-DRV** (WADR/WRDAT/RDATL/REDAT/WRTAG bodies) and **CARVE-FUNCS-BODIES**
@@ -238,7 +236,7 @@ register-level examine/deposit path used by `REGRE`/`REGWR`/`PMREA`/`PMWRI`/`AME
 ### G2 - The MAR -> ND-100 physical address arithmetic (the crash cause) (CRITICAL - crash fix now PROVEN as an identity; only byte-layout OPEN)
 The REFERENCE gives the MAR two-step (MS first / LS first, bits 24-31 mirror 8-15) but **never
 states the arithmetic that turns MAR into an ND-100 physical address**, which is exactly what the
-RetroCore "Unmapped memory" crash needs (CRASH section 2-5).
+RetroCore "Unmapped memory" crash needs.
 
 What is PROVEN:
 - MAR is loaded `{5MBBANK (MS), message address (LS)}` (CARVE-5MPM, REFERENCE 5.2).
@@ -248,7 +246,7 @@ What is PROVEN:
   (NPL-RP throughout) - i.e. physical word = bank-base + word offset.
 - MEM-CONF on the crashing system places **ND-500 physical address 0 at ND-100 page `004100B`
   = physical word `0x210000`** (byte `0x420000`); register block at `004212B`, phys-seg table at
-  `004252B` (CRASH section 4, PROVEN from the monitor's own MEM-CONF output; the monitor's
+  `004252B` (PROVEN from the monitor's own MEM-CONF output; the monitor's
   "ND-100 WORD" column reads `00010200000B` = `0x210000`, matching the page arithmetic exactly).
 
 What was INFERRED, now UPGRADED to a PROVEN identity (do not chase a numeric formula):
@@ -265,7 +263,7 @@ What was INFERRED, now UPGRADED to a PROVEN identity (do not chase a numeric for
 
 What is STILL OPEN (narrower than before):
 - Only the hardware bit-layout: how the ND-100 forms a 24-bit physical address from `(T,X)`, and
-  whether MAR is a word or a byte address (CRASH H2's `MAR<<1` question). This is an architecture
+  whether MAR is a word or a byte address (the `MAR<<1` question). This is an architecture
   fact, settled by the ND-100 Reference Manual (ND-06.014) physical-addressing section, or
   empirically by a live nd100x DAP trace: watch the two `LMAR5` writes and a driver `LDATX` to the
   message, confirm both physical addresses are equal and that `ProcessTagOut` produces the same one
@@ -300,7 +298,7 @@ The REFERENCE 8.4 covers MPM BASE/window translation generically. The concrete D
 (FUNCS[040], `155742B`) that writes the ND-100-page-for-ND-500-address-0 mapping is carved
 (CARVE-MEMCONF lines 2-85) but not fully field-decoded here; it reads message fields (`,X 60`,
 `,X 10`) and builds the config. **Where it lives:** CARVE-MEMCONF `DEFMC` body + the MEM-CONF
-output in CRASH section 4. For bring-up the emulator only needs to HONOR the window (map ND-100
+output quoted in G2. For bring-up the emulator only needs to HONOR the window (map ND-100
 pages `004100B`+), not re-implement DEFMC - see checklist C2.
 
 ### G6 - The `004017B` (0x080F) retry status identity (OPEN)
@@ -314,8 +312,7 @@ returns it. Low priority for bring-up (the gateway retries unconditionally on bo
 ## 3. Emulator-actionable checklist (bring-up order)
 
 Target: `NDBusND500IF` (RetroCore C#). Each row maps an interface behavior to what the model
-must implement, in the order needed to get from "CPU probe" to "message post + answer." Cross-
-references AUDIT D-numbers and CRASH hypotheses H1-H4.
+must implement, in the order needed to get from "CPU probe" to "message post + answer."
 
 ```mermaid
 flowchart TD
@@ -338,25 +335,25 @@ flowchart TD
     classDef darkteal fill:#E0F2F1,stroke:#00695C,color:#00695C;
 ```
 
-| # | Interface behavior | What `NDBusND500IF` must do | Evidence | AUDIT / CRASH ref | Status |
+| # | Interface behavior | What `NDBusND500IF` must do | Evidence | Note | Status |
 |---|---|---|---|---|---|
-| C0 | CPU-present probe (CH5CPUPRESENT) | An `IOX read of RSTA5` (dev+2) must complete WITHOUT raising an IOX-error internal interrupt, so `A=0` after `TRR IIE`/`IIC`; then SINTRAN flags the CPU present + `5ALIVE`, type OLD500=1 | REFERENCE 8.1; CARVE-IOX | AUDIT: bases/idents already correct | PROVEN mechanism |
+| C0 | CPU-present probe (CH5CPUPRESENT) | An `IOX read of RSTA5` (dev+2) must complete WITHOUT raising an IOX-error internal interrupt, so `A=0` after `TRR IIE`/`IIC`; then SINTRAN flags the CPU present + `5ALIVE`, type OLD500=1 | REFERENCE 8.1; CARVE-IOX | bases/idents already correct | PROVEN mechanism |
 | C1 | STATUS ready value | `RSTA5` returns a ready-idle word: **bit 9 5CLOST=0, bit 5 5ILOCK=0, bit 2 busy=0, bits 4/6/7/8 errors=0, stop-reason 10-14=0** (value 0, optionally bit 0 int-enabled) | CARVE-GATE; REFERENCE 4.2 | - | PROVEN (bits); INFERRED exact word |
-| C2 | Memory window backing | Back ND-100 physical memory through at least page `004252B` (word `0x22A400`); ND-500 addr 0 sits at page `004100B` = word `0x210000`. If real RAM is smaller, mailbox/window DMA is unmapped | CRASH 4; CARVE-MEMCONF | **CRASH H1 (most likely)** | PROVEN (addresses) |
-| C3 | Control-store load + 5CLOST gate | On MON 60 the driver reads RSTA5 and returns `ECSLOAD` (2032B) if 5CLOST set; keep 5CLOST CLEAR to pass the gate even without a real microcode image. `CSLOA` = FUNCS[037] loads CS; MCLR5 (dev+6) restarts microcode at CS addr 0 | CARVE-GATE; CARVE-FUNCS | AUDIT D02 | PROVEN |
-| C4 | Test-mode register path (broader set) | Implement **MCLR5 (dev+6)** strobe, **LTAG5 (dev+11)** TAG-OUT write, **DATA (dev+6/7 in test)**, **DATAX/LLOW5 (dev+13)**, **CLKD5 (dev+15)**, per the four-mode decode; the System Monitor drives these for register/memory examine-deposit and CS load. Do NOT assume only the 8 driver registers | CARVE-DRV; CARVE-IOX; REFERENCE 3.2 | AUDIT D06/D07/D08; **corrects REFERENCE 3.3** | PROVEN |
-| C5 | MAR two-step + TAG-OUT DMA to ND-100 memory (the crash fix) | Assemble MAR = `{5MBBANK(MS), message addr(LS)}`, MS written first; on TAG-OUT code 6/7 route the DMA through the SAME physical-address logic the emulator already uses for `LDATX`/`LDDTX`/`STATX` (both reach the same mailbox word) - NOT a separate `bank*0200000B` calc; bound-check against C2's mapped RAM before writing | REFERENCE 3.2/5.2; CARVE-5MPM; `MP-P2-N500.md:817-819`; CRASH 3-5 | **CRASH H2/H4**; AUDIT D09 | PROVEN identity (MAR map == LDATX map); byte-layout OPEN |
-| C6 | Message post + ACT50 activation | On `LCON5:=5` (int-enable + activate/lock, dev+5) after two `LMAR5` writes (dev+1): lock (STATUS bit5), DMA-fetch the 6-word header at MAR, read `MICFU` (off 6), execute, write answer `N5STA`/`STOPR`, then finish. Must clear the lock or respond to TERM5 in finite time | CARVE-5MPM; REFERENCE 5-6 | AUDIT D02/D12 | PROVEN sequence |
-| C7 | Level-12 interrupt + answer dispatch | Raise level 12 (ident 16 for thumbwheel 0), gated by CONTROL bit 0. SINTRAN ISR `5STDRIV` reads RSTA5, walks LINK from MAILINK skipping DUMMESS, dispatches `CHN5STATUS` on N5STA (3=ANSWER, 4=5ERANSWER), `DECOMESS` on MICFU (24=3MONCO,25=3TRACO)/STOPR | CARVE-L12; REFERENCE 7 | AUDIT D01/D03 (gate on CONTROL bit0) | PROVEN byte-located |
+| C2 | Memory window backing | Back ND-100 physical memory through at least page `004252B` (word `0x22A400`); ND-500 addr 0 sits at page `004100B` = word `0x210000`. If real RAM is smaller, mailbox/window DMA is unmapped | MEM-CONF output (G2); CARVE-MEMCONF | **most likely crash cause** | PROVEN (addresses) |
+| C3 | Control-store load + 5CLOST gate | On MON 60 the driver reads RSTA5 and returns `ECSLOAD` (2032B) if 5CLOST set; keep 5CLOST CLEAR to pass the gate even without a real microcode image. `CSLOA` = FUNCS[037] loads CS; MCLR5 (dev+6) restarts microcode at CS addr 0 | CARVE-GATE; CARVE-FUNCS | - | PROVEN |
+| C4 | Test-mode register path (broader set) | Implement **MCLR5 (dev+6)** strobe, **LTAG5 (dev+11)** TAG-OUT write, **DATA (dev+6/7 in test)**, **DATAX/LLOW5 (dev+13)**, **CLKD5 (dev+15)**, per the four-mode decode; the System Monitor drives these for register/memory examine-deposit and CS load. Do NOT assume only the 8 driver registers | CARVE-DRV; CARVE-IOX; REFERENCE 3.2 | **corrects REFERENCE 3.3** | PROVEN |
+| C5 | MAR two-step + TAG-OUT DMA to ND-100 memory (the crash fix) | Assemble MAR = `{5MBBANK(MS), message addr(LS)}`, MS written first; on TAG-OUT code 6/7 route the DMA through the SAME physical-address logic the emulator already uses for `LDATX`/`LDDTX`/`STATX` (both reach the same mailbox word) - NOT a separate `bank*0200000B` calc; bound-check against C2's mapped RAM before writing | REFERENCE 3.2/5.2; CARVE-5MPM; `MP-P2-N500.md:817-819` | **crash fix**; the emulator DMA also used a wrong +2-word stride | PROVEN identity (MAR map == LDATX map); byte-layout OPEN |
+| C6 | Message post + ACT50 activation | On `LCON5:=5` (int-enable + activate/lock, dev+5) after two `LMAR5` writes (dev+1): lock (STATUS bit5), DMA-fetch the 6-word header at MAR, read `MICFU` (off 6), execute, write answer `N5STA`/`STOPR`, then finish. Must clear the lock or respond to TERM5 in finite time | CARVE-5MPM; REFERENCE 5-6 | - | PROVEN sequence |
+| C7 | Level-12 interrupt + answer dispatch | Raise level 12 (ident 16 for thumbwheel 0), gated by CONTROL bit 0. SINTRAN ISR `5STDRIV` reads RSTA5, walks LINK from MAILINK skipping DUMMESS, dispatches `CHN5STATUS` on N5STA (3=ANSWER, 4=5ERANSWER), `DECOMESS` on MICFU (24=3MONCO,25=3TRACO)/STOPR | CARVE-L12; REFERENCE 7 | gate on CONTROL bit 0 | PROVEN byte-located |
 
 ### Bring-up notes
-- **Start with C1+C2+C3.** CRASH ranks H1 (RAM too small vs the `0x210000`+ window) first and
-  cheapest; combined with the 5CLOST gate (C3) these unblock `VERSION`/`STATUS` without a real
+- **Start with C1+C2+C3.** RAM too small vs the `0x210000`+ window is the first and
+  cheapest thing to check; combined with the 5CLOST gate (C3) these unblock `VERSION`/`STATUS` without a real
   microcode engine.
 - **C5 is the current live blocker.** The "Unmapped memory" crash is a TAG-OUT DMA write whose
   target overshoots mapped RAM. Fix order: confirm C2 (map the window), then instrument the MAR
-  assembly (CRASH H2) to confirm the bank:offset -> physical formula in G2. Also apply AUDIT D09
-  (the +2-word DMA stride bug corrupts multi-word transfers).
+  assembly to confirm the bank:offset -> physical formula in G2. Also fix
+  the +2-word DMA stride bug (it corrupts multi-word transfers).
 - **Polarity reminder (from REFERENCE 11 contradiction):** MON 60 returns SKIP on SUCCESS,
   DIRECT (P+1) on ERROR. If the emulator's harness checks return polarity, do not invert it.
 

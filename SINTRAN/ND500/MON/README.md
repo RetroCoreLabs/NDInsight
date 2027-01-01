@@ -23,7 +23,7 @@ Dispatched by the CPU on **program level 14** through the 256-entry `GOTAB` jump
 table.
 - [../../OS/23-MON-CALL-DISPATCH-DEVELOPER-GUIDE.md](../../OS/23-MON-CALL-DISPATCH-DEVELOPER-GUIDE.md) — how dispatch works, reading `GOTAB` in memory, DAP breakpoints, disassembly (level 14 → `GOTAB(n)` → handler).
 - Call **definitions** (name, parameters, examples): [../../../Developer/MON/](../../../Developer/MON/) — `Monitor Calls.md` and the per-call YAMLs in `Developer/MON/calls/`.
-- Undocumented / unclear ND-100 calls to reverse-engineer: [../../../tools/sintran-segment-carver/ghidra-tasks/TASK-05-undocumented-mon-calls.md](../../../tools/sintran-segment-carver/ghidra-tasks/TASK-05-undocumented-mon-calls.md).
+- Undocumented / unclear ND-100 calls, reverse-engineered: [../../../tools/sintran-segment-carver/versions/L-VSX-500/re/TASK-05-results.md](../../../tools/sintran-segment-carver/versions/L-VSX-500/re/TASK-05-results.md).
 
 ### B. ND-500 monitor calls (issued by ND-500 programs)
 Handled first by the **ND-500 System Monitor** (segment `S3SM5`, ND-500 code),
@@ -33,7 +33,7 @@ which handles some locally and forwards others to the ND-100 (level 12).
 - [../ND500-MONITOR-CALL-PARAMETER-PASSING.md](../ND500-MONITOR-CALL-PARAMETER-PASSING.md) — message/parameter offsets, `NUMPA` write-back mask, the 500–523 dispatch table.
 - [../ND500-MON-RE-FINDINGS.md](../ND500-MON-RE-FINDINGS.md) — `ND-500-MON-J:PROG` background monitor, `MON 60B` (N500M) subfunction array.
 - [../swapper/swapper-k01-deep-analysis.md](../swapper/swapper-k01-deep-analysis.md) — proof the **swapper is NOT the MON dispatcher** (it forwards swap work via `MON 377B`).
-- ND-500 System Monitor disassembly + how to align symbols: [../../../tools/sintran-segment-carver/versions/L-VSX-500/segments/030-S3SM5-DISASSEMBLY-PROMPT.md](../../../tools/sintran-segment-carver/versions/L-VSX-500/segments/030-S3SM5-DISASSEMBLY-PROMPT.md) and the disassembly `030-S3SM5.asm` in that folder.
+- ND-500 System Monitor routine map: [../../../tools/sintran-segment-carver/versions/L-VSX-500/re/030-S3SM5-routine-map.md](../../../tools/sintran-segment-carver/versions/L-VSX-500/re/030-S3SM5-routine-map.md); the disassembly is `030-S3SM5.asm` in `tools/sintran-segment-carver/versions/L-VSX-500/segments/`.
 
 ## The bridge (ND-100 ↔ ND-500 transport)
 - [../ND500-BUS-INTERFACE-REFERENCE.md](../ND500-BUS-INTERFACE-REFERENCE.md) — **the spec**: message mailbox, 3022/5015 registers, level-12 ISR, the `3MONCO`/`3WMONCO` message codes that carry MON calls.
@@ -61,5 +61,5 @@ which handles some locally and forwards others to the ND-100 (level 12).
   handlers (500–523) are named and readable in `MP-P2-N500.NPL`; the ND-500-side
   handlers are in `030-S3SM5.asm` (RE in progress).
 - **ND-100 MON calls (0–377):** dispatch mechanism fully documented (doc 23);
-  per-handler RE tracked in TASK-05 (handlers live in the paged level-4 view — via
+  per-handler RE in `TASK-05-results.md` (handlers live in the paged level-4 view — via
   live DAP recovery or composite-view reconstruction).

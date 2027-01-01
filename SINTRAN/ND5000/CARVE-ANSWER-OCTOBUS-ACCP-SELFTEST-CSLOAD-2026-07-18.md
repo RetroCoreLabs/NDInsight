@@ -24,8 +24,7 @@
 > Also: **booting the card never exercises the addressed control-store path.** Boot traffic is all
 > command `0x2018` at address 0; only the typed `LOAD-CONTROL-STORE` reaches `0x0018`.
 >
-> See `ACCP-EMULATION-STATUS-AND-HANDOFF.md` (headline section) and
-> `RetroCore:Nuget\HackerCorpLabs.Emulation.Machines.Accp\src\Devices\Nd5000ControlStoreLink.cs`.
+> See `RetroCore:Nuget\HackerCorpLabs.Emulation.Machines.Accp\src\Devices\Nd5000ControlStoreLink.cs`.
 
 ## VERDICT
 

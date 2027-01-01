@@ -90,7 +90,7 @@ Log: WSL `~/mlow-keep/SORT-MERGE-20261225-142125-T37-1.LOG` (md5 469eaed94f7b77e
 - [V manual, Developer/MON/Monitor Calls.md: RandomReadScratch, RandomWriteScratch, and the file-number section] File 100B is the **terminal's scratch file**. It is opened for random read and write when the user logs in. So SORT-MERGE writes its 11 words of records to the scratch file without opening it.
 - [V bytes, above] On L07, 100B is inside 100B-177B and FUNC 1 is allowed, so this call goes to **WFILE** (102132). It does not give 201B.
 - [I] Expected on real SINTRAN: 11 words are written to the scratch file at its current position (after the SetStartByte call #175 on 100B, byte 0). A = 0, and READWORDS is probably set to 13B, as function 0 does here.
-- [OPEN] Still not followed: the return (P+1 or a skip), whether READWORDS is written for a write, and what the scratch file holds afterwards. To settle it, MON lane low runs the same SORT on lane 2, then reads 214B and the first block of the scratch file after #177. See COBOL-WRITE-PREDICTION.md for the same open points.
+- [OPEN] Still not followed: the return (P+1 or a skip), whether READWORDS is written for a write, and what the scratch file holds afterwards. To settle it, MON lane low runs the same SORT on lane 2, then reads 214B and the first block of the scratch file after #177.
 
 ## Function 1 carved further, for building it (lane 7, 2026-12-25)
 

@@ -45,8 +45,6 @@ Good first targets and how to elicit them:
   so the full shape is present. For sequencing questions, capture with timestamps and,
   where relevant, several back-to-back sessions without restart.
 
-The `XMSG-OPEN-ITEMS-2026-07-06.md` "combo capture" script lists concrete operator steps.
-
 ## Step 1 — prove the transport still holds (two conformance scans)
 
 Before decoding anything new, run the two scans that instantly confirm the new traffic
@@ -146,7 +144,7 @@ the reason these docs are trustworthy:
   (reasoned, state the reasoning) / ASSUMPTION / UNKNOWN. Never present a guess as a fact.
 - Prefer a MEASURED scan (counts like "18/18", "753/753") over an eyeballed sample.
 - When a rule can't be settled from the corpus, say so and state the exact capture or
-  experiment that would settle it (feed it into `XMSG-OPEN-ITEMS-*.md`).
+  experiment that would settle it.
 - Add worked scenarios with real bytes; implementers read those first.
 
 ## Step 7 — extend the dissector, then re-verify
@@ -186,6 +184,5 @@ the port-0 router dispatch.
 
 - `XMSG-PROTOCOL.md` — the transport (envelope §18.5, ACK §6, ports §7.1, dispatch §7/§18.8 S10, scenarios).
 - `TAD-Message-Formats.md` — the worked application example (opcode census §2.1, session §22).
-- `XMSG-OPEN-ITEMS-2026-07-06.md` — the capture/experiment plan, including the `*XM-FIDO` opener.
 - `Devices/HDLC/WireShark/hdlc_tcp.lua` + `README.md` — the dissector and how to run/upgrade it.
 - `xmsg-decode` skill — the condensed operational version of this method.

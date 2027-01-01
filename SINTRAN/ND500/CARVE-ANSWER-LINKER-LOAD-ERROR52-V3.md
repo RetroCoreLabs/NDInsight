@@ -10,7 +10,6 @@
 > mechanism: token end = count limit r.0x94 - 1; r.0x94 = 71 = the line length reported
 > by line reader B003F876. See V4.
 
-Answers [CARVE-REQUEST-LINKER-LOAD-ERROR52-V3.md](CARVE-REQUEST-LINKER-LOAD-ERROR52-V3.md).
 Binary: `D:\ND\500\nd-linker\linker-b01.dom` (+ `.dom.asm`).
 Addressing: PSEG file = VA - 0xB0000000 + 0x1000; DSEG file = VA - 0xB0000000 + 0x57800.
 Tags: [V] = byte-cited from .dom/.asm or your dynamic trace; [I] = inferred, basis stated.

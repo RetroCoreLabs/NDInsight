@@ -2,7 +2,7 @@
 
 Individual **system segments** carved from the SINTRAN III VSX/500 **L07** SMD disk
 image (`SEGFIL0`), one big-endian `.bin` per segment, for reverse engineering.
-See `../../../README.md` (carver), `../../../ghidra-tasks/` (RE hand-offs),
+See `../../../README.md` (carver),
 `../re/` (symbol files + results), and `manifest.json` (raw metadata).
 
 > **Correction note (this L set was just re-carved).** The previously committed L
@@ -30,7 +30,7 @@ with a disassembler pass where marked "(confirmed)".
 - **`nd500-code`** — ND-500 32-bit, **byte-addressed** machine code. Only `S3SM5`
   (+ its save `S3SSM5`) here. Use `nd500-dis`
   (`ragge:pcc-nd500/bin/nd500-dis`), **not** the ND-100 tools.
-  See the special-case section below and `030-S3SM5-DISASSEMBLY-PROMPT.md`.
+  See the special-case section below.
 - **`nd500-data`** — ND-500 domain images, name tables, and the 5PIT tables SINTRAN
   keeps to manage the ND-500 (data the ND-100 moves, not ND-100 code).
 - **`microcode`** — `S3IU110`/`S3IU120` (+ saves): **CPU writable-control-store

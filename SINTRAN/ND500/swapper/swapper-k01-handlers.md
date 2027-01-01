@@ -591,6 +591,11 @@ MSW* named codes proven on the ND-100 side (from the coordinator carve):
   reaches MON 377B, **rphs**, dctsb/pctsb.
 - **INFERRED name**: page-in / establish a segment's working set through the RPHS
   path.
+- **PROVEN, the record passed to 1000010432**: its only two callers, 1000011701 and 1000063066, build the
+  same five fields: `r.24` = the value used as physical segment number (I4 of RPHS), `r.30` = the value
+  multiplied by 0o400 to give I3 of RPHS, `r.34` = the address of a local of the caller (`b.64` in the first,
+  `b.142` in the second), `r.40` = 0, `r.44` = 77B. What 77B means is not known. Listing:
+  `swapper-k01-pseg.asm` lines 1416-1475, 1643-1650 and 8391-8405.
 
 ### idx 23 - entry 0x080085E3 (1000102743), worker 1000063175
 - **PROVEN**: stub extracts `h1 := r.6` (`wconv`), passes it. Worker 1000063175

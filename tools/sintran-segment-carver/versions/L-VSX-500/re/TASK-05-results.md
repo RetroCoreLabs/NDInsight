@@ -1,8 +1,6 @@
 # TASK-05 results — undocumented/unclear MON calls
 
-Consolidated, source-verified findings for the MON calls in
-[../../../ghidra-tasks/TASK-05-undocumented-mon-calls.md](../../../ghidra-tasks/TASK-05-undocumented-mon-calls.md).
-Method and wave ordering: [../../../ghidra-tasks/TASK-05-PLAN.md](../../../ghidra-tasks/TASK-05-PLAN.md).
+Consolidated, source-verified findings for 31 undocumented or unclear MON calls.
 **Mismatches between the request's premises and the findings:**
 [TASK-05-mismatches.md](TASK-05-mismatches.md).
 

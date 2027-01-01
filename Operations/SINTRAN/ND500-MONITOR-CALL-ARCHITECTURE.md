@@ -638,8 +638,7 @@ DVIO:
 4. The trap decoder routes trap code 6 to `CALL_MON`, which builds the stop record
 
 **Corrected emulator pseudo-code** (the former version implemented the fabricated
-TAG protocol with invented message offsets — replaced 2026-07-20; the per-gap list
-against the real C# code is `SINTRAN\ND500\ND500-EMULATOR-DISCREPANCY-AUDIT.md`):
+TAG protocol with invented message offsets — replaced 2026-07-20):
 
 ```csharp
 // ND-500 microcode side: monitor-call stop
@@ -737,6 +736,5 @@ verified model; see the correction header at the top of this file)
 **Purpose:** Technical documentation of ND-500 to ND-100 monitor call architecture
 
 **Related Documents:**
-- INTEGRATION-GUIDE-SEGMENT31.md (Implementation guide)
 - ND500-ENTB-IMPLEMENTATION-GUIDE.md (ENTB instruction)
 - SINTRAN-Deep-Dive-Guide.md (System architecture)

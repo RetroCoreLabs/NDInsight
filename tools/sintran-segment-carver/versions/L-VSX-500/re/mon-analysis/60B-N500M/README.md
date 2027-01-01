@@ -10,7 +10,7 @@ The worker `N500M = 030416B` runs in the **5PIT (PIT 5) context**, segment `050-
 three independent sources (bytes + the L release-doc PIT layout + coherent code). Every distinct
 `5IFUNC` handler body is carved from the authoritative worker source `5P-P2-MON60.NPL` into its own
 `60B-NNB-NAME/` folder (README + .pseudo.c + verbatim .npl), plus the `5NOPAR` common path and the
-error handlers. See [`CARVE-PROGRESS.md`](CARVE-PROGRESS.md) for the full list, and
+error handlers. See
 [`60B-CROSS-ANALYSIS-caller-vs-worker.md`](60B-CROSS-ANALYSIS-caller-vs-worker.md) for the
 reconciliation with the `nd-500-mon:prog` caller carve (both sides agree on `5IFUNC`).
 

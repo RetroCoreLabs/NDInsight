@@ -104,6 +104,21 @@ Sections 8.10.10.x:
 - `LOAD-SWAPPER <file name>` - loads the swapper (default `(SYSTEM)SWAPPER`) into ND-500 memory; the swapper always runs as process number 0. Normally automatic on first ND-500 process.
 - `START-SWAPPER` - starts the loaded swapper.
 
+What `LIST-SWAP-FILE-INFO` prints on SINTRAN III L after a first swap file of 5000 pages has been defined
+(SINTRAN running in an emulator):
+
+```
+Swap file number:............ 0
+Swap file name:.............. (PACK-ONE:SYSTEM)SWAP-FILE-0:SWAP;1
+Mass storage addr:........... 76110B
+Size in pages:............... 11610B
+Greatest free swap file part: 11610B pages
+    1B     free            76110B        11610B
+```
+
+The numbers are octal (11610B is 5000 pages), and the last lines list the free parts. The Monitor used this
+new file at once, without a restart of the ND-500.
+
 ### 2.6. System parameters
 
 `SET-SYSTEM-PARAMETERS` (section 8.10.11) sets, among others: max number of physical segments (max 2000B, needs restart), clean/swapout thresholds, default ND-100 priority, default ND-500 priority, max ND-100 CPU percentage, disk cache buffer size/count, low priority factor, max pages fixed. `LIST-SYSTEM-PARAMETERS` prints them.

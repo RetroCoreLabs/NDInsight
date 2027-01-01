@@ -1,6 +1,5 @@
 # CARVE ANSWER (V4) - the fixed [0,70] is the LINE-LENGTH COUNT: token end = r.0x94 - 1, and r.0x94 = 71 in your runs
 
-Answers [CARVE-REQUEST-LINKER-LOAD-ERROR52-V4.md](CARVE-REQUEST-LINKER-LOAD-ERROR52-V4.md).
 Binary: `D:\ND\500\nd-linker\linker-b01.dom` (+ `.dom.asm`).
 Addressing: PSEG file = VA - 0xB0000000 + 0x1000; DSEG file = VA - 0xB0000000 + 0x57800.
 Tags: [V] byte-cited, [I] inferred with basis.

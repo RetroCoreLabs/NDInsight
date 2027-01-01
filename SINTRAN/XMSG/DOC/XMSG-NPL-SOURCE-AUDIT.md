@@ -457,7 +457,7 @@ Not invented: nothing here describes the accept, the parameter trailer, the sess
 - **Data displacement:** BUDIS = 4 bytes reserved at the front of every buffer; `SETSIZE` writes `[0][used-byte-count]` there before send (POF:1520-1528).
 - **Exact-size rule:** received buffers must be exactly FBSIZ or they are discarded (C5).
 - **XT-block quantities (J comments, SYSTABS:26-44):** XTMEM = bytes of memory in use, XTMMX = max allowed (J position; L moves it), XTUBF = user buffer address, XTSBK/XTSBF = system buffer bank/address with **bit 15 of XTSBK = transfer direction user→system**, XTCNT = transfer count in bytes, XTTCN = dynamic counter used by XTRAN. These are the authoritative comments for the fields our L03 symbol decode names without explanation.
-- **Our `XmsgKernel`** models quota (XFDMM ceiling → XETMM) and buffer ownership at the API level; nothing in the J source contradicts it. The J kernel-side XT fields are *internals* our API model deliberately does not mirror — consistent with the existing decision in `XMSG-ENUM-STRUCT-AUDIT-2026-08-10.md` ("do NOT build them speculatively"). That decision stands; what changed is that the SYSTABS comments are no longer OCR-damaged guesswork — the J listing is clean.
+- **Our `XmsgKernel`** models quota (XFDMM ceiling → XETMM) and buffer ownership at the API level; nothing in the J source contradicts it. The J kernel-side XT fields are *internals* our API model deliberately does not mirror — consistent with the existing decision ("do NOT build them speculatively"). That decision stands; what changed is that the SYSTABS comments are no longer OCR-damaged guesswork — the J listing is clean.
 
 ---
 

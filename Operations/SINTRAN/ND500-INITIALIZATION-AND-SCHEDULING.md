@@ -2682,7 +2682,6 @@ void InspectProcess(uint8_t process_num)
 - **SINTRAN III System Supervisor Manual** (ND-30.003.007)
 - **SINTRAN III System Documentation** (ND-60062-01D)
 - **SINTRAN III Tuning Guide** (ND-30.049.1)
-- **INTEGRATION-GUIDE-SEGMENT31.md** - Segment 31 implementation details
 - **SEGMENT31-COMPLETE-DEEP-DIVE.md** - Complete technical reference
 
 ---

@@ -1150,7 +1150,6 @@ How ND's TCP/IP product is put together and how it drives the Ethernet II card
 | [TCPIP-D02-SEGMENT-RECOVERY-2026-07-30.md](../../../SINTRAN/XMSG/DOC/COSMOS-RE/TCPIP-D02-SEGMENT-RECOVERY-2026-07-30.md) | Recovery of the D02 segments; how the files on this pack were obtained |
 | [TCPIP-B05-FIRMWARE-RE-2026-07-30.md](../../../SINTRAN/XMSG/DOC/COSMOS-RE/TCPIP-B05-FIRMWARE-RE-2026-07-30.md) | The B05 PIOC firmware |
 | [WRITING-A-TCPIP-STACK-ON-SINTRAN.md](../../../SINTRAN/XMSG/DOC/COSMOS-RE/WRITING-A-TCPIP-STACK-ON-SINTRAN.md) | Background on the stack's structure |
-| [HANDOFF-TCPIP-FIRMWARE-AND-D02-2026-08-04.md](../../../SINTRAN/XMSG/DOC/COSMOS-RE/HANDOFF-TCPIP-FIRMWARE-AND-D02-2026-08-04.md) | Handover notes for the firmware and D02 work |
 
 The D02 PIOC firmware (the 68000 image that runs on the card: TCP state machine, IP
 demux, telnet server) decoded from the binary (folder `Installation/Communication/TCP/RE`):

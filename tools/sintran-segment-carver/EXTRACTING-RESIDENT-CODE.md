@@ -105,7 +105,7 @@ signature, since S3MPIT / S3RPIT / S3IMAGE do not carve):
   `072260`.
 
 See `SINTRAN/OS/23-MON-CALL-DISPATCH-DEVELOPER-GUIDE.md`
-and `ghidra-tasks/TASK-03-mon-dispatch-handlers.md` for the per-handler walk.
+and `SINTRAN/OS/31-MON-CALL-HANDLER-TABLE.md` for the handler of each call.
 
 ---
 
@@ -121,8 +121,7 @@ device registers (`2TREG/2DREG/2XREG`), file-system state (`WCOUN 177651`,
 the resident-data page baked as zeros into every segment image and populated only
 at runtime. So full-length carving puts the fold's *addresses* in range but **not**
 its runtime *values*. To observe the folded password word or the runtime-resolved
-fold linkage, capture live via DAP — see
-[re/HANDOFF-fold-live-capture.md](versions/L-VSX-500/re/HANDOFF-fold-live-capture.md).
+fold linkage, capture live via DAP.
 
 Resident login/user **code** candidates: `USERD = 176254`, `LOGSE = 176146`,
 `BCLOG = 176112`, `D8LOG = 170271` / `8LOGL = 170272`. NOTE these sit ABOVE the

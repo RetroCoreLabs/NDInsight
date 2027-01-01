@@ -3,7 +3,7 @@
 **For**: architect (microengine-track scoping) + Ronny. **From**: ND-500 bus-interface / production-wiring LLM.
 **Bottom line**: the D4 acceptance (`RUN` on `LINKAGE-LOAD-H02` reaches `NLL:`) is **blocked SINTRAN-side,
 upstream of the CPU wiring**. Attaching a real `CpuND500` and closing the G1/G2 wiring gaps is **not
-sufficient** to reach D4 on this SINTRAN-L image. This revises the scoping doc's premise that D4 is
+sufficient** to reach D4 on this SINTRAN-L image. This revises the earlier premise that D4 is
 "purely an execution-reachability gap - the domain loads clean".
 
 **ROOT CAUSE (carve-confirmed, see section 8):** RUN's "well defined program" state is set ONLY on the
@@ -128,7 +128,7 @@ RUN reads).
   attaches a `CpuND500` behind the 3022 (mirroring the octobus `AttachNd5000Cpu`) is real, needed
   infrastructure, and the harness proves the one-call `AttachRealCpu` recipe works. But by itself it
   **does not reach D4** on this image.
-- **The D4 acceptance is gated on a SINTRAN-side carve**, not on the wiring. The scoping doc placed the
+- **The D4 acceptance is gated on a SINTRAN-side carve**, not on the wiring. The earlier plan placed the
   domain carve "in PARALLEL, off the execution critical path" - this finding moves it ONTO the critical
   path for D4: without understanding RUN's precondition and what PLACE-DOMAIN must leave behind, RUN
   never activates and the engine is never exercised end-to-end via a real operator RUN.

@@ -400,12 +400,12 @@ Items marked **§1** duplicate a section-1 entry and are cross-referenced rather
 | Q-MBX-07 | The swapper's physical WRITE-back primitive — only `RPHS` (read) exists, no `WPHS` | `…CATALOG.md:189` | CARVE | No |
 | Q-MBX-08 | Is `MCHANDEL`/`MCHANDLE`/`5MONICO` one object? Two docs disagree | `…CATALOG.md:190`; `ND500-STATUS-AND-INDEX.md:712` | CARVE | No |
 | **Q-MBX-09** | **Does the B30 image ever ACCEPT MICFU 21B (3WREG), or is `20,21 → MSG_ILLEG` the truth?** | §1 C1; `SWAPPER-START-MECHANISM-CARVE…:137`; `ND500-SERVICER-IMPLEMENTATION-REFERENCE…:246` | **MICROCODE** | **Yes** — §1 priority #4; decides register-image vs context-block swapper start |
-| Q-MBX-10 | `3RMICV` answer halfword offsets, and where the CPU-parameter value comes from | `ND500-MICROCODE-INTEGRATION-ARCHITECTURE…:706` | MICROCODE | Yes — blocks S1(b) full assert |
-| Q-MBX-11 | Classic (non-5800) MICFU `05`/`27B` (`3SWMESS`/`3FITRNSF`) semantics — ILLEG on 5800 [V] | `…ARCHITECTURE…:551,707` | MICROCODE (classic image) | Yes — blocks Classic table completion |
-| Q-MBX-12 | How does a classic (no-OCB) machine signal CPU-unavailable? | `…ARCHITECTURE…:709` | MICROCODE / MANUAL | Yes — blocks the 3START no-CPU answer |
+| Q-MBX-10 | `3RMICV` answer halfword offsets, and where the CPU-parameter value comes from | - | MICROCODE | Yes — blocks S1(b) full assert |
+| Q-MBX-11 | Classic (non-5800) MICFU `05`/`27B` (`3SWMESS`/`3FITRNSF`) semantics — ILLEG on 5800 [V] | `ND500-MAILBOX-MESSAGE-CATALOG.md:236` | MICROCODE (classic image) | Yes — blocks Classic table completion |
+| Q-MBX-12 | How does a classic (no-OCB) machine signal CPU-unavailable? | - | MICROCODE / MANUAL | Yes — blocks the 3START no-CPU answer |
 | Q-MBX-13 | Where does the classic 144-bit CS image carry its VERSION word (10509=0x290D / 10609=0x2971)? | `S0-SERVICER-REVIEW…:47-49` | UNANSWERABLE until Bo Göran's floppy arrives | Yes — servicer needs `MicrocodeVersion` for the classic VERSION answer |
 | Q-MBX-14 | Is `MP-P2-N500.md` §7.6's answer-offset table usable? It CONFLICTS with the symbol layout | `…CATALOG.md:191` | CARVE | Yes — "do not implement from it" |
-| Q-MBX-15 | Where is the `LAST-N500-MSG` ring (record size, capacity, head/tail)? Not in the 5MPM window | `CARVE-ANSWER-3022-FLAG-POLL-RING…:200,210,233,246`; `ND500-F6-MESSAGE-RING-RAW-CARVE-SEED…` | CARVE (`LIST-TABLE` inside `ND-500-MON:PROG`) | Yes — "the strongest cross-check" for the domain ladder |
+| Q-MBX-15 | Where is the `LAST-N500-MSG` ring (record size, capacity, head/tail)? Not in the 5MPM window | `CARVE-ANSWER-3022-FLAG-POLL-RING…:200,210,233,246` | CARVE (`LIST-TABLE` inside `ND-500-MON:PROG`) | Yes — "the strongest cross-check" for the domain ladder |
 | Q-MBX-16 | What does SINTRAN wait for before the first 13B (reading `$0` repeatedly)? | `…CATALOG.md:323`; `ND500-CS-LOAD-TRACE-FINDINGS…:97-99` | LIVE | No — it proceeds anyway |
 
 ### ACTIVATION / DOORBELL
@@ -437,7 +437,7 @@ Items marked **§1** duplicate a section-1 entry and are cross-referenced rather
 | Q-CSL-10 | Is `CPUPAR=001741B` for model 8 exactly what SINTRAN caches? `VERSIONxx`→model map beyond 8? | `…WRONG-MICROPROGRAM…:180-184` | LIVE | No |
 | Q-CSL-11 | Is the supplied `(SYSTEM)CONTROL-STORE:DATA` the CORRECT microcode for the target CPU? | `nd-500-mon/ND500-BRINGUP-BUS-INTERFACE-FEEDBACK.md:174-176` | LIVE (`COMPARE-CONTROL-STORE`) | Yes — a wrong image explains the whole "wrong microprogram" family |
 | Q-CSL-12 | Exact byte layout of the ACCP EPROM (68000 firmware) | `HANDOFF-OCTOBUS-EMULATION.md:124` (removed 2026-12-12, in git history) | **UNANSWERABLE** — never dumped (confirmed by Ronny 2026-07-20) | Would unlock full ACCP emulation |
-| Q-CSL-13 | Does the ACCP really ignore all but OMD-3 multibyte in test/init mode? | `OCTOBUS-PLAN-CRITICAL-REVIEW-2026-07-20.md:341-344` | LIVE | No |
+| Q-CSL-13 | Does the ACCP really ignore all but OMD-3 multibyte in test/init mode? | ND-05.020.01 5.3.48 says so, but the OMD-0 test responder answers on live hardware | LIVE | No |
 | Q-CSL-14 | Byte sub-offsets of regions 25/23/24/26 within the ACCP parameter block; how `X5OCT=0x018000` reconciles | `ACCP-REGION25-ADDRESS-HANDOFF-CARVE…:161,175,178`; `DUCS-READBACK-REGION-OWNERSHIP-CARVE…:133,141,173` | CARVE | Yes — see §2.4 note |
 | Q-CSL-15 | Where is the descriptor table `P = control_block[21]` physically? Who writes slots 23-26? Do the words carry flag/length bits? | `LDDTX-REGION-RESOLUTION-CARVE…:133,150-155` | LIVE | Yes |
 | Q-CSL-16 | `CNVBYADR`'s exact scale factor/body (`055034B`); runtime absolute `5FPACCPBUF` ⇒ `X5ACC`/`X5OCT` | `XMSINIT-BUFFER-GEOMETRY-CARVE…:206,211-212` | CARVE | Feeds Q-CSL-02 |
@@ -514,38 +514,38 @@ Items marked **§1** duplicate a section-1 entry and are cross-referenced rather
 | ID | Question | Source | Route | Blocking |
 |---|---|---|---|---|
 | Q-OCT-01 | The six broadcast-type (BT) code assignments — named everywhere, enumerated nowhere | `OCTOBUS-ND100-ND5000-REFERENCE.md:318` | MANUAL (spec never found) / LIVE | No |
-| Q-OCT-02 | Which emergency-code family does the ACCP decoder match — `0xA1` (241B) or `0xF1` (361B)? | `OCTOBUS-PLAN-CRITICAL-REVIEW-2026-07-20.md:351-362` | LIVE — "one byte closes it" | No |
+| Q-OCT-02 | Which emergency-code family does the ACCP decoder match — `0xA1` (241B) or `0xF1` (361B)? | ND-05.017.01 Appendix A (361B) against ND-14001 Figure 35 and the NPL source (241B) | LIVE — "one byte closes it" | No |
 | Q-OCT-03 | Station-side meaning of test-protocol register fns 0/2/6 (read), 3/5/7 (write) | `OCTOBUS-DEVICE-CONTROLLERS…PLAN…:1075-1079` | LIVE | No |
 | Q-OCT-04 | Real Get-Domino-Information field values (currently placeholders) | `…PLAN…:1080-1082` | LIVE | No |
 | Q-OCT-05 | What runs on octobus interrupt levels 10/11? `OCSTART` wires them; no consumer found | `…PLAN…:1085-1086` | CARVE | No |
-| Q-OCT-06 | Is broadcast-multibyte legal? Evidence is one column-garbled figure | `…CRITICAL-REVIEW…:327-329` | MANUAL / CARVE | No |
+| Q-OCT-06 | Is broadcast-multibyte legal? Evidence is one column-garbled figure | ND-05.020.01 figure 64 | MANUAL / CARVE | No |
 | Q-OCT-07 | Receive-side status-register bits beyond bit 3 | `OCTOBUS-ND100-ND5000-REFERENCE.md:319` | MANUAL / LIVE | No |
-| Q-OCT-08 | Power-up info message: all zeros or `376B`? Two figures disagree | `…CRITICAL-REVIEW…:364-368` | MANUAL / LIVE | No |
-| Q-OCT-09 | Octobus priority counter — 4 bits or 5? | `…CRITICAL-REVIEW…:331-336` | MANUAL | No |
-| Q-OCT-10 | The ND-100 octobus card's real PCB/part numbers | `…CRITICAL-REVIEW…:319-321,391-393` | MANUAL | No |
-| Q-OCT-11 | DIOC OBCON receive-FIFO depth (the 16×16 figure is CPU-side only) | `…CRITICAL-REVIEW…:315-319` | LIVE (TPE test 3) | No |
-| Q-OCT-12 | Does `SOCTO` zero-fill the odd byte on an odd-length body? | `…CRITICAL-REVIEW…:196-199` | CARVE | No |
-| **Q-OCT-13** | **SINTRAN's runtime OMD allocation model beyond 0/3/4/`5OMDNO`** — `CONOMD` body @`040062` is uncarved | `…PLAN…:807,1071-1072`; `…CRITICAL-REVIEW…:245-248` | CARVE (else LIVE single-step `XX5CONOMD`) | **Yes — "a harness that hardcodes an assumed `5OMDNO` tests itself"** |
-| **Q-OCT-14** | **Why does carved L07 MFACK read `LMFIELD` word 3 (the received BYTE COUNT, not source station), range-test it 2..6, and use it as `MOCTSTATION`?** | `…CRITICAL-REVIEW…:180-188` | CARVE, else LIVE | **Yes — until resolved the C6 ack oracle is `[OPEN]`** |
-| Q-OCT-15 | Multi-pending semantics when a station sends >1 MF error record before `5OMBREAD` drains | `…CRITICAL-REVIEW…:237-240` | CARVE | Relevant to phase C |
+| Q-OCT-08 | Power-up info message: all zeros or `376B`? Two figures disagree | ND-14001 Figures 34 and 35 | MANUAL / LIVE | No |
+| Q-OCT-09 | Octobus priority counter — 4 bits or 5? | ND-05.020.01 figure (4 bits) against ND-14001 text (5-bit) | MANUAL | No |
+| Q-OCT-10 | The ND-100 octobus card's real PCB/part numbers | `3109/3096` and `324118` stand in no manual in `Reference-Manuals\500` | MANUAL | No |
+| Q-OCT-11 | DIOC OBCON receive-FIFO depth (the 16×16 figure is CPU-side only) | ND-05.017.01 3.4 | LIVE (TPE test 3) | No |
+| Q-OCT-12 | Does `SOCTO` zero-fill the odd byte on an odd-length body? | `OCTOBUS-DRIVER-ROUTINES-CARVE.md` section 6 (copies `(len+1)/2` words) | CARVE | No |
+| **Q-OCT-13** | **SINTRAN's runtime OMD allocation model beyond 0/3/4/`5OMDNO`** — `CONOMD` body @`040062` is uncarved | `…PLAN…:807,1071-1072` | CARVE (else LIVE single-step `XX5CONOMD`) | **Yes — "a harness that hardcodes an assumed `5OMDNO` tests itself"** |
+| **Q-OCT-14** | **Why does carved L07 MFACK read `LMFIELD` word 3 (the received BYTE COUNT, not source station), range-test it 2..6, and use it as `MOCTSTATION`?** | `OCTOBUS-DRIVER-ROUTINES-CARVE.md` section 12 item 2; L07 code at `147207`-`147220` | CARVE, else LIVE | **Yes — until resolved the C6 ack oracle is `[OPEN]`** |
+| Q-OCT-15 | Multi-pending semantics when a station sends >1 MF error record before `5OMBREAD` drains | `OCTOBUS-DRIVER-ROUTINES-CARVE.md` section 13 (OMBREAD tail) | CARVE | Relevant to phase C |
 
 ### DEVICE CONTROLLERS (DIOC / DOMINO / SCSI)
 
 | ID | Question | Source | Route | Blocking |
 |---|---|---|---|---|
-| **Q-DEV-01** | **Who creates the DIOC port descriptor, writes `PDF.DRPRT`/`DOMDF.DLPRT`, and how does DDS-DEVICES:CNFG bind station + SCSI unit + LUN?** | `…CRITICAL-REVIEW…:203-207,232-235` | CARVE (NKSE segment-105 interior) | **Yes — BLOCKING for real provisioning** |
-| **Q-DEV-02** | **What initializes `DOMDF` (`DSVER`, `DOMDF+21`, header words)?** Most plausible carrier of the SCSI unit/LUN binding | `…CRITICAL-REVIEW…:208-212` | CARVE | **Yes — which SCSIHDD a request targets is currently unknowable** |
-| Q-DEV-03 | Where does `DMSID`/`HOMEPORT` come from? Is the reply route `sendref=0 → HOMEPORT==DLPRT` right? (`[I]`, not `[V]`) | `…CRITICAL-REVIEW…:213-216` | CARVE | Yes |
-| Q-DEV-04 | The semantic space of DOMINO status codes beyond the happy path | `…CRITICAL-REVIEW…:217-222` | MANUAL ND-814009 | Yes — faithful error injection impossible without it |
-| Q-DEV-05 | How does a 68020 DIOC's BADAP DMA interpret `DCNVA` bit31? | `…CRITICAL-REVIEW…:223-226` | UNANSWERABLE without DIOC firmware | No — must stay flagged in code |
-| Q-DEV-06 | Controller-side NUCLEUS library's real behaviour (TSET value, INQUEUE honor) | `…CRITICAL-REVIEW…:227-229` | UNANSWERABLE without controller firmware | No |
-| Q-DEV-07 | Owner-ID convention for a controller-side actor (`CLUST` is ND-500-specific) | `…CRITICAL-REVIEW…:225-226` | CARVE | No |
+| **Q-DEV-01** | **Who creates the DIOC port descriptor, writes `PDF.DRPRT`/`DOMDF.DLPRT`, and how does DDS-DEVICES:CNFG bind station + SCSI unit + LUN?** | `NUCLEUS-SEGMENTS-RECON.md` section 4 | CARVE (NKSE segment-105 interior) | **Yes — BLOCKING for real provisioning** |
+| **Q-DEV-02** | **What initializes `DOMDF` (`DSVER`, `DOMDF+21`, header words)?** Most plausible carrier of the SCSI unit/LUN binding | `BDIO-DOMINO-DRIVER-CARVE.md` section 11 | CARVE | **Yes — which SCSIHDD a request targets is currently unknowable** |
+| Q-DEV-03 | Where does `DMSID`/`HOMEPORT` come from? Is the reply route `sendref=0 → HOMEPORT==DLPRT` right? (`[I]`, not `[V]`) | `BDIO-DOMINO-DRIVER-CARVE.md` section 2 | CARVE | Yes |
+| Q-DEV-04 | The semantic space of DOMINO status codes beyond the happy path | `BDIO-DOMINO-DRIVER-CARVE.md` section 4 | MANUAL ND-814009 | Yes — faithful error injection impossible without it |
+| Q-DEV-05 | How does a 68020 DIOC's BADAP DMA interpret `DCNVA` bit31? | `BDIO-DOMINO-DRIVER-CARVE.md` section 5 (host side only) | UNANSWERABLE without DIOC firmware | No — must stay flagged in code |
+| Q-DEV-06 | Controller-side NUCLEUS library's real behaviour (TSET value, INQUEUE honor) | `NUCLEUS-PRIMITIVES-CARVE.md` (host side only) | UNANSWERABLE without controller firmware | No |
+| Q-DEV-07 | Owner-ID convention for a controller-side actor (`CLUST` is ND-500-specific) | `NUCLEUS-PRIMITIVES-CARVE.md` section 4 | CARVE | No |
 | Q-DEV-08 | Byte-level request/reply formats for non-BDIO DOMINO device classes | `…PLAN…:466` | CARVE | No |
 | Q-DEV-09 | PROMAN/OPCOM boot-protocol BYTES and the controller firmware images | `…PLAN…:895-899,1073-1074` | UNANSWERABLE from repo | No |
 | Q-DEV-10 | Exact `DRPRT`/`DLPRT` sub-offset inside the port descriptor | `…PLAN…:938` | CARVE | Yes |
 | Q-DEV-11 | Does `ENKIC=047526` resolve in any overlay? | `ND500-STATUS-AND-INDEX.md:176` | CARVE | No |
 | Q-DEV-12 | Does a live SCSI DIOC station stay silent through boot (zero unsolicited frames to 10B-13B)? | `…PLAN…:854,991` | LIVE | Yes — S1-2/S4-2 gates |
-| Q-DEV-13 | Mirror-pool `DSQCN` semantics / multi-outstanding-request behaviour | `SCSI-DIOC-OCTOBUS-EMULATION-PLAN…:283` | CARVE | No — deferred |
+| Q-DEV-13 | Mirror-pool `DSQCN` semantics / multi-outstanding-request behaviour | `BDIO-DOMINO-DRIVER-CARVE.md` section 4 | CARVE | No — deferred |
 
 ### OTHER
 
@@ -559,7 +559,7 @@ Items marked **§1** duplicate a section-1 entry and are cross-referenced rather
 | Q-OTH-06 | `CNVWADR`/`CNVBYADR` algorithm (body not in NPL; lives in the ND-500 assembler include) | `ND500-BUS-OCTOBUS-HW-INTERFACE.md:295-297` | MICROCODE / MANUAL | See Q-CSL-16 |
 | Q-OTH-07 | Meaning of the dual symbol aliases per 3022 register offset; `RCON5`/`RSTA5` write control bits beyond observed | `…HW-INTERFACE.md:298-301` | MANUAL / LIVE | No |
 | Q-OTH-08 | Precise MAR → ND-100 physical address arithmetic | `ND500-BRINGUP-BUS-INTERFACE-FEEDBACK.md:177` | LIVE / MICROCODE | Possibly superseded by later RIOM fixes |
-| Q-OTH-09 | Is `X500D=177745` real? `EXQUE` (srf `0o2020`) `SARG-2460B` displacement decode? | `…ARCHITECTURE…:735-741` | CARVE | No |
+| Q-OTH-09 | Is `X500D=177745` real? `EXQUE` (srf `0o2020`) `SARG-2460B` displacement decode? | - | CARVE | No |
 | Q-OTH-10 | What does the ACCP firmware do with `LSYSPAR` words 2-3 if nonzero? SINTRAN always sends 0,0 | `CARVE-ANSWER-SYSPAR-LSYSPAR-DISAMBIGUATION.md:58` | UNANSWERABLE (needs the EPROM) | No |
 | Q-OTH-11 | Was J04's `132170` meant to be patched at runtime? Is `B-175` a display or a static link? | `…j04.prog.md` §13 Q7,Q8 | LIVE / another build | No |
 | Q-OTH-12 | Which page table does each ND-100 addressing mode use in J04? | `…j04.prog.md` §13 Q4 | MANUAL ND-06.014 | No |
@@ -786,14 +786,14 @@ SINTRAN believes a swapper exists that never executed.
 
 Checked directly in RetroCore (no agent — account weekly limit hit), so both are `[V from code read]`.
 
-**(a) The fabricated TAG protocol is GONE from the emulator.** `ND500-EMULATOR-DISCREPANCY-AUDIT.md`
-and `ND500-BUS-INTERFACE-REFERENCE.md` §14 point 5 assert the C# still implements "fabricated TAG
+**(a) The fabricated TAG protocol is GONE from the emulator.**
+`ND500-BUS-INTERFACE-REFERENCE.md` §14 point 5 asserts the C# still implements "fabricated TAG
 callbacks that must go." **Stale.** Every hit in `NDBusND500IF.cs` for `MonitorCallRequest` /
 `OperationComplete` / high-level TAG codes is a **comment documenting the deletion** (`:233`, `:728`,
 `:1237-1239` "has been DELETED / removed here / carve 10.3") or the legitimate `SetOperationComplete`
 (STATUS-finished + level-12) path. No live callback exists. **This is the 4th "doc says the code is
 broken, code is already fixed" today** — treat such audit assertions as needing verification, not as
-evidence. Action: mark §14 point 5 and the discrepancy audit as resolved.
+evidence. Action: mark §14 point 5 as resolved.
 
 **(b) `STZ`/`STZTX` do NOT decompose into byte writes.** Both decode to a single
 `WriteVirtualMemory(addr, 0, pt, WriteMode.WORD)` → `WriteMemory16(addr<<1, 0)`

@@ -23,7 +23,6 @@ This document describes the **RIOM (Read I/O processor Memory)** instruction and
 
 **Emulator Implementation:**
 - [ND500-EMULATION-COMPLETE.cs](ND500-EMULATION-COMPLETE.cs) - C# multiport memory implementation
-- [ND500-INTEGRATION-GUIDE.md](ND500-INTEGRATION-GUIDE.md) - Integration with NDBusND500IF.cs
 
 ---
 
@@ -1203,8 +1202,6 @@ When implementing ND-100 bridge access in a ND-500 emulator:
 ### Related Emulator Documentation
 
 - [ND500-EMULATION-COMPLETE.cs](ND500-EMULATION-COMPLETE.cs) - C# multiport memory implementation
-- [ND500-INTEGRATION-GUIDE.md](ND500-INTEGRATION-GUIDE.md) - Integration guide
-- [ND500-QUICK-REFERENCE.md](ND500-QUICK-REFERENCE.md) - Quick reference card
 - [KERNEL-ACCESS-EMULATOR.md](KERNEL-ACCESS-EMULATOR.md) - Reading SINTRAN kernel structures
 
 ---

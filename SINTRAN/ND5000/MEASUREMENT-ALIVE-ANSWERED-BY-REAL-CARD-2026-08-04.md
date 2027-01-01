@@ -76,7 +76,8 @@ runs, firmware answers, answer reaches the far station, nothing dropped. That ha
 
 **The answer is a NAK, and it is the RIGHT nak:** error 7 is "microprogram not running", which is
 exactly true - the card has not passed its start/stop microprogram selftest, because microword
-`0x3FF0`'s low half is still zero (see `MEASUREMENT-STARTMIC-WORD6-2026-08-04.md`). So this does not
+`0x3FF0`'s low half is still zero (measured with the real firmware in an emulator: buffer word 6 reads
+`0x0000`, and the test at `0xCD86` needs `0x0100`). So this does not
 route around the open question; it confirms it from a second direction.
 
 A green ALIVE **ack** needs the microprogram actually running, which needs that open item resolved.

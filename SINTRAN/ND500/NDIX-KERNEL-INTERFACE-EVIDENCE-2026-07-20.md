@@ -250,17 +250,14 @@ side that implements MON 600B with at least FE_INIT semantics and this response 
 ## 8. Debunk cleanup done in the same session (2026-07-20)
 
 The fabricated "high-level TAG protocol" (TAG-IN 8 = MonitorCallRequest, TAG-OUT 16 =
-OperationComplete, process number in TAG bits) survived in four documents outside this folder.
-All four are now corrected or deprecation-bannered:
+OperationComplete, process number in TAG bits) survived in documents outside this folder.
+These are now corrected:
 
 - `Developer\MON\calls\60B_N500M_Hardware_Mapping.md` — corrected in
   place (banner + rewritten sections 2, 4, 5.3, 6, 7.1, 8, 9.2, glossary)
 - `Operations\SINTRAN\ND500-MONITOR-CALL-ARCHITECTURE.md` — body fixed
   (sequence diagrams, invented handler disassembly, invented message layout, TAG-value + IOX
   tables, C# pseudo-code); banner was already present
-- `SINTRAN\Emulator\DETAILED-TAG-MECHANISM-EXPLANATION.md` — deprecated
-  wholesale (banner; kept as poisoned-prior record)
-- `SINTRAN\Emulator\ND500-QUICK-REFERENCE.md` — deprecated (banner)
 
 Authority for all corrections: [`ND500-BUS-INTERFACE-REFERENCE.md`](ND500-BUS-INTERFACE-REFERENCE.md)
 §3.2/§4/§5/§7/§10, ND-30.013.02 §3.12-3.15, ND-05.012.01 §13.

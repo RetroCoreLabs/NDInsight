@@ -57,8 +57,7 @@ Verified transport facts these tables rest on:
 → **Phases B–G: A1 CLEARED on BOTH interfaces (2026-07-19).** 3022 cleared via the TERM5 fix; octobus
 cleared via the CONTROL-STORE disk-fixture swap (5200→ND-5800 microcode). Both now walk B/C. The
 remaining gate to Phase D `RUN` on both is **production machine wiring** (attach a running `CpuND500` +
-a RUN/init command), NOT ISA/execution work — the engine is already built and green. See the
-microengine-track scoping doc.
+a RUN/init command), NOT ISA/execution work — the engine is already built and green.
 
 ---
 

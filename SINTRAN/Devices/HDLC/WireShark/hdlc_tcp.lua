@@ -2001,8 +2001,8 @@ local function dissect_dc(tvb, pinfo, tree, off, proto_label, ctx)
     -- With the mask removed the model is exact on the WHOLE corpus:
     -- 1449/1449 data frames across every capture and every link (seeds 0x11,
     -- 0x13, 0x14 and the relayed +1 lanes), vs 1267/1449 masked.
-    -- See NDInsight SINTRAN/XMSG/DOC/
-    -- XMSG-CHANNEL-FORMULA-DIVERGES-ON-FILE-SERVER-TRAFFIC-2026-07-31.md.
+    -- Why: those bytes are a header checksum. See NDInsight SINTRAN/XMSG/DOC/
+    -- XMSG-HEADER-WORD6-IS-A-CHECKSUM-2026-07-31.md.
     if ctx then
         -- The channel/Counter check that used to live here is GONE: those two bytes
         -- are the halves of the header checksum, now validated once for every

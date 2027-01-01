@@ -208,7 +208,7 @@ emulation:
       carve: 'L-VSX-500 segment 006-S3FS'
       comparator: 'COMPS @041552'
       scanner_decision: 'GOBJI @056326 (terminal codes 056576-056607)'
-      carve_doc: NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/segments-ref/006-S3FS/CARVE-ANSWER-FLPAR-MDEAB-FOR-IMPLEMENTER.md
+      carve_doc: NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/segments-ref/006-S3FS/FLPAR-MDEAB-FILENAME-RESOLVER-CARVE.md
     comparator_COMPS:
       note: >-
         Compares a WHOLE supplied name against a WHOLE stored name in one pass
@@ -410,7 +410,7 @@ emulation:
       note: 'The manual page this YAML was extracted from.'
     - doc: nd500x/docs/HANDOFF_CSHARP_FILE_TABLE_SINTRAN_SEMANTICS.md
       note: 'Full write-up of the matcher and the device model. Item 1.'
-    - carve: NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/segments-ref/006-S3FS/CARVE-ANSWER-FLPAR-MDEAB-FOR-IMPLEMENTER.md
+    - carve: NDInsight/tools/sintran-segment-carver/versions/L-VSX-500/re/segments-ref/006-S3FS/FLPAR-MDEAB-FILENAME-RESOLVER-CARVE.md
       note: 'COMPS/GOBJI carve answer.'
     - commit: 'badb3c4 (nd500x) - SINTRAN abbreviated file-name resolution on OPEN'
     - commit: '2618145 (nd500x) - 50B missing break'

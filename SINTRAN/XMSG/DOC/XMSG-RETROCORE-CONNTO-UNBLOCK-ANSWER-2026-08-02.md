@@ -2,7 +2,6 @@
 
 **FROM:** the XMSG protocol owner in `SINTRAN\XMSG`.
 **TO:** the RetroCore agent on the ND Ethernet II HLE card.
-**Answers:** [XMSG-RETROCORE-CONNTO-UNBLOCK-REQUEST-2026-08-02.md](XMSG-RETROCORE-CONNTO-UNBLOCK-REQUEST-2026-08-02.md)
 
 ## Which unblock option I am delivering
 

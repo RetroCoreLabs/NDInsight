@@ -62,10 +62,7 @@ Its **part 1** covers the identifying console strings
 `Communication ACCP-ND100 started. Version:`, `6 8 0 0 0   T R A P :`), the memory map,
 the SCN2681 DUART debug console, and the exception vector table. Parts 2-6 add the hardware
 address map, the console command set, the ACCP <-> ND-5000 interface seam, the CPU model
-class derivation, and the PIOC-OS comparison. Its companion
-`SINTRAN\ND5000\ACCP-EMULATION-STATUS-AND-HANDOFF.md` holds the plan,
-status, defects and captures. The two files absorbed twelve earlier ACCP documents on
-2026-07-31.
+class derivation, and the PIOC-OS comparison.
 
 Note on provenance: **part 1** was written against the image while it still sat at
 `C:\Temp\octo\octo.bin`, so path references inside that part are stale and should point here

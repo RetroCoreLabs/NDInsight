@@ -53,7 +53,6 @@ system monitor = `030-S3SM5`; level-12 ISR = `026-S3IMPIT`.
 | [`segments-ref/`](segments-ref/) | Per-segment reference notes and symbol data. |
 | [`ND500-HANDLERS-OVERLAY.md`](ND500-HANDLERS-OVERLAY.md) | Which overlay the ND-500 5xx level-12 handlers execute in. |
 | [`030-S3SM5-routine-map.md`](030-S3SM5-routine-map.md) | Routine map of the ND-500 system-monitor segment. |
-| [`README-password-login.md`](README-password-login.md), [`PASSWORD-ALGORITHM.md`](PASSWORD-ALGORITHM.md) | Login / password-fold analysis (live-capture handoff in [`HANDOFF-fold-live-capture.md`](HANDOFF-fold-live-capture.md)). |
-| [`HANDOFF-MON-SWEEP.md`](HANDOFF-MON-SWEEP.md) | Open handoff: sweep remaining MON calls. |
+| [`README-password-login.md`](README-password-login.md), [`PASSWORD-ALGORITHM.md`](PASSWORD-ALGORITHM.md) | Login / password-fold analysis. |
 
 ND-500 project status/index: `../../../../../SINTRAN/ND500/ND500-STATUS-AND-INDEX.md`.

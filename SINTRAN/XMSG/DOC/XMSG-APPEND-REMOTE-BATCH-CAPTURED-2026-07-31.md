@@ -7,8 +7,6 @@ linked by HDLC over TCP (`127.0.0.1:10362`). Both packs are `BIGDISK0-K-*.IMG`.
 **Command driven:** COSMOS File Transfer E02 on 102, `APPEND-REMOTE-BATCH` with
 `D100(SYSTEM)` / `ARBTEST:SYMB` / `ARBOUT:SYMB`.
 
-This closes the `APPEND-REMOTE-BATCH` item in `XMSG-OPEN-ITEMS-2026-07-06.md`.
-
 ---
 
 ## 1. Headline result
@@ -166,7 +164,7 @@ The seed check itself passes exactly, so the frame is not malformed and the pars
 wrong. **UNKNOWN — flagged, not explained.**
 
 **UPDATE, same day: the scan was run and this is not a one-frame oddity.** See
-`XMSG-CHANNEL-FORMULA-DIVERGES-ON-FILE-SERVER-TRAFFIC-2026-07-31.md`. Every file-server /
+`XMSG-HEADER-WORD6-IS-A-CHECKSUM-2026-07-31.md` for the cause. Every file-server /
 FA capture in the corpus mismatches; every TAD / routing capture is at exactly zero across
 ~1400 frames. The "753/753 VERIFIED" figure was measured on the older corpus, i.e. the set
 that still shows zero — the formula was never exercised against file-server traffic. My

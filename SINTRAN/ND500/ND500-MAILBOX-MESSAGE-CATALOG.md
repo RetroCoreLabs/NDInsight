@@ -478,8 +478,7 @@ block-write trace. Do not cite that claim.
 
 ## 8. Carver responses to the microcode-RE requests (R1-R9), added 2026-07-16
 
-Answers to `SINTRAN\ND500\CARVER-REQUESTS-FROM-MICROCODE-RE.md`. The
-microcode (`nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`) proves read/write
+The microcode (`nd5000uc:microcode\MAILBOX-MICROCODE-PSEUDOCODE.md`) proves read/write
 ORDER and VALUES but not absolute offsets or consumers; this section pins them from the SINTRAN side.
 
 **Provenance / how to read the grades below.**
@@ -742,8 +741,7 @@ OSTRA=44, ABUFA=140, LBUFA=141, TODF=142, SPFLA=143, XADPR=144, 5AP1..5AP5=100/1
 
 ### 8.1 Octobus FIFO follow-ups (O1 asserts) - answers for the microcode-RE LLM, 2026-07-16
 
-Follow-ups to R7 from `SINTRAN\ND500\CARVER-REQUESTS-FROM-MICROCODE-RE.md`
-§10.5. Sources: `SINTRAN\NPL-SOURCE\NPL\XC-P2-N500.NPL` (ITOFIFOQ @030370),
+Follow-ups to R7. Sources: `SINTRAN\NPL-SOURCE\NPL\XC-P2-N500.NPL` (ITOFIFOQ @030370),
 `...\MP-P2-N500.NPL` (XN500, XKICK500, CON5IDENT), `...\RP-P2-N500.NPL` (XMSINIT @131123), and
 `...\SYMBOLS\L07\N500-SYMBOLS.SYMB.TXT`. Grades as in §8 (BYTES = in `026-S3IMPIT.asm`; else NPL/SYMBOL).
 

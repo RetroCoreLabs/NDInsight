@@ -22,7 +22,6 @@ official constant files.
 | Document | Scope |
 |----------|-------|
 | [LAPB-REQUIREMENTS.md](LAPB-REQUIREMENTS.md) | Requirements on the LAPB implementation |
-| [LAPB-CONFORMANCE.md](LAPB-CONFORMANCE.md) | Conformance notes for the ND LAPB dialect |
 | [HDLC-ADDRESS-BYTE-ANALYSIS-2026-11-09.md](HDLC-ADDRESS-BYTE-ANALYSIS-2026-11-09.md) | **What the LAPB address byte means** - 0x09/0x07/0x05/0x03 is SINTRAN's receive window (free buffers - 1), read from the kernel routine XHSTR; 0x80 marks an odd length; accept any address |
 | [HDLC-LINK-BRINGUP-STATES-2026-11-10.md](HDLC-LINK-BRINGUP-STATES-2026-11-10.md) | **How an XMSG HDLC link comes up** - SINTRAN's own link state machine (not textbook LAPB), read from kernel segment 076-S3XMK: one SABM *or* UA plus one more frame reaches RUN; a SABM in RUN kills the link |
 
@@ -62,15 +61,13 @@ The TAD wire spec itself is [../../TAD/TAD-Message-Formats.md](../../TAD/TAD-Mes
 
 | Item | Scope |
 |------|-------|
-| [COSMOS-RE/](COSMOS-RE/README.md) | **The COSMOS application RE** - four COSMOS `:PROG` binaries decoded in Ghidra (analyses, C# reconstructions, validation plan) |
+| [COSMOS-RE/](COSMOS-RE/README.md) | **The COSMOS application RE** - four COSMOS `:PROG` binaries decoded in Ghidra (analyses, C# reconstructions) |
 | [ENNS0-XROUT-GETMAGIC-FINDINGS-2026-07-07.md](ENNS0-XROUT-GETMAGIC-FINDINGS-2026-07-07.md) | Findings on the ENNS0 getMagic strings (a trace-log-viewer label table, not the request builder) |
 
-## Plans, open items, methodology
+## Methodology
 
 | Document | Scope |
 |----------|-------|
-| [XMSG-OPEN-ITEMS-2026-07-06.md](XMSG-OPEN-ITEMS-2026-07-06.md) | Open protocol questions as of 2026-07-06 |
-| [CAPTURE-SPEC-CLIMBED-RECONNECT-2026-07-05.md](CAPTURE-SPEC-CLIMBED-RECONNECT-2026-07-05.md) | Capture specification for the climbed-Flags1 reconnect scenario |
 | [LEARNING-A-NEW-PROTOCOL.md](LEARNING-A-NEW-PROTOCOL.md) | Methodology notes: how this protocol was learned from captures and binaries |
 
 ## Investigation log (dated questions / answers / handoffs)
@@ -81,12 +78,6 @@ in the core specs, so treat the specs as authoritative.
 
 | Document |
 |----------|
-| [XMSG-SEQUENCE-RESTART-ANSWER-2026-07-03.md](XMSG-SEQUENCE-RESTART-ANSWER-2026-07-03.md) |
-| [XMSG-CHANNEL-SEQUENCE-ANALYSIS-2026-07-03.md](XMSG-CHANNEL-SEQUENCE-ANALYSIS-2026-07-03.md) |
-| [XMSG-TAD-MOTD-CHALLENGE.md](XMSG-TAD-MOTD-CHALLENGE.md) |
-| [XMSG-MASTER-REVIEW-ANSWERS-2026-07-03.md](XMSG-MASTER-REVIEW-ANSWERS-2026-07-03.md) |
-| [XMSG-TAD-MULTICHUNK-46MS-GAP-DISPROVEN-2026-07-07.md](XMSG-TAD-MULTICHUNK-46MS-GAP-DISPROVEN-2026-07-07.md) |
-| [XMSG-TAD-MULTICHUNK-DISPROVES-DUMM-2026-07-07.md](XMSG-TAD-MULTICHUNK-DISPROVES-DUMM-2026-07-07.md) |
 | [XMSG-TO-RETROCORE-POCSPROCES-REPLY-FIELDS-2026-08-09.md](XMSG-TO-RETROCORE-POCSPROCES-REPLY-FIELDS-2026-08-09.md) - the answer: identity comes from runtime global 0x1E21A (settled); 0x45B8 is a system-number-class value with a one-grep test to decide echo vs derive; reply selection NOT known |
 
 Note: the `ProtoCode/` folder directly under DOC is an empty leftover from the

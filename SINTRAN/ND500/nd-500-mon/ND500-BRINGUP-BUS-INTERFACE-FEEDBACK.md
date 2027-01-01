@@ -17,7 +17,6 @@ Cross-references:
 - `SINTRAN/ND500/nd-500-mon/nd-500-mon-j04.prog.md` - the monitor, the single MON 60 gateway
 - `SINTRAN/ND500/nd-500-mon/mon60-callers/INDEX.md`, `SINTRAN/ND500/nd-500-mon/mon60-callers/SUBFUNCTION-TABLE.md` - every MON 60 subfunction
 - `SINTRAN/ND500/swapper/swapper-k01.pseg.md`, `SINTRAN/ND500/swapper/swapper-k01.dseg.md` - the swapper domain
-- `SINTRAN/ND500/nd-500-mon/nd-500-control-store-debug-handoff.md` - the RetroCore TAG-OUT/DMA crash
 - Bus-interface doc under review: `SINTRAN/ND500/ND500-BUS-INTERFACE-REFERENCE.md`
 - Worker source: `SINTRAN/NPL-SOURCE/NPL/5P-P2-MON60.NPL`
 
@@ -130,9 +129,7 @@ which is why any ND-500 op fails with `NO SUCH FILE NAME` when that microcode fi
 Once a control store was supplied, `STATUS` reached a running microengine and the RetroCore
 emulator crashed in `NDBusND500IF.WriteND100Memory` with `Unmapped memory`. That is the
 ND-500 microcode doing a **DMA into ND-100 memory via a TAG-OUT** to an address the emulator
-has not mapped - the ND-500 window at ND-100 physical word `0x210000`+. Full analysis,
-ranked hypotheses, and breakpoints are in
-`SINTRAN/ND500/nd-500-mon/nd-500-control-store-debug-handoff.md`.
+has not mapped - the ND-500 window at ND-100 physical word `0x210000`+.
 
 **This is the single most important thing to get right to "connect the CPU":** the interface
 model's MAR two-step assembly and the TAG-OUT DMA read/write-ND-100-memory path, plus enough

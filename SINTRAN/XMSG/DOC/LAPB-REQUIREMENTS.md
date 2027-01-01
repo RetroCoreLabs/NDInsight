@@ -4,7 +4,6 @@
 > `os:x25emu/docs/lapb-nd-spec.md` (the X25Emulator repo); where this compact
 > note and that spec disagree, the spec wins. The C# `LapbLayer`
 > (`SINTRAN/XMSG/SRC/Xmsg.Live/LapbLayer.cs`) has been rebuilt to conform to it — see
-> `LAPB-CONFORMANCE.md` in this folder for the section 8.1 checklist mapped to code and tests, and
 > the byte vectors S1-S8 in `SINTRAN/XMSG/SRC/Xmsg.Live.Tests/LapbConformanceVectorsTests.cs`.
 > This note is retained as a quick companion checklist.
 
@@ -173,5 +172,4 @@ where the corpus is silent.
 - S8. TX frame whose FCS bytes contain 0x7E/0x7D → correctly stuffed and decodable by
   the RX path.
 
-*Compiled 2026-07-04 from `XMSG-PROTOCOL.md` §2–3.6/§17 and the confirmed live defects
-in the master review (`XMSG-MASTER-REVIEW-ANSWERS-2026-07-03.md`).*
+*Compiled 2026-07-04 from `XMSG-PROTOCOL.md` §2–3.6/§17 and defects confirmed live.*

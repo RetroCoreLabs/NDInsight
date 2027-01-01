@@ -1600,6 +1600,9 @@ nested `MODULE`.
 - **A routine's IMPORT declaration must be in parentheses**, and **must not include the formal
   parameter names**:
   `IMPORT ( ROUTINE VOID,VOID (INTEGER) : doit )`
+- A BYTES array can be shared between separately compiled modules too: `EXPORT name` before the
+  declaration in the module that owns it, `IMPORT (BYTES : name)` in the one that uses it. Tested with two
+  ND-100 modules on SINTRAN III.
 - The IMPORT declaration must match the exporting module's declaration
   (CONFLICTING DATA TYPES IN CORRESPONDING IMPORT/EXPORT). This is only checked at compile time
   when the two modules are nested inside a common outer module; **separately compiled modules are

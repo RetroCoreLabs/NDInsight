@@ -69,8 +69,7 @@ SINTRAN III was a sophisticated real-time operating system providing:
 
 **Emulator developers:**
 1. Read [Emulator/KERNEL-ACCESS-EMULATOR.md](Emulator/KERNEL-ACCESS-EMULATOR.md) for C# kernel access
-2. Read [Emulator/ND500-INTEGRATION-GUIDE.md](Emulator/ND500-INTEGRATION-GUIDE.md) for ND-500 support
-3. Use [Emulator/ND500-QUICK-REFERENCE.md](Emulator/ND500-QUICK-REFERENCE.md) as quick reference
+2. Read [ND500/ND500-BUS-INTERFACE-REFERENCE.md](ND500/ND500-BUS-INTERFACE-REFERENCE.md) for ND-500 support
 
 ### Hardware Specifics
 
@@ -291,7 +290,6 @@ Unnumbered references in the same folder:
 | [OS/28-CPU-NUMBER-AND-TYPE-ON-DISK.md](OS/28-CPU-NUMBER-AND-TYPE-ON-DISK.md) | Where a pack holds its CPU number and type (SYSNO, FCPUN, HWINF+2), the DPIT segments, the DMAC patch, the directory stamp, and the offline tool spec |
 | [OS/29-SEGMENT-MAP-FROM-THE-GENERATION.md](OS/29-SEGMENT-MAP-FROM-THE-GENERATION.md) | The generation listing decoded: which NPL file is in which segment, on which disk page |
 | [OS/30-SYSTEM-SEGMENTS-AND-PAGE-TABLES-BY-RELEASE.md](OS/30-SYSTEM-SEGMENTS-AND-PAGE-TABLES-BY-RELEASE.md) | Every system segment by name and purpose, every page table, the disk layout, J to N |
-| [SINTRAN-SOURCE-RECOVERY-PLAN.md](SINTRAN-SOURCE-RECOVERY-PLAN.md) | The tool chain state and the phases to rebuild SINTRAN from source (the facts live in OS/01, 11, 29, 30) |
 | [OS/BUS-EXPANDER-BUSC-REGISTER-REFERENCE.md](OS/BUS-EXPANDER-BUSC-REGISTER-REFERENCE.md) | Bus expander BUSC registers |
 | [OS/MEMORY-TYPE-DETECTION.md](OS/MEMORY-TYPE-DETECTION.md), [OS/HOW-TO-DETECT-FIRST-2MB-AS-LOCAL-MEMORY.md](OS/HOW-TO-DETECT-FIRST-2MB-AS-LOCAL-MEMORY.md), [OS/MPM5-MEMORY-DETECTION-AND-IDENTIFICATION.md](OS/MPM5-MEMORY-DETECTION-AND-IDENTIFICATION.md) | Memory detection and identification |
 
@@ -314,9 +312,7 @@ Located in [Emulator/](Emulator/) folder:
 | Document | Purpose |
 |----------|---------|
 | KERNEL-ACCESS-EMULATOR.md | Read SINTRAN kernel structures from C# |
-| ND500-EMULATION-COMPLETE.cs | Complete C# ND-500 emulation code |
-| ND500-INTEGRATION-GUIDE.md | Integrate ND-500 into your emulator |
-| ND500-QUICK-REFERENCE.md | Quick reference for development |
+| ND500-EMULATION-COMPLETE.cs | Early C# sketch of an ND-500 interface, not the real TAG codes |
 | ND500-MESSAGE-STRUCTURE-VERIFIED.md | Verified message structure |
 
 ---
@@ -413,7 +409,6 @@ is two slide-deck files.
 **Advanced (ND-500 & Emulation):**
 1. [OS/06-MULTIPORT-MEMORY-AND-ND500-COMMUNICATION.md](OS/06-MULTIPORT-MEMORY-AND-ND500-COMMUNICATION.md)
 2. [OS/12-ND500-DOMAIN-SETUP-AND-MEMORY-MAPPING.md](OS/12-ND500-DOMAIN-SETUP-AND-MEMORY-MAPPING.md)
-3. [Emulator/ND500-INTEGRATION-GUIDE.md](Emulator/ND500-INTEGRATION-GUIDE.md)
 
 ### By Task
 

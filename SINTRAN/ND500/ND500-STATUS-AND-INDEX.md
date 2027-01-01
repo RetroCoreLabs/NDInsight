@@ -19,9 +19,6 @@ or NPL routine is analysed. **All output goes under `NDInsight` — never the D:
 
 ## 000. 2026-07-31 — LINKAGE-LOADER install: swap file created, and the blocker moves to RECOVER-DOMAIN
 
-**Full write-up:**
-[`..\ND5000\NLL-INSTALL-SWAPFILE-UNBLOCKED-5SWAP-PROTECT-VIOLATION-2026-07-31.md`](../ND5000/NLL-INSTALL-SWAPFILE-UNBLOCKED-5SWAP-PROTECT-VIOLATION-2026-07-31.md)
-
 Three blockers in series on the ND-500 LINKAGE-LOADER install; the first two are FIXED.
 
 1. **`@SET-AVAIL` must run after login and BEFORE `@ND-500`** [V, live]. Adding it changed
@@ -42,8 +39,8 @@ Three blockers in series on the ND-500 LINKAGE-LOADER install; the first two are
 OFF), `bmove`, `dmon`. So the report's "DATA POFF read request" is real, and
 "Physical address 0 / Physical segment 0" is page_number x 2048 with the page number ZERO.
 
-**Eight hypotheses MEASURED AND DEAD - do not re-open** (each with its measurement in the
-write-up): our MMU (all three fault records `(none)`); a stale non-zero SWPSTAT
+**Eight hypotheses MEASURED AND DEAD - do not re-open**:
+our MMU (all three fault records `(none)`); a stale non-zero SWPSTAT
 (`ansSWPSTAT=0B`); us posting the trap (`trapsPosted=0`); SINTRAN never restarting
 (`micfu[24B:7]`); us declining restarts (`restarts=7/7`); K/FUNCV carrying an error
 (`K=0` throughout); block-copy address resolution (identical on Samson, and the source
@@ -787,7 +784,7 @@ diff format before reasoning from it.
 1. **Give the swapper a structurally valid SWMSG** - carve the field layout (the `sfill` descriptor in
    `b.34` is a precise lever: work backwards from what a sane fill destination must be), and/or wire
    `IMonitorCallSink` to the real octobus transport (`OctobusND5000Station.cs`). Note the transport
-   route is NOT small: per `TRACKB-SHARED-ND500-CPU-INTERFACE-DESIGN-2026-07-21.md` the microword CPU
+   route is NOT small: the microword CPU
    must not use `Nd500CpuProcessBridge`/the C# servicer, so it needs a `CpuND5000Adapter` behind a
    separate `AttachMicrocodeCpu`, and `Emulated.HW` does not reference the ND5000 package today.
 2. Regenerate `ARITHMETIC_mulad.json`. Its 14 remaining divergences are **all** the C flag and are
@@ -858,8 +855,7 @@ New documents of record:
   has nothing to translate through). Also `[INFERRED]`/UNVERIFIED: whether an `MM,PSTP` write fans out to
   both IMM+DMM units or they are read-back aliases (model rec: update both). Resolves the context-block
   doc's `[OPEN]` cold-start P source (= ctx offset 0x00; PSTP/PUWP are init constants).
-- [`EMULATOR-SWPINFO-GAP-ANALYSIS-2026-07-20.md`](EMULATOR-SWPINFO-GAP-ANALYSIS-2026-07-20.md)
-  — the D4 swapper `0x913B` null-deref, with a **LIVE CORRECTION 2026-07-21** [V, ran
+- The D4 swapper `0x913B` null-deref, with a **LIVE CORRECTION 2026-07-21** [V, ran
   `Nd500_D4_RunDomain_RealCpu_Capture`]: the SWPINFO **pointer is NOT zero** — SINTRAN's MON 377B
   RESTART write-back delivers `@0x240B4 := 0x210718` (= requester MESSBUFF byte `0x420E30`) + control 5.
   What is empty is the **MESSBUFF BODY** (15 zero words); the swapper derefs it -> `CRASHED @0x0800913B`.
@@ -898,8 +894,7 @@ New documents of record:
   0x913B crash is a symptom. Next: carve WHAT the verify loop @0xD000..0xDAD3 polls and why it never
   satisfies (that is the task-8 fix).
 
-- [`TRACKB-SHARED-ND500-CPU-INTERFACE-DESIGN-2026-07-21.md`](TRACKB-SHARED-ND500-CPU-INTERFACE-DESIGN-2026-07-21.md)
-  — **Track B unblock design: how to wire the real microword `CpuND5000` into the octobus attach path.**
+- **Track B unblock design: how to wire the real microword `CpuND5000` into the octobus attach path.**
   `[V]`: pure "both CPUs implement one interface" is impossible (`CpuND5000` is a leaf NuGet that cannot
   see `Emulated.HW`), and pure "adapter, zero RetroCore changes" is impossible (`AttachNd5000Cpu`/
   `AttachRealCpu`/bridge ctor are typed to the CONCRETE `CpuND500`). RECOMMEND HYBRID: extract a small
@@ -1011,7 +1006,7 @@ another track's *emulator* behaviour as hardware corroboration.
 
 Answer doc: [`CARVE-ANSWER-3022-FLAG-POLL-RING-2026-07-19.md`](CARVE-ANSWER-3022-FLAG-POLL-RING-2026-07-19.md).
 Seeds: `CARVE-PROMPT-3022-FLAG-POLL-RING-BUNDLE-2026-07-19.md` (removed 2026-12-12, in git history),
-`ND500-F6-MESSAGE-RING-RAW-CARVE-SEED-2026-07-19.md`, `ND500-BUS-INTERFACE-COMMAND-LADDER-ANALYSIS-2026-07-19.md`.
+`ND500-BUS-INTERFACE-COMMAND-LADDER-ANALYSIS-2026-07-19.md`.
 
 - **(a) RFLAG(100B)/SFLAG(101B) do NOT cross the 3022.** `FUNCS[100B]=FUNCS[101B]=ERRFP=141574B`
   **[BYTES, 030-S3SM5.bin]** = no ND-500-side op. Handler `RRFLAG/WWFLAG` (5IFUNC[100/101]) maps the
@@ -1039,11 +1034,8 @@ Three new byte-verified docs in
 [`..\ND5000\OCTOBUS-DEVICE-CONTROLLERS-ANALYSIS-AND-EMULATION-PLAN-2026-07-19.md`](../ND5000/OCTOBUS-DEVICE-CONTROLLERS-ANALYSIS-AND-EMULATION-PLAN-2026-07-19.md).
 Parent handoff carries the summary (its section 1.9). All addresses L07.
 
-UPDATE 2026-07-20: the plan was critically reviewed
-([`..\ND5000\OCTOBUS-PLAN-CRITICAL-REVIEW-2026-07-20.md`](../ND5000/OCTOBUS-PLAN-CRITICAL-REVIEW-2026-07-20.md))
-and a SCSI-DIOC plan was added
-([`..\ND5000\SCSI-DIOC-OCTOBUS-EMULATION-PLAN-2026-07-20.md`](../ND5000/SCSI-DIOC-OCTOBUS-EMULATION-PLAN-2026-07-20.md)).
-Scheduled follow-up carves (its phase S0): CONKI @040765 — DONE
+UPDATE 2026-07-20: the plan was critically reviewed.
+Scheduled follow-up carves: CONKI @040765 — DONE
 2026-07-20 [V]: **incoming octobus KICK 1 dispatches to DKICK @044747**
 (NKINI -> CONKI(T=1, A=14B=PIL level 12, X=0, B=125144); receive chain
 035555 -> 036047 KICKENT[frame & 17B] -> 036233 fires level 12 with
@@ -1682,15 +1674,13 @@ INFERRED from context; and `0 = free` has no symbol.
 ### 2.4 POISONED PRIORS — active, must be deleted
 
 1. **The "TAG code" protocol is FABRICATED.** Codes 8/9/16 = MonitorCall / PageFault /
-   OperationComplete. It exists **neither in ND hardware nor in SINTRAN**. It lives in:
-   - `..\Emulator\ND500-QUICK-REFERENCE.md`
-   - `..\Emulator\DETAILED-TAG-MECHANISM-EXPLANATION.md`
+   OperationComplete. It exists **neither in ND hardware nor in SINTRAN**. It was taught in older
+   emulator pages and lived in:
    - ~~RetroCore **`NDBusND500IF.cs`** (shipping code!)~~ **PURGED 2026-07-16**: the fabricated
      enums/tests were deleted from `NDBusND500IF.cs` and the test suite, and replaced with the
      carve-verified TAG-IN/TAG-OUT model (Phase 1 of ND500-BUS-INTERFACE-DESIGN.md, live-validated).
    Recorded in `ND500-L-RELEASE-RE-TASK-HANDOFF.md` (removed 2026-12-12, in git history).
    Notably, none of the four real ND-500 MON docs mention TAG codes at all.
-   The two Emulator/ docs above are still poisoned - do not cite them.
 2. **`..\Emulator\ND500-MESSAGE-STRUCTURE-VERIFIED.md` is MISNAMED.** Its filename says VERIFIED; its
    content explicitly disclaims offsets, struct size, layout, function codes and status codes, and
    contains a section headed *"What I MADE UP (Apologies!)"* admitting the GRAPHICS/DATABASE/COMPUTE
@@ -2001,7 +1991,7 @@ authoritative overlay map. **Cleared to extract N500M's subfunctions from `050-S
 own NPL). Full map + 3-way cross-verification: `tools\...\60B-N500M\60B-5IFUNC-dispatch-table.md`.
 **All 47 subfunction folders are carved** (README + .pseudo.c + verbatim .npl each) under
 `tools\...\re\mon-analysis\60B-N500M\` - every distinct `5IFUNC` handler body, the `5NOPAR` common
-path, and the error handlers. Index: `60B-N500M\CARVE-PROGRESS.md`.
+path, and the error handlers.
 
 **Cross-analysis with the caller side done 2026-07-15.** The other session's `nd-500-mon:prog`
 (caller) carve (101 folders, `D:\...\mon60-callers\`) was cross-checked against this worker carve:
@@ -2406,7 +2396,6 @@ implement to actually run/connect the ND-500 CPU.
 
 ### Audit / contradictions — READ BEFORE TRUSTING ANYTHING
 [`ND500-EVIDENCE-AND-CONTRADICTIONS.md`](ND500-EVIDENCE-AND-CONTRADICTIONS.md) ·
-[`ND500-EMULATOR-DISCREPANCY-AUDIT.md`](ND500-EMULATOR-DISCREPANCY-AUDIT.md) ·
 `ND500-L-RELEASE-RE-TASK-HANDOFF.md` (**records the TAG fabrication**) ·
 [`ND500-L-PACKAGE-CONTENTS.md`](ND500-L-PACKAGE-CONTENTS.md)
 
@@ -2427,11 +2416,9 @@ implement to actually run/connect the ND-500 CPU.
 ### Emulator side — CONTAINS POISON (section 2.4)
 | File | Status |
 |---|---|
-| `..\Emulator\ND500-QUICK-REFERENCE.md` | **FABRICATED TAG codes** |
-| `..\Emulator\DETAILED-TAG-MECHANISM-EXPLANATION.md` | **FABRICATED TAG codes** |
 | `..\Emulator\ND500-MESSAGE-STRUCTURE-VERIFIED.md` | **MISNAMED** — content disclaims everything the name implies |
 | `..\Emulator\ND500-EMULATION-COMPLETE.cs` · `Interface3022-5015.cs` · `ND100-Interrupt-Level-12-Handler.cs` · `ND500-SEGMENT31-TRAP-HANDLER.cs` | emulator code — audit against Phase 1 output |
-| `..\Emulator\ND500-MESSAGE-STRUCTURE-VERIFIED.md`, `ND500-INTEGRATION-GUIDE.md`, `ND500-ENTB-IMPLEMENTATION-GUIDE.md`, `INTEGRATION-WITH-EXISTING-3022.md`, `INTEGRATION-GUIDE-SEGMENT31.md`, `ND100Bridge.md`, `KERNEL-ACCESS-EMULATOR.md`, `MONITOR-CALL-DEBUGGING-GUIDE.md` | integration docs — re-verify |
+| `..\Emulator\ND500-MESSAGE-STRUCTURE-VERIFIED.md`, `ND500-ENTB-IMPLEMENTATION-GUIDE.md`, `ND100Bridge.md`, `KERNEL-ACCESS-EMULATOR.md`, `MONITOR-CALL-DEBUGGING-GUIDE.md` | integration docs — re-verify |
 | RetroCore `NDBusND500IF.cs` | fabricated TAG protocol **PURGED 2026-07-16** (Phase 1 de-fabrication); now carries the carve-verified register/TAG/CS/mailbox model, live-validated |
 
 ### Carved data

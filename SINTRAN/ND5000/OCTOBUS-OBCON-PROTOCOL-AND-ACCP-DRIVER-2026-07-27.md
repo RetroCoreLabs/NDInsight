@@ -970,7 +970,7 @@ Every one of these is a hard gate; fail any and the station is rejected.
 > its own hardware, and a responder built on this paragraph would be wrong.
 
 `DetectCpuModelBySignature` (0x110A region) probes `(A0)+0`, `+4`, `+0x0C` for the signature
-**`0x7F55`** to pick the model class (see part 3 of `ACCP-EMULATION-STATUS-AND-HANDOFF.md`).
+**`0x7F55`** to pick the model class (see part 5 of `ACCP-COMPLETE-REFERENCE.md`).
 **[INFERENCE - well supported,
 not proven]** A0 at that point is very likely **`0x001131E6`, the reply buffer** - i.e. the
 signature is looked for **in the MFbus controller's reply, not in ND-5000 memory**. That would

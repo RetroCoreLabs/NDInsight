@@ -1,8 +1,7 @@
 # NUCLEUS server segment 105 (S3INKSE) interior - L07 byte carve
 
 Carve of the interior of the NUCLEUS **server** program (segment 105 `S3INKSE`,
-"C02 September 26, 1988"), executing carve task S0-3 from
-`SINTRAN/ND5000/SCSI-DIOC-OCTOBUS-EMULATION-PLAN-2026-07-20.md` and the follow-up
+"C02 September 26, 1988"), covering the follow-up
 target list in `NUCLEUS-SEGMENTS-RECON.md` section 4.
 
 - Date: 2026-07-20. Ground truth: carved bytes only. Companion (kernel side, already
@@ -35,7 +34,7 @@ target list in `NUCLEUS-SEGMENTS-RECON.md` section 4.
 - **fn 10B = 047432 = create/provision descriptor** - the routine that builds a
   descriptor record and writes its per-field values (KICKDEST +20, OWNID/port-number
   block +30.., etc) through the field-setter helpers `070345/070422/070477/070560`.
-  This is the port/message **CREATION (allocation)** path SIN-F5a/c needs. [V location,
+  This is the port/message **CREATION (allocation)** path. [V location,
   I on exact PDF.DRPRT/DLPRT naming - section 5]
 - **NCALL mailbox client wrappers** (`MON 347`) at 072263 / 073165 / 073207 / 073266,
   building the request record the resident NCALL (050407) posts. [V]
@@ -213,7 +212,7 @@ The offsets it writes are exactly the kernel descriptor-record field offsets fro
   - this is where the **port number / local+remote port identity** is stamped into a new
   port descriptor.
 
-This is the routine behind SIN-F5a/c's "who builds port descriptors and writes
+This is the routine behind the question "who builds port descriptors and writes
 remote/local port numbers." The field group at `+30..+33` is the OWNID/port-number
 block; `+20` is the remote station. **[V] that these offsets are written by 047432;
 [I] that the specific manual field names PDF.DRPRT / DOMDF.DLPRT map onto +20 vs a

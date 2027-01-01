@@ -20,7 +20,6 @@ was retired to `old/`. Start with the Tier 1 documents.
 |----------|---------|
 | [ND500-BUS-INTERFACE-REFERENCE.md](ND500-BUS-INTERFACE-REFERENCE.md) | **THE spec** for ND-100 <-> ND-500 communication: IOX registers + four-mode decode, CONTROL/STATUS bits, activation protocol, message memory, level-12 ISR, boot/detection, microcode load, master clear/terminate/power-fail, locking, TAG hardware, SAMSON delta, emulator checklist |
 | [ND500-EVIDENCE-AND-CONTRADICTIONS.md](ND500-EVIDENCE-AND-CONTRADICTIONS.md) | The citation trail: verbatim NPL/symbol-table/manual quotes behind every claim, plus verdicts on the 12 contradictions (C1-C12) found across the older docs |
-| [ND500-EMULATOR-DISCREPANCY-AUDIT.md](ND500-EMULATOR-DISCREPANCY-AUDIT.md) | Burn-down list D01-D20: where the RetroCore NDBusND500IF.cs emulation differs from the spec, with severity and fix order |
 
 **The headline correction:** SINTRAN never exchanges "TAG codes" with the ND-500.
 The real protocol is: build a message in mailbox memory, load the 3022 MAR, poke
@@ -120,8 +119,7 @@ dives. Their embedded early IOX table has been superseded by the master referenc
   [06-MULTIPORT-MEMORY-AND-ND500-COMMUNICATION.md](../OS/06-MULTIPORT-MEMORY-AND-ND500-COMMUNICATION.md),
   [08-MESSAGE-PASSING-DETAILED.md](../OS/08-MESSAGE-PASSING-DETAILED.md),
   [12-ND500-DOMAIN-SETUP-AND-MEMORY-MAPPING.md](../OS/12-ND500-DOMAIN-SETUP-AND-MEMORY-MAPPING.md)
-- `../Emulator/` - emulator artifacts. WARNING: the interface model in
-  ND500-QUICK-REFERENCE.md and DETAILED-TAG-MECHANISM-EXPLANATION.md is the OLD
+- `../Emulator/` - emulator artifacts. WARNING: the interface model in older code there is the OLD
   fabricated one; validate anything from that folder against the Tier 1 docs.
 - `../NPL-SOURCE/` - the SINTRAN III sources and symbol tables (ground truth).
 - `../../Reference-Manuals/500/` - the hardware manuals, especially
@@ -134,7 +132,7 @@ dives. Their embedded early IOX table has been superseded by the master referenc
 
 | Date | Version | Changes |
 |------|---------|---------|
-| 2026-07-08 | 2.0 | Folder overhaul: added the three Tier 1 docs (bus-interface reference, evidence dossier, emulator audit); retired 3 fabricated/duplicate docs to old/; corrected IF-LOCKING, SWAPPER-ANALYSIS and the initialization guide; rewrote this index |
+| 2026-07-08 | 2.0 | Folder overhaul: added the Tier 1 docs (bus-interface reference, evidence dossier); retired 3 fabricated/duplicate docs to old/; corrected IF-LOCKING, SWAPPER-ANALYSIS and the initialization guide; rewrote this index |
 | 2026-01-29 | 1.8 | Added ND500-ND5000-INTERFACE-COMPREHENSIVE-GUIDE.md |
 | 2026-01-29 | 1.3-1.7 | Deep-dive additions (scheduling, monitor calls, swapper, SAMSON) |
 | 2025-10-17 | 1.0 | Initial ND-500 documentation structure |

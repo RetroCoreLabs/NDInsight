@@ -362,6 +362,22 @@ terminated, etc. `XX*` crash codes (0–57), e.g. `XXPER`=20 protocol error,
 `XXHER`=23 HDLC driver error, `XXROU`=22 no legal routing port. Full lists in the
 JSON.
 
+Crash code 44 (54 octal) has two names in Norsk Data's own release M files: `XXN76` "Not enough space for seg 76"
+in `XMSG-VALUES-M.SYMB`, and `XXN33` "... seg 33" in `XMSG-PL-VALUES-M.INCL`. The number is the same.
+
+### 6.8 Retry or give up: Norsk Data's own advice
+
+The NDIX release 3 headers `xmsgerrors.h` and `xrouterrors.h` (1988) give an action for each of the 97 error codes.
+All the RETRY codes are XMSG codes (`XE*`); the XROUT table has none.
+
+| Action | Codes | Examples |
+|---|---:|---|
+| GIVE_UP | 57 | `XEILF` illegal function code |
+| RETRY | 35 | `XEIMA` invalid magic number, `XEACB` all channels busy, `XENSE` network sequencing |
+| SUSPEND | 2 | `XERNA` remote system not available, `XRNRO` no access to remote system |
+| SLEEP | 1 | `XENRU` XMSG not running |
+| OK | 2 | |
+
 ---
 
 ## 7. Send/receive example (PLANC, from the COSMOS guide)

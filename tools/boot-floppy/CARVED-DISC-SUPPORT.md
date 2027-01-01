@@ -823,9 +823,7 @@ Two sources point the other way:
 - `DISC-BOOTSTRAP.md` lines 454-456.
 - `ND-60.128.5` p.97: **"Allowed only on floppy disk"**.
 
-`DOC-AUDIT.md` (lines 42, 86-105, edit #5 at 174-176) already ruled that
-`DISC-BOOTSTRAP.md` is the better-supported document and recommended this demotion. The edit
-was never applied; it is applied now.
+`DISC-BOOTSTRAP.md` is the better-supported document.
 
 **Why it matters:** acting on the original sentence would point a boot-block writer at a hard
 disc pack.

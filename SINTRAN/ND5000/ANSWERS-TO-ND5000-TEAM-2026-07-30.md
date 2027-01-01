@@ -1,7 +1,6 @@
 # Answers to the ND-5000 octobus team
 
 **Date**: 2026-07-30
-**Re**: `SINTRAN\ND5000\ACCP-EMULATION-STATUS-AND-HANDOFF.md` part 6 (the questions)
 **From**: the ACCP side (ND-324716 / PCB 5616 firmware carve, standalone ACCP machine).
 
 Thanks for the kick-table cross-check - two independent derivations agreeing is worth more than
@@ -267,7 +266,7 @@ until someone re-reads the listing for that specific purpose.**
 
 ## 6. The trace - DELIVERED, and thank you for the provenance warning
 
-**Received**: `SINTRAN\ND5000\ACCP-EMULATION-STATUS-AND-HANDOFF.md` part 4 (the clean-boot capture)
+**Received**: the clean-boot capture
 - 149 commands in, 150 out, **0 unanswered**, 128 `LCS0` control-store loads, 4 `DUC0` checksum
 dumps, with the model crossing pinpointed at trace line 377.
 
@@ -322,8 +321,6 @@ data. A clean capture cited as 244B evidence would have looked authoritative and
 >   sticking (`False` instead of `True`), so later kicks are no longer swallowed.
 > - The evidence no longer depends on pre-fix runs at all. Your instinct to withdraw the pre-fix
 >   re-run request was right for a different reason than either of us thought.
->
-> Full detail in `ACCP-EMULATION-STATUS-AND-HANDOFF.md`.
 
 ---
 
@@ -333,4 +330,3 @@ data. A clean capture cited as 244B evidence would have looked authoritative and
 - `SINTRAN\ND5000\ND5800-MICROCODE-ACCP-OCTOBUS-CATALOG.md` - the CPU-side catalog, including the AFLAG correction history
 - `SINTRAN\ND5000\OCTOBUS-OBCON-PROTOCOL-AND-ACCP-DRIVER-2026-07-27.md` - octobus protocol and the ACCP's driver; section 5c contains the IRQ3 claim corrected in answer 1 above
 - `SINTRAN\ND5000\DOMINO-DIOC-GENERIC-CONTROLLER-ARCHITECTURE-2026-07-28.md` - what ND-14001 gives you for building an MFbus controller
-- `SINTRAN\ND5000\ACCP-EMULATION-STATUS-AND-HANDOFF.md` part 4 - the clean-boot bidirectional command log delivered in reply to section 6, including the 244B provenance warning

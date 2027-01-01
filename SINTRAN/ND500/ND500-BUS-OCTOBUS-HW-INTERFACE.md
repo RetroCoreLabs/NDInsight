@@ -8,8 +8,7 @@ ND-100 <-> ND-500 interface. Primary evidence: `../NPL-SOURCE/NPL/` files
 constants are octal (NPL convention). Register-offset symbols are identical
 across K03/L07/M06; citations use M06 unless noted.
 
-> Status: primary RE deliverable for the ND-500 bus / Octobus interface
-> (RE-MASTER-PLAN Phase 5.1 / hardware-interface task). Facts below are quoted
+> Status: primary RE deliverable for the ND-500 bus / Octobus interface. Facts below are quoted
 > from source with file:line evidence; items marked UNCERTAIN need a follow-up
 > read or bench confirmation.
 

@@ -1,6 +1,5 @@
 # Carve answer: when does `*FA-SERVER` give a connection seat back?
 
-**Answers:** `SINTRAN\XMSG\DOC\REQUEST-FA-SEAT-LEAK-INVESTIGATION.md`
 **Binary:** `Installation\Communication\COSMOS Basic\x\cos-fa-serv-e04.prog` (231,424 bytes)
 **Method:** static read of the Ghidra database for that binary. **No live experiment was run** - the
 brief asked for source analysis because three live attempts had already killed the file server twice.

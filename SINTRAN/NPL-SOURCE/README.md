@@ -305,7 +305,6 @@ The NPL files in the `NPL/` subfolder were extracted from `s3vs-4.symb` by:
 
 ### ND-500 Coprocessor
 - [SINTRAN/ND500/ - ND-500 Integration](../ND500/)
-- [SINTRAN/Emulator/ND500-INTEGRATION-GUIDE.md](../Emulator/ND500-INTEGRATION-GUIDE.md)
 
 ### Reference Manuals
 - [Reference-Manuals/ND-860228-2-EN SINTRAN III Monitor Calls.md](../../Reference-Manuals/ND-860228-2-EN%20SINTRAN%20III%20Monitor%20Calls.md)

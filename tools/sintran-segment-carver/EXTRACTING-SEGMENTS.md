@@ -243,7 +243,7 @@ Because SINTRAN code calls fixed resident/common addresses via `JPL I`, also imp
 
 **ND-500 segments are NOT ND-100 code.** S3SM5 (030) and S3SSM5 (062) are ND-500
 32-bit byte-addressed code — do not load them with the ND-100 processor. Use
-`nd500-dis` (see `versions/L-VSX-500/segments/030-S3SM5-DISASSEMBLY-PROMPT.md`).
+`nd500-dis` (see the special-case section in `versions/L-VSX-500/segments/README.md`).
 
 **Byte order for `nd100-dis`:** the carved `.bin` is big-endian; `nd100-dis` reads
 raw binaries as little-endian only, so byte-swap first (never swap the Ghidra file):

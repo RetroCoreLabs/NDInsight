@@ -7,7 +7,7 @@
 | ND article number | `ND-10704` |
 | Product name | FORTRAN interface (patch for T2000 HSTI Software) |
 | Functional category | Patches / Language Tools |
-| Related products | T2000 HSTI Software — flagged low-priority in the floppy backlog (`ND-210907B`, "errors"), not separately documented in this catalog. |
+| Related products | T2000 HSTI Software — a floppy is reported (`ND-210907B`, "errors"); it is not separately documented in this catalog. |
 
 ## What is known — real floppy, decoded
 

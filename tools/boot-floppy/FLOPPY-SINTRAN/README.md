@@ -1,7 +1,6 @@
 # FLOPPY-SINTRAN - a boot floppy with a SINTRAN system and a DMA server
 
-Part of [`../README.md`](../README.md) (original ND diskettes and boot sectors). Status and next steps are in
-[`PLAN.md`](PLAN.md).
+Part of [`../README.md`](../README.md) (original ND diskettes and boot sectors). 
 
 ## What it is
 
@@ -18,10 +17,23 @@ The BACKUP-SYSTEM version G00 (85.06.26) can be run from it.
 | `image/FLOPPY-SINTRAN.yaml`, `image/FLOPPY-SINTRAN.log`, `image/ARCHIVE-README.txt` | The catalogue entry, the capture log and the notes of the software archive this image comes from. The notes say: "Bootable SINTRAN directly from floppy", SINTRAN III VSE J revision 5200, generated 21 August 1985, and "Tested boot on ND-110/CX, September 2024": `#1560&` gives "LOAD FROM FLOPPY STARTS ..." and then "BACKUP-SYSTEM / G00  85.06.26" without further commands. |
 | `files/` | Every non-empty file extracted from the image with `ndfs -x -v`. The SINTRAN names have a colon (`START-UP:MODE`); the colon is replaced by a dot here (`START-UP.MODE`) because the colon is not allowed in a Windows file name. |
 | `README.md` | This file. |
-| `PLAN.md` | What is known, the hypothesis, and the reverse engineering plan. |
 
 Empty entries in the image that were not copied: `FLOPPY-1:`, `TERMINAL:` (device entries), `SCRATCH01:DATA`
 (user SCRATCH, 0 bytes) and `SEGMENT-35:SEGM` (32 pages reserved, 0 bytes in use).
+
+## What the start-up file does
+
+`START-UP:MODE` gives the command START-XMSG twice, then `@RT DMASRV` and `@CONTINUE`. In the saved output of
+1985-08-21 the first START-XMSG answers "ERROR: Command timeout - no reaction from XMSG", the second "OK: XMSG
+started.", and "NO SUCH FILE NAME" comes after `@CONTINUE`. What that last message belongs to is not known.
+
+## What the DMA server shows of itself
+
+`DMASRV` uses XMSG: its segment file `DMA-SERVER:SEGM` holds the texts "XMSG not running", "XMSG crash", "XMSG out
+of XT-blocks", "XMSG out of ports" and "XMSG has no space for name" (from word offset 047005, octal). The word COSMOS is not in
+it. The file names the real-time programs `DMASRV`, `DMAFR`, `DMATO` and `DMASL` (word offsets 052710 to 052722) and
+has error texts for the routines `SRVSL`, `SRVFR`, `SRVTO` and `SERVER`, among them "RT programs not present",
+"Illegal segment name", "Communication dead, will finish operation and stop" and "To old SINTRAN version".
 
 ## Hash note
 

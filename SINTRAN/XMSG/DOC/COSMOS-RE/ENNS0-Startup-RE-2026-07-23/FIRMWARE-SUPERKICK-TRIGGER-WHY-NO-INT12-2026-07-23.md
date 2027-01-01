@@ -205,7 +205,7 @@ doorbell-delivery gap), NOT (ii) firmware parked, NOT (iii) protocol mismatch. E
 superkick producer + ring are byte-verified correct and consistent with PDRIV; the only thing
 absent is the *inbound stimulus* to the firmware. This aligns with the two prior emulator
 defects already on record for exactly this ND->68K path:
-- `ND_EthernetII_RE-SESSION-HANDOFF-2026-07-08.md` lead A4: control bit 2 (ND interrupt) must
+- Control bit 2 (ND interrupt) must
   drive **GPIP I6 as a LEVEL** (`memoryMap.MFP.GPIO_6 = !ND_interrupt;`, ~line 1328 in
   `NDBusEthernetII.cs`); the old rising-edge code left I6 stuck and swallowed subsequent ND
   kicks after the first OPCOM wake.
@@ -217,7 +217,7 @@ Both show the ND->68K control path in the emulator has been unreliable in precis
 this deadlock needs. **The fix is on the emulator's ND->68K doorbell path**: ensure that when
 ENNS0/XMSG rings `T:=HDEV+3; *IOXT` with the **PWCR.BNDC** bit set (PIKIC 115227B) - and the
 OPCOM bit (control bit 3, ~line 1349) - the write handler in `NDBusEthernetII.cs` delivers a
-real interrupt edge to the 68K (GPIP I6 level via A4, and/or the OPCOM latch 0xEF0020) so the
+real interrupt edge to the 68K (GPIP I6 level, and/or the OPCOM latch 0xEF0020) so the
 firmware wakes, runs its message layer, and reaches 0xEAA6 to enqueue the RTWAK + SCIP. The
 exact doorbell path to instrument/repair is the CONTROL-register write handler (`HDEV+3` /
 PWCR): CONTROL bit 2 -> GPIP I6 (~line 1328) and OPCOM bit 3 (~line 1349).

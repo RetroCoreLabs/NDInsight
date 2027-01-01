@@ -1962,8 +1962,7 @@ on the disk is used as 'optical disk control record'" (test program addendum 199
 - One NDInsight document, `SINTRAN/Devices/SCSI/SCSI-Optical-Commands-Addendum.md`
   line 495, lists "0x01: CD-ROM". That is generic SCSI-2 density text. It does
   not come from the ND source, so it is not evidence.
-- Another, `tools/sintran-segment-carver/RE-MASTER-PLAN.md` line 135, calls OPDI
-  "optical/CD-ROM". That is wrong: OPDI is the WORM driver.
+- OPDI is the WORM driver, not an "optical/CD-ROM" driver.
 
 ---
 

@@ -8,7 +8,7 @@ rediscovering a fault/restart contract that a carve answer had recorded weeks
 earlier, because the question was not searchable. **Search this file before
 deriving anything.**
 
-37 answered questions.
+31 answered questions.
 
 | The question it settles | Answer file |
 |---|---|
@@ -38,12 +38,6 @@ deriving anything.**
 | Carved-L07 Answers: Device-0 / Command Buffer / MON 1B (Q1-Q3) | `CARVE-ANSWERS-Q1-Q3-DEVICE0-CMDBUF.md` |
 | Carved-L07 Answers: Q4 (MON 143B RSIO) and Q5 (MON 71B DESCF) | `CARVE-ANSWERS-Q4-Q5-RSIO-DESCF.md` |
 | CARVE: Who posts the MSWIN (reason-5) swapper message with an empty body? | `CARVE-MSWIN-MESSAGE-SENDER-2026-07-21.md` |
-| CARVE REQUEST (REFINED) - ND Linker LOAD "52": B004AFBE is the WRONG site | `CARVE-REQUEST-LINKER-LOAD-ERROR52-REFINED.md` |
-| CARVE REQUEST (V3) - LOAD "52" pinned dynamically to 0x9016 @ B0035291 (a RANGE check) | `CARVE-REQUEST-LINKER-LOAD-ERROR52-V3.md` |
-| CARVE REQUEST (V4) - LOAD 0x9016: the 70-vs-64 range check is INPUT-INDEPENDENT | `CARVE-REQUEST-LINKER-LOAD-ERROR52-V4.md` |
-| CARVE REQUEST - ND Linker LOAD command errors 52 BEFORE opening the NRF | `CARVE-REQUEST-LINKER-LOAD-ERROR52.md` |
-| CARVE REQUEST - MON 50B OPEN quoted-vs-unquoted file-name semantics | `CARVE-REQUEST-OPEN-QUOTED-FILENAME.md` |
-| CARVE REQUEST — Q-OCT-22: the ND-100 code that patches control-store page 0 | `CARVE-REQUEST-Q-OCT-22-CS-PAGE0-PATCHER-2026-07-20.md` |
 | CARVE: Operator RUN -> swapper gets real work -> domain runs (the road to NLL:) (2026-07-20) | `CARVE-RUN-TO-WORK-POSTING-CHAIN-2026-07-20.md` |
 | CARVE: 030-S3SM5 band 0xD000..0xDAD3 ("Loading Swapper" spin) - what it really polls | `CARVE-S3SM5-CSLOAD-VERIFY-LOOP-2026-07-21.md` |
 | CARVE: S3SM5 stamps MICFU:=3SWMESS + SWFUN and fills the swapper-message body | `CARVE-S3SM5-MSWIN-STAMP-AND-FILL-2026-07-21.md` |

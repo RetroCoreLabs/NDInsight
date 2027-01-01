@@ -1,6 +1,6 @@
-# PROMAN AUTO-RUN RECON (S0-4, SIN-F9) - 2026-07-20
+# PROMAN AUTO-RUN RECON - 2026-07-20
 
-Question (SIN-F9, was [UNVERIFIED]): does THIS SINTRAN L07 image auto-run PROMAN
+Question (was [UNVERIFIED]): does THIS SINTRAN L07 image auto-run PROMAN
 (the ND-100 RT program that boots DOMINO controllers over the octobus) when a
 DOMINO device is generated/configured - i.e. would an emulated SCSI DIOC station
 at 10B-13B receive EchoTest/IdentY/SetBxP/BxDoLd/RegMod/Go-On boot-protocol

@@ -24,7 +24,6 @@ reconstructed byte-for-byte from a captured RetroCore trace.
   `SCSIHDDMicropolis.cs`.
 - **Related repo docs (relative links):** [nd-scsi-3201.md](nd-scsi-3201.md) (register docs),
   [scsi-transfer-status.md](scsi-transfer-status.md) (RSTAU gate),
-  [SCSI-TRACE-HOWTO.md](SCSI-TRACE-HOWTO.md) (what a healthy transaction looks like),
   [SCSI-ENTER-DIRECTORY-COMPLETE.md](SCSI-ENTER-DIRECTORY-COMPLETE.md) (the cause, found later),
   [scsi-open-last-block-read.md](scsi-open-last-block-read.md),
   [scsi-mount-geometry.md](../../Filesystem/code-logic/scsi-mount-geometry.md).

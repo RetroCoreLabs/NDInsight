@@ -19,7 +19,6 @@ is included as the worked example.
 | **[EXTRACTING-SEGMENTS.md](EXTRACTING-SEGMENTS.md)** | The full procedure: page/carve model, fact sources, `reconcile.py` -> `carve.py` pipeline, loading each segment into Ghidra, `nd100-dis` byte order. **Read this first.** |
 | **[EXTRACTING-RESIDENT-CODE.md](EXTRACTING-RESIDENT-CODE.md)** | The memory-**resident** code/data the carver skips: resident common code/data, RT-loader area, level-14 MON dispatch, and why the resident data cells are runtime-only. |
 | **[versions/L-VSX-500/re/README.md](versions/L-VSX-500/re/README.md)** | The L07 reverse-engineering tree: monitor-call analysis (incl. the full MON 60B / N500M carve) and the byte-verified ND-500 system-monitor carve (the ND-100 <-> ND-500 interface, end to end). |
-| [versions/L-VSX-500/re/HANDOFF-fold-live-capture.md](versions/L-VSX-500/re/HANDOFF-fold-live-capture.md) | Open RE task: capture the password fold live via DAP (the fold's runtime values are not in any static carve). |
 
 ## The pipeline in one line
 
@@ -57,7 +56,6 @@ Mind that on K packs the save segments 52-60 and 63 are in "segment file 4" =
 | `reconcile.py` | merge live `LIST-SEGMENT` + manual + memory Segment Table into `segment-facts.json` |
 | `carve.py` | carve one big-endian `.bin` per segment from the extracted SEGFIL0 (`SECTOR=2048`) |
 | `ghidra_scripts/LoadSintranSegments.py` | Ghidra label-import helper |
-| `ghidra-tasks/` | self-contained Ghidra RE task handoffs (password/login, MON dispatch, ND-500 monitor, filesystem) |
 | `versions/<VER>/inputs/` | per-version inputs (listings + segment-table dump) |
 | `versions/<VER>/segment-facts.json` | canonical reconciled facts |
 | `versions/<VER>/segments/` | carved `.bin` + `manifest.json` + per-version catalog |

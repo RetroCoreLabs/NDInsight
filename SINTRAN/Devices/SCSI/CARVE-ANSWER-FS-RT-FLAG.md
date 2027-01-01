@@ -1,6 +1,5 @@
 # CARVE ANSWER: the "work-in-progress" flag of the looping RT program
 
-Answers to [QUESTION-FOR-CARVER-FS-RT-FLAG.md](QUESTION-FOR-CARVER-FS-RT-FLAG.md).
 SINTRAN III L07 static carve, L-VSX-500 segment set. Every claim is tagged:
 
 - [V] = VERIFIED from carved bytes (word values reproduced from the segment files;
