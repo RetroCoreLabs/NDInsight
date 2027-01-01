@@ -1940,8 +1940,6 @@ RESULT: Both CPUs access SAME physical RAM location in MPM5!
 4. **Arbitration**: If simultaneous access, MPM hardware handles arbitration
 5. **Data width**: ND-100 accesses 16 bits, ND-500 accesses 32 bits at a time
 
-**Reference emulator code:** See `SINTRAN/Emulator/ND500-EMULATION-COMPLETE.cs`
-
 ---
 
 ## 13. Useful Comments from NPL Source Code

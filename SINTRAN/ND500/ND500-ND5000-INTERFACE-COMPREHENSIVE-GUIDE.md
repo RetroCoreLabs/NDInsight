@@ -1825,4 +1825,4 @@ All information in this document is verified from:
 **Parent:** [README.md](README.md) - ND-500 Documentation
 **Related:** [ND5000-SAMSON-ARCHITECTURE.md](ND5000-SAMSON-ARCHITECTURE.md) - SAMSON details
 **Related:** [ND500-IF-USAGE-DEEP-ANALYSIS.md](ND500-IF-USAGE-DEEP-ANALYSIS.md) - DMA interface details
-**Emulator:** [../Emulator/ND500-EMULATION-COMPLETE.cs](../Emulator/ND500-EMULATION-COMPLETE.cs) - C# implementation
+**Checked registers and TAG codes:** [ND500-BUS-INTERFACE-REFERENCE.md](ND500-BUS-INTERFACE-REFERENCE.md)

@@ -2417,7 +2417,6 @@ implement to actually run/connect the ND-500 CPU.
 | File | Status |
 |---|---|
 | `..\Emulator\ND500-MESSAGE-STRUCTURE-VERIFIED.md` | **MISNAMED** — content disclaims everything the name implies |
-| `..\Emulator\ND500-EMULATION-COMPLETE.cs` · `Interface3022-5015.cs` · `ND100-Interrupt-Level-12-Handler.cs` · `ND500-SEGMENT31-TRAP-HANDLER.cs` | emulator code — audit against Phase 1 output |
 | `..\Emulator\ND500-MESSAGE-STRUCTURE-VERIFIED.md`, `ND500-ENTB-IMPLEMENTATION-GUIDE.md`, `ND100Bridge.md`, `KERNEL-ACCESS-EMULATOR.md`, `MONITOR-CALL-DEBUGGING-GUIDE.md` | integration docs — re-verify |
 | RetroCore `NDBusND500IF.cs` | fabricated TAG protocol **PURGED 2026-07-16** (Phase 1 de-fabrication); now carries the carve-verified register/TAG/CS/mailbox model, live-validated |
 

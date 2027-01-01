@@ -393,7 +393,6 @@ string json = debug.ExportToJson();
 7. ✅ `KERNEL/10-ND500-STANDALONE-EMULATOR.md` - **Standalone ND-500 without ND-100**
 8. ✅ `KERNEL/11-RT-SEGMENTS-AND-SEGFIL.md` - **RT segments, SEGFIL, MEMORY/SAVE/HENT, RTCOMMON**
 9. ✅ `KERNEL/12-ND500-DOMAIN-SETUP-AND-MEMORY-MAPPING.md` - **How SINTRAN sets up ND-500 domains** ⭐⭐⭐ NEW!
-10. ✅ `KERNEL/ND500-EMULATION-COMPLETE.cs` - **Complete C# implementation** ⭐⭐⭐ NEW!
 11. ✅ `KERNEL/KERNEL-ACCESS-EMULATOR.md` - Updated with new sections
 12. ✅ `KERNEL/README-NEW-DOCUMENTATION.md` - This summary
 
@@ -1020,11 +1019,10 @@ Offset  Field          Size    Purpose
 
 ---
 
-## 10. Complete C# Implementation ⭐⭐⭐ NEW!
+## 10. An early C# sketch
 
-### File: `ND500-EMULATION-COMPLETE.cs` ✅ Created
-
-**Production-ready C# code to integrate with your existing `NDBusND500IF.cs`.**
+A first idea for an emulator, not a description of the hardware. The real registers, TAG codes and messages are in
+[ND500-BUS-INTERFACE-REFERENCE.md](../ND500/ND500-BUS-INTERFACE-REFERENCE.md).
 
 ### 10.1 Classes Provided
 
@@ -1273,8 +1271,7 @@ ND-100 Side         ND-500 Side
 - Read `12-ND500-DOMAIN-SETUP-AND-MEMORY-MAPPING.md` for theory
 
 **For Implementation:**
-- Copy `ND500-EMULATION-COMPLETE.cs` to your project
-- Follow 5 steps in section 11
+- Start from [ND500-BUS-INTERFACE-REFERENCE.md](../ND500/ND500-BUS-INTERFACE-REFERENCE.md)
 - Extend `NDBusND500IF.cs` with new fields and methods
 - Test with provided test cases
 

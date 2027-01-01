@@ -312,7 +312,6 @@ Located in [Emulator/](Emulator/) folder:
 | Document | Purpose |
 |----------|---------|
 | KERNEL-ACCESS-EMULATOR.md | Read SINTRAN kernel structures from C# |
-| ND500-EMULATION-COMPLETE.cs | Early C# sketch of an ND-500 interface, not the real TAG codes |
 | ND500-MESSAGE-STRUCTURE-VERIFIED.md | Verified message structure |
 
 ---

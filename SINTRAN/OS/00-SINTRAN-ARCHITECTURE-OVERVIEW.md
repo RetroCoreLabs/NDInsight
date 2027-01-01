@@ -887,7 +887,6 @@ This overview document provides the foundation. Detailed information is in these
 | Document | Focus | Location |
 |----------|-------|----------|
 | [KERNEL-ACCESS-EMULATOR.md](../Emulator/KERNEL-ACCESS-EMULATOR.md) | C# code for reading SINTRAN kernel structures | `SINTRAN/Emulator/` |
-| [ND500-EMULATION-COMPLETE.cs](../Emulator/ND500-EMULATION-COMPLETE.cs) | Complete C# ND-500 emulation code | `SINTRAN/Emulator/` |
 | [ND500-MESSAGE-STRUCTURE-VERIFIED.md](../Emulator/ND500-MESSAGE-STRUCTURE-VERIFIED.md) | Verified message structure from NPL source | `SINTRAN/Emulator/` |
 
 ### Summary Documents

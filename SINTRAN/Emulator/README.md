@@ -22,11 +22,10 @@ These documents bridge the gap between theoretical OS architecture (in `SINTRAN/
 | Document | Lines | Description |
 |----------|-------|-------------|
 | [KERNEL-ACCESS-EMULATOR.md](KERNEL-ACCESS-EMULATOR.md) | 2767 | Complete C# implementation for reading SINTRAN III kernel data structures |
-| [ND500-EMULATION-COMPLETE.cs](ND500-EMULATION-COMPLETE.cs) | 677 | Early C# sketch of multiport memory and message passing. Its 5015 operation codes do not match the real hardware |
 | [ND500-MESSAGE-STRUCTURE-VERIFIED.md](ND500-MESSAGE-STRUCTURE-VERIFIED.md) | 236 | Verified ND-500 message buffer structure from NPL source analysis |
 | [ND100Bridge.md](ND100Bridge.md) | 1180 | **NEW** RIOM instruction and ND-100/ND-500 memory bridge architecture |
 
-**Total:** 4 documents, ~4,860 lines
+**Total:** 3 documents, ~4,180 lines
 
 ---
 
@@ -52,17 +51,6 @@ Start with **KERNEL-ACCESS-EMULATOR.md** to:
 Start with [ND500-BUS-INTERFACE-REFERENCE.md](../ND500/ND500-BUS-INTERFACE-REFERENCE.md):
 it gives the registers, the TAG codes and the message format, with the evidence for each.
 
-Do not copy the C# files in this folder as a description of the hardware. They are an early sketch. In
-`ND500-EMULATION-COMPLETE.cs` the operation codes 1 to 5 mean "read memory, write memory, read message, write
-message, interrupt ND-100"; on the real interface codes 1 to 3 are write MAR, read STATUS and write STATUS, and
-monitor calls travel in messages in the shared memory.
-
-**Classes in the sketch:**
-- `MultiportMemory` - Thread-safe shared memory
-- `ND5015Controller` - ND-500 side hardware
-- `ND500ProcessDescriptor` - Process/domain descriptor
-- `ND500MessageBuffer` - Message structure
-
 ---
 
 ## Document Relationships
@@ -81,13 +69,6 @@ monitor calls travel in messages in the shared memory.
 │ - 02-QUEUE-STRUCTURES-DETAILED.md               │
 │ - 17-SCHEDULER-AND-PRIORITIES.md                │
 │ - 18-DEVICE-DRIVER-FRAMEWORK.md                 │
-└─────────────────────────────────────────────────┘
-
-┌─────────────────────────────────────────────────┐
-│ ND500-EMULATION-COMPLETE.cs                     │
-│ - MultiportMemory class (5MPM)                  │
-│ - ND5015Controller class                        │
-│ - Message/process descriptor classes            │
 └─────────────────────────────────────────────────┘
 ```
 
@@ -307,5 +288,5 @@ public ushort ReadWord(uint offset) {
 ---
 
 **Last Updated:** October 17, 2025  
-**Status:** The kernel access guide is C# example code; the ND-500 C# files are a sketch, see above
+**Status:** The kernel access guide is C# example code
 

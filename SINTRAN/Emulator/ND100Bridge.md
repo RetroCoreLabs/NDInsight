@@ -21,8 +21,8 @@ This document describes the **RIOM (Read I/O processor Memory)** instruction and
 - [Memory Map Reference](../OS/19-MEMORY-MAP-REFERENCE.md) - ND-100 physical memory layout
 - [MPM5 Technical Description](../../Reference-Manuals/ND-10.004.01%20MPM%205%20Technical%20Description.md) - BASE register translation
 
-**Emulator Implementation:**
-- [ND500-EMULATION-COMPLETE.cs](ND500-EMULATION-COMPLETE.cs) - C# multiport memory implementation
+**The checked interface:**
+- [ND500-BUS-INTERFACE-REFERENCE.md](../ND500/ND500-BUS-INTERFACE-REFERENCE.md) - registers, TAG codes and messages
 
 ---
 
@@ -597,7 +597,6 @@ ND-100 Physical Memory → ND-500 Logical Memory (via DMA)
 
 ```c
 // RIOM instruction implementation for ND-500 emulator
-// Source: Based on ND500-EMULATION-COMPLETE.cs design
 
 typedef struct {
     uint32_t nd100_physical_addr;  // 24-bit ND-100 physical address
@@ -627,7 +626,6 @@ int execute_RIOM(RIOM_Params* params,
     uint8_t* dst = (uint8_t*)nd500_memory + params->nd500_logical_addr;
 
     // Big-endian copy (both CPUs use big-endian, no byte swapping needed)
-    // Source: ND500-EMULATION-COMPLETE.cs lines 68-69
     memcpy(dst, src, byte_count);
 
     return 0;
@@ -706,11 +704,8 @@ graph TD
 
 ### C Implementation: 5MPM Read/Write
 
-From [ND500-EMULATION-COMPLETE.cs](ND500-EMULATION-COMPLETE.cs) lines 68-69, 139-180:
-
 ```c
 // 5MPM access from ND-500 perspective
-// Source: ND500-EMULATION-COMPLETE.cs
 
 typedef struct {
     uint8_t* physical_ram;  // Actual MPM5 RAM
@@ -940,7 +935,7 @@ NO_MESSAGE:
 
 ### 5015 Controller (ND-500 Side)
 
-From [ND500-EMULATION-COMPLETE.cs](ND500-EMULATION-COMPLETE.cs) lines 390-489:
+From an early C# sketch of an emulator, not from the hardware. The real registers, with their evidence, are in [ND500-BUS-INTERFACE-REFERENCE.md](../ND500/ND500-BUS-INTERFACE-REFERENCE.md).
 
 **Register Map:**
 
@@ -956,8 +951,6 @@ From [ND500-EMULATION-COMPLETE.cs](ND500-EMULATION-COMPLETE.cs) lines 390-489:
 | 0x07 | **UNLC5** | Write | Unlock interface |
 
 **Control Register (LCON5) Bits:**
-
-From [ND500-EMULATION-COMPLETE.cs](ND500-EMULATION-COMPLETE.cs) lines 464-489:
 
 | Bit | Mask | Purpose |
 |-----|------|---------|
@@ -1033,7 +1026,7 @@ ACT50:  5MBBANK; T:=HDEV+LMAR5; *IOXT          % Step 1: Load MAR register
 
 **ND-500 triggers Level 12 interrupt on ND-100**
 
-From [ND100-Interrupt-Level-12-Handler.cs](ND100-Interrupt-Level-12-Handler.cs) (5015 controller triggers this):
+An example of a handler in an emulator, not SINTRAN code:
 
 ```c
 // ND-100 Level 12 interrupt handler
@@ -1089,8 +1082,6 @@ sequenceDiagram
 ---
 
 ## Byte Order and Data Alignment
-
-From [ND500-EMULATION-COMPLETE.cs](ND500-EMULATION-COMPLETE.cs) lines 68-69:
 
 **Both ND-100 and ND-500 use BIG-ENDIAN byte order:**
 
@@ -1201,7 +1192,6 @@ When implementing ND-100 bridge access in a ND-500 emulator:
 
 ### Related Emulator Documentation
 
-- [ND500-EMULATION-COMPLETE.cs](ND500-EMULATION-COMPLETE.cs) - C# multiport memory implementation
 - [KERNEL-ACCESS-EMULATOR.md](KERNEL-ACCESS-EMULATOR.md) - Reading SINTRAN kernel structures
 
 ---
