@@ -186,14 +186,8 @@ Totals: 1+8+1+1+1+3 = **15 sites**, matching the 15 `MON 377B` traps exactly.
 fatal path at line 520 with arg2 = 0x23E9C (the error slot written by `w1 =: $1000437234` at
 line 497).
 
-**The sub-function VALUES 1, 2, 4, 5, 6 are UNKNOWN by name.** They are the parameters
-`SWPDECODER` decodes on the ND-100 side; nothing in the two swapper files names them, and no
-symbol of magnitude 1..6 can be trusted (2628 distinct values over 7157 symbols). What is
-established from the bytes is only their *shape*: function 2 is the heavy one (8 sites, 7
-parameters, a fixed 0x14CF8 parameter buffer), functions 1/4/5 carry the message-control block
-words (0x240B0/0x240B4), and function 6 carries a small flag word. Experiment to name them:
-run the ND-100 side (`5P-P2-MON60.NPL` / the `SWMC` and `N5SWAP` paths) while the swapper
-issues each and record which SINTRAN entry each value reaches.
+**The sub-function values have names in the NPL source.** `SWPDECODER` (`MP-P2-N500.NPL:913-919`) jumps on them: 1 `LNEWSWAP`, 2 `LSWPAGE`, 3 `LPRSUSPEND`, 4 `LALLOPAGE`, 5 `LDATREADY`, 6 `LCLTSB`; 0 and everything above 6 go to `ESWPFATAL`. Function 2 is the one most used (8 sites, 7
+parameters, a fixed `0x14CF8` parameter buffer), functions 1, 4 and 5 carry the message-control words (`0x240B0`/`0x240B4`), and function 6 a flag word.
 
 ### 3.2 The `$1000225xxx` operands that are NOT selectors (the brief's red herrings)
 
@@ -242,13 +236,7 @@ The third `RIOM` is the message-intake path and ties the message-control block t
 | **0x0802403C+** | 1000440074+ | halfword count, indexed per command (29-entry table) | `h riom` operand 3 |
 | 0x080240B8 | 1000440270 | message function code | `w1 := $1000440270; jumpg $1000460630+` (lines 10599-10600) |
 
-> **CORRECTION 2026-07-25** - this row previously read `0x0802408C+`. That was an arithmetic slip:
-> `0o1000440074` = **`0x0802403C`**, not `0x0802408C`. Verify: `0x2403C` = 147516 decimal =
-> `0o440074`. The wrong address was inherited by a diagnostic run, which read a count from the
-> wrong table and reported "8 halfwords". Measured against the CORRECT base, the table (32-bit
-> entries) reads `[0]=13 [1]=10 [2]=15 [3]=138 [4]=9 [5]=70 ...`, and message function code 5
-> selects **15 halfwords**. Observed live in
-> `RealSwapper_ServiceMon377BAnnounce_HowFarThen` (RetroCore `CPU.ND5000` tests).
+The table holds 32-bit words: `[0]=13 [1]=10 [2]=15 [3]=138 [4]=9 [5]=70 ...`. Message function 5 gives 70 half words (140 bytes).
 
 So the swapper reads its request out of ND-100 private memory by DMA, into its own D-space
 buffer at 0x240BC, and reads the function code at 0x240B8. This **corrects** the older prior-art
@@ -376,7 +364,7 @@ void swapper_main(void)
         /* 1. INTAKE: pull the request message out of ND-100 private memory by DMA */
         h_riom(/*nd100*/ dseg_w[0x240B4],              /* line 10577 */
                /*buf*/   dseg_w[0x240BC],
-               /*count*/ count_table[0x2408C + idx]);
+               /*count*/ count_table[0x2403C + 4*idx]);
 
         /* 2. DISPATCH on the swapper's own function code (0..28) */
         uint32_t fn = dseg_w[0x240B8];                 /* line 10599 */
@@ -569,7 +557,7 @@ sequenceDiagram
 ```mermaid
 flowchart TD
     M["ND-100 posts message<br/>(MON 60 076B TOSWP -> mailbox)"]:::green
-    R["h riom [0x240B4] -> buffer [0x240BC]<br/>count from 29-entry table @ 0x2408C"]:::darkteal
+    R["h riom [0x240B4] -> buffer [0x240BC]<br/>count from 29-entry table @ 0x2403C"]:::darkteal
     F["read function code [0x240B8]"]:::teal
     B{"[0x240B8] > 0o34 ?"}:::orange
     J["jumpg table @ 0x26198<br/>(29 handlers, PSEG 0x836C..0x86E2)"]:::purple

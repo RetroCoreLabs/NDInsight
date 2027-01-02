@@ -1,10 +1,7 @@
-# Carve — ACCP E2-P1: all 46 dispatcher arms mapped to command bytes (2026-08-08)
+# ACCP firmware: the address and the command byte of all 46 octobus commands
 
-**Full path:** `SINTRAN\ND5000\CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md`
-**WSL path:** `SINTRAN/ND5000/CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md`
-**Reads with:** `CARVE-ANSWER-OCTOBUS-ACCP-COMMAND-DISPATCH-AND-RTEST-2026-08-02.md` (the 46 arm
-addresses and the three-way confirmation), `HANDOFF-ACCP-E2-PRIORITY-PLAN-2026-08-04.md` (removed 2026-12-12, in git history) (why this
-was P1).
+Where the ACCP firmware `octo.bin` tests each octobus command code. What each command is and does is in
+[ACCP-OCTOBUS-COMMAND-TABLE-2026-08-02.md](ACCP-OCTOBUS-COMMAND-TABLE-2026-08-02.md).
 
 ## Method — verified, not assumed
 

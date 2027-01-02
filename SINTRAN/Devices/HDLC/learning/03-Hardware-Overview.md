@@ -162,7 +162,7 @@ public void HandleX21Status(ReceiverStatusBits rrts)
 | **BLDON** | 000010 | 0x0008 | 0000000000001000 | 3 | Block Done Flag |
 | **ERB** | 001000 | 0x0200 | 0000001000000000 | 9 | Error Block Indicator |
 | **EUND** | 000102 | 0x0042 | 0000000001000010 | 1,6 | Underrun Error Code |
-| **FSERM** | 002003 | 0x1003 | 0001000000000011 | 10,0-1 | Single Frame Transmission |
+| **FSERM** | 002003 | 0x0403 | 0000010000000011 | 10,0-1 | Single Frame Transmission |
 
 ### DMA Command Values
 
@@ -325,4 +325,3 @@ T:=HDEV+WTTC    % Set T register to register address
 **Document Version**: 2.0 (Consolidated)  
 **Last Updated**: 2025-10-17  
 **Source Files**: HDLC_Hardware_Specification_Analysis.md, SINT RAN_COM5025_Interface_Deep_Analysis.md, X21_Bits_Detailed_Analysis.md, HDLC_Constants_Analysis.md, Critical_Bit_Usage_Analysis.md
-

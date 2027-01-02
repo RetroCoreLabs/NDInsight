@@ -4,10 +4,10 @@ What error 243B ("APPROACHING END OF ACCOUNTING FILE") means when a SCSI disc is
 the mount reads page 0, and which sizes the disc has to report. For SINTRAN III VSX/500 L07. The whole mount, step by step:
 [SCSI-ENTER-DIRECTORY-COMPLETE.md](../Devices/SCSI/SCSI-ENTER-DIRECTORY-COMPLETE.md) and [`code-logic/enter-directory.md`](code-logic/enter-directory.md).
 
-**In short:** the mount divides the disc size with the `RDIV` instruction. The quotient can be larger than a signed 16-bit number, and
-SINTRAN uses it all the same. If it comes out as 0 the mount stops with 243B before it reads page 0. So on an emulator whose `RDIV`
-leaves A and D alone on overflow, `@ENTER-DIRECTORY ,,DISC-SCSI-1,0` fails with the text about the accounting file, although accounting has nothing to
-do with it.
+**In short:** the mount divides the disc size with the `RDIV` instruction. The quotient can be larger than 32767, which is a valid
+result for `RDIV`. If it comes out as 0 the mount stops with 243B before it reads page 0. So on an emulator whose `RDIV`
+takes a quotient above 32767 as an overflow and writes nothing, `@ENTER-DIRECTORY ,,DISC-SCSI-1,0` fails with the text about the accounting file, although accounting has nothing to
+do with it. The microcode of `RDIV` is in [scsi-control-record-and-mount-math.md](../Devices/SCSI/scsi-control-record-and-mount-math.md) section 5.
 
 All numbers octal unless marked. Grading: **VERIFIED** = kernel/source/disk bytes
 prove it; **INFERRED** = strong reasoning, not byte-proven; **OPEN** = not known.
@@ -38,7 +38,7 @@ factor and stops with 243B if the quotient is 0:
 037460  004413   STA ,B 13
 037461  044420   LDA ,B 20
 037462  144015   SWAP SD DA
-037463  141660   RDIV ST            ; this one overflows on a large disc
+037463  141660   RDIV ST            ; quotient above 32767 on a large disc
 037464  004414   STA ,B 14
 037465  024413   LDD ,B 13
 037466  131405   JAF 5              ; -> 037473, go on

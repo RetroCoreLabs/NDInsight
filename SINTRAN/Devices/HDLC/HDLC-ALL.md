@@ -727,7 +727,7 @@ public void HandleX21Status(ReceiverStatusBits rrts)
 | **BLDON** | 000010 | 0x0008 | 0000000000001000 | 3 | Block Done Flag |
 | **ERB** | 001000 | 0x0200 | 0000001000000000 | 9 | Error Block Indicator |
 | **EUND** | 000102 | 0x0042 | 0000000001000010 | 1,6 | Underrun Error Code |
-| **FSERM** | 002003 | 0x1003 | 0001000000000011 | 10,0-1 | Single Frame Transmission |
+| **FSERM** | 002003 | 0x0403 | 0000010000000011 | 10,0-1 | Single Frame Transmission |
 
 ### DMA Command Values
 
@@ -912,8 +912,7 @@ The LKEY field (16 bits) in DMA descriptors controls both buffer status and COM5
 
 ```
 Bits 15-11: Extended control/reserved
-Bit  10:    Legal Key flag (must be 1 for valid descriptor)
-Bits 9-8:   Block status (Empty/Full/ToTransmit/Transmitted)
+Bits 10-8:  Key: block status (Empty/Full/ToTransmit/Transmitted/New list)
 Bits 7-0:   COM5025 register value (direct chip control)
 ```
 
@@ -921,11 +920,14 @@ Bits 7-0:   COM5025 register value (direct chip control)
 
 | Bits | Octal | Hex | Status | Usage |
 |:----:|:-----:|:---:|:-------|:------|
-| 010 | 1000 | 0x0400 | **Empty Receiver Block** | Available for incoming data |
-| 011 | 1400 | 0x0600 | **Full Receiver Block** | Contains received data |
-| 100 | 2000 | 0x0800 | **Block to Transmit** | Ready for transmission |
-| 101 | 2400 | 0x0A00 | **Transmitted Block** | Transmission complete |
-| 110 | 3000 | 0x0C00 | **New List Pointer** | Chain to next list |
+| 010 | 1000 | 0x0200 | **Empty Receiver Block** | Available for incoming data |
+| 011 | 1400 | 0x0300 | **Full Receiver Block** | Contains received data |
+| 100 | 2000 | 0x0400 | **Block to Transmit** | Ready for transmission |
+| 101 | 2400 | 0x0500 | **Transmitted Block** | Transmission complete |
+| 110 | 3000 | 0x0600 | **New List Pointer** | Chain to next list |
+
+Legal keys for the receiver are 1000 and 3000, for the transmitter 2000 and 3000. All other values mean "list empty" (ND-12.018.01, appendix "HDLC DMA list structure").
+Bit 8 is set by the DMA part when it is done with the block (`XBLDN`).
 
 ### COM5025 Control Bits (Bits 7-0)
 
@@ -940,20 +942,18 @@ Bits 7-0:   COM5025 register value (direct chip control)
 
 ### Single Frame Transmission
 
-**FSERM = 0x1003** (002003 octal)
+**FSERM = 0x0403** (002003 octal)
 ```
-0001 0000 0000 0011
-││││ ││            └─ Bits 0-1: TSOM(1) + TEOM(1) = complete frame
-││││ └└─ Bits 8-9: 01 = Block to transmit
-│└└└─ Bit 10: 1 = Legal key
-└─ Bits 11-15: 0 = Standard control
+0000 0100 0000 0011
+Bits 0-1:  11  = TSOM + TEOM = complete frame
+Bits 10-8: 100 = block to transmit
 ```
 
 ### Multi-Block Frame Transmission
 
-**First Block**: 0x0801 - TSOM only  
-**Middle Blocks**: 0x0800 - No flags  
-**Last Block**: 0x0802 - TEOM only
+**First Block**: 0x0401 - TSOM only  
+**Middle Blocks**: 0x0400 - No flags  
+**Last Block**: 0x0402 - TEOM only
 
 ## DMA Operations
 
@@ -968,13 +968,13 @@ Bits 7-0:   COM5025 register value (direct chip control)
 
 ### Receive Sequence (XSSREC/XHRST)
 
-1. Allocate receive buffer list with LKEY = 0x0400 (empty)
+1. Allocate receive buffer list with LKEY = 0x0200 (empty)
 2. Write buffer address to WDMA
 3. Write DMA command 0x0201 to WDCR
 4. Enable receiver via WRTC (IOX+11)
 5. Wait for Level 13 interrupt
 6. Read RRTS to check reception status
-7. Process data from buffers marked full (0x0600)
+7. Process data from buffers marked full (0x0300)
 
 ---
 
@@ -1306,7 +1306,7 @@ FI
 XSSDATA:
     1. Check INTSTA == 2 (initialized)
     2. Set LISTP = LIINT (DMA list pointer)
-    3. Build DMA descriptor with LKEY = FSERM (0x1003)
+    3. Build DMA descriptor with LKEY = FSERM (0x0403)
     4. Calculate physical address of descriptor
     5. Write address to WDMA (IOX+15)
     6. Write DMA command 0x0400 to WDCR (IOX+17)
@@ -1366,7 +1366,7 @@ SINTRAN handles PAD connections through:
 | Constant | Value | Purpose |
 |----------|-------|---------|
 | **FLAG** | 0x7E | Frame delimiter |
-| **FSERM** | 0x1003 | Single frame LKEY (TSOM+TEOM) |
+| **FSERM** | 0x0403 | Single frame LKEY (TSOM+TEOM) |
 | **MAXRETRY** | 3-5 | Maximum transmission retries |
 
 ### Error Codes
@@ -23383,4 +23383,3 @@ This document represents the complete aggregation of SINTRAN HDLC analysis as of
 ---
 
 **END OF HDLC-ALL MASTER REFERENCE**
-

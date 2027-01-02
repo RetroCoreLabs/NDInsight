@@ -1,9 +1,8 @@
-# Carve — ACCP command 0x16 = CMDRW (026B) handler (2026-08-09)
+# ACCP command `0x16` = CMDRW (026B): read a control-store word
 
-**Full path:** `SINTRAN\ND5000\CARVE-ACCP-CMDRW-0x16-HANDLER-2026-08-09.md`
-**Scope:** E2-P2. Does NOT touch `ACCP-COMPLETE-REFERENCE.md`.
-**Reads with:** `CARVE-ACCP-CMDWW-0x14-HANDLER-2026-08-09.md` (the write twin),
-`CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md`.
+How the ACCP firmware (`Installation/Communication/OctobusAccp/eprom/octo.bin`, MC68000) carries out octobus command `0x16`, the command DCSD of ND-05.020.01 section 5.3.19.
+The command that writes is [`0x14`](CARVE-ACCP-CMDWW-0x14-HANDLER-2026-08-09.md). All commands:
+[CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md](CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md).
 
 ## Result
 
@@ -14,7 +13,7 @@ name-lock (contrast 0x15, whose write behavior did not match its `CMRWC`/read al
 It reads one 128-bit control-store word (8 halfwords) at a caller-supplied CS address and returns it
 + a checksum to the ND-100 — the read counterpart of `CMDWW`(0x14, the CS-staging write).
 
-## Evidence — the handler (octo.bin, Ghidra 2026-08-09)
+## The handler (octo.bin)
 
 Arm `0x519C` = `cmpi.b #0x16,D0` (matches the carve map). Body `0x51A4`–`0x52C1`, ends `bra.w 0x6878`:
 
@@ -63,11 +62,4 @@ Helper roles pinned by usage (this carve):
 - **[INFERRED]** the exact internals of `0x741E` (named here from its usage as the CS read); the
   precise meaning of the `0x1143AC` alt path (shared across 0x14/0x15/0x16).
 
-## Wrong turns — do not repeat
-
-- Same as 0x14: Ghidra ACTIVE program is a BRF, always pass `program_name: "octo.bin"`.
-- Do not confuse `0x69D0` (reply-word/data) with `0x6986` (reply-code/ack-nak) — different senders.
-
-## Open
-
-- 29 unnamed arms remain. Next in chain order: `0x17 @ 0x56BC`.
+`0x69D0` sends a reply word (data) and `0x6986` a reply code (ack or nak).

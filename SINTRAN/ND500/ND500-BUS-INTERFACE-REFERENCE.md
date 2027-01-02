@@ -196,25 +196,22 @@ Notes:
   that RMAR/LMAR/LCON (and LSTA) disappear when locked - the lock protects the
   address/control state of a running ND-500 operation from the ND-100.
 
-### 3.3 Registers SINTRAN never touches
+### 3.3 Registers that the driver does not touch
 
-A whole-tree grep of the SINTRAN NPL sources (dossier 2.2) proves the driver uses
-ONLY: RSTA5, LSTA5, LCON5, LMAR5, TERM5, SLOC5, UNLC5, RETG5.
+The level-12 driver of SINTRAN (`MP`, `XC`, `CC`, `RP`, `PH-P2-N500.NPL`) uses ONLY: RSTA5, LSTA5, LCON5, LMAR5, TERM5, SLOC5, UNLC5, RETG5.
 
-**Never issued by SINTRAN:** RMAR5 (read MAR), RCON5 (read CONTROL), MCLR5 (master
-clear), RTAG5/LTAG5 (TAG), RUPP5/LUPP5 and RLOW5/LLOW5 (DMA limits), CLKD5, 5MODE.
+**The system monitor does use more.** The segment `030-S3SM5`, which carries out the functions of MON 60B and is part of SINTRAN, also uses MCLR5, LTAG5 (write TAG), LLOW5 / WDAT and CLKD5. Seen in the code: LLOW5 at 051036-051040, LTAG5 at 051060-051063 and 051121-051124, CLKD5 at 051070-051072, MCLR5 at
+051103-051105. It uses them in test mode to read and write registers and memory of the ND-500 and to load the control store.
+
+Not seen in either: RMAR5 (read MAR), RCON5 (read CONTROL), RTAG5, RUPP5/LUPP5, 5MODE.
 
 Consequences:
 
-1. Any documentation or emulator behavior in which SINTRAN exchanges "TAG codes"
-   with the ND-500 is wrong. The TAG registers are real hardware (section 10) used
-   by the ND-500 microcode and by test/loader programs - not by the OS driver.
-2. SINTRAN never reads back MAR or CONTROL and never programs the DMA limit
-   registers. (The Loader Monitor / test programs do.)
-3. An emulator that only aims to run SINTRAN needs, at minimum, faithful RSTA5,
-   LSTA5, LCON5, LMAR5, TERM5, SLOC5, UNLC5 and RETG5 semantics - but the microcode
-   side (message DMA, answer writing, stop reasons) is what makes those registers
-   mean anything.
+1. The TAG registers are real hardware (section 10). SINTRAN does not use them to exchange "TAG codes" as messages with the ND-500.
+2. To run programs on the ND-500, the eight registers of the driver are enough, together with the microcode side (message DMA, answer writing, stop reasons).
+3. For the operator commands of the ND-500 monitor - version, examine, deposit, registers, control store - an emulator also needs MCLR5, LTAG5, the DATA registers (offsets 6, 7 and 13 in test mode) and CLKD5.
+
+More: [ND500-BUS-INTERFACE-VALIDATION.md](ND500-BUS-INTERFACE-VALIDATION.md).
 
 ---
 
@@ -636,7 +633,7 @@ ND-500 detected its own power problem; the stop bit gets set) vs bit 8 5POWOF
 
 The TAG registers are the **register-level control channel between the 3022 and the
 5015**, used by the ND-500 microcode, the microcode loader and the test programs.
-SINTRAN never uses them (section 3.3). They are NOT a message protocol and carry no
+The driver of SINTRAN never uses them (section 3.3). They are NOT a message protocol and carry no
 "monitor call" or "page fault" codes (dossier C6).
 
 ### 10.1 TAG-IN (ND-100 -> 5015, written via offset 11 WTAG)
@@ -709,15 +706,14 @@ re-activating (sections 5, 6.4).
 **User-side interface (from the shipped binary):** the ND-500/5000 Background
 Monitor (ND-500-MON-J04:PROG) never touches the 3022 registers itself - it reaches
 the resident driver exclusively through **MON 60B** with A = pointer to a parameter
-block; skip-return signals error; the returned status is stored at offset 6 of the
+block. Skip return (to P+2) is success, direct return (to P+1) is an error
+(`5OKRET`, 5P-P2-MON60.NPL @035744, does `MIN ZPREG`); the returned status is stored at offset 6 of the
 caller block. The resident handler source is 5P-P2-MON60.NPL, whose header
 (5P-P2-MON60.NPL:55-104) defines the full MON60 error-status symbol table (values
 2000B-2100B). Wait-and-retry statuses: ECSLOAD = 2032B "CONTROL STORE MUST BE
 LOADED" (5P-P2-MON60.NPL:66, matches the disassembly constant 0x041A exactly); the
-second retry constant is most plausibly PFECSLOAD = 2063B "LOAD CS. AFTER POWER
-FAIL" (5P-P2-MON60.NPL:91) but the disassembly recorded 0x080F (= 2063 DECIMAL) -
-a base-confusion discrepancy pending recheck (UNVERIFIED which reading is right;
-see the review note in [ND500-MON-RE-FINDINGS.md](ND500-MON-RE-FINDINGS.md)).
+second retry constant, at 146305, is 004017B = 0x080F. It is not known what it is;
+it is not PFECSLOAD (2063B = 0x0433) "LOAD CS. AFTER POWER FAIL" (5P-P2-MON60.NPL:91).
 Evidence: [ND500-MON-RE-FINDINGS.md](ND500-MON-RE-FINDINGS.md) sections 1-2.
 
 Deep dives (parameter passing, MON >255, response write-back):

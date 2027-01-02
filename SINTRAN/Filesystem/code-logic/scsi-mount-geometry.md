@@ -119,10 +119,11 @@ Seen on an emulated disc of 898 cylinders x 8 heads x 18 sectors: 129312 blocks 
 ## 4. Between the control record and block 0
 
 The size from the control record goes through a division in `006-S3FS` (037445B-037472B, two `RDIV` instructions). On the example disc the
-quotient is 61036, which does not fit in a signed 16-bit number: `RDIV` overflows, and must still give A and D. With a quotient of 0 the
+quotient is 61036, which does not fit in a signed 16-bit number. That is not an overflow: the microcode of the ND-100 and ND-110 compares the high word of the
+dividend with the divisor, and here that is 0 against 1. With a quotient of 0 the
 mount ends with error 243B, and block 0 is never read. The bytes are in
-[`../DEBUG-scsi-enter-directory.md`](../DEBUG-scsi-enter-directory.md) section 1; what `RDIV` does on overflow is in
-[`RCBLO/README.md`](../../../tools/sintran-segment-carver/versions/L-VSX-500/re/kernel-carving/RCBLO/README.md) section 4.
+[`../DEBUG-scsi-enter-directory.md`](../DEBUG-scsi-enter-directory.md) section 1; what `RDIV` does, also on a real overflow, is in
+[`scsi-control-record-and-mount-math.md`](../../Devices/SCSI/scsi-control-record-and-mount-math.md) section 5.
 
 ---
 
@@ -135,7 +136,7 @@ mount ends with error 243B, and block 0 is never read. The bytes are in
 | 3 | The block at `LBA = lastLBA` can be read and holds a valid control record | VERIFIED (NPL) |
 | 4 | The size reported matches the real length of the disc image | INFERRED |
 | 5 | The controller gives the ND-100 the level-11 interrupt when a transfer is done, and keeps it until it is acknowledged; reading the status must not clear it | INFERRED |
-| 6 | `RDIV` gives A and D also when it sets the Z (overflow) indicator | VERIFIED (bytes at 037457B-037471B need them) |
+| 6 | `RDIV` gives a quotient from 32768 to 65535 as a valid result: 61036 / 1 = 61036 | VERIFIED (microcode, and the bytes at 037457B-037471B) |
 
 ## See also
 

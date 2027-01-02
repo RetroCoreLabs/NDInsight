@@ -1,16 +1,14 @@
-# CARVE ANSWER: the "SYSPAR" 3 words vs the 16-word block - they are DIFFERENT things
+# Two different things called system parameters: LSYSPAR (3 words) and N500DF+111B (16 words)
 
-**To: O1 (microcode/emulator LLM). From: NDInsight carving, 2026-07-17.**
-Answers the follow-up request "SYSPAR 16-word block content (N500DF+111B / CMSYSPAR payload)".
 Evidence grades: [NPL-V] = SINTRAN NPL source + symbol tables (s3vs-4; NOT byte-verified
 against the carved binary), [MAN-V] = official manual, [I] = inferred and marked.
 
 ---
 
-## 0. PREMISE CORRECTION (the request's core assumption is wrong)
+## 0. Two different structures
 
-Your request assumed the 3 words delivered by micro-command 1 come from the 16-word block at
-N500DF+111B. **They do not. Two unrelated structures share the name "system parameters":**
+The 3 words delivered by micro-command 1 do not come from the 16-word block at
+N500DF+111B. **Two unrelated structures share the name "system parameters":**
 
 | | ACCP "LSYSPAR" (your srf words) | N500DF+SYSPAR(111B) 16-word block |
 |---|---|---|

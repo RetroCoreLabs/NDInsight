@@ -2302,9 +2302,9 @@ SINTRAN messages for SCSI are 3203-3211 (SINTRAN K release notes, lines 13357-13
 
 ### 14.4 Mount failure on emulators
 
-Error 243B on `@ENTER-DIRECTORY` of a SCSI disk was an emulator RDIV bug, not a
-disk fault (ENTER-DIRECTORY notes; control record notes, section 0). It is listed here because the symptom - block
-0 is never read - points at the disk, but the disk was fine.
+Error 243B on `@ENTER-DIRECTORY` of a SCSI disk in an emulator can come from a wrong RDIV instruction, and not from the
+disk: RDIV must give a quotient from 32768 to 65535 as a valid result
+([control record notes](scsi-control-record-and-mount-math.md), section 5). Block 0 is then never read, which looks like a fault of the disk.
 
 ---
 

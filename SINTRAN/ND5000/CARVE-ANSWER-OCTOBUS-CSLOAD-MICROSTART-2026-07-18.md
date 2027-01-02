@@ -1,10 +1,7 @@
-# Carve answer: ACCP control-store-load → microprogram-start protocol over the octobus (2026-07-18)
+# Loading the control store and starting the microprogram over the octobus
 
-**Full path:** `SINTRAN\ND5000\CARVE-ANSWER-OCTOBUS-CSLOAD-MICROSTART-2026-07-18.md`
-**Answers:** `nd5000uc:CARVER-REQUEST-OCTOBUS-CSLOAD-PARAMPTR-MICROSTART-2026-07-18.md`
-**Builds on (do not re-derive):**
-- `CARVE-ANSWER-OCTOBUS-CPU-PRESENCE-2026-07-18.md` (5ALIVE / CMSYSPAR ack)
-- `CARVE-ANSWER-OCTOBUS-ACCP-SELFTEST-CSLOAD-2026-07-18.md` (RTEST poll, terminate, CS-load family)
+What SINTRAN and the ND-500 monitor J04 send to the ACCP of an ND-5000 when they load the control store and start the microprogram, and what each answer must be.
+The frames are from SINTRAN running on the RetroCore emulator.
 
 **Evidence grade:** **[V]** byte/manual/symbol-cited · **[I]** inferred · **[OPEN]** not carved.
 
@@ -85,9 +82,10 @@ command name governs.
 | **CMSYSPAR / LSYSPAR** (§5.3.13) | 016B / 0x0E | CMSYS | 6 bytes sys-params (err St/OMD, host St/OMD, opt) | ack, none | — | [V] |
 | **LPARP** Load Parameter Pointer (§5.3.15) | 021B / 0x11 | CMLPA | **4-byte MFbus pointer** | ack, none | — | [V] |
 | **VPARP** Verify Parameter Pointer (§5.3.16) | 022B / 0x12 | CMVER | none (SINTRAN pre-writes a 32-bit word at pointer) | **ack + 4-byte test pattern (word read back from param area)** | −1 running, 1 no-pointer | [V] |
-| **LOCSD** Load CS Directly (§5.3.17) | [OPEN] | — | CS addr(2) + µinstr(16) + cksum addend(2) | ack, none | −1 running, 4 checksum | [V spec] |
-| **LOCSM** Load CS Via Memory (§5.3.18) | 052B / 0x2A (CMLDC/CMLDM cluster) [I] | CMLDC/CMLDM | none; block in MFbus mem (N, CS addr, N×128b, addend) | ack, none | −1 running, 1 no-pointer, 4 checksum | [I code] |
-| **STARTMIC** Start Microprogram (§5.3.23) | 033B / 0x1B | CMRUN | CS start address (2 bytes) | ack, none → **micro now RUNNING** | −1 running, 9 CS-not-init | [I strong] |
+| **LOCSD** Load CS Directly (§5.3.17) | 024B / 0x14 | CMDWW | CS addr(2) + µinstr(16) + cksum addend(2) | ack, none | −1 running, 4 checksum | [V] |
+| **LOCSM** Load CS Via Memory (§5.3.18) | 023B / 0x13 | CMWWC | none; block in MFbus mem (N, CS addr, N×128b, addend) | ack, none | −1 running, 1 no-pointer, 4 checksum | [V] |
+| **STARTMIC** Start Microprogram (§5.3.23) | 066B / 0x36 | CMMIC | CS start address (2 bytes) | ack, none → **micro now RUNNING** | −1 running, 9 CS-not-init | [V] |
+| **RUNTST** Run Self-test (§5.3.53) | 033B / 0x1B | CMRUN | none | ack + 2-byte selftest status | −1 running | [V] |
 | **STOPMIC** Stop Microprogram (§5.3.24) | 034B / 0x1C | CMSTO | none | ack → micro NOT running | −2 kicks-on, 0 not-started | [V code] |
 | **CONTMIC** Continue Microprogram (§5.3.25) | 035B / 0x1D | CMCON | none | ack → micro RUNNING | 0 not-started | [I strong] |
 | **ALIVE / CMALI** (§5.3.26) | 037B / 0x1F | CMALI | none | **ack = RUNNING** | **7 = NOT alive (stopped)** | [V] |
@@ -138,12 +136,12 @@ STAGE D  PARAMETER POINTER HANDSHAKE                                        ← 
        SINTRAN compares echoed word to what it wrote. Mismatch = "Verification ... failed".
 
 STAGE E  CONTROL-STORE LOAD  (only reached once VPARP passes)               [selftest carve §Q2]
-  LOCSM (block in MFbus mem: N words, CS addr, N×128-bit µwords, checksum addend) → Messack
-       (or per-word LOCSD 052B/0x2A). Messnak 4/5/−1 or missing ack → EILOCS 2103B
+  LOCSM 023B (block in MFbus mem: N words, CS addr, N×128-bit µwords, checksum addend) → Messack
+       (or per-word LOCSD 024B). Messnak 4/5/−1 or missing ack → EILOCS 2103B
        "Error in loading Control Store" (5P-P2-MON60.NPL:107).
 
 STAGE F  MICROPROGRAM START
-  STARTMIC 033B, CS start addr → Messack  → micro-running := TRUE
+  STARTMIC 066B, CS start addr → Messack  → micro-running := TRUE
   (CMALI 037B now correctly returns Messack "running")
 
 STAGE G  START SWAPPER  (nd-500-mon: LOAD-SWAPPER SWLOD 7B, START-SWAPPER STSWP 54B)
@@ -188,7 +186,7 @@ still running* — because our CMALI lied (canned Messack). [V]
 - ALIVE = a flip-flop clocked by the MIR clock — i.e. **it is set iff the microprogram is executing.**
 - State machine the emulator must model:
   - reset / master-clear (241B) / TERMINATE (244B) / STOPMIC (034B) → **running = FALSE**
-  - STARTMIC (033B) / CONTMIC (035B) / RESTMIC (036B) → **running = TRUE**
+  - STARTMIC (066B) / CONTMIC (035B) / RESTMIC (036B) → **running = TRUE**
   - CMALI (037B): `running ? Messack : Messnak(7)`
 
 ---
@@ -200,7 +198,7 @@ still running* — because our CMALI lied (canned Messack). [V]
 | State var | Set by | Cleared by | Read by |
 |---|---|---|---|
 | `_parameterPointer` (32-bit) | **LPARP 021B** (store the 4 direct-param bytes, MS first) | master-clear | VPARP |
-| `_microRunning` (bool) | **STARTMIC 033B**, CONTMIC 035B, RESTMIC 036B → true | **TERMINATE 244B**, **STOPMIC 034B**, master-clear 241B, reset → false | **CMALI 037B** |
+| `_microRunning` (bool) | **STARTMIC 066B**, CONTMIC 035B, RESTMIC 036B → true | **TERMINATE 244B**, **STOPMIC 034B**, master-clear 241B, reset → false | **CMALI 037B** |
 | `_kicksEnabled` (already exists) | ENKICK 061B | DISKICK 062B | (gates hw commands) |
 
 **Per-command action (reply on the command's `srcOMD`, from station 70B, as a multibyte message):**
@@ -219,7 +217,7 @@ still running* — because our CMALI lied (canned Messack). [V]
 - **244B TERMINATE (emergency)** — no reply; reset AIB/AOB buffers; `_microRunning = false`; ACCP → idle.
 - **LOCSM / LOCSD (CS load)** — Messack every command (discard payload; do NOT verify checksum on this path).
   Never leave one unanswered and never Messnak, or you get EILOCS 2103B. After the load, keep answering.
-- **STARTMIC 033B** — Messack; `_microRunning = true`. (Optionally record the CS start address.)
+- **STARTMIC 066B** — Messack; `_microRunning = true`. (Optionally record the CS start address.)
 
 **Reply-shape reminders (from the manual, [V]):**
 - Messack = a multibyte whose body is `[ack byte][return params...]`; ack byte = 0 (MFACK), consistent with the
@@ -239,12 +237,8 @@ are mandatory; everything else on Stages A–E can stay a canned Messack.
 
 ## 6. Honest [OPEN] items
 
-- **LOCSM/LOCSD octal codes** — not pinned to a specific CM* symbol by bytes. LOCSM is inferred to be in the
-  CMLDC=052B / CMLDM=051B cluster; the trace stops at VPARP so no CS-load command was actually observed on the
-  wire yet. Answer any 0x2A/0x29 (and unrecognised load-family) command with Messack until the real code shows.
-- **STARTMIC=033B / CONTMIC=035B / RESTMIC=036B** — mapped by the CMRUN/CMSTO/CMCON/CMRES 033-036 cluster +
-  manual §-order + "Run/Stop/Continue" semantics; STOPMIC=034B and CPURES=071B and DISKICK=062B are the firmest.
-  Not yet seen post-VPARP on the wire (the run stalls before Stage F).
+- The codes of LOCSD, LOCSM and STARTMIC are read in the ACCP firmware, see [ACCP-OCTOBUS-COMMAND-TABLE-2026-08-02.md](ACCP-OCTOBUS-COMMAND-TABLE-2026-08-02.md).
+  They are not in the recorded frames, which stop at VPARP.
 - **VPARP pointer→MPM address scaling** — see §4; principle firm (echo shared memory), exact scaling to verify.
 - **J04 error-string byte addresses** — "Verification of ACCP parameter pointer failed",
   "ACCP was terminated; Microprogram is running", "Error when loading Control Store" live in the J04-binary

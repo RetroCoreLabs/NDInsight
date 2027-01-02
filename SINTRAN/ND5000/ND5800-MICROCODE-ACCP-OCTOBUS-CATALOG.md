@@ -134,7 +134,7 @@ words (100102 SENKICK/025006, 100101 SEND_14, 100001 GIVEINT1 — SARG values no
    D meaning]
 3. **OCB_KICK03 = the CLRKICK cache-clear protocol** (matches SINTRAN's X5CLR/SWPCLRMASK
    write + CLRKICK send [NPL-V]): read X5CLR (extension block word 0o10, ORCON 0x10) →
-   MSG_CLEAR_1 (cache clear by mask) → write X5CLR back with bit 15 cleared (ack) → if
+   MSG_CLEAR_1 (cache clear by mask) → write **0** to X5CLR (the ack; word 025536) → if
    original bit 15 set, spin OCB_WAITSEX on GLOBAL header word 0o24 (byte 0x28) until zero
    (SCAN_ACCP each pass) → resume EXECUTE if a process is loaded, else KICK06. The old
    "definition word / write into START_MESS region" description was wrong.
@@ -143,21 +143,10 @@ words (100102 SENKICK/025006, 100101 SEND_14, 100001 GIVEINT1 — SARG values no
    MSG_CCMOVE; **write N5STA := 1** (back to MSGN500 — returns the message to the queue
    unanswered). Kicks 4/5/6 therefore requeue, not discard, in-flight work.
 
-   > **UNOBSERVED BUT NOT DISPROVEN - status settled 2026-07-31.** Driving the real B30
-   > microcode through `OCB_KICK06`, `OCB_CLNUP` was reached in 16/16 runs and never wrote
-   > `N5STA`. Hand-decoding the microwords explains why: at **CS 0o25573 it branches on the ALU
-   > zero flag to 0o104** (return) because `ADR_MESS` reported **no current message**. Only
-   > 0o25570..0o25573 execute; the body at 0o25574..0o25604 that clears `MSGME` and would write
-   > `N5STA` is never entered.
-   >
-   > So this correction is **not contradicted** - it describes the body, and the body did not
-   > run. An earlier note here said "REPRODUCTION FAILED"; that overstated the result and is
-   > corrected. What is still true: `N5STA := 1` has never been OBSERVED, so do not implement it
-   > in the station on this text alone. The "kicks 4/5/6 requeue, not discard" conclusion rests
-   > on the same unobserved write.
-   >
-   > Open: what makes `ADR_MESS` (0o17334) return non-zero. Full evidence in G3 probes 3-6 of
-   > `OCTOBUS-KICK-AND-MAILBOX-GAP-REGISTER-2026-07-30.md`.
+   > The write `N5STA := 1` has not been seen: with the B30 microcode executed in the RetroCore emulator, `OCB_KICK06` reached `OCB_CLNUP` in 16 of 16 runs,
+   > and **025573 branched on the ALU zero flag to 0104** (return). The body at
+   > 025574..025604 was not entered. So kicks 4/5/6 are only known to requeue from reading the body. See
+   > [OCTOBUS-KICK-AND-MAILBOX-GAP-REGISTER-2026-07-30.md](OCTOBUS-KICK-AND-MAILBOX-GAP-REGISTER-2026-07-30.md).
 5. **TRAP_OCBM header word source identified:** 016727-730 loads SC3 := srf[2006] = the
    LSYSPAR word 1 = **5OMDNO<<8** — out-of-band OCB messages (201B-210B, CPU-available
    202B) are addressed to SINTRAN's receive OMD exactly like GIVEINT's interrupt word.

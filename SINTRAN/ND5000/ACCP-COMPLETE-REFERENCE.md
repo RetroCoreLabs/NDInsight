@@ -421,30 +421,14 @@ manipulated on the shadow (or on a D0 copy of it) and the whole byte is written 
 | 3 | 0x07C2 | cleared |
 | 6 | 0x07E4 then 0x07F2 | cleared, then set - another pulse |
 
-**Master-clear sequence** (identical at 0x0838-0x086E in the IRQ7 path and 0x055A-0x0590 in IRQ3):
-pulse latch bit 1 low, write `0xF0` to `0x330000`, pulse bit 1 high, busy-wait `0x2710` (10000)
-iterations, `jsr 0x795A`, then `jmp 0x00000C72`. ~~**`0x795A` is the octobus-controller re-init
-routine** - it is the one thing both reset paths call, and therefore the natural next carve target
-for the remaining register semantics.~~
+**Master-clear sequence.** Two copies, at 0x0838-0x0874 and at 0x055A-0x0596 (IRQ3): pulse latch bit 1 low, write `0xF0` to
+`0x330000`, latch bit 1 high, busy-wait `0x2710` (10000) iterations, `jsr 0x795A`. They end differently:
+the copy at 0x0838 ends with `rte` (`4E73` at 0x0874) and goes back to what was interrupted, the copy at 0x055A ends with
+`jmp 0x00000C72` (`4EFA 06DA` at 0x0596) and restarts the firmware.
 
-> **CORRECTION 2026-08-02 - `0x795A` is STOPMIC. Do not re-adopt the re-init reading.**
->
-> The struck-through claim above was wrong twice over, and it survived because the correction was
-> written somewhere else in this same file instead of here:
->
-> 1. **2026-07-27** (section 2.4e below): carved as a **latch DISABLE**, not a re-init. Section 2.4c
->    was never updated, so this file has contradicted itself for six days.
-> 2. **2026-08-02** (ACCP-init agent, `[V]`): it is **STOPMIC**. Called by
->    `Cmd24_StopMicroprogram @ 0x91C6`, and its body matches manual 5.3.24 verbatim - from the
->    MREG-lower shadow clear bit 3 (MRUN) and bit 1 (SLOW), then clear bit 2 (**AMODE**, polarity 0,
->    so clearing *asserts* it). `Cmd24` then does `clr.w (0x1143AC)`.
->
-> The two reset paths call it because **a reset stops the microprogram first**. That is a
-> consequence of what it does, not its identity - which is exactly how the name-based guess got in.
->
-> **This is the third time a name-based assumption has misled work on this interface**, after
-> `0x300F`/`0x4016`/`0x8013` (assumed initialisation, actually the boot self-test bus loopback) and
-> `0x0007` (assumed a read-arm, actually MASKAIBF). See section 2.4g-census.
+`0x795A` is **STOPMIC**, not a re-initialisation of the octobus part. It is called by `Cmd24_StopMicroprogram` (0x91C6), and does what ND-05.020.01 section
+5.3.24 says: in the copy of the lower MREG byte it clears bit 3 (MRUN) and bit 1 (SLOW), and then bit 2 (**AMODE**, active when 0). Both copies call it
+because the microprogram must be stopped before a reset. See section 2.4e.
 
 The IRQ7 path proper (0x0876): drain `0x880000` while `0x660001` bit 2 is set, write `0` to
 `0x00BB0000`, then `jmp 0x00000C72` to restart the firmware.
@@ -579,7 +563,7 @@ not name the individual bits until ND-14001 chapter 4 confirms them.
 | `0x3010` | 0x7714 |
 | `0x400A`, `0x400C` | 0x70D0 family |
 
-#### 2.4l MAJOR: `0x71F8-0x7C14` is the CONTROL STORE loader [IDENTIFIED 2026-07-27]
+#### 2.4l `0x71F8-0x7C14`: the routines for the control store; `0x741E` reads a word [IDENTIFIED 2026-07-27]
 
 `0x741E` prints the string at `0x11898`, and the firmware names the subsystem itself:
 
@@ -597,8 +581,8 @@ within the ND-5000's 128-bit microword, which is consistent with the ND-5000 bei
 ```
 741E  <word parameter in D0>
 742E  jsr     0x76E6                  ; address/setup phase (the 16x loop routine)
-7434  bset    #2,(0x001144EE) ; -> 0x330000        ; gate on
-7446  move.w  #0x0018,(0x00220000)                 ; the control-store command
+7434  bset    #2,(0x001144EE) ; -> 0x330000        ; AECS on: enable the control store
+7446  move.w  #0x0018,(0x00220000)                 ; AMIRCK: clock the addressed word into MIR
 744E  btst    #0,(0x00660000)         ; success?
 7456  bne     0x7484                  ; yes -> done
 7458  move.w  (0x00114560),D0 ; asr #8 ; and #7    ; extract bits 10..8
@@ -606,18 +590,19 @@ within the ND-5000's 128-bit microword, which is consistent with the ND-5000 bei
 746A  move.w  #-1,(0x001131E2)        ; latch the error
 7472  move.w  #-1,(0x16,A6)           ; return -1
 7478  lea     (0x11898).l,A0 ; jsr 0x1A78          ; print CONTROL STORE ERROR
-7484  bclr    #2,(0x001144EE) ; -> 0x330000        ; gate off
-7496  jsr     0x775A
+7484  bclr    #2,(0x001144EE) ; -> 0x330000        ; AECS off
+7496  jsr     0x775A                               ; shift the word out of MIR
 749C  return (0x16,A6)                ; 0 = OK, -1 = error
 ```
 
 New facts from this:
 
-- **`0x330000` bit 2** gates a control-store operation (set before, cleared after).
-- **`0x220000` command `0x0018`** performs it.
-- **`0x660000` bit 0 = control-store operation OK.** This is the first identified bit of
-  `0x660000`. A stub returning 0 here makes every control-store write report an error - which is
-  *correct* behaviour with no ND-5000 present, and matches what the handoff already predicted.
+- **`0x330000` bit 2** is AECS, enable control store (ND-05.020.01 table 8; set before, cleared after).
+- **`0x220000` command `0x0018`** is AMIRCK, "ACCP reclock MIR without ECMIR" (table 9). With AECS on it loads the addressed word of the
+  control store into MIR: **this is the read.** The write is command **`0x0006` = WCS**, and the ROM gives it in two places only, `0x73D2` and `0x7408`.
+  In `LOAD-CONTROL-STORE` the routine `0x741E` comes after the write and has the address, so it is easily taken for the write.
+- **`0x660000` bit 0 = no error in the buffered CI-bits of the word that was read.** A model that always gives 0 here makes every read of
+  the control store report an error, which is right when no ND-5000 is present.
 - **`0x001131E2` is the sticky control-store error latch** (set to -1).
 
   > **ENRICHED 2026-08-02 (carve agent, `[V]`): this is THE selftest status word, and it is
@@ -639,9 +624,8 @@ New facts from this:
   > Writers already carved in this file: `0x746A` sets it to -1 (control-store error); `0x120C`
   > sets bit 15 (model not validated). Those are consistent - it is a status word with several
   > contributors, cleared by specific commands.
-- **`0x00114560` is a new RAM variable**, outside the `0x1131xx` / `0x1143xx` / `0x1144xx` clusters
-  seen so far. Bits 10..8 act as a **verbosity / message-level threshold** - the error is only
-  printed when that field is >= 1. Worth knowing: a test can suppress or force this diagnostic.
+- **`0x00114560` is word 8 of the table at `0x00114550`**, the print status of the control-store module (section 2.4m).
+  The error is only printed, and only counted, when bits 10..8 of it are >= 1.
 - The caller at `0x74A6` invokes `0x741E` with **`parameter + 0x3FF0`**, so the parameter is an
   **address** in a space of roughly 0x4000 (16K) units - the expected order of magnitude for an
   ND-5000 control store.
@@ -692,49 +676,36 @@ Three things fall out, all verified:
    context, which makes the value table in §2.4h the key artefact for Phase 6.
 
 Control-store command words now attributable to this engine: **`0x2010`** (issued by `0x775A`
-before a readback), **`0x2011`** (per-word during shift-in), **`0x2018`** (the operation itself,
+before a readback), **`0x2011`** (per-word during shift-in), **`0x2018`** (MIR loaded from MISR,
 `0x774C`), plus the clock constants `0x0010` / `0x000F`.
 
-**`0x775A`, the shared exit path of both control-store paths (§2.4m), is a VERIFY step**: it writes
-`0x2010` to `0x220000` and calls `0x77B6` - i.e. after every control-store access it **shifts the
-128-bit microword back in** to `0x001144F0`. So the firmware read-back-verifies each write. An
-emulator whose stub returns zeros for `0x550000` will make every verify mismatch - which is the
-correct "no ND-5000 present" outcome, but means the buffer at `0x001144F0` is a useful place for a
-test to look.
+**`0x775A`, the shared exit path of `0x741E` and `0x764E` (§2.4m), takes the word out of MIR**: it writes
+`0x2010` to `0x220000` (MISR loaded from MIR) and calls `0x77B6`, which shifts the 128-bit microword
+in to `0x001144F0`. A model that returns zeros for `0x550000` gives an all-zero microword there.
 
-#### 2.4m Two parallel control-store paths - `0x741E` and `0x764E` [CARVED 2026-07-27]
+#### 2.4m Two read routines - `0x741E` for the control store and `0x764E` for the control cache [CARVED 2026-07-27]
 
-`0x764E` is a near-twin of `0x741E` (§2.4l). Same command word `0x0018` to `0x220000`, same
+`0x764E` is a near-twin of `0x741E` (§2.4l). Same command word `0x0018` (AMIRCK) to `0x220000`, same
 `btst #0,(0x00660000)` success test, same error latch `0x001131E2 = -1`, same error string
-`0x11898`, same cleanup call to `0x775A`. **Only two things differ:**
+`0x11898`, same call to `0x775A`. **Three things differ:** `0x741E` has an address and calls `0x76E6` first, `0x764E` has none
+(the control cache is read at LA), and
 
 | | `0x741E` | `0x764E` |
 |---|---|---|
-| `0x330000` gate bit | **bit 2** | **bit 1** |
-| status/level word | **`0x00114560`** | **`0x0011455C`** |
+| `0x330000` bit | **bit 2**, AECS, enable control store | **bit 1**, AECC, enable control cache |
+| print status tested | **`0x00114560`**, control-store module | **`0x0011455C`**, cache module |
 
-Those two RAM words are **4 bytes apart**, which reads as an indexed pair rather than two unrelated
-variables. Combined with the error text naming **two** bit positions - `CONTROL STORE ERROR in
-buffered CI-bits 35 or 40` - the natural structure is:
+The two bit names are from ND-05.020.01 table 8. The two RAM words are words 8 and 6 of the table at `0x00114550`, where the firmware keeps the **print status of
+each module**. The order of the modules is in ND-05.020.01 section 5.3.52, Read ECO Levels: bytes 12-13 cache, bytes 16-17 control store.
 
-> **Two buffered control-instruction (CI) bit groups, one per path.** `0x330000` bits 1 and 2 select
-> which group the `0x0018` command acts on, and each group has its own status word
-> (`0x0011455C`, `0x00114560`).
+**How the print status is used:**
 
-[INFERENCE for the mapping of *which* bit selects CI-bit 35 vs 40 - the pairing itself is verified
-by the code, the specific assignment is not.] This is exactly the kind of claim ND-14001 chapter 4
-should settle.
+- **bits 10..8** are taken out with `asr #8` then `and #7`; in the manual this is the field "Part no.".
+- **bits 4..0** are in the field "Version". Only `0x764E` uses them: when bits 10..8 are 1, it
+  reports an error only if `(word and 0x1F) > 3`; when they are above 1 it always does.
+- `0x741E` reports when bits 10..8 are >= 1.
 
-**The status-word encoding is now partly decoded** (same layout in both):
-
-- **bits 10..8** = a level / severity field. Extracted with `asr #8` then `and #7`.
-- **bits 4..0** = a sub-field, only consulted by `0x764E`: when the level field equals 1, it
-  additionally requires `(word and 0x1F) > 3` before reporting an error.
-- `0x741E` uses the simpler rule: report only when level >= 1.
-
-So `0x764E` is *more* selective about when it complains than `0x741E`, despite being otherwise
-identical. A test that expects both paths to produce the same diagnostic for the same stub state
-will be wrong.
+So the two routines do not give the same answer for the same hardware state.
 
 `0x775A` is the shared post-operation routine called by both - a good next carve target, since it
 is on the exit path of every control-store access.
@@ -1532,8 +1503,8 @@ write-up of record and already contained more than this sweep did.
   of 10**.
 - **`0x220000` is a general command/function port, not "the MF-bus command port".** The
   function code selects which target the `0x440000`/`0x550000` pair addresses. Known codes:
-  `0x300F`/`0x400A`/`0x400C`/`0x000F` MF-bus memory, `0x0005` AOB, `0x0018` control store,
-  plus `0x0001`, `0x0007`, `0x0010`, `0x0015`, `0x0017`, `0x2018`, `0x3010`, `0x4016`,
+  `0x300F`/`0x400A`/`0x400C`/`0x000F` MF-bus memory, `0x0005` AOB, `0x0018` clock MIR (the control-store read),
+  `0x0006` write control store, plus `0x0001`, `0x0007`, `0x0010`, `0x0015`, `0x0017`, `0x2018`, `0x3010`, `0x4016`,
   `0x8013` observed.
 - **`0x330000`/`0x330001` are write-only latches with RAM shadows** at `0x001144EE` /
   `0x001144EF`; the firmware never reads them back. Calling 0x33 an "octobus control latch"
@@ -1737,17 +1708,17 @@ makes the other 33 trustworthy.
 | `0x0D` | 015B | `583A` | `[OPEN]` | `0x27` | 047B | `5ECE` | **LAOB32D** |
 | `0x0E` | 016B | `57E8` | **CMSYSPAR** | `0x28` | 050B | `5FD6` | `[OPEN]` |
 | `0x0F` | 017B | `5736` | `[OPEN]` | `0x29` | 051B | `6016` | **LMODE** |
-| `0x10` | 020B | `6562` | `[OPEN]` | `0x2A` | 052B | `608C` | **LOCSM** |
+| `0x10` | 020B | `6562` | **RECO** | `0x2A` | 052B | `608C` | **LCON** |
 | `0x11` | 021B | `5980` | **LPARP** | `0x2B` | 053B | `60F6` | `[OPEN]` |
 | `0x12` | 022B | `59B6` | **VPARP** | `0x2C` | 054B | `6178` | `[OPEN]` |
-| `0x13` | 023B | `4D50` | `[OPEN]` | `0x2D` | 055B | `6326` | `[OPEN]` |
+| `0x13` | 023B | `4D50` | **LOCSM** | `0x2D` | 055B | `6326` | `[OPEN]` |
 | `0x14` | 024B | `4EDC` | `[OPEN]` | `0x30` | 060B | `6616` | **RTEST** |
 | `0x15` | 025B | `4FC0` | `[OPEN]` | `0x31` | 061B | `6504` | **ENKICK** |
 | `0x16` | 026B | `519C` | `[OPEN]` | `0x32` | 062B | `6534` | **DISKICK** |
 | `0x17` | 027B | `56BC` | `[OPEN]` | `0x33` | 063B | `5C44` | `[OPEN]` |
 | `0x18` | 030B | `58A4` | **AMICTRAP** | `0x34` | 064B | `5F38` | `[OPEN]` |
-| `0x1B` | 033B | `65B6` | **STARTMIC** | `0x35` | 065B | `5DC0` | `[OPEN]` |
-| `0x1C` | 034B | `562E` | **STOPMIC** | `0x36` | 066B | `558A` | `[OPEN]` |
+| `0x1B` | 033B | `65B6` | **RUNTST** | `0x35` | 065B | `5DC0` | `[OPEN]` |
+| `0x1C` | 034B | `562E` | **STOPMIC** | `0x36` | 066B | `558A` | **STARTMIC** |
 | `0x1D` | 035B | `568C` | **CONTMIC** | `0x37` | 067B | `6390` | `[OPEN]` |
 | `0x1E` | 036B | `6438` | **RESTMIC** | `0x38` | 070B | `63B8` | `[OPEN]` |
 | `0x1F` | 037B | `56EA` | **ALIVE** | `0x39` | 071B | `6408` | **CPURES** |
@@ -1860,17 +1831,17 @@ flag, which per 5.3.11 points at a memory-parameter AIB reader, i.e. Read AIB32 
 the arm behind the CMD-3 reply `00 39` already documented above, so the command table and the
 dispatcher now agree from both ends.
 
-**A fourth guard, and it classifies the control-store family** `[V]`: arms `0x3B` (073B) and `0x3C`
+**A fourth guard** `[V]`: arms `0x3B` (073B) and `0x3C`
 (074B) both begin
 
 ```
-cmpi.w #0x7F55,(0x0011455C)   ; must MATCH, else...
+cmpi.w #0x7F55,(0x0011455C)   ; the print status of the cache module
+bne    continue
 -> Messnak 5                  ; "control store / control cache HW error"
 ```
 
-So **`0x0011455C` holds a health/ready word whose good value is `0x7F55`**, and **an arm testing it is
-a control-store or control-cache command**. That narrows `0x3B` and `0x3C` to the DCSD / DUCS / DCCD /
-DUCC family (5.3.19-5.3.22) - `[I]`, not resolved between them yet.
+`0x7F55` means "module not installed" (ND-05.020.01 section 5.3.52). So these two commands answer Messnak 5 when **there is no cache module**. They are the dumps of the control
+cache: `0x3B` is DCCD (5.3.21) and `0x3C` is DUCC (5.3.22).
 
 #### Guard sweep: what each guard says about which arms [V 2026-08-02]
 
@@ -1881,7 +1852,7 @@ is read. Sweeping all four guards across the dispatcher gives this:
 |---|---|---|
 | `0x001143B6` kicks enabled -> Messnak -2 | `0x25`, `0x26`, `0x27`, **`0x34`**, **`0x35`** | AIB/AOB access - would disturb a kick in flight |
 | `0x001143AE`/`B2` parameter pointer -> Messnak 1 | `0x13`, `0x15`, **`0x34`**, **`0x35`** | memory-parameter command, needs `LPARP` first |
-| `0x0011455C` != `0x7F55` -> Messnak 5 | `0x3B`, `0x3C` | control store / control cache family |
+| `0x0011455C` == `0x7F55` -> Messnak 5 | `0x3B`, `0x3C` | no cache module, so no control cache to dump |
 
 **Two flags are confirmed from both ends `[V]`:**
 
@@ -2074,7 +2045,7 @@ SINTRAN's table, and the parameter shape or behaviour measured from the firmware
 | `0x2B` | `CMWMP` | **two** LONGs = address + data | **WMPM** Write Multiport (5.3.41) | `[V]` |
 | `0x2C` | `CMRMP` | **one** LONG = address | **RMPM** Read Multiport (5.3.42) | `[V]` |
 | `0x28` | `CMRAS` | no params; reads one status word via `0x7852` | **RASTS** Read ASTS (5.3.38) | `[V]` |
-| `0x3B` | `CMCCD` | control-store/cache health guard | **DCCD** Dump Control Cache Directly (5.3.21) | `[V]` two lines |
+| `0x3B` | `CMCCD` | guard for the cache module, then a dump | **DCCD** Dump Control Cache Directly (5.3.21) | `[V]` two lines |
 | `0x2D` | `CMSET` | **three** WORDs | **SETTRAC** Set Trace Selector (5.3.44) | `[I]` |
 | `0x20` | `CMLMA` | one WORD | LMAR Load MAR (5.3.27) | `[I]` |
 | `0x22` | `CMRMI` | no params | RMIR Read MIR (5.3.29) | `[I]` |
@@ -2095,28 +2066,27 @@ needs only an address. The arms take exactly two longs and exactly one long. Par
 carries real information when the manual specifies it.
 
 **Read these as SINTRAN's mnemonics, not the manual's command names** - they line up but are not
-identical (`CMRSE` for RTEST, `CMALI` for ALIVE, `CMRUN` for STARTMIC). And remember the **five-character
+identical (`CMRSE` for RTEST, `CMALI` for ALIVE, `CMRUN` for RUNTST, `CMMIC` for STARTMIC). And remember the **five-character
 truncation**: `CMLMI` and `CMMAC` both sit at `041B`, so a collision is possible anywhere here.
 
 #### Three more arms measured - behaviour recorded, names withheld [V 2026-08-02]
 
-**`0x10` (020B, `CMREA`) returns a SIXTEEN-word block from `0x00114550`.** The loop runs indices
-0-15 (`cmpi.l #0xF`) emitting each word with `Reply_EmitWord`. **`0x00114550` is the CPU-class probe
-address** already recorded in this file, and sixteen words is exactly the **signature matrix** size.
-So this command hands the whole signature block back over the octobus. Name `[OPEN]` - `CMREA` says
-"read" and nothing more.
+**`0x10` (020B, `CMREA`) = RECO, Read ECO Levels (5.3.52).** It returns a SIXTEEN-word block from `0x00114550`. The loop runs indices
+0-15 (`cmpi.l #0xF`) emitting each word with `Reply_EmitWord`, with no parameter and no guard. The manual gives RECO no parameter, no error code and a reply of 32 bytes.
+The console command `Cmd1F_ReadEcoLevels` reads the same sixteen words. `0x00114550` is the print status of sixteen modules, in the order of section 5.3.52 (motherboard, ALU, AAP, IDAC, IDA,
+MMU, cache, spare, control store, ...), and `0x7F55` means that the module, or its print status PAL, is not installed. The CPU class at `0x110A` is
+found from words 3, 6 and 2 = IDAC, cache and AAP, the three parts that section 5.3.57 uses to define CPU types 1, 2 and 3.
 
 **`0x16` (026B, `CMDRW`) takes a 14-bit CONTROL-STORE address.** It range-checks its word parameter
 against **`0x3FFF`** and answers Messnak **3 = "illegal address"** when it does not fit. 14 bits is
 16K words, the control-store size. So the parameter is a control-store address, which puts this arm
 in the control-store family even though it carries none of that family's guards. Name `[OPEN]`.
 
-**`0x36` (066B, `CMMIC`) writes ACON command `7` = MASKAIBF, then starts the microprogram.** In
-order: `move.w #0x0007,(0x00220000)` - **mask the AIB-flag interrupt**, straight out of table 9 -
-then `0x001143AC := 1` (running), then a loop driving `ControlStoreGateAndCmd_VariantA` (`0x78CA`)
+**`0x36` (066B, `CMMIC`) = STARTMIC (5.3.23).** It takes one word, the control-store address. In
+order: `move.w #0x0007,(0x00220000)` - MASKAIBF, **mask the AIB-flag interrupt**, from
+table 9 - then `0x001143AC := 1` (running), then `ControlStoreGateAndCmd_VariantA` (`0x78CA`)
 with the word parameter. Its own entry guard answers Messnak **9 = "CS not initialized"** from
-`0x0011314A`. Name `[OPEN]`: masking the AIB interrupt before running is a distinctive sequence but
-no manual command is obviously it, and STARTMIC/CONTMIC/RESTMIC are already taken.
+`0x0011314A`, the error code that the manual gives for STARTMIC.
 
 **Worth noting for the emulator:** that is now **three** independent places where an ACON command
 code has explained firmware behaviour - `5` = RAIBF in the AIB readers, `7` = MASKAIBF here, and the
@@ -2128,46 +2098,30 @@ document in this whole effort.
 Working the no-symbol group, since those are the commands only a console operator or a test rig
 would ever issue.
 
-**`0x0D` (015B) = RECO, Read ECO Levels (5.3.52)** `[I` strong`]`. The arm replies with **three
-consecutive words** - `0x001143A0`, `0x001143A2`, `0x001143A4` - each via `Reply_EmitWord`. Three
-revision words returned and nothing else is exactly the shape of a read-ECO-levels command. Note
-`0x001143A0` is already known from the carve as the guard word whose bits 13-8 protect the remote
-master clear, so that block is board revision/config data. Its failure path emits error code **13**,
-which is **outside the manual's documented 0-9 range** - worth remembering before treating that list
-as complete.
+**`0x0D` (015B) reads back the system parameters** `[V` behaviour`]`. It replies with **three
+consecutive words** - `0x001143A0`, `0x001143A2`, `0x001143A4` - each via `Reply_EmitWord`. They are the words that `0x0E` (CMSYSPAR) stores, and the
+command only answers when `0x0E` has set the flag `0x001143A6`. Otherwise it gives error code **13**, which is not in the manual's
+list. It is not RECO; that is `0x10`.
 
 **`0x17` (027B) - a start-the-microprogram variant, name `[OPEN]`** `[V` behaviour`]`. The arm calls
 `0x79E4` (the latch **enable**, the counterpart of `0x795A` from section 2.4e) and then writes
 **`0x001143AC := 1`**, the microprogram-running flag. That is the same pair the carve agent found in
 the `0x79BC` enable wrapper, done inline here.
 
-> **Deliberately not named.** STARTMIC, CONTMIC and RESTMIC are already spoken for by `CMRUN`
-> (`0x1B`), `CMCON` (`0x1D`) and `CMRES` (`0x1E`). So `0x17` is a **fourth** command that starts the
-> microprogram, and SINTRAN has no symbol for it. Picking one of the three taken names would be
-> wrong by construction, and inventing a fourth would be a guess. **What it does is recorded; what
-> it is called is not.**
+> STARTMIC, CONTMIC and RESTMIC are `CMMIC` (`0x36`), `CMCON` (`0x1D`) and `CMRES` (`0x1E`). So `0x17` is a **fourth** command that starts the
+> microprogram. Neither the manual nor SINTRAN has a name for it.
 
-**`0x3C` (074B)** carries the control-store/cache health guard **and** the running guard - a
-control-store or control-cache operation that also needs the microprogram stopped. With `0x3B` =
-`CMCCD` = DCCD, `0x3C` is its sibling in that family (DCSD or DUCC), `[OPEN]` between them.
+**`0x3C` (074B)** is DUCC, Dump Control Cache Via Memory (5.3.22): it has the guard for the cache module, the running guard and the parameter-pointer guard, and reads
+with `0x764E`, the routine for the control cache. `0x3B` = `CMCCD` = DCCD is the same without memory.
 
 **Codes with an arm but NO `CM*` symbol:** `0x0D`, `0x17`, `0x18`, `0x25`, `0x26`, `0x27`, `0x34`,
 `0x35`, `0x3C`, `0x3E`. The firmware implements more commands than SINTRAN ever sends - which is a
 second, independent reason the arm set and the manual's section list are not the same set.
 
-**`0x2A` IS `CMTMA`, NOT LOCSM.** The inherited table's `LOCSM` at `0x2A` does not match SINTRAN's
-own symbol, and `LOCSM` was exactly the name blocking arm `0x13` last round. That entry should be
-treated as unsupported until someone shows where it came from.
+**`0x2A` is LCON (5.3.40), not LOCSM.** SINTRAN has two symbols with this value, `CMTMA` and `CMLDC`. LOCSM is `0x13`.
 
-**A caution about the thirteen names inherited from the earlier carve.** Those were listed with
-"Source: ND-05.020.01 5.3", but **the manual prints no numeric command codes in any of those
-sections** - this file established that when positional mapping was rejected. So the code-to-name
-mapping for `CMSYSPAR`, `LPARP`, `VPARP`, `STARTMIC`, `STOPMIC`, `CONTMIC`, `RESTMIC`, `ALIVE`,
-`LOCSM`, `RTEST`, `ENKICK`, `DISKICK` and `CPURES` must have come from somewhere else, most likely
-`N500-SYMBOLS.SYMB`. Several are independently corroborated by behaviour (`ENKICK`/`DISKICK` write
-the kicks flag; `LPARP` writes the parameter pointer; `RTEST` reads the selftest word), which is
-reassuring. **`LOCSM` at `0x2A` is NOT corroborated that way and is now load-bearing** - it is the
-reason `0x13` cannot simply be called LOCSM. Worth confirming its provenance before building on it.
+**The manual prints no numeric command codes in section 5.3.** The names come from what the code of each command does and from the `CM*` symbols in
+`N500-SYMBOLS.SYMB`; the evidence for each is in [ACCP-OCTOBUS-COMMAND-TABLE-2026-08-02.md](ACCP-OCTOBUS-COMMAND-TABLE-2026-08-02.md).
 
 **The rule this session keeps re-learning:** shape narrows, only a worker or a hardware code proves.
 Every name that has stuck came from a hardware fact - an MREG literal (AMICTRAP), an ACON command
@@ -2981,9 +2935,9 @@ eco(s) = (read[11]>>s & 1) | (read[12]>>s & 1)<<1 | (read[13]>>s & 1)<<2 | (read
 Ten selectors are walked, in this order: **0, 1, 2, 4, 5, 8, 6, 0x0C, 0x0D, 3**, labelled from
 a 12-byte descriptor table at `0x00012D5C`.
 
-**[I]** `0x7F55` reads as an **"absent / invalid slot" sentinel**: its bits 11-14 are all ones,
-which is exactly the `eco == 0x0F` "absent" case, and `Selftest_ProbeCacheAndAap_B` (`0xF28E`,
-`0xF2DE`) uses the same test to skip a test rather than run it.
+**[V]** `0x7F55` means that **the module or its print status PAL is not installed** (ND-05.020.01 section 5.3.52, Read ECO Levels). Its bits 11-14 are all ones,
+which is the `eco == 0x0F` "absent" case, and `Selftest_ProbeCacheAndAap_B` (`0xF28E`,
+`0xF2DE`) uses the same test to skip a test rather than run it. The matrix is the table of print status words for the sixteen modules.
 
 **Practical consequence.** With all-zero reads, `matrix[3] != 0x7F55`, so **class 3 is chosen
 and only model digits 8 or 9 are ever accepted.** That is correct firmware behaviour. To reach

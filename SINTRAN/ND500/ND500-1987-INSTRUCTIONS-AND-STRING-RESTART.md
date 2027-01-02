@@ -1,25 +1,22 @@
 # ND-500: the 1987 instruction words and how a string instruction goes on after a trap
 
-Two open questions about the ND-500 CPU, with everything we have found, so they can be put to
-the person who designed the CPU. Written 2026-12-10.
+What is known, and what is not, about two things in the ND-500 CPU: six instruction words that the PLANC-500 compiler of 1986 writes and the 1987 manual describes in another way or not at all, and how a string instruction goes on after a trap in the middle of it.
 
-Every fact names its source. Where something is not known, it says so. Text marked
-**MICROCODE READING** is our own reading of a real control store (the microprogram inside the
-CPU). Microcode was read for this document only; it is not used as a source for emulator code.
+Every fact names its source. Where something is not known, it says so. Text marked **MICROCODE READING** is a reading of a real control store (the microprogram inside the CPU).
 
 ## Sources and what each one is
 
 | Name used here | What it is | Where |
 |---|---|---|
-| **The manual** | ND-05.009.4 EN, *ND-500 Reference Manual* (OCR text) | `Reference-Manuals/ND-05.009.4 EN ND-500 Reference Manual.md` in this repository; "line N" means a line of that file |
+| **The manual** | ND-05.009.4 EN, *ND-500 Reference Manual* (OCR text) | `Reference-Manuals/ND-05.009.4 EN ND-500 Reference Manual.md` ; "line N" means a line of that file |
 | **The micro program guide** | ND-05.012.01, *ND-500 Micro Program Guide* | `Reference-Manuals/500/ND-05.012.01 ND-500 Micro Program Guide.md` |
 | **The ND-5000 microprogram guide** | ND-05.022.1, *ND-5000 Microprogram Guide* | `Reference-Manuals/500/ND-05.022.1 EN ND-5000 Microprogram Guide.md` |
 | **The ND-5000 hardware description** | ND-05.020.01 | `Reference-Manuals/500/ND-05.020.01 EN ND-5000 Hardware Description.md` |
 | **NEC-01** | *ND-500 course* notes, register reference | `manuals/NEC-01 - ND-500 course.md` in the ND500UC repository |
 | **ND-500 control store** | `CONT-STORE-10611.DATA`, 8192 words of 144 bits. The only ND-500 (not ND-5000) microcode known to survive. Checked: every word passes its parity bit, and it disassembles and reassembles to the same bytes | ND500UC repository, `docs/MC/`; listings in ND500UC `docs/MC/CONT-STORE-10611.md` and NDMicroAsm `src/NDMicroAsm/microcode/ND-500/CONT-STORE-10611.LISTING.TXT` |
-| **ND-5000 control store B30** | `MICRO-5800-B30.DATA`, 16384 words of 128 bits, from an ND-5800, **with ND's own label table** `MICRO-5800-B30.LABE` (names like `MOVE_BYTES`, `MB_RESTART`) | RetroCore `Nuget/HackerCorpLabs.Emulation.CPU.ND5000/tests/MC/`; listing in the ND5000UC repository, `microcode/MICRO-5800-B30.md` |
-| **The compiler** | PLANC-500 G (June 9, 1986), the real compiler, run in the nd500x emulator | nd-lang `tests/oracle/pre/ASP51.PLNC`; nd-lang `docs/real-compiler-faults.md`, section "The 1987 instruction words" |
-| **P33, P18** | nd-lang defect notes | nd-lang `docs/BUGS.md` |
+| **ND-5000 control store B30** | `MICRO-5800-B30.DATA`, 16384 words of 128 bits, from an ND-5800, **with ND's own label table** `MICRO-5800-B30.LABE` (names like `MOVE_BYTES`, `MB_RESTART`) | RetroCore (the ND-5000 CPU package, `tests/MC/`); listing in the ND5000UC repository, `microcode/MICRO-5800-B30.md` |
+| **The compiler** | PLANC-500 G (June 9, 1986), the real compiler, run in the nd500x emulator on small test programs with these words in `$*` assembly lines; the object files were read | - |
+| **NDIX** | the kernel source of NDIX, Norsk Data's Unix for the ND-500, release 3 (1988) | `machine/cxb.h` 3.6, the context block |
 
 All addresses in control stores are octal. "Context block" means the save area for one process's
 registers, which the manual calls the register block (manual chapter 2, Table 5, lines 945-975).
@@ -30,19 +27,18 @@ Two cautions about the microcode readings:
    What B30 does is evidence of what ND intended, not proof of what an ND-500 does.
 2. **The ND-500 opcode map is not in the control store.** On the ND-500 the step from an
    instruction code to its first microword is made by a PROM on the sequencer board; the PROM was
-   never dumped (ND500UC `docs/OPCODE-MAP-BITLOGIC-ANALYSIS-2026-09-08.md`). So for the ND-500 we
-   cannot read "code FFFD starts at microword X" from the store. For B30 the map in RetroCore
-   (`src/Generated/DispatchMapB30.g.cs`) is also rebuilt by us, row by row, not read from hardware.
+   never dumped (ND500UC `docs/OPCODE-MAP-BITLOGIC-ANALYSIS-2026-09-08.md`). So for the ND-500 the start word of a code such as FFFD
+   cannot be read from the store. For B30 the map in the RetroCore emulator
+   is also rebuilt row by row, not read from hardware.
 
 ---
 
-## Question 1: the six 1987 words the compiler writes
+## 1. The six 1987 words the compiler writes
 
 ### What the compiler does (measured)
 
 PLANC-500 G accepts these six words in `$*` assembly lines, each with **three** operands, and
-writes these codes (nd-lang `tests/oracle/pre/ASP51.PLNC`, its real object; P33 note of 2026-12-10;
-`real-compiler-faults.md`):
+writes these codes (read in the object file it made):
 
 | Compiler word | Code (hex) | Code (octal) | Operands written |
 |---|---|---|---|
@@ -54,16 +50,14 @@ writes these codes (nd-lang `tests/oracle/pre/ASP51.PLNC`, its real object; P33 
 | `BY SSMOV` | FE77 | 177167 | three |
 
 With two operands, `W PLCCN aa,bb` and `BY WHOLE aa,bb` give MISSING OPERAND(S); `W MHOLE`,
-`W SSMOV`, `MHOLE aa` give OPERATION NOT RECOGNIZED (probe ASP50, `real-compiler-faults.md`).
+`W SSMOV`, `MHOLE aa` give OPERATION NOT RECOGNIZED.
 
-The compiler's own instruction table (decoded from `PLANC-500-G00.DOM`, offset 334B5H,
-`real-compiler-faults.md`): `WHOLE 06C0 FE9D`, `RHOLE 06C0 FE9E`, `MHOLE 06C0 FE9F` (one flags word,
+The compiler's own instruction table (decoded from `PLANC-500-G00.DOM`, offset 334B5H): `WHOLE 06C0 FE9D`, `RHOLE 06C0 FE9E`, `MHOLE 06C0 FE9F` (one flags word,
 so one operand shape for all three); `PLCCN 00C0 FFFD`, `NCPLC 00C0 FFFE`; `SSMOV 0180 FE77` sits
 next to `BMOVE 0180 FD20 FE78 FE79 FE7A FE7B`, the same flags word as BMOVE. The name TOSSP is not
 in the compiler.
 
-The real ND-500 Assembler 2.15 (January 1982) knows none of the six (nd-lang
-`docs/measurements/asm500-unknown-words-2026-12-05.md`).
+The real ND-500 Assembler 2.15 (January 1982) knows none of the six.
 
 ### What the manual says
 
@@ -84,31 +78,24 @@ systems tasks ... known as NUCLEUS", for communication between processors and be
 Two small things in the manual text that may be OCR damage (**not checked against a scan**):
 PLCCN's `a + 1 -> A` may be `a + l -> A` (l = lower bound); NCPLC's `O -> l` is probably `0 -> l`.
 
-### What the emulators do today
+### For an emulator
 
-- nd500x and RetroCore's ND-500 CPU decode PLCCN with **two** operands (nd500x
-  `src/cpu/instructions/SYSTEM/Plccn.c`; RetroCore `Emulated.HW/ND/CPU/ND500/Instructions/SYSTEM/Plccn.cs`).
-  Compiled code with the third operand therefore decodes wrongly after it (P33).
-- The other five stop the emulator **by name** ("instruction not built") instead of running
-  anything: nd500x commit a26699c (`STOP_INSTRUCTION_NOT_BUILT`), RetroCore commit 612e037b4
-  (`CpuND500.Execute.cs`, `NotBuiltReason`). Both commits checked in their logs on 2026-12-10.
+Decode PLCCN with the number of operands that the program was written for. With the two operands of the manual, code from PLANC-500 G goes wrong after the instruction, because the third operand is then read as the next instruction.
 
 ### MICROCODE READING: the ND-500 control store (CONT-STORE-10611)
 
-- Earlier work places this store **before** the 1987 extension: the '87 instructions CAD, JUMPS,
+- This store is from **before** the 1987 extension: the '87 instructions CAD, JUMPS,
   PHYLADR, WPHS, RPHS, LREGBL, SREGBL, LCNTXT, SCNTXT, SCPUNO and SVERS have no entry in it, and the
-  absence of SVERS and TSET was carved word by word (ND500UC `docs/PLAN.md`, the 2026-09-21
-  classification; RetroCore `AbsentInstructionEvidenceTests`).
+  absence of SVERS and TSET was checked word by word.
 - For the six words of this question: **no routine for them was found in this store.** This is not
   proof of absence, because the opcode map PROM is missing (caution 2 above). No word of the store
   could be tied to FFFD, FFFE, FE9D, FE9E, FE9F or FE77.
-- **So the only surviving ND-500 microcode cannot answer question 1.**
+- So the only surviving ND-500 microcode cannot answer this question.
 
 ### MICROCODE READING: the ND-5000 control store B30
 
-B30 has every one of these instructions, under ND's own names in the label table. (We tried to
-compare with the older store A30 too, but its label file in our copy is unreadable bytes, so no
-claim is made about A30.)
+B30 has every one of these instructions, under ND's own names in the label table. (The
+older store A30 was not compared: the label file of the copy at hand cannot be read.)
 
 **Entry words found by label** (B30 listing, entry area around 001000-002050):
 
@@ -128,7 +115,7 @@ What this shows, read with care:
 
 1. **SSMOV is a real instruction in B30, with three operands**: two addresses and one value. That
    matches the compiler's three operands and its table, where SSMOV sits beside BMOVE (BMOVE also
-   takes two places and a count, manual 14.x / P33). It does **not** match the manual, where SSMOV
+   takes two places and a count, manual chapter 14). It does **not** match the manual, where SSMOV
    is "reserved". B30 labels inside the routine: `SSMOV_R` (005636), `SSMOV_BYM` (005660),
    `SSMOV_END` (005661). What SSMOV computes was not worked out for this document.
 2. **The hole instructions share one routine whose own name is MHOLE.** The body `WHOLE_1` at 004635
@@ -158,32 +145,33 @@ What this shows, read with care:
    which order the three land in memory depends on displacements that this listing prints
    unreliably, so it is not stated here. It ends with `G,OOPS` at 010514: again two operand
    specifiers.
-6. **FE9F in B30**: RetroCore's rebuilt map sends FE9F to `LOADTOS_SP` (012173), but the row
+6. **FE9F in B30**: the rebuilt map sends FE9F to `LOADTOS_SP` (012173), but the row
    says it was matched by name with the manual, not measured. In B30 the routine is reached through
    the entry `LOATSP` (002041), and the entry reads **two** values (SC3, then SC4 at 012173) and
    compares them, where the manual's TOSSP has one operand. Which code reaches `LOATSP` is not
    known.
 
 **Where the microcode is unclear:**
-- We do not know which instruction codes reach `PLCCN`, `PLCCNBI` ... `PLCCNDD`, `LOATSP` or
-  `MHOLE`, because the opcode map is ours, not ND's. In particular: does FE9F reach the hole mover
+- It is not known which instruction codes reach `PLCCN`, `PLCCNBI` ... `PLCCNDD`, `LOATSP` or
+  `MHOLE`, because ND's own opcode map is missing. In particular: does FE9F reach the hole mover
   (as the compiler's name MHOLE suggests) or `LOATSP` (as the manual's TOSSP suggests)?
 - The B30 PLCCN and NCPLC bodies take two operand specifiers. If a real 1986 compiler writes three,
   either the CPU of that time took three, or the compiler's third operand is never read, or the
-  codes changed between the compiler's design and the 1987 manual. We cannot tell which.
+  codes changed between the compiler's design and the 1987 manual. Which of these is right is not known.
 
-### What is not known (question 1)
+### What is not known about the six words
 
 - What the third operand of PLCCN, NCPLC, WHOLE, RHOLE, MHOLE and SSMOV is, as the compiler writes it.
 - Whether any ND-500 (as opposed to ND-5000) microcode ever ran these words.
 - What the NUCLEUS hole table is: where it lives, how a hole number selects an entry, what "the
-  hole is not a message" means, and what access check gives PV. No manual we hold describes it.
+  hole is not a message" means, and what access check gives PV. No manual in the collection describes it.
 - What FE9F does: MHOLE (third hole operation: insert?) or TOSSP (special TOS load).
+- Which codes select PLCCN for the other element types, and whether its operation is `A := a + l x element size`.
 - What SSMOV does, and why the 1987 manual calls it reserved when B30 has a routine for it.
 
 ---
 
-## Question 2: how a string instruction goes on after a trap
+## 2. How a string instruction goes on after a trap
 
 ### What the manual says
 
@@ -196,7 +184,7 @@ What this shows, read with care:
   is not certain from the text.
 - **Mask bit for the mic registers** (16.27, table at lines 11166-11177): "MIC" has bit number 30
   in the mask of SREGBL, LREGBL, SCNTXT and LCNTXT. The numbers in that table look octal (A1 is 10
-  right after I4 at 7; 8 and 9 never appear), so bit 30 is decimal bit 24. This is our reading of
+  right after I4 at 7; 8 and 9 never appear), so bit 30 is decimal bit 24. This is a reading of
   the table, not stated in the manual. One mask bit covers all the mic registers.
 - **PD, Part Done** (6.5.4, page 62, line 2252): "This bit is used by the microprogram in long
   interruptable instructions to indicate if the instruction is to be restarted, e.g. after page
@@ -229,12 +217,12 @@ What this shows, read with care:
   (microinstruction controller) chip.
 - **NEC-01** (3.17.2, line 2753): S1 bit 0 "Not used", bit 2 "Part done".
 
-### What the emulators do today (P18)
+- **NDIX** (`machine/cxb.h`) names the places in the context block. The comments give the numbers of manual Table 5: P is 2 and "trap P" 1. Numbers 27 and 28 (bytes 0x64, 0x68) are `cx_nu1`, `cx_nu2`; **29 and 30 (bytes 0x6C, 0x70) are `cx_am11`, `cx_al11`**; 39 and 40 (bytes 0x94, 0x98) are `cx_mic1`, `cx_mic2`.
 
-Neither nd500x nor RetroCore keeps any part-done state. After a page fault they leave I1/I2 as they
-were and run the whole instruction again. That gives the same result unless the source is changed
-by the instruction's own earlier stores (a reverse move over an overlapping string, and the
-while/until moves). No program is known to hit this (P18; nd500x `Smovn.c`).
+### For an emulator
+
+Running the whole instruction again after a page fault, with I1 and I2 as they were, gives the same result unless the instruction's own earlier stores change the source. That can happen in a reverse move over an overlapping string and in the while/until moves. Then the part-done state must be kept: PD, the
+direction bit and the mic registers.
 
 ### MICROCODE READING: the ND-500 control store (CONT-STORE-10611)
 
@@ -250,14 +238,14 @@ If n = manual Table 5 number minus 2 (P = 2 in Table 5; S1 at 16 = ST1 at 18; LL
 skipped at 21 = 23; AL#7 at 22 = THA at 24, and AL#7 is used as the trap handler table base at
 011622-011624), then: **manual mic registers 29 and 30 are AM#11 and AL#11; manual 27 and 28 are
 not saved by this store; 39 and 40 are past the end of the table (n = 28 is the last).** The "minus
-2" alignment is our inference from the matching rows, not stated anywhere.
+2" alignment follows from the matching rows, and the NDIX header says the same: 29 and 30 are `cx_am11` and `cx_al11`.
 
 AM#11 is the same register the micro program guide's MADD example uses as its count.
 
 **What the string instructions put in AM#11 / AL#11** (all writes to these two registers in the
 string area, from the ND500UC listing):
 
-| Microword | Write | Where (by the string dispatch carve, `SINTRAN/ND500/STRING-DISPATCH-BLOCK-CARVE-RELAY-2026-08-17.md`) |
+| Microword | Write | Where (from `SINTRAN/ND500/STRING-DISPATCH-BLOCK-CARVE-RELAY-2026-08-17.md`) |
 |---|---|---|
 | 003367, 003370 | `AL#11 := AM#24` (a count), `AM#11 := X#0` (I1) | after the BMOVE D body, before SMOVE |
 | 003562, 003563 | `AL#11 := AM#24`, `AM#11 := X#0` | SMVWH area (entry 672, body 3566) |
@@ -282,7 +270,7 @@ B,BM#0 D,S1`) after an overlap test (`COND,MCRY` on the two addresses), and the 
 (how far I1 has moved from the I1 saved in AM#11) and `AL#11 - AM#24`. The reverse set-up at
 003423 / 003376-003400 moves I1 and I2 to the last element (`X#0 + AL#11 - 1`, `X#1 + AL#11 - 1`),
 and 005117-005120 adds `AL#11 + 1` back at the end. NEC-01 calls S1 bit 0 "not used"; this store
-uses it as a work bit. **Our reading: bit 0 = "this move is running in reverse".**
+uses it as a work bit. **Reading: bit 0 = "this move is running in reverse".**
 
 **Restoring I1 and I2.** 005115-005116 set `X#0 := AM#11 + AM#20` and `X#1 := AL#11 + AM#20`; ten
 exits of SMOVN jump there (003757 ... 004112). So at least for SMOVN, I1/I2 at the end are
@@ -291,7 +279,7 @@ computed from the values saved in the mic registers plus a count in AM#20.
 **Where the ND-500 reading is unclear:**
 - The branch sense of the conditional words (which arm is "first start" and which is "restart")
   was not decoded with certainty; the sequencer code `SEQ?303` that follows many PD tests is not
-  in our field table. So we can say *which* registers are written and tested, not yet *in which
+  in the known field tables. So it is known *which* registers are written and tested, not *in which
   order a restart runs*.
 - Whether I1/I2 are stepped per element during the loop (e.g. SFILL's loop 005140 `X#1 + 1`,
   005154) or only at the end differs between instructions; a trap in the middle of the loop leaves
@@ -306,8 +294,7 @@ instructions (11 callers in the label table).
 
 1. **Context:** the context save writes SC1 (014735) and SC2 (014736); the context load reads two
    words into SC1 (015014) and SC2 (015015). So SC1 and SC2 survive a process switch, as the
-   ND-5000 microprogram guide says. (An earlier working note of ours said SC1/SC2 are "saved but
-   never reloaded"; 015014-015015 show that note is wrong.) The status read for the save
+   ND-5000 microprogram guide says. The status read for the save
    (`READST1`, 015017-015025) takes bits 0-4 from the MIC status (mask `37404200037` octal at
    015021, low five bits), so PD (bit 2) and bit 0 are saved with ST1.
 2. **First start** (`MB_FIRST`, 005701): `SC1 := SC2` - SC2 is the number of bytes to move, SC1 the
@@ -333,55 +320,22 @@ instructions (11 callers in the label table).
 
 **Where the B30 reading is unclear:**
 - The test at the top of `MOVE_BYTES` (005666) and in SMOVE (006354) is `TESTOBJ=46` (octal), a
-  condition code that **no ND document names** (RetroCore `src/Conditions.cs` notes the hole in both
-  the mnemonic table and ND-05.022.1 Appendix A). `COND,PDONE` is code 36 octal, and it does not
+  condition code that **no ND document names**: it is missing both in
+  the mnemonic table and in ND-05.022.1 Appendix A. `COND,PDONE` is code 36 octal, and it does not
   occur in B30 at all. The labels `MB_FIRST` / `MB_RESTART` make it very likely that 46 is the
-  restart test in this generation, but that is inference from names. RetroCore's ND-5000 engine
-  treats code 46 as always true, a choice made by its test sweep.
+  restart test in this generation, but that is inference from names.
 - `MB_CALC_ADDR` was not read.
 - How the other string instructions (compare, scan, translate, fill) use SC1/SC2 was not read.
 
-### What is not known (question 2)
+### What is not known about the restart
 
 - For each ND-500 string instruction: exactly which value each mic register holds at the moment
   of a trap (count left, count done, starting I1/I2, fill value), and in which order the restart
   path rebuilds I1/I2.
-- What mic registers 27, 28, 39 and 40 are for, since the ND-500 store saves only two (AM#11,
-  AL#11) and B30 saves only two (SC1, SC2).
+- What mic registers 27, 28, 39 and 40 are for. The ND-500 store saves only two (AM#11,
+  AL#11), and B30 saves only two (SC1, SC2).
 - Whether on the ND-500 I1/I2 move element by element (as some loops seem to do) or only at the end
   (as B30's SMOVE does), and so what a trap handler sees in I1/I2 in the saved block.
 - Whether S1 bit 0 as a "reverse" marker is a documented part of the saved state. A trap handler
   that clears "not used" bits in ST1 would break a restart.
-- Whether the register numbering in Table 5 starts at 0 or 1 (or 2) for P.
-
----
-
-## Questions for the designer
-
-1. PLANC-500 G (June 1986) writes PLCCN, NCPLC, WHOLE, RHOLE, MHOLE and SSMOV with **three** operands;
-   the 1987 manual gives PLCCN, NCPLC, RHOLE and WHOLE two. What is the third operand, and did any
-   ND-500 CPU read it?
-2. Code FE9F: the compiler calls it MHOLE (with WHOLE FE9D and RHOLE FE9E); the 1987 manual calls it
-   TOSSP, "special load of TOS", one operand. Which is right for the ND-500, and was the code given
-   out twice? In the ND-5000 B30 microcode the hole routine is named MHOLE and has three functions,
-   read, write and insert - is MHOLE the "insert" hole operation?
-3. FE77 SSMOV: the manual says "reserved for future use", but the ND-5000 B30 microcode has an SSMOV
-   routine taking two addresses and a value. What does SSMOV do?
-4. The NUCLEUS hole: what is the hole table, where is it, what does a hole number select, what
-   makes "the hole is not a message" (IOV), and what access check gives the protect violation?
-   Is there a NUCLEUS programmer's manual?
-5. PLCCN: is the operation `A := a + l x element size` (the manual's OCR reads "a + 1")? The B30
-   microcode has PLCCN for bit, byte, halfword, word, float, double and one more type - which codes
-   select them?
-6. Did any ND-500 (not ND-5000) control store include the 1987 extension? Our only ND-500 store,
-   CONT-STORE-10611, has none of it.
-7. For each string instruction, what do the mic registers hold when a trap stops it, and in which
-   order are I1 and I2 rebuilt on restart? In our ND-500 store the two saved mic registers are AM#11
-   and AL#11; is that all of it, and what are mic registers 27, 28, 39 and 40 used for?
-8. Do I1 and I2 in the saved register block show the starting values or the progress so far while
-   PD is set? (B30's SMOVE keeps the starting values and counts in SC1.)
-9. Both our ND-500 store and B30 use ST1 bit 0 to mark a move running in reverse. Is that right,
-   and should a trap handler leave bit 0 alone?
-10. Table 5 numbers "Trapping P" 1 and P 2; section 16.27 says the program counter is register 0.
-    Which numbering is right for SREGBL/LREGBL, and is the mask table in 16.27 octal (MIC = bit 30
-    octal = 24)?
+- Which register numbering holds for SREGBL and LREGBL: in Table 5 "Trapping P" is 1 and P is 2, in section 16.27 the program counter is register 0.

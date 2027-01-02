@@ -153,7 +153,7 @@ All command codes are defined in N500-SYMBOLS.SYMB.TXT with the `CM` prefix.
 
 | Symbol | Octal | Decimal | Binary | Description |
 |--------|-------|---------|--------|-------------|
-| CMREA | 000020 | 16 | 010000 | Read address |
+| CMREA | 000020 | 16 | 010000 | Read ECO levels (RECO) |
 | CMLPA | 000021 | 17 | 010001 | Load physical address |
 | CMDRW | 000026 | 22 | 010110 | Direct read word |
 | CMDWW | 000024 | 20 | 010100 | Direct write word |

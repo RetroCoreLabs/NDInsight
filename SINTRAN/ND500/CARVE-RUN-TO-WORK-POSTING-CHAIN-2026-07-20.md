@@ -1,19 +1,15 @@
-# CARVE: Operator RUN -> swapper gets real work -> domain runs (the road to NLL:) (2026-07-20)
+# From RUN to a running ND-500 program: how the swapper gets its work
 
-**Full path:** `SINTRAN\ND500\CARVE-RUN-TO-WORK-POSTING-CHAIN-2026-07-20.md`
-**Track:** SINTRAN carving (Phase 4 - the road to the `NLL:` prompt).
-**Method:** direct read of SINTRAN-L NPL (`MP-P2-N500.NPL`, `RP-P2-N500.NPL`) for LOGIC, cross-checked
-against L07 symbol tables for the field/message-code VALUES (`SYMBOLS\L07\*.TXT`), and against the D4
-finding (`ND500-D4-RUN-BLOCKER-FINDING-2026-07-19.md`) + the context-block carve
-(`CARVE-SWAPPER-CONTEXT-BLOCK-BUILDER-2026-07-20.md`).
+What happens after `RUN` in the ND-500 monitor, step by step, and when `5ACTSWAPPER` gives the swapper something to do.
 
-**Grades:** `[V]` byte/symbol-verified from the L07 tables or from the D4 live harness; `[I]` inferred
-from NPL logic (NPL is a DIFFERENT revision than the L07 bytes - logic only, never final byte authority);
-`[OPEN]` unresolved. Numbers OCTAL unless prefixed `0x`. ASCII only; "section N" not the sign.
+**Where it comes from.** The NPL source of SINTRAN L (`MP-P2-N500.NPL`, `RP-P2-N500.NPL`) for the logic, and the L07 symbol tables (`SINTRAN/NPL-SOURCE/SYMBOLS/L07/`) for the values. The NPL source is not of exactly the same revision as the L07 binaries. Related:
+[ND500-D4-RUN-BLOCKER-FINDING-2026-07-19.md](ND500-D4-RUN-BLOCKER-FINDING-2026-07-19.md), [CARVE-SWAPPER-CONTEXT-BLOCK-BUILDER-2026-07-20.md](CARVE-SWAPPER-CONTEXT-BLOCK-BUILDER-2026-07-20.md).
+
+`[V]` = read in the symbols or the source, `[I]` = inferred, `[OPEN]` = not known. Numbers are octal unless they start with `0x`.
 
 ---
 
-## BOTTOM LINE (answers the three questions)
+## In short
 
 1. **What calls `5ACTSWAPPER` / posts real `SWPINFO` work?** A **PAGE FAULT taken by a RUNNING ND-500
    process** (the domain, or any placed process). The fault arrives as a level-12 STOP message; SINTRAN's
@@ -21,17 +17,9 @@ from NPL logic (NPL is a DIFFERENT revision than the L07 bytes - logic only, nev
    which writes `SWMSG.SWPINFO` (`HSWPI=104`) to point at the faulting message. It is **NOT** an explicit
    activation issued by RUN, and RUN does **NOT** post swapper work directly. `[V]`
 
-2. **What must the EMULATOR do to trigger it?** The placed domain must **actually START executing** (RUN
-   issues a `3START` = mailbox 23B), and then **generate a real level-12 STOP message** - either a PAGE
-   FAULT (`STOPR=TRAPCODE`, `TRAPN=46`) which routes to the swapper, or a MONITOR CALL (`STOPR=MOCALL`)
-   which routes to `MCHANDLE`. There is no path where posting `SWPINFO` by hand substitutes for the
-   domain running and faulting. `[V]`
+2. **What an emulator must do.** The domain must really start to run (`RUN` gives a `3START` = mailbox 23B) and then stop with a real level-12 message: a PAGE FAULT (`STOPR=TRAPCODE`, `TRAPN=46`), which goes to the swapper, or a MONITOR CALL (`STOPR=MOCALL`), which goes to `MCHANDLE`. `[V]`
 
-3. **Cross-check with the RUN precondition (task #13):** RUN of a properly-placed domain issues the
-   domain `3START`; execution then reaches `5ACTSWAPPER` ONLY through a page fault, and reaches `NLL:`
-   output through `MCHANDLE` (monitor calls). **The current D4 stop is UPSTREAM of all of this**: the
-   SWAPPER'S OWN cold-start (process 0) has not completed/parked, so RUN still fails "NO WELL DEFINED
-   PROGRAM" and never gets to `3START` the domain. `5ACTSWAPPER` is not even reached yet. `[V]`
+3. **The swapper must be ready first.** As long as the swapper's own start (process 0) is not finished, `RUN` answers "NO WELL DEFINED PROGRAM" and the domain is never started (*emulator*).
 
 ---
 
@@ -39,7 +27,7 @@ from NPL logic (NPL is a DIFFERENT revision than the L07 bytes - logic only, nev
 
 ```
 operator RUN
-  -> [H0] RUNN precondition (well-defined program)         [V, task #13]
+  -> [H0] RUNN precondition (well-defined program)         [V]
   -> [H1] RUNN issues domain 3START (mailbox 23B)           [I]
   -> [H2] domain EXECUTES on the ND-500 CPU                 [I]
         |-- (a) MON call -> STOPR=MOCALL  -> DECOMESS -> MCHANDLE -> output "NLL:"   [V]
@@ -50,17 +38,16 @@ operator RUN
         domain -> domain continues -> NLL:
 ```
 
-### H0 - RUN precondition [V, prior carve task #13]
+### H0 - RUN precondition [V]
 `RUN`/`GO`/`CONTINUE` all issue `RUNN` = MON 60 subfn `12B`; its "well defined program" runnable state is
 set only on the all-success path of PLACE's `START-STANDARD-DOMAIN @043011`. Source:
-`ND500-D4-RUN-BLOCKER-FINDING-2026-07-19.md` section 8. Not re-derived here.
+`ND500-D4-RUN-BLOCKER-FINDING-2026-07-19.md` section 1.
 
 ### H1 - RUN starts the DOMAIN via mailbox `3START` [I]
 The domain is activated by a mailbox message carrying `MICFU = 3START`. Symbol `[V]`: `3STAR=000023`
 (= mailbox **23B StartProcess**, `SYMBOLS\L07\*`). The N5XXC driver dispatch has `3START` in slot 23
-(`STAOPP`, `MP-P2-N500.NPL:398`). The servicer's 23B StartProcess is REAL/wired to `CpuND500`
-(D4 finding section 7). The exact `RUNN -> 3START` emission site is on the ND-100 monitor side
-(`nd-500-mon` J04) and is `[I]` here, not carved in this pass.
+(`STAOPP`, `MP-P2-N500.NPL:398`). The exact `RUNN -> 3START` emission site is on the ND-100 monitor side
+(`nd-500-mon` J04) and is `[I]` here.
 
 ### H2 - the domain executes and STOPS for service [V]
 When the running ND-500 process needs the ND-100, the CPU stops and a level-12 message is delivered to
@@ -145,54 +132,17 @@ work (5ACTSWAPPER). `[V/I]`
 
 ---
 
-## WHY the current D4 state has not reached H1 yet [V, from the finding]
+## What must be in place before the domain runs
 
-Per `ND500-D4-RUN-BLOCKER-FINDING-2026-07-19.md` sections 12i-12l: on this ND-5800 image, PLACE-DOMAIN
-drives `500IN` init (LOAD control store + LOAD swapper) and **the SWAPPER (process 0) is 3START'd and
-executes**. It runs clean on `CpuND500` up to `PC=0x0800913B`, then dereferences a null taken from an
-EMPTY message (SWMSG buffer reads zero). That is the **swapper's COLD-START** path (`SWMESS`/`MSWSTART`),
-which should let the swapper initialize and PARK. Because it does not complete, PLACE never finishes, so:
-- RUN still prints `NO WELL DEFINED PROGRAM` (precondition H0 never satisfied), and
-- the DOMAIN `LINKAGE-LOAD-H02` is **never** `3START`'d, so no domain fault ever occurs, so
-- `TRAPDECODER` and `5ACTSWAPPER` are **not reached at all** in the current state.
+1. **The swapper must finish its own start and wait.** At a cold start it gets its START message through `SWMSG.SWPINFO` (`SWMESS`/`MSWSTART`). It must be able to fetch it with `RIOM`; otherwise it stops with a fatal error, and `PLACE-DOMAIN` does not finish
+   ([OCTOBUS-SWAPPER-HANDOFF-2026-07-25.md](OCTOBUS-SWAPPER-HANDOFF-2026-07-25.md) section 6). `[V]`
+2. **`RUN` sends a `3START` (mailbox 23B) for the domain.** It does so only when the placing has succeeded (H0). `[V]`
+3. **The domain runs, and each stop reaches SINTRAN as a message on level 12:**
+   - **Monitor calls** (this is how `NLL:` is printed): stop with `STOPR=MOCALL`, then `DECOMESS -> MCHANDLE` does the output. This needs the swapper only if the domain has page faults. `[V]`
+   - **Page faults**: stop with `STOPR=TRAPCODE` and `TRAPN=46`. Only that runs `TRAPDECODER -> 5ACTSWAPPER` and fetches the page with `5SWRT` (`MON 131`). `[V]`
+4. `RUN` gives the swapper no work: it gets work only when a running process has a page fault (H2b -> H3 -> H4). A `SWPINFO` written by hand does not replace that. `[V]`
 
-So the swapper-work-posting chain (H3-H5) is real and carved, but it sits BEHIND two gates that are not
-yet open: (1) swapper cold-start must park; (2) RUN must `3START` the domain.
-
----
-
-## WHAT THE EMULATOR MUST DO TO REACH NLL:
-
-In order, each a distinct requirement:
-
-1. **Make the swapper's cold-start COMPLETE and PARK (current blocker).** The swapper reads its START
-   message via `SWMSG.SWPINFO` and must reach its idle/park state, not null-deref. Either the START
-   message (`SWMESS`/`MSWSTART`, `SWPINFO=start msg`) must be delivered non-empty, or the swapper's
-   "no work -> park" branch must be taken. This is the top item (D4 finding 12l). `[V - this is the wall]`
-
-2. **Let RUN issue a real `3START` (mailbox 23B) for the DOMAIN.** Already wired: servicer 23B
-   StartProcess is REAL (D4 finding section 7). Gated only by H0 (needs gate 1 first). `[V]`
-
-3. **Run the DOMAIN on `CpuND500` and deliver its STOP messages faithfully:**
-   - **Monitor calls** (how `NLL:` is printed): the domain stops with `STOPR=MOCALL` -> the emulator's
-     3022/mailbox must present that stop so `DECOMESS -> MCHANDLE` services the output. This is the
-     MINIMAL path to `NLL:` and **needs the swapper only if the domain page-faults**. `[V]`
-   - **Page faults** (only if the placed domain is demand-paged): the `CpuND500` page fault
-     (`LastPageFault`) must be surfaced to the mailbox as a level-12 STOP with `STOPR=TRAPCODE` and
-     `TRAPN=46`, NOT swallowed. Only that runs `TRAPDECODER -> 5ACTSWAPPER` and pages it in via `5SWRT`
-     (`MON 131`). `[V]`
-
-4. **Do NOT fake `SWPINFO` to shortcut this.** RUN posts no swapper work; the swapper only ever gets work
-   from a RUNNING process faulting (H2b -> H3 -> H4). A hand-written `SWPINFO` is not a substitute for the
-   domain executing. `[V]`
-
-**Important honest nuance `[OPEN]`:** whether `LINKAGE-LOAD-H02` demand-faults at all is unresolved. If
-PLACE-DOMAIN placed its segments RESIDENT (the observed `14B RESIWR` burst into ND-500 memory) and the
-`CpuND500` MMU maps them, the domain can run to `NLL:` with **zero** swapper involvement - purely via the
-MON-call path (H2a / `MCHANDLE`), with the swapper idle. In that case the swapper-work chain (H3-H5) is
-NOT on the critical path to `NLL:`; the critical path is: swapper parks (gate 1) -> domain `3START`
-(gate 2) -> domain MON-call output (`MCHANDLE`). The swapper-work chain becomes load-bearing only for a
-domain that actually demand-pages. Settling which case applies needs a live run once gate 1 is open.
+**Not known:** whether `LINKAGE-LOAD-H02` has page faults at all. If `PLACE-DOMAIN` has put all its segments in memory (many `14B RESIWR` messages were seen), it can come to `NLL:` with monitor calls only, and the swapper stays idle.
 
 ---
 
@@ -210,5 +160,4 @@ domain that actually demand-pages. Settling which case applies needs a live run 
 | MCHANDEL services domain monitor calls (NLL: output path) | `MP-P2-N500.NPL:1267` (136764) | [V] |
 | 5SWRT pages the fault in via MON 131 ABSTR | `RP-P2-N500.NPL:16-58` (126464) | [V] |
 | Field/code values HSWPI/TRAPN/SWPFU/SWPST/3MONCO/3START/MOCALL/TRAPCODE/5SWPROC/MSWPFAULT | `SYMBOLS\L07\*.TXT` | [V] |
-| Current D4 stop is swapper cold-start (0x913B null-deref), not the domain | `ND500-D4-RUN-BLOCKER-FINDING-2026-07-19.md` 12i-12l | [V] |
-| Whether LINKAGE-LOAD-H02 demand-faults or runs resident | (needs live run) | [OPEN] |
+| Whether LINKAGE-LOAD-H02 demand-faults or runs resident | not seen | [OPEN] |

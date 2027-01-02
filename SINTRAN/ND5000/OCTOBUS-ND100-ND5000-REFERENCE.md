@@ -168,7 +168,7 @@ From `N5000-SYMBOLS.SYMB.TXT` (5-char symbol truncation: CMMACLE→CMMAC, CMACON
 |---|---|---|---|
 | CMACK | 000 | 0x00 | Acknowledge |
 | CMSYS(PAR) | 016 | 0x0E | System parameter (multibyte MCOMMAND high byte) |
-| CMREA | 020 | 0x10 | Read address |
+| CMREA | 020 | 0x10 | Read ECO levels (RECO) |
 | CMRUN / CMSTO / CMCON / CMRES | 033/034/035/036 | 0x1B-0x1E | Run / Stop / Continue / Reset |
 | **CMMAC** | **041** | **0x21** | Master clear (as emergency: 241B) |
 | **CMACO** | **042** | **0x22** | Continue ACCP (as emergency: 242B) |

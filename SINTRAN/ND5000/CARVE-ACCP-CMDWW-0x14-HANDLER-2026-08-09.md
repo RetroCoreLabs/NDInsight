@@ -1,9 +1,8 @@
-# Carve — ACCP command 0x14 = CMDWW (024B) handler (2026-08-09)
+# ACCP command `0x14` = CMDWW (024B): write a control-store word
 
-**Full path:** `SINTRAN\ND5000\CARVE-ACCP-CMDWW-0x14-HANDLER-2026-08-09.md`
-**Scope:** E2-P2, first of the 31 unnamed dispatcher arms. Does NOT touch `ACCP-COMPLETE-REFERENCE.md`.
-**Reads with:** `CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md` (the arm map),
-`CM-SYMBOLS-ARE-THE-OCTOBUS-ARM-CODES-2026-08-03.md` (CM*-symbol = arm-code binding).
+How the ACCP firmware (`Installation/Communication/OctobusAccp/eprom/octo.bin`, MC68000) carries out octobus command `0x14`, the command LOCSD of ND-05.020.01 section 5.3.17.
+The command that reads is [`0x16`](CARVE-ACCP-CMDRW-0x16-HANDLER-2026-08-09.md). All commands:
+[CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md](CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md).
 
 ## Result
 
@@ -44,7 +43,7 @@ loop (4EF4):
 4F74  andi.l #0xFFFF,D0; tst.l D0
 4F7C  beq 4F9E              ; checksum sum==0 -> success
       (sum!=0): D0=0xFF jsr 0x6986; D0=4 jsr 0x6986; jsr 0x6A64  ; NAK code 4 = checksum error
-4F9E  D0 = @0x52 (first param); jsr 0x73B2   ; act on the loaded word  [73B2 not yet decompiled]
+4F9E  D0 = @0x52 (first param); jsr 0x73B2   ; act on the loaded word  [address out, then WCS = write]
 4FA8  tst.w 0x113138; bne 4F9E                ; wait/ready spin
 4FB2  D0 = 0; jsr 0x6986                       ; ACK code 0 = success
 4FBC  bra.w 0x6878         ; back to dispatcher
@@ -62,18 +61,6 @@ Cross-checks:
 - **[V]** `0x14 = CMDWW = 0o24` (N500-SYMBOLS.SYMB). Arm at `0x4EDC`. Handler reads 8 halfwords +
   1 checksum word into `0x1144F0`, validates `sum & 0xFFFF == 0`, NAKs code 4 on mismatch, ACKs 0 on
   success, uses the `0x1143AC` mode flag for an alternate path.
-- **[INFERRED]** the "DWW" long form; the exact action of `0x73B2` (consumes the first param — likely
-  the target CS/mem address or a commit) and `0x6FFA` (the per-word message reader). Decompiling
-  `0x6FFA`/`0x73B2` is the obvious next step to upgrade these to [V].
-
-## Wrong turns — do not repeat
-
-- The Ghidra ACTIVE program was `encos-err-ii-b01.brf` (an ND-100 BRF), not octo.bin — a bare
-  `get_disassembly` returned garbage undefined bytes. ALWAYS pass `program_name: "octo.bin"`.
-- octo.bin is loaded from `C:\Temp\octo\octo.bin` (not the NDInsight eprom path); confirmed
-  equivalent by the `cmpi.b #0x14` arm landing exactly at the carved `0x4EDC`.
-
-## Open
-
-- 30 unnamed arms remain (worklist in the E2-P1 map). Next in chain order: `0x15 @ 0x4FC0` (`CMRWC`
-  family — note the map already shows 0x15 unnamed; SYMB gives `CMRWC/CMADR 0o25`).
+- **[V]** `0x73B2` takes the first parameter as the control-store address, shifts it out with `0x76E6`, shifts the eight halfwords out with `0x7776`, and gives ACON
+  command `0x0006` = WCS, write control store (`0x73D2`).
+- **[INFERRED]** the long form of "DWW".

@@ -145,25 +145,7 @@ it to the host first page, where the ND-100 runs it from word 0:
 3. DMA the byte buffer to the host as big-endian 16-bit words (the card's byte→word PAL),
    starting at word 0; the ND-100 LOAD microcode runs it.
 
-> **Implementation status.** Both emulators now reproduce this **byte-for-byte** on boot
-> failure (RetroCore C# `NDBusFloppyDMA.DmaAutoloadErrorImage`; nd100x C
-> `DmaAutoloadErrorImage`). The image bytes are verified against the ROM hexdump and the DMA is
-> unit-tested (the C# test decodes the DMA'd words back to `"...LOAD-ERROR:...50..."`). The
-> entry point word 0 is inferred from the image layout (code at the start); an end-to-end
-> "boots, message appears on the console" integration test is **not** part of this change.
-
-The captured ND-100 memory images for these two failure paths are preserved as front-panel
-`DEPOSIT` scripts in the Ghidra project folder — they are the ground truth for the operator-
-visible messages:
-- `RetroGhidra:N100-FLOPPY-3112\ND Code\Load_error.txt` — the
-  "`** LOAD-ERROR: nn **`" image (oct 50 path).
-- `RetroGhidra:N100-FLOPPY-3112\ND Code\wrong_bootstrap.txt` — the
-  "`** WRONG BOOTSTRAP ! **`" image (oct 51 path).
-- `RetroGhidra:N100-FLOPPY-3112\ND Code\DEPOSIT 0 77400.txt` — a working
-  bootstrap memory image (octal words at octal addresses 0–310).
-- `RetroGhidra:N100-FLOPPY-3112\ND Code\convert.cs` — the helper that
-  turns captured Z80 fragments into ND-100 `DEPOSIT` lines (its embedded strings contain both
-  the LOAD-ERROR and WRONG-BOOTSTRAP text).
+That the ND-100 starts at word 0 of the image is inferred from the layout of the image (code at the start).
 
 ## 4.5 No hardware LOAD-button path on the card  [FIRMWARE — verified]
 
@@ -196,5 +178,4 @@ real Z80 firmware):
 > **[COULD NOT DETERMINE]** The precise BPUN header field arithmetic (`ram:1b52-1b82`) that
 > yields the exact numeric load address and count. If a functional emulator needs bit-exact
 > addresses, either (a) run the real firmware, or (b) parse the BPUN format from its own
-> specification. The working `DEPOSIT 0 77400.txt` image is a concrete example to validate
-> against (its word 0 = `77400₈`, addresses 0–310₈).
+> specification. One working bootstrap has word 0 = `77400₈` and fills addresses 0–310₈.

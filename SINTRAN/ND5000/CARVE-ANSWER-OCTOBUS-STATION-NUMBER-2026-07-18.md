@@ -1,12 +1,10 @@
-# CARVE ANSWER - Octobus own-station number: read from INPUT STATUS (+2) bits 13:8, statically
+# How the ND-100 octobus card tells its own station number
 
-Answers `nd5000uc:CARVER-REQUEST-OCTOBUS-STATION-NUMBER-2026-07-18.md`
-(how does SINTRAN/TPE read and validate the ND-100 octobus own station number).
+SINTRAN and the test program TPE OCTOBUS read it from INPUT STATUS (+2), bits 13:8.
 
 Sources of truth:
-- `D:\ND\S\testprog\x\octobus-b00.test` (TPE OCTOBUS B00), full fresh disassembly
-  this session via nd100-dis. File-to-VA mapping **file word offset = VA - 0x6B00**,
-  double-validated against two independently known words from the 2026-07-16 carve
+- The test program TPE OCTOBUS B00, disassembled. File-to-VA mapping **file word offset = VA - 0x6B00**,
+  double-validated against two independently known words
   (magic 0x71C7 at VA 0xd080 = file word 0x6580; station mask 0x3F00 at VA 0xd3cb =
   file word 0x68cb). All `ram:xxxx` addresses below are the same hex VAs as the
   Ghidra project.

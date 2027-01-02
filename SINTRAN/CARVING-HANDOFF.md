@@ -86,12 +86,11 @@ FPT2ENTRY -> FUNCS[code] -> ND-500 op` is read in the bytes. The control store c
 Some texts describe a "TAG code" protocol between the ND-100 and the ND-500 (codes 8/9/16 = MonitorCall / PageFault / OperationComplete).
 It exists neither in the ND hardware nor in SINTRAN. What is there is the 5MPM message handshake of section 1.3a.
 
-### 1.4a The SCSI directory mount and RDIV overflow
+### 1.4a The SCSI directory mount and the RDIV instruction
 
-The mount's geometry-check division `(UHLIM/2)/divisor` overflows `RDIV` (141600), and the code needs the quotient all the same:
-on overflow the CPU writes A and D and then sets Z. An emulator that leaves A and D alone gives error 243B
-before block 0 is read. See
-`tools\sintran-segment-carver\versions\L-VSX-500\re\kernel-carving\RCBLO\README.md` section 4.
+The mount's geometry check divides `(UHLIM/2)/divisor` with `RDIV` (141600). The quotient can be from 32768 to 65535, for example 61036 / 1. By the microcode that is no
+overflow, and A and D are written. An emulator that takes it as an overflow and leaves A and D alone gives error 243B
+before block 0 is read. See [`scsi-control-record-and-mount-math.md`](Devices/SCSI/scsi-control-record-and-mount-math.md) section 5.
 
 ### 1.5 File-name abbreviation matcher
 

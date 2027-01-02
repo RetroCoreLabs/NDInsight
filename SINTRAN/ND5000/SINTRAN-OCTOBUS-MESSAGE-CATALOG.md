@@ -299,9 +299,9 @@ Ordered by when SINTRAN will hit it:
      **Messack = micro RUNNING, Messnak-7 = NOT running**. After a 244B
      TERMINATE SINTRAN expects **Messnak-7**; a canned Messack → "ACCP was
      terminated; Microprogram is running". Track a `_microRunning` flag
-     (TERMINATE/STOPMIC 034B/master-clear → false; STARTMIC 033B → true).
+     (TERMINATE/STOPMIC 034B/master-clear → false; STARTMIC 066B → true).
    - Observed OMD-3 init prologue (all else = Messack): DISKICK 062B, STOPMIC
-     034B, CPURES 071B, LPARP 021B, VPARP 022B; then LOCSM, STARTMIC 033B.
+     034B, CPURES 071B, LPARP 021B, VPARP 022B; then LOCSM, STARTMIC 066B.
    - The complete order for a 5800, from a capture of SINTRAN L starting against an
      emulated ACCP (the commands are SINTRAN's own, the answers are the emulator's):
      LSSYSPAR 016B to OMD 3; then to OMD 4: READSELFT 060B, LSSYSPAR, ALIVE 037B

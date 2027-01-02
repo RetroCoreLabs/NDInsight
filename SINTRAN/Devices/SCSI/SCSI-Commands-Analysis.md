@@ -1,8 +1,7 @@
 # SINTRAN III SCSI Commands Analysis
 
-**Document Created:** 2025-10-13
-**Source Files:** IP-P2-SCSI-DISK.NPL, IP-P2-SCSI-DRIV.NPL
-**Purpose:** Document all SCSI commands used, their response requirements, and custom command support
+The SCSI commands that SINTRAN III sends, what it expects back, and how a program can send its own command. Read from the NPL source
+`SINTRAN/NPL-SOURCE/NPL/IP-P2-SCSI-DISK.NPL` and `IP-P2-SCSI-DRIV.NPL`.
 
 ---
 
@@ -33,8 +32,8 @@ SINTRAN III uses two command mapping arrays (`SCSF1` and `SCSF2`) that map SINTR
 |:--------:|:-----:|:-----------:|:-----------|:------|
 | 0 | 00 | 0x08 | READ(6) | Read sectors |
 | 1 | 01 | 0x0A | WRITE(6) | Write sectors |
-| 2 | 02 | 0x2F | VERIFY(6) | Verify data |
-| 3 | 03 | 0x2F | VERIFY(6) | Verify with compare |
+| 2 | 02 | 0x2F | VERIFY(10) | Verify data |
+| 3 | 03 | 0x2F | VERIFY(10) | Verify with compare |
 | 4 | 04 | 0x0B | SEEK(6) | Seek to address |
 | 16 | 20 | 0x00 | TEST UNIT READY | Check device status |
 | 19 | 23 | 0x15 | MODE SELECT(6) | Set device parameters |
@@ -47,8 +46,8 @@ SINTRAN III uses two command mapping arrays (`SCSF1` and `SCSF2`) that map SINTR
 | 37 | 45 | 0x0A | WRITE(6) | Write control area |
 | 48 | 60 | 0x08 | READ(6) | Read (double address) |
 | 49 | 61 | 0x0A | WRITE(6) | Write (double address) |
-| 50 | 62 | 0x2F | VERIFY(6) | Verify (double address) |
-| 51 | 63 | 0x2F | VERIFY(6) | Verify compare (double addr) |
+| 50 | 62 | 0x2F | VERIFY(10) | Verify (double address) |
+| 51 | 63 | 0x2F | VERIFY(10) | Verify compare (double addr) |
 | 54 | 66 | 0x08 | READ(6) | Read with special handling |
 | 57 | 71 | 0x2E | WRITE AND VERIFY | Write with verify |
 | 59 | 73 | 0x00 | TEST UNIT READY | Device ready check |
@@ -434,18 +433,18 @@ Bytes 5-7: Block Length (0 for variable blocks)
 
 ---
 
-### 8. VERIFY(6) (0x2F)
+### 8. VERIFY(10) (0x2F)
 
-**Function Codes:** 2, 3, 50, 51, 62, 63
+**Function Codes:** 2, 3, 62 and 63 octal. The opcode 057 octal in `SCSF1` is 0x2F, the ten-byte VERIFY. Tapes (`SCSF2`) use 023 octal = 0x13, VERIFY(6).
 
 **Command Block:**
 ```
-Byte 0: 0x2F | (LUN << 5) | (Address MSB)
-Byte 1: Address middle
-Byte 2: Address LSB
-Byte 3: Verification Length
-Byte 4: Control
-        - Bit 1: BYTCHK (Byte Check) - compare with host data
+Byte 0: 0x2F
+Byte 1: LUN << 5, and bit 1 = BYTCHK (Byte Check) - compare with host data
+Bytes 2-5: Logical Block Address
+Byte 6: Reserved
+Bytes 7-8: Verification Length
+Byte 9: Control
 ```
 
 **Two Modes:**
@@ -470,10 +469,10 @@ Line 198: "COMPARE NOT IMPLEMENTED" - SINTRAN may not fully support BYTCHK=1 mod
 
 **Command Block:**
 ```
-Byte 0: 0x2E | (LUN << 5)
-Byte 1: Flags
+Byte 0: 0x2E
+Byte 1: LUN << 5, and flags (bit 1 = BYTCHK, set in SCSF1)
 Bytes 2-5: Logical Block Address
-Bytes 6-7: Reserved
+Byte 6: Reserved
 Bytes 7-8: Transfer Length
 Byte 9: Control
 ```
@@ -861,253 +860,70 @@ struct FormatInfo {
 
 ## Implementation Requirements
 
-### For C# SCSI Emulator
+What an emulated SCSI disc or tape must do for SINTRAN. The controller, its registers and its interrupts are in
+[SCSI-C#-Implementation-Guide.md](SCSI-C%23-Implementation-Guide.md).
 
-To properly support SINTRAN's SCSI expectations, the C# emulator must:
+#### 1. Commands
 
-#### 1. Implement All Commands
+- **Needed by the driver itself:** TEST UNIT READY, REQUEST SENSE (extended format), INQUIRY (with the right device type), READ CAPACITY(10) for a disc or READ BLOCK LIMITS for a tape,
+  READ(6), WRITE(6), MODE SENSE(6), MODE SELECT(6). READ and WRITE are sent in the 10-byte format when the address or the number of blocks does not fit in the 6-byte format.
+- **Used when a program asks for the function:** SEEK(6), VERIFY(10), RESERVE, RELEASE, START/STOP UNIT, FORMAT UNIT, WRITE AND VERIFY, and the tape commands.
 
-Support all commands in SCSF1/SCSF2 tables, particularly:
+#### 2. Status
 
-- ✅ **Must Have:**
-  - TEST UNIT READY
-  - REQUEST SENSE (with proper extended sense format)
-  - INQUIRY (with proper device type response)
-  - READ CAPACITY(10) or READ BLOCK LIMITS
-  - READ(6) and WRITE(6)
-  - MODE SENSE(6) and MODE SELECT(6)
+GOOD 0x00, CHECK CONDITION 0x02, BUSY 0x08, RESERVATION CONFLICT 0x18. After CHECK CONDITION the device must have valid extended sense data.
 
-- ⚠️ **Should Have:**
-  - SEEK(6) for performance
-  - VERIFY(6) for data integrity
-  - RESERVE/RELEASE for multi-host
-  - START/STOP UNIT for removable media
+#### 3. REQUEST SENSE
 
-- 🔧 **Optional:**
-  - FORMAT UNIT
-  - WRITE AND VERIFY
-  - Tape commands (if emulating tape)
+Extended sense, 18 bytes:
 
-#### 2. Status Handling
+| Byte | Content |
+|---|---|
+| 0 | 0x70, current error |
+| 2 | sense key |
+| 3-6 | information |
+| 7 | additional length, 10 |
+| 8-11 | command specific |
+| 12, 13 | additional sense code and qualifier |
+| 14 | field replaceable unit |
+| 15-17 | sense key specific |
 
-**Return proper SCSI status:**
+Sense keys that matter to SINTRAN:
 
-```csharp
-public enum ScsiStatus : byte
-{
-    Good = 0x00,
-    CheckCondition = 0x02,
-    ConditionMet = 0x04,
-    Busy = 0x08,
-    Intermediate = 0x10,
-    IntermediateConditionMet = 0x14,
-    ReservationConflict = 0x18,
-    CommandTerminated = 0x22,
-    QueueFull = 0x28
-}
-```
-
-**For CHECK CONDITION, prepare valid extended sense data.**
-
-#### 3. REQUEST SENSE Response
-
-Must return valid extended sense data:
-
-```csharp
-public class ExtendedSenseData
-{
-    public byte ErrorCode = 0x70;        // Current error
-    public byte SenseKey;                // 0x00-0x0F
-    public byte[] Information = new byte[4];
-    public byte AdditionalSenseLength = 10;
-    public byte[] CommandSpecificInfo = new byte[4];
-    public byte AdditionalSenseCode;     // ASC
-    public byte AdditionalSenseCodeQualifier; // ASCQ
-    public byte FieldReplaceableUnitCode;
-    public byte[] SenseKeySpecific = new byte[3];
-}
-```
-
-**Critical Sense Keys for SINTRAN:**
-
-- **0x00 (NO SENSE)**: Operation succeeded
-- **0x01 (RECOVERED ERROR)**: Error but data is valid
-- **0x02 (NOT READY)**: Device not ready
-- **0x03 (MEDIUM ERROR)**: Unrecoverable read/write error
-- **0x05 (ILLEGAL REQUEST)**: Invalid command or parameter
-- **0x06 (UNIT ATTENTION)**: Device reset or media changed - **triggers re-initialization**
-- **0x0B (ABORTED COMMAND)**: Command aborted - triggers retry
+- **0x00 (NO SENSE)**: operation succeeded
+- **0x01 (RECOVERED ERROR)**: error but data is valid
+- **0x02 (NOT READY)**: device not ready
+- **0x03 (MEDIUM ERROR)**: unrecoverable read/write error
+- **0x05 (ILLEGAL REQUEST)**: invalid command or parameter
+- **0x06 (UNIT ATTENTION)**: device reset or media changed - **triggers re-initialization**
+- **0x0B (ABORTED COMMAND)**: command aborted - triggers retry
 - **0x0C (COPY ABORTED)**: COPY command failed
 
-#### 4. INQUIRY Response
+#### 4. INQUIRY
 
-Must return proper INQUIRY data:
+36 bytes: byte 0 device type (0 disk, 1 tape, 5 CD-ROM), byte 1 bit 7 removable, byte 2 version, byte 3 response format, byte 4 additional length (31), bytes 8-15
+vendor, 16-31 product, 32-35 revision, in ASCII with spaces.
 
-```csharp
-public class InquiryData
-{
-    public byte PeripheralDeviceType;   // 0=disk, 1=tape, 5=CD-ROM
-    public bool Removable;
-    public byte Version = 0x02;         // SCSI-2 compliance
-    public byte ResponseDataFormat = 0x02;
-    public byte AdditionalLength = 31;  // n-4 where n=36
-    public byte[] Vendor = new byte[8]; // ASCII, space-padded
-    public byte[] Product = new byte[16]; // ASCII, space-padded
-    public byte[] Revision = new byte[4]; // ASCII
+#### 5. Function 74 (octal)
 
-    // Followed by READ CAPACITY or READ BLOCK LIMITS
-}
-```
+The device must take a command block from a program (6, 10 or 12 bytes), transfer data if there is any, and return status. An unknown command gives
+CHECK CONDITION with ILLEGAL REQUEST.
 
-#### 5. Function 74 Support
+#### 6. Interrupts
 
-**Must support user-specified CDB execution:**
+- One interrupt for each phase change.
+- Bit 9 of `RSTAU` shows an interrupt from the NCR chip. The driver tests it with `A BIT 11`, which is octal.
+- The level 11 interrupt goes to the ND-100.
+- After `WCONT` = 0 the operation waits until the driver writes `WCONT` = 5.
 
-```csharp
-public void ExecuteUserCommand(byte[] cdb, byte[] dataBuffer,
-                               int dataLength, bool dataIn)
-{
-    // 1. Validate CDB (6, 10, or 12 bytes)
-    // 2. Parse opcode from cdb[0]
-    // 3. Execute command
-    // 4. Transfer data if dataLength > 0
-    // 5. Return status
-}
-```
+#### 7. Time limit
 
-**Security Considerations:**
-- Consider limiting dangerous commands (FORMAT UNIT, WRITE BUFFER, etc.)
-- Or require special permissions for raw SCSI access
-- Log all Function 74 commands for audit
+- Default: 2^4 = 16 seconds; A register bits 0-3 can give another value.
+- After BUSY, SINTRAN tries again after a delay.
 
-#### 6. Interrupt Handling
+#### 8. Block size
 
-**As documented in SCSI-C#-Implementation-Guide.md:**
+- Disc: READ CAPACITY(10) returns the last block address (number of blocks - 1) and the block size in bytes, for example 512 or 1024.
+- Tape: READ BLOCK LIMITS returns the largest and the smallest block. If they are equal SINTRAN uses fixed block mode, otherwise variable.
 
-- Generate interrupts on phase changes
-- Set RSTAU bit 11 (NCR interrupt)
-- Trigger Level 11 CPU interrupt
-- Wait for WCONT=5 (resume) before continuing
-
-**Reference:** See previous analysis in SCSI-C#-Implementation-Guide.md
-
-#### 7. Response Timing
-
-SINTRAN expects responses within timeout period:
-- Default: 2^4 = 16 seconds
-- Can be specified in A register bits 0-3
-- Return BUSY status if operation will take longer
-- After BUSY, SINTRAN will retry with delays
-
-#### 8. Block Size Handling
-
-**Critical for proper operation:**
-
-```csharp
-// After INQUIRY, device must report:
-// - For disks: Use READ CAPACITY(10) to return:
-//   * Last block address (total blocks - 1)
-//   * Block size in bytes (typically 512 or 1024)
-//
-// - For tapes: Use READ BLOCK LIMITS to return:
-//   * Maximum block length
-//   * Minimum block length
-//   * If max == min: Fixed block mode
-//   * If different: Variable block mode
-
-public class DeviceGeometry
-{
-    public uint TotalBlocks;
-    public uint BlockSize;
-    public bool FixedBlockMode;
-}
-```
-
-SINTRAN uses block size for:
-- Calculating DMA transfer lengths
-- Converting between logical records and physical blocks
-- Validating transfer requests
-
----
-
-## Testing Checklist
-
-### Basic Commands
-
-- [ ] TEST UNIT READY returns GOOD status
-- [ ] INQUIRY returns valid device type
-- [ ] READ CAPACITY returns correct disk size
-- [ ] REQUEST SENSE returns extended sense data
-- [ ] READ(6) transfers data correctly
-- [ ] WRITE(6) accepts data correctly
-
-### Status Handling
-
-- [ ] GOOD status allows operation to complete
-- [ ] CHECK CONDITION triggers REQUEST SENSE
-- [ ] BUSY status causes retry with delay
-- [ ] RESERVATION CONFLICT returns proper error
-
-### Sense Keys
-
-- [ ] NO SENSE (0x00) = success
-- [ ] RECOVERED ERROR (0x01) = warning logged
-- [ ] NOT READY (0x02) = device not ready
-- [ ] MEDIUM ERROR (0x03) = data error
-- [ ] ILLEGAL REQUEST (0x05) = bad parameter
-- [ ] UNIT ATTENTION (0x06) = triggers re-INQUIRY
-- [ ] ABORTED COMMAND (0x0B) = triggers retry
-
-### Function 74 (Custom Commands)
-
-- [ ] Can send INQUIRY via Function 74
-- [ ] Can send TEST UNIT READY via Function 74
-- [ ] Can read INQUIRY response data
-- [ ] Invalid CDB returns ILLEGAL REQUEST
-- [ ] Works for both data-in and data-out commands
-
-### Interrupt Mode
-
-- [ ] Interrupts generated on phase changes
-- [ ] RSTAU bit 11 set on NCR interrupt
-- [ ] Level 11 interrupt triggered
-- [ ] Operation pauses on WCONT=0
-- [ ] Operation resumes on WCONT=5
-
-### Advanced
-
-- [ ] MODE SENSE returns device parameters
-- [ ] MODE SELECT changes device parameters
-- [ ] VERIFY command works
-- [ ] SEEK improves performance (optional)
-- [ ] RESERVE/RELEASE work for multi-host (optional)
-
----
-
-## Conclusion
-
-SINTRAN III has comprehensive SCSI support including:
-
-1. ✅ **All essential SCSI-2 commands** for disks and tapes
-2. ✅ **Automatic command sequences** (INQUIRY→READ CAPACITY)
-3. ✅ **Full error handling** with proper sense key interpretation
-4. ✅ **User-accessible custom commands** via Function 74
-5. ✅ **INQUIRY command support** both built-in (Function 75) and custom (Function 74)
-
-**Applications CAN:**
-- Send INQUIRY commands using Function 74 (custom CDB)
-- Send INQUIRY commands using Function 75 (automatic parsing)
-- Send ANY valid SCSI command via Function 74
-- Read complete response data
-- Parse device information
-
-**For C# Emulator:**
-- Implement all commands in SCSF1/SCSF2 arrays
-- Return proper extended sense data on CHECK CONDITION
-- Support Function 74 for custom CDB execution
-- Handle UNIT ATTENTION (sense key 6) correctly - triggers re-initialization
-- Generate interrupts on all SCSI phase changes (see previous guide)
-
----
-
-**Document Path:** `Source Code\Sintran L\NPL\SCSI-Commands-Analysis.md`
+SINTRAN uses the block size to calculate the DMA length, to go from records to blocks, and to check a request.

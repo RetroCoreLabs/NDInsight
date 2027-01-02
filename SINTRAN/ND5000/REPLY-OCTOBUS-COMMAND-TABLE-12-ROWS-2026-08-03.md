@@ -23,11 +23,9 @@ which fits that SINTRAN never sends them. It does not prove which of the two is 
 0x17 = 000027o : none
 ```
 
-Neither is in the manual ND-05.020.01.
-
-- **`0x10` is `CMREA`.** The command returns sixteen words from `0x00114550`, the CPU-class signature
-  block, and `CMREA` reads as "read". The name and what the firmware does agree.
-- **`0x17` has no name anywhere.** It enables the latch and sets the flag "microprogram running".
+- **`0x10` is `CMREA`, and the command is RECO**, Read ECO Levels (ND-05.020.01 section 5.3.52). It returns sixteen words = 32 bytes from `0x00114550`, where the firmware keeps the print status of
+  the sixteen modules; the manual gives RECO a reply of 32 bytes.
+- **`0x17` has no name anywhere.** It is not in the manual. It enables the latch and sets the flag "microprogram running".
 
 ---
 

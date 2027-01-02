@@ -43,29 +43,27 @@ invention.
 | [WHERE-IS-5MPM-LOCATED.md](WHERE-IS-5MPM-LOCATED.md) | 5MPM is separate multiport hardware with BASE translation (canonical statement) |
 | [SINTRAN-DOMAIN-SETUP-DEEP-DIVE.md](SINTRAN-DOMAIN-SETUP-DEEP-DIVE.md) | Domain / process-descriptor / segment-capability walkthrough |
 | [ND500-INITIALIZATION-AND-EXECUTION-GUIDE.md](ND500-INITIALIZATION-AND-EXECUTION-GUIDE.md) | Operator guide: domains, PLACE-DOMAIN, PSEG/DSEG (section 2 rewritten 2026-07-08) |
-| [ND500-1987-INSTRUCTIONS-AND-STRING-RESTART.md](ND500-1987-INSTRUCTIONS-AND-STRING-RESTART.md) | Open CPU questions for the designer: the six 1987 words PLANC-500 G writes (PLCCN, NCPLC, WHOLE, RHOLE, MHOLE, SSMOV) and how a string instruction goes on after a trap (mic registers, Part Done); manual text plus marked readings of the ND-500 and ND-5000 control stores (2026-12-10) |
+| [ND500-1987-INSTRUCTIONS-AND-STRING-RESTART.md](ND500-1987-INSTRUCTIONS-AND-STRING-RESTART.md) | The six 1987 words PLANC-500 G writes (PLCCN, NCPLC, WHOLE, RHOLE, MHOLE, SSMOV) and how a string instruction goes on after a trap (mic registers, Part Done); manual text plus marked readings of the ND-500 and ND-5000 control stores |
 
 ## Byte-level RE carve (2026-07-15) - the ND-100 <-> ND-500 interface, end to end
 
-The full ND-100 <-> ND-500 command/answer path was carved from the L-VSX-500 image bytes this
-session. The deliverables live under `tools\` (outside this folder; owned by the carver tool). Full
-paths and their relative links:
+The full ND-100 <-> ND-500 command/answer path was read from the bytes of the
+L-VSX-500 image. The pages are under `tools/sintran-segment-carver/`:
 
 | Deliverable | Full path | What |
 |-------------|-----------|------|
 | ND-500 system monitor carve | `tools/sintran-segment-carver/versions/L-VSX-500/re/ND500-SYSTEM-MONITOR/` ([README](../../tools/sintran-segment-carver/versions/L-VSX-500/re/ND500-SYSTEM-MONITOR/README.md)) | Segment `030-S3SM5` (base `40000B`): `FPT2ENTRY=040003B` trampoline -> `5FP2E=142231B` entry, the `FUNCS=142031B` operation table, 3022 IOX driver + register map (byte-validated both ways), control-store gate, 5MPM message + `ACT50` activation, level-12 return path |
 | - FUNCS operation table | [FUNCS-dispatch-table.md](../../tools/sintran-segment-carver/versions/L-VSX-500/re/ND500-SYSTEM-MONITOR/FUNCS-dispatch-table.md) | 128-entry ND-500 operation table (server twin of the worker's `5IFUNC`) |
 | - 3022 IOX interface | [ND500-3022-IOX-INTERFACE.md](../../tools/sintran-segment-carver/versions/L-VSX-500/re/ND500-SYSTEM-MONITOR/ND500-3022-IOX-INTERFACE.md) | The `WADR`/`WRDAT`/`RDATL`/`REDAT`/`WRTAG`/`RSTAT` IOX driver + register offset map (matches `ND500-BUS-INTERFACE-REFERENCE.md` section 3.2) |
-| - control-store gate | [ND500-CONTROL-STORE-GATE.md](../../tools/sintran-segment-carver/versions/L-VSX-500/re/ND500-SYSTEM-MONITOR/ND500-CONTROL-STORE-GATE.md) | The emulator fix: return `RSTA5` bit 9 `5CLOST` CLEAR = control store loaded = clock running |
+| - control-store gate | [ND500-CONTROL-STORE-GATE.md](../../tools/sintran-segment-carver/versions/L-VSX-500/re/ND500-SYSTEM-MONITOR/ND500-CONTROL-STORE-GATE.md) | For an emulator: return `RSTA5` bit 9 `5CLOST` CLEAR = control store loaded = clock running |
 | - 5MPM message + activation | [ND500-5MPM-MESSAGE-AND-ACTIVATION.md](../../tools/sintran-segment-carver/versions/L-VSX-500/re/ND500-SYSTEM-MONITOR/ND500-5MPM-MESSAGE-AND-ACTIVATION.md) | Message-block layout + the `ACT50` (MAR + CONTROL) activation |
 | - level-12 return path | [ND500-LEVEL12-RETURN-PATH.ASM](../../tools/sintran-segment-carver/versions/L-VSX-500/re/ND500-SYSTEM-MONITOR/ND500-LEVEL12-RETURN-PATH.ASM) | ISR chain `5STDR -> CHN5S -> DECOM -> MCHAN` in the RESIDENT `026-S3IMPIT`, dispatch on MICFU |
 | MON 60B / N500M worker carve | `tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/60B-N500M/` ([README](../../tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/60B-N500M/README.md)) | The ND-100 -> ND-500 gateway: worker `N500M=030416B` in `050-S3I5PIT` (5PIT), all 47 `5IFUNC` subfunction folders, the `5NOPAR` common path, error handlers, and the caller-vs-worker cross-analysis |
 | - 5IFUNC dispatch table | [60B-5IFUNC-dispatch-table.md](../../tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/60B-N500M/60B-5IFUNC-dispatch-table.md) | 128-entry subfunction map, 3-way cross-verified |
 | - caller-vs-worker cross-analysis | [60B-CROSS-ANALYSIS-caller-vs-worker.md](../../tools/sintran-segment-carver/versions/L-VSX-500/re/mon-analysis/60B-N500M/60B-CROSS-ANALYSIS-caller-vs-worker.md) | Reconciles the `nd-500-mon:prog` caller carve against this worker carve (both agree on `5IFUNC`) |
 
-**Status of record for this carve:** [ND500-STATUS-AND-INDEX.md](ND500-STATUS-AND-INDEX.md) sections 3a
-and 6. **Open follow-up:** wire these into RetroCore `NDBusND500IF.cs` and delete the fabricated
-"TAG code protocol" (message codes 8/9/16) from the `..\Emulator\` docs and the emulator code.
+Overview of all ND-500 pages: [ND500-STATUS-AND-INDEX.md](ND500-STATUS-AND-INDEX.md), section 3 for MON 60B. A "TAG code protocol" with message
+codes 8, 9 and 16, described in some older texts, does not exist.
 
 ## Binary artifacts
 

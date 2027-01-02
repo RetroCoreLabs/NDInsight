@@ -286,9 +286,9 @@ translation).
 > last-block READ(6) is a **function-42 control-record read** (disk init), a
 > *separate* operation that completes before `CHDSI` reads page 0. Before page 0, SINTRAN
 > divides the disc size: `(UHLIM/2)/divisor` with the instruction `RDIV` (141600, at 037457B and 037463B in
-> `006-S3FS`). With divisor 1 and a quotient of 61036 the division overflows, and the code uses
-> the quotient all the same: if it is 0, the mount ends with **243B** and no page-0 read is
-> sent (SCWAQ stays empty). So `RDIV` must write A and D also on overflow. With that, `@ENTER-DIRECTORY,,DISC-SCSI-1,0`
+> `006-S3FS`). With divisor 1 the quotient is 61036, above 32767. That is a valid result and not an overflow
+> ([microcode](../../Devices/SCSI/scsi-control-record-and-mount-math.md)). If an emulator gives 0, the mount ends with **243B** and no page-0 read is
+> sent (SCWAQ stays empty). With a right `RDIV`, `@ENTER-DIRECTORY,,DISC-SCSI-1,0`
 > mounts and `@DIR` shows `PACK-ONE ... OUT OF 61036 PAGES` (= UHLIM/2), seen on the RetroCore emulator.
 > More: [`../DEBUG-scsi-enter-directory.md`](../DEBUG-scsi-enter-directory.md) and
 > [`RCBLO/README.md`](../../../tools/sintran-segment-carver/versions/L-VSX-500/re/kernel-carving/RCBLO/README.md).

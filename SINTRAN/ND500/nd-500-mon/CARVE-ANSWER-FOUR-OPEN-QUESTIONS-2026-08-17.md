@@ -1,35 +1,26 @@
-# Carve answer: the four open questions of 2026-08-17
+# Domain and segment entries in DESCRIPTION-FILE, the `:LINK` file, and what OPENF does to the byte count
 
-**Answers:** `CARVE-BRIEF-FOUR-OPEN-QUESTIONS-2026-08-17.md` (removed 2026-12-12, in git history) (same directory)
-**Date:** 2026-08-17 (Windows session with Ghidra)
-**Binaries:**
+Four formats and rules of SINTRAN III L, read in the shipped programs: the offsets of all fields of a domain entry (Q1), bytes 74-84 of a segment entry (Q2), which program reads and writes `:LINK` files and how their records look (Q3), and when a file opened for
+writing loses its old length (Q4).
+
+**Where it comes from:**
 - `nd-500-mon-j04.prog` (MON-DEBUG:PROG, ND-500 Loader/Debug Monitor J04) - Q1, Q2, Q3
-- `tools/sintran-segment-carver/versions/L-VSX-500/re/006-S3FS.dis` (SINTRAN L file system
-  segment, with the FILSYS symbol table) - Q4
+- `tools/sintran-segment-carver/versions/L-VSX-500/re/006-S3FS.dis` (SINTRAN L file system segment, with the FILSYS symbol table) - Q4
+- `SINTRAN/ND500/nll-re/LINKAGE-LOAD-H02.PSEG` (the ND-500 linkage loader) - Q3
+- Q1 and Q2 also checked against the 13 real description files in `SINTRAN/File-Formats/samples/`.
 
-**Method:** same as the 2026-08-11 DESC answer - walk the shipped disassembly, then re-read
-every load-bearing word (instructions, pool words, string pointers, constants) from the raw
-bytes through the Ghidra import. Ghidra `nd-500-mon-j04.prog` now carries pre-comments at the
-Q1/Q2 addresses. Q1 and Q2 were additionally checked against all 13 real DESC files in
-`SINTRAN/File-Formats/samples/`.
+Every instruction, pool word, string pointer and constant used here was read in the raw bytes.
 
-**Verdicts in one line each:**
+**In short:**
 
-1. **Domain entry: SOLVED.** All field offsets code-proven; two manual placements were wrong
-   (PBITMAP/DBITMAP are at bytes 48/52, not 46/50; procPrior+flag are one packed word).
-2. **Bytes 74-84: ADJUDICATED - the manual was right.** COMSEGSIZE and N100SEGNO arrays; the
-   "two counted byte strings" reading was a misread loop idiom.
-3. **:LINK: DECODED.** MON-DEBUG:PROG is ruled out; the writer is NLL's own ND-500 code,
-   carved the same day with `nd500-dis` (WSL tool, runnable from Windows): the file is the
-   loader table dumped at CLOSE-SEGMENT as 32-byte cells in ascending value order, and the
-   `32k+1` length is the SMAX off-by-one. Verified against 10 of the 11 samples.
-4. **OPENF: open does NOT clear the byte count - CLOSE does.** Sequential-write open sets the
-   in-core session max byte pointer to -1; the object entry on disk is rewritten from it at
-   close. The emulator's `"r+b"` is right at open, but the truncation belongs at close.
+1. **Domain entry:** all field offsets are proven by code. PBITMAP and DBITMAP are at bytes 48 and 52, not 46 and 50 as the manual's list gives; priority and flags are one packed word.
+2. **Segment entry, bytes 74-84:** the manual is right. They are the arrays COMSEGSIZE and N100SEGNO.
+3. **`:LINK`:** `MON-DEBUG:PROG` does not use it. The linkage loader writes it at CLOSE-SEGMENT: the loader table as 32-byte cells in rising order of value, and the length `32k+1` comes from the off-by-one in SMAX. Checked against 10 of the 11 samples.
+4. **OPENF does not clear the byte count, the close does.** Opening for sequential write sets the max byte pointer of the session in memory to -1; the object entry on disk is rewritten from it at close.
 
 ---
 
-## Q1. Domain-entry field offsets - SOLVED
+## Q1. Domain-entry field offsets
 
 The domain-entry printer is `014035B`-`014520B`. Shape per field: `SAA len` + `SWAP` +
 `LDT <pool>` (label descriptor) + `STF ,X 6` + `JPL I -> 013177B` (print label), then
@@ -38,10 +29,12 @@ The domain-entry printer is `014035B`-`014520B`. Shape per field: `SAA len` + `S
 the pairing is unambiguous, as with the segment entry.
 
 Two literal pools serve the routine: `014230B`-`014254B` and `014453B`-`014470B`. Both hold
-the buffer pointer `037651B` (raw bytes `3f a9`, verified) plus all label string pointers,
-each byte-verified against the bank-2 string run at bytes `0x80C6`-`0x81BF`.
+the buffer pointer `037651B` (raw bytes `3f a9`) plus all label string pointers, each checked
+against the bank-2 string run at bytes `0x80C6`-`0x81BF`. The listing `.asm` prints these pools as
+instructions; so it does with the pools of the segment printer, `015131B`-`015145B` and
+`015343B`-`015354B`.
 
-| Byte | Word | Field | Size | Evidence (all raw-byte-verified) |
+| Byte | Word | Field | Size | Evidence |
 |---|---|---|---|---|
 | 0 | `0` | SEGLINK | 4 | `014325B LDD ,X 0` (`2c 00`), label `$Segptr:` |
 | 4 | `2` | DNAME | 16 | name loop `014061B`-`014121B`: `AAT 2` (`f6 02`) + `LBYT`, `SAT 17` limit = exactly 16 iterations; `'` (47B) tested as terminator at `014066B` |
@@ -70,23 +63,16 @@ Total: words 0-33B = 56 bytes exactly.
   `0x81AE`/`0x81B4`/`0x81BA`). Candidate expansions ("ALT on"? "D in use"? "occupied"?) are
   guesses; the raw strings are what the code prints.
 
-**Sample check (13/13 DESC files, script over `samples/`):** every used entry parses; MOTHER
-= 0xFF (no mother) and CHILDINDEX = 0 on every root domain; `dinuse` set on every used entry
-and no unused one; STADR = 0 for SCRATCH-DOMAIN and segment-1 addresses (`0x8000004`...) for
-real programs; PBITMAP = DBITMAP = 2 everywhere = bitmap with bit 1 set, matching STADR in
-segment 1 (supports the bitmap reading). **Stronger confirmation found later the same
-session:** the LINKAGE-LOAD-H02 domain entry (16-char name, no terminator - initially missed
-by a name filter that required the apostrophe) has STADR 0xB0000DD1 = segment 22 and
-PBITMAP = DBITMAP = 4194304 = 2^22 - bit 22 for segment 22, and segment 22 matches the
-CONVERT-DOM live data point already on record. The bitmap reading is confirmed by two
-independent segment numbers. No sample exercises the child machinery, priority, `alton` or
-`occup` - those parts are code-proven only.
+**Check against the 13 sample files:** every used entry parses; MOTHER = 0xFF (no mother) and CHILDINDEX = 0 on every root domain; `dinuse` set on every used entry and on no unused one;
+STADR = 0 for SCRATCH-DOMAIN and segment-1 addresses (`0x8000004`...) for real programs; PBITMAP = DBITMAP = 2 there, a bitmap with bit 1 set, which fits STADR in segment 1. The entry of
+LINKAGE-LOAD-H02 (16 characters, so no terminator after the name) has STADR 0xB0000DD1 = segment 22 and PBITMAP = DBITMAP = 4194304 = 2^22. So the bitmap reading is confirmed by two different segment
+numbers. No sample uses the child machinery, priority, `alton` or `occup`; those parts are proven by code only.
 
-Also confirmed in passing: the header line prints `$Domain ` + the domain INDEX (from a
+The header line prints `$Domain ` + the domain INDEX (from a
 bank-2 variable at word `040127B`) + `: ` - so the index printed by LIST-DOMAIN commands is
 positional, not stored in the entry.
 
-## Q2. Segment-entry bytes 74-84 - the MANUAL was right
+## Q2. Segment-entry bytes 74-84
 
 Word `37B` (byte 62) is **COMSEGNO**, the number of common segments. It is not a character
 count. Three independent code facts settle it:
@@ -111,20 +97,14 @@ count. Three independent code facts settle it:
 So: bytes 74-78 = COMSEGSIZE[5], byte 79 pad, bytes 80-84 = N100SEGNO[5], byte 85 pad.
 Max common segments = 5 (the three arrays and the element block all size for 5).
 
-The earlier "two counted byte strings" record in `DESCRIPTION-FILE-FORMAT.md` /
-`desc-format.json` / `desc.h` is retracted; both docs are updated (desc.h is in the WSL tree
-and needs the same edit: comsegno u16@62 verified, comsegaddr u16[5]@64, comsegsize u8[5]@74,
-pad@79, n100segno u8[5]@80, pad@85, indplog/inddlog bitfield@130, addsgelem 12-byte x5 @132).
-
-Bonus fields pinned by the same run: word `101B` (byte 130) = `  Indplog: ` bits 10-15 /
+Also read in the same routine: word `101B` (byte 130) = `  Indplog: ` bits 10-15 /
 `  Inddlog:  ` bits 5-9 (`015164B`, `015200B`).
 
-All 13 samples have COMSEGNO = 0 - consistent, and why file evidence alone could never
-adjudicate this.
+All 13 samples have COMSEGNO = 0, so the files alone cannot show this.
 
-## Q3. :LINK - reader identified AND record layout decoded
+## Q3. `:LINK` - which program uses it, and the record layout
 
-**Negative result, byte-verified: `MON-DEBUG:PROG` never opens a `:LINK` file.**
+**`MON-DEBUG:PROG` never opens a `:LINK` file.**
 
 - Its file-type tables in bank 2 hold `rw` + `PSEG`/`DSEG` (byte `0x8D8A`) and
   `R` + `PSEG PSEG DSEG DATA PROG DATA PROG` (byte `0x996E`). No `LINK`.
@@ -136,14 +116,14 @@ adjudicate this.
 - The J04 binary contains no loader commands at all (no OPEN-SEGMENT, CLOSE-SEGMENT,
   LOAD-SEGMENT, GLOBAL-ENTRIES strings). It is the debug monitor; the loader is elsewhere.
 
-**Positive identification: the reader/writer is NLL itself, and NLL is ND-500 code.**
+**The program that reads and writes it is NLL, the linkage loader, and NLL is ND-500 code.**
 NLL is the ND-500 domain `LINKAGE-LOAD-H02` (`:PSEG` 123,989 bytes, `:DSEG` 2,184,977
-bytes), extracted this session from the floppy image `ND-disk-00042.img` (the 210319 H02
-media, outside this repository) and staged at, relative to the repository root:
+bytes), from the floppy image `ND-disk-00042.img` (the 210319 H02
+media, not in this repository). In the repository:
 
-    SINTRAN/ND500/nll-re/LINKAGE-LOAD-H02.PSEG   (committed)
-    SINTRAN/ND500/nll-re/LINKAGE-LOAD-H02.UTIL   (committed - 7-bit text, "Utilities for LINKAGE-LOADER")
-    SINTRAN/ND500/nll-re/LINKAGE-LOAD-H02.DSEG   (NOT committed - 2.1 MB, re-extract per nll-re/README.md)
+    SINTRAN/ND500/nll-re/LINKAGE-LOAD-H02.PSEG
+    SINTRAN/ND500/nll-re/LINKAGE-LOAD-H02.UTIL   (7-bit text, "Utilities for LINKAGE-LOADER")
+    SINTRAN/ND500/nll-re/LINKAGE-LOAD-H02.DSEG   (not in the repository, 2.1 MB; nll-re/README.md tells how to get it)
 
 The DSEG carries the full loader command table (OPEN-SEGMENT, CLOSE-SEGMENT, LINK-SEGMENT,
 LIBRARY-SEGMENT-LINK, FORCE-SEGMENT-LINK, SET-AUTO-LINK-SEGMENT, SET-AUTO-LOAD-FILE,
@@ -152,18 +132,10 @@ GLOBAL-ENTRIES, LIST-NRF-ENTRIES, ...) and the file-type list `NRF'BRF'LINK'SYMB
 `(SYSTEM)DEBUGGER`, also an ND-500 domain (the monitor invokes it by that literal name,
 bank 2 `0x42B2`/`0x450E`).
 
-**The carve happened the same day.** There is no ND-500 processor in Ghidra, but
-`nd500-dis` (`bin/nd500-dis` in the `pcc-nd500` tree indexed by the nd500x repository's
-`docs/EXTERNAL-ARTIFACTS.md` - a WSL binary, callable from Windows via `wsl`; note the
-brief's "WSL cannot reach Ghidra" is one-directional) handles raw PSEG files and even
-annotates monitor calls. The 31,747-line listing the carve was read from is not committed
-(its own header line records the absolute path of the input file); it regenerates exactly
-from the committed PSEG with the command in `SINTRAN/ND500/nll-re/README.md`, verified
-line-for-line 2026-08-17 (base 0xB0000000 -
-the DESC domain entry gives STADR 0xB0000DD1 = segment 22, and PBITMAP/DBITMAP = 2^22, a
-second independent confirmation of the Q1 bitmap reading).
+The addresses below are from a listing made with the disassembler `nd500-dis`, base 0xB0000000 (the domain entry gives STADR 0xB0000DD1 = segment 22). The listing, 31,747 lines, is not in the repository; the command that makes it again is in
+`SINTRAN/ND500/nll-re/README.md`.
 
-**The carve chain** (all virtual addresses in the PSEG listing):
+**The way from command to file** (virtual addresses in the PSEG listing):
 
 - Command dispatch: descriptor table at DSEG 0x1368 (12-byte {ptr,0,len} entries), handler
   table at DSEG 0x4A0C (92 code pointers, index-parallel). CLOSE-SEGMENT = index 20 ->
@@ -180,7 +152,7 @@ second independent confirmation of the Q1 bitmap reading).
   record: store one zero word (`B0011783`) and return cursor & 0x7FFFFFF = 32k.
 - **The 32k+1 law:** the caller passes 32k to SMAX; per Q4, SMAX stores it directly as the
   max byte pointer and the byte count = max byte pointer + 1. So every :LINK is 32k+1 bytes
-  and the trailing 0x00 is the first byte of the zero end-word. Closed.
+  and the trailing 0x00 is the first byte of the zero end-word.
 
 **Record layout (32-byte cell, verified against 10/11 samples - full table in
 `SINTRAN/File-Formats/link-format.json` and `LINK-FILE-FORMAT.md` section 4a):**
@@ -188,11 +160,10 @@ link@0 (K-era+: 0x18000000 | next record's file position; 1982: -1; H00: old in-
 elink), sl@4, nleOper@5, ident@6, cw@7 (cwBits layout - the dump filter tests bits 0/4/5),
 val@8 (ascending, 100% of pairs in all conforming samples), size@12, name@16 (sl bytes, rest
 heap slack - which is what looked like "shifting fields"). K-era+ files start with one
-2048-byte header page, zero except word 0 = 0xFFFFFFFF (COBOL-85's "marker once then
-zeros"), from the serializer's page rounding at `B00116D7`. Still open: the L-era
+2048-byte header page, zero except word 0 = 0xFFFFFFFF (seen in the COBOL-85 file), from the serializer's page rounding at `B00116D7`. Not known: the L-era
 SL202-FO-L27 string/module regions and the non-symbol node types in tail cells.
 
-## Q4. OPENF: open does NOT clear the byte count; CLOSE rewrites it
+## Q4. OPENF does not clear the byte count; the close rewrites it
 
 Carved in the SINTRAN L file system segment (`006-S3FS.dis` + FILSYS symbols). The relevant
 state lives in two places:
@@ -231,49 +202,19 @@ datafield-word-7 flag bit at `071016B`, consistent with the manual's "the maximu
 pointer is not updated when DC is used". The sequential-write path maintains datafield `21B`
 as bytes are written (the mass of `STD ,X 21` sites through `073312B`-`102775B`).
 
-**So the answer to the brief's question is: no at open, yes by close.**
+**So the file keeps its length at open and loses it at close.**
 
-- Opening an existing file W does not touch the object entry. If the emulator process died
-  at that instant, the file on disk would still hold its old byte count and pages.
+- Opening an existing file W does not touch the object entry. If the machine stopped at that
+  moment, the file on disk would still hold its old byte count and pages.
 - But the session max byte pointer is -1 from the open, and close writes it back. A program
   that opens W, writes nothing, and closes (or is aborted - SINTRAN closes a terminating
-  program's files, though the abort path itself was not separately carved this session)
-  leaves the file with byte count 0. The 2,316,049-byte `:DOM` at 0 bytes is exactly this
-  semantics, whether the truncation lands at open (the old `"wb"` bug) or at close (real
-  SINTRAN).
+  program's files, though the abort path itself was not read)
+  leaves the file with byte count 0.
 
-**What this means for nd500x/ndmonlib:**
+**For an emulator:**
 
-- `"r+b"` at open is CORRECT - keep it. Real SINTRAN does not destroy data at open either.
-- The missing piece is close-time semantics: for an access-0 file, track the highest byte
-  written this session (starting from 0, not from the old size) and truncate the host file
-  to that length when the guest CLOSES the file normally. Reads through an access-0 file
-  number should see an empty file (RMAX = 0) even before close.
-- Update the comment at `ACCESS_SEQ_WRITE` in
-  `external/ndmonlib/src/support/mon_file_table.c`: the open question is now answered; cite
-  this document. (That file is in the WSL tree - not editable from this session.)
+- Opening for sequential write must not destroy the data in the file.
+- For a file opened with access 0, keep the highest byte written in this session, starting from 0 and not from the old size, and give the file that length when the program closes it. Until then the
+  file reads as empty through that file number (RMAX = 0).
 
----
-
-## Traps: all five held, nothing new
-
-Pointer pools, P-relative EA = instruction address + displacement, `JPL` = `0o134`,
-`LDF`/`STF` = 3-word descriptors, banks both based at 0 - all confirmed again. One addition:
-the domain printer's pools at `014230B`-`014254B` and `014453B`-`014470B`, and the segment
-printer's pools at `015131B`-`015145B` and `015343B`-`015354B`, are also printed as
-instructions by the shipped `.asm` (same literal-pool trap).
-
-## Files touched this session
-
-- `SINTRAN/File-Formats/DESCRIPTION-FILE-FORMAT.md` - domain entry now code-proven; 74-84
-  adjudicated; new pinned fields at 130/132.
-- `SINTRAN/File-Formats/desc-format.json` - same, JSON validated.
-- `SINTRAN/File-Formats/LINK-FILE-FORMAT.md` - format DECODED (new section 4a); open
-  questions 1 and 2 closed, 3 partly.
-- `SINTRAN/File-Formats/link-format.json` - NEW, machine-readable :LINK layout (validated).
-- `SINTRAN/ND500/nll-re/` - NLL PSEG and UTIL committed with a README covering extraction,
-  the verified `nd500-dis` regeneration command, and the key PSEG addresses; the DSEG and the
-  disassembly listing are deliberately not committed.
-- Ghidra `nd-500-mon-j04.prog` - pre-comments at every Q1/Q2 address named above.
-- **Still to do in the WSL tree** (unreachable from Windows): `pcc-nd500`'s `desc.h`
-  (domain-entry fields + 74-84 correction), `ndmonlib` `mon_file_table.c` comment (Q4).
+The formats in full: [DESCRIPTION-FILE-FORMAT.md](../../File-Formats/DESCRIPTION-FILE-FORMAT.md), [LINK-FILE-FORMAT.md](../../File-Formats/LINK-FILE-FORMAT.md), and as data `desc-format.json` and `link-format.json` beside them.

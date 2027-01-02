@@ -375,17 +375,12 @@ block is just part of the filesystem. **VERIFIED.**
 
 - **Controller (`READ CAPACITY`)** reports the **raw** last-LBA; the whole medium
   including the top region is addressable (Section 3). **VERIFIED.**
-- **SINTRAN mount** reads the **last block** (the control-record / function-42 connect) (`scsi-mount-geometry.md`): a
-  highest-addressable-block presence/size probe. On the real disk that block is
-  the defect table; the mount's carved path (`ENDIR -> CHDSI -> RXDIR -> RCBLO`)
-  then reads **block 0** for the directory. **VERIFIED (carved).**
-- **Known emulation failure:** when the emulator presents the raw disk but the
-  controller drops the completion interrupt for that last-block probe (the
-  `RSTAU`/`RITRG` bug), the mount stalls before block 0 - see
+- **SINTRAN's mount** reads the **last block** first and takes it as the **control record** (function 42): the size and the partitions of the disc, see
+  [`scsi-control-record-and-mount-math.md`](scsi-control-record-and-mount-math.md). Then it divides the size, and reads **block 0** for the directory
+  (`ENDIR -> CHDSI -> RXDIR -> RCBLO`). **VERIFIED (carved).**
+- If the mount stops after the last block with error 243B, the division gave 0. See
   [`SCSI-ENTER-DIRECTORY-COMPLETE.md`](SCSI-ENTER-DIRECTORY-COMPLETE.md) and
-  [`../../Filesystem/code-logic/scsi-mount-geometry.md`](../../Filesystem/code-logic/scsi-mount-geometry.md)
-  Section 4-5. The disk *content* is fine; the blocker is interrupt delivery +
-  geometry match, not the last-block bytes. **VERIFIED (seam) / INFERRED (cause).**
+  [`../../Filesystem/code-logic/scsi-mount-geometry.md`](../../Filesystem/code-logic/scsi-mount-geometry.md).
 
 ---
 

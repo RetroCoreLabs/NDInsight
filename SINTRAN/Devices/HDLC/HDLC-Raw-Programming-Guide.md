@@ -1755,8 +1755,7 @@ IOX approach.
 
 ```
 Bits 15-11: Reserved / extended control
-Bit  10:    Legal Key flag (must be 1 for valid descriptor)
-Bits 9-8:   Block status
+Bits 10-8:  Key: block status
 Bits 7-0:   COM5025 register bits (TSOM, TEOM, TABORT, TGA)
 ```
 
@@ -1773,8 +1772,12 @@ Bits 7-0:   COM5025 register bits (TSOM, TEOM, TABORT, TGA)
 
 | LKEY Value | Octal | Status | Meaning |
 |-----------|-------|--------|---------|
-| 0x0400 | 002000 | Empty Receiver Block | Available for incoming data |
-| 0x0600 | 003000 | Full Receiver Block | Contains received data -- process it |
+| 0x0200 | 001000 | Empty Receiver Block | Available for incoming data |
+| 0x0300 | 001400 | Full Receiver Block | Contains received data -- process it |
+| 0x0600 | 003000 | New List Pointer | The entry points to the next list, it is not a block |
+
+The keys are from ND-12.018.01, appendix "HDLC DMA list structure". For the receiver only 1000 and 3000 are legal; any other key
+means that the list is empty.
 
 ### 10.5 DMA Transmit Sequence
 

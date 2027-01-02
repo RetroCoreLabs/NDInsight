@@ -82,37 +82,28 @@ call with identical args" is a trace/log routine, not a fast-path.
 
 ---
 
-## Live execution status (2026-07-20)
+## Seen when the swapper runs
 
-This swapper now **actually executes** on the RetroCore functional `CpuND500` under live SINTRAN L,
-which turned several parts of this analysis into live-verified facts:
+Under SINTRAN III L on the RetroCore emulator:
 
-- **Link base confirmed:** the disassembly base `0x08000000` is real - the swapper runs in **logical
-  segment 1**, with code and data in the SAME segment separated by the I/D split (program capability
-  -> PSEG, data capability -> DSEG). SINTRAN itself places the executable at MPM physical `0x06F800`,
-  byte-for-byte identical to `SWAPPER-K01.PSEG`.
-- **Entry sequence confirmed instruction-for-instruction:** `init $1000441124` = `0x08024254` (the
-  stack bottom in section 5.1) and `call $1000100645` = `0x080081A5` both matched live traps exactly.
-- **The RIOM intake is where it currently stops:** `1000101356: h riom $1000440264,$1000440274,
-  $1000440074+` (= `0x240B4`/`0x240BC`/`0x2408C`) writes to address ~0 because **the DSEG content is
-  never loaded** - `0x24800` stays zero although the data page table reserves 107 pages
-  (`0x35800` = 219,136 bytes vs `SWAPPER-K01.DSEG` = 218,117). The swapper is running against an
-  empty data segment. How DSEG content is meant to be delivered is the open question.
-- **Retired prior:** "the swapper is control-store microcode" was wrong. Microcode is only what
-  "> Loading Control Store" puts in the CPU's control storage; this swapper is ordinary ND-500
-  executable code.
+- The link base `0x08000000` is right: the swapper runs in **logical segment 1**, with code and data under the same
+  segment number, kept apart by the program and data capabilities. Behind the 3022 interface the program was at physical
+  `0x06F800`, the data at `0x024800`, byte for byte as `SWAPPER-K01.PSEG` and `SWAPPER-K01.DSEG`.
+- The start goes as the listing shows: `init $1000441124` = `0x08024254` (bottom of the stack), `call $1000100645` =
+  `0x080081A5`.
+- It then asks the ND-100 for a message with MON 377B, fetches it with `h riom $1000440264,$1000440274,$1000440074+`
+  (`0x240B4`, `0x240BC`, `0x2403C`), and waits for more work.
+- The swapper is ordinary ND-500 machine code. "Loading Control Store" loads the microcode, "Loading Swapper" this program.
 
-Details: [`../ND500-D4-RUN-BLOCKER-FINDING-2026-07-19.md`](../ND500-D4-RUN-BLOCKER-FINDING-2026-07-19.md)
-sections 12d-12j; status of record [`../ND500-STATUS-AND-INDEX.md`](../ND500-STATUS-AND-INDEX.md)
-section 0g.
+Details: `SINTRAN/ND500/ND500-D4-RUN-BLOCKER-FINDING-2026-07-19.md` sections 3 to 5 (3022) and
+`SINTRAN/ND500/OCTOBUS-SWAPPER-HANDOFF-2026-07-25.md` (octobus, ND-5000); overview in
+`SINTRAN/ND500/ND500-STATUS-AND-INDEX.md` section 8.
 
 ---
 
 ## Reading the listing notation (`swapper-k01-pseg.asm`)
 
-Written down 2026-09-21 after two carve attempts produced candidate readings that failed their
-own checks, purely because of notation. Every entry here is from **ND-05.009.4** (the ND-500
-Reference Manual), not inferred from the listing.
+Every entry here is from **ND-05.009.4** (the ND-500 Reference Manual), not inferred from the listing.
 
 | In the listing | What it is |
 |---|---|
@@ -135,9 +126,8 @@ is in it.
 ## Related
 
 - `SINTRAN/ND500/ND500-SWAPPER-LOADING-MECHANISM.md` - **how SINTRAN loads the swapper (INZ500,
-  MSINIT, 5SWRT)** - the first place to look for the missing DSEG-delivery step.
+  MSINIT, 5SWRT)**.
 - `SINTRAN/ND500/ND500-SWAPPER-ANALYSIS.md` - swapper FIFO/queue mechanics from the ND-100 side.
-- `SINTRAN/ND500/ND500-SWAPPER-LOADING-MECHANISM.md` - how SINTRAN loads the swapper (INZ500, MSINIT, 5SWRT).
 - `SINTRAN/ND500/nd-500-mon/` - the ND-100-side ND-500/5000 monitor (the other end of the MON 377B gate and the MON 60 front door).
 - `SINTRAN/ND500/ND500-BUS-INTERFACE-REFERENCE.md` - the ND-100 <-> ND-500 bus interface reference.
 

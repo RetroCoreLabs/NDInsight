@@ -1,35 +1,13 @@
-# Carve log — ACCP E2-P2 dispatcher handlers (running, started 2026-08-09)
+# ACCP firmware: what the handler of each octobus command does
 
-**Full path:** `SINTRAN\ND5000\CARVE-ACCP-E2-P2-HANDLER-LOG-2026-08-09.md`
-**Purpose:** the running record of carving the 31 unnamed ACCP command handlers (octo.bin, 68000).
-One row per handler; NAMED handlers also get a detailed `CARVE-ACCP-<NAME>-<code>-HANDLER-*.md`.
-Does NOT touch `ACCP-COMPLETE-REFERENCE.md`. Arm map: `CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md`.
+One row per command handler in the ACCP firmware `octo.bin` (MC68000): its parameters, its guards, the routines it calls and its replies. The code of a handler starts after the
+`cmpi.b`/`bne` at the address in the map [CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md](CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md) and ends with `bra.w 0x6878`.
 
-## Method (verified)
+NAMED: the command code has one `CM*` symbol in SINTRAN's `N500-SYMBOLS.SYMB` that fits, and the code does not contradict it. HELD: there is no such symbol. The names of the manual
+ND-05.020.01 are in [ACCP-OCTOBUS-COMMAND-TABLE-2026-08-02.md](ACCP-OCTOBUS-COMMAND-TABLE-2026-08-02.md).
 
-Ghidra `get_disassembly` at the arm address, **`program_name: "octo.bin"`** (the active program is an
-ND-100 BRF — a bare call returns garbage). Handler body = the code after the arm's `cmpi.b/bne`, up to
-the next arm; every handler ends `bra.w 0x6878` (the dispatcher return). Bind the code (as OCTAL) to a
-`CM*` symbol in `N500-SYMBOLS.SYMB`; if none exists, carve behavior-only and **HOLD the name** (do not
-invent one). Behavior overrides a misleading alias (authority rule). Lock CM names in
-`AccpCommandChannelTests.namedByTheNd100Carve` and validate `-Filter CarvedCommandNumbers…`.
-
-**LOCK BAR (adopted 0o41, refined 0o44 and 0o67 — final form):** lock a name iff the candidate
-`CM*` symbol is **uniquely picked** AND the carved behavior **does not contradict** it. "Uniquely
-picked" = either (a) the **sole** `CM*` symbol at the command's octal value, OR (b) the value
-collides but behavior matches **exactly one** candidate (a *behavior-resolved collision*, e.g. 0x24
-CMR16). The behavior factor is a **veto, not a requirement**: a sole symbol whose meaning is merely
-*unexpandable* (I can't decode the abbreviation, but nothing about the handler conflicts with it)
-is still locked — with the expansion marked `[INFERRED]` (precedent: CMLMA "MA", CMLOO, CMSPE).
-**Hold** when: the value collides with no behavioral separation (0x21/0x23), or a sole symbol's
-meaning actively *contradicts* the behavior (0x33 CMBUF="buffer" vs a register transaction), or
-there is no `CM*` symbol at all (0x0D/0x15/0x17/0x18/0x34/0x35). Held names are NOT added to the
-test array. Authoritative disambiguator for held collisions: the ND-100 SINTRAN driver's
-command-send sites (which `CM*` symbol it emits per command byte), or ND-05.020.01 §5.3 by description.
-
-Worked example of (b): 0x24 = **CMR16** — value 0o44 collides {CMR16, CMATE}, but the handler
-returns a 16-bit word and "read 16" matches CMR16 alone; it is also the read-16 twin of the
-sole-confirmed 0x25 = CMR32 (read-32). That twin structure + behavior removes the ambiguity.
+Example: value 044B has the symbols `CMR16` and `CMATE`. The handler of `0x24` returns a 16-bit word, so `CMR16` fits; it is also the 16-bit form of
+`0x25` = `CMR32`.
 
 ## Shared helpers / registers (pinned by usage)
 

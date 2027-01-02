@@ -45,12 +45,12 @@
 5. [HDLC-ALL.md](HDLC-ALL.md) - Search for specific topics
 
 ### 🔬 I Need Deep Technical Understanding
-**Start here if**: You want to understand every detail and breakthrough discovery.
+**Start here if**: You want to understand every detail.
 
 📖 **Your Path**:
 1. Read all [Learning Documents](learning/) - Build foundation
 2. Read all [Reference Documents](reference/) - Complete specifications
-3. Read all [Deep Dives](deep-dives/) - Advanced discoveries
+3. Read all [Deep Dives](deep-dives/) - One subject in depth
 4. Read [Complete Pseudocode](appendices/Appendix-A-Pseudocode.md) - Source code level
 5. Explore [HDLC-ALL.md](HDLC-ALL.md) - Everything in one place
 
@@ -89,11 +89,11 @@
 | [Debugging-Guide.md](implementation/Debugging-Guide.md) | Troubleshooting and debugging strategies | 39 |
 
 ### Deep Dives (Advanced Topics)
-**In-depth analysis of breakthrough discoveries**
+**One subject in depth in each**
 
 | Document | Description | Lines |
 |----------|-------------|-------|
-| [Deep-Dive-COM5025-Interface.md](deep-dives/Deep-Dive-COM5025-Interface.md) | LKEY field breakthrough discovery | 278 |
+| [Deep-Dive-COM5025-Interface.md](deep-dives/Deep-Dive-COM5025-Interface.md) | The LKEY field and the COM5025 | 278 |
 | [Deep-Dive-Interrupt-Control.md](deep-dives/Deep-Dive-Interrupt-Control.md) | WRTC/WTTC interrupt enable analysis | 217 |
 | [Deep-Dive-XSSDATA.md](deep-dives/Deep-Dive-XSSDATA.md) | Complete transmitter analysis | 1161 |
 | [Deep-Dive-PROCPKT.md](deep-dives/Deep-Dive-PROCPKT.md) | Complete receiver packet processing | 291 |
@@ -106,7 +106,7 @@
 | [Appendix-A-Pseudocode.md](appendices/Appendix-A-Pseudocode.md) | Complete SINTRAN HDLC pseudocode | 268 |
 | [Appendix-B-Constants-Variables.md](appendices/Appendix-B-Constants-Variables.md) | All constants, variables, memory map | 44 |
 | [Appendix-C-Packet-Traces.md](appendices/Appendix-C-Packet-Traces.md) | Real packet trace analysis | 41 |
-| [Appendix-D-Bug-History.md](appendices/Appendix-D-Bug-History.md) | Bug discoveries and corrections | 84 |
+| [Appendix-D-Bug-History.md](appendices/Appendix-D-Bug-History.md) | Mistakes that are easy to make in an HDLC card or a model of it | 71 |
 
 ### Special Documents
 **Comprehensive reference and quick lookup**
@@ -119,10 +119,6 @@
 | [HDLC-Frame-Format-Reference.md](HDLC-Frame-Format-Reference.md) | Wire-level decoding reference: the bit-stuffed flag layer, LAPB address/control/FCS framing, and COM5025/DMA/DCB handling | 625 lines |
 | [ND-100 Pico PCB-Interface Reference.md](<ND-100 Pico PCB-Interface Reference.md>) | Design reference for an RS-422 interface board between the ND-100/110 HDLC card and a Raspberry Pi Pico W | 297 lines |
 | [WireShark/](WireShark/README.md) | `hdlc_tcp.lua` - Wireshark/tshark dissector for SINTRAN III traffic on the `nd100x --hdlc` TCP bridge and the COSMOS Ethernet hub | 2 files |
-
-The old consolidated `01-HDLC-Hardware-Reference.md` and the two `REORGANIZATION-*.md` notes
-that this table used to list were deleted; the hardware reference now lives in
-[learning/03-Hardware-Overview.md](learning/03-Hardware-Overview.md).
 
 ---
 
@@ -137,7 +133,7 @@ SINTRAN III's implementation of the HDLC protocol for synchronous serial communi
 - **DMA Controller**: Hardware-based buffer management for efficient data transfer
 - **SINTRAN Software**: Interrupt handlers, buffer management, protocol implementation
 
-### Critical Discoveries
+### Four Things to Know
 1. **LKEY Field Structure**: DMA descriptor bits 7-0 contain actual COM5025 register values
 2. **WRTC/WTTC Control**: Specific values (1734₈, 1134₈) enable comprehensive interrupt generation
 3. **Success Test**: Transmission success = `(RTTS & 0x8002) == 0` (SILFO+TXUND both clear)
@@ -213,54 +209,6 @@ Detailed hardware specifications:
 - **Packets Not Receiving**: [Debugging Guide](implementation/Debugging-Guide.md) → [Interrupt Reference](reference/Interrupt-Reference.md)
 - **Retransmission Issues**: [Deep Dive: XSSDATA](deep-dives/Deep-Dive-XSSDATA.md) → [Appendix A: Pseudocode](appendices/Appendix-A-Pseudocode.md)
 - **Status Bit Confusion**: [Quick Reference Card](Quick-Reference-Card.md) → [Register Reference](reference/Register-Reference.md)
-
----
-
-## 📊 Document Statistics
-
-Measured 2026-09-18.
-
-- **Total Documentation**: 20 focused documents + HDLC-ALL master reference + the 4 standalone references under "Special Documents" (33 tracked files in the folder, counted 2026-12-12)
-- **Learning Documents**: 4 files (672 lines)
-- **Reference Documents**: 4 files (993 lines)
-- **Implementation Guides**: 4 files (596 lines)
-- **Deep Dives**: 4 files (1,947 lines)
-- **Appendices**: 4 files (437 lines)
-- **Master Reference**: HDLC-ALL.md (23,358 lines, 0.83 MB)
-
----
-
-## 🔄 Document Updates
-
-This documentation was reorganized from comprehensive analysis files to provide:
-- ✅ Clear entry points for different audiences
-- ✅ Progressive disclosure (simple → complex)
-- ✅ Practical implementation guidance
-- ✅ Complete technical reference
-- ✅ Preserved historical analysis
-
-**Last Major Reorganization**: 2025-10-17 (the date the structured folders were first committed)  
-**Source Material**: 59 analysis files consolidated into structured documentation  
-**Added since**: the raw programming guide, the frame format reference, the Pico interface board reference, the Wireshark dissector, and `implementation/Buffer-Pool-and-Emulator-Usage.md` (2026-09-18)
-
----
-
-## 🤝 Contributing & Maintenance
-
-### Updating Documentation
-When updating this documentation:
-1. Maintain consistency across related documents
-2. Update cross-references when moving content
-3. Follow Mermaid color standards for diagrams
-4. Keep HDLC-ALL.md synchronized with detailed docs
-5. Update this README when adding new documents
-
-### Document Standards
-- Clear purpose statement at document start
-- Table of contents for documents >200 lines
-- "See Also" sections for related documents
-- Code examples with proper syntax highlighting
-- Mermaid diagrams following project standards
 
 ---
 

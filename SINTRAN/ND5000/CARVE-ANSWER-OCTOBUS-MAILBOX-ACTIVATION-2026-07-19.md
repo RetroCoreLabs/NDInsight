@@ -1,14 +1,10 @@
-# CARVE ANSWER: how SINTRAN activates + locates the ND-5000 mailbox over the octobus (the 3RMICV that never reaches us)
-
-**To: octobus emulation session. From: NDInsight carving, 2026-07-19.**
-Answers `CARVER-REQUEST-OCTOBUS-MAILBOX-ACTIVATION-2026-07-19.md` (5 questions + deliverable).
+# How SINTRAN activates and finds the ND-5000 mailbox over the octobus
 
 **Evidence grades**
 - `[NPL-V]` = verified in the SINTRAN NPL source (`SINTRAN/NPL-SOURCE/NPL/`, s3vs-4 build) + the L07/M06
   symbol tables. NOT byte-verified against the carved L07 binary; NPL is a different revision, but the X5*
   offsets are identical across L07/M06 symbols.
-- `[MC-V]` = verified in the ND-5800/B30 microcode disassembly (`ND5000UC/microcode/`, lossless listing,
-  commit a91dff4) — this is the ND-500 side that the emulator's servicer replaces.
+- `[MC-V]` = verified in the ND-5800/B30 microcode disassembly — this is the ND-500 side that the emulator's servicer replaces.
 - `[EMU]` = fact about the current RetroCore emulator code.
 - `[I]` = inferred, marked. `[OPEN]` = not established, stated honestly.
 

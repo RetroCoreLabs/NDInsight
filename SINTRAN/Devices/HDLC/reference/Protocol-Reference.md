@@ -88,7 +88,7 @@ FI
 XSSDATA:
     1. Check INTSTA == 2 (initialized)
     2. Set LISTP = LIINT (DMA list pointer)
-    3. Build DMA descriptor with LKEY = FSERM (0x1003)
+    3. Build DMA descriptor with LKEY = FSERM (0x0403)
     4. Calculate physical address of descriptor
     5. Write address to WDMA (IOX+15)
     6. Write DMA command 0x0400 to WDCR (IOX+17)
@@ -148,7 +148,7 @@ SINTRAN handles PAD connections through:
 | Constant | Value | Purpose |
 |----------|-------|---------|
 | **FLAG** | 0x7E | Frame delimiter |
-| **FSERM** | 0x1003 | Single frame LKEY (TSOM+TEOM) |
+| **FSERM** | 0x0403 | Single frame LKEY (TSOM+TEOM) |
 | **MAXRETRY** | 3-5 | Maximum transmission retries |
 
 ### Error Codes
@@ -197,4 +197,3 @@ CHECK_STATUS
 
 **Document Version**: 2.0 (Consolidated)  
 **Source Files**: SINTRAN_HDLC_Complete_Pseudocode.md, SINTRAN_HDLC_Pseudocode.md, LAPB_vs_X25_Protocol_Handling.md, PAD_Connection_Deep_Analysis.md, HDLC_Variable_Reference.md, SINTRAN_Variable_Name_Analysis.md
-

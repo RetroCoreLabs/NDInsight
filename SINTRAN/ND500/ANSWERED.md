@@ -15,17 +15,17 @@ deriving anything.**
 | 3022 bundle — RFLAG/SFLAG, background poll block, LAST-N500-MSG ring | `CARVE-ANSWER-3022-FLAG-POLL-RING-2026-07-19.md` |
 | classic (CONT-STORE-10611) trap-stop writer, the mid-run S2 dispatch, and CONTROL bits 6/8 in the terminate handler | `CARVE-ANSWER-CLASSIC-TRAPWRITER-S2-CONTROL-2026-08-11.md` |
 | disassemble | `CARVE-ANSWER-DEFMC-MPM-BASE-051302-2026-08-10.md` |
-| ND LINKER B01 config prompts - corrected model + the four questions | `CARVE-ANSWER-LINKER-B01-CONFIG-PROMPTS.md` |
-| CARVE ANSWER (REFINED) - Linker "(-677:52)": full display chain decoded, error = linker error 42 | `CARVE-ANSWER-LINKER-LOAD-ERROR52-REFINED.md` |
-| CARVE ANSWER (V10) - the jumpg fork decoded: b.0x30 is a CHARACTER, 0x42 = 'B', NOT mis-derived | `CARVE-ANSWER-LINKER-LOAD-ERROR52-V10.md` |
-| CARVE ANSWER (V3) - 0x9016 = "parameter too long": LOAD dies READING a file name, not loading it | `CARVE-ANSWER-LINKER-LOAD-ERROR52-V3.md` |
-| CARVE ANSWER (V4) - the fixed [0,70] is the LINE-LENGTH COUNT: token end = r.0x94 - 1, and r.0x94 = 71 in your runs | `CARVE-ANSWER-LINKER-LOAD-ERROR52-V4.md` |
-| CARVE ANSWER (V5) - error 52 is a PARSE-STAGE gate (b.0x49 == 4), NOT a K-flag gate | `CARVE-ANSWER-LINKER-LOAD-ERROR52-V5.md` |
-| CARVE ANSWER (V6) - the '.' is the DEABF-RESOLVED name; B003DCE2 splits on '.', it never adds one | `CARVE-ANSWER-LINKER-LOAD-ERROR52-V6.md` |
-| CARVE ANSWER (V7) - V6 RETRACTED; the object-OPEN subtree is DISJOINT from the error-52 parser | `CARVE-ANSWER-LINKER-LOAD-ERROR52-V7.md` |
-| CARVE ANSWER (V8) - LOAD is a real command; dispatch is data-driven; the arg-type fork is in the descriptor/executor layer | `CARVE-ANSWER-LINKER-LOAD-ERROR52-V8.md` |
-| CARVE ANSWER (V9) - B0040C3C accepts a name with a `"` OR a `.`; the arg contract, stated | `CARVE-ANSWER-LINKER-LOAD-ERROR52-V9.md` |
-| Linker LOAD error 52: the exact check, and what it means | `CARVE-ANSWER-LINKER-LOAD-ERROR52.md` |
+| Linker B01: the questions at start, and how the linker reads and writes | `CARVE-ANSWER-LINKER-B01-CONFIG-PROMPTS.md` |
+| Linker B01: how an error number is printed, and the "segment used" check (error 42) | `CARVE-ANSWER-LINKER-LOAD-ERROR52-REFINED.md` |
+| Linker B01: `LOAD B:NRF` and the error `(-677:52)` - the whole picture | `CARVE-ANSWER-LINKER-LOAD-ERROR52-V10.md` |
+| Linker B01: the routine that reads one parameter (`B003472C`) and its error codes 0x9011-0x9016 | `CARVE-ANSWER-LINKER-LOAD-ERROR52-V3.md` |
+| Linker B01: how long a file name is read - the line length in `0xB00491D4` | `CARVE-ANSWER-LINKER-LOAD-ERROR52-V4.md` |
+| Linker B01: the name check `B0040C3C` and its stage counter `b.0x49` | `CARVE-ANSWER-LINKER-LOAD-ERROR52-V5.md` |
+| Linker B01: the routine `B003DCE2` that splits a name at the point | `CARVE-ANSWER-LINKER-LOAD-ERROR52-V6.md` |
+| Linker B01: where the linker opens files | `CARVE-ANSWER-LINKER-LOAD-ERROR52-V7.md` |
+| Linker B01: the command names and how a command is started | `CARVE-ANSWER-LINKER-LOAD-ERROR52-V8.md` |
+| Linker B01: the two ways in which `B0040C3C` accepts a name | `CARVE-ANSWER-LINKER-LOAD-ERROR52-V9.md` |
+| Linker B01: the DDBTABLES check at start (error 0x106A) and the command loop | `CARVE-ANSWER-LINKER-LOAD-ERROR52.md` |
 | N5SWAP fn 3 (slot-table init) and the WIP/PGU page ops (2026-08-17) | `CARVE-ANSWER-N5SWAP-FN3-SLOT-TABLE-INIT-2026-08-17.md` |
 | N5SWAP fn 5 (MSWIN, "swap-in") driven into the real swapper (2026-08-17) | `CARVE-ANSWER-N5SWAP-FN5-SWAP-IN-2026-08-17.md` |
 | the N5SWAP function vocabulary and SWMSG work protocol (2026-08-17) | `CARVE-ANSWER-N5SWAP-FUNCTION-VOCABULARY-2026-08-17.md` |
@@ -37,10 +37,10 @@ deriving anything.**
 | trap-record fault-parameter offsets (link.17..) per trap class, and the MMS status word bit numbers | `CARVE-ANSWER-TRAP-RECORD-OFFSETS-AND-MMS-BITS-2026-08-11.md` |
 | Carved-L07 Answers: Device-0 / Command Buffer / MON 1B (Q1-Q3) | `CARVE-ANSWERS-Q1-Q3-DEVICE0-CMDBUF.md` |
 | Carved-L07 Answers: Q4 (MON 143B RSIO) and Q5 (MON 71B DESCF) | `CARVE-ANSWERS-Q4-Q5-RSIO-DESCF.md` |
-| CARVE: Who posts the MSWIN (reason-5) swapper message with an empty body? | `CARVE-MSWIN-MESSAGE-SENDER-2026-07-21.md` |
-| CARVE: Operator RUN -> swapper gets real work -> domain runs (the road to NLL:) (2026-07-20) | `CARVE-RUN-TO-WORK-POSTING-CHAIN-2026-07-20.md` |
-| CARVE: 030-S3SM5 band 0xD000..0xDAD3 ("Loading Swapper" spin) - what it really polls | `CARVE-S3SM5-CSLOAD-VERIFY-LOOP-2026-07-21.md` |
-| CARVE: S3SM5 stamps MICFU:=3SWMESS + SWFUN and fills the swapper-message body | `CARVE-S3SM5-MSWIN-STAMP-AND-FILL-2026-07-21.md` |
+| How a swapper message reaches the swapper: SWMESS and 5ACTSWAPPER | `CARVE-MSWIN-MESSAGE-SENDER-2026-07-21.md` |
+| From RUN to a running ND-500 program: how the swapper gets its work | `CARVE-RUN-TO-WORK-POSTING-CHAIN-2026-07-20.md` |
+| How 030-S3SM5 loads and checks the ND-500 control store | `CARVE-S3SM5-CSLOAD-VERIFY-LOOP-2026-07-21.md` |
+| The swapper messages that the system monitor 030-S3SM5 builds | `CARVE-S3SM5-MSWIN-STAMP-AND-FILL-2026-07-21.md` |
 | CARVE: Does SINTRAN build the swapper's context block + PST + PCB? (2026-07-20) | `CARVE-SWAPPER-CONTEXT-BLOCK-BUILDER-2026-07-20.md` |
 | CARVE: SWAPPER-K01 entry / startup - does it build its own MMU state, and is the MMU already on? | `CARVE-SWAPPER-ENTRY-STARTUP-2026-07-20.md` |
 

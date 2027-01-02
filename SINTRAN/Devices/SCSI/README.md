@@ -26,7 +26,7 @@ tapes, backup and restore, the optical disk, CD-ROM, DISK-MM and SCSI-TV. Every 
 | Document | Purpose | Lines |
 |----------|---------|-------|
 | [SCSI-Master-Index.md](SCSI-Master-Index.md) | Complete documentation index | - |
-| [SCSI-C#-Implementation-Guide.md](SCSI-C%23-Implementation-Guide.md) | C# emulator implementation | ~450 |
+| [SCSI-C#-Implementation-Guide.md](SCSI-C%23-Implementation-Guide.md) | The ND-3201 controller in interrupt mode: what an emulator must do (any language) | ~160 |
 | [SCSI-Commands-Analysis.md](SCSI-Commands-Analysis.md) | SCSI command set analysis | ~380 |
 | [SCSI-INQUIRY-Analysis.md](SCSI-INQUIRY-Analysis.md) | INQUIRY command details | ~290 |
 | [scsi_inquiry_explained.md](scsi_inquiry_explained.md) | INQUIRY explanation | ~120 |
@@ -75,8 +75,7 @@ tapes, backup and restore, the optical disk, CD-ROM, DISK-MM and SCSI-TV. Every 
 - Queue management
 
 ### Emulation
-- C# classes for SCSI emulation
-- Virtual disk implementation
+- What the controller must do at each step of a command
 - Command processing
 - Status handling
 
@@ -86,18 +85,9 @@ tapes, backup and restore, the optical disk, CD-ROM, DISK-MM and SCSI-TV. Every 
 
 **Start with:** [SCSI-C#-Implementation-Guide.md](SCSI-C%23-Implementation-Guide.md)
 
-**Key Classes:**
-```csharp
-SCSIController          // Main controller
-SCSIDisk                // Virtual disk
-SCSICommand             // Command processing
-SCSIDevice              // Base device class
-```
-
-**Implementation Steps:**
-1. Read [SCSI-Commands-Analysis.md](SCSI-Commands-Analysis.md) - understand command set
-2. Read [SCSI-C#-Implementation-Guide.md](SCSI-C%23-Implementation-Guide.md) - implement classes
-3. Reference [IP-P2-SCSI-DRIV.md](IP-P2-SCSI-DRIV.md) - match SINTRAN driver behavior
+1. Read [SCSI-Commands-Analysis.md](SCSI-Commands-Analysis.md) - the commands SINTRAN sends
+2. Read [SCSI-C#-Implementation-Guide.md](SCSI-C%23-Implementation-Guide.md) - registers, phases and interrupts
+3. Read [IP-P2-SCSI-DRIV.md](IP-P2-SCSI-DRIV.md) - what the SINTRAN driver does
 
 ---
 
@@ -118,17 +108,8 @@ SCSIDevice              // Base device class
 |----------|-------------|
 | [ND-11.021.1 EN-Floppy and Streamer Controller 3106 3112.md](ND-11.021.1%20EN-Floppy%20and%20Streamer%20Controller%203106%203112.md) | Floppy and streamer controller hardware reference (OCR) |
 | [nd-scsi-3201.md](nd-scsi-3201.md) | SCSI 3201 controller reference |
-| [SCSI-ENTER-DIRECTORY-COMPLETE.md](SCSI-ENTER-DIRECTORY-COMPLETE.md) | Why `ENTER-DIRECTORY` failed on SCSI disks (an emulator error in the `RDIV` instruction), and the full mount path |
-
----
-
-## Version History
-
-| Date | Version | Changes |
-|------|---------|---------|
-| 2025-10-17 | 1.0 | Initial SCSI documentation structure |
+| [SCSI-ENTER-DIRECTORY-COMPLETE.md](SCSI-ENTER-DIRECTORY-COMPLETE.md) | How `ENTER-DIRECTORY` mounts a SCSI disc, step by step, and why it can end with error 243B |
 
 ---
 
 **Parent:** [../README.md](../README.md) - Device Documentation
-

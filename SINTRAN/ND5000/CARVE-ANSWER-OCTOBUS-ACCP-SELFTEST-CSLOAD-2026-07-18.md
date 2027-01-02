@@ -1,35 +1,13 @@
-# Carve answer: ACCP selftest + Control-Store load + terminate over the octobus (2026-07-18)
+# ACCP over the octobus: selftest, load of the control store, and terminate
 
-**Full path:** `SINTRAN\ND5000\CARVE-ANSWER-OCTOBUS-ACCP-SELFTEST-CSLOAD-2026-07-18.md`
-**Answers:** `nd5000uc:CARVER-REQUEST-OCTOBUS-ACCP-SELFTEST-CSLOAD-2026-07-18.md`
+What SINTRAN and the ND-500 monitor J04 send to the ACCP of an ND-5000 for the selftest, the control-store load and the terminate, and which answers they wait for.
+
 **Evidence grade:** **[V]** verified from bytes/manual/symbols, **[I]** inferred, **[OPEN]** not carved.
 
 ---
 
-> ## CORRECTION 2026-08-04 - the CS-load half of this answer is INCOMPLETE
->
-> This doc describes the **octobus command layer** (LOCSD/LOCSM, Messack) correctly. What it does not
-> describe is the **register-level protocol the ACCP actually uses to shift a microword into the
-> ND-5000**, which is now implemented and verified against the real `octo.bin`. Five points had to be
-> measured on the running firmware:
->
-> 1. **The gate is bit 1 OR bit 2** of the `0x330000` latch. Boot uses bit 1 (`0x764E`) exclusively;
->    bit 2 (`0x741E`) is only the console command path.
-> 2. **The address has its own phase, BEFORE the gate opens.** The routine at `0x76E6` writes it once
->    to `0x550000`, clocks it in with 16 clock pairs, latches it with command `0x3010` (`0x7714`) and
->    ends with the strobe `0x0015` (`0x7728`). Both paths call it first; only then is the gate bit set.
-> 3. **The eight 16-bit halves are shifted out without the gate** (`0x7776`). The gate does not
->    capture the shift. What its bits select is open.
-> 4. **No staging and no latching on the gate are needed.** An earlier version of points 2 to 4 said
->    so; it came from an emulator that treated `0x330000` and `0x330001` as one register. See
->    [`HANDOFF-ACCP-CONTROL-STORE-MODEL-CORRECTED-2026-08-04.md`](HANDOFF-ACCP-CONTROL-STORE-MODEL-CORRECTED-2026-08-04.md).
-> 5. **`0x440000` must be HELD and echoed** (32-bit round trip), not ignored.
->
-> Also: **booting the card does use the addressed control-store path.** One boot makes 284 loads of the
-> microinstruction register (command `0x2018`) and 8 addressed control-store writes (command `0x0018`),
-> counted in an emulator that runs the real ROM.
->
-> See `RetroCore:Nuget\HackerCorpLabs.Emulation.Machines.Accp\src\Devices\Nd5000ControlStoreLink.cs`.
+How the firmware then shifts a microword into the control store is in
+[HANDOFF-ACCP-CONTROL-STORE-MODEL-CORRECTED-2026-08-04.md](HANDOFF-ACCP-CONTROL-STORE-MODEL-CORRECTED-2026-08-04.md).
 
 ## VERDICT
 

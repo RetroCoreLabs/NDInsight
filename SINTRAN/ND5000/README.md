@@ -68,6 +68,14 @@ The firmware of the card is the 68000 ROM `octo.bin` (December 5 1988), in `Inst
   each test goes, and the **one-word condition delay** that one must know to decode a bit test in the B30 microcode.
 - **[HANDOFF-EXUC-AFLAG-AND-ACCP-INTERFACE-2026-08-02.md](HANDOFF-EXUC-AFLAG-AND-ACCP-INTERFACE-2026-08-02.md)** - the sneak cycle (EXUC), and where the manuals contradict themselves.
 - **[CARVE-ANSWER-OCTOBUS-ACCP-COMMAND-DISPATCH-AND-RTEST-2026-08-02.md](CARVE-ANSWER-OCTOBUS-ACCP-COMMAND-DISPATCH-AND-RTEST-2026-08-02.md)** - the selftest status word, the command dispatcher, and the form of a reply.
+- **[CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md](CARVE-ACCP-E2-P1-COMMAND-BYTE-MAP-2026-08-08.md)** - the address in the firmware and the command byte of all 46 octobus commands.
+- **[CARVE-ACCP-E2-P2-HANDLER-LOG-2026-08-09.md](CARVE-ACCP-E2-P2-HANDLER-LOG-2026-08-09.md)** - what the handler of each command does, one by one.
+- **[CARVE-ACCP-CMDWW-0x14-HANDLER-2026-08-09.md](CARVE-ACCP-CMDWW-0x14-HANDLER-2026-08-09.md)** and
+  **[CARVE-ACCP-CMDRW-0x16-HANDLER-2026-08-09.md](CARVE-ACCP-CMDRW-0x16-HANDLER-2026-08-09.md)** - the commands that write and read one control-store word.
+- **[CARVE-ANSWER-OCTOBUS-ACCP-SELFTEST-CSLOAD-2026-07-18.md](CARVE-ANSWER-OCTOBUS-ACCP-SELFTEST-CSLOAD-2026-07-18.md)** - selftest, load of the control store, and terminate, as SINTRAN does them.
+- **[CARVE-ANSWER-OCTOBUS-CSLOAD-MICROSTART-2026-07-18.md](CARVE-ANSWER-OCTOBUS-CSLOAD-MICROSTART-2026-07-18.md)** - the frames from the selftest to the start of the microprogram, and the answers needed.
+- **[CARVE-ANSWER-OCTOBUS-CSLOAD-VERSION-CHECK-2026-07-19.md](CARVE-ANSWER-OCTOBUS-CSLOAD-VERSION-CHECK-2026-07-19.md)** - VPARP checks the parameter pointer, not a version.
+- **[CARVE-ANSWER-OCTOBUS-WRONG-MICROPROGRAM-2026-07-19.md](CARVE-ANSWER-OCTOBUS-WRONG-MICROPROGRAM-2026-07-19.md)** - where the text "Wrong microprogram" comes from.
 - **[MEASUREMENT-ALIVE-ANSWERED-BY-REAL-CARD-2026-08-04.md](MEASUREMENT-ALIVE-ANSWERED-BY-REAL-CARD-2026-08-04.md)** - the frames that the firmware sends as its answer to ALIVE.
 - **[ANSWERS-TO-ND5000-TEAM-2026-07-30.md](ANSWERS-TO-ND5000-TEAM-2026-07-30.md)** - receiving frames, where the card gets the CPU model and its station number, and what it does without an MFbus controller.
 - **[ANSWER-CPU-MODEL-ENCODINGS-2026-07-30.md](ANSWER-CPU-MODEL-ENCODINGS-2026-07-30.md)** - the two codes for the CPU model.
@@ -85,6 +93,10 @@ The firmware of the card is the 68000 ROM `octo.bin` (December 5 1988), in `Inst
   bits, and the report formats of TRAP_OCBM.
 - **[OCTOBUS-MAILBOX-MICFU-SEQUENCE-REFERENCE-2026-07-28.md](OCTOBUS-MAILBOX-MICFU-SEQUENCE-REFERENCE-2026-07-28.md)** - the messages in the mailbox during the start of the ND-500 system, one by one.
 - **[OCTOBUS-KICK-AND-MAILBOX-GAP-REGISTER-2026-07-30.md](OCTOBUS-KICK-AND-MAILBOX-GAP-REGISTER-2026-07-30.md)** - the kicks, what the microcode does for each, and the mailbox cells SINTRAN looks at afterwards.
+- **[CARVE-ANSWER-OCTOBUS-CPU-PRESENCE-2026-07-18.md](CARVE-ANSWER-OCTOBUS-CPU-PRESENCE-2026-07-18.md)** - how SINTRAN finds that an ND-5000 CPU is present (`5ALIVE`).
+- **[CARVE-ANSWER-OCTOBUS-MAILBOX-ACTIVATION-2026-07-19.md](CARVE-ANSWER-OCTOBUS-MAILBOX-ACTIVATION-2026-07-19.md)** - where the mailbox is, and how SINTRAN activates the CPU by writing 0 to `X5ACT`.
+- **[CARVE-ANSWER-ND5000-ACTIVATION-WORKFLAG.md](CARVE-ANSWER-ND5000-ACTIVATION-WORKFLAG.md)** - the cells of the activation path and the work flag polled by the microcode.
+- **[CARVE-ANSWER-SYSPAR-LSYSPAR-DISAMBIGUATION.md](CARVE-ANSWER-SYSPAR-LSYSPAR-DISAMBIGUATION.md)** - two different structures called "system parameters".
 - **[STOP-SYSTEM-ANALYSIS-AND-CLRKICK-GAP-2026-07-30.md](STOP-SYSTEM-ANALYSIS-AND-CLRKICK-GAP-2026-07-30.md)** - what `stop-system` does when an ND-5000 is connected.
 
 ## The ND-5000 family

@@ -277,7 +277,7 @@ Uses the Octobus serial ring instead of the `HDEV` DMA registers:
   Octobus messages (fields `MOCTSTATION`, `MOCTOMD`, `MBROADCAST`, `MMSGLENGTH`,
   `MCOMMAND`).
 - Command codes `CM*`: masterclear `CMMAC=41`, run `CMRUN=33`, stop `CMSTO=34`,
-  continue `CMCON=35`, reset `CMRES=36`, memory read/write `CMREA=20`/`CMDWW=24`.
+  continue `CMCON=35`, reset `CMRES=36`, memory read/write of one word `CMDRW=26`/`CMDWW=24`.
 
 ### PIOC (peripheral/interface processor) — related but distinct bus
 `MP-P2-PIOC-DRIV.NPL` / `RP-P2-PIOC.NPL` drive a PIOC over `HDEV`/`HDEV+3` with a

@@ -1,16 +1,12 @@
-# Carve answer: "Microprogram error: Wrong microprogram" over the octobus (2026-07-19)
+# The text "Microprogram error: Wrong microprogram" on an ND-5000
 
-**Full path:** `SINTRAN\ND5000\CARVE-ANSWER-OCTOBUS-WRONG-MICROPROGRAM-2026-07-19.md`
-**Answers:** `nd5000uc:CARVER-REQUEST-OCTOBUS-WRONG-MICROPROGRAM-2026-07-19.md`
-**Builds on (do not re-derive):** CARVE-ANSWER-OCTOBUS-CPU-PRESENCE / -ACCP-SELFTEST-CSLOAD /
--CSLOAD-MICROSTART (all 2026-07-18, this folder).
 **Evidence grade:** **[V]** byte/manual/symbol-cited · **[I]** inferred · **[OPEN]** not carved.
 
 ---
 
 ## VERDICT
 
-**Ronny's hypothesis is REFUTED in its mechanism, CONFIRMED in its data.** SINTRAN/MON does **not**
+SINTRAN/MON does **not**
 read the CS-file header and compare it to a CPU-reported value. "Wrong microprogram" is **not** a
 SINTRAN-side decision at all.
 

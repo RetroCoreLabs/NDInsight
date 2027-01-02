@@ -9,8 +9,7 @@ controller + **Z80-CTC** timer/interrupt controller. QIC-02 streaming-tape inter
 This documentation set describes the controller **from the software/programmer point of
 view** and **from the reverse-engineered on-card Z80 firmware** (`34300G.bin`), so that the
 floppy half of the controller can be (re-)implemented in an emulator. The **streamer/tape**
-half is documented in its own file so it can be implemented later as a separate work item —
-today only the floppy part is emulated.
+half is in its own file.
 
 ## Authoritative sources
 
@@ -19,16 +18,10 @@ today only the floppy part is emulated.
    `SINTRAN/Devices/SCSI/ND-11.021.1 EN-Floppy and Streamer Controller 3106 3112.md`.
    This is the primary written authority; every register/status/command table here is
    quoted from it with section references (§3.x, §4.x, §5, §6, §7).
-2. **The on-card firmware** — `34300G.bin`, the Z80 EPROM, reverse-engineered in the Ghidra
-   project `RetroGhidra:N100-FLOPPY-3112\ND-FLOPPY-3112.gpr`. Where the
+2. **The on-card firmware** — `34300G.bin`, the Z80 EPROM, disassembled. Where the
    firmware's *actual behaviour* differs from, or is more specific than, the manual, that is
    called out explicitly. **When the firmware and a secondary source disagree, the firmware
    wins** (it is what the real hardware does).
-3. **Cross-checks** — the RetroCore C# model
-   (`RetroCore:Emulated.HW\ND\CPU\NDBUS\NDBusFloppyDMA.cs`), the nd100x C
-   model (`~/repos/nd100x/src/devices/floppy/deviceFloppyDMA.c`), and the Verilog core
-   (`nd-120/Verilog/ND-BUS-DEVICES/FLOPPY-DMA/`). These are implementations, not authorities;
-   they are cited only to flag where an existing emulator is right or wrong.
 
 ## Reading order
 
@@ -41,14 +34,13 @@ today only the floppy part is emulated.
 | [`05-floppy-formats.md`](05-floppy-formats.md) | Every supported diskette format (3106 and 3112), sector sizes, sides, density, capacities. |
 | [`06-error-codes.md`](06-error-codes.md) | The complete octal error-code table (§3.9/§3.10) with per-code explanations and where the firmware raises each. |
 | [`07-firmware-internals.md`](07-firmware-internals.md) | The Z80 firmware itself: reset/self-test, the command loop, the FDC ISR, the `RST 08h`+code error-report mechanism, port map — the reverse-engineering results. |
-| [`08-streamer-tape.md`](08-streamer-tape.md) | **The QIC-02 streaming-tape half, in its own section** — commands, continuous transfer, extended status. For future implementation. |
+| [`08-streamer-tape.md`](08-streamer-tape.md) | **The QIC-02 streaming-tape half, in its own section** — commands, continuous transfer, extended status. |
 | [`09-testing-and-test-macros.md`](09-testing-and-test-macros.md) | Self-test phases (§6), the 25 test macros (§7), and the up/down-load address field. |
-| [`10-implementation-guide.md`](10-implementation-guide.md) | Concrete guidance + a divergence table for anyone implementing/fixing the floppy model (RetroCore C#, nd100x C, Verilog). |
+| [`10-implementation-guide.md`](10-implementation-guide.md) | What an emulated card must do. |
 
 ## The one thing to get right first (two status words)
 
-The single most common implementation bug — present in **both** the current nd100x C model
-and (partly) the RetroCore C# model — is conflating **two different status words**:
+The card has **two different status words**, which are easy to mix up:
 
 - **Hardware Status Word** — returned by `IOX +2` *and* `IOX +4` (they are duplicates,
   §3.1 Note 1). Carries the live handshake/error-summary flags and **bit 15 = "dual density

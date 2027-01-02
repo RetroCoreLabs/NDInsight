@@ -165,7 +165,7 @@ Complete SCSI (Small Computer System Interface) subsystem documentation covering
 - ✅ **Custom command support** (Function 74)
 - ✅ **Interrupt handling** (phase-by-phase control)
 - ✅ **Error recovery** (CCRWO for optical, retry logic)
-- ✅ **C# implementation guidance** with code examples
+- ✅ **What an emulated controller must do**, step by step
 
 ### 🔑 Key Documents
 
@@ -173,7 +173,7 @@ Complete SCSI (Small Computer System Interface) subsystem documentation covering
 |----------|---------|
 | **[SCSI-Master-Index.md](SCSI/SCSI-Master-Index.md)** | Central navigation hub for all SCSI documentation |
 | **[SCSI-Commands-Analysis.md](SCSI/SCSI-Commands-Analysis.md)** | Complete reference for all 27 SCSI commands |
-| **[SCSI-C#-Implementation-Guide.md](SCSI/SCSI-C%23-Implementation-Guide.md)** | C# emulator implementation with interrupt handling |
+| **[SCSI-C#-Implementation-Guide.md](SCSI/SCSI-C%23-Implementation-Guide.md)** | The ND-3201 controller in interrupt mode: what an emulator must do |
 | **[SCSI-INQUIRY-Analysis.md](SCSI/SCSI-INQUIRY-Analysis.md)** | Device initialization and vendor handling |
 | **[SCSI-Optical-Commands-Addendum.md](SCSI/SCSI-Optical-Commands-Addendum.md)** | Optical disk CCRWO recovery mechanism |
 | **[IP-P2-SCSI-DISK.md](SCSI/IP-P2-SCSI-DISK.md)** | Disk driver analysis with elevator algorithm |
@@ -289,7 +289,7 @@ Complete SCSI (Small Computer System Interface) subsystem documentation covering
 3. [SCSI/SCSI-INQUIRY-Analysis.md](SCSI/SCSI-INQUIRY-Analysis.md) - Device init
 
 **For Emulator Development:**
-1. [SCSI/SCSI-C#-Implementation-Guide.md](SCSI/SCSI-C%23-Implementation-Guide.md) - C# implementation
+1. [SCSI/SCSI-C#-Implementation-Guide.md](SCSI/SCSI-C%23-Implementation-Guide.md) - Registers, phases and interrupts
 2. [SCSI/IP-P2-SCSI-DRIV.md](SCSI/IP-P2-SCSI-DRIV.md) - Protocol driver details
 3. [../Emulator/](../Emulator/) - General emulator guides
 
@@ -471,7 +471,7 @@ Hardware Controller (COM5025, NCR 5386)
 | **Protocol Layers** | 3 | HDLC, LAPB, X.25 |
 | **Driver Analysis** | 6 | NPL source code analysis |
 | **Command References** | 2 | SCSI commands, HDLC control |
-| **Emulator Guides** | 2 | C# implementation guides |
+| **Emulator Guides** | 2 | What an emulated HDLC card and SCSI controller must do |
 | **Integration Docs** | 3 | OS integration, TAD protocol |
 
 ---

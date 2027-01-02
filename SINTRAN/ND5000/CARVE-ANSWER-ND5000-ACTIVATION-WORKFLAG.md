@@ -1,9 +1,8 @@
-# CARVE ANSWER: ND-5000 activation head cell + IDLE-poll work flag (+ SYSPAR constants)
+# ND-5000: how a process is activated, the work flag, and the system parameters
 
-**To: O1 (microcode/emulator LLM). From: NDInsight carving, 2026-07-17.**
-Answers the two-part blocker: (1) which cell the ND-5000 activation path links the message
-address into and who sets the halfword work flag the microcode IDLE poll spins on;
-(2) CMSYSPAR / N100IDENT / FN5DEST values + SYSPAR offsets, and GIVEINT's FIFOB.
+(1) Which cell the ND-5000 activation path links the message
+address into, and who sets the halfword work flag that the IDLE loop of the microcode polls;
+(2) the values of CMSYSPAR, N100IDENT and FN5DEST, the SYSPAR offsets, and the FIFOB of GIVEINT.
 
 **Evidence class: [NPL-V]** = verified in the SINTRAN NPL source (`SINTRAN/NPL-SOURCE/NPL/`,
 s3vs-4 build) plus the per-version symbol tables. This is NOT byte-verified against the carved

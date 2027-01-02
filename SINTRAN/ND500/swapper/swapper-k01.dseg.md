@@ -792,14 +792,13 @@ w1 := $1000440024+` reads at 0x24014 with an index. **UNKNOWN** meaning.
 is a per-command parallel table. It is read by the third `RIOM`:
 
 ```
-line 10577  pc=0x080080EE  h riom $1000440264,$1000440274,$1000440074+
-                            ;      nd100 addr    buffer      count table @ 0x0802408C, indexed
+line 10577  pc=0x080082EE  h riom $1000440264,$1000440274,$1000440074+
+                            ;      nd100 addr    buffer      count table @ 0x0802403C, indexed
 ```
 
-The encoded base 0x2408C is entry 20 of the table (0x2403C + 20*4). Whether the index is
-biased, or the table proper starts at 0x2408C and 0x2403C-0x24088 is a different table, is
-**UNKNOWN** from the listing. What is certain: these words supply the **halfword count for
-DMA transfers from ND-100 memory**, and there is one per command.
+The encoded base `$1000440074` (octal) is `0x0802403C`, the start of the table, so the index is the function code
+itself. These words are the **halfword count for DMA transfers from ND-100 memory**, one per command: function 5,
+for example, moves 0x46 = 70 halfwords.
 
 ### 5.12 Run 14 - 0x026198-0x02620B (116 bytes) - the command handler table
 
@@ -1187,7 +1186,7 @@ in halfword units, format `H RIOM <nd100-addr>, <buffer>, <count>`.
 |---|---|---|---|---|---|
 | 8008 | 0x080060E0 | `h riom b.34,b.30,$1000437240` | local | local | **[0x08023EA0] = 2** |
 | 8459 | 0x080063E1 | `h riom b.50,b.26,$1000437774` | local | local | **[0x08023FFC] = 10** |
-| 10577 | 0x080080EE | `h riom $1000440264,$1000440274,$1000440074+` | **[0x080240B4]** | **[0x080240BC]** | **[0x0802408C + idx]** |
+| 10577 | 0x080082EE | `h riom $1000440264,$1000440274,$1000440074+` | **[0x080240B4]** | **[0x080240BC]** | **[0x0802403C + 4*idx]** |
 
 The third one is the interesting one, and it ties the message-control block together:
 
@@ -1196,7 +1195,7 @@ The third one is the interesting one, and it ties the message-control block toge
 | 0x080240B4 | **ND-100 source address** for the DMA | `h riom` operand 1 |
 | 0x080240B8 | **message function code** -> handler index | `w1 := $1000440270` then `jumpg $1000460630+` (lines 10599-10600) |
 | 0x080240BC | **pointer to the ND-500 message buffer** | `h riom` operand 2; and `r:= $1000440274` x15 - loaded as a record base, then fields accessed as `r.N` |
-| 0x0802408C+ | **halfword count**, one per command | `h riom` operand 3, indexed; 29-entry table (section 5.11j) |
+| 0x0802403C+ | **halfword count**, one per command | `h riom` operand 3, indexed; 29-entry table (section 5.11j) |
 
 So the swapper pulls its message out of ND-100 private memory by DMA, dispatches on the
 function code, and uses the buffer pointer as a record base. This does not contradict the
@@ -1319,8 +1318,6 @@ overall "mostly zeroed BSS" character of the segment.
 * What the 3-bit (bit 22) and 4-bit (bit 26) fields of the record word at `[R+4]` denote.
 * The identity of the code values 0o1027, 0o1030 (table at 0x23FB4) and 0o1035-0o1042
   (table at 0x23FDC). They sit in an error/status band, but 3 of the 8 have no symbol.
-* The index bias of the 29-entry RIOM count table (encoded base 0x2408C vs table start
-  0x2403C).
 * Words never named by any absolute operand and not obviously part of a described
   structure: 0x12800 (descriptor), 0x12870 (0x68000000), 0x12888 (8), 0x1288C (100),
   0x12A00/0x12A04/0x12A08, 0x23D44/0x23D48/0x23D50/0x23D54 (the 0x3FF/0x1FF/0xFFFF masks),
