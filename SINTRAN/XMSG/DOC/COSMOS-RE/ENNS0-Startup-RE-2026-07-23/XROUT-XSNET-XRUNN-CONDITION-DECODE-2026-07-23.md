@@ -1,62 +1,30 @@
-# XROUT XSNET / XRUNN=2 condition decode - the real precondition (2026-07-23)
+# XROUT: when it answers "Unknown name" (XRUNN = 2), and how names get into its table
 
-Static byte-level reverse-engineering of the SINTRAN **XROUT** kernel
-(`XMSG-XROUT-L03.BPUN`) to find the EXACT condition under which
-`START-NETWORK-SERVER ENNS0` yields XROUT error **XRUNN=2 "Unknown name
-(of server or system)"**. This closes the `[OPEN]` left by the prior
-`XMSG-COMMAND-START-NETWORK-SERVER-DECODE-2026-07-23.md` (which could not
-disassemble the XROUT BPUN for lack of a load base).
+Disassembly of SINTRAN's **XROUT** (`xmsg-L-binaries/XMSG-XROUT-L03.BPUN`), version L03. Addresses are for L03.
 
-Tags: `[V]` = VERIFIED (decoded bytes / read source / manual quote);
-`[I]` = INFERRED; `[OPEN]` = not decoded here, exact anchor given.
-STRICT no-guessing on XMSG per repo policy.
+`[V]` = decoded bytes, source or manual; `[I]` = inferred.
 
-Version caveat: the running guest banner is **XMSG version M00 (88.03.25)**;
-these binaries are **L03**. The prior decode verified the START-NETWORK-SERVER
-flow is version-stable L03<->M. The XROUT service structure decoded here is L03;
-where an address is L03-specific it is marked.
+**In short:**
 
----
-
-## 0. Headline (the answer)
-
-- `[V]` **XSNET (service 85) NEVER returns XRUNN=2.** Its handler `RSNET`
-  @ **0o13753** has a fully-decoded error jump-table (0o14364-0o14407) whose
-  only status codes are **6, 16, 17, 18, 27, 31, 33, 36, 39** - never 2.
-  So the "Unknown name" the operator sees is **not produced by the XSNET
-  start call itself.**
-- `[V]` **XRUNN=2 is a name-table MISS.** It is returned by the XROUT
-  services that RESOLVE a name through the kernel lookup routine **CHNAM
-  @ 0o20161**: `getMagic` (**RSGMG** @0o6200, service XSGMG=71),
-  `get-info-about-name` (**RSGIN** @0o6231, XSGIN=82), and the other
-  name-consuming services. Each does `JPL CHNAM; JXZ notfound; ... SAA 2;
-  JPL XRPLY`. **When the name is not in the XROUT name table, XRUNN=2.**
-- `[V]` The name table is populated **only** by the kernel inserter **YNNAM
-  @ 0o17710**, which is called by `XSCRS` (create service, 80 / `RSCRS`),
-  `XSNAM` (give name to port, 66 / `RSNAM`) and `XSDRN` (define remote name,
-  73 / `RSDRN`). All three first require a **local system number** (they
-  return **XRNLS=27** "No local system number defined" if it is unset).
-- `[V]` **Why the tested DEFINE-REMOTE-NAME fix did nothing:** `DEF-REMOTE,,D100 100`
-  DID insert a name via YNNAM - but the literal string it inserted was
-  **`D100`**, not **`*XM-ENNS0`**. `getMagic(*XM-ENNS0)` still misses CHNAM ->
-  still XRUNN=2. DEFINE-REMOTE-NAME was not the wrong *command family*, it was
-  the wrong *name argument* (and semantically it is for remote SYSTEM names, not
-  the local `*XM-` server name).
-- `[V]/[I]` **The true missing precondition:** the literal name **`*XM-ENNS0`**
-  must be created in the XROUT name table via **XSCRS/XSNAM** (which itself
-  needs a **local system number defined first**, XSDLO=83 / DEFINE-LOCAL-SYSTEM).
-  Neither ENNS0 (proven: only XFDUM+XFDCT) nor the XSNET start handler creates
-  it - XSNET *assumes it already exists* (it does a getMagic/lookup, not a
-  create). So the creator is an upstream COSMOS network-generation / config step
-  that the harness skipped. This is a **config/procedure gap, not an emulator
-  or SINTRAN defect.**
+- `[V]` **XSNET (service 85) never answers XRUNN=2.** Its handler `RSNET` @ **0o13753** has an error jump table
+  (0o14364-0o14407) with the status codes **6, 10, 16, 17, 18, 27, 31, 33, 36, 39**.
+- `[V]` **XRUNN=2 means that the name is not in the name table.** It comes from the services that look up a name
+  through **CHNAM @ 0o20161**, such as `getMagic` (**RSGMG** @0o6200, XSGMG=71) and get-info-about-name
+  (**RSGIN** @0o6231, XSGIN=82).
+- `[V]` Names get into the table only through **YNNAM @ 0o17710**, called by `XSCRS` (create service, 80),
+  `XSNAM` (give name to port, 66) and `XSDRN` (define remote name, 73). All three need a **local system number**
+  first; without it they answer **XRNLS=27** "No local system number defined".
+- So `START-NETWORK-SERVER ENNS0` ends with "Unknown name" when no port has the name **`*XM-ENNS0`**. The
+  server on the Ethernet card gives its own port that name with `XSNAM`
+  ([ennS0-exchange/README.md](../ennS0-exchange/README.md)). `DEFINE-REMOTE-NAME` puts in the names of other
+  *systems*: `DEF-REMOTE,,D100 100` adds the name `D100` and does not help here.
 
 ---
 
-## 1. BPUN loader (Task 1) - VERIFIED
+## 1. The BPUN file format
 
-Added **`tools/bpun_load.py`** implementing the ND-100 absolute binary format
-per **ND-06.014.2A section 4.2.5.1** ("Binary Format Load"):
+`tools/bpun_load.py` reads the ND-100 absolute binary format, **ND-06.014.2A section 4.2.5.1** ("Binary Format
+Load"):
 
 ```
 A B C ! E F G H I
@@ -77,22 +45,14 @@ Applied to the two XMSG segment images (both checksums **VERIFIED OK**):
 | `XMSG-XROUT-L03.BPUN`  | **0o000000** | 39943 | 0o000000-0o116006 | calc=file=0o000540 OK |
 | `XMSG-KERNEL-L03.BPUN` | **0o120000** | 23551 | 0o120000-0o175776 | calc=file=0o005520 OK |
 
-`[V]` **Key structural discovery:** XROUT and the XMSG-KERNEL are linked into
-**one shared logical address space** - XROUT at 0, the kernel at 0o120000. That
-is why XROUT's indirect-call pointer cells contain kernel addresses
-(0o120605 CFMSK, 0o131104 YPFND, 0o132617 ZRALL, ...). The findings below load
-BOTH images into one flat `mem[]`. Anchoring is by `XMSG-SYMBOL-L03.SYMB`
-(NAME=octal, high-bit ASCII); the `RS*` symbols are the service-handler entry
-addresses, `RSNET=0o13753`, `RSGMG=0o6200`, `RSGIN=0o6231`, `CHNAM=0o20161`,
-`YNNAM=0o17710`, `XRUNN=2`.
-
-`tools/disbpun.py` (loader + symbol annotator over `nd100dis`) was used for the
-disassembly; the ND-100 opcode reads were hand-verified against the `nd100-asm`
-reference.
+`[V]` XROUT and the XMSG kernel are linked into **one logical address space**: XROUT at 0, the kernel at
+0o120000. That is why XROUT's pointer cells hold kernel addresses (0o120605 CFMSK, 0o131104 YPFND, 0o132617
+ZRALL, ...). Names come from `XMSG-SYMBOL-L03.SYMB` (NAME=octal, high-bit ASCII); the `RS*` symbols are the entry
+addresses of the services.
 
 ---
 
-## 2. The XROUT service dispatcher (Task 2) - VERIFIED
+## 2. The table of services [V]
 
 The service-code -> handler table is at **0o2323 (run 1) + 0o2334 (run 2)**,
 indexed as **`RSTAB[0o2223 + service_code]`** (verified against three known
@@ -110,7 +70,7 @@ Relevant entries:
 
 ---
 
-## 3. XSNET (RSNET) does NOT emit XRUNN=2 - VERIFIED
+## 3. XSNET (RSNET) does not answer XRUNN=2 [V]
 
 `RSNET` @0o13753 processing spine (frame register B; the request/letter is
 reached via `-115,B`/`-118,B`), resolved call targets in brackets:
@@ -154,9 +114,10 @@ the server/magic check fails.
 
 ---
 
-## 4. Where XRUNN=2 actually comes from (Task 3) - VERIFIED
+## 4. Where XRUNN=2 comes from [V]
 
-### 4a. getMagic (RSGMG, XSGMG=71) - the smoking gun
+### 4a. getMagic (RSGMG, XSGMG=71)
+
 `RSGMG` @0o6200, byte-verified:
 
 ```
@@ -176,9 +137,9 @@ the server/magic check fails.
 `getMagic(name)` = XSGMG=71 "Get magic number from name". If `name` is not in
 the CHNAM name table, `X==0` -> `SAA 2` -> XRUNN=2. This IS the "Unknown name"
 condition, and it is exactly the getMagic handshake flagged in the older
-2026-07-07 `ENNS0-XROUT-GETMAGIC` finding.
 
 ### 4b. get-info-about-name (RSGIN, XSGIN=82) - same shape
+
 `RSGIN` @0o6231:
 
 ```
@@ -211,78 +172,19 @@ Names enter the CHNAM table **only** through the kernel inserter **YNNAM
 `[V]` So **before any name can be created, a local system number must be defined**
 (XSDLO=83 = DEFINE-LOCAL-SYSTEM); otherwise the create returns XRNLS=27.
 
-`[V]` **DEFINE-REMOTE-NAME really does insert** (RSDRN calls YNNAM). The live
-test `DEF-REMOTE,,D100 100` therefore added the literal name **`D100`** to the
-table - not `*XM-ENNS0`. That is precisely why it did not fix the failure:
-`getMagic(*XM-ENNS0)` still misses. (RSDRN also has its own `SAA 2` @0o5716 via a
-second CHNAM at 0o5712, and requires privilege (XRPRV=10) + a valid system
-number (XRISY=11) + local system (XRNLS=27).)
+`[V]` DEFINE-REMOTE-NAME (RSDRN) also has its own `SAA 2` @0o5716, after a second CHNAM at 0o5712. It needs
+privilege (XRPRV=10), a valid system number (XRISY=11) and a local system number (XRNLS=27).
 
 ---
 
-## 6. Reconciliation with ENNS0's "Error in communicating with XROUT" (Task 4)
-
-`[V]` The prior static ENNS0 disassembly proved ENNS0's ENTIRE XMSG footprint is
-`XFDUM` (liveness "is XMSG up?") + `XFDCT` (disconnect) - **no XSNAM/XSCRS**.
-So ENNS0 never registers `*XM-ENNS0`, by design.
-
-`[I]` ENNS0's own "Error in communicating with XROUT" during startup and the
-operator's later "Unknown name" are the **same root fact seen from two sides**:
-XROUT is not carrying a `*XM-ENNS0` name entry (and, upstream, likely no local
-system number). ENNS0's startup handshake to XROUT (a getMagic/liveness step)
-and the command's `getMagic(*XM-ENNS0)` both resolve a name through CHNAM and
-both fail because the COSMOS network configuration that creates the local system
-number + the `*XM-ENNS0` service was never run. There is **no two-way handshake
-defect** in the emulator here - the guest XROUT is answering correctly.
-
-`[OPEN]` The exact XMSG-COMMAND MON 200B that surfaces the 2 (the initial
-`getMagic`/`get-info` query the handler issues before/around the XSNET start) is
-in the **command program**, not XROUT; decoding it requires the XMSG-COMMAND
-`Define-Network-*` / query handlers (out of scope of the XROUT carve). The XROUT
-side is now fully pinned: any CHNAM-resolving service on `*XM-ENNS0` returns 2.
-
----
-
-## 7. Conclusion - the precise missing precondition (Task 5)
-
-`[V]` **XRUNN=2 = a CHNAM name-table miss on the literal name `*XM-ENNS0`.**
-It is emitted by name-resolving services (getMagic XSGMG=71, get-info XSGIN=82,
-et al.), NOT by the XSNET start (which has no `SAA 2` and would instead fail with
-XRNLS=27 / XRSNR=39 if reached).
-
-`[V]` **To make `*XM-ENNS0` resolvable, an entry for that exact string must be
-inserted into the XROUT name table via YNNAM** - i.e. a call to **XSCRS**
-(create service) or **XSNAM** (give name to port) for `*XM-ENNS0` - and that in
-turn requires a **local system number defined first** (XSDLO=83 /
-DEFINE-LOCAL-SYSTEM), else the create returns XRNLS=27.
-
-`[I]` **Concrete gap:** neither ENNS0 nor the START-NETWORK-SERVER (XSNET)
-handler creates `*XM-ENNS0`. On a real COSMOS system the local-system definition
-and the `*XM-<server>` service creation are done by the site network-generation /
-XMSG-STARTUP configuration BEFORE `START-NETWORK-SERVER`. The harness ran only
-`start-x` + `@RT ENNS0` + `START-NETWORK-SERVER`, so the name was never created.
-
-`[V]` **Not an emulator/SINTRAN defect.** The guest XROUT behaves correctly:
-resolve an unregistered name -> XRUNN=2. The corrective action is a
-configuration/procedure step:
-1. Ensure a **local system number** is defined (DEFINE-LOCAL-SYSTEM / generation).
-2. Ensure the network server name **`*XM-ENNS0`** is **created** (XSCRS/XSNAM),
-   by running the site COSMOS network-generation / XMSG-STARTUP config that the
-   ND-210580 warm-start procedure assumes has already run.
-   NB: DEFINE-REMOTE-NAME with the wrong argument (`D100`) does not satisfy this;
-   only an entry for the literal `*XM-ENNS0` (or the proper Define-Network-*/
-   XSCRS step for it) does.
-
----
-
-## 8. Evidence index (combined XROUT+KERNEL image; L03 addresses, octal)
+## 5. Addresses (XROUT and kernel together; L03, octal)
 
 | item | addr / value |
 |---|---|
 | XROUT load base / span | 0o0 / 0o0-0o116006 (checksum OK) |
 | KERNEL load base / span | 0o120000 / 0o120000-0o175776 (checksum OK) |
 | dispatch table index | `RSTAB[0o2223 + service_code]` (runs at 0o2323, 0o2334) |
-| RSNET (XSNET=85) | **0o13753** - error set {6,16,17,18,27,31,33,36,39}, NO `SAA 2` |
+| RSNET (XSNET=85) | **0o13753** - error set {6,10,16,17,18,27,31,33,36,39}, NO `SAA 2` |
 | RSNET error jump table | 0o14364-0o14407 |
 | RSNET calls | CHMAG 0o20204, RCHEK 0o20036, QNFND 0o15141, QNSIN 0o14430 |
 | RSGMG (getMagic XSGMG=71) | **0o6200**; `JPL CHNAM;JXZ;...SAA 2`@**0o6220**->XRPLY |
@@ -294,12 +196,4 @@ configuration/procedure step:
 | XRPLY / XLPLY (reply routines) | 0o2452 / 0o2454 |
 | XRUNN | 2 |
 
-## 9. Tools added / used
-- `tools/bpun_load.py` - ND-100 BPUN absolute-load loader (format ND-06.014.2A
-  4.2.5.1); returns flat `mem[]` + load base + start addr; validates checksums.
-  `load_bpun(path, verbose=True)`.
-- `tools/disbpun.py` - loads one or more BPUNs + `*.SYMB` symbol table (high-bit
-  NAME=octal) and disassembles a range via `nd100dis`, annotating indirect-call
-  targets with symbol names. Both binaries left UNMODIFIED (read-only).
-
-**Findings file:** `SINTRAN\XMSG\DOC\COSMOS-RE\ENNS0-Startup-RE-2026-07-23\XROUT-XSNET-XRUNN-CONDITION-DECODE-2026-07-23.md`
+`tools/bpun_load.py` loads a BPUN file, checks its checksum, and returns the words with the load base.

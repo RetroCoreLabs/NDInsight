@@ -1,12 +1,10 @@
-# The relay carries a full round trip - 2026-08-08
+# A relay between two SINTRAN machines: D100 reaches D103 through node 19999
 
-**Files:** `transit-proof.pcapng` (loopback, TCP 10362/10364/10366), `transit-run.log`.
-**Result:** D100 reaches D103 THROUGH our C# node, in both directions, with zero drops and zero
-Frame Rejects.
+`transit-proof.pcapng` shows D100 and D103 (SINTRAN, on the RetroCore emulator) talking to each other through a node in software, 19999, that
+passes the datagrams on between two HDLC links. `transit-run.log` is the log of that node. The TCP ports are 10364 (D100) and 10366
+(D103).
 
-## The measurement
-
-D100's `LIST-ROUTING-INFO,,,D103` - all three lines agree, including the ACTUAL measured path:
+D100's `LIST-ROUTING-INFO,,,D103`:
 
 ```
     103  L: *->19999->103
@@ -17,10 +15,7 @@ D100's `LIST-ROUTING-INFO,,,D103` - all three lines agree, including the ACTUAL 
          A: *->19999
 ```
 
-`A:` is the path a live probe actually took, not a table lookup. Our node is a working COSMOS
-route-through relay.
-
-Our side, from `transit-run.log`:
+`A:` is the way a live question took, not an entry in a table. The node counted:
 
 ```
 [relay] hdlc-out:127.0.0.1:10364 -> hdlc-in:10366 for node 103     D100 to D103
@@ -29,56 +24,31 @@ Our side, from `transit-run.log`:
 [relay] relayed=10 forUs=7 dropped=0
 ```
 
-**Ten datagrams relayed, both directions, none dropped.**
+Ten datagrams were passed on, in both directions, none was lost, and the capture has no FRMR.
 
-| | before the fix | after |
-|---|---|---|
-| FRMR frames | 6 | **0** |
-| link flapping (`Active -> Starting`) | several | **0** |
-| datagrams relayed | 0 | **10** |
-| datagrams dropped | - | **0** |
+## What the node must do
 
-## What made the difference
+- Take in all frames that have arrived before it sends its announcement: see
+  [../FRMR-ON-INNAK-2026-08-08/SESSION-NOTES.md](../FRMR-ON-INNAK-2026-08-08/SESSION-NOTES.md).
+- Let its LAPB timers (T1, T3) run also when nothing arrives.
+- Announce itself on both links. A SINTRAN machine does not know a system just because the link is up.
 
-Two defects, both on the relay path only, both fixed in commit `751e3e8`:
+## The set-up on the two machines
 
-1. **The announce was sent from inside the `StatusChanged` callback.** That fires part-way through
-   a batch of received frames, so with D100's six-SABM burst the announce landed BETWEEN two
-   sequence resets and the peer's correct acknowledgement then fell outside the window - forcing
-   FRMR reason Z every time. Now armed in the callback and sent on the next loop tick, after the
-   burst is drained. Full mechanism: `../FRMR-ON-INNAK-2026-08-08/SESSION-NOTES.md`.
-
-2. **The relay ran its links with NO keepalive interval**, which the adapter documents as the
-   in-memory test mode. `LoopTick` then fires only when a frame arrives - so fix 1 could never have
-   been sent - and the LAPB T1/T3 timers never ticked on a live link at all. Found only because
-   fix 1 was verified live rather than assumed. Both links now pass 20 ms.
-
-Pinned by `LapbAnnounceOrderingTests` (replays the captured announce and INNAK bytes).
-
-## Machine setup that this needed
-
-Rebuilt on both peers per COSMOS Operator Guide ND-30.025.02 section 2.5 - and section 2.5.4 is the
-rule that unblocked everything: **an ADJACENT system needs a name and NO route**; only NON-adjacent
-systems get a `DEFINE-SYSTEM-ROUTE`.
+As in the COSMOS Operator Guide ND-30.025.02, section 2.5. Section 2.5.4: **an adjacent system needs a name and no route**; only systems
+further away get a `DEFINE-SYSTEM-ROUTE`.
 
 ```
 D100:  DEFINE-REMOTE-NAME,,D100,100 / D19999,19999 / D103,103
-       DEFINE-SYSTEM-ROUTE,,D103,D19999        (103 is NOT adjacent - it is behind us)
+       DEFINE-SYSTEM-ROUTE,,D103,D19999        (103 is NOT adjacent - it is behind 19999)
        START-LINK,1360,,,-1,,                   (no route to 19999 - it IS adjacent)
 D103:  mirrored, with DEFINE-SYSTEM-ROUTE,,D100,D19999
 ```
 
-D100's `RetroCore.ini` has its two HDLC listen ports SWAPPED so LU 1360's controller is the one only
-we dial (10364). That costs D102 its line to D100; restore the commented lines to give it back.
+## Not known
 
-## Still open
-
- - **`INNAK` is still never answered.** Both peers send one on every announce and the runner logs
-   `*** NO REPLY BUILT ***`. It is demonstrably NOT fatal - this whole round trip happened while
-   ignoring them - but what the correct reply is has never been captured.
- - **D100's XROUT degrades** after a while: `LIST-ROUTING-INFO` starts repeating one system's block
-   forever and has to be broken with ESC, and `STOP-XMSG`/`START-XMSG` clears it. Whether our
-   traffic provokes it is UNKNOWN.
- - **Marker 2 `0x12` on a relayed datagram is still unverified.** It was wrongly suspected as the
-   cause of the drop; the relay now works WITH the rewrite in place, which is evidence it is at
-   least accepted, but not that it is correct.
+ - Both machines send an `INNAK` to every announcement, and the node did not answer it. The traffic goes through all the same.
+ - Marker 2 is `0x12` on a datagram that the node has passed on. The machines accept it; whether a real node does the same was not seen
+   here.
+ - After a while `LIST-ROUTING-INFO` on D100 repeats one system's block for ever. ESC breaks it, and `STOP-XMSG`/`START-XMSG` clears it.
+   The cause is not known.

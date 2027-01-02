@@ -1,65 +1,50 @@
-# ENNS0 start-net exchange - decoded JSON reference (LLE golden vs HLE)
+# The start of ENNS0 and DEFINE-NETWORK-CONNECTION, message by message
 
-Structured, decoded timelines of the ENNS0 `start-net-server` + `DEF-NETWORK-CONN` XMSG
-exchange, so the native-C# HLE card can be diffed cell-for-cell against the real-68K oracle
-("LLE"). Built 2026-08-10 by `parse_ennS0_exchange.py` (in the session scratchpad) from the two
-device logs.
+Two decoded recordings of the XMSG traffic between the command program, XROUT and the server on the ND
+Ethernet II card, during `start-net-server,enns0,,,N` and `DEFINE-NETWORK-CONNECTION`. Recorded on the
+RetroCore emulator with SINTRAN III and XMSG version M.
 
-| File | Card | Source device log |
+| File | Card | Result |
 |---|---|---|
-| `lle-oracle-exchange.json` | real-68K oracle (**golden**) | `retrocore-ethii/oracle-startnet-device.txt` |
-| `hle-exchange.json` | native-C# HLE (under test) | `retrocore-hle-dram/run-130792/hle-startnet-device.txt` |
+| `lle-oracle-exchange.json` | the card's real 68000 firmware, run in the emulator | the good start |
+| `hle-exchange.json` | a card written as a C# program, without the firmware | a failing start, for comparison |
 
-Each JSON has `counts`, the reassembled `console`, and a `timeline[]` of events:
-`call` (XMSG func + regs/ports), `record` (a decoded XROUT message: serial, service-name or
-status, and the parameter blocks), `mailbox_kick`, `control`, `prkey`. XROUT decode per
-`../XROUT-DIRECTORY-RECORD-TAGS-DECODE-2026-08-10.md`.
+Each file has `counts`, the text on the `console`, and a `timeline[]` of events: `call` (XMSG function with
+registers and ports), `record` (a decoded XROUT message: serial number, service name or status, and the
+parameters), `mailbox_kick`, `control` and `prkey`. In a call, `pil` 1 is the command program or XROUT, and
+`pil` 12 is a call that SINTRAN's driver makes for the card. The coding of the records is in
+[XROUT-DIRECTORY-RECORD-TAGS-DECODE-2026-08-10.md](../XROUT-DIRECTORY-RECORD-TAGS-DECODE-2026-08-10.md).
 
-## Services seen (XMSG-PL-VALUES-M.INCL)
+## Services used (XMSG-VALUES-M.SYMB)
 
-XSDRN=73 (define remote name), **XSLEK=84** (send letter AND KICK), **XSLET=65** (send a letter,
-NO kick), XSNAM=66 (name this port), XSNET=85 (start network server), **XSGSY=75** (get routing
-info), **XSDSY=74** (define routing for system N).
+XSDRN=73 (define remote name), **XSLEK=84** (send letter and kick if unavailable), **XSLET=65** (send a
+letter), XSNAM=66 (name this port), XSNET=85 (start network server), **XSGSY=75** (get routing info),
+**XSDSY=74** (define routing for a system).
 
-## The registration BOTH cards do (identical - NOT the bug)
+## The start
 
-1. 7x / 5x `XSDRN` (DEFINE-REMOTE) -> XRSOK
-2. `0x0154` **XSLEK** `*XM-ENNS0`/`ENNS0` p10=1  (the start KICK-letter) -> XRSOK
-3. `0x5342` **XSNAM** `p1="*XM-ENNS0"`           (names the port) -> XRSOK   <-- PRESENT IN BOTH
-4. `0x0255` **XSNET** `p1=<magic>`               (start network server) -> `0x0200` XRSOK p1=3 p2=1
+1. `XSDRN`, once for each `DEF-REMOTE` command -> OK.
+2. `0x0154` **XSLEK** `*XM-ENNS0`/`ENNS0`, parameter 10 = 1, from port 4 to XROUT. There is no such server yet;
+   ENNS0 starts, resets the card (control word 0x0030, 0x0000, 0x0009) and loads it.
+3. About 3.3 s later: `0x5342` **XSNAM** `p1="*XM-ENNS0"` from the card's port 5 to XROUT -> `0x5300`, OK.
+4. About 12 s later: `0x0141` **XSLET** with the same parameters. XROUT passes it on to the card's port
+   (magic 0x006402FE); the card answers `0x0100`, OK, to port 4. The command program reads the card's magic
+   number from that answer.
+5. `0x0255` **XSNET** `p1=0x006402FE` -> `0x0200`, OK, p1=3 p2=1. The console prints "Network server ENNS0
+   started, sysid 9800".
 
-## The ONE divergence that breaks DEF-NETWORK-CONN
+## DEFINE-NETWORK-CONNECTION
 
-During `DEF-NETWORK-CONN`, XROUT sends the network server an XSLET directory query and expects a
-reply carrying the server's own sysid; it then defines the route with XSDSY:
-
-LLE / oracle (WORKS):
 ```
-0x0441 request XSLET   p11=0x45B8 p1="*XM-ENNS0" p10=0x0002     <- query for remote 0x45B8
-0x0400 reply   XRSOK   p17=0x2648 ...                           <- serial 4 OK, own sysid 9800
-0x054A request XSDSY   p1=0x45B8 p2=0x2648                      <- define: remote via 9800
-0x0500 reply   XRSOK                                            <- route built
-```
-
-HLE (FAILS):
-```
-0x0441 request XSLET   p11=0x0066 p1="*XM-ENNS0" p10=0x0002     <- query for remote 0x0066 (D102)
-0x0102 reply   XR#2                                             <- serial 1, status 2 ERROR, no p17
-(no XSDSY ever issued)
+0x0441 request XSLET   p11=0x45B8 p1="*XM-ENNS0" p10=0x0002     <- a letter to the card, about system 0x45B8
+0x0400 reply   OK      p17=0x2648 ...                           <- same serial number 4, own number 9800
+0x054A request XSDSY   p1=0x45B8 p2=0x2648                      <- to XROUT: that system goes via 9800
+0x0500 reply   OK                                               <- the route exists
 ```
 
-The HLE's answer to the XSLET query is malformed three ways: **wrong serial** (1, must echo the
-request's 4), **error status 2** instead of XRSOK, and **no `p17` own-sysid (0x2648)**. Without
-the sysid, XROUT never issues XSDSY (oracle issues it 8x; HLE 0x), no route is defined, and
-`DEF-NETWORK-CONN` reports "Unknown name of server or system".
+0x45B8 = 17848 is the number given to the system `D2XX` in this recording.
 
-Runtime symptom: the HLE also spins - level-12 IDENT 3281 vs 38, empty XFRRE 1524 vs 6 - the
-card never settles into a real blocking receive.
-
-## Fix target (chosen approach: implement the XSLET receive path)
-
-The network server must answer the `0x0441` XSLET directory query with `0x0400` (echo serial 4,
-status XRSOK, `p17` = own sysid `OwnSysid`), which makes XROUT issue XSDSY and define the route.
-Verify by re-running `Nd100EthernetIIHleDramDumpTests.Boot_Login_EnnS0_DumpHleDram`, re-parsing
-its device log with `parse_ennS0_exchange.py`, and diffing the new `hle-exchange.json` against
-`lle-oracle-exchange.json` - the `0x0441 -> 0x0400{p17} -> 0x054A -> 0x0500` block must appear.
+If the letter is not answered with the right serial number, status OK and parameter 17 = the server's own
+system number, the command program does not send XSDSY, no route is defined, and the command ends with "Unknown
+name of server or system". `hle-exchange.json` shows that: the answer there is `0x0102`, serial number 1 and
+status 2.

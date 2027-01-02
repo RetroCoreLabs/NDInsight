@@ -1,20 +1,17 @@
-# The REAL connect-to session-setup — byte-exact reference (two independent captures)
+# A real CONNECT-TO set-up, byte by byte
 
-Date: 2026-07-07
-Purpose: the multi-chunk display investigation has exhausted burst-shaping (DUMM pacing and the
-46 ms gap are both disproven live). The remaining hypothesis set includes **session state
-negotiated at SETUP time** (e.g. the OPSV protocol-version handshake) gating the client's
-continuation-display path. This document is the byte-exact reference of what a REAL host
-(machine 102, genuine SINTRAN/COSMOS) sends during setup, to diff our emulated host's setup
-against, field by field.
+What a SINTRAN machine (102) sends when another one (100) connects to it with `CONNECT-TO`, from two separate sessions. Both captures are
+in [captures/ARCHIVE-2026-07/](captures/ARCHIVE-2026-07/):
 
-Sources (in the X25Emulator repo, `pcap/`):
-- **Session A**: `conn-to-d102-from-100.pcapng` (the list-files session behind TAD spec §22.16)
+- **Session A**: `conn-to-d102-from-100.pcapng`
 - **Session B**: `new-conn-to-102-from-100.pcapng` (first session, connect letter at t=4.84)
 
-All frames FCS-verified, decoded from raw TCP payload. Everything below is [MEASURED].
+Everything here is read from frames with a correct frame check sequence. What the messages mean is in
+[TAD-Message-Formats.md](../../TAD/TAD-Message-Formats.md).
 
-## 1. The setup ladder (Session A, t=9.62–11.68)
+## 1. The set-up (Session A, t=9.62-11.68)
+
+F1 is the sequence number (Flags 1). ff/role are bytes 2 and 3 of the sub-header.
 
 | # | Dir | Frame (F1, chan) | ff/role | Payload (decoded) |
 |---|-----|------------------|---------|-------------------|
@@ -60,7 +57,7 @@ BANNER      09 88 21 13 00 0e 00 64 00 66 01 35 01 08 db d7 21 00 96 00 00 64 02
             0d 0a 13 02 00 02 01 08 0d 0a 45 4e 54 45 52 20 02 00 4c 89
 ```
 
-And the asker's frames (for the client-role recipe):
+And the asker's frames:
 
 ```
 connect     09 00 21 13 00 0e 00 66 00 64 00 f8 04 00 d9 1c 21 00 86 e4 00 66 00 00 00 64 02 ab
@@ -73,9 +70,9 @@ ESCA        09 cc 21 13 00 0e 00 66 00 64 00 fb 00 08 dd 11 21 00 82 94 00 66 04
             00 08 00 00 00 02 08 00 bd a9
 ```
 
-## 3. Session B cross-check (independent session, different boot)
+## 3. Session B
 
-Same shapes, byte-for-byte where session-independent:
+The same shapes, with other times and another port:
 
 ```
 ACCEPT      ... 04 00 00 41 00 08 01 02 00 00 02 02 00 0a          (identical payload)
@@ -86,19 +83,18 @@ BANNER      ... 04 03 01 00 00  00 03 01 01  01 60 <banner> 13 02 00 02  01 08 <
 client OPSV ... 1f 03 4c 01 04                                      (identical)
 ```
 
-Per-session variation (the ONLY differences): terminal port (`04C2`=1218 vs `0341`=833) and
-the LUN value byte (`03 04` vs `03 02` — the TAD LU index, LU = 768+XX).
+The only differences are the terminal port (`04C2`=1218 against `0341`=833) and the second byte of the logical unit (`03 04` against
+`03 02`; the unit is 768+XX).
 
-## 4. The invariants to diff an emulated host against (checklist)
+In other captures the accept is `01 02 0001 02 02 0009`; see
+[TAD-ACCEPT-TRAILER-IS-NOT-CONSTANT-2026-08-17.md](TAD-ACCEPT-TRAILER-IS-NOT-CONSTANT-2026-08-17.md).
 
-1. **OPSV in the port-assign is `1F 03 4C 00 00`** — OS `L` (0x4C), sub-version 0, **protocol
-   version 0** — in BOTH captures, while the client offers `4C 01 04` (protocol 4). The host
-   NEVER echoes the client's version. Version-gated receive behavior (7UMOD/78MOD are
-   documented protocol-≥4 features) makes this the single most suspect setup byte for the
-   continuation-display gate. [MEASURED both; the gating consequence is HYPOTHESIS]
-2. **CORS payload layout `07 05 00 00 <node> <port16>`** — port is bytes 3–4 of the payload.
-   A malformed CORS makes 100 mis-learn the terminal port → wrong magic later (candidate
-   explanation for repeating XEIMA -19 after bursts).
+## 4. What a host in this role does
+
+1. **OPSV in the port-assign is `1F 03 4C 00 00`**: OS `L` (0x4C), sub-version 0, **protocol version 0**, in both captures, while the client
+   offers `4C 01 04` (protocol 4). The host does not repeat the client's version. Whether the client behaves differently because of it is
+   not known.
+2. **CORS is `07 05 00 00 <node> <port16>`**: the port is bytes 3-4 of the data. A client that gets it wrong addresses the wrong port.
 3. **Element order in the port-assign is fixed**: CORS, OPSV, LUN, FBSI (`15 02 01 08`), EOP
    (`FF 00`).
 4. **The banner's ECKM is the 16-bit form `00 03 01 01`** (00-prefixed), and BMMX is
@@ -106,16 +102,7 @@ the LUN value byte (`03 04` vs `03 02` — the TAD LU index, LU = 768+XX).
    BDAT("\r\nENTER "), RFI.
 5. **frameFlags on the host's 0x0108-class setup frames alternate 92/96**
    (DUMM 92 → RESE 96 → RESE 92 → BANNER 96) in both sessions, while all burst continuations
-   are 96 (§22.16). Rule still UNKNOWN — but an emulated host can simply mirror this observed
-   per-position pattern.
-6. The priming DUMM comes **from the terminal port**, class 0x0108, ff 92, role 00,
-   immediately after the port-assign without waiting for its ACK.
-
-## 5. How to use this
-
-Paste the emulated host's logged setup chain (accept → port-assign → priming DUMM → ESRS/RESE →
-banner, full hex) next to section 2/3 and diff field-by-field. If all six checklist points match
-byte-for-byte, setup is exonerated and the receiver decode (`tad_receive_and_dispatch` @
-ram:0x46db, dispatch table @ ram:0x330e in the annotated `cos-conn-to-e02.prog` Ghidra DB) is the
-remaining path. If any differ — especially the OPSV protocol byte — fix that first and re-test the
-3-frame echo diagnostic.
+   are 96 (TAD-Message-Formats.md section 22.16).
+   The rule behind the change between 92 and 96 is not known.
+6. The priming DUMM comes **from the terminal port**, class 0x0108, ff 92, role 00, at once after the port-assign, without waiting for its
+   ACK.

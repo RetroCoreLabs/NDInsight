@@ -1,12 +1,10 @@
-# Capture session, 2026-08-07 — XMSG-COMMAND read commands on D100
+# The list commands of XMSG-COMMAND on a running machine
 
-**Machine:** D100, SINTRAN III VSX/500 K, terminal port 9010, driven over the retroterm MCP.
-**Wire capture:** `xrout-services.pcapng`, loopback, TCP 10362 / 10364 / 10366.
-**Commands run:** all read-only. Nothing changed machine state.
+What the read-only commands of XMSG-COMMAND print on D100 (SINTRAN III VSX/500 K, RetroCore emulator), compared with the manual for the
+same product, 210373L. `xrout-services.pcapng` was taken at the same time, but the local XROUT answers these commands itself, so they
+do not show on the link.
 
----
-
-## The headline: this machine IS the product our manual documents
+## The program
 
 ```
 XMSG command program (210373L) of 87.12.30 13:17
@@ -17,36 +15,22 @@ Options:
    Inter-system:  Network gateway/IOC.
 ```
 
-Product `210373L`, Release L kernel — exactly the manual imported earlier today. Everything below
-is therefore a check of that manual against the software it describes, not against a later version.
+`Watchdog` is printed when XMFIDO is included, `Network gateway/IOC` when the gateway code is (manual section 5).
 
-The `Options:` line confirms manual section 5's own opening text: `Watchdog` prints when XMFIDO is
-included, `Network gateway/IOC` when the gateway code is. Both are present on this machine.
+## 1. The generation variables
 
----
-
-## 1. `X3FSZ` — a variable the generation file does not carry
-
-`LIST-GENERATION-VARIABLES` reported **24** variables. The file `XMSG-SYS-DEF-L.SYMB` carries 23.
-The extra one:
+`LIST-GENERATION-VARIABLES` prints **24** variables. The file `XMSG-SYS-DEF-L.SYMB` has 23, with the same values. The one it lacks is
+`X3FSZ`:
 
 ```
 X3FSZ, Maximum frame size in words (input)................:   312
 X4FSO, Maximum frame size in words (output)...............:   312
 ```
 
-**This settles the LAPB "312" question.** Two independent frame-size limits, both stated in WORDS,
-both 312, one per direction. There is no reading left in which a bare 312 in the LAPB spec is a
-byte count — which is what made 452 recorded frames look illegal and prompted raising our limit to
-622. See `XMSG-GENERATION-VARIABLES-2026-08-07.md`.
+So there are two limits for the size of a frame, one each way, both in **words**. Whether "frame" here is the same as the information
+field of LAPB is not settled by this. See [XMSG-GENERATION-VARIABLES-2026-08-07.md](../../XMSG-GENERATION-VARIABLES-2026-08-07.md).
 
-Still open, and now the only part: the variables say "frame" while the LAPB requirement bounds the
-INFORMATION FIELD. Settling that needs the ND LAPB spec read against these two, not a capture.
-
-## 2. Every transcribed value matched
-
-All 23 values decoded from the parity-encoded `XMSG-SYS-DEF-L.SYMB` matched the running kernel
-exactly. `LIST-UTILIZATION` independently confirms the limits from the kernel's own tables:
+`LIST-UTILIZATION` shows the limits of the kernel's tables:
 
 | Table | Limit | Variable |
 |---|---:|---|
@@ -58,40 +42,27 @@ exactly. `LIST-UTILIZATION` independently confirms the limits from the kernel's 
 | Link | 4 | `X5LNK` |
 | Message buffer | 25 pages | `X4BPG` |
 
-**`X4LTO` is confirmed as the real name**, not the manual's `X4TMO`. The decision to trust the
-machine-readable file over the scanned prose was right.
+`X4LTO` is the right name of the variable that the manual prints as `X4TMO`.
 
-## 3. `XSLIN`'s P16-P18 meanings confirmed
-
-`LIST-LINKS` prints the triple as its own header:
+## 3. `LIST-LINKS`
 
 ```
 Link table status: 4 entries. 1 in use. Max 1 used.
 ```
 
-Table size, in use, high-water mark — the same three quantities in the same order that manual
-section 7.5 assigns to parameters 16, 17 and 18, and the 4 matches `X5LNK`. `LIST-UTILIZATION`
-prints the same shape for every kernel table under `Limit / Max used / In use`.
-
-**Not the wire encoding.** That run asked the LOCAL XROUT, which answers without a datagram. To
-capture an actual `XSLIN` reply, `LIST-LINKS` must be pointed at a REMOTE system.
-
-## 4. `XmsgLinkState` confirmed live
-
-The link row reports `State Run`, matching `XmsgLinkState.Run = 4`. These six values had no ND
-source until this morning's manual import; the running system now shows one of them in use.
+Size of the table, in use, highest in use: the same three, in the same order, that section 7.5 of the manual gives for parameters 16, 17
+and 18 of `XSLIN`. The 4 is `X5LNK`.
 
 ```
 No  Addr. State Sysid Rcv Xmit  Lun Timeout  Soft-stat-hard TXData/Retry/RXBad
  1 152164  Run 19999 40RR 40RR 1362  10/Off       0       0         49/0/15
 ```
 
-`Sysid 19999` is OUR node — the link D100 holds to the relay run earlier today. `Timeout 10`
-matches `X4LTO`.
+`State Run` is state 4. `Timeout 10` is `X4LTO`. `LIST-LINKS` asks `Record address?` in the local case, as section 5.11 says.
 
-## 5. The command list, from the machine itself
+## 5. The new commands
 
-`?` at the `X-C:` prompt prints what changed in this release:
+`?` at the `X-C:` prompt prints what is new in this release:
 
 ```
 New        Privileged         Enable-Route-Through
@@ -108,99 +79,32 @@ Modified       "              List-Links
 Modified       "              List-Systems
 ```
 
-**Nine new commands, not five.** Manual section 5's prose says "five new commands have been added";
-the program reports nine. The program is the authority on itself. The manual's own section headings
-do cover all nine, so this looks like the prose sentence being wrong rather than an OCR fault.
+That is nine new commands. The text of manual section 5 says five; its own headings have all nine.
 
-`LIST-LINKS` prompting `Record address?` for the local case is also exactly as section 5.11
-describes.
+## 6. A system entry without a link
 
----
-
-## 6. The relay: both links Active, and exactly what still blocks transit
-
-Once D103's HDLC link 1360 was started, the relay brought BOTH links up for the first time:
-
-```
-inbound link Starting -> Active (LAPB connected)      <- D103
-outbound link Starting -> Active (LAPB connected)     <- D100
-```
-
-`DatagramsRelayed` stayed at zero, and the reason is a ROUTE definition, not code. Neither machine
-has anywhere to send that requires crossing us:
-
-**D100's system table** puts 103 one LAN hop away, over the Ethernet that is currently dead:
+D100's table had 103 one LAN hop away, over an Ethernet that was not running:
 
 ```
 Address  Sysno  State    Link Subaddr  ...  Hops WAN/LAN
 1211535    103      4       0       0  ...   0/1
 ```
 
-`Link 0` - no link assigned - and `0/1` meaning one LAN hop. D100 has no route pointing at us, so
-`LIST-LINKS` for system 103 answers `XMSG Kernel error: Remote system is not accessible`
-(that is `XERNA`, which ND classify `SIII_SUSPEND`).
+`Link 0` means that no link is given to it, and `0/1` one LAN hop. `LIST-LINKS` for system 103 then answers
+`XMSG Kernel error: Remote system is not accessible` (`XERNA`).
 
-**D103's routing table** knows only itself and us:
+## 7. A system must announce itself
 
-```
-   To     Route
-    103  L: *
-  19999  L: *->19999
-```
-
-So D103 has no third node to address THROUGH us either. Both ends can reach us; neither has a
-reason to send anything past us.
-
-**What would produce transit:** one route definition, on either machine.
- - On D100: declare 103 reachable via 19999, so `LIST-LINKS 103` crosses the relay. This is the
-   natural one, since D100 already knows 103 and merely has it pointed the wrong way.
- - Or on D103: declare 100 (or 101) reachable via 19999.
-
-Both are `DEF-NETWORK-CONN`-class changes to a real machine's XMSG configuration, so they are
-Ronny's call, not something to do unasked.
-
-**Naming note from Ronny:** when a command prompts for a system, give the system NAME, not the
-number. The attempts above used `103` and were accepted as a number, but the name is the intended
-form.
-
-## 7. TRANSIT ACHIEVED - the relay carried real traffic
-
-```
-[relay] hdlc-out:127.0.0.1:10364 -> hdlc-in:10366 for node 103
-[relay] hdlc-out:127.0.0.1:10364 -> hdlc-in:10366 for node 103
-```
-
-Two datagrams from D100 addressed to D103 arrived on the outbound link, crossed this node, and
-went out the inbound link re-marked as relayed with a recomputed checksum. **The first transit
-datagram this project has carried.** Evidence: `relay-transit-run.log` and
-`relay-transit2.pcapng` (both links).
-
-Getting there needed two things, one ours and one theirs.
-
-### 7a. OUR BUG: the relay never announced itself
-
-The relay path brought both LAPB links to Active and then sat there, and BOTH peers reported
-`Remote system is not accessible` - including D103 reporting it about US, while its own routing
-table said `*->19999` and the link was up.
-
-The cause: a peer does not register us at the XMSG level just because the link is up. Something has
-to announce. The single-link path does this on link-up; the relay path did not, so neither peer ever
-learned we existed. Fixed by announcing on BOTH links as each goes Active - announcing only outbound
-would leave the inbound peer unable to reach anything at all, us included.
-
-Measured before and after on D103's system table, entry for 19999:
+A link that is up does not make the other system known. D103's table, for system 19999, before and after that node sent its announcement:
 
 ```
 before:  State 0   Link 152164   Sequence 0/0      <- link up, but unknown to XMSG
 after:   State 4   Link 152164   Sequence 3/2      <- registered and exchanging
 ```
 
-State 4 is `XmsgLinkState.Run`.
+State 4 is a link that runs. A node that relays between two links has to announce itself on both.
 
-### 7b. THEIR CONFIG: a route giving a reason to cross
-
-Even registered, neither machine had anywhere to send that required crossing us. The command is
-`DEFINE-SYSTEM-ROUTE`, and its prompts are unambiguous about the order:
+## 8. `DEFINE-SYSTEM-ROUTE`: which is which
 
 ```
 XROUT system?          <- blank = configure the LOCAL XROUT
@@ -208,24 +112,13 @@ System?     D100       <- the DESTINATION
 Via system? D19999     <- the NEXT HOP
 ```
 
-Run on D103 as `System=D100, Via=D19999`, and on D100 as `System=D103, Via=D19999`. Both answered
-`Ok`, and the very next `LIST-LINKS` for D103 from D100 crossed the relay.
+**System is the destination, Via is the next hop.** In the one-line form, `DEFINE-SYSTEM-ROUTE,,D103,D19999`, the destination comes first.
+Commands that ask for a system take its name, and also its number.
 
-Note the one-line form `DEFINE-SYSTEM-ROUTE,,D19999 D100` is ambiguous about which argument is the
-destination and which the next hop - the `,,` makes the positions hard to count. The interactive
-prompts settle it: **System is the destination, Via is the next hop.**
+## The other files
 
-### 7c. What did NOT happen
-
-No return leg. D103 receives the relayed datagram but does not answer, so D100 still waits at its
-`Link number?` prompt. Its route to D100 had only just been defined, so this is most likely a
-registration matter on D103's side rather than anything in the relay - the forwarding itself is
-demonstrably working in the direction that was exercised.
-
-## What this session did NOT get
-
-- **No `XSLIN` wire capture.** Every command was answered by the LOCAL XROUT, so nothing crossed a
-  link. Pointing these at a remote system is the next step.
-- **No FA operations.** Not attempted this sitting.
-- **No checksum pair.** `ENABLE-CHECKSUM` / `DISABLE-CHECKSUM` change machine state and were left
-  for last; not run.
+| File | Shows |
+|---|---|
+| `d103-asks-us.pcapng`, `d103-asks-us.log`, `innak-run.log` | D100 and D103 answer the announcement of node 19999 with subtype `0x17`: [SUBTYPE-17-INIT-REJECT-2026-08-07.md](../../SUBTYPE-17-INIT-REJECT-2026-08-07.md) |
+| `relay-transit.pcapng`, `relay-transit2.pcapng`, `relay-transit-run.log` | node 19999 passing datagrams from D100 on to D103. D103 does not answer here; a full round trip is in [TRANSIT-PROVEN-2026-08-08](../TRANSIT-PROVEN-2026-08-08/SESSION-NOTES.md) |
+| `xslin-remote.pcapng` | a short capture, not described |
