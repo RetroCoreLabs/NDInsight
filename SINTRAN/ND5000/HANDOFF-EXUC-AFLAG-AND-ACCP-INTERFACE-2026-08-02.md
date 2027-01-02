@@ -1,171 +1,75 @@
-# Handoff: EXUC/EXCYC2, the AFLAG model, and the ACCP interface after the five-round exchange
+# EXUC, the AFLAG bits and the ACCP registers of the ND-5000
 
-**Date:** 2026-08-02
-**Repos:** `NDInsight` (docs), `RetroCore` (code)
-**Commits:** NDInsight `692ebcf`; RetroCore `be795d123` (WIP checkpoint) then `b1f7cb3e2`
+Notes for those who emulate the ND-5000 microcode CPU or the ACCP: what is settled about the sneak cycle (EXUC), the AFLAG status word, the ACCP control decoder
+and the mode register, and what the sources do not settle.
 
-Claim tags: **[V]** measured or byte-verified - **[DERIVED]** reasoned, not proven - **[OPEN]** unknown.
+[V] = read in the microword, the firmware or the manual, or measured by running them on the RetroCore emulator - [D] = reasoned, not proved - [OPEN] = not known.
 
 ---
 
-## 1. Read this first, or you will redo work
+## 1. Five names that lead astray
 
-**Do not trust a status heading in this tree.** An audit on 2026-08-01 found eleven items marked
-OPEN that were already fixed, including two sections of the `octobus-nd5000` skill and one file that
-contradicted itself six days running. **Grep the code and the tests before investigating anything.**
-
-**Five name-based or label-based assumptions have now misled this interface.** Every one was
-resolved by executing or decoding a body rather than reading a name:
-
-| Assumed | Actually |
+| One would think | It is |
 |---|---|
-| `0x300F`/`0x4016`/`0x8013` = initialisation | boot self-test bus loopback |
-| `0x0007` = a read-arm | MASKAIBF |
-| `0x795A` = octobus re-init | **STOPMIC** |
-| `0x220000` = polled serial port | **ACON**, a write-driven control decoder |
-| BM05 -> `TRAP_OCBAK` (adjacent label) | **`TRAP_OCBA`** |
+| `0x300F`/`0x4016`/`0x8013` = initialisation | the loopback test of the bus in the card's selftest |
+| ACON `0x0007` = a read-arm | MASKAIBF |
+| `0x795A` = a new start of the octobus | **STOPMIC** |
+| `0x220000` = a polled serial port | **ACON**, a control decoder that is driven by writes |
+| AFLAG bit 5 (`BM05`) goes to `TRAP_OCBAK` (the next label in the listing) | **`TRAP_OCBA`** |
 
 ---
 
-## 2. What is CLOSED - do not re-open
+## 2. Settled
 
 | Item | Result |
 |---|---|
-| AFLAG bits 7/8 | IMM/DMM memory-management trap inputs, set by MMS hardware. Correctly unmodelled for octobus work `[V]` |
-| `0x220000` command codes | **ACON**, the ACCP Control Decoder. All 17 census codes decoded against ND-05.020.01 table 9 `[V]` |
-| EXUC sneak target | The **jump field** (`ABS_ADDR`), whatever the sequence type - ND-05.022.1 7.4 `[V]`. An earlier worry that NEXT/RETURN needed a different target is **refuted** |
-| BM05/BM06 **destination** | bit 5 -> `TRAP_OCBA` @ 0o16550; bit 6 -> falls through to 0o16565 `[V]` |
-| MREG-upper literals | Five literals, whole image, enumerated not pattern-matched `[V]` |
-| ACCP reply convention | ack = `0x00`; nak = `FF <Messnak code> 10 11` `[V]`, pinned by ALIVE nak 7 |
-| `0x001131E2` | THE selftest status word, read by console summary `0xF1A4` and `RTEST` `0x6632` `[V]` |
+| AFLAG bits 7/8 | inputs from the IMM/DMM memory management (MMS hardware), data and instruction fault. Nothing to do with the octobus `[V]` |
+| `0x220000` command codes | **ACON**, the ACCP Control Decoder. The 17 codes used in the firmware are all in ND-05.020.01 table 9 `[V]` (except `0x08`, used by ENKICK, see [ACCP-OCTOBUS-COMMAND-TABLE-2026-08-02.md](ACCP-OCTOBUS-COMMAND-TABLE-2026-08-02.md)) |
+| EXUC sneak target | the **jump field** (`ABS_ADDR`), whatever the sequence type - ND-05.022.1 section 7.4 `[V]` |
+| Where AFLAG bits 5 and 6 go in `SCAN_ACCP` | bit 5 -> `TRAP_OCBA` @ 0o16550; bit 6 -> falls through to 0o16565 `[V]` |
+| ACCP reply form | ack = `0x00`; nak = `FF`, Messnak code, two ASTS bytes `[V]` |
+| `0x001131E2` | the selftest status word, read by the console summary `0xF1A4` and by `RTEST` `0x6632` `[V]` |
 
 ---
 
-## 3. The one thing left half-done: EXCYC2
+## 3. EXUC on a conditional word: the manual contradicts itself
 
-**The gap is real and reachable `[V]`** - 3 opportunities in a single cold boot, measured by
-`ExucSecondSneakReachabilityTests`. Static sweep finds 47 candidate sites in each of B30 and A30.
+ND-05.022.1 section 7.3.5 has rules for a conditional word with EXUC set: two execution cycles, EXCYC1 and EXCYC2, each of which may run another word. Rule 1 says that
+EXCYC1 is run whenever the word sets EXUC, and does not say that it depends on the path taken. This does not agree with section 7.2 of the same manual: 91 places in the B30
+control store are in conflict.
 
-**Two implementations were tried and both made things worse**, against a 25-failure baseline:
+Tried on an emulator:
 
-| EXCYC2 target | Result |
+- With rule 1 as written, the loop counter is counted down twice per turn in `SHIFT_ROT` @0o17070 and the routine never ends. Running EXCYC1 only when the condition is false
+  works there.
+- EXCYC2 occurs in the code: 47 places in B30 and the same number in A30, and 3 times in one cold start (in the same start 39 sneak cycles ran, in 62,851 microcycles). With EXCYC2 taken as the word at EXCYC1's jump field, or as the word at EXCYC1's address + 1,
+  instructions such as `DIV`, `LOOP` and `ENT`/`RET` went wrong. Neither reading is right as it stands.
+
+What the hardware does is not known. It needs a real machine or a third source.
+
+---
+
+## 4. ATRAP, FATAL and the AOB read
+
+The upper byte of the ACCP mode register MREG `[V]`: bit 7 OBACT, 6 AOBF, **5 FATAL**, **4 ATRAP**, 3 OMESS. The firmware writes it at `0x330000` with whole bytes, `0xD0` and
+`0xF0` among them, and not only with bit instructions.
+
+On the CPU side ATRAP is AFLAG bit 5, and FATAL is not an AFLAG bit: it is a value of the async trap word, see
+[ANSWERS-ACCP-CPU-SEAM-CONTRACT-2026-08-04.md](ANSWERS-ACCP-CPU-SEAM-CONTRACT-2026-08-04.md).
+
+**What a read of AOB clears is not settled.** ND-05.020.01 contradicts itself: the note to table 8 says that bits 8-15 are reset when AOB is read, while the
+text names only AOBF and ATRAP. With the second reading, every delivery of `0xF0` followed by a read of AOB leaves FATAL set and ATRAP clear.
+
+To set FATAL alone one can use the console command that loads the mode register (`Cmd31_LoadModeRegister` @ `0x945E`). It is the one command of its kind that does not check the flag
+`0x1143AC`, "microprogram running". The prompt takes the number in the console's current base, which is 16 after a start and can be changed to 8 or 10: FATAL is 20 in base 16 and
+40 in base 8. Typing 20 in base 8 sets ATRAP instead.
+
+---
+
+## 5. Not known
+
+| Item | What would settle it |
 |---|---|
-| word at EXCYC1's jump field | **38 failures (+13)** |
-| word at EXCYC1 address + 1 | **37 failures (+12)** |
-
-Damage was broad and central both times - `DIV`, `LOOP`, `ENT`/`RET`, the boot CPUPAR frame - not
-anything ACCP-shaped, which rules out collateral from nearby work. Reverted; back to exactly 25.
-
-**Why it cannot simply be bolted on.** Our EXCYC1 gate is **already a deliberate deviation from the
-literal text**. Rule 1 says EXCYC1 executes whenever the conditional word sets EXUC, saying nothing
-about which path is taken; we fire only on the false path, because firing on every pass
-double-decrements the loop counter and hangs `SHIFT_ROT@017070`. So rule 1 as written is not
-implementable here either. **Adding literal rule 2 on top of a deliberately non-literal rule 1 is
-incoherent**, and the failure count is the proof.
-
-**What unblocks it:** settling the **91-site** conflict between 7.3.5 rule 1 and 7.2 from hardware or
-a third source. Not more tuning. **Do not adjust the gate until the suite goes green - that is
-fitting the model to the tests**, which is the exact failure this project keeps catching.
-
-A known measured gap of 3 per boot beats a change that breaks 13 core instruction families.
-
----
-
-## 4. The AFLAG model, and the trap inside it
-
-`AccessModule` now holds ATRAP and FATAL separately. **Neither has an AFLAG bit position, on
-purpose.** `AflagAtrapBit`/`AflagFatalBit` default to a `BitNotModelled` sentinel and `ReadAflag`
-composes them only when assigned; a test enforces the default.
-
-**Do not assign a plausible bit to make a poll succeed.** The microcode reads AFLAG, the firmware
-writes MREG, and **nobody has carved the wire between them**. That gap is the finding, not an
-omission.
-
-MREG-upper `[V]`: bit 7 OBACT, 6 AOBF, **5 FATAL**, **4 ATRAP**, 3 OMESS. Use
-`WriteModeRegisterUpper(byte)` - one decoder for the firmware literals and the console back door.
-
-### The trap: the AOB auto-clear conflict fakes the FATAL experiment
-
-ND-05.020.01 contradicts itself - table 8's note says bits 8-15 reset on an AOB read; the prose at
-lines 3484 and 3683 names only AOBF and ATRAP. **We implement the narrow reading**
-(`AobReadClearsWide` defaults false).
-
-**Under narrow, every `0xF0` delivery followed by an AOB read yields FATAL-set / ATRAP-clear - which
-IS the BM05/BM06 cause stimulus.** Run that experiment on it and you measure your own auto-clear and
-publish it as hardware behaviour. `AflagComposerTests` asserts the artefact **exists** so it cannot
-be forgotten. **Always run the cause experiment under BOTH readings and report the pair.**
-
-To raise FATAL alone: `Cmd31_LoadModeRegister @ 0x945E`, the one ACCP console command with no
-`0x1143AC` running-flag guard (its five siblings all guard). **`0x20` is 40 OCTAL** - typing 20 at an
-octal prompt asserts ATRAP and fakes a clean "FATAL behaves exactly like ATRAP".
-
----
-
-## 5. Still open
-
-| Item | Owner |
-|---|---|
-| BM05/BM06 **cause** (what sets each bit) | Needs FATAL-without-ATRAP **and** a settled auto-clear reading |
-| AFLAG positions of ATRAP and FATAL | Needs the MREG-to-AFLAG wire carved - neither side has it |
-| The 91-site 7.3.5 rule 1 vs 7.2 conflict | Needs hardware or a third source |
-| What raises IRQ3 | The carve agent |
-| `OCB_CLNUP` reachability from the init path | Our harness always sets AFLAG bit 12; the init path deliberately does not |
-| ~30 of the 46 octobus dispatcher arms unnamed | Read the `cmpi.b` immediate at each site |
-| **Save the Ghidra database** | **Only the user can do this** |
-
----
-
-## 6. Tests worth knowing about
-
-All in `RetroCore:Nuget\HackerCorpLabs.Emulation.CPU.ND5000\tests\`:
-
-- `ExucSneakRuleSweepTests` - static census of every EXUC word in both images against the three
-  documented rules.
-- `ExucSecondSneakReachabilityTests` - converts the static count into a reachability measurement.
-  Carries an **anti-vacuous control**: asserts sneaks fired at all, because a zero opportunity count
-  would otherwise be meaningless.
-- `ScanAccpBitDispatchTests` - the probe that refuted the adjacency error. **Fails if two different
-  inputs reach the same destination**, because that means the routine never discriminated.
-- `AflagComposerTests` - unassigned positions contribute nothing; all image literals decode; the
-  narrow-reading artefact is asserted to exist.
-
-**Baseline: 25 pre-existing failures in this suite.** Verified as pre-existing by stashing and
-re-running, not assumed. Any work here should re-measure that number before and after.
-
-> **"25 failures" is NOT 25 defects - at least a third are deliberate `[V 2026-08-02]`.**
->
-> - **5 intentional markers**: `Entd`/`Entm`/`Entsn`/`Entt`/`Rett` `..._CannotBeDriven_HardFail` are
->   bare `Assert.Fail(...)` calls. The ENT*/RET* frame-establish instructions consume pending-call
->   state the single-instruction oracle cannot seed, and the comment says **"HARD-FAIL per audit -
->   not skipped"** - someone deliberately chose a visible failure over a silent skip. That is good
->   practice and should be left alone.
-> - **3 named `_OPEN`**: two transcendental cases and `DoubleDivide_ReturnsDividend_OPEN`.
->
-> Roughly **17 are real**, clustered in DIV / LOOP / double-precision, matching the known
-> float-divide and transcendental gaps. **Read a failing test's name and body before "fixing" it -
-> one ending `_HardFail` or `_OPEN` is doing its job by failing.**
-
----
-
-## 7. The method lessons, which are the durable part
-
-Six shapes have now cost real time, all of which **return a confident result rather than a hole**:
-
-1. A spin whose exit condition every test pre-satisfied - entered and left in one instant, identical
-   in a log to never entered.
-2. A routine reachable only through a path the harness bypassed.
-3. A missing capture **field** read as a missing **event**.
-4. **A search whose method cannot match the encoding returns a confident EMPTY set.** Hunting FATAL
-   via `bset #5` found nothing; both real sites are literal whole-byte writes bypassing the shadow.
-5. **A measurement whose premise is wrong looks exactly like a subject behaving wrongly.** `RTEST`
-   "contradicted" the console selftest; the probe had sent commands that clear the status word.
-6. **A correct observation whose meaning arrives later and is never applied backwards.** "Write
-   `0xF0` to `0x330000`" was recorded correctly, the decoder key arrived in the same round, and
-   nobody re-read the constants already on the page.
-
-**Rule from 6, now standing:** when you acquire a register map or decoder key, **re-scan the existing
-carve for every literal written to that register**.
-
-**Rule from the adjacency error:** assert one input, enter the routine the microcode itself uses,
-record where it actually goes, and **fail the run if two different inputs reach the same
-destination**.
+| What sets each of AFLAG bits 5 and 6 in the hardware | the wiring from MREG to AFLAG |
+| 7.3.5 rule 1 against 7.2 in ND-05.022.1 (91 places) | real hardware or a third source |
+| Whether the ND-5000 microcode can reach `OCB_CLNUP` when words come through AOB with ATRAP but without OMESS, as the system parameters may at a start | running the microcode with that input |

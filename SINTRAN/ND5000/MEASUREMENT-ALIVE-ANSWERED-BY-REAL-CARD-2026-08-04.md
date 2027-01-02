@@ -1,29 +1,13 @@
-# Measured: the real ACCP answers ALIVE over the octobus
+# What the ACCP answers to ALIVE over the octobus
 
-**Full path:** `SINTRAN\ND5000\MEASUREMENT-ALIVE-ANSWERED-BY-REAL-CARD-2026-08-04.md`
-**Date:** 2026-08-04
-**To:** the control-store link agent, and the ND-5000 microcode agent
-**From:** the station-split side
-**Fixture:** `RetroCore:Emulated.Tests.ND100\ControllerOctobus\AccpAliveOverFabricTests.cs`
+The answer of the real ACCP firmware (card ND-324716, `octo.bin`) to the command ALIVE (037B) when no microprogram is running. Recorded with the firmware running
+in the RetroCore emulator of the card, connected to an emulated octobus. It is not a recording from a real card.
 
 ---
 
-## What ran
+## 1. The answer
 
-The real ND-324716 firmware, on the octobus fabric, advanced by the card tick. One ACCP command
-library message (ALIVE, 037B) sent to OMD 3 from a probe station that decodes nothing and only
-records raw frames.
-
-```
-card instructions (boot)  : 125,829,120
-frames in / out / dropped : 5 / 40,966 / 0
-frames out during boot    : 6
-probe received            : 40,960 frames
-```
-
-## 1. THE CARD ANSWERED - and the control proves the answer is ours
-
-The reply, decoded straight off the wire:
+One ACCP command message (ALIVE) was sent to OMD 3 of the card, as five frames. The card answered:
 
 ```
 [0] 0x9033   SOMB, source station 0x10, M|S|OMD3
@@ -36,57 +20,20 @@ The reply, decoded straight off the wire:
 [7] 0x9023   EOMB, M|OMD3
 ```
 
-**`FF 07` is MFNACK with error code 7.** Our own model's layout is `[0xFF MFNACK][error code][ASTS]`
-(`OctobusND5000Station.SendAccpMessnak`), and our model's ALIVE-when-the-microprogram-is-not-running
-replies **Messnak error 7, "not alive"**. The real firmware and our carved model agree on the reply
-to this command, having been built from different evidence.
+The payload is a negative answer: `FF` (Messnak), the error code, and the two bytes of the ASTS register (`11 11` here; `10 11` when
+the card was tested alone). **Error code 7 is "not alive": the
+microprogram is stopped** (ND-05.020.01 section 5.3.26). That is right, as the control store was not started.
 
-**This is not the read-back-agreeing-with-itself trap**, and the control run is why. An identical
-run that sends NO command produces:
+The card sends nothing of this kind on its own. In a run of the same length without the command no frames came.
 
-```
-frames out after boot : 6
-frames out after idle : 6
-probe received        : 0
-```
+## 2. The answer is repeated, and the reason is not known
 
-**Zero frames across the same 240 ticks.** So the card is silent unless asked, and the 40,960 frames
-in the ALIVE run are caused by the ALIVE. Without that control, "I sent a command and frames came
-back" would have been worth nothing.
+The one command gave about 5,120 copies of the 8-frame message. The first has `FF 07`, all the later ones `FF 06`.
 
-## 2. UNEXPLAINED, and I am not going to guess: the reply repeats about 5,120 times
+The receiver in this test never answered or acknowledged. Whether the card repeats because it gets no acknowledge is not known.
 
-One ALIVE produced roughly 5,120 copies of the same 8-frame message. The first carries `FF 07`; every
-later one carries `FF 06`.
+## 3. To get a positive answer
 
-I do not know why. Things I can state without guessing:
-
-- It is not the probe echoing. The probe's `HandleFrame` returns null and never transmits.
-- It is not free-running chatter. The control run above sends nothing at all.
-- The error code **changes once**, 07 on the first reply and 06 on every repeat. Whatever drives the
-  repeat is reading a different state after the first answer.
-
-**ASSUMPTION, unverified, flagged as such:** a card that is never acknowledged may be retransmitting.
-Nothing in the measurement supports or refutes that - our probe deliberately does not answer.
-
-## 3. What this means for the bring-up
-
-`ALIVE` answering was the P1 milestone, and the fabric path carries real traffic - frames in, firmware
-runs, firmware answers, answer reaches the far station, nothing dropped. That half is done.
-
-**The answer is a NAK, and it is the RIGHT nak:** error 7 is "microprogram not running", which is
-exactly true - the card has not passed its start/stop microprogram selftest, because microword
-`0x3FF0`'s low half is still zero (measured with the real firmware in an emulator: buffer word 6 reads
-`0x0000`, and the test at `0xCD86` needs `0x0100`). So this does not
-route around the open question; it confirms it from a second direction.
-
-A green ALIVE **ack** needs the microprogram actually running, which needs that open item resolved.
-
-## 4. What the fixture asserts, and what it does NOT
-
-Asserts only what is known without the firmware's cooperation: five frames reached the card, none
-were dropped, and the card was advanced after the send.
-
-**Does not assert the reply bytes.** What the card replies is what was being measured; pinning an
-expected value before measuring one is what produced three wrong answers about the CSA message. The
-frames are printed, not compared. They can be pinned once the repeat is understood - not before.
+ALIVE is answered positively only when the microprogram runs. Before that the card's own start/stop test of the microprogram must pass: word 6 of the microword buffer
+must read `0x0100` (test at ROM `0xCD86`), see
+[HANDOFF-ACCP-LINK-SEAM-CONTRACT-2026-08-04.md](HANDOFF-ACCP-LINK-SEAM-CONTRACT-2026-08-04.md) section 5.

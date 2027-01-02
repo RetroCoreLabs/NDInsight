@@ -1,137 +1,105 @@
 # ND-5000 (SAMSON) Documentation Index
 
-Documentation for the ND-5000 generation (SAMSON CPUs, Octobus, ACCP access
-module, ND-5800 microcode) and the RetroCore emulation of the
-ND-100 <-> ND-5000 communication path.
+Documentation for the ND-5000 generation: the SAMSON CPUs, the Octobus, the ACCP access
+module, the ND-5800 microcode, and how the ND-100 and the ND-5000 work together.
 
-Evidence marking used throughout: [V] = byte/live-verified, [I] =
-interpretation/inference, [C] = contradiction, [UNCERTAIN] = explicitly open.
+Evidence marking used in the documents: [V] = verified in bytes or in a run, [I] =
+interpretation/inference, [C] = contradiction, [UNCERTAIN] or [OPEN] = not known.
 
-## Reading order
+## The octobus
 
 1. **[OCTOBUS-ND100-ND5000-REFERENCE.md](OCTOBUS-ND100-ND5000-REFERENCE.md)** -
-   START HERE. The master protocol reference: one true frame format
+   START HERE. The protocol: the frame format
    (C=15, B=14, station=13:8, E/K/M/S=7/6/5/4), CM* command codes,
-   emergencies, kick numbers 1-6, ident resolution (40B/41B level 13),
-   debunks + corrections-to-prior-analyses section.
+   emergencies, kick numbers 1-6, and the idents (40B/41B level 13).
+2. **[OCTOBUS-DEVICE-CONTROLLERS-ANALYSIS-AND-EMULATION-PLAN-2026-07-19.md](OCTOBUS-DEVICE-CONTROLLERS-ANALYSIS-AND-EMULATION-PLAN-2026-07-19.md)** -
+   All types of octobus device: the station map, the DOMINO controller modules, the MFbus
+   controllers, how each CPU talks to them (the octobus signals, the MFbus memory carries the data), what
+   SINTRAN sends to a DOMINO disk, and what a model of the octobus must do.
 3. **[OCTOBUS-TEST-PROTOCOL-RE.md](OCTOBUS-TEST-PROTOCOL-RE.md)** -
-   The OMD-0 "Octobus Test Protocol" (TPE OCTOBUS B00) fully reverse
-   engineered: request + reply wire formats, per-command payload layouts,
-   status codes, and the emulator reply recipe (section 3.6). The generic
-   responder in RetroCore is built from this document.
+   The "Octobus Test Protocol" on OMD 0, used by the test program TPE OCTOBUS B00:
+   request and reply formats, the data of each command, and the status codes.
 4. **[CARVE-ANSWER-OCTOBUS-STATION-NUMBER-2026-07-18.md](CARVE-ANSWER-OCTOBUS-STATION-NUMBER-2026-07-18.md)** -
-   How the own station number is obtained [V]: TPE reads INPUT STATUS (+2)
-   bits 13:8 (a STATIC thumbwheel readback, valid right after master-clear
-   with an empty FIFO) BEFORE any transmit; the dest-0 self-send (frame word
-   0x0000) is only the cross-check (+2-pre-transmit vs +0 frame source).
-   Reply detection = poll of +2 bit 3, interrupts cross-checked as
-   diagnostics. SINTRAN never reads a station number (ND-5000 stations =
-   constant ASTAT 070B + cpu index). Full +2/+6 bit maps from TPE's
-   DECODE-STATUS-REGISTER text; new function map for octobus-b00.
-5. **[ND5800-MICROCODE-ACCP-OCTOBUS-CATALOG.md](ND5800-MICROCODE-ACCP-OCTOBUS-CATALOG.md)** -
-   Microcode side: every ACCP-touching routine in the ND-5800 control store
-   (ACCP_READ/ACCP_WRITE/TRAP_OMESS, OCB_DEC_K kick dispatch), AFLAG
-   handshake bits, TRAP_OCBM report formats.
-5b. **THE ACCP FIRMWARE ITSELF - reverse engineered 2026-07-27/31.**
-   The ACCP's own 68000 ROM (`octo.bin`, ND-324716, December 5 1988) is the octobus
-   controller's operating software. It is now **fully disassembled and fully named**:
-   279 functions, zero `FUN_`, 26 hardware registers and 32 RAM globals labelled.
-
-   - **[ANSWERS-ACCP-CPU-SEAM-CONTRACT-2026-08-04.md](ANSWERS-ACCP-CPU-SEAM-CONTRACT-2026-08-04.md)**
-     - the AFLAG seam settled from the real B30 microwords: `AflagAtrapBit = 5`, FATAL is a
-     trap-WORD payload (no AFLAG bit), `AobReadClearsWide = false`, and the **one-word
-     condition delay** rule needed to decode any B30 bit test correctly.
-
-   *Consolidated 2026-07-31: six ACCP documents were merged VERBATIM into the reference
-   below - nothing was summarised or dropped, and the merge was verified line by line.
-   The originals are in git history.*
-   - **[ACCP-COMPLETE-REFERENCE.md](ACCP-COMPLETE-REFERENCE.md)** - everything factual
-     about the card, in 6 parts:
-     - *part 1* - the write-up of record. Memory map, vector table, PLANC conventions,
-       every carve, and the embedded selftest microcode.
-     - *part 2* - full-image sweep of every peripheral address, with the false positives
-       called out.
-     - *part 3* - all 43 console commands with codes, full parameter syntax and handler
-       addresses. The dispatch is a linear compare chain, not a jump table.
-     - *part 4* - **implementation spec for the ACCP <-> ND-5000 CPU interface**, carved
-       from BOTH sides and cross-checked. The four registers (AOB/AIB/AFLAG/AOBASR)
-       mapped onto the ACCP's own addresses: data pair `0x440000`/`0x550000`, gates
-       `0x660001` bits 0/1, and the AOB strobe `0x330000` bit 6 (which resolves a
-       previously unidentified address). Both handshakes as pseudocode, the AIB command
-       channel (1/2/3), kick and trap classes, and the full CPU-model chain MFbus
-       controller -> ACCP -> microcode -> `5ALIVE`. Includes the AFLAG off-by-one warning
-       and a minimum viable implementation order.
-     - *part 5* - **the CPU model class derivation, SOLVED 2026-07-31.** The matrix
-       builder has **four** phases, not three: a second pass at `0x7DD0` rewrites every
-       word (including a 7-bit Gray decode at `0x7CA2`) before the class chain reads it.
-       Also the `0x220000` armed read port, and why two earlier port designs failed.
-       Read this before touching any CPU-model logic.
-     - *part 6* - the ACCP is **not** running PIOC-OS. Same PLANC-MC compiler, no kernel,
-       no `trap #2`. Do not carry ENCOS frame offsets or descriptor widths across.
-   - **[OCTOBUS-OBCON-PROTOCOL-AND-ACCP-DRIVER-2026-07-27.md](OCTOBUS-OBCON-PROTOCOL-AND-ACCP-DRIVER-2026-07-27.md)** -
-     ND-14001 chapter 4 transcribed (16-bit software frame, acknowledge codes, octal
-     station ranges, the 7 hardware-decoded messages) PLUS the carved driver:
-     TX `0x770004`, RX `0x880000`, and `ObconRequestDispatch` @0xF686 with 17 function
-     codes. **The dispatcher touches no hardware** - it is a software message layer.
-     **Updated 2026-07-28: the information byte is DECODED** (section 1a) from
-     ND-05.017.01 chapter 3 - `E K M S` flags plus a 4-bit code give emergency / kick /
-     ident / multibyte-start / multibyte-end, and CMD numbers 0-15. Section 1b decodes the
-     captured MFbus scan completely and specifies the expected reply as frames. One byte
-     (`0x03`) remains unknown.
-   - **[DOMINO-DIOC-GENERIC-CONTROLLER-ARCHITECTURE-2026-07-28.md](DOMINO-DIOC-GENERIC-CONTROLLER-ARCHITECTURE-2026-07-28.md)** -
-     can we build a generic 68k octobus controller? **Yes.** ND-14001 Figure 22 draws the
-     standard/device-dependent seam itself: OBA, MFA, console+trace, and the 68020 CPU part
-     are all standard; only the device logic + request arbiter and the device differ.
-     Includes the MFA register file (RMT/RMS/WOI/MASTA), station-number assignment, the
-     two-phase node initialization, per-controller doc status (Ethernet III has almost
-     nothing), and **why the ACCP is NOT a DIOC** - do not derive one from the other.
-
-6. **[OCTOBUS-DEVICE-CONTROLLERS-ANALYSIS-AND-EMULATION-PLAN-2026-07-19.md](OCTOBUS-DEVICE-CONTROLLERS-ANALYSIS-AND-EMULATION-PLAN-2026-07-19.md)** -
-   ALL octobus device types (station map, DOMINO DIOC module table, MFbus
-   controllers), how each CPU (ND-100 / ND-5000 / DIOC) talks to devices
-   (two-bus model: octobus signals, MFbus/MPM carries data; NUCLEUS
-   kick-table model; PROMAN boot), the RetroCore coupling analysis, the
-   reusable-octobus-objects design (OctobusFrame / OmdDispatcher /
-   MultibyteAssembler / OctobusDeviceStation / ISharedMemoryWindow) and
-   the phased controller-emulation implementation plan. Critically
-   reviewed 2026-07-20: all phases carry ordered TODO task lists with
-   verification gates.
-7. **[SINTRAN-OCTOBUS-MESSAGE-CATALOG.md](SINTRAN-OCTOBUS-MESSAGE-CATALOG.md)** -
-   The OS side: every octobus message SINTRAN sends/expects (kick call
-   sites, CMSYSPAR/CMCPURES multibyte builders, 5OMBREAD receive dispatch,
-   CH5CPUPRESENT/OCSTART/XX5CONOMD startup ladders, MF-controller error
-   records), with the LMFIELD record layout and M06 constant values.
-8. **[DOMINO-NUCLEUS-PROMAN-2026-11-04.md](DOMINO-NUCLEUS-PROMAN-2026-11-04.md)** -
+   How the ND-100 octobus card tells its own station number [V]: INPUT STATUS (+2)
+   bits 13:8, a static readback of the thumbwheel. With the full bit maps of +2 and +6.
+   SINTRAN never reads a station number (ND-5000 stations =
+   constant ASTAT 070B + cpu index).
+5. **[SINTRAN-OCTOBUS-MESSAGE-CATALOG.md](SINTRAN-OCTOBUS-MESSAGE-CATALOG.md)** -
+   Every octobus message SINTRAN sends or expects: kicks,
+   the CMSYSPAR/CMCPURES multibyte messages, the receive dispatch 5OMBREAD,
+   the startup steps CH5CPUPRESENT/OCSTART/XX5CONOMD, error
+   records from MF controllers, and the LMFIELD record layout.
+6. **[DOMINO-DIOC-GENERIC-CONTROLLER-ARCHITECTURE-2026-07-28.md](DOMINO-DIOC-GENERIC-CONTROLLER-ARCHITECTURE-2026-07-28.md)** -
+   The common hardware of the DOMINO controllers. ND-14001 Figure 22 shows which parts are standard (OBA, MFA,
+   console and trace, the 68020 CPU part) and which depend on the device. Also the MFA registers (RMT/RMS/WOI/MASTA), how station numbers are given, and why the ACCP is
+   not such a controller.
+7. **[DOMINO-NUCLEUS-PROMAN-2026-11-04.md](DOMINO-NUCLEUS-PROMAN-2026-11-04.md)** -
    What DOMINO, NUCLEUS and PROMAN are, the start-up order (XMSG, START-SERVERS, then the
    ND-5000), PROMAN's steps and files, the error codes, and the CPU type check in the
    NUCLEUS server (MON 262B at 036361B, goes on only for type 5 = ND-110/CX or ND-120/CX
-   with 32-bit floating point) that stopped all three on nd100x.
+   with 32-bit floating point).
+8. **[NUCLEUS-OCTOBUS-ND5000-COMPLETE-REFERENCE-2026-08-24.md](NUCLEUS-OCTOBUS-ND5000-COMPLETE-REFERENCE-2026-08-24.md)** -
+   How an ND-5000 program reaches an I/O device through NUCLEUS, the octobus and the DOMINO controllers, without going through SINTRAN.
+
+## The ACCP (access processor card ND-324716)
+
+The firmware of the card is the 68000 ROM `octo.bin` (December 5 1988), in `Installation/Communication/OctobusAccp/eprom/`.
+
+- **[ACCP-COMPLETE-REFERENCE.md](ACCP-COMPLETE-REFERENCE.md)** - everything known about the card, in six parts:
+  - *part 1* - memory map, vector table, PLANC conventions, the routines, and the selftest microcode in the ROM
+  - *part 2* - every use of a peripheral address in the ROM
+  - *part 3* - all 43 console commands with codes, parameters and handler
+    addresses
+  - *part 4* - the interface between the ACCP and the ND-5000 CPU, seen from both sides: the registers, the handshakes, the AIB command
+    channel (1/2/3), kick and trap classes, and how the CPU model goes from the MFbus
+    controller through the ACCP and the microcode to `5ALIVE`
+  - *part 5* - how the card finds the class of the CPU from the sixteen reads of `0x220000`
+  - *part 6* - comparison with PIOC-OS. The ACCP uses the same PLANC-MC compiler, but not that kernel
+- **[ACCP-OCTOBUS-COMMAND-TABLE-2026-08-02.md](ACCP-OCTOBUS-COMMAND-TABLE-2026-08-02.md)** - the 46 octobus commands. More on their names:
+  [CM-SYMBOLS-ARE-THE-OCTOBUS-ARM-CODES-2026-08-03.md](CM-SYMBOLS-ARE-THE-OCTOBUS-ARM-CODES-2026-08-03.md) (the codes are SINTRAN's `CM*` symbols),
+  [REPLY-OCTOBUS-COMMAND-TABLE-12-ROWS-2026-08-03.md](REPLY-OCTOBUS-COMMAND-TABLE-12-ROWS-2026-08-03.md) (the names that are less certain) and
+  [REPLY-OCTOBUS-0x22-0x23-RESOLVED-2026-08-03.md](REPLY-OCTOBUS-0x22-0x23-RESOLVED-2026-08-03.md) (RMIR and TBUS).
+- **[ACCP-ORACLE-ANSWERS-TO-INIT-HANDOFF-2026-08-02.md](ACCP-ORACLE-ANSWERS-TO-INIT-HANDOFF-2026-08-02.md)** - the registers, all commands of the control port `0x220000`, the mode register,
+  the trap signals ATRAP and FATAL, and how to run one microinstruction.
+- **[HANDOFF-ACCP-CONTROL-STORE-MODEL-CORRECTED-2026-08-04.md](HANDOFF-ACCP-CONTROL-STORE-MODEL-CORRECTED-2026-08-04.md)** and
+  **[HANDOFF-ACCP-LINK-SEAM-CONTRACT-2026-08-04.md](HANDOFF-ACCP-LINK-SEAM-CONTRACT-2026-08-04.md)** - how the ACCP writes and reads the control store, loads the MIR, and starts
+  and stops the microprogram; the start/stop test and its error text.
+- **[ANSWERS-ACCP-CPU-SEAM-CONTRACT-2026-08-04.md](ANSWERS-ACCP-CPU-SEAM-CONTRACT-2026-08-04.md)** - the AFLAG bits that the microcode tests and where
+  each test goes, and the **one-word condition delay** that one must know to decode a bit test in the B30 microcode.
+- **[HANDOFF-EXUC-AFLAG-AND-ACCP-INTERFACE-2026-08-02.md](HANDOFF-EXUC-AFLAG-AND-ACCP-INTERFACE-2026-08-02.md)** - the sneak cycle (EXUC), and where the manuals contradict themselves.
+- **[CARVE-ANSWER-OCTOBUS-ACCP-COMMAND-DISPATCH-AND-RTEST-2026-08-02.md](CARVE-ANSWER-OCTOBUS-ACCP-COMMAND-DISPATCH-AND-RTEST-2026-08-02.md)** - the selftest status word, the command dispatcher, and the form of a reply.
+- **[MEASUREMENT-ALIVE-ANSWERED-BY-REAL-CARD-2026-08-04.md](MEASUREMENT-ALIVE-ANSWERED-BY-REAL-CARD-2026-08-04.md)** - the frames that the firmware sends as its answer to ALIVE.
+- **[ANSWERS-TO-ND5000-TEAM-2026-07-30.md](ANSWERS-TO-ND5000-TEAM-2026-07-30.md)** - receiving frames, where the card gets the CPU model and its station number, and what it does without an MFbus controller.
+- **[ANSWER-CPU-MODEL-ENCODINGS-2026-07-30.md](ANSWER-CPU-MODEL-ENCODINGS-2026-07-30.md)** - the two codes for the CPU model.
+- **[OCTOBUS-OBCON-PROTOCOL-AND-ACCP-DRIVER-2026-07-27.md](OCTOBUS-OBCON-PROTOCOL-AND-ACCP-DRIVER-2026-07-27.md)** -
+  the octobus protocol from ND-14001 chapter 4 (frame, acknowledge codes, station ranges,
+  hardware-decoded messages), the information byte (`E K M S` flags plus a 4-bit code), and the ACCP's driver:
+  TX `0x770004`, RX `0x880000`, and `ObconRequestDispatch` @0xF686 with 17 function
+  codes.
+
+## The microcode, and the work between SINTRAN and the ND-5000
+
+- **[ND5800-MICROCODE-ACCP-OCTOBUS-CATALOG.md](ND5800-MICROCODE-ACCP-OCTOBUS-CATALOG.md)** -
+  every routine in the ND-5800 control store that works with the ACCP
+  (ACCP_READ/ACCP_WRITE/TRAP_OMESS, OCB_DEC_K kick dispatch), the AFLAG
+  bits, and the report formats of TRAP_OCBM.
+- **[OCTOBUS-MAILBOX-MICFU-SEQUENCE-REFERENCE-2026-07-28.md](OCTOBUS-MAILBOX-MICFU-SEQUENCE-REFERENCE-2026-07-28.md)** - the messages in the mailbox during the start of the ND-500 system, one by one.
+- **[OCTOBUS-KICK-AND-MAILBOX-GAP-REGISTER-2026-07-30.md](OCTOBUS-KICK-AND-MAILBOX-GAP-REGISTER-2026-07-30.md)** - the kicks, what the microcode does for each, and the mailbox cells SINTRAN looks at afterwards.
+- **[STOP-SYSTEM-ANALYSIS-AND-CLRKICK-GAP-2026-07-30.md](STOP-SYSTEM-ANALYSIS-AND-CLRKICK-GAP-2026-07-30.md)** - what `stop-system` does when an ND-5000 is connected.
+
+## The ND-5000 family
+
+- **[ND5000-FAMILY-MODELS-REFERENCE.md](ND5000-FAMILY-MODELS-REFERENCE.md)** - the models.
+- **[ND5000-HW-MAINTENANCE-MANUAL-ANALYSIS-2026-07-18.md](ND5000-HW-MAINTENANCE-MANUAL-ANALYSIS-2026-07-18.md)** - what the hardware maintenance manual ND-05.017.01 says about the ACCP and the octobus.
 
 ## Related documentation elsewhere
 
 | Topic | Where |
 |---|---|
-| Octobus card register layout + protocol intro | [..\Devices\Octobus\](../Devices/Octobus/README.md) |
-| ND-500 side of octobus HW + MON 60 subfunction table | [..\ND500\ND500-BUS-OCTOBUS-HW-INTERFACE.md](../ND500/ND500-BUS-OCTOBUS-HW-INTERFACE.md) |
-| Shared-memory mailbox / X500DF / X5FIF spec (phase 1) | [..\ND500\ND500-BUS-INTERFACE-REFERENCE.md](../ND500/ND500-BUS-INTERFACE-REFERENCE.md) sections 6.5 + 7.5 |
-| ND-500 mailbox message catalog (MON call stop records) | [..\ND500\ND500-MAILBOX-MESSAGE-CATALOG.md](../ND500/ND500-MAILBOX-MESSAGE-CATALOG.md) |
-| Carved SINTRAN driver bodies (SOCTO/SKICK/MBSEND/...) | ..\..\tools\sintran-segment-carver\versions\L-VSX-500\re\segments-ref\026-S3IMPIT\026-S3IMPIT.asm |
-| NPL sources (PH-P2-OPPSTART, MP-P2-N500, 5P-P2-MON60) | [..\NPL-SOURCE\NPL\](../NPL-SOURCE/README.md) |
-
-External (outside this repo):
-- Hardware manual: nd5000uc:manual\ND-05.020.01 EN ND-5000 Hardware Description.md (ch. 5 The Access Module + Appendix 2 Octobus Protocol v5)
-- Microcode disassemblies: nd5000uc:microcode\MICRO-5800-B30.md / -A30.md + MAILBOX-MICROCODE-PSEUDOCODE.md
-- Emulator + tests: RetroCore:Emulated.HW\ND\CPU\NDBUS\ (NDBusOctobus.cs, OctobusFabric.cs, OctobusND5000Station.cs) + Emulated.Tests.ND100\ControllerOctobus\
-
-## Status snapshot (2026-07-16)
-
-- Octobus frame/card/ACCP layer: DONE and live-verified (TPE tests 1-3 pass,
-  CONFIGURATION D05 NO ERRORS, idents 40B/41B level 13).
-- OMD-0 Test Protocol responder: implemented from the byte-verified spec;
-  unit tests green; awaiting live TPE tests 4-6 rerun.
-- Shared-memory mailbox layer (X5SEMA/X5FIF): NOT implemented - phase 1 of
-  the handoff plan.
-
----
-
-*Last Updated: 2026-07-16*
+| Octobus card register layout + protocol intro | [../Devices/Octobus/](../Devices/Octobus/README.md) |
+| ND-500 side of octobus HW + MON 60 subfunction table | [../ND500/ND500-BUS-OCTOBUS-HW-INTERFACE.md](../ND500/ND500-BUS-OCTOBUS-HW-INTERFACE.md) |
+| Shared-memory mailbox / X500DF / X5FIF | [../ND500/ND500-BUS-INTERFACE-REFERENCE.md](../ND500/ND500-BUS-INTERFACE-REFERENCE.md) sections 6.5 + 7.5 |
+| ND-500 mailbox message catalog (MON call stop records) | [../ND500/ND500-MAILBOX-MESSAGE-CATALOG.md](../ND500/ND500-MAILBOX-MESSAGE-CATALOG.md) |
+| Disassembled SINTRAN driver routines (SOCTO/SKICK/MBSEND/...) | `tools/sintran-segment-carver/versions/L-VSX-500/re/segments-ref/026-S3IMPIT/026-S3IMPIT.asm` |
+| NPL sources (PH-P2-OPPSTART, MP-P2-N500, 5P-P2-MON60) | [../NPL-SOURCE/NPL/](../NPL-SOURCE/README.md) |
+| Hardware manual (ch. 5 The Access Module + Appendix 2 Octobus Protocol v5) | [ND-05.020.01 EN ND-5000 Hardware Description](../../Reference-Manuals/500/ND-05.020.01%20EN%20ND-5000%20Hardware%20Description.md) |

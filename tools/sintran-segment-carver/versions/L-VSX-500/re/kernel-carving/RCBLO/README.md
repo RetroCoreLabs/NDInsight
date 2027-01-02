@@ -5,7 +5,7 @@
 file-system "read page 0" request into a device transfer. This page follows the call from `@ENTER-DIRECTORY` down to the
 device dispatch `JPL I ,B 10`, where
 [`enter-directory.md`](../../../../../../../SINTRAN/Filesystem/code-logic/enter-directory.md)
-section 4.2 ends, and explains (section 4) a division in the SCSI mount that overflows on larger discs, so the mount depends
+section 4.2 ends, and explains (section 4) a division in the SCSI mount with a quotient above 32767 on larger discs, so the mount depends
 on what the CPU does then.
 
 **Evidence grades.** VERIFIED = re-read from the carved `006-S3FS.bin` bytes
@@ -133,20 +133,17 @@ so this hop is INFERRED (NPL logic) / OPEN (L bytes).
 
 ---
 
-## 4. The geometry division in a SCSI mount, and RDIV overflow
+## 4. The geometry division in a SCSI mount, and RDIV with a large quotient
 
 The SCSI mount runs a geometry check of the form `(UHLIM/2)/divisor` with the
 ND-100 `RDIV` (141600) instruction, then tests the quotient with
 `SKP IF DD EQL 0`. On a disc with `UHLIM/2 = 61036` and `divisor = 1` (T=1) the quotient
-**61036 overflows** the signed 16-bit result (|quotient| >= 32768). UHLIM was 122072.
+is 61036, more than a signed 16-bit number can hold. UHLIM was 122072.
 
-- **What the ND-100 does:** on overflow `RDIV` STILL writes `A = low 16 bits of the quotient` and
-  `D = remainder`, THEN sets `STS.Z`. This was seen by running the ND-100 microcode in an emulator, not on a real
-  machine. The ND-100 Reference Manual
-  (ND-06.014.2A, RDIV p.52) says only "if the division causes overflow, the
-  error indicator Z is set to one" and lists "Affected: (A),(D)"; it does NOT
-  say the result registers are left untouched.
-- **What SINTRAN needs:** the quotient. An emulator that leaves A and D untouched on overflow gives
+- **What the ND-100 does:** it writes `A = 61036` and `D = 0`. The microcode (ND-100 and ND-110 listings, label `RDIV2`) calls it an
+  overflow only when the high word of the dividend is not smaller than the divisor; here it is 0 against 1. Details:
+  [scsi-control-record-and-mount-math.md](../../../../../../../SINTRAN/Devices/SCSI/scsi-control-record-and-mount-math.md), section 5.
+- **What SINTRAN needs:** the quotient. An emulator that takes a quotient above 32767 as an overflow and leaves A and D untouched gives
   a **zero quotient** at `SKP IF DD EQL 0`, and the mount stops with error
   **243B before block 0 is read**: the disc sees INQUIRY, READ CAPACITY, one READ(6)
   of the last block, and nothing more.
@@ -154,7 +151,7 @@ ND-100 `RDIV` (141600) instruction, then tests the quotient with
   `@DIR` shows `DISC-SCSI-1 UNIT 0 ** 125 Mb ** : PACK-ONE ... OUT OF 61036 PAGES`
   (seen on the RetroCore emulator). **61036 = UHLIM/2**, the quotient of that division.
 
-The division is in `006-S3FS` at 037445B-037472B (routine `GSSIZ`): two `RDIV ST` (141660), at 037457B and 037463B; the second overflows. The
+The division is in `006-S3FS` at 037445B-037472B (routine `GSSIZ`): two `RDIV ST` (141660), at 037457B and 037463B; the second gives the large quotient. The
 quotient is tested at 037466B-037467B, and `LDA 71` at 037471B loads 000243 from 037562B.
 
 ### 4a. The read of the last block is function 42 (control record), not page 0
@@ -199,7 +196,7 @@ A file-system page = 1024 words = 2048 bytes; a SCSI block = 1024 bytes, so page
 | 5 | GSIZE 037101B reads in-core parameter tables + `RMPY`; no device transfer | VERIFIED |
 | 6 | Dispatch target `,X 14` -> SCSDISK -> SCLLD (INITO/SCWAQ) | INFERRED (NPL) / OPEN (L bytes: runtime pointer, foreign segment) |
 | 7 | The READ(6) of the last block is function 42 (READ FORMAT / control record), a separate operation before CHDSI | VERIFIED (NPL logic + disc-layer trace) |
-| 8 | The mount divides `(UHLIM/2)/divisor` with RDIV and needs the quotient also when it overflows | VERIFIED (bytes, 037445B-037472B); the numbers seen on an emulator |
+| 8 | The mount divides `(UHLIM/2)/divisor` with RDIV and needs the quotient also when it is above 32767 | VERIFIED (bytes, 037445B-037472B); the numbers seen on an emulator |
 **Sources.** Carved `006-S3FS` SINTRAN L07 bytes (`RCBLO 035766B`,
 `WBLOC 036221B`, `WCBLO 036357B`, `WTAPE 036511B`, `GSIZE 037101B`,
 `RXDIR 037643B`, `CHDSI 37763B`, `CL1DB 035240B`), load base 26000B,

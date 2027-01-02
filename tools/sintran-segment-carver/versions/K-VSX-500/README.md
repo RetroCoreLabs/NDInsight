@@ -19,7 +19,7 @@ Version index: `../README.md`.
 
 ## Where the K carve has been used
 
-- `../../../../SINTRAN/Devices/SCSI/mount-gate-diff.md` - why K mounts an SMD disk but not a SCSI disk.
+- `../../../../SINTRAN/Devices/SCSI/mount-gate-diff.md` - how `COLDE` handles an SMD disc and a SCSI disc in K.
 - `../../../../SINTRAN/Devices/SCSI/scsi-open-last-block-read.md`
 - `../../../../SINTRAN/Print/07a-CARVED-INTERNALS-FINDINGS.md` - which spooling segments are present.
 - `../../../../tools/boot-floppy/CARVED-DISC-SUPPORT.md` - disc support per version.

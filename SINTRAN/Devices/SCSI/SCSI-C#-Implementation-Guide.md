@@ -1,785 +1,164 @@
-# SCSI C# Implementation Guide: Fixing Interrupt-Driven Operation
+# The ND-3201 SCSI controller in interrupt mode: what an emulator must do
 
-**File:** `SCSI-C#-Implementation-Guide.md`
+SINTRAN III runs a SCSI operation as a chain of interrupts. The driver programs the SCSI chip (NCR 5386) for one step, waits for the
+level 11 interrupt, looks at the result and programs the next step. This page tells what the driver writes and reads at each step, and
+what an emulated controller must do so that the driver works. It is written for an emulator in any language.
 
----
+**Source:** `SINTRAN/NPL-SOURCE/NPL/IP-P2-SCSI-DRIV.NPL`. Line numbers below are lines of that file. Numbers in the NPL source are octal, so
+`A BIT 11` there is bit 9 decimal. On this page bit numbers are decimal and register values are octal with the hexadecimal value beside.
 
-## 1. Problem Statement
-
-### Current Behavior
-The C# SCSI emulator works in **polling mode** but fails with **interrupt-driven operation** (which is what SINTRAN expects).
-
-### Why It Fails
-- When SINTRAN writes `5` to WCONT (Enable Interrupt + Activate), the C# driver executes the entire DMA operation synchronously
-- The NCR 5386 chip should generate interrupts on EACH phase change during SCSI protocol execution
-- SINTRAN's interrupt handler (SCINT) expects to process each phase separately
-- Current implementation completes the operation before SINTRAN can respond to phase changes
-
-### What Needs to Change
-The C# driver must:
-1. Generate interrupts at each SCSI phase transition (not just at completion)
-2. Pause operation when interrupt is triggered
-3. Wait for SINTRAN to acknowledge (write `0` to WCONT)
-4. Resume when SINTRAN writes `5` to WCONT again
-5. Repeat for every phase change until operation completes
+**See also:** [IP-P2-SCSI-DRIV.md](IP-P2-SCSI-DRIV.md) (the driver), [nd-scsi-3201.md](nd-scsi-3201.md) (the card and its registers),
+[SCSI-controller.md](SCSI-controller.md) (register list).
 
 ---
 
-## 2. What SINTRAN Expects - Step by Step
+## 1. Registers used
 
-### When WCONT Receives Value 5 (bit 0 = Enable Interrupt, bit 2 = Activate):
+### Control word, `WCONT`
 
-**Step 1:** Hardware starts DMA operation
-- SINTRAN has configured:
-  - Memory Address Register (MAR): where to transfer data
-  - Transfer Counter: how many bytes
-  - NCR Command Register: what operation to perform (e.g., `0x94` = DMA mode + Transfer Info)
+| Bit | Meaning |
+|---|---|
+| 0 | enable interrupt |
+| 2 | active |
+| 3 | test mode |
+| 4 | clear device |
+| 5 | ND-100 DMA enable |
+| 6 | write ND-100 memory (data goes from the SCSI bus to memory) |
+| 10 | reset the SCSI bus |
 
-**Step 2:** NCR 5386 chip begins SCSI protocol execution
-- Chip performs arbitration
-- Chip performs selection
-- Chip enters first SCSI phase
+Values the driver writes:
 
-**Step 3:** On EACH phase change, hardware MUST:
-- **Set STATUS bit 11** (NCR interrupt bit)
-- **Trigger Level 11 CPU interrupt** to ND-100
-- **PAUSE the DMA operation** (stop transferring data)
-- Wait for software to acknowledge
+| Octal | Hex | When |
+|---|---|---|
+| 0 | 0x00 | first thing in the interrupt routine ("CLEAR TO MEMORY"), and before selection |
+| 5 | 0x05 | enable interrupt + active, no data transfer set up |
+| 40 | 0x20 | data to the device, and the command: sets the direction |
+| 140 | 0x60 | data from the device: sets the direction |
+| 45 | 0x25 | 40 + 5, at the end of the interrupt routine |
+| 145 | 0x65 | 140 + 5, at the end of the interrupt routine |
+| 150 | 0x68 | test mode, to force the last odd byte into memory |
 
-**Step 4:** SINTRAN's SCINT handler runs (line 123 in IP-P2-SCSI-DRIV.NPL)
-```
-Line 123: Read RSTAU (status register)
-Line 133: Check bit 11 (NCRIT - interrupt from NCR)
-Line 134: Write 0 to WCONT (PAUSE - disable interrupt temporarily)
-Line 135-138: Read NCR status registers (RAUXS, RITRG)
-```
+### Status word, `RSTAU`
 
-**Step 5:** Handler processes the phase
-- SCINT dispatches to appropriate phase handler (NEWPH, line 659)
-- Phase handler examines SCSI bus phase bits
-- Handler updates data pointers, byte counts
-- Handler may setup new DMA parameters for next phase
+| Bit | Meaning | Use in the driver |
+|---|---|---|
+| 2 | busy | if set, the routine goes back to wait (line 125) |
+| 4 | error | "initiator detected error" is set up (line 129) |
+| 5 | reset on the SCSI bus | the operation is stopped with `SBRST` (line 126) |
+| **9** | **interrupt from the NCR 5386** (`NCRIT=11` octal) | the rest of the routine runs only if it is set (line 133) |
 
-**Step 6:** Handler writes 5 to WCONT (RESUME)
-```
-Line 187: Write 5 to WCONT (re-enable interrupt + activate)
-```
+All bits are in [nd-scsi-3201.md](nd-scsi-3201.md).
 
-**Step 7:** Hardware resumes SCSI operation
-- NCR continues protocol execution
-- When next phase change occurs, return to Step 3
-- Repeat until operation complete
+### Interrupt register of the chip, `RITRG`
 
-### Critical Timing in SCINT (from IP-P2-SCSI-DRIV-ANALYSIS.md)
+The driver shifts the auxiliary status and the interrupt register into one word, with the interrupt register in the high byte. Its symbols are
+therefore 8 higher than the bit number in the chip.
 
-```
-Line 133: IF A =: SCSSR BIT 11 THEN        % Check NCR interrupt bit
-Line 134:    "0"; T := HDEV+WCONT; *IOXT   % **WRITE 0 TO WCONT** (pause)
-Line 135:    T+"RAUXS-WCONT"; *IOXT        % Read auxiliary status
-Line 137:    T+"RITRG-RAUXS"; *IOXT        % Read interrupt register
-Line 139:    A := D =: SCNIS; 0 =: SCCCW   % Save status
+| Symbol | Octal | Bit in the chip's register | Value in the chip | Meaning |
+|---|---|---|---|---|
+| `FUCOM` | 10 | 0 | 0x01 | function complete |
+| `BUSSI` | 11 | 1 | 0x02 | bus service: the device asks for a new phase |
+| `DISCO` | 12 | 2 | 0x04 | disconnected |
+| `CONEC` | 13 | 3 | 0x08 | connected |
+| `RECON` | 14 | 4 | 0x10 | reconnected (reselected) |
+| `ILCOM` | 16 | 6 | 0x40 | illegal command |
+
+### Auxiliary status of the chip, `RAUXS`
+
+| Bit | Meaning |
+|---|---|
+| 1 | transfer counter is zero (`TCZRO`) |
+| 2 | paused (`PAUSE`) |
+| 3-5 | phase on the SCSI bus |
+| 6 | parity error (`PARIT`) |
+| 7 | data register full (`DARGF`) |
+
+Phase numbers, in the order of the driver's jump table (`NEWPH`, 070625): 0 data out, 1 data in, 2 command, 3 status, 4 and 5 illegal, 6 message out,
+7 message in.
+
+---
+
+## 2. Start of an operation: selection
+
+`SELEC` (lines 376-397) does this when a request is waiting:
+
+1. writes 0 to `WCONT`;
+2. writes the SCSI ID to `WDESI`, and the waiting time to the transfer counter (`WTCM`, `WTC2`, `WTCL`);
+3. gives the chip command 10 octal (select with ATN), or 11 octal (select without ATN);
+4. writes 5 to `WCONT`, and waits.
+
+The chip does arbitration and selection by itself. The driver expects one interrupt for the two together: function complete if
+the device answered ("ARBITRATION WON", line 161), or disconnected if nobody answered before the time was out. In the second case the driver counts retries and
+at last ends the operation with the error `NESER`.
+
+---
+
+## 3. The interrupt routine `SCINT` (lines 123-188)
+
+```npl
+SCINT: T:=HDEV+RSTAU; *IOXT                 % READ DEVICE STATUS
 ...
-Line 187: 5\/SCCCW; T := HDEV+WCONT; *IOXT % **WRITE 5 TO WCONT** (resume)
-Line 188: GO SCWTI                          % Exit interrupt handler
+       IF A=:SCSSR BIT 11 THEN              % INTERRUPT FROM NCR
+          "0"; T:=HDEV+WCONT; *IOXT         % CLEAR TO MEMORY
+          T+"RAUXS-WCONT"; *IOXT            % READ AUXILIARY STATUS
+          AD SHZ -10
+          T+"RITRG-RAUXS"; *IOXT            % READ INTERRUPT REGISTER
+          AD SHZ -10
+          A:=D=:SCNIS; 0=:SCCCW             % NEW STATUS
+...
+       5\/SCCCW; T:=HDEV+WCONT; *IOXT       % ACTIVATE+ENABLE INTERRUPT
+       GO SCWTI
 ```
 
-### SCSI Phase Sequence Example (READ operation)
+1. The status word is read. If the controller is busy the routine only waits again.
+2. If bit 9 is set, 0 is written to `WCONT`, and the auxiliary status and the interrupt register are read.
+3. The interrupt reason selects what is done. With bus service, `NEWPH` looks at the phase in the auxiliary status and programs the chip for it
+   (section 4).
+4. `5 OR SCCCW` is written to `WCONT`, and the routine waits for the next interrupt. `SCCCW` is the direction (40 or 140) if a transfer was set up, and
+   otherwise 0.
 
-1. **ARBITRATION** → Interrupt → SCINT reads status → writes 0 → processes → writes 5
-2. **SELECTION** → Interrupt → SCINT reads status → writes 0 → processes → writes 5
-3. **COMMAND PHASE** → Interrupt → SCINT reads status → writes 0 → sends command → writes 5
-4. **DATA IN PHASE** → Interrupt → SCINT reads status → writes 0 → sets up DMA → writes 5
-   - (DMA transfer may happen here, but still needs interrupt at end)
-5. **STATUS PHASE** → Interrupt → SCINT reads status → writes 0 → reads status byte → writes 5
-6. **MESSAGE IN PHASE** → Interrupt → SCINT reads status → writes 0 → reads message → writes 5
-7. **BUS FREE** → Final interrupt → Operation complete
+**A bare 5 is not a request for a transfer.** It means "interrupt enabled, active", and the driver then waits. The controller must not raise an
+interrupt for it when the chip has nothing to report.
 
 ---
 
-## 3. Required C# Changes
+## 4. What the driver sets up in each phase
 
-### 3.1 Add Phase Change Detection State Machine
+| Phase | `WCONT` first | Memory address and counter | Chip command | Then |
+|---|---|---|---|---|
+| command | 40 | address of the command block, 14 octal = 12 bytes | 224 octal (0x94): DMA, transfer info | wait for interrupt |
+| data out | 40 | address and byte count of the data | 224 | wait for interrupt |
+| data in | 140 | address and byte count of the data | 224 | wait for interrupt |
+| message out, after selection | 40 | address of the message, 2 bytes: IDENTIFY and one more message | 224 | wait for interrupt |
+| other message out | - | - | 124 octal (0x54): transfer info, single byte | the byte is written to the data register |
+| status, message in | - | - | 124 | the byte is read from the data register |
 
-**Location:** After line 196 (inside NDBusDiscControllerSCSI class)
+- The counter for the command is always 12 bytes. The device takes the length it wants (6 or 10 bytes) and changes phase before the counter is 0. The controller must
+  stop there, and the chip gives a bus service interrupt.
+- At the start of every new phase after a data phase, the driver reads the transfer counter and the memory address register, and compares the address with the one it
+  expects. If they differ the operation ends with the error `ILMAR` (lines 659-700). Both registers must therefore count exactly as on the card.
+- A data transfer that ends on an odd byte into ND-100 memory is finished with test mode: 150 octal to `WCONT`, a read of `RLMAR`, and 0 to `WCONT`.
+  In test mode the controller must write the waiting word to memory. If a transfer starts on an odd address, the driver moves the first byte by program.
 
-**Add new fields:**
+A read of a block goes through these phases. Each arrow is one wait for an interrupt:
 
-```csharp
-// State machine for interrupt-driven SCSI operation
-private enum SCSIOperationState
-{
-    Idle,                    // No operation in progress
-    WaitingForResume,        // Interrupt fired, waiting for SINTRAN to resume
-    Executing                // Operation in progress
-}
-
-private SCSIOperationState operationState = SCSIOperationState.Idle;
-private byte lastPhase = 0xFF;  // Track previous SCSI phase
-private bool phaseChangeOccurred = false;
+```
+selection -> message out (identify) -> command -> data in -> status -> message in -> bus free
 ```
 
-### 3.2 Modify Write() for WCONT Register
-
-**Location:** Replace lines 1053-1165 (case Register.WCONT)
-
-**Problem with current code:**
-```csharp
-// Line 1151-1156: Current implementation
-if (regs.active)
-{
-    regs.readyForTransfer = false;
-    ExecuteGo();  // <-- Executes ENTIRE operation synchronously!
-}
-```
-
-**Fixed implementation:**
-
-```csharp
-case Register.WCONT:  // Write CONTROL WORD (on 3201 controller)
-    /*
-    Bits
-        0  Enable Interrupt
-        2  Activate
-        3  Test
-        4  Clear Device
-        5  ND-100 DMA enable
-        6  Write ND-100 Memory
-        10 Reset SCSI to bus
-    */
-
-#if DEBUG_DETAIL_PLUS_DESCRIPTION
-    string controlDescription = "";
-    if ((value & 1 << 0) != 0) controlDescription += "[Enabled Interrupt] ";
-    if ((value & 1 << 2) != 0) controlDescription += "[Active] ";
-    if ((value & 1 << 3) != 0) controlDescription += "[Test mode] ";
-    if ((value & 1 << 4) != 0) controlDescription += "[Device clear] ";
-    if ((value & 1 << 5) != 0) controlDescription += "[ND-100 DMA enable] ";
-    if ((value & 1 << 6) != 0) controlDescription += "[Write ND-100 Memory] ";
-    if ((value & 1 << 10) != 0) controlDescription += "[Reset SCSI to bus] ";
-    Log($"Writing ControlWord 0x{value:X4}=> {controlDescription} [State: {operationState}]");
-#endif
-
-    bool wasInterruptEnabled = regs.interruptEnabled;
-    bool wasActive = regs.active;
-
-    regs.interruptEnabled = (value & 1 << 0) != 0;
-    regs.active = (value & 1 << 2) != 0;
-    regs.testMode = (value & 1 << 3) != 0;
-    regs.DMAEnable = (value & 1 << 5) != 0;
-    regs.WriteNDMemory = (value & 1 << 6) != 0;
-
-    // Handle test mode (odd byte transfer)
-    if (regs.testMode)
-    {
-        uint dma_address = (uint)(regs.MemoryAddressMSB << 16 | regs.MemoryAddressLSB);
-        if (regs.WriteNDMemory)
-        {
-            ushort data = regs.ReadWriteData;
-            Log($"DMA Write to {Numeric.Num2Str(dma_address)} value {Numeric.Num2Str(data)}");
-            DMAWrite(dma_address, data);
-        }
-        else
-        {
-            regs.ReadWriteData = (ushort)DMARead(dma_address);
-            Log($"DMA Read from {Numeric.Num2Str(dma_address)} value {Numeric.Num2Str(regs.ReadWriteData)}");
-        }
-    }
-
-    // Clear device
-    if ((value & 1 << 4) != 0)
-    {
-        regs.MemoryAddressLSB = 0;
-        regs.MemoryAddressMSB = 0;
-        bufferPointer = 0;
-        readbufferPointer = 0;
-        ncr5386.DeviceReset();
-        regs.readyForTransfer = true;
-        operationState = SCSIOperationState.Idle;
-    }
-
-    // Reset SCSI bus
-    regs.resetOnSCSIBus = ((value & 1 << 10) != 0);
-    if (regs.resetOnSCSIBus)
-    {
-        ncr5386.InitiateResetSCSIBus();
-        regs.readyForTransfer = true;
-    }
-
-    // *** KEY CHANGE: State machine for interrupt-driven operation ***
-
-    // Case 1: Writing 0 to WCONT (PAUSE) - SINTRAN acknowledges interrupt
-    if (!regs.active && !regs.interruptEnabled && operationState == SCSIOperationState.WaitingForResume)
-    {
-#if DEBUG_HIGH_LEVEL
-        Log("SINTRAN PAUSED operation (wrote 0 to WCONT)");
-#endif
-        // Clear the interrupt - SINTRAN has acknowledged it
-        SetInterruptBit(false);
-        // Stay in WaitingForResume state until SINTRAN writes 5
-    }
-
-    // Case 2: Writing 5 to WCONT (RESUME or START)
-    else if (regs.active && regs.interruptEnabled)
-    {
-        if (operationState == SCSIOperationState.WaitingForResume)
-        {
-            // RESUME after interrupt
-#if DEBUG_HIGH_LEVEL
-            Log("SINTRAN RESUMED operation (wrote 5 to WCONT)");
-#endif
-            operationState = SCSIOperationState.Executing;
-            regs.readyForTransfer = false;
-
-            // Resume SCSI operation - continue from where we paused
-            ResumeOperation();
-        }
-        else if (operationState == SCSIOperationState.Idle)
-        {
-            // START new operation
-#if DEBUG_HIGH_LEVEL
-            Log("SINTRAN STARTED new operation (wrote 5 to WCONT)");
-#endif
-            operationState = SCSIOperationState.Executing;
-            regs.readyForTransfer = false;
-            lastPhase = 0xFF;  // Reset phase tracking
-
-            // Start new SCSI operation
-            ExecuteGo();
-        }
-    }
-
-    // Case 3: Writing 0 when idle (clear interrupt without resume)
-    else if (!regs.active && operationState == SCSIOperationState.Idle)
-    {
-        // Just clearing interrupt status
-        SetInterruptBit(false);
-    }
-
-    break;
-```
-
-### 3.3 Add ProcessNCRInterrupt() Method
-
-**Location:** Add after StepGoState() method (after line 1311)
-
-```csharp
-/// <summary>
-/// Check if NCR 5386 has changed phase and needs to interrupt
-/// Called from StepGoState() during operation execution
-/// </summary>
-private void ProcessNCRInterrupt()
-{
-    if (operationState != SCSIOperationState.Executing)
-    {
-        return;  // Only check during active execution
-    }
-
-    // Read current NCR interrupt register
-    byte interruptRegister = ncr5386.Read((byte)SCSIRegisters.InterruptRegister);
-    byte auxiliaryStatus = ncr5386.Read((byte)SCSIRegisters.AuxilaryStatus);
-
-    // Check for any interrupt condition from NCR chip
-    bool hasInterrupt = (interruptRegister != 0);
-
-    if (hasInterrupt)
-    {
-#if DEBUG_HIGH_LEVEL
-        Log($"NCR INTERRUPT: IntReg=0x{interruptRegister:X2}, AuxStatus=0x{auxiliaryStatus:X2}");
-#endif
-
-        // Extract current SCSI phase from auxiliary status (bits 3-5)
-        byte currentPhase = (byte)((auxiliaryStatus >> 3) & 0x07);
-
-        // Check for phase change
-        if (currentPhase != lastPhase && lastPhase != 0xFF)
-        {
-#if DEBUG_HIGH_LEVEL
-            string[] phaseNames = { "DATA_OUT", "DATA_IN", "COMMAND", "STATUS",
-                                   "ILLEGAL_OUT", "ILLEGAL_IN", "MESSAGE_OUT", "MESSAGE_IN" };
-            Log($"PHASE CHANGE: {phaseNames[lastPhase]} -> {phaseNames[currentPhase]}");
-#endif
-            phaseChangeOccurred = true;
-        }
-
-        lastPhase = currentPhase;
-
-        // Set interrupt status in controller
-        regs.InterruptFromNCR5386 = true;
-
-        // Transition to waiting state
-        operationState = SCSIOperationState.WaitingForResume;
-        regs.active = false;
-        regs.readyForTransfer = true;
-
-        // Trigger Level 11 interrupt to ND-100 CPU
-        if (regs.interruptEnabled)
-        {
-#if DEBUG_HIGH_LEVEL
-            Log("Triggering Level 11 interrupt to CPU");
-#endif
-            SetInterruptBit(true);
-        }
-    }
-}
-```
-
-### 3.4 Add ResumeOperation() Method
-
-**Location:** Add after ProcessNCRInterrupt()
-
-```csharp
-/// <summary>
-/// Resume SCSI operation after SINTRAN has processed interrupt
-/// Called when SINTRAN writes 5 to WCONT after handling phase
-/// </summary>
-private void ResumeOperation()
-{
-#if DEBUG_HIGH_LEVEL
-    Log("Resuming SCSI operation");
-#endif
-
-    // Clear interrupt flag
-    regs.InterruptFromNCR5386 = false;
-    phaseChangeOccurred = false;
-
-    // SINTRAN may have updated NCR registers (new DMA address, count, etc.)
-    // The NCR chip will continue with these new parameters
-
-    // Resume execution - StepGoState() will continue processing
-    regs.active = true;
-    regs.readyForTransfer = false;
-}
-```
-
-### 3.5 Add SetOperationComplete() Method
-
-**Location:** Add after ResumeOperation()
-
-```csharp
-/// <summary>
-/// Mark operation as complete and trigger final interrupt
-/// </summary>
-private void SetOperationComplete()
-{
-#if DEBUG_HIGH_LEVEL
-    Log("SCSI operation COMPLETE");
-#endif
-
-    operationState = SCSIOperationState.Idle;
-    regs.active = false;
-    regs.readyForTransfer = true;
-    regs.InterruptFromNCR5386 = true;
-
-    // Trigger final interrupt if enabled
-    if (regs.interruptEnabled)
-    {
-        SetInterruptBit(true);
-    }
-}
-```
-
-### 3.6 Modify StepGoState() to Call ProcessNCRInterrupt()
-
-**Location:** Modify StepGoState() method (lines 1231-1311)
-
-**Find this section (around line 1262):**
-```csharp
-if (regs.active)
-{
-    if (regs.InterruptFromNCR5386)
-    {
-        regs.active = false;
-        regs.readyForTransfer = true;
-        if (regs.interruptEnabled)
-        {
-            SetInterruptBit(true);
-        }
-    }
-```
-
-**Replace with:**
-```csharp
-if (regs.active && operationState == SCSIOperationState.Executing)
-{
-    // Check for NCR interrupts (phase changes) FIRST
-    ProcessNCRInterrupt();
-
-    // If still executing (not interrupted), continue DMA
-    if (operationState == SCSIOperationState.Executing)
-    {
-        if (regs.DMAEnable)
-        {
-            if (regs.DataRequestFromNCR5386)
-            {
-                regs.GoStateTimeout = IODELAY_SCSI_TIMEOUT;
-
-                if (regs.WriteNDMemory)
-                {
-                    byte data = ncr5386.dma_read();
-                    WriteNextByteDMA(data);
-                }
-                else
-                {
-                    byte data = ReadNextByteDMA();
-                    ncr5386.dma_write((byte)data);
-                }
-            }
-        }
-    }
-```
-
-### 3.7 Handle Each SCSI Phase in NCR5386SCSI.cs
-
-**Important:** The NCR 5386 emulation (ncr5386 object) must also be modified to:
-
-1. **Track phase changes** - When SCSI bus phase changes, set interrupt register
-2. **Pause on interrupt** - Stop processing until next command
-3. **Generate proper interrupt codes** - Set bits in interrupt register:
-   - Bit 11 (BUSSI) - Bus Service Interrupt (phase change)
-   - Bit 10 (FUCOM) - Function Complete
-   - Bit 13 (CONEC) - Connect
-   - Bit 12 (DISCO) - Disconnect
-
-**Example modification needed in NCR5386SCSI.cs:**
-
-```csharp
-// In NCR5386SCSI class - add phase tracking
-private byte currentPhase = 0xFF;
-
-// When phase changes in SCSI protocol execution:
-private void OnPhaseChange(byte newPhase)
-{
-    if (newPhase != currentPhase)
-    {
-        currentPhase = newPhase;
-
-        // Set Bus Service Interrupt bit (bit 11 in interrupt register)
-        interruptRegister |= 0x08;  // BUSSI bit
-
-        // Pause operation - wait for next command from host
-        pauseExecution = true;
-    }
-}
-```
+The device may disconnect after the command and reconnect when the data is ready. The driver then sees a disconnect interrupt, and later a reconnect
+interrupt (20 octal in the interrupt register).
 
 ---
 
-## 4. Complete Code Example
+## 5. Rules for an emulated controller
 
-### Modified WCONT Write Handler (Complete)
-
-```csharp
-case Register.WCONT:
-    regs.interruptEnabled = (value & 1 << 0) != 0;
-    regs.active = (value & 1 << 2) != 0;
-    regs.testMode = (value & 1 << 3) != 0;
-    regs.DMAEnable = (value & 1 << 5) != 0;
-    regs.WriteNDMemory = (value & 1 << 6) != 0;
-
-    // Handle clear device
-    if ((value & 1 << 4) != 0)
-    {
-        regs.MemoryAddressLSB = 0;
-        regs.MemoryAddressMSB = 0;
-        bufferPointer = 0;
-        readbufferPointer = 0;
-        ncr5386.DeviceReset();
-        regs.readyForTransfer = true;
-        operationState = SCSIOperationState.Idle;
-    }
-
-    // Handle SCSI bus reset
-    if ((value & 1 << 10) != 0)
-    {
-        ncr5386.InitiateResetSCSIBus();
-        regs.readyForTransfer = true;
-    }
-
-    // State machine for interrupt-driven operation
-    if (!regs.active && !regs.interruptEnabled)
-    {
-        // SINTRAN wrote 0 - PAUSE or CLEAR
-        if (operationState == SCSIOperationState.WaitingForResume)
-        {
-            Log("Operation PAUSED by SINTRAN");
-            SetInterruptBit(false);
-        }
-        else
-        {
-            SetInterruptBit(false);
-        }
-    }
-    else if (regs.active && regs.interruptEnabled)
-    {
-        // SINTRAN wrote 5 - START or RESUME
-        if (operationState == SCSIOperationState.WaitingForResume)
-        {
-            Log("Operation RESUMED by SINTRAN");
-            operationState = SCSIOperationState.Executing;
-            regs.readyForTransfer = false;
-            ResumeOperation();
-        }
-        else if (operationState == SCSIOperationState.Idle)
-        {
-            Log("Operation STARTED by SINTRAN");
-            operationState = SCSIOperationState.Executing;
-            regs.readyForTransfer = false;
-            lastPhase = 0xFF;
-            dma_bytes_read = 0;
-            dma_bytes_written = 0;
-            ExecuteGo();
-        }
-    }
-    break;
-```
-
-### Modified StepGoState() (Complete)
-
-```csharp
-void StepGoState()
-{
-    // Check timeout
-    if (regs.GoStateTimeout > 0)
-    {
-        regs.GoStateTimeout--;
-        if (regs.GoStateTimeout == 0)
-        {
-            Log("********************* ExecuteGo TIMEOUT *************************");
-            SetOperationComplete();
-            if (regs.interruptEnabled)
-            {
-                SetInterruptBit(true);
-            }
-            return;
-        }
-    }
-
-    if (regs.active && operationState == SCSIOperationState.Executing)
-    {
-        // Check for NCR interrupts (phase changes)
-        ProcessNCRInterrupt();
-
-        // If still executing, continue DMA
-        if (operationState == SCSIOperationState.Executing && regs.DMAEnable)
-        {
-            if (regs.DataRequestFromNCR5386)
-            {
-                regs.GoStateTimeout = IODELAY_SCSI_TIMEOUT;
-
-                if (regs.WriteNDMemory)
-                {
-                    byte data = ncr5386.dma_read();
-                    WriteNextByteDMA(data);
-                }
-                else
-                {
-                    byte data = ReadNextByteDMA();
-                    ncr5386.dma_write((byte)data);
-                }
-            }
-        }
-    }
-}
-```
-
----
-
-## 5. Testing Checklist
-
-### Step 1: Verify Interrupt Generation
-- [ ] Add logging to ProcessNCRInterrupt()
-- [ ] Verify interrupt fires on EACH phase change (not just at end)
-- [ ] Check that STATUS bit 11 (NCR interrupt) is set correctly
-- [ ] Confirm Level 11 CPU interrupt is triggered
-
-### Step 2: Verify SINTRAN Interaction
-- [ ] Trace SINTRAN writes to WCONT:
-  - First write: `5` (start operation)
-  - Second write: `0` (pause after interrupt)
-  - Third write: `5` (resume)
-  - Repeat for each phase
-- [ ] Verify SCINT handler runs (use SINTRAN debugger or trace)
-- [ ] Check that SINTRAN reads RAUXS and RITRG after interrupt
-
-### Step 3: Verify Phase Handling
-- [ ] Log each SCSI phase transition:
-  - ARBITRATION
-  - SELECTION
-  - COMMAND
-  - DATA IN/OUT
-  - STATUS
-  - MESSAGE IN
-  - BUS FREE
-- [ ] Verify operation pauses at EACH phase
-- [ ] Confirm SINTRAN processes each phase before resuming
-
-### Step 4: Verify DMA Operation
-- [ ] Check data transfers correctly during DATA phases
-- [ ] Verify byte counts are correct
-- [ ] Confirm memory addresses increment properly
-- [ ] Test both READ and WRITE operations
-
-### Step 5: Test Complete Operations
-- [ ] Boot SINTRAN from SCSI disk
-- [ ] Read file from disk
-- [ ] Write file to disk
-- [ ] Run SINTRAN disk utilities (FORMAT, BACKUP)
-- [ ] Verify no data corruption
-
-### Step 6: Test Error Conditions
-- [ ] Test timeout handling
-- [ ] Test SCSI bus reset
-- [ ] Test disconnect/reconnect
-- [ ] Test parity errors (if implemented)
-
----
-
-## 6. Common Pitfalls
-
-### Pitfall 1: Completing Operation Too Fast
-**Problem:** ExecuteGo() completes entire SCSI transaction before SINTRAN can respond
-
-**Solution:**
-- Do NOT call ncr5386 methods that execute complete transactions
-- Let StepGoState() drive operation incrementally
-- Pause at EVERY phase change
-
-### Pitfall 2: Not Clearing Interrupt Properly
-**Problem:** Interrupt stays asserted, causing interrupt storm
-
-**Solution:**
-- Clear interrupt when SINTRAN writes 0 to WCONT
-- Only set interrupt again when next phase change occurs
-
-### Pitfall 3: Wrong Interrupt Timing
-**Problem:** Interrupt fires too early or too late
-
-**Solution:**
-- Fire interrupt IMMEDIATELY when phase changes
-- Do NOT wait for DMA to complete in that phase
-- SINTRAN will set up DMA parameters before resuming
-
-### Pitfall 4: Not Tracking State Correctly
-**Problem:** State machine gets confused about Idle/Executing/Waiting states
-
-**Solution:**
-- Use clear state transitions: Idle -> Executing -> WaitingForResume -> Executing -> ...
-- Log every state change during debugging
-- Never skip a state
-
-### Pitfall 5: NCR Emulation Too High-Level
-**Problem:** NCR 5386 emulation executes complete SCSI commands without phase tracking
-
-**Solution:**
-- Modify NCR emulation to track phase changes
-- Make NCR emulation pauseable between phases
-- Expose phase information to controller
-
-### Pitfall 6: Forgetting SINTRAN Updates Registers
-**Problem:** Resuming operation with stale NCR register values
-
-**Solution:**
-- SINTRAN may write new values to NCR registers while paused
-- Do NOT cache NCR register values across pause/resume
-- Always read current NCR state when resuming
-
-### Pitfall 7: Not Testing Phase Sequences
-**Problem:** Only testing complete operations, missing per-phase bugs
-
-**Solution:**
-- Log EVERY phase transition
-- Verify interrupt fires for EACH phase
-- Check SINTRAN handler runs for EACH phase
-- Test unusual phase sequences (disconnect/reconnect)
-
-### Pitfall 8: Mixing Polling and Interrupt Modes
-**Problem:** Code tries to support both modes simultaneously
-
-**Solution:**
-- Interrupt mode is the ONLY mode SINTRAN uses
-- Remove or disable polling mode code paths
-- Keep it simple: always pause on phase change
-
----
-
-## 7. Debugging Tips
-
-### Enable Maximum Logging
-```csharp
-#define DEBUG_DETAIL
-#define DEBUG_HIGH_LEVEL
-#define DEBUG_DETAIL_PLUS_DESCRIPTION
-```
-
-### Log Key Events
-- WCONT writes (value and state)
-- Phase changes (old -> new)
-- Interrupt assertion/clearing
-- SINTRAN register reads/writes
-- State transitions
-
-### Use SINTRAN Debugger
-```
-// In SINTRAN, set breakpoint in SCINT handler
-LOAD @PMON:IP-P2-SCSI-DRIV
-DEBUG SCINT
-```
-
-### Watch NCR Registers
-Monitor these registers during operation:
-- Interrupt Register (RITRG) - should show interrupt reason
-- Auxiliary Status (RAUXS) - shows current phase
-- Command Register (RNCOM) - shows last command
-- Transfer Counter (RTCL/RTC2/RTCM) - shows bytes remaining
-
-### Verify Interrupt Flow
-Correct sequence should be:
-1. C# sets STATUS bit 11
-2. C# triggers Level 11 interrupt
-3. SINTRAN SCINT runs
-4. SINTRAN reads STATUS (RSTAU)
-5. SINTRAN writes 0 to WCONT
-6. C# clears interrupt
-7. SINTRAN processes phase
-8. SINTRAN writes 5 to WCONT
-9. C# resumes operation
-10. Repeat from step 1 on next phase
-
----
-
-## 8. Summary
-
-The key to fixing the C# SCSI driver is understanding that **SINTRAN expects to handle EACH SCSI phase separately**.
-
-The hardware must:
-1. **Generate interrupt on EVERY phase change**
-2. **Pause operation until SINTRAN resumes**
-3. **Allow SINTRAN to update NCR registers between phases**
-4. **Resume operation when SINTRAN writes 5 to WCONT**
-
-The current C# implementation executes the entire SCSI transaction synchronously, which prevents SINTRAN from controlling each phase. The fixes above add a state machine that properly pauses/resumes on phase boundaries, matching what the real hardware does.
-
-**Most Critical Changes:**
-1. Add state machine (Idle/Executing/WaitingForResume)
-2. Call ProcessNCRInterrupt() in StepGoState()
-3. Pause on phase change
-4. Resume only when SINTRAN writes 5 to WCONT
-
-**What NOT to Do:**
-- Do NOT complete entire operation in ExecuteGo()
-- Do NOT skip phase-change interrupts
-- Do NOT cache NCR register values across pause/resume
-- Do NOT ignore WCONT writes of 0
-
-**Testing Strategy:**
-- Start with extensive logging
-- Verify interrupt fires on EACH phase
-- Trace SINTRAN handler execution
-- Confirm operation pauses/resumes correctly
-- Test with actual disk operations
-
----
-
-**Document Created:** 2025-10-13
-**Based on Analysis of:** `Source Code\Sintran L\NPL\IP-P2-SCSI-DRIV-ANALYSIS.md`
-**Target Implementation:** `RetroCore: Emulated.HW\ND\CPU\NDBUS\NDBusDiscControllerSCSI.cs`
+1. **Do one step at a time.** Do not run the whole SCSI command when `WCONT` is written. The driver must get the chance to read the registers and load new values
+   before each phase.
+2. **Interrupt when the chip has something to report** (bits of `RITRG`), if interrupt is enabled in `WCONT`. Set bit 9 in `RSTAU`, and give the level 11 interrupt to the
+   ND-100.
+3. **Take the interrupt away** when the driver writes 0 to `WCONT` and reads `RITRG`. If it stays, `SCINT` runs again and again.
+4. **Use the register values as they are now.** The driver writes new address, count and command registers between the interrupts.
+5. **Keep the phase readable.** The phase bits in `RAUXS` must show the phase that the device asks for when the interrupt comes.
+6. **Support disconnect and reconnect**, and a select that nobody answers.
+7. **A wait with a bare 5 has no time limit in the controller.** The driver has its own timers.

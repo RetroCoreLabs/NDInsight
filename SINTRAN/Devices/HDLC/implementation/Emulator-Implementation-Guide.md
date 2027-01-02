@@ -1,21 +1,22 @@
 # HDLC Emulator Implementation Guide
 
-## Summary: Your C# Implementation is Correct
+What an emulated HDLC interface must put in its status registers, and when, so that the SINTRAN III driver sends and
+receives frames. The rules are read from the driver, `SINTRAN/NPL-SOURCE/NPL/MP-P2-HDLC-DRIV.NPL`. The driver's own logic is
+written out in [Appendix-A-Pseudocode.md](../appendices/Appendix-A-Pseudocode.md), and all register bits are in
+[Register-Reference.md](../reference/Register-Reference.md). The C# code below shows the tests; it is not a whole emulator.
 
-Based on comprehensive analysis of SINTRAN source code and actual constants, **your HDLC emulator bit definitions and logic are fundamentally correct**. The packet transmission and reception issues are likely caused by **timing**, **status bit generation**, or **DMA buffer management** rather than bit interpretation errors.
+## The bits that decide
 
-## Verified Correct Implementations
+| Register | Bit | Mask | Name | Effect in SINTRAN |
+|---|---|---|---|---|
+| RTTS | 1 | 0x0002 | transmitter underrun (`TXUND`) | the frame is reported as failed |
+| RTTS | 15 | 0x8000 | illegal key or format (`SILFO`) | the frame is reported as failed |
+| RRTS | 11 | 0x0800 | list empty (`EMTY`) | the driver takes the receiver as stopped |
+| RRTS | 13 | 0x2000 | X.21 data error (X21D) | saved in the block as an error |
+| RRTS | 14 | 0x4000 | X.21 clear indication (X21S) | the block is finished with an X.21 error |
+| RRTS | 15 | 0x8000 | receiver overrun | |
 
-### 1. Your C# Bit Positions ✅ CORRECT
-
-```csharp
-// Your definitions match SINTRAN exactly:
-X21D = 1<<13,              // Bit 13 - part of HX21M mask (0x6000)
-X21S = 1<<14,              // Bit 14 - part of HX21M mask (0x6000)  
-ReceiverOverrun = 1<<15,   // Bit 15 - standard HDLC overrun
-```
-
-### 2. SINTRAN Transmission Logic ✅ CORRECT
+### Transmission
 
 ```csharp
 // SINTRAN: IF A/\ "SILFO+TXUND" = 0 THEN success
@@ -29,225 +30,96 @@ public bool IsTransmissionSuccessful(TransmitterStatusBits rtts)
 }
 ```
 
-### 3. SINTRAN Reception Logic ✅ CORRECT
+After a good transmission bits 1 and 15 must be 0. TransmitBufferEmpty (0x0001) and ReadyForSending (0x0040) may be set;
+this test does not look at them.
 
-```csharp
-public bool ShouldProcessPacket(ReceiverStatusBits rrts)
-{
-    // SINTRAN: IF A NBIT 0 OR A/\60000><0 THEN drop
-    if ((rrts & ReceiverStatusBits.DataAvailable) == 0)
-        return false; // No data available
-        
-    if ((rrts & (ReceiverStatusBits.X21D | ReceiverStatusBits.X21S)) != 0)
-        return false; // X.21 protocol error
-        
-    if ((rrts & ReceiverStatusBits.ListEmpty) != 0)
-        return false; // No receive buffers
-        
-    return true; // Process packet
-}
-```
+### Reception
 
-## Recommended HDLC Emulator Status Values
+The DMA driver does not decide from RRTS alone. It reads RRTS for the X.21 errors and for list empty, and then goes through
+the DMA list. A frame is good when the list key of the block (LKEY) has block done (bit 8) set and
+`LKEY AND 060377₈ = 3`: start and end of message set, every other bit in that mask clear. So for a good frame the
+interface must:
 
-### Normal LAPB Packet Reception (Working)
-```csharp
-// Minimal status for successful packet processing:
-ReceiverStatusBits normalRRTS = ReceiverStatusBits.DataAvailable;  // 0x0001
+1. put the data in the buffer and the byte count in the list entry;
+2. set LKEY to a full receiver block with start and end of message, 1403₈ (0x0303);
+3. set RRTS with the X.21 bits (0x6000) and list empty (0x0800) clear;
+4. interrupt on level 13.
 
-// SINTRAN checks:
-// ✅ DataAvailable = 1 (data ready)
-// ✅ X21D/X21S = 0 (no protocol errors)  
-// ✅ ListEmpty = 0 (buffers available)
-// Result: Packet processed successfully
-```
+RRTS bit 0, data available, is not tested by this driver. The HASP modem driver does test it, and takes its error way if
+bit 0 is clear or an X.21 bit is set (`MP-P2-HASP-ETC.NPL` line 377). Setting bit 0 when there is data suits both.
+Receiver active (bit 2) should be 0 when the frame is complete; status available is bit 1 and flag received is bit 3.
 
-### Normal Transmission Success
-```csharp
-// Status indicating successful transmission:
-TransmitterStatusBits normalRTTS = 
-    TransmitterStatusBits.TransmitBufferEmpty |    // 0x0001 (optional)
-    TransmitterStatusBits.ReadyForSending;         // 0x0040 (optional)
+## When something goes wrong
 
-// Critical: Ensure error bits are CLEAR:
-// ✅ TransmitterUnderrun (bit 1) = 0
-// ✅ Illegal (bit 15) = 0  
-// Result: (rtts & 0x8002) == 0 → Success
-```
+### Frames are sent again and again
 
-### Enhanced Status for X.25 Support (Future)
-```csharp
-// Full status with receiver state information:
-ReceiverStatusBits enhancedRRTS = 
-    ReceiverStatusBits.DataAvailable |      // Bit 0: Data ready
-    ReceiverStatusBits.StatusAvailable |    // Bit 1: Status info available
-    ReceiverStatusBits.SyncFlagReceived;    // Bit 3: Frame sync detected
-    // Note: ReceiverActive (bit 2) should be 0 when frame complete
+Look at RTTS after a transmission that went well. If `(rtts & 0x8002) != 0`, SINTRAN takes the frame as failed.
 
-// This provides proper HX21S routing for X.25 protocol handling
-```
+### Received frames are dropped
 
-## Common Error Scenarios and Solutions
+- The key in the DMA list is not as above: without block done the driver sees no frame; with other error bits it reports
+  an input error.
+- `(rrts & 0x6000) != 0`: the driver sees an X.21 error.
+- `(rrts & 0x0800) != 0`: the driver takes the receiver as stopped.
 
-### Problem: Packets Being Retransmitted
+### The receiver stops
 
-**Likely Cause**: RTTS register showing error bits when transmission succeeded.
+List empty (bit 11) is set in RRTS:
 
-**Debug Steps**:
-```csharp
-public void LogTransmissionResult(TransmitterStatusBits rtts)
-{
-    Console.WriteLine($"RTTS = 0x{(int)rtts:X4}");
-    Console.WriteLine($"  TransmitterUnderrun (bit 1): {(rtts & TransmitterStatusBits.TransmitterUnderrun) != 0}");
-    Console.WriteLine($"  Illegal (bit 15): {(rtts & TransmitterStatusBits.Illegal) != 0}");
-    Console.WriteLine($"  Success Check (both clear): {(rtts & 0x8002) == 0}");
-    
-    if ((rtts & 0x8002) != 0)
-        Console.WriteLine("❌ SINTRAN will retransmit - error bits set!");
-    else
-        Console.WriteLine("✅ SINTRAN will mark successful");
-}
-```
-
-**Solution**: Ensure bits 1 and 15 are clear after successful transmission.
-
-### Problem: Packets Being Dropped on Reception  
-
-**Likely Cause**: RRTS register missing DataAvailable or showing false errors.
-
-**Debug Steps**:
-```csharp
-public void LogReceptionResult(ReceiverStatusBits rrts)
-{
-    Console.WriteLine($"RRTS = 0x{(int)rrts:X4}");
-    Console.WriteLine($"  DataAvailable (bit 0): {(rrts & ReceiverStatusBits.DataAvailable) != 0}");
-    Console.WriteLine($"  ListEmpty (bit 11): {(rrts & ReceiverStatusBits.ListEmpty) != 0}");
-    Console.WriteLine($"  X21D (bit 13): {(rrts & ReceiverStatusBits.X21D) != 0}");
-    Console.WriteLine($"  X21S (bit 14): {(rrts & ReceiverStatusBits.X21S) != 0}");
-    
-    if ((rrts & ReceiverStatusBits.DataAvailable) == 0)
-        Console.WriteLine("❌ SINTRAN will drop - no data available!");
-    if ((rrts & 0x6000) != 0)  
-        Console.WriteLine("❌ SINTRAN will drop - X.21 error detected!");
-    if ((rrts & ReceiverStatusBits.ListEmpty) != 0)
-        Console.WriteLine("❌ SINTRAN will stop receiver - no buffers!");
-}
-```
-
-**Solution**: Ensure bit 0 is set and bits 11, 13-14 are clear for normal packets.
-
-### Problem: Receiver Stops Completely
-
-**Cause**: ListEmpty bit (11) set in RRTS.
-
-**SINTRAN Logic**:
 ```assembly
 IF HASTAT/\"EMTY" >< 0 THEN  % If ListEmpty bit set
-   0=:ACTSW                  % Stop device  
+   0=:ACTSW                  % Stop device
    MIN STPCNT                % Increment stop counter
 ```
 
-**Solution**: Only set ListEmpty when actually out of receive buffers.
+Set list empty only when there really are no receive buffers left. The driver starts the receiver again when it has gone
+through the list and finds an empty block.
 
-## Timing Considerations
+## Timing
 
-### Status Register Read Clearing
-**Critical**: DMA bits are cleared when reading status registers.
+### Reading a status register clears bits
+
+The DMA bits, 8-15, are cleared when the transfer status is read. Read once and keep the value:
 
 ```csharp
-// Problem: Multiple reads clear important bits
-TransmitterStatusBits rtts1 = ReadRTTS();  // Gets full status
-TransmitterStatusBits rtts2 = ReadRTTS();  // DMA bits now cleared!
-
-// Solution: Read once, cache value
-TransmitterStatusBits rtts = ReadRTTS();
+TransmitterStatusBits rtts = ReadRTTS();   // the DMA bits are now cleared in the register
 // Use 'rtts' for all subsequent checks
 ```
 
-### Interrupt Timing
-**Critical**: Status must be ready when interrupt fires.
+Some error bits in the high half stay until they are cleared another way; [Register-Reference.md](../reference/Register-Reference.md)
+says which.
 
-```csharp
-// Correct sequence:
-1. DMA completes transmission/reception
-2. Set appropriate status bits in RTTS/RRTS  
-3. Trigger interrupt (level 12 for TX, level 13 for RX)
-4. SINTRAN reads status and processes
+### The status must be ready before the interrupt
 
-// Problem: Status not ready when interrupt handled
-// Solution: Ensure status bits set BEFORE interrupt
+```text
+1. The DMA transfer completes
+2. Set the status bits in RTTS or RRTS, and the key in the DMA list
+3. Interrupt: level 12 for transmit, level 13 for receive
+4. SINTRAN reads the status and processes the frame
 ```
 
-## Buffer Management Implementation
+An interrupt that comes when the driver expects nothing is counted as a dummy interrupt and otherwise ignored.
 
-### Receive Buffer List
+## List bits
+
 ```csharp
-// SINTRAN expects proper buffer management:
-public void SetupReceiveBuffers()
-{
-    // Clear ListEmpty initially
-    currentRRTS &= ~ReceiverStatusBits.ListEmpty;
-    
-    // When buffers exhausted:
-    if (receiveBuffersEmpty)
-    {
-        currentRRTS |= ReceiverStatusBits.ListEmpty;  // Stop receiver
-    }
-}
+// Receive: set list empty only when the buffers are used up
+if (receiveBuffersEmpty)
+    currentRRTS |= ReceiverStatusBits.ListEmpty;       // bit 11
+
+// Transmit: set list end when there are no more blocks to send
+if (transmitListComplete)
+    currentRTTS |= TransmitterStatusBits.ListEnd;      // bit 10
 ```
 
-### Transmit List Management
-```csharp
-public void HandleTransmitList()
-{
-    // Set ListEnd when no more packets to send
-    if (transmitListComplete)
-    {
-        currentRTTS |= TransmitterStatusBits.ListEnd;  // Bit 10
-    }
-}
-```
+## What to test
 
-## Testing Strategy
+| Case | Expected |
+|---|---|
+| Good transmission | `(rtts & 0x8002) == 0`, interrupt on level 12 |
+| Good reception | `(rrts & 0x6000) == 0`, `(rrts & 0x0800) == 0`, LKEY = 1403₈, interrupt on level 13 |
+| Receive buffers used up | RRTS bit 11 set, the receiver starts again when the driver gives it new buffers |
+| X.21 clear indication | RRTS bit 14 set, the driver ends the block with an X.21 error |
 
-### Validate Against SINTRAN Logic
-```csharp
-public void ValidateStatusBits()
-{
-    // Test normal reception
-    ReceiverStatusBits testRRTS = ReceiverStatusBits.DataAvailable;
-    Debug.Assert((testRRTS & 0x0001) != 0, "DataAvailable must be set");
-    Debug.Assert((testRRTS & 0x6000) == 0, "X.21 errors must be clear");
-    Debug.Assert((testRRTS & 0x0800) == 0, "ListEmpty must be clear");
-    
-    // Test normal transmission  
-    TransmitterStatusBits testRTTS = TransmitterStatusBits.ReadyForSending;
-    Debug.Assert((testRTTS & 0x8002) == 0, "Error bits must be clear for success");
-}
-```
-
-### Monitor Diagnostic Buffers
-```csharp
-// Implement SINTRAN's diagnostic logging equivalent:
-public void LogDiagnosticStatus(string operation, ushort status)
-{
-    diagnosticBuffer[bufferIndex] = new DiagnosticEntry
-    {
-        Operation = operation,
-        Status = status,
-        Timestamp = DateTime.Now
-    };
-    bufferIndex = (bufferIndex + 1) % diagnosticBuffer.Length;
-}
-```
-
-## Key Takeaways
-
-1. **Your bit definitions are CORRECT** - focus debugging elsewhere
-2. **SINTRAN transmission logic is SOUND** - success when bits 1,15 clear  
-3. **SINTRAN reception logic is SOUND** - process when bit 0 set, others clear
-4. **Issues likely in emulator timing/status generation**, not interpretation
-5. **Use the comprehensive analysis documents** for detailed bit-by-bit explanations
-6. **Test with minimal status values first** before adding complexity
-
-The SINTRAN HDLC implementation is robust and well-designed. Your emulation should focus on providing the correct status bit patterns at the right times rather than changing the interpretation logic.
+It helps to log what the driver logs: for each interrupt the first word of the frame, the device number and the status.
+SINTRAN keeps the last 16 of each, for transmit and for receive, when its trace is patched on (`BUFF0`, `BUFF1`, `BUFF2`).

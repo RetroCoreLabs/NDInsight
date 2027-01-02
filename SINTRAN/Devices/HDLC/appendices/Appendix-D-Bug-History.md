@@ -1,84 +1,71 @@
-# Appendix D: Bug Analysis and Corrections History
+# Appendix D: Two fields that are easy to misread - HX21S and LKEY
 
-CRITICAL_CORRECTIONS_HX21S_and_KEY_Field.md
+Two constants in the SINTRAN HDLC driver look like something else than they are. This page tells what they mean. The
+values are from `SINTRAN/NPL-SOURCE/SYMBOLS/J/SYMBOL-2-LIST.SYMB.TXT`, the code from
+`SINTRAN/NPL-SOURCE/NPL/MP-P2-HDLC-DRIV.NPL`.
 
-# CRITICAL CORRECTIONS: HX21S Bit Testing and KEY Field Interpretation
+## 1. HX21S is a bit number, not a mask
 
-## BREAKTHROUGH DISCOVERIES
-
-### 1. DMA LKEY Field = COM5025 Register Values
-
-**Revolutionary Understanding:**
-The DMA descriptor LKEY field's **low 8 bits contain actual COM5025 chip register values** that get written directly to the hardware. This is what the HDLC manual calls "Dataflow Cost."
-
-```assembly
-% DMA Descriptor LKEY Structure:
-% Bits 15-8: Block control (Empty=010, Full=011, ToTransmit=100, etc.)
-% Bits 7-0:  COM5025 register value (TSOM, TEOM, RSOM, REOM detection bits)
-
-% Example - FSERM = 002003₈:
-FSERM = 002003₈ = 0000 1000 0000 0011
-        │        └─ 003: COM5025 TSOM(1) + TEOM(1) = complete frame
-        └─ 010: Block to be transmitted
-```
-
-### 2. MASSIVE ERROR CORRECTED: HX21S Bit Testing Logic
-
-**The Critical Misunderstanding:**
-```assembly
-HX21S = 000016₈  % This is 14 DECIMAL (bit number), not a bitmask!
-```
-
-**WRONG Interpretation (Previous):**
-```assembly
-IF A BIT HX21S THEN    % Incorrectly thought: "test bits 1,2,3"
-% Actually means: "test bit 14"
-```
-
-**CORRECT Interpretation:**
 ```assembly
 HX21S = 000016₈ = 14 decimal = bit position 14
 IF A BIT HX21S THEN    % Means: "IF bit 14 in register A is 1 THEN"
 ```
 
-## Impact on All Analysis Documents
+It is easy to read 000016₈ as the mask 0x000E and think that the code tests bits 1, 2 and 3 (status available,
+receiver active, flag received). It tests bit 14, the X.21 clear indication (X21S).
 
-### Before (WRONG):
-- "HX21S tests receiver state bits 1,2,3"
-- "HX21S = 0x000E is a bitmask"
-- "Tests StatusAvailable, ReceiverActive, SyncFlagReceived"
+The code around it (HIINT, lines 343-351):
 
-### After (CORRECT):
-- "HX21S tests X.21 Clear Indication bit 14"
-- "HX21S = 14 (decimal) is a bit position number"
-- "Tests X21S (Clear Indication) - exactly what the name suggests"
-
-## Corrected SINTRAN Logic Flows
-
-### Receiver Processing (HIINT):
 ```assembly
-% CORRECTED X.21 error handling:
 IF A/\ HX21M >< 0 THEN           % X.21 error detected (bits 13-14)
+   ...
    IF A BIT HX21S THEN           % IF bit 14 (X21S Clear) is set
-      HASTAT BONE BLDON=:HASTAT  % Terminate connection cleanly
+      HASTAT BONE BLDON=:HASTAT  % set block done, to terminate
+      ...
    FI
 FI
 ```
 
-### C# Implementation (CORRECTED):
-```csharp
-// OLD (WRONG):
-if ((rrts & 0x000E) != 0)  // Wrong - tested bits 1,2,3
+The same test in C#:
 
-// NEW (CORRECT):
-if ((rrts & 0x4000) != 0)  // Correct - tests bit 14 (X21S Clear)
+```csharp
+if ((rrts & 0x4000) != 0)  // bit 14, X21S Clear
 {
     // X.21 Clear Indication detected - terminate connection
     setBlockDone();
 }
 ```
 
-## Key Constants Corrected
+| Constant | Value (octal) | Kind | Meaning |
+|---|---|---|---|
+| `HX21M` | 060000 | mask | bits 13 and 14 |
+| `HX21D` | 000015 | bit number | bit 13, X.21 data error |
+| `HX21S` | 000016 | bit number | bit 14, X.21 clear indication |
+| `BLDON`, `XBLDN` | 000010 | bit number | bit 8, block done |
+| `EMTY` | 004000 | mask | bit 11, list empty |
+| `SILFO` | 100000 | mask | bit 15, illegal key or format |
+| `TXUND` | 000002 | mask | bit 1, transmitter underrun |
 
-| Constant | Value | Previous (Wrong) | Correct Interpretation |
-|
+## 2. The low 8 bits of LKEY are COM5025 register bits
+
+LKEY is the first word of each entry in the DMA list. Its high part says what kind of block it is. Its **low 8 bits are
+register bits of the COM5025 chip**: in a transmit block they are written to the chip, in a receive block they come from
+it. The HDLC manual (ND-12.018) calls this part the dataflow control (transmit) and receiver dataflow status (receive).
+
+```text
+Bits 10-8  block control, as an octal value of the whole word:
+           1000 empty receiver block      1400 full receiver block
+           2000 block to be transmitted   2400 already transmitted block
+           3000 new list pointer
+Bits 7-0   COM5025 register bits (TSOM, TEOM on transmit; RSOM, REOM on receive)
+```
+
+Example, `FSERM = 002003₈ = 0x0403`:
+
+```text
+0000 0100 0000 0011
+      │││        └┴─ 003: COM5025 TSOM (bit 0) + TEOM (bit 1) = complete frame
+      └┴┴─ bits 10-8 = 100: block to be transmitted
+```
+
+A whole received frame in one block gives 1403₈: full receiver block, start and end of message.
